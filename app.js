@@ -57198,7 +57198,7 @@ window._cmsRemplacerImage = _cmsRemplacerImage;
 
 var _APA = {
   d: null,               // brouillon (copie de DB.apprendreCfg)
-  onglet: 'general',
+  onglet: 'classes',
   src: null,             // données d'origine lues dans les fichiers d'Apprendre
   charge: false,
   erreur: '',
@@ -57206,10 +57206,17 @@ var _APA = {
   fr: { c:'', m:'', q:'', t:'' },                    // filtres des ressources
   ed: null               // leçon ou ressource en cours d'édition (fenêtre)
 };
+/* Onglets rangés en trois familles (25/11/2026 : « touffu, difficile de se repérer »).
+   [id, libellé, famille, à quoi sert l'onglet] */
 var _APA_ONGLETS = [
-  ['general','⚙️ Général'], ['classes','🏫 Classes & matières'], ['rubriques','🗂️ Rubriques'],
-  ['offre','💳 Formules & offres'], ['lecons','📖 Leçons'], ['ressources','🧩 Ressources'],
-  ['calendrier','📅 Calendrier'], ['textes','✏️ Textes']
+  ['classes','Classes & matières','Contenu','Ouvrir, masquer ou créer des classes et des matières ; nom et couleur des matières.'],
+  ['lecons','Leçons','Contenu','Corriger, masquer ou rédiger une leçon.'],
+  ['ressources','Ressources','Contenu','Fiches, jeux, labos et épreuves rattachés aux leçons.'],
+  ['calendrier','Calendrier','Contenu','Échéances de l\'année scolaire affichées aux élèves.'],
+  ['general','Général','Affichage','Fermeture pour maintenance, bandeau d\'annonce, contact, sauvegarde.'],
+  ['rubriques','Rubriques','Affichage','Noms et ordre des familles de ressources.'],
+  ['textes','Textes','Affichage','Remplacer un mot ou une phrase partout dans Apprendre.'],
+  ['offre','Formules & offres','Vente','Prix, formules d\'abonnement et cahiers proposés.']
 ];
 var _APA_CLASSES = ["6e","5e","4e","3e","2nde A","2nde C","1re A","1re C","1re D","Tle A","Tle C","Tle D"];
 var _APA_APERCUS = ["3e","1re-a","1re-c","1re-d","tle-a","tle-c","tle-d"];
@@ -57288,14 +57295,43 @@ function _apaCharger(force){
   var s = ['progressions.js','lecons.js','ressources.js']
     .concat(_APA_APERCUS.map(function(c){ return 'apercus-' + c + '.js'; }))
     .concat(['commun.js','calendrier.js']);
+  /* Chaque fichier signale son arrivée (ou son absence) : la barre de progression
+     dit où l'on en est, et une absence est nommée. ~4,6 Mo compressés : sur une
+     connexion lente, plus d'une minute — ce n'est pas une panne (25/11/2026). */
+  _APA.prog = { n:0, total:s.length, manque:[], t0:Date.now() };
+  var jeton = _APA.jeton = (_APA.jeton||0) + 1;
   f.srcdoc = '<!doctype html><html><head><meta charset="utf-8"></head><body>'
     + '<script>window.VRT_APP_CFG={};try{sessionStorage.removeItem("vrt_app_apercu")}catch(e){}<\/script>'
-    + s.map(function(n){ return '<script src="apprendre/' + n + v + '"><\/script>'; }).join('')
-    + '<script>try{parent._apaRecu(window)}catch(e){}<\/script></body></html>';
-  setTimeout(function(){ if(!_APA.src){ _APA.erreur = 'Les fichiers d\'Apprendre ne se chargent pas (connexion lente ou fichiers absents).'; _apaRendre(); } }, 30000);
+    + s.map(function(n){ return '<script src="apprendre/' + n + v + '" onload="try{parent._apaProg(' + jeton + ',0)}catch(e){}" onerror="try{parent._apaProg(' + jeton + ',\'' + n + '\')}catch(e){}"><\/script>'; }).join('')
+    + '<script>try{parent._apaRecu(window,' + jeton + ')}catch(e){}<\/script></body></html>';
+  (function veiller(){
+    setTimeout(function(){
+      if(_APA.src || _APA.erreur || jeton !== _APA.jeton) return;
+      if(Date.now() - _APA.prog.t0 > 240000){ _APA.erreur = 'Les fichiers d\'Apprendre n\'ont pas fini d\'arriver en 4 minutes : la connexion est trop lente pour l\'instant.'; _apaRendre(); return; }
+      _apaProgAff(); veiller();
+    }, 1000);
+  })();
   document.body.appendChild(f);
+  if(force) _apaRendre();
 }
-function _apaRecu(w){
+function _apaProg(jeton, manque){
+  if(jeton !== _APA.jeton || !_APA.prog) return;
+  _APA.prog.n++;
+  if(manque) _APA.prog.manque.push(manque);
+  _apaProgAff();
+}
+function _apaProgAff(){
+  var el = _ge('apaProg'); if(!el || !_APA.prog) return;
+  var p = _APA.prog, pc = Math.round(100 * p.n / p.total), sec = Math.round((Date.now() - p.t0) / 1000);
+  el.innerHTML = '<div style="height:8px;border-radius:4px;background:#E4E9F2;overflow:hidden;max-width:320px;margin:10px auto 6px"><div style="height:100%;width:' + pc + '%;background:#1E499B;transition:width .3s"></div></div>'
+    + '<div class="s mut">' + p.n + ' fichier' + (p.n>1?'s':'') + ' sur ' + p.total + ' · ' + sec + ' s'
+    + (sec > 20 ? ' — connexion lente, la lecture continue' : '') + '</div>';
+}
+function _apaRecu(w, jeton){
+  if(jeton && jeton !== _APA.jeton) return;
+  var manque = (_APA.prog && _APA.prog.manque) || [];
+  if(manque.length) toast('Fichier' + (manque.length>1?'s':'') + ' d\'Apprendre absent' + (manque.length>1?'s':'') + ' : ' + manque.join(', '), 'warn');
+  _APA.erreur = '';
   try{
     var A = w.VRT && w.VRT.app;
     if(!A){ _APA.erreur = 'apprendre/commun.js ne s\'est pas chargé.'; _apaRendre(); return; }
@@ -57335,11 +57371,53 @@ function _apaCarte(titre, corps, aide){
 }
 function _apaAttente(){
   if(_APA.erreur) return '<div class="empty"><div class="empty-ico">⚠️</div><div class="semi">' + _apaE(_APA.erreur) + '</div><button class="btn sm bi mt10" onclick="_apaCharger(true)">Réessayer</button></div>';
-  return '<div class="empty"><div class="empty-ico">⏳</div><div class="semi">Lecture des fichiers d\'Apprendre…</div><div class="s mut">Leçons, ressources et progressions officielles (quelques secondes la première fois).</div></div>';
+  return '<div class="empty"><div class="empty-ico">⏳</div><div class="semi">Lecture des fichiers d\'Apprendre…</div><div class="s mut">Leçons, ressources et progressions officielles. Les onglets Général, Textes et les classes restent modifiables pendant ce temps.</div><div id="apaProg"></div></div>';
 }
-function _apaMatieres(){ return _APA.src ? Object.keys(_APA.src.A.PAR_ID).map(function(k){ return _APA.src.A.PAR_ID[k]; }) : []; }
-function _apaNomM(id){ var o = _apaGet('matieres/' + id + '/nom'); var m = _APA.src && _APA.src.A.PAR_ID[id]; return o || (m ? m.nom : id); }
-function _apaOptsClasses(vide){ return (vide ? [['', vide]] : []).concat(_APA_CLASSES.map(function(c){ return [c, c]; })); }
+/* Classes et matières créées ici (classesAjout, matieresAjout) : commun.js les
+   ajoute aux siennes. Le cadre de lecture ne charge pas les réglages : on les
+   ajoute donc nous-mêmes aux listes d'origine. */
+function _apaClAjout(){ var L = _apaGet('classesAjout'); return Array.isArray(L) ? L.filter(function(c){ return typeof c==='string' && c; }) : []; }
+function _apaMaAjout(){ var L = _apaGet('matieresAjout'); return Array.isArray(L) ? L.filter(function(m){ return m && m.id && m.nom; }) : []; }
+function _apaToutesClasses(){ return _APA_CLASSES.concat(_apaClAjout().filter(function(c){ return _APA_CLASSES.indexOf(c) < 0; })); }
+function _apaMatieres(){
+  var P = _APA.src ? _APA.src.A.PAR_ID : {};
+  return Object.keys(P).map(function(k){ return P[k]; }).concat(_apaMaAjout().filter(function(n){ return !P[n.id]; }).map(function(n){
+    return { id:n.id, nom:n.nom, t:['#1E499B'], minesec:[], ajout:true };
+  }));
+}
+function _apaNomM(id){
+  var o = _apaGet('matieres/' + id + '/nom'); if(o) return o;
+  var m = _APA.src && _APA.src.A.PAR_ID[id]; if(m) return m.nom;
+  var n = _apaMaAjout().filter(function(x){ return x.id===id; })[0]; return n ? n.nom : id;
+}
+function _apaOptsClasses(vide){ return (vide ? [['', vide]] : []).concat(_apaToutesClasses().map(function(c){ return [c, c]; })); }
+function _apaSlug(s){ return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30); }
+function _apaAjClasse(){
+  var el = _ge('apaNvClasse'), c = el ? el.value.replace(/[\/|]/g,' ').replace(/\s+/g,' ').trim().slice(0,30) : '';
+  if(!c){ toast('Tapez le nom de la classe (ex. : 2nde AB, Tle E)','warn'); return; }
+  if(_apaToutesClasses().some(function(x){ return x.toLowerCase()===c.toLowerCase(); })){ toast('La classe « ' + c + ' » existe déjà','warn'); return; }
+  _apaAjout('classesAjout', c); toast('Classe « ' + c + ' » ajoutée au brouillon');
+}
+function _apaSupClasse(c){
+  if(!confirm('Retirer la classe « ' + c + ' » ?\n\nSes leçons ajoutées resteront dans le brouillon mais ne seront plus proposées.')) return;
+  var L = _apaGet('classesAjout'); if(Array.isArray(L)){ var i = L.indexOf(c); if(i>=0) L.splice(i,1); }
+  _apaEtat(); _apaRendre();
+}
+function _apaAjMatiere(){
+  var el = _ge('apaNvMat'), nom = el ? el.value.replace(/\s+/g,' ').trim().slice(0,60) : '';
+  if(!nom){ toast('Tapez le nom de la matière','warn'); return; }
+  var id = _apaSlug(nom); if(id.length < 2){ toast('Nom trop court','warn'); return; }
+  if(_apaMatieres().some(function(m){ return m.id===id || _apaNomM(m.id).toLowerCase()===nom.toLowerCase(); })){ toast('La matière « ' + nom + ' » existe déjà','warn'); return; }
+  var coul = (_ge('apaNvMatC')||{}).value || '#1E499B';
+  _apaPut('matieres/' + id + '/couleur', /^#[0-9a-f]{6}$/i.test(coul) ? coul : undefined);
+  _apaAjout('matieresAjout', { id:id, nom:nom }); toast('Matière « ' + nom + ' » ajoutée — ajoutez-y une leçon pour qu\'elle paraisse');
+}
+function _apaSupMatiere(id){
+  if(!confirm('Retirer la matière « ' + _apaNomM(id) + ' » ?')) return;
+  var L = _apaGet('matieresAjout'); if(Array.isArray(L)){ for(var i=L.length-1;i>=0;i--) if(L[i] && L[i].id===id) L.splice(i,1); }
+  _apaPut('matieres/' + id, undefined);
+  _apaEtat(); _apaRendre();
+}
 function _apaOptsMatieres(vide){ return (vide ? [['', vide]] : []).concat(_apaMatieres().map(function(m){ return [m.id, _apaNomM(m.id)]; })); }
 
 /* ═══════════ Onglets ═══════════ */
@@ -57365,20 +57443,35 @@ function _apaGeneral(){
 }
 
 function _apaClasses(){
-  if(!_APA.src) return _apaAttente();
-  var cl = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px">'
-    + _APA_CLASSES.map(function(c){ return '<div class="card" style="padding:8px 10px">' + _apaCk('classes/' + c + '/visible', '<b>' + _apaE(c) + '</b>', true) + '</div>'; }).join('') + '</div>';
-  var mats = _apaMatieres().map(function(m){
-    var p = 'matieres/' + m.id, coul = _apaGet(p + '/couleur') || m.t[0];
-    return '<tr><td style="width:34px"><span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:' + _apaE(coul) + '"></span></td>'
-      + '<td>' + _apaIn(p + '/nom', m.nom) + '<div class="xs2 mut">' + _apaE(m.id) + ' · MINESEC : ' + _apaE(m.minesec.join(', ')) + '</div></td>'
-      + '<td style="width:120px"><input type="color" value="' + _apaE(coul) + '" onchange="_apaSetR(\'' + _apaQ(p + '/couleur') + '\',this.value,\'txt\')" style="width:44px;height:30px;border:0;background:none;vertical-align:middle">'
-      + (_apaGet(p + '/couleur') ? ' <button class="btn xs bo" title="Couleur d\'origine" onclick="_apaSetR(\'' + _apaQ(p + '/couleur') + '\',\'\',\'txt\')">↺</button>' : '') + '</td>'
-      + '<td style="width:110px">' + _apaCk(p + '/visible', 'Visible', true) + '</td></tr>';
-  }).join('');
-  return _apaCarte('🏫 Classes ouvertes', cl, 'Une classe décochée disparaît du choix de classe, et ses leçons ne sont plus proposées.')
-    + _apaCarte('🎨 Matières', '<div style="overflow:auto"><table class="tbl" style="width:100%"><tbody>' + mats + '</tbody></table></div>',
-      'Nom affiché, couleur de l\'icône (les teintes claires et foncées en découlent) et visibilité. Une matière masquée retire aussi ses leçons.');
+  var aj = _apaClAjout();
+  var cl = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px">'
+    + _apaToutesClasses().map(function(c){
+        var nv = aj.indexOf(c) >= 0;
+        return '<div class="card fl2 fic fsb g6" style="padding:8px 10px' + (nv ? ';border-color:#8FB0EE' : '') + '">' + _apaCk('classes/' + c + '/visible', '<b>' + _apaE(c) + '</b>', true)
+          + (nv ? '<button class="btn xs bo" title="Retirer cette classe" onclick="_apaSupClasse(\'' + _apaQ(c) + '\')">✕</button>' : '') + '</div>';
+      }).join('') + '</div>'
+    + '<div class="fl2 fic g8 fw mt10"><input class="fi" id="apaNvClasse" maxlength="30" placeholder="Nouvelle classe (ex. : 2nde AB, Tle E)" style="max-width:260px" onkeydown="if(event.key===\'Enter\')_apaAjClasse()">'
+    + '<button class="btn sm bi" onclick="_apaAjClasse()">＋ Ajouter la classe</button></div>';
+  var corpsM;
+  if(!_APA.src) corpsM = _apaAttente();
+  else {
+    var mats = _apaMatieres().map(function(m){
+      var p = 'matieres/' + m.id, coul = _apaGet(p + '/couleur') || m.t[0];
+      return '<tr><td style="width:34px"><span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:' + _apaE(coul) + '"></span></td>'
+        + '<td>' + (m.ajout ? '<div class="semi">' + _apaE(m.nom) + ' <span class="xs2" style="color:#1E499B">· ajoutée</span></div><div class="xs2 mut">' + _apaE(m.id) + ' · paraît dès qu\'une leçon y est ajoutée (onglet Leçons)</div>'
+          : _apaIn(p + '/nom', m.nom) + '<div class="xs2 mut">' + _apaE(m.id) + ' · MINESEC : ' + _apaE(m.minesec.join(', ')) + '</div>') + '</td>'
+        + '<td style="width:120px"><input type="color" value="' + _apaE(coul) + '" onchange="_apaSetR(\'' + _apaQ(p + '/couleur') + '\',this.value,\'txt\')" style="width:44px;height:30px;border:0;background:none;vertical-align:middle">'
+        + (_apaGet(p + '/couleur') && !m.ajout ? ' <button class="btn xs bo" title="Couleur d\'origine" onclick="_apaSetR(\'' + _apaQ(p + '/couleur') + '\',\'\',\'txt\')">↺</button>' : '') + '</td>'
+        + '<td style="width:110px">' + (m.ajout ? '<button class="btn xs bo" onclick="_apaSupMatiere(\'' + _apaQ(m.id) + '\')">✕ Retirer</button>' : _apaCk(p + '/visible', 'Visible', true)) + '</td></tr>';
+    }).join('');
+    corpsM = '<div class="fl2 fic g8 fw mb10"><input class="fi" id="apaNvMat" maxlength="60" placeholder="Nouvelle matière (ex. : Économie)" style="max-width:260px" onkeydown="if(event.key===\'Enter\')_apaAjMatiere()">'
+      + '<input type="color" id="apaNvMatC" value="#1E499B" title="Couleur" style="width:44px;height:34px;border:0;background:none">'
+      + '<button class="btn sm bi" onclick="_apaAjMatiere()">＋ Ajouter la matière</button></div>'
+      + '<div style="overflow:auto"><table class="tbl" style="width:100%"><tbody>' + mats + '</tbody></table></div>';
+  }
+  return _apaCarte('🏫 Classes', cl, 'Décochez une classe pour la retirer du choix des élèves (ses leçons ne sont plus proposées). Une classe ajoutée reçoit ses leçons depuis l\'onglet Leçons.')
+    + _apaCarte('🎨 Matières', corpsM,
+      'Nom affiché, couleur de l\'icône et visibilité. Une matière masquée retire aussi ses leçons.');
 }
 
 function _apaRubriques(){
@@ -57446,7 +57539,7 @@ function _apaCahiers(){
   var A = _APA.src.A, L = _apaGet('cahiers') || [];
   var h = _apaCk('offre/cahiers', 'Proposer les cahiers', true);
   h += '<table class="tbl mt8" style="width:100%"><thead><tr><th>Classe</th><th>Matière</th><th>Titre</th><th>Lien</th><th></th></tr></thead><tbody>';
-  _APA_CLASSES.forEach(function(c){ ['francais','philo'].forEach(function(m){
+  _apaToutesClasses().forEach(function(c){ ['francais','philo'].forEach(function(m){
     var dft = A.cahierDefaut(c, m), i = -1;
     L.forEach(function(x,k){ if(x && x.c===c && x.m===m) i = k; });
     if(i >= 0) return;
@@ -57493,7 +57586,7 @@ function _apaLeconsListe(){
     if(f.modif && !(x.modif || x.masque || x.ajout)) return false;
     if(q && (x.titre + ' ' + x.id).toLowerCase().indexOf(q) < 0) return false;
     return true;
-  }).sort(function(a,b){ return _APA_CLASSES.indexOf(a.c) - _APA_CLASSES.indexOf(b.c) || String(a.m).localeCompare(String(b.m)) || (a.n||0) - (b.n||0); });
+  }).sort(function(a,b){ return _apaToutesClasses().indexOf(a.c) - _apaToutesClasses().indexOf(b.c) || String(a.m).localeCompare(String(b.m)) || (a.n||0) - (b.n||0); });
 }
 function _apaFiltre(quoi, k, v){ _APA[quoi][k] = v; _apaRendreListe(quoi); }
 function _apaRendreListe(quoi){ var el = _ge(quoi==='fl' ? 'apaListeL' : 'apaListeR'); if(el) el.innerHTML = quoi==='fl' ? _apaListeL() : _apaListeR(); }
@@ -57584,7 +57677,7 @@ function _apaEdCorps(){
   if(W.nouveau){
     var rangs = _apaRangs(L.c, L.m);
     h += '<div style="display:grid;grid-template-columns:1fr 1fr 2fr;gap:8px">'
-      + '<div>' + _apaLab('Classe') + '<select class="fi" onchange="_apaEdSetR(\'c\',this.value)">' + _APA_CLASSES.map(function(c){ return '<option' + (c===L.c?' selected':'') + '>' + _apaE(c) + '</option>'; }).join('') + '</select></div>'
+      + '<div>' + _apaLab('Classe') + '<select class="fi" onchange="_apaEdSetR(\'c\',this.value)">' + _apaToutesClasses().map(function(c){ return '<option' + (c===L.c?' selected':'') + '>' + _apaE(c) + '</option>'; }).join('') + '</select></div>'
       + '<div>' + _apaLab('Matière') + '<select class="fi" onchange="_apaEdSetR(\'m\',this.value)">' + _apaMatieres().map(function(m){ return '<option value="' + m.id + '"' + (m.id===L.m?' selected':'') + '>' + _apaE(_apaNomM(m.id)) + '</option>'; }).join('') + '</select></div>'
       + '<div>' + _apaLab('Place dans la progression officielle', 'MINESEC') + '<select class="fi" onchange="_apaEdSetR(\'rang\',this.value,\'num\')"><option value="0">— hors progression (en fin de liste) —</option>'
       + rangs.map(function(r){ return '<option value="' + r[0] + '"' + (+L.rang===r[0]?' selected':'') + '>' + _apaE(r[1]) + '</option>'; }).join('') + '</select></div></div>';
@@ -57744,7 +57837,7 @@ function _apaResCorps(){
     + _apaLab('Accès') + '<select class="fi" onchange="_apaEdSet(\'ab\',+this.value)"><option value="0"' + (!L.ab?' selected':'') + '>Gratuit</option><option value="1"' + (L.ab?' selected':'') + '>Abonnement</option></select>';
   if(W.ajout){
     h += _apaLab('Classes concernées') + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px">'
-      + _APA_CLASSES.map(function(c){ return '<label class="fl2 fic g6 s"><input type="checkbox"' + ((L.classes||[]).indexOf(c) >= 0 ? ' checked' : '') + ' onchange="_apaResClasse(\'' + _apaQ(c) + '\',this.checked)">' + _apaE(c) + '</label>'; }).join('') + '</div>'
+      + _apaToutesClasses().map(function(c){ return '<label class="fl2 fic g6 s"><input type="checkbox"' + ((L.classes||[]).indexOf(c) >= 0 ? ' checked' : '') + ' onchange="_apaResClasse(\'' + _apaQ(c) + '\',this.checked)">' + _apaE(c) + '</label>'; }).join('') + '</div>'
       + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div>' + _apaLab('Matière', 'vide = toute la classe') + '<select class="fi" onchange="_apaEdSetR(\'m\',this.value)">' + _apaOptsMatieres('— Toute la classe —').map(function(o){ return '<option value="' + _apaE(o[0]) + '"' + (o[0]===(L.m||'')?' selected':'') + '>' + _apaE(o[1]) + '</option>'; }).join('') + '</select></div>'
       + '<div>' + _apaLab('Leçon n°', 'facultatif : rang dans la progression') + _apaEdIn('n', '0', 'num', L.n || '') + '</div></div>'
       + '<label class="fl2 fic g6 s mt10"><input type="checkbox"' + (L.debut ? ' checked' : '') + ' onchange="_apaEdSet(\'debut\',this.checked)">Placer en tête de liste</label>';
@@ -57786,7 +57879,7 @@ function _apaCalendrier(){
       + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' + _apaIn(p + '/facT', o.fac[1]) + _apaIn(p + '/finT', o.fin[2]) + '</div></div>';
   }).join('');
   var titres = {};
-  if(AN) _APA_CLASSES.forEach(function(c){ AN.echeances(c).forEach(function(e){ titres[e.t] = 1; }); });
+  if(AN) _apaToutesClasses().forEach(function(c){ AN.echeances(c).forEach(function(e){ titres[e.t] = 1; }); });
   var masq = _apaGet('calendrier/masquer') || [];
   var lm = Object.keys(titres).map(function(t){
     return '<label class="fl2 fic g6 s"><input type="checkbox"' + (masq.indexOf(t) < 0 ? ' checked' : '') + ' onchange="_apaCalMasq(\'' + _apaQ(t) + '\',!this.checked)">' + _apaE(t) + '</label>';
@@ -57847,7 +57940,15 @@ function _apaRendre(){
   try{ window.scrollTo(0, y); }catch(e){}
 }
 function _apaOngletsHTML(){
-  return _APA_ONGLETS.map(function(o){ return '<button class="btn sm ' + (o[0]===_APA.onglet ? 'bi' : 'bo') + '" onclick="_apaOnglet(\'' + o[0] + '\')">' + o[1] + '</button>'; }).join('');
+  var fams = [], cour = _APA_ONGLETS.filter(function(o){ return o[0]===_APA.onglet; })[0] || _APA_ONGLETS[0];
+  _APA_ONGLETS.forEach(function(o){ if(fams.indexOf(o[2]) < 0) fams.push(o[2]); });
+  return '<div class="fl2 fw" style="gap:6px 22px;width:100%">' + fams.map(function(f){
+      return '<div class="fl2 fic g6 fw"><span class="xs2 mut" style="text-transform:uppercase;letter-spacing:.06em;font-weight:700;min-width:62px">' + f + '</span>'
+        + _APA_ONGLETS.filter(function(o){ return o[2]===f; }).map(function(o){
+            return '<button class="btn sm ' + (o[0]===_APA.onglet ? 'bi' : 'bo') + '" onclick="_apaOnglet(\'' + o[0] + '\')">' + o[1] + '</button>';
+          }).join('') + '</div>';
+    }).join('') + '</div>'
+    + '<div class="s mut mt8" style="width:100%">' + _apaE(cour[3]) + '</div>';
 }
 function _apaEnregistrer(){
   if(!iA()){ toast('Réservé à l\'administration','warn'); return; }

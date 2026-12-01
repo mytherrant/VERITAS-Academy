@@ -72,6 +72,18 @@
   }
   (function reglerMatieresClasses() {
     var cm = obj(CFG.matieres), cc = obj(CFG.classes);
+    /* Classes et matières créées depuis l'administration (25/11/2026). Une matière
+       ajoutée n'a pas de progression officielle : elle paraît dès qu'une leçon y est ajoutée. */
+    arr(CFG.classesAjout).forEach(function (c) {
+      c = txt(c).replace(/[\/|]/g, " ").slice(0, 30); if (c && CLASSES.indexOf(c) < 0) CLASSES.push(c);
+    });
+    arr(CFG.matieresAjout).forEach(function (n) {
+      n = obj(n); var id = txt(n.id).toLowerCase(), nom = txt(n.nom);
+      if (!/^[a-z0-9-]{2,30}$/.test(id) || !nom || PAR_ID[id]) return;
+      var m = { id: id, nom: nom, ico: "m-antique", t: ["#1E499B", "#DBE8FE", "#8FB0EE", "#142554"], minesec: [], scenes: [], ajout: true,
+        etiq: nom.replace(/[^A-Za-z0-9À-ÿ]/g, "").slice(0, 2).toUpperCase() };
+      MATIERES.push(m); PAR_ID[id] = m;
+    });
     MATIERES.forEach(function (m) {
       var o = obj(cm[m.id]);
       if (txt(o.nom)) m.nom = txt(o.nom);
@@ -223,7 +235,7 @@
 
   /* Les langues partagent une icône : une étiquette les distingue (DE, ES, IT, 中, ع, LN, CU). */
   var ETIQ = { latin: "LA", grec: "GR", sciences: "SC", allemand: "DE", espagnol: "ES", italien: "IT", chinois: "中", arabe: "ع", ln: "LN", cultures: "CU" };
-  function icoM(m, taille) { return ico(m.ico, taille) + (ETIQ[m.id] && !(M3D[m.ico] && /^m-langues/.test(m.ico)) ? '<span class="etiq" aria-hidden="true">' + ETIQ[m.id] + '</span>' : ''); }
+  function icoM(m, taille) { var e = m.etiq || ETIQ[m.id]; return ico(m.ico, taille) + (e && (m.etiq || !(M3D[m.ico] && /^m-langues/.test(m.ico))) ? '<span class="etiq" aria-hidden="true">' + esc(e) + '</span>' : ''); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function slug(s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 

@@ -67,6 +67,7 @@ $brut = (is_array($db) && isset($db['apprendreCfg']) && is_array($db['apprendreC
 // Liste blanche des rubriques : un champ ajouté demain dans l'admin reste
 // privé tant qu'on ne l'a pas déclaré ici.
 $CLES = ['ferme', 'fermeTitre', 'fermeTexte', 'bandeau', 'whatsapp', 'classes', 'matieres',
+         'classesAjout', 'matieresAjout',   // 01/12/2026 : classes et matières créées dans l'admin
          'groupes', 'familles', 'formules', 'offre', 'cahiers', 'lecons', 'nouvelles',
          'ressources', 'ressourcesAjout', 'calendrier', 'textes', 'maj'];
 $cfg = [];
