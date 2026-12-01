@@ -218,7 +218,6 @@ html:root body .res-pa a img.i3d{width:18px!important;height:18px!important;marg
 html:root body .chap-n{width:58px!important;height:58px!important;flex:0 0 58px!important;border-radius:16px!important;font:800 30px var(--sans)!important;color:#fff!important;
   background:linear-gradient(160deg,#6FA0FF 0%,#2F67E0 50%,#1D46B0 100%)!important;border:0!important;
   box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,20,90,.3),0 10px 18px -8px rgba(30,70,176,.8)!important;text-shadow:0 2px 2px rgba(0,0,0,.2);position:relative}
-html:root body .chap-n::after{content:"";position:absolute;right:-7px;top:-8px;width:18px;height:18px;background:url(/assets/3d/etincelles.webp) center/contain no-repeat}
 html:root body .chap-t h3{font:800 24px var(--sans)!important;color:#0F1B3D!important}
 html:root body .chap-t small{font:800 13px var(--sans)!important;letter-spacing:.12em;text-transform:uppercase;color:#1E499B!important}
 html:root body .chap,html:root body .chap-t{background:none!important;border:0!important;box-shadow:none!important}
@@ -266,3 +265,8 @@ html:root body .kalao-r p::before{content:"";position:absolute;left:-9px;top:50%
 @media (prefers-reduced-motion:reduce){.kalao-img{animation:none}}
 /* icônes réalistes : un peu plus grandes là où elles portent la page */
 html:root body .ms-m img.i3d[src*="/r-"]{width:60px!important;height:60px!important}
+/* Matières sans illustration réaliste (ECM, philo, info…) : leur dessin d'origine reste en couleur,
+   à la même taille que les illustrations, pour une barre homogène. */
+html:root body .rail a.rm svg{filter:none!important;opacity:1!important;width:28px!important;height:28px!important}
+html:root body .ms-m>svg{width:44px!important;height:44px!important}
+html:root body .ms-m .etiq{display:none}

@@ -589,7 +589,7 @@
       var corps = j.t.length ? j.t.map(function (x, n) {
         var k = cleSem + "|" + x.cle, ok = !!fait[k];
         return '<label class="edt-t' + (ok ? ' fait' : '') + '" style="--c:' + x.m.t[0] + ';--cp:' + x.m.t[1] + '"><input type="checkbox" data-edt="' + esc(k) + '"' + (ok ? ' checked' : '') + '>' +
-          '<span class="edt-i" aria-hidden="true">' + (ok && A.img3d ? A.img3d("coche", 30) : A.icoM(x.m, 30)) + '</span>' +
+          '<span class="edt-i" aria-hidden="true">' + (ok && A.img3d ? A.img3d("r-coche", 30) : A.icoM(x.m, 30)) + '</span>' +
           '<span><small>' + (n + 1) + '. ' + esc(x.m.nom) + ' · ' + x.min + ' min</small><a href="' + x.h + '">' + esc(x.t) + '</a></span></label>';
       }).join("") : '<p class="edt-v">' + (r && r.min ? 'Créneau libre : refais un quiz au choix.' : 'Repos. Profites-en.') + '</p>';
       return '<div class="edt-j' + (i === auj && s.etat !== "vac" && s.etat !== "avant" ? ' auj' : '') + (r && r.min ? '' : ' off') + '" style="--jc:' + ["#0C2A6A", "#B03A6E", "#0E7C86", "#A84200", "#5B4FA8", "#007E11", "#9A6F00"][i] + '"><span class="edt-num" aria-hidden="true">' + num + '</span><div class="edt-c">' + tete + corps + '</div></div>';
