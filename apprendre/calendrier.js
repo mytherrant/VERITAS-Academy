@@ -464,7 +464,7 @@
     if (nbSem) puces.push('<span class="ms-p"><b>' + nbSem + '</b> leçon' + (nbSem > 1 ? 's' : '') + (s.etat === "vac" ? ' à la reprise' : s.etat === "avant" ? ' pour commencer' : ' cette semaine') + '</span>');
     if (nbLues) puces.push('<span class="ms-p ok"><b>' + nbLues + '</b> déjà lue' + (nbLues > 1 ? 's' : '') + '</span>');
     if (nbRetard) puces.push('<span class="ms-p re"><b>' + nbRetard + '</b> leçon' + (nbRetard > 1 ? 's' : '') + ' à rattraper</span>');
-    if (ex) { var S = SESSION[ex.nom], j = jours(d(S.ecrit[0], "07:30") - now); if (j > 0) puces.push('<span class="ms-p ex">J-' + j + ' avant le ' + esc(ex.nom) + '</span>'); }
+    /* 02/12/2026 : le « J-… avant l'examen » vit dans le compte à rebours du calendrier, juste en dessous (plus de doublon). */
 
     var graine = c + (s.w ? s.w.de.toISOString().slice(0, 10) : "");
     var astuce = tirage(ASTUCES, graine), motive = tirage(MOTIVE[s.etat] || MOTIVE.cours, graine + "m");

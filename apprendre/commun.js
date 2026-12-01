@@ -167,11 +167,11 @@
     "i-book": "r-livre", "i-target": "r-cible", "i-globe": "r-globe", "i-map": "r-globe", "i-flask": "r-chimie", "i-feather": "r-stylo",
     "i-calculator": "r-calculatrice", "i-compass": "r-boussole", "i-home": "r-maison", "i-annales": "r-copies", "i-gauge": "r-progres",
     "i-key": "r-couronne", "i-lock": "r-cadenas", "i-lightbulb": "r-ampoule", "i-star": "r-etoile", "i-school": "r-ecole",
-    "i-graduation": "r-diplome", "i-users": "r-groupe", "i-search": "r-loupe", "i-play": "r-lecture"
+    "i-graduation": "r-diplome", "i-users": "r-groupe", "i-search": "r-loupe", "i-play": "r-lecture", "i-gamepad": "r-manette", "i-file-text": "r-livre", "i-puzzle": "r-manette"
   };
   var P3D = { /* pictogrammes décoratifs (pic) → illustration ; les pictos d'action restent au trait */
     flamme: "r-flamme", cadeau: "r-cadeau", livre: "r-livres", plume: "r-stylo", cible: "r-cible", boussole: "r-boussole",
-    horloge: "r-horloge", chrono: "r-sablier", fiole: "r-chimie", calcul: "r-calculatrice", aide: "r-question"
+    horloge: "r-horloge", manette: "r-manette", chrono: "r-sablier", fiole: "r-chimie", calcul: "r-calculatrice", aide: "r-question"
   };
   function img3d(f, taille, cls, extra) {
     return '<img class="i3d' + (cls ? " " + cls : "") + '" src="' + D3 + f + '.webp" width="' + taille + '" height="' + taille + '" alt="" aria-hidden="true" decoding="async" draggable="false"' + (extra || "") + '>';
