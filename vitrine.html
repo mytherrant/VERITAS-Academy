@@ -3960,5 +3960,42 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+<style id="vrt-ico3d-css">
+/* Icônes illustrées de l'accueil (01/12/2026) — mêmes fichiers que l'espace Apprendre (assets/3d/).
+   La pastille colorée ou cerclée disparaît : l'illustration se fond dans la page, sans ombre. */
+.vrow-i.i3d-ok,.vct-i.i3d-ok,.vmn-p.i3d-ok,.vh22>span.i3d-ok{background:none!important;border:0!important;box-shadow:none!important}
+.i3d-ok>img{display:block;width:100%;height:100%;object-fit:contain}
+.vrow-i.i3d-ok{width:44px!important;height:44px!important;flex:0 0 44px!important}
+.vct-i.i3d-ok{width:40px!important;height:40px!important;flex:0 0 40px!important}
+.vmn-p.i3d-ok{width:30px!important;height:30px!important;flex:0 0 30px!important}
+.vh22>span.i3d-ok{width:64px!important;height:64px!important}
+button[data-go]>span.i3d-ok,button[onclick*=goEleves]>span.i3d-ok,button[onclick*=goParents]>span.i3d-ok,button[onclick*=goEnseignants]>span.i3d-ok{background:none!important;width:36px!important;height:36px!important}
+</style>
+<script id="vrt-ico3d">
+/* Remplace, dans les pastilles décoratives seulement (listes, contact, services, menu),
+   l'icône au trait par son illustration. Les pictos d'interface (flèches, boutons) ne changent pas.
+   Une passe au chargement, puis seulement sur les éléments que la page ajoute (onglets, menu). */
+(function(){
+  var M={award:"trophee",building:"ecole",checkcircle:"coche",compass:"boussole",doc:"presse-papier",gift:"cadeau",graduation:"diplome",
+    handshake:"groupe",home:"maison",map:"globe",megaphone:"megaphone",presentation:"tableau",qr:"qr",scale:"ecm",shield:"bouclier",
+    shop:"livres",sparkles:"etincelles",target:"cible",trophy:"trophee",university:"ecole",user:"profil",users:"groupe",wallet:"couronne",
+    book:"livre",bookopen:"livre-ouvert",clipboard:"presse-papier",mail:"enveloppe",mappin:"pin",clock:"horloge",message:"bulle",
+    smartphone:"smartphone",search:"loupe",truck:"camion",brain:"ampoule",coins:"portefeuille",headphones:"bulle"};
+  var SEL=".vrow-i,.vct-i,.vmn-p,.vh22>span:first-child,button[data-go]>span:first-child,button[onclick*=goEleves]>span:first-child,button[onclick*=goParents]>span:first-child,button[onclick*=goEnseignants]>span:first-child";
+  function passe(r){
+    var l=(r.matches&&r.matches(SEL))?[r]:[].slice.call((r.querySelectorAll?r:document).querySelectorAll(SEL));
+    l.forEach(function(c){
+      if(c.classList.contains("i3d-ok"))return;
+      var u=c.querySelector("svg use");if(!u)return;
+      var id=(u.getAttribute("href")||u.getAttribute("xlink:href")||"").replace("#lc-",""),f=M[id];if(!f)return;
+      var i=document.createElement("img");i.src="/assets/3d/r-"+f+".webp";i.alt="";i.setAttribute("aria-hidden","true");i.decoding="async";i.width=64;i.height=64;
+      var s=u.closest("svg");s.parentNode.replaceChild(i,s);c.classList.add("i3d-ok");
+    });
+  }
+  function go(){passe(document);
+    if(window.MutationObserver)new MutationObserver(function(ms){for(var k=0;k<ms.length;k++)for(var j=0;j<ms[k].addedNodes.length;j++){var n=ms[k].addedNodes[j];if(n.nodeType===1)passe(n)}}).observe(document.body,{childList:true,subtree:true});}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();
+</script>
 </body>
 </html>
