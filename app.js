@@ -58568,3 +58568,68 @@ function _pcCodeAmiCharger(){
     _pcApercu();
   });
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PACKS PAR PÉRIODE (01/12/2026) — décision de Jacques.
+   Séquence (1 500 F), trimestre (3 000 F), pack spécial examen (5 000 F),
+   valables jusqu'au 31 juillet, une classe. MIROIR de vrt_plans_packs()
+   (api/_auth_lib.php). La période d'une leçon est contrôlée par le SERVEUR.
+   ÉTAPE SUIVANTE (non faite) : brancher _packsGrille dans _formulesGrille,
+   _planPrix dans commanderAbonnement / validerAbonnement, et l'écran admin.
+   ═══════════════════════════════════════════════════════════════════════════ */
+function _packsDefaut(){
+  var tags = ['plan1','plan2','plan5','plan6'], out = [];
+  var ajout = function(id, type, n, nom, prix, seqs, cible, av){
+    out.push({ id:id, groupe:'pack_'+type, variante:'pack', nom:nom, public:'eleve', cible:cible, prix:prix, ancien:0,
+      duree:'fin_annee_scolaire', planTags:tags.slice(), avantages:av, populaire:type==='trim', enfantsMax:0, formule:true, pack:true,
+      packType:type, packN:n, sequences:seqs, grille:'20261112' });
+  };
+  for(var s = 1; s <= 6; s++){
+    ajout('pack_seq'+s, 'seq', s, 'PACK SÉQUENCE '+s, 1500, [s], 'Élève · 1 classe · séquence '+s,
+      ['Toutes les leçons de la séquence '+s+' dans ta classe', 'Exercices, quiz et fiches de révision de ces leçons',
+       '5 questions par jour au tuteur IA', 'Valable jusqu’à la fin de l’année scolaire']);
+  }
+  var nomT = {1:'1ᵉʳ', 2:'2ᵉ', 3:'3ᵉ'};
+  for(var t = 1; t <= 3; t++){
+    ajout('pack_trim'+t, 'trim', t, 'PACK '+(t === 1 ? '1ER' : t+'E')+' TRIMESTRE', 3000, [2*t-1, 2*t], 'Élève · 1 classe · '+nomT[t]+' trimestre',
+      ['Les séquences '+(2*t-1)+' et '+(2*t)+' : toutes les leçons du '+nomT[t]+' trimestre',
+       'Exercices, quiz et fiches de révision de ces leçons', '3 examens blancs du trimestre',
+       '5 questions par jour au tuteur IA', 'Valable jusqu’à la fin de l’année scolaire']);
+  }
+  ajout('pack_examen', 'examen', 0, 'PACK SPÉCIAL EXAMEN', 5000, [], 'Classes d’examen · 3ᵉ, 1ʳᵉ, Tˡᵉ',
+    ['Révisions de toute l’année : fiches, exercices et quiz de chaque leçon', 'Épreuves traitées et annales corrigées',
+     'Les examens blancs des trois trimestres, chronométrés', 'Bulletins blancs : copies notées sur 20 par le tuteur',
+     '30 questions par jour au tuteur IA', 'Valable jusqu’à la fin de l’année scolaire']);
+  return out;
+}
+window._packsDefaut = _packsDefaut;
+
+function _formuleEleveRetiree(id){ return /^abo_(starter|pro|elite|famille)_[ma]$/.test(String(id || '')); }
+window._formuleEleveRetiree = _formuleEleveRetiree;
+
+/* PRIX EFFECTIF — miroir de vrt_plan_prix_effectif() : promo du plan publié,
+   promo réglée en admin, soldes sur les packs ; la plus basse, jamais sous 50 %. */
+function _planPrix(plan){
+  var base = Math.round(Number(plan && plan.prix) || 0), out = { prix:base, base:base, libelle:'', fin:'' };
+  if(!(base > 0)) return out;
+  var plancher = Math.ceil(base / 2);
+  var prop = function(p, lib, fin){ p = Math.max(plancher, Math.round(p)); if(p > 0 && p < out.prix) out = { prix:p, base:base, libelle:lib, fin:fin || '' }; };
+  var auj = new Date(Date.now() + 3600000).toISOString().slice(0, 10);
+  var enCours = function(deb, fin){
+    var iso = /^\d{4}-\d{2}-\d{2}$/;
+    if(iso.test(deb || '') && deb > auj) return false;
+    if(iso.test(fin || '') && fin < auj) return false;
+    return true;
+  };
+  if(plan.promo && Number(plan.promo.prix) > 0) prop(Number(plan.promo.prix), String(plan.promo.libelle || 'Promotion'), plan.promo.fin);
+  if(enCours(plan.promoDebut, plan.promoFin)){
+    var lib = String(plan.promoLibelle || '').trim().slice(0, 60) || 'Promotion';
+    if(Number(plan.promoPrix) > 0) prop(Number(plan.promoPrix), lib, plan.promoFin);
+    else if(Number(plan.promoPct) > 0 && Number(plan.promoPct) <= 50) prop(base * (100 - Number(plan.promoPct)) / 100, lib, plan.promoFin);
+  }
+  var so = (typeof DB !== 'undefined' && DB && DB.tarifs && DB.tarifs.soldesPacks) || null;
+  if(plan.pack && so && so.actif && enCours(so.debut, so.fin) && Number(so.pct) > 0 && Number(so.pct) <= 50)
+    prop(base * (100 - Number(so.pct)) / 100, String(so.libelle || '').trim().slice(0, 60) || 'Soldes', so.fin);
+  return out;
+}
+window._planPrix = _planPrix;

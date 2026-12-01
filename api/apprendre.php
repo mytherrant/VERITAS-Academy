@@ -133,6 +133,25 @@ if (($in['action'] ?? '') === 'achat') {
 $db = vrt_load_db();
 if (!is_array($db)) appr_rep(['ok' => false, 'error' => 'Base indisponible'], 503);
 
+/* ACCÈS RÉGLÉ PAR L'ADMINISTRATION (01/12/2026, « Essais & abonnements ») :
+   normal | ouvert (libre pour tous, sans compte) | payant (abonnés seulement,
+   sans essai) | ferme (fermé à tous sauf l'équipe). Une LEÇON est un
+   identifiant de la carte des séquences ; le reste (épreuves) suit sa règle. */
+$estLecon = vrt_est_lecon($id);
+$accesL = $estLecon ? vrt_acces_ressource($db, 'lecons') : 'normal';
+$accesLabo = vrt_acces_ressource($db, 'labos');
+if (($in['action'] ?? '') === 'labo' && $accesLabo === 'ouvert') {
+    $labosO = require __DIR__ . '/_labos_premium.php';
+    if (!is_array($labosO) || !isset($labosO[$id])) appr_rep(['ok' => false, 'raison' => 'introuvable']);
+    appr_rep(['ok' => true, 'labo' => $labosO[$id], 'ouvert' => true]);
+}
+if ($accesL === 'ouvert' && !isset($in['action']) && !isset($in['pdf'])) {
+    $fO = dirname(__DIR__) . '/uploads/protected/apprendre/' . $id . '.json';
+    $suiteO = is_file($fO) ? json_decode((string) file_get_contents($fO), true) : null;
+    if (!is_array($suiteO)) appr_refus('non_depose');
+    appr_rep(['ok' => true, 'suite' => $suiteO, 'ouvert' => true]);
+}
+
 $token = (string) ($in['token'] ?? '');
 $login = trim((string) ($in['login'] ?? ''));
 $pass  = (string) ($in['password'] ?? '');
@@ -163,9 +182,15 @@ $role = strtolower((string) ($acc['role'] ?? ''));
 /* Rôle « enseignant » déclaré à l'inscription ou né dans l'Atelier : plus de passe-droit (vrt_compte_equipe). */
 if (vrt_compte_equipe($acc)) $droits['classes'] = -1;
 
+$equipe = vrt_compte_equipe($acc);
+if (!$equipe && (($estLecon && $accesL === 'ferme') || (($in['action'] ?? '') === 'labo' && $accesLabo === 'ferme'))) appr_refus('ferme', $nouveau);
+if ($accesLabo === 'payant') $droits['labosEssai'] = 0;
+/* Période ouverte par les packs (séquence, trimestre, examen). */
+$periode = $equipe ? ['toutes' => true, 'seq' => [], 'revision' => false] : vrt_sequences_compte($acc, $db);
+
 /* Ce que la formule ouvre : lu par les pages pour afficher les bons verrous. */
 if (($in['action'] ?? '') === 'droits') {
-    $r = ['ok' => true, 'droits' => $droits, 'classes' => array_keys(vrt_classes_compte($acc))];
+    $r = ['ok' => true, 'droits' => $droits, 'classes' => array_keys(vrt_classes_compte($acc)), 'periode' => $periode];
     if ($nouveau !== '') $r['token'] = $nouveau;
     appr_rep($r);
 }
@@ -210,6 +235,25 @@ if ($etat !== 'ok') {
     appr_rep($r);
 }
 
+/* PÉRIODE DES PACKS (01/12/2026). Un pack Séquence ou Trimestre n'ouvre que
+   les leçons de ses séquences ; le pack Examen ouvre toute l'année en mode
+   RÉVISION (fiche de révision, exercices, quiz — pas le cours entier). Une
+   leçon non située (séquence 0) s'ouvre à tout pack. */
+$modeRevision = false;
+if (!$achetee && $estLecon && !$periode['toutes']) {
+    $sL = vrt_sequence_de_lecon($id);
+    if ($sL > 0 && !in_array($sL, $periode['seq'], true)) {
+        if ($periode['revision']) {
+            $modeRevision = true;
+        } else {
+            $r = ['ok' => false, 'raison' => 'sequence', 'sequence' => $sL, 'trimestre' => (int) ceil($sL / 2),
+                  'achetees' => $periode['seq']];
+            if ($nouveau !== '') $r['token'] = $nouveau;
+            appr_rep($r);
+        }
+    }
+}
+
 /* PDF d'un abonné : compté avec les fiches (vrt_quota_fiches, fenêtres 24 h / 7 j / 30 j).
    Énoncé et corrigé d'une même épreuve font UN document. Une épreuve achetée à
    l'unité n'est pas comptée : elle est payée pour elle-même. */
@@ -241,6 +285,10 @@ if (!is_array($suite)) {
     appr_refus('non_depose', $nouveau);
 }
 
+if ($modeRevision) {
+    $suite['parties'] = [];
+    $suite['mode'] = 'revision';
+}
 $r = ['ok' => true, 'suite' => $suite];
 if ($nouveau !== '') $r['token'] = $nouveau;
 /* Battement des SMS automatiques (file SkySMS + rappels d'échéance), après la

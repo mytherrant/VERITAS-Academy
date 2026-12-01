@@ -62,6 +62,15 @@ function ecrireBase(array $db): void { file_put_contents(VRT_DB_FICHIER, json_en
 function lireBase(): array { return json_decode((string) file_get_contents(VRT_DB_FICHIER), true) ?: []; }
 
 /** Une base minimale : un parrain, un filleul, un voisin, un partenaire, des codes promo. */
+/** Lignes « remises en vente » des formules élève, SANS prix : le prix reste celui du code. */
+function remisesEnVente(array $sauf = []): array {
+    $out = [];
+    foreach (['starter', 'pro', 'elite', 'famille'] as $g) foreach (['m', 'a'] as $v) {
+        $id = 'abo_' . $g . '_' . $v;
+        if (!in_array($id, $sauf, true)) $out[] = ['id' => $id, 'formule' => true, 'venteApresPacks' => true];
+    }
+    return $out;
+}
 function base(): array {
     return [
         'visitorAccounts' => [
@@ -85,8 +94,11 @@ function base(): array {
         // Pro à 2 000 F réglé « par l'administration » : les sections 4 à 11
         // calculent des commissions sur ce prix, indépendamment de la grille
         // par défaut (éprouvée, elle, en section 3, base vidée de ses plans).
-        'elearning' => ['plans' => [['id' => 'abo_pro_m', 'nom' => 'PRO', 'prix' => 2000, 'duree' => 'mensuel', 'grille' => '20261112',
-                                     'planTags' => ['plan1', 'plan2', 'plan5', 'plan6']]], 'abonnements' => [], 'contenus' => []],
+        // 01/12/2026 : les formules élève sont retirées de la vente par les packs par
+        // période ; ce banc éprouve leur mécanique (commission, durée, Famille) sur
+        // des formules REMISES en vente par l'administration (venteApresPacks).
+        'elearning' => ['plans' => array_merge([['id' => 'abo_pro_m', 'nom' => 'PRO', 'prix' => 2000, 'duree' => 'mensuel', 'grille' => '20261112',
+                                     'planTags' => ['plan1', 'plan2', 'plan5', 'plan6'], 'venteApresPacks' => true]], remisesEnVente(['abo_pro_m'])), 'abonnements' => [], 'contenus' => []],
         'visitorOrders' => [], 'livretVentes' => [],
     ];
 }
@@ -139,7 +151,9 @@ ok('le code calculé d’un enseignant du centre est reconnu',
 // ═════════════════════════════════════════════════════════════════════════
 titre('3. Les formules Starter · Pro · Élite · Famille');
 $db = base();
-$db['elearning']['plans'] = [];   // la grille PAR DÉFAUT, sans aucun réglage en base
+$db['elearning']['plans'] = [];
+ok('packs par période : sans remise en vente, une formule élève ne se vend plus', vrt_prix_catalogue($db, 'subscription', 'abo_pro_m') === null);
+$db['elearning']['plans'] = remisesEnVente();   // la grille PAR DÉFAUT : lignes sans prix, remises en vente
 // Grille du 16/10/2026 : Starter à 12 000 F l'année (prix de référence de la note), +20 %.
 $attendus = ['abo_starter_m' => 1200, 'abo_pro_m' => 1600, 'abo_elite_m' => 2000, 'abo_famille_m' => 6000,
              'abo_starter_a' => 10000, 'abo_pro_a' => 13500, 'abo_elite_a' => 16500, 'abo_famille_a' => 50000];
@@ -151,7 +165,7 @@ foreach ($attendus as $id => $p) {
 ok('tarifs connus du serveur SANS ligne en base (1 200/1 600/2 000/6 000 F par mois, Starter 10 000 F l’année)', $prixOk, $detail);
 $f = vrt_plans_formules();
 ok('le prix barré de l’année est celui de 12 mois (14 400 F pour Starter)', (int) $f['abo_starter_a']['ancien'] === 14400);
-$db2 = $db; $db2['elearning']['plans'][] = ['id' => 'abo_pro_m', 'nom' => 'PRO', 'prix' => 2500, 'duree' => 'mensuel', 'grille' => '20261112'];
+$db2 = $db; $db2['elearning']['plans'] = array_merge([['id' => 'abo_pro_m', 'nom' => 'PRO', 'prix' => 2500, 'duree' => 'mensuel', 'grille' => '20261112', 'venteApresPacks' => true]], remisesEnVente(['abo_pro_m']));
 ok('un tarif réglé en base par l’administration l’emporte', vrt_prix_catalogue($db2, 'subscription', 'abo_pro_m') === 2500);
 
 $g = vrt_grant_entitlement($db, ['intent' => 'subscription', 'targetId' => 'abo_pro_m', 'montant' => 100, 'ref' => 'F-SOUS', 'accountId' => 'va_filleul']);
@@ -189,13 +203,16 @@ ok('Famille : jamais plus de 4 enfants couverts, en plus du payeur (5 lignes au 
 // Parité de la vitrine : la liste publique montre les formules, retire les anciens plans élève.
 $src = (string) file_get_contents(__DIR__ . '/../api/public_data.php');
 // \R et non \n : le poste de travail extrait en CRLF, la CI en LF.
-if (preg_match('/function vrt_pd_plans_en_vente\(array \$db\): array \{.*?\R\}\R/s', $src, $m)) {
+if (preg_match('/function vrt_pd_plans_en_vente\(array \$db\): array \{.*?\R\}\R/s', $src, $m)
+    && preg_match('/function vrt_pd_promo\(array \$p, array \$db\): array \{.*?\R\}\R/s', $src, $m2)) {
+    eval($m2[0]);
     eval(str_replace('function vrt_pd_plans_en_vente(', 'function __banc_plans_en_vente(', $m[0]));
     $pub = __banc_plans_en_vente(['elearning' => ['plans' => [
         ['id' => 'plan1', 'prix' => 5000], ['id' => 'plan3', 'prix' => 7000], ['id' => 'plan2', 'prix' => 3000, 'enVente' => true],
     ]]]);
     $ids = array_map(function ($p) { return $p['id']; }, $pub);
-    ok('vitrine : les 8 formules sont proposées même absentes de la base', !array_diff(array_keys($attendus), $ids), implode(',', $ids));
+    ok('vitrine : les 10 packs par période sont proposés même absents de la base', !array_diff(array_keys(vrt_plans_packs()), $ids), implode(',', $ids));
+    ok('vitrine : les 8 formules élève au mois/à l’année ne sont plus proposées', !array_intersect(array_keys($attendus), $ids), implode(',', $ids));
     ok('vitrine : l’ancien plan élève (plan1) quitte la vente, le plan enseignant (plan3) reste', !in_array('plan1', $ids, true) && in_array('plan3', $ids, true));
     ok('vitrine : un ancien plan remis en vente à la main (enVente) réapparaît', in_array('plan2', $ids, true));
 } else {
@@ -385,7 +402,15 @@ $pv = vrt_verifier_prix($db, ['intent' => 'subscription', 'targetId' => 'abo_eli
 ok('formule retirée : un paiement au plein tarif est refusé', !$pv['ok']);
 // Un tarif modifié : c'est lui qu'on exige.
 $db['elearning']['plans'][] = ['id' => 'abo_pro_m', 'formule' => true, 'groupe' => 'pro', 'variante' => 'mois',
-                               'nom' => 'PRO', 'prix' => 2500, 'duree' => 'mensuel', 'grille' => '20261112'];   // réglé par « Prix & calculs »
+                               'nom' => 'PRO', 'prix' => 2500, 'duree' => 'mensuel', 'grille' => '20261112', 'venteApresPacks' => true];   // réglé par « Prix & calculs », remis en vente après les packs
+// Et le prix d'un PACK réglé au même endroit, ligne réduite à son prix : exigé, et la durée reste celle du code.
+$db['elearning']['plans'][] = ['id' => 'pack_trim2', 'prix' => 3500];
+ok('pack Trimestre 2 réglé à 3 500 F : exigé tel quel', vrt_prix_catalogue($db, 'subscription', 'pack_trim2') === 3500);
+$gp = vrt_grant_entitlement($db, ['intent' => 'subscription', 'targetId' => 'pack_trim2', 'montant' => 3500, 'ref' => 'F-PACK', 'accountId' => 'va_filleul']);
+$lp = array_values(array_filter($db['elearning']['abonnements'], function ($a) { return ($a['ref'] ?? '') === 'F-PACK'; }))[0] ?? [];
+ok('pack payé : valable jusqu’au 31 juillet, et il ouvre les leçons (étiquettes du code)',
+   !empty($gp['changed']) && (int) ($lp['dateFinTs'] ?? 0) === vrt_fin_annee_scolaire_ms()
+   && in_array('plan1', vrt_effective_plantags($db['visitorAccounts'][1], $db), true), json_encode($gp, JSON_UNESCAPED_UNICODE));
 ok('tarif modifié à 2 500 F : exigé tel quel', vrt_prix_catalogue($db, 'subscription', 'abo_pro_m') === 2500);
 $pv = vrt_verifier_prix($db, ['intent' => 'subscription', 'targetId' => 'abo_pro_m', 'montant' => 2000]);
 ok('tarif modifié : l’ancien prix (2 000 F) ne passe plus', !$pv['ok']);
