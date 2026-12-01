@@ -1,0 +1,12 @@
+r-philo
+r-info
+r-sciences
+r-eps
+r-arts
+r-tm
+r-esf
+r-cultures
+r-ln
+r-ecm
+r-globe
+r-boussole
