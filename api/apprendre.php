@@ -294,6 +294,7 @@ if (!is_array($suite)) {
 
 if ($modeRevision) {
     $suite['parties'] = [];
+    unset($suite['denouement']);   // la fin du cours reste au pack de la période
     $suite['mode'] = 'revision';
 }
 $r = ['ok' => true, 'suite' => $suite];

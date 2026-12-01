@@ -840,10 +840,18 @@ if (!defined('VRT_AUTH_LIB')) {
         if ($base <= 0) return $out;
         $t = $maintenant ?? time();
         $tz = new DateTimeZone('Africa/Douala');
-        $enCours = function ($debut, $fin) use ($t, $tz, $grace): bool {
-            $ok = '/^\d{4}-\d{2}-\d{2}$/';
-            if (is_string($debut) && preg_match($ok, $debut) && (new DateTime($debut . ' 00:00:00', $tz))->getTimestamp() > $t) return false;
-            if (is_string($fin) && preg_match($ok, $fin) && (new DateTime($fin . ' 23:59:59', $tz))->getTimestamp() + $grace < $t) return false;
+        /* Date réelle exigée (checkdate) : « 2026-13-45 », saisi à la main en base,
+           ferait lever DateTime et renverrait une erreur 500 sur la vente et sur la
+           liste publique des plans (relecture du 01/12/2026). Date invalide = promo inactive. */
+        $jour = function ($v, string $h) use ($tz): ?int {
+            if (!is_string($v) || !preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $v, $m) || !checkdate((int) $m[2], (int) $m[3], (int) $m[1])) return null;
+            try { return (new DateTime($v . ' ' . $h, $tz))->getTimestamp(); } catch (\Throwable $e) { return null; }
+        };
+        $enCours = function ($debut, $fin) use ($t, $grace, $jour): bool {
+            if (is_string($debut) && $debut !== '' && $jour($debut, '00:00:00') === null) return false;
+            if (is_string($fin) && $fin !== '' && $jour($fin, '23:59:59') === null) return false;
+            $d = $jour($debut, '00:00:00'); if ($d !== null && $d > $t) return false;
+            $f = $jour($fin, '23:59:59');   if ($f !== null && $f + $grace < $t) return false;
             return true;
         };
         $prop = function (int $prix, string $lib, string $fin) use (&$out, $base) {

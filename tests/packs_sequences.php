@@ -87,6 +87,9 @@ ok('Soldes désactivées : prix plein', vrt_prix_catalogue($dbS2, 'subscription'
 $dbSP = $dbS; $dbSP['elearning']['plans'] = [['id' => 'pack_seq1', 'promoPrix' => 1200]];
 ok('Promo et soldes : la plus basse l’emporte (1 050 < 1 200)', vrt_prix_catalogue($dbSP, 'subscription', 'pack_seq1') === 1050);
 
+$dbBad = ['elearning' => ['plans' => [['id' => 'pack_trim1', 'promoPrix' => 2500, 'promoFin' => '2026-13-45']]], 'tarifs' => ['soldesPacks' => ['actif' => true, 'pct' => 30, 'debut' => '2026-02-30']]];
+ok('Date de promo invalide (2026-13-45, 30 février) : pas d’erreur, promotion ignorée', vrt_prix_catalogue($dbBad, 'subscription', 'pack_trim1') === 3000);
+
 titre('④ Paiement confirmé juste après la fin de la promotion');
 $dbG = ['elearning' => ['plans' => [['id' => 'pack_trim1', 'promoPrix' => 2500, 'promoFin' => jour(-1)]]]];
 $v = vrt_verifier_prix($dbG, ['intent' => 'subscription', 'targetId' => 'pack_trim1', 'montant' => 2500]);
