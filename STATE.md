@@ -1,3 +1,17 @@
+## Apprendre : lot 15 d'anglais de 1re (A, C, D) à verrou — compétences (01/12/2026, branche apprendre-anglais-1re-lot15-v2)
+
+Demande de Jacques : « oui fusionne et continue les autres » (#450 fusionnée). Rangs revérifiés libres (rang + `cle`) sur master 762057a.
+
+- 6 leçons NOUVELLES à verrou, chacune posée en 1re A, 1re C et 1re D, soit 18 JSON hors dépôt :
+  - rang 4 `1re-x-anglais-listening-communal-work` (annonce d'investissement humain, les cinq W) ;
+  - rang 12 `1re-x-anglais-writing-recreational-activities` (composition sur un club, plan en quatre paragraphes) ;
+  - rang 25 `1re-x-anglais-writing-trade-interest` (composition sur un métier : la couture) ;
+  - rang 27 `1re-x-anglais-speaking-tourist-sites` (guider des visiteurs aux chutes de la Lobé) ;
+  - rang 30 `1re-x-anglais-listening-planting-trees` (étapes de plantation, discours rapporté) ;
+  - rang 46 `1re-x-anglais-reading-democracy-tolerance` (conseil des élèves, faits et opinions, compromis).
+- Contrôles : build officiel sur copie (18 à verrou), bancs verrou, gabarits et semaine verts, `build_llms.py --controle`, 15 contrôles GEO ; Chromium 390/1200 px visiteur et abonné sans erreur ; 3D contrôlées.
+- Restent en anglais de 1re : 17, 38, 40, 43, 51, 53, 61, 63 (et les répétitions du programme) ; puis l'anglais de Tle.
+
 ## Apprendre : leçons approfondies de 3e, lot 3 + textes alternatifs des lots 1-2 (24/11/2026, branche apprendre-approfondies-3e-lot3)
 
 Demandes de Jacques : « continue les autres leçons » (leçons approfondies de 3e), puis « synchronise avec les autres agents ».
