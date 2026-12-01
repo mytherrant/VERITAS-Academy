@@ -164,6 +164,7 @@
 #classes button[aria-pressed="true"]{background:none;color:var(--k,#1E499B);border-bottom-color:var(--k,#1E499B);font-weight:700}
 #classes button.sep{margin-left:14px}
 </style>
+<link rel="stylesheet" href="relief3d.css?v=20261202b">
 </head>
 <body class="eleve">
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -189,6 +190,11 @@
   <div class="objectif-z"><div class="objectif" id="objectifJour"></div><div class="kalao-accueil" id="kalaoAccueil"></div></div>
   <!-- 26/11/2026 : ce que la progression prévoit cette semaine, matière par matière (calendrier.js, maSemaine). -->
   <section class="ma-semaine" id="maSemaine" aria-label="Ma semaine" hidden></section>
+  <!-- 02/12/2026 « le calendrier apparaît deux fois, mets tout au même endroit » (Jacques) : le compte à rebours
+       et les échéances vivent ici, sous Ma semaine ; Ma semaine ne répète plus le « J-… avant l'examen ». -->
+  <section class="mon-cal" aria-label="Calendrier scolaire">
+    <div class="carte-a"><h3><svg class="si" width="20" height="20" aria-hidden="true"><use href="/assets/veritas-icons.svg#i-calendar"/></svg>Calendrier scolaire</h3><div id="anCal"></div></div>
+  </section>
   <section class="ma-semaine edt" id="edtRev" aria-label="Mon emploi du temps de révision" hidden></section>
   <div class="blocs" id="blocs"></div>
   <!-- 13/11/2026 « trop touffu » : les matières d'abord, juste sous la classe choisie. -->
@@ -200,7 +206,6 @@
     <div class="sec-t"><h2 id="anneeT">Mon année</h2><span class="lu">Calendrier officiel 2026-2027</span></div>
     <div class="annee-g">
       <div>
-        <div class="carte-a"><h3><svg class="si" width="20" height="20" aria-hidden="true"><use href="/assets/veritas-icons.svg#i-calendar"/></svg>Calendrier scolaire</h3><div id="anCal"></div></div>
         <!-- 11/11/2026 : la classe virtuelle vit sous le calendrier ; à droite,
              les actualités seules. Avant, la carte du calendrier était étirée
              à la hauteur des deux cartes de droite : ~740 px de vide. -->
@@ -241,12 +246,12 @@
 <script src="/api/apprendre_config.php"></script>
 <script src="scenes.js?v=20261112a"></script>
 <script src="progressions.js?v=20261110g"></script>
-<script src="lecons.js?v=20261201a"></script>
+<script src="lecons.js?v=20261202g"></script>
 <script src="ressources.js?v=20261119a"></script>
 <script src="charge.js?v=e414971d"></script>
-<script src="commun.js?v=20261120a"></script>
-<script src="jeu.js?v=20261110g"></script>
-<script src="calendrier.js?v=s20261126d"></script>
+<script src="commun.js?v=20261202a"></script>
+<script src="jeu.js?v=20261201e"></script>
+<script src="calendrier.js?v=s20261202b"></script>
 <script>
 (function(){
   "use strict";

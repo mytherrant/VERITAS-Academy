@@ -144,7 +144,49 @@
     var r = document.documentElement.style;
     r.setProperty("--mt", m.t[0]); r.setProperty("--mt-pale", m.t[1]);
   }
-  function ico(id, taille) { taille = taille || 26; return '<svg width="' + taille + '" height="' + taille + '" aria-hidden="true"><use href="' + ICO + '#' + id + '"/></svg>'; }
+  /* ════════ ICÔNES ILLUSTRÉES (01/12/2026) ════════
+     Illustrations réalistes des maquettes de Jacques, auto-hébergées dans /assets/3d/
+     (WebP ≤ 128 px, ~4 Ko chacune) : aucune dépendance à un CDN. */
+  var D3 = "/assets/3d/";
+  /* 01/12/2026 — « pas d'emojis, redessine tout proprement » (Jacques) :
+     les icônes sont des rendus 3D calculés par tools/icones3d (même caméra, même
+     lumière studio, même ombre pour toutes), plus cinq illustrations tirées des
+     maquettes de Jacques (Français, Maths, Histoire, livre ouvert, mascotte) et le
+     globe calculé d'après les images NASA. WebP 128 px, ~4 Ko chacun. */
+  var M3D = { /* sprite des matières → illustration */
+    "m-francais": "r-francais", "m-anglais": "r-anglais", "m-maths": "r-maths", "m-pct": "r-physique", "m-pct-violet": "r-physique",
+    "m-pct-orange": "r-chimie", "m-svt": "r-svt", "m-histoire": "r-histoire", "m-geo": "r-globe", "m-ecm": "r-ecm", "m-philo": "r-parchemin",
+    "m-info": "r-info", "m-langues-bleu": "r-allemand", "m-langues-orange": "r-espagnol", "m-langues-vert": "r-italien",
+    "m-langues": "r-chinois", "m-langues-teal": "r-arabe", "m-lcn": "r-tambour", "m-lcn-violet": "r-tambour",
+    "m-antique": "r-antique", "m-antique-teal": "r-antique", "m-eps": "r-ballon", "m-arts": "r-palette", "m-tm": "r-outils",
+    "m-esf": "r-marmite", "m-orient": "r-boussole", "p-eleve": "r-profil", "p-parent": "r-maison", "p-enseignant": "r-ecole"
+  };
+  var I3D = { /* sprite du site (si) → illustration */
+    "i-megaphone": "r-megaphone", "i-calendar": "r-calendrier", "i-clipboard-check": "r-presse-papier", "i-pen": "r-crayon",
+    "i-award": "r-trophee", "i-badge": "r-trophee", "i-message": "r-bulle", "i-clock": "r-horloge", "i-book-open": "r-livre-ouvert",
+    "i-book": "r-livre", "i-target": "r-cible", "i-globe": "r-globe", "i-map": "r-globe", "i-flask": "r-chimie", "i-feather": "r-stylo",
+    "i-calculator": "r-calculatrice", "i-compass": "r-boussole", "i-home": "r-maison", "i-annales": "r-copies", "i-gauge": "r-progres",
+    "i-key": "r-couronne", "i-lock": "r-cadenas", "i-lightbulb": "r-ampoule", "i-star": "r-etoile", "i-school": "r-ecole",
+    "i-graduation": "r-diplome", "i-users": "r-groupe", "i-search": "r-loupe", "i-play": "r-lecture", "i-gamepad": "r-manette", "i-file-text": "r-livre", "i-puzzle": "r-manette"
+  };
+  var P3D = { /* pictogrammes décoratifs (pic) → illustration ; les pictos d'action restent au trait */
+    flamme: "r-flamme", cadeau: "r-cadeau", livre: "r-livres", plume: "r-stylo", cible: "r-cible", boussole: "r-boussole",
+    horloge: "r-horloge", manette: "r-manette", chrono: "r-sablier", fiole: "r-chimie", calcul: "r-calculatrice", aide: "r-question"
+  };
+  function img3d(f, taille, cls, extra) {
+    return '<img class="i3d' + (cls ? " " + cls : "") + '" src="' + D3 + f + '.webp" width="' + taille + '" height="' + taille + '" alt="" aria-hidden="true" decoding="async" draggable="false"' + (extra || "") + '>';
+  }
+  function ico(id, taille) { taille = taille || 26; if (M3D[id]) return img3d(M3D[id], taille, "i3d-m"); return '<svg width="' + taille + '" height="' + taille + '" aria-hidden="true"><use href="' + ICO + '#' + id + '"/></svg>'; }
+  /* Remplace, dans un fragment déjà dans la page, les <svg><use href="…#id"> statiques par leur icône 3D. */
+  function en3d(racine) {
+    ((racine && racine.querySelectorAll) ? racine : document).querySelectorAll("svg > use").forEach(function (u) {
+      var h = u.getAttribute("href") || u.getAttribute("xlink:href") || "", id = h.split("#")[1], f = M3D[id] || I3D[id], s = u.parentNode;
+      if (!f || !s.parentNode || u.id || s.closest(".no3d")) return;
+      var t = parseInt(s.getAttribute("width"), 10) || Math.round(s.getBoundingClientRect().width) || 24;
+      var w = document.createElement("span"); w.innerHTML = img3d(f, t, s.getAttribute("class") || "");
+      s.parentNode.replaceChild(w.firstChild, s);
+    });
+  }
   /* Pictogrammes d'interface (pas d'émoji) : SVG au trait, couleur = currentColor. */
   var PIC = {
     fiole: '<path d="M9 3h6M10 3v6.2L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9.2V3"/><path d="M7.5 15h9"/>',
@@ -176,12 +218,12 @@
     etoile: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
     livre: '<path d="M3 5.5c2.7-.9 5.6-.6 8.2 1v13c-2.6-1.6-5.5-1.9-8.2-1zM21 5.5c-2.7-.9-5.6-.6-8.2 1v13c2.6-1.6 5.5-1.9 8.2-1z"/>'
   };
-  function pic(nom, taille, extra) { return '<svg class="pic" width="' + (taille || 16) + '" height="' + (taille || 16) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || "") + '>' + (PIC[nom] || "") + '</svg>'; }
+  function pic(nom, taille, extra) { if (P3D[nom]) return img3d(P3D[nom], taille || 16, "pic"); return '<svg class="pic" width="' + (taille || 16) + '" height="' + (taille || 16) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || "") + '>' + (PIC[nom] || "") + '</svg>'; }
   function etoiles(n) { var s = ""; for (var i = 0; i < 3; i++) s += pic("etoile", 30, ' style="color:' + (i < n ? "#D9A21B" : "#DCE1EA") + ';fill:' + (i < n ? "#FFC93C" : "#EEF1F6") + '"'); return '<span class="etoiles" role="img" aria-label="' + n + ' étoile' + (n > 1 ? "s" : "") + ' sur 3">' + s + '</span>'; }
 
   /* Les langues partagent une icône : une étiquette les distingue (DE, ES, IT, 中, ع, LN, CU). */
   var ETIQ = { latin: "LA", grec: "GR", sciences: "SC", allemand: "DE", espagnol: "ES", italien: "IT", chinois: "中", arabe: "ع", ln: "LN", cultures: "CU" };
-  function icoM(m, taille) { return ico(m.ico, taille) + (ETIQ[m.id] ? '<span class="etiq" aria-hidden="true">' + ETIQ[m.id] + '</span>' : ''); }
+  function icoM(m, taille) { return ico(m.ico, taille) + (ETIQ[m.id] && !(M3D[m.ico] && /^m-langues/.test(m.ico)) ? '<span class="etiq" aria-hidden="true">' + ETIQ[m.id] + '</span>' : ''); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function slug(s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 
@@ -502,7 +544,7 @@
   var GROUPES = [["entrainer", "M'entraîner", "i-target", "Annales, épreuves, labos, compositions, jeux"], ["apprendre", "Comprendre et apprendre", "i-book-open", "Cours, œuvres, méthodes, corrigés"],
                  ["suivi", "Où j'en suis", "i-gauge", "Notes, coefficients, orientation"], ["aide", "Besoin d'aide", "i-message", "Questions, repères, calendrier"]];
   var FAMILLES = [
-    ["epreuve", "Annales et épreuves", "i-pen", "Les anciens sujets de l'examen, corrigés, puis des sujets complets pour t'entraîner.", "entrainer"],
+    ["epreuve", "Annales et épreuves", "i-annales", "Les anciens sujets de l'examen, corrigés, puis des sujets complets pour t'entraîner.", "entrainer"],
     ["notes", "Notes et orientation", "i-calculator", "Où tu en es, ce qui compte vraiment, la série qui t'attend.", "suivi"],
     ["methode", "Méthodes et examens", "i-feather", "Les méthodes attendues le jour de l'épreuve.", "apprendre"],
     ["cours", "Fiches de cours", "i-book-open", "Des cours complets sur une page, en complément des leçons.", "apprendre"],
@@ -604,7 +646,7 @@
   }
   function leconsExiste(c, m) { var p = (W.VRT_PROG || {})[c] || {}; return PAR_ID[m] && PAR_ID[m].minesec.some(function (s) { return p[s]; }); }
   /* icônes du site : même sprite et même trait que la vitrine et les pages publiques */
-  function si(nom, taille) { taille = taille || 20; return '<svg class="si" width="' + taille + '" height="' + taille + '" aria-hidden="true" focusable="false"><use href="/assets/veritas-icons.svg#' + nom + '"/></svg>'; }
+  function si(nom, taille) { taille = taille || 20; if (I3D[nom]) return img3d(I3D[nom], taille, "si"); return '<svg class="si" width="' + taille + '" height="' + taille + '" aria-hidden="true" focusable="false"><use href="/assets/veritas-icons.svg#' + nom + '"/></svg>'; }
   /* « -Mouvement… - Mouvement… », « n Langue… », « 39 : Langue… », « 0rthographe », « Titres des leçons » :
      scories de la fiche source. Les rangs ne changent pas ; une ligne d'en-tête renvoie "" et n'est pas affichée. */
   function titreL(t) {
@@ -630,10 +672,13 @@
     ORDRE_GOUT.forEach(function (f) { if (o.length >= n) return; var ok = function (i) { var it = R0.items[i]; return it && !it.ab && it.t === f && !vu[i]; }, id = ids.find(function (i) { return ok(i) && R0.items[i].an; }) || ids.find(ok); if (id) { vu[id] = 1; o.push(id); } });
     return o;
   }
-  function carteRes(id) {
+  /* mid (facultatif) : la matière du groupe ; l'icône 3D de la matière remplace alors celle de la famille,
+     pour qu'une liste d'annales ne soit pas un mur de crayons identiques (01/12/2026). */
+  function carteRes(id, mid) {
     var it = RES().items[id]; if (!it) return "";
-    var f = LIB_F[it.t] || LIB_F.aide;
-    return '<a class="res-c" href="' + esc(it.u) + '" style="' + f[5] + '"><span class="res-p">' + si(f[2], 22) + '</span><span class="res-x"><strong>' + esc(net(it.ti)) + '</strong>' + (it.d ? '<small>' + esc(net(it.d)) + '</small>' : '') + marque(it) + '</span></a>';
+    var f = LIB_F[it.t] || LIB_F.aide, m = typeof mid === "string" ? PAR_ID[mid] : null;
+    var ic = m && M3D[m.ico] ? img3d(M3D[m.ico], 22, "si") : si(f[2], 22);
+    return '<a class="res-c' + (typeof mid === "string" ? ' res-cm' : '') + '" href="' + esc(it.u) + '" style="' + f[5] + '"><span class="res-p">' + ic + '</span><span class="res-x"><strong>' + esc(net(it.ti)) + '</strong>' + (it.d ? '<small>' + esc(net(it.d)) + '</small>' : '') + marque(it) + '</span></a>';
   }
   function pastilles(ids) {
     return ids.length ? '<div class="res-pa">' + ids.map(function (id) {
@@ -727,7 +772,24 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", habiller); else habiller();
   }
 
+  /* Icônes 3D partout : la page statique une fois, puis SEULEMENT les nœuds que les autres
+     scripts ajoutent (jamais de re-balayage complet : la page reste fluide). */
+  (function () {
+    if (typeof document === "undefined") return;   /* chargé hors navigateur (bancs, générateurs) */
+    var file = [], att = false;
+    function passe() { att = false; var l = file; file = []; for (var i = 0; i < l.length; i++) { try { if (l[i].isConnected) en3d(l[i]); } catch (e) { } } }
+    function ajoute(n) { file.push(n); if (!att) { att = true; (W.requestAnimationFrame || setTimeout)(passe); } }
+    function obs() {
+      ajoute(document);
+      if (!W.MutationObserver || !document.body) return;
+      new MutationObserver(function (ms) {
+        for (var i = 0; i < ms.length; i++) { var a = ms[i].addedNodes; for (var j = 0; j < a.length; j++) { var n = a[j]; if (n.nodeType === 1 && (n.tagName === "svg" || n.querySelector && n.querySelector("svg > use"))) ajoute(n.tagName === "svg" ? n.parentNode : n); } }
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+    if (document.body) obs(); else document.addEventListener("DOMContentLoaded", obs);
+  })();
+
   W.VRT.app = { cfg: CFG, FORMULES: FORMULES, HUMAIN: HUMAIN, WA: WA_VERITAS, cahierDefaut: cahierDefaut, replier: replier, titreL: titreL, si: si, net: net, ton: ton, GROUPES: GROUPES, chargerCatalogue: chargerCatalogue, FAMILLES: FAMILLES, famDe: famDe, resLecon: resLecon, resDeMatiere: resDeMatiere, resClasse: resClasse, gratuitDabord: gratuitDabord, selectionGratuite: selectionGratuite, leconsDeRes: leconsDeRes, carteRes: carteRes, pastilles: pastilles, MATIERES: MATIERES, PAR_ID: PAR_ID, CLASSES: CLASSES, lire: lire, ecrire: ecrire, noterJour: noterJour, serie: serie,
-    marquerLu: marquerLu, noterQuiz: noterQuiz, teinter: teinter, ico: ico, icoM: icoM, pic: pic, etoiles: etoiles, esc: esc, slug: slug, rail: rail, chiffreSerie: chiffreSerie, scenesPour: scenesPour, jour: jour,
+    marquerLu: marquerLu, noterQuiz: noterQuiz, teinter: teinter, ico: ico, en3d: en3d, img3d: img3d, icoM: icoM, pic: pic, etoiles: etoiles, esc: esc, slug: slug, rail: rail, chiffreSerie: chiffreSerie, scenesPour: scenesPour, jour: jour,
     exporterImage: exporterImage, offre: offre, cahierPour: cahierPour, melanger: melanger, boutonsImage: boutonsImage, filigraneCanvas: filigraneCanvas };
 })(window);

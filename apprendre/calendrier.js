@@ -464,7 +464,7 @@
     if (nbSem) puces.push('<span class="ms-p"><b>' + nbSem + '</b> leçon' + (nbSem > 1 ? 's' : '') + (s.etat === "vac" ? ' à la reprise' : s.etat === "avant" ? ' pour commencer' : ' cette semaine') + '</span>');
     if (nbLues) puces.push('<span class="ms-p ok"><b>' + nbLues + '</b> déjà lue' + (nbLues > 1 ? 's' : '') + '</span>');
     if (nbRetard) puces.push('<span class="ms-p re"><b>' + nbRetard + '</b> leçon' + (nbRetard > 1 ? 's' : '') + ' à rattraper</span>');
-    if (ex) { var S = SESSION[ex.nom], j = jours(d(S.ecrit[0], "07:30") - now); if (j > 0) puces.push('<span class="ms-p ex">J-' + j + ' avant le ' + esc(ex.nom) + '</span>'); }
+    /* 02/12/2026 : le « J-… avant l'examen » vit dans le compte à rebours du calendrier, juste en dessous (plus de doublon). */
 
     var graine = c + (s.w ? s.w.de.toISOString().slice(0, 10) : "");
     var astuce = tirage(ASTUCES, graine), motive = tirage(MOTIVE[s.etat] || MOTIVE.cours, graine + "m");
@@ -582,13 +582,17 @@
     var tot = T.length, nf = T.filter(function (x) { return fait[cleSem + "|" + x.cle]; }).length;
     var cols = P.jours.map(function (j, i) {
       var r = R.jours[i], dt = new Date(lundi.getTime() + i * JOUR);
-      var tete = '<div class="edt-h"><b>' + JOURS[i] + ' ' + new Date(dt.getTime() + 3600000).getUTCDate() + '</b><small>' + (r && r.min ? r.h.replace(":", " h ") + ' · ' + dureeL(r.min) : 'repos') + '</small></div>';
-      var corps = j.t.length ? j.t.map(function (x) {
+      /* 01/12/2026 : le jour s'affiche en grand chiffre coloré à gauche, les séances numérotées à droite,
+         chacune portée par l'icône 3D de sa matière (une coche 3D quand elle est faite). */
+      var num = new Date(dt.getTime() + 3600000).getUTCDate();
+      var tete = '<div class="edt-h"><b>' + JOURS[i] + ' ' + num + '</b><small>' + (r && r.min ? r.h.replace(":", " h ") + ' · ' + dureeL(r.min) : 'repos') + '</small></div>';
+      var corps = j.t.length ? j.t.map(function (x, n) {
         var k = cleSem + "|" + x.cle, ok = !!fait[k];
         return '<label class="edt-t' + (ok ? ' fait' : '') + '" style="--c:' + x.m.t[0] + ';--cp:' + x.m.t[1] + '"><input type="checkbox" data-edt="' + esc(k) + '"' + (ok ? ' checked' : '') + '>' +
-          '<span><small>' + A.icoM(x.m, 15) + esc(x.m.nom) + ' · ' + x.min + ' min</small><a href="' + x.h + '">' + esc(x.t) + '</a></span></label>';
+          '<span class="edt-i" aria-hidden="true">' + (ok && A.img3d ? A.img3d("r-coche", 30) : A.icoM(x.m, 30)) + '</span>' +
+          '<span><small>' + (n + 1) + '. ' + esc(x.m.nom) + ' · ' + x.min + ' min</small><a href="' + x.h + '">' + esc(x.t) + '</a></span></label>';
       }).join("") : '<p class="edt-v">' + (r && r.min ? 'Créneau libre : refais un quiz au choix.' : 'Repos. Profites-en.') + '</p>';
-      return '<div class="edt-j' + (i === auj && s.etat !== "vac" && s.etat !== "avant" ? ' auj' : '') + (r && r.min ? '' : ' off') + '">' + tete + corps + '</div>';
+      return '<div class="edt-j' + (i === auj && s.etat !== "vac" && s.etat !== "avant" ? ' auj' : '') + (r && r.min ? '' : ' off') + '" style="--jc:' + ["#0C2A6A", "#B03A6E", "#0E7C86", "#A84200", "#5B4FA8", "#007E11", "#9A6F00"][i] + '"><span class="edt-num" aria-hidden="true">' + num + '</span><div class="edt-c">' + tete + corps + '</div></div>';
     }).join("");
 
     var M = mesMatieres(c), TOUTES = A.MATIERES.filter(function (m) { return plan(c, m.id).some(function (x) { return x.length; }); });
