@@ -375,7 +375,8 @@
   try {
     fetch("/api/public_data.php", { credentials: "omit" }).then(function (r) { return r.json(); }).then(function (j) {
       var pl = (j && j.elearning_plans) || [], t = {};   // même source que la vitrine (assets/vitrine.js, poserFormules)
-      pl.forEach(function (p) { if (p && p.id && +p.prix > 0 && p.actif !== false) t[p.id] = +p.prix; });
+      /* Prix EXIGÉ aujourd'hui : la promotion ou les soldes en cours (p.promo, publié par le serveur). */
+      pl.forEach(function (p) { if (p && p.id && +p.prix > 0 && p.actif !== false) t[p.id] = +((p.promo && p.promo.prix) || p.prix); });
       if (Object.keys(t).length) { TARIFS = t; poserTarifs(); }
     }).catch(function () {});
   } catch (e) { }
@@ -392,16 +393,27 @@
   /* 14/11/2026 « panneaux bien structurés et différenciés » : chaque formule dit ce qu'elle AJOUTE
      à la précédente (base), une ligne-clé la résume (version compacte), plus de contradiction
      avantage / manque (Starter annonçait les labos premium des deux côtés). */
+  /* PACKS PAR PÉRIODE (01/12/2026) : les formules élève au mois sont retirées de la
+     vente ; on achète la séquence, le trimestre ou le pack spécial examen (valables
+     jusqu'au 31 juillet). Prix : ceux du serveur (data-vrt-prix), repli ci-dessous. */
+  var SEQ_2026 = [[1, "2026-09-07", "2026-10-16"], [2, "2026-10-19", "2026-11-27"], [3, "2026-11-30", "2027-01-22"],
+                  [4, "2027-01-25", "2027-03-05"], [5, "2027-03-08", "2027-04-30"], [6, "2027-05-03", "2027-06-11"]];
+  function sequenceEnCours() {
+    var auj = new Date(Date.now() + 3600000).toISOString().slice(0, 10), der = 0;
+    for (var i = 0; i < SEQ_2026.length; i++) {
+      if (auj >= SEQ_2026[i][1] && auj <= SEQ_2026[i][2]) return SEQ_2026[i][0];
+      if (auj > SEQ_2026[i][2]) der = SEQ_2026[i][0];
+    }
+    return der ? Math.min(6, der + 1) : 1;
+  }
+  var SEQ_N = sequenceEnCours(), TRI_N = Math.ceil(SEQ_N / 2), NT = TRI_N === 1 ? "1ᵉʳ" : TRI_N + "ᵉ";
   var FORMULES = [
-    { g: "starter", nom: "Starter", pour: "Pour suivre l'année", mois: "1 200", an: "10 000", cle: "Les leçons, épreuves et annales de ta classe",
-      av: ["Toutes les leçons de ta classe, en entier", "Épreuves, annales et examens blancs corrigés", "Tuteur : 5 questions par jour", "10 fiches PDF par semaine", "Labos premium : 2 à l'essai par semaine"],
-      non: ["Bulletins blancs notés", "Classes virtuelles en direct"] },
-    { g: "pro", nom: "Pro", pour: "Pour l'année d'examen", mois: "1 600", an: "13 500", base: "Tout Starter, plus :", cle: "Starter + tous les labos et des copies notées sur 20",
-      av: ["Tous les labos premium, sans limite", "Bulletins blancs : copies notées sur 20", "Tuteur : 30 questions par jour", "20 fiches PDF par semaine"],
-      non: ["Classes virtuelles en direct"] },
-    { g: "elite", nom: "Élite", pour: "Pour viser la mention", mois: "2 000", an: "16 500", base: "Tout Pro, plus :", cle: "Pro + 2 classes et les classes virtuelles en direct",
-      av: ["2 classes : la tienne et celle d'avant", "Classes virtuelles en direct", "Entretien d'orientation sur rendez-vous", "Tuteur : 100 questions par jour", "40 fiches PDF par semaine"],
-      non: [] }
+    { g: "examen", id: "pack_examen", pack: true, nom: "Pack spécial examen", pour: "Pour l'année d'examen", prix: "5 000", cle: "Les révisions de toute l'année",
+      av: ["Révisions de toute l'année : fiches, exercices et quiz de chaque leçon", "Épreuves traitées et annales corrigées", "Les examens blancs des trois trimestres", "Bulletins blancs : copies notées sur 20", "Tuteur : 30 questions par jour"], non: [] },
+    { g: "trim", id: "pack_trim" + TRI_N, pack: true, nom: "Pack " + NT + " trimestre", pour: "Le trimestre en cours", prix: "3 000", cle: "Les séquences " + (2 * TRI_N - 1) + " et " + (2 * TRI_N),
+      av: ["Toutes les leçons des séquences " + (2 * TRI_N - 1) + " et " + (2 * TRI_N) + " de ta classe", "Exercices, quiz et fiches de révision", "3 examens blancs du trimestre", "Tuteur : 5 questions par jour"], non: [] },
+    { g: "seq", id: "pack_seq" + SEQ_N, pack: true, nom: "Pack séquence " + SEQ_N, pour: "La séquence en cours", prix: "1 500", cle: "Les leçons de la séquence " + SEQ_N,
+      av: ["Toutes les leçons de la séquence " + SEQ_N + " de ta classe", "Exercices, quiz et fiches de révision", "Tuteur : 5 questions par jour"], non: [] }
   ];
   /* Formules : nom, public, prix de repli, avantages, masquage — réglés dans l'admin. */
   (function reglerFormules() {
@@ -436,7 +448,18 @@
     if (!c || CL_PAYANTES.indexOf(c) >= 0) return f.av;
     return f.av.map(function (x) { return /^Toutes les leçons de ta classe/.test(x) ? "Les leçons de ta classe sont déjà libres : l'abonnement ouvre le reste" : x; });
   }
+  function cartePack(f, conseillee, c, mini) {
+    var lien = '<a class="fo-btn" href="/app.html#abonnement?plan=' + f.id + '">Choisir ' + esc(f.nom) + '</a>';
+    var liste = '<ul class="fo-av">' + avantages(f, c).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul>';
+    if (mini) return '<div class="fo fo-mini fo-' + f.g + '"><p class="fo-nom">' + esc(f.nom) + ' <span class="fo-pm"><b data-vrt-prix="' + f.id + '">' + prixConnu(f.id, f.prix) + '</b> F</span></p>' +
+      '<p class="fo-cle">' + esc(f.pour) + '</p>' + liste + lien + '</div>';
+    return '<div class="fo' + (conseillee ? " fo-c" : "") + '">' + (conseillee ? '<span class="fo-badge">Conseillé pour toi</span>' : "") +
+      '<p class="fo-nom">' + esc(f.nom) + '</p><p class="fo-pour">' + esc(f.pour) + '</p>' +
+      '<p class="fo-prix"><b data-vrt-prix="' + f.id + '">' + prixConnu(f.id, f.prix) + '</b> F</p>' +
+      '<p class="fo-an">valable jusqu\u2019au 31 juillet</p>' + liste + lien + '</div>';
+  }
   function carteFormule(f, conseillee, c, mini) {
+    if (f.pack) return cartePack(f, conseillee, c, mini);
     var idM = "abo_" + f.g + "_m", idA = "abo_" + f.g + "_a";
     if (mini) return '<div class="fo fo-mini fo-' + f.g + '"><p class="fo-nom">' + esc(f.nom) + ' <span class="fo-pm"><b data-vrt-prix="' + idM + '">' + prixConnu(idM, f.mois) + '</b> F / mois</span></p>' +
       '<p class="fo-cle">' + esc(f.pour) + '</p>' + (f.base ? '<p class="fo-base">' + esc(f.base) + '</p>' : '') +
@@ -506,27 +529,27 @@
     if (oc.actif === false) return "";
     var cah = cahierPour(c, m), ex = examen(c), tt = obj(oc.titres);
     var titre = txt(tt[ctx]) || { lecon: "Pour aller plus loin", quiz: "Continue sur ta lancée", matiere: "En attendant les prochaines leçons", accueil: "Aller plus loin avec VÉRITAS" }[ctx] || "Pour aller plus loin";
-    var conseil = ex ? (txt(oc.conseilExamen) || "pro") : (txt(oc.conseilAutre) || "starter"), ens = obj(oc.enseignant);
+    var conseil = ex ? "examen" : "trim", ens = obj(oc.enseignant);
     /* Accueil : la vitrine complète. Leçon, matière, quiz : la formule conseillée en entier, les deux
        autres résumées en une ligne, le professeur en un lien (le mur d'une leçon passait 2 800 px). */
     var compact = ctx !== "accueil", fc = FORMULES.filter(function (f) { return f.g === conseil; })[0] || FORMULES[0];
     if (compact) return '<aside class="offre offre-' + ctx + ' offre-compacte" aria-label="' + esc(titre) + '"><p class="offre-t">' + esc(titre) + '</p>' +
-      '<h2 class="offre-h">' + esc(txt(oc.titre) || "Choisis ta formule") + '</h2>' +
+      '<h2 class="offre-h">' + esc(txt(oc.titre) || "Choisis ton pack") + '</h2>' +
       carteFormule(fc, true, c) +
       '<div class="offre-autres">' + FORMULES.filter(function (f) { return f !== fc; }).map(function (f) { return carteFormule(f, false, c, true); }).join("") + '</div>' +
       /* 20/11/2026 « ici c'est touffu : mets juste les infos avec lien coloré en bas pour y accéder ;
          pour les livrets, fais défiler les couvertures » : plus d'encadrés, une info = une ligne + un lien coloré. */
       '<div class="offre-infos">' +
-      infoLien("", "Paiement Orange Money ou MTN MoMo, sans engagement. L'année payée en une fois revient à un peu plus de huit mois. Formule Famille : jusqu'à 4 enfants.", "/app.html#abonnement?plan=abo_famille_m", "Voir la formule Famille", "oi-pay") +
+      infoLien("", "Paiement Orange Money ou MTN MoMo. Chaque pack ouvre sa période dans ta classe et reste valable jusqu'au 31 juillet.", "/app.html#tarifs", "Voir tous les packs", "oi-pay") +
       (oc.humainActif === false ? "" : infoLien("Besoin d'un professeur à côté de toi ?", HUMAIN.tarif + " Suivi en ligne ou répétitions à domicile.", "https://wa.me/" + WA_VERITAS + "?text=" + encodeURIComponent("Bonjour VÉRITAS, je souhaite un devis pour un accompagnement" + (c ? " en " + c : "") + " : suivi particulier en ligne / répétitions à domicile. Ville et quartier : "), "Demander un devis", "oi-prof")) +
       (oc.cahiers === false ? "" : blocLivrets(c, cah)) +
       '</div></aside>';
     return '<aside class="offre offre-' + ctx + '" aria-label="' + esc(titre) + '"><p class="offre-t">' + esc(titre) + '</p>' +
-      '<h2 class="offre-h">' + esc(txt(oc.titre) || "Choisis ta formule") + '</h2>' +
+      '<h2 class="offre-h">' + esc(txt(oc.titre) || "Choisis ton pack") + '</h2>' +
       '<div class="offre-grille"><div class="offre-plans">' +
       FORMULES.map(function (f) { return carteFormule(f, f.g === conseil, c); }).join("") +
       '</div>' + (oc.humainActif === false ? "" : carteHumain(c, m)) + '</div>' +
-      (txt(oc.note) ? '<p class="offre-n">' + gras(txt(oc.note)) + '</p>' : '<p class="offre-n">Payer l\'année en une fois revient à un peu plus de huit mois (Starter : 10 000 F au lieu de 14 400 F). Plusieurs enfants ? La <a href="/app.html#abonnement?plan=abo_famille_m">formule Famille</a> couvre jusqu\'à 4 enfants au niveau Élite pour <span data-vrt-prix="abo_famille_m">' + prixConnu("abo_famille_m", "6 000") + '</span> F par mois. Paiement Orange Money ou MTN MoMo, sans engagement.</p>') +
+      (txt(oc.note) ? '<p class="offre-n">' + gras(txt(oc.note)) + '</p>' : '<p class="offre-n">On paie la période qu\'on étudie : une séquence, un trimestre (deux séquences) ou le pack spécial examen pour réviser toute l\'année. <a href="/app.html#tarifs">Voir les six séquences et les trois trimestres</a>. Paiement Orange Money ou MTN MoMo.</p>') +
       (cah ? lienOffre(cah.h, cah.t, cah.d, PICTO_LIVRE, "ol-cahier") : "") +
       (ens.actif === false ? "" : lienOffre(txt(ens.h) || "/app.html#tarifs", txt(ens.t) || "Enseignant ? Les formules multi-classes", txt(ens.d) || "3 classes, 6 classes ou toutes, dès 2 500 F par mois : leçons à projeter, fiches à distribuer, épreuves corrigées.", PICTO_CLE, "ol-ens")) +
       '</aside>';

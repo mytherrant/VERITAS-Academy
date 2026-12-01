@@ -185,7 +185,7 @@ function document(srcHtml, item) {
     '\\matiere{' + latex(item.matiere) + '}',
     /^[AEÉÈIOUHaeéèiouh]/.test(item.matiere) ? "\\prefixe{D'}" : '',
     ['anglais', 'espagnol', 'allemand'].includes(item.m) ? '\\langueetrangere' : '',
-    '\\epreuve{' + latex(spans[0] || (meta.seq === 'blanc' ? 'Examen blanc' : 'Évaluation n° ' + meta.seq)) + '}',
+    '\\epreuve{' + latex(spans[0] || (meta.seq === 'blanc' ? 'Examen blanc' : /^t[1-3]-[1-3]$/.test(String(meta.seq)) ? 'Examen blanc n° ' + String(meta.seq)[3] + ' du ' + ['', '1er', '2e', '3e'][+String(meta.seq)[1]] + ' trimestre' : 'Évaluation n° ' + meta.seq)) + '}',
     '\\duree{' + latex(String(meta.duree || '')) + '}',
     coef ? '\\coefficient{' + latex(coef) + '}' : '',
     '\\begin{document}',
@@ -208,7 +208,7 @@ const gabarit = Math.max(...['veritas-epreuve.cls', 'compiler.cjs', 'sequentiell
 let faits = 0, sautes = 0, echecs = 0;
 for (const item of liste) {
   if (ids.length && !ids.includes(item.id)) continue;
-  const f = path.join(src, CLASSES[item.classe] || item.classe, item.m + '-' + (item.seq === 'blanc' ? 'blanc' : 's' + item.seq) + '.html');
+  const f = path.join(src, CLASSES[item.classe] || item.classe, item.m + '-' + (item.seq === 'blanc' || /^t[1-3]-[1-3]$/.test(String(item.seq)) ? item.seq : 's' + item.seq) + '.html');
   if (!fs.existsSync(f)) { console.error('✗ ' + item.id + ' : source absente (' + f + ')'); echecs++; continue; }
   const pdfs = ['enonce', 'corrige'].map(k => path.join(SORTIE, item.id + '-' + k + '.pdf'));
   const recent = pdfs.every(p => fs.existsSync(p) && fs.statSync(p).mtimeMs > Math.max(gabarit, fs.statSync(f).mtimeMs));
