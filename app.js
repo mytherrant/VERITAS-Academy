@@ -1537,6 +1537,11 @@ function _migrateDB(){
        visiteurs ; les inscrire ici les rend visibles et modifiables dans
        l'administration — un prix changé ici, synchronisé, l'emporte sur le
        serveur. Le drapeau empêche une formule supprimée de ressusciter. */
+    /* 5. Packs par période (01/12/2026) — un pack absent est (re)mis : on ne
+       supprime pas un pack, on le retire de la vente (« Prix & calculs »). */
+    if(typeof _packsDefaut === 'function'){
+      _packsDefaut().forEach(function(f){ if(!_aDejaPlan(f.id)) _pl.push(f); });
+    }
     if(!DB._formulesV2){
       _formulesDefaut().forEach(function(f){ if(!_aDejaPlan(f.id)) _pl.push(f); });
       DB._formulesV2 = 1;
@@ -11251,6 +11256,7 @@ function filterElContents(){
    1 000 F l'année. */
 function _planUnite(plan){
   var d = String((plan && plan.duree) || '').toLowerCase();
+  if(d === 'fin_annee_scolaire') return 'jusqu’au 31 juillet';
   if(d.indexOf('mois') >= 0 || d.indexOf('mensuel') >= 0) return 'par mois';
   if(d.indexOf('annuel') >= 0 || d === 'an' || d.indexOf('année') >= 0 || d.indexOf('annee') >= 0) return (d.indexOf('scolaire') >= 0 ? 'l’année scolaire' : 'par an');
   return d ? d : '';
@@ -11272,6 +11278,11 @@ function _ouvrirAbonnementAncre(pid){
   (function tenter(){
     var plans = (DB.elearning && DB.elearning.plans) || [];
     var plan = plans.find(function(p){ return p && p.id === pid; });
+    /* Pack absent de la liste reçue (serveur plus ancien) : le catalogue du code, en vente. */
+    if(!plan && /^pack_/.test(pid) && typeof _packsPlans === 'function'){
+      plan = _packsPlans().find(function(p){ return p.id === pid; }) || null;
+      if(plan){ if(!DB.elearning) DB.elearning = {plans:[],categories:[],contenus:[],abonnements:[],commandes:[]}; DB.elearning.plans = (DB.elearning.plans || []).concat([plan]); }
+    }
     // Les plans d'un visiteur arrivent de public_data.php, parfois après ce lien.
     if(!plan && essais++ < 24){ setTimeout(tenter, 250); return; }
     if(!plan){
@@ -11283,7 +11294,7 @@ function _ouvrirAbonnementAncre(pid){
     if(!ses){
       try{ sessionStorage.setItem('_vrtAboAttente', pid); }catch(e){}
       var codeR = (typeof _codeAmiRetenu === 'function') ? _codeAmiRetenu() : '';
-      M('🎓 ' + _esc(plan.nom) + ' — ' + fmt(plan.prix) + ' ' + _esc(_planUnite(plan)), 'Une minute pour créer votre compte',
+      M('🎓 ' + _esc(plan.nom) + ' — ' + fmt((typeof _planPrix === 'function') ? _planPrix(plan).prix : plan.prix) + ' ' + _esc(_planUnite(plan)), 'Une minute pour créer votre compte',
         '<div style="font-size:14px;line-height:1.7;color:var(--ink2)">L’abonnement s’ouvre <b>sur votre compte</b> : c’est lui qui garde vos accès sur tous vos appareils. '
         + 'Créez-le gratuitement (nom, classe, WhatsApp, mot de passe) — le paiement s’ouvre juste après, par MTN MoMo ou Orange Money.</div>'
         + (codeR ? '<div class="ib ibt mt12" style="background:rgba(5,150,105,.08)"><span>🎁</span><span>Code ami <b>' + _esc(codeR) + '</b> retenu : il sera appliqué à votre paiement.</span></div>' : ''),
@@ -11304,7 +11315,8 @@ function commanderAbonnement(planId){
   var _ses=(typeof SES!=='undefined'&&SES)?SES:null;
   var _sNom=_ses?((_ses.pre||'')+' '+(_ses.nom||'')).trim():'';
   var _sTel=_ses?(_ses.tel||''):'';
-  var _var=_planVariante(plan);
+  var _var=plan.pack?null:_planVariante(plan);
+  var _px=(typeof _planPrix==='function')?_planPrix(plan):{prix:plan.prix,base:plan.prix,libelle:''};
   var _eco=(plan.ancien&&plan.ancien>plan.prix)?(plan.ancien-plan.prix):0;
   var _enfants=(plan.enfantsMax|0);
   var _code=String((typeof _codeAmiRetenu==='function'?_codeAmiRetenu():'')||'').replace(/[^A-Za-z0-9_\-]/g,'');
@@ -11314,7 +11326,9 @@ function commanderAbonnement(planId){
   '<div style="font-size:13px;color:var(--ink3)">'+_esc(plan.cible||'')+'</div>'+
   '<div style="font-family:Georgia,serif;font-size:24px;font-weight:700;color:#1E499B;margin:8px 0">'
     +(_eco?'<span style="font-size:15px;color:var(--ink4);text-decoration:line-through;margin-right:8px">'+fmt(plan.ancien)+'</span>':'')
-    +fmt(plan.prix)+' <span style="font-size:13px;color:var(--ink4)">'+_esc(_planUnite(plan))+'</span></div>'+
+    +(_px.prix<_px.base?'<span style="font-size:15px;color:var(--ink4);text-decoration:line-through;margin-right:8px">'+fmt(_px.base)+'</span>':'')
+    +fmt(_px.prix)+' <span style="font-size:13px;color:var(--ink4)">'+_esc(_planUnite(plan))+'</span></div>'+
+  (_px.prix<_px.base?'<div style="font-size:12px;font-weight:700;color:#B45309">'+_esc(_px.libelle||'Promotion')+(_px.fin?' — jusqu’au '+_esc(String(_px.fin).split('-').reverse().join('/')):'')+'</div>':'')+
   (_eco?'<div style="font-size:12px;font-weight:700;color:#059669">'+_esc(_formuleEcoTxt(_planVariante(plan)||{prix:0},plan)||'Remise annuelle')+' : '+fmt(_eco)+' d’économie</div>':'')+
   (_var?'<button class="btn bo sm" style="margin-top:8px" onclick="cm();commanderAbonnement(\''+_esc(_var.id)+'\')">'
     +(_var.variante==='an'?'Payer l’année à la place : '+fmt(_var.prix)+(_formuleEcoTxt(plan,_var)?' ('+_formuleEcoTxt(plan,_var)+')':''):'Payer au mois à la place : '+fmt(_var.prix)+' par mois')+'</button>':'')+
@@ -11403,7 +11417,8 @@ function validerAbonnement(planId){
     'admin'
   );
   save();cm();
-  var montant = plan ? (plan.prix||0) : 0;
+  // Prix EFFECTIF (promotion, soldes) : celui que le serveur exige (vrt_plan_prix_effectif).
+  var montant = plan ? ((typeof _planPrix==='function') ? _planPrix(plan).prix : (plan.prix||0)) : 0;
   var aboId = newAbo.id; // capture avant le timeout
   setTimeout(function(){
     if(typeof openPaymentModal === 'function' && montant > 0){
@@ -18800,6 +18815,8 @@ window._aiTier = function(){
     var t;
     var mg = /^abo_(starter|pro|elite|famille|prof3|prof6|proftout)_[ma]$/.exec(p);   // groupe de droits (même règle que vrt_groupe_droits)
     if(mg) t=mg[1];
+    else if(/^pack_(seq[1-6]|trim[1-3])$/.test(p)) t='starter';   // packs par période (même règle que vrt_groupe_droits)
+    else if(p==='pack_examen') t='pro';
     else if(p==='plan4') t='famille';
     else if(p==='plan2') t='starter';                            // INTERMÉDIAIRE
     else if(/^plan(1|3|5|6|7|10)$/.test(p)) t='pro';             // EXAMEN/ENSEIGNANT/TECHNIQUE/GCE/E-LEARNING ENSEIGNANT/SUIVI EN LIGNE
@@ -22610,6 +22627,8 @@ window._showLittControleComplet = _showLittControleComplet;
 // Affiche le champ `analyse` d'une œuvre en plein écran
 // ══════════════════════════════════════════════════════════════════
 function _showLittAnalyse(oeuvreKey){
+  // L'analyse est offerte en temps normal ; l'administration peut fermer les œuvres ou les réserver aux abonnés.
+  if(typeof _pwAccesOeuvreLibre==='function' && !_pwAccesOeuvreLibre(oeuvreKey)) return;
   var oe=LITT_OEUVRES[oeuvreKey];
   if(!oe||!oe.analyse){toast("Aucune analyse disponible pour cette œuvre","warn");return;}
   var a=oe.analyse;
@@ -51421,6 +51440,9 @@ function _formulesPlans(groupes){
   var g = {};
   var poser = function(p){
     if(!p || !p.formule || !p.groupe || p.actif === false || !(Number(p.prix) > 0)) return;
+    if(p.pack) return;   // les packs ont leur propre grille (_packsGrille)
+    // Formules élève au mois/à l'année : retirées par les packs, sauf remise en vente explicite.
+    if(typeof _formuleEleveRetiree === 'function' && _formuleEleveRetiree(p.id) && p.venteApresPacks !== true) return;
     g[p.groupe] = g[p.groupe] || {};
     if(!g[p.groupe][p.variante || 'mois']) g[p.groupe][p.variante || 'mois'] = p;
   };
@@ -51451,7 +51473,7 @@ window._formuleEcoTxt = _formuleEcoTxt;
 // L'accroche des pages de prix, calculée sur la grille en vigueur.
 function _formulesAccroche(){
   var gs = _formulesPlans();
-  if(!gs.length) return '';
+  if(!gs.length) return (typeof _packsAccroche === 'function') ? _packsAccroche() : '';
   var min = 0, eco = '';
   for(var i = 0; i < gs.length; i++){
     if(!min || gs[i].mois.prix < min) min = gs[i].mois.prix;
@@ -51539,6 +51561,11 @@ function _palierFiche(g, m){
 function _formulesGrille(opts){
   opts = opts || {};
   var gs = _formulesPlans(opts.groupes);
+  /* Grille ÉLÈVE : les packs par période (01/12/2026), suivis des formules au
+     mois que l'administration aurait remises en vente. */
+  if(!opts.groupes && typeof _packsGrille === 'function' && _packsActifs()){
+    return _packsGrille(opts) + (gs.length ? _formulesGrille(Object.assign({}, opts, { groupes:gs.map(function(f){ return f.groupe; }), codeAmi:false })) : '');
+  }
   if(!gs.length) return '';
   var rg = window._CODE_AMI_REGLE || {};
   var remise = (rg.remisePct != null ? rg.remisePct : 10), comm = (rg.commissionPct != null ? rg.commissionPct : 10);
@@ -51732,6 +51759,12 @@ window._formulesGaranties = _formulesGaranties;
 var _pfOnglet = 'details';
 function _formulesOnglets(){
   var t = [['details','Détails des formules'],['trouver','Trouver ma formule'],['comparer','Comparatif'],['enseignants','Enseignants']];
+  /* Packs par période (01/12/2026) : sans formule élève en vente, « Trouver » et
+     « Comparatif » n'auraient rien à montrer. */
+  if(!_formulesPlans().length && typeof _packsActifs === 'function' && _packsActifs()){
+    t = [['details','Les packs élèves'],['enseignants','Enseignants']];
+    if(_pfOnglet === 'trouver' || _pfOnglet === 'comparer') _pfOnglet = 'details';
+  }
   var corps = _pfOnglet === 'trouver' ? _formulesTrouver()
             : _pfOnglet === 'comparer' ? _formulesComparatif()
             : _pfOnglet === 'enseignants' ? _formulesProfs()
@@ -51835,7 +51868,7 @@ function pgTarifs(){
   // Les formules en grille, les autres offres en lignes (voir _formulesGrille).
   // Présentation en paliers (modèle SmartSana) : onglets Détails / Trouver /
   // Comparatif, puis les garanties.
-  var cartes = (typeof _formulesOnglets === 'function' && _formulesPlans().length)
+  var cartes = (typeof _formulesOnglets === 'function' && (_formulesPlans().length || (typeof _packsActifs === 'function' && _packsActifs())))
     ? _formulesOnglets() + _formulesGaranties() : '';
   var autres = (typeof _autresOffres === 'function') ? _autresOffres() : '';
   void plans;
@@ -55231,6 +55264,7 @@ window._pwCfg = function(){
   if(u.surfaces) Object.keys(u.surfaces).forEach(function(k){
     if(!out.surfaces[k]) out.surfaces[k] = u.surfaces[k];
   });
+  if(u.acces && typeof u.acces === 'object') out.acces = u.acces;
   var dc = d.catalogueLibre, uc = u.catalogueLibre || {};
   out.catalogueLibre = {
     limiter:(uc.limiter===undefined ? dc.limiter : !!uc.limiter),
@@ -55251,7 +55285,10 @@ window._pwLimit = function(k){
   var v = e[t];
   if(v===undefined || v===null || v==='') v = (e.free===undefined ? 0 : e.free);
   v = parseInt(v,10);
-  return isNaN(v) ? 0 : v;
+  if(isNaN(v)) v = 0;
+  // Ressource réglée « réservée aux abonnés » : plus aucun essai pour les non-abonnés.
+  if(v > 0 && _pwAcces(k) === 'payant') v = 0;
+  return v;
 };
 
 /* Fenêtre de comptage : à vie pour l'anonyme, semaine pour l'inscrit gratuit,
@@ -55317,6 +55354,9 @@ window._pwEtat = function(k, item){
 window._pwGate = function(k, label, item){
   try{
     if(typeof iA==='function' && iA()) return true;
+    var acc = _pwAcces(k);
+    if(acc === 'ouvert') return true;
+    if(acc === 'ferme'){ _pwFermeModal(label); return false; }
     var s = _pwSurface(k);
     if(!s || !_pwActif() || !s.on) return true;
     var lim = _pwLimit(k);
@@ -55463,6 +55503,8 @@ function pgPaywall(){
      + '<b>essais</b> pour donner envie de s\'abonner. Un essai ouvre <b>un item entier</b> (une œuvre, un jeu, un quiz) — y revenir ne coûte rien de plus. '
      + '<b>-1</b> = illimité, <b>0</b> = rien d\'offert.</span></div>';
 
+  h += (typeof _pwAccesCarte === 'function') ? _pwAccesCarte() : '';
+
   // ── Interrupteur général ──
   h += '<div class="card mt12"><div class="ct"><span class="ct-ico"><svg class="vico" aria-hidden="true"><use href="#lc-settings"/></svg></span>Interrupteur général</div>'
      + '<label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:700;color:#142554">'
@@ -55596,6 +55638,7 @@ window._pwAdminSave = function(){
     });
     cfg.quotasIA[q.k] = row;
   });
+  if(DB.paywall && DB.paywall.acces) cfg.acces = DB.paywall.acces;   // interrupteurs d'accès : réglés à part (_pwAccesSave)
   DB.paywall = cfg;
   save();
   toast('✓ Réglages d\'accès enregistrés');
@@ -58264,7 +58307,9 @@ function pgPrixCalculs(){
   // ── 1. Formules d'abonnement ────────────────────────────────────────────
   var lignesF = _GROUPES_ELEVE.concat(_GROUPES_PROF).map(function(g){
     var m = ligne('abo_' + g + '_m') || {}, a = ligne('abo_' + g + '_a') || {};
-    var enVente = m.actif !== false && m.enVente !== false;
+    var enVente = m.actif !== false && m.enVente !== false
+      // Formules élève : retirées par les packs (01/12/2026), en vente seulement si remises explicitement.
+      && (_GROUPES_ELEVE.indexOf(g) < 0 || m.venteApresPacks === true);
     return '<tr>'
       + '<td><b>' + nomsG[g] + '</b><div class="xs2 mut">' + _esc(m.cible || '') + '</div></td>'
       + '<td style="min-width:120px">' + num('pc_f_' + g, m.prix || '', 100, 1000000, 100) + '</td>'
@@ -58275,7 +58320,9 @@ function pgPrixCalculs(){
       + '</tr>';
   }).join('');
   var famM = ligne('abo_famille_m') || {};
+  h += (typeof _pcPacksCarte === 'function') ? _pcPacksCarte(carte, num) : '';
   h += carte('Formules d’abonnement (élèves et familles)', 'sparkles',
+      '<div class="ib ibw mb8"><span>ℹ️</span><span>Depuis les <b>packs par période</b>, les formules élève (Starter, Pro, Élite, Famille) ne sont plus vendues. Cochez « En vente » pour en remettre une en vente ; les formules enseignant ne sont pas concernées.</span></div>' +
       '<div class="tw"><table><thead><tr><th>Formule</th><th>Prix par mois (FCFA)</th><th>À l’année (FCFA, vide = calculé)</th><th>Mise en avant</th><th>En vente</th></tr></thead><tbody>' + lignesF + '</tbody></table></div>'
       + '<div class="fg2 mt12">'
       +   '<div class="fg"><span class="fl">Mois offerts si l’on paie l’année en une fois</span>' + num('pc_moisoff', moisOff, 0, 6) + '<div class="xs2 mut">Prix de l’année = prix du mois × (12 − mois offerts). Le prix barré affiché = 12 mois.</div></div>'
@@ -58441,6 +58488,7 @@ function _pcFormulesSave(){
       l.grille = '20261112';   // réglé APRÈS la grille du 12/11/2026 : ce prix l'emporte sur le code (vrt_formule_ligne_base)
       l.populaire = (v === 'm' && g === pop);
       l.actif = vend; l.enVente = vend;
+      if(_GROUPES_ELEVE.indexOf(g) >= 0) l.venteApresPacks = vend;   // remise en vente explicite après les packs (serveur : vrt_formule_eleve_retiree)
       if(g === 'famille') l.enfantsMax = enfants;
     });
   });
@@ -58633,3 +58681,305 @@ function _planPrix(plan){
   return out;
 }
 window._planPrix = _planPrix;
+
+/* Les packs EN VENTE, dans l'ordre : base d'abord (prix réglés, promotions), repli du code. */
+function _packsPlans(){
+  var base = (typeof DB !== 'undefined' && DB.elearning && DB.elearning.plans) || [], defs = _packsDefaut();
+  return defs.map(function(d){
+    var l = base.find(function(p){ return p && p.id === d.id; });
+    var p = l ? Object.assign({}, d, l) : d;
+    if(!p.planTags || !p.planTags.length) p.planTags = d.planTags;
+    if(!p.sequences) p.sequences = d.sequences;
+    p.packType = d.packType; p.packN = d.packN; p.pack = true;
+    return p;
+  }).filter(function(p){ return p.actif !== false && p.enVente !== false && Number(p.prix) > 0; });
+}
+window._packsPlans = _packsPlans;
+
+/* Calendrier 2026-2027 (arrêté conjoint MINEDUB/MINESEC, mêmes dates que apprendre/calendrier.js). */
+var _SEQUENCES_2026 = [[1,'2026-09-07','2026-10-16'],[2,'2026-10-19','2026-11-27'],[3,'2026-11-30','2027-01-22'],
+                       [4,'2027-01-25','2027-03-05'],[5,'2027-03-08','2027-04-30'],[6,'2027-05-03','2027-06-11']];
+function _sequenceEnCours(){
+  var auj = new Date(Date.now() + 3600000).toISOString().slice(0, 10), der = 0;
+  for(var i = 0; i < _SEQUENCES_2026.length; i++){
+    var s = _SEQUENCES_2026[i];
+    if(auj >= s[1] && auj <= s[2]) return s[0];
+    if(auj > s[2]) der = s[0];
+  }
+  return der ? Math.min(6, der + 1) : 1;   // entre deux séquences : la suivante
+}
+window._sequenceEnCours = _sequenceEnCours;
+
+/* Mêmes cartes que les formules (classes vfo-*, palier coloré, prix encadré,
+   avantages cochés, boutons) — demande de Jacques (01/12/2026). Couleurs des
+   paliers existants : examen = or (élite), trimestre = bleu nuit (pro),
+   séquence = bleu (starter). Seule la grille des six séquences a sa règle. */
+function _packsCss(){
+  if(document.getElementById('vpkCss')) return '';
+  /* Même règle que theme-lws.css pour les Prof 3 classes : 3 colonnes au-delà de 1 180 px (6 séquences = 2 rangées pleines). */
+  var css = '@media (min-width:1181px){#VISITOR#VISITOR#VISITOR .vfo-grille.vpk-seqs{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}'
+    + '#VISITOR#VISITOR#VISITOR .vfo-2prix.vpk-1,.vfo-2prix.vpk-1{grid-template-columns:minmax(0,1fr) !important}'
+    + '#VISITOR#VISITOR#VISITOR .vpk-titre,.vpk-titre{font-family:Montserrat,sans-serif !important;font-size:18px !important;font-weight:800 !important;color:#142554 !important;margin:30px 0 4px !important}'
+    + '.vpk-sous{font-size:13.5px;color:#64748B;margin:0 0 12px;line-height:1.55}';
+  try{ var st = document.createElement('style'); st.id = 'vpkCss'; st.textContent = css; document.head.appendChild(st); }catch(e){}
+  return '';
+}
+
+var _PACKS_PALIER = { examen:'elite', trim:'pro', seq:'starter' };
+
+function _packsCarte(p, opts){
+  opts = opts || {};
+  var px = _planPrix(p), g = _PACKS_PALIER[p.packType] || 'starter', now = !!opts.now, promo = px.prix < px.base;
+  var rang = p.packType === 'examen' ? 'EX' : (p.packType === 'trim' ? 'T' + p.packN : 'S' + p.packN);
+  var nom = p.packType === 'examen' ? 'Pack examen' : (p.packType === 'trim' ? (p.packN === 1 ? '1ᵉʳ' : p.packN + 'ᵉ') + ' trimestre' : 'Séquence ' + p.packN);
+  var metr = p.packType === 'examen' ? 'Toute l’année' : (p.packType === 'trim' ? 'Séquences ' + (2 * p.packN - 1) + ' et ' + (2 * p.packN) : (p.packN <= 2 ? '1ᵉʳ' : (p.packN <= 4 ? '2ᵉ' : '3ᵉ')) + ' trimestre');
+  var pour = p.packType === 'examen' ? '3ᵉ · 1ʳᵉ · Tˡᵉ' : '1 classe';
+  var av = (p.avantages || []).slice(0, opts.avMax || (p.packType === 'seq' ? 3 : 5));
+  var ruban = promo ? (px.libelle || 'Promotion') : (now ? 'En cours' : (p.packType === 'examen' ? 'Classes d’examen' : ''));
+  return '<article class="vfo-carte vfo-pal vfo-g-' + g + (ruban ? ' vfo-pop' : '') + '" id="vpk-' + _esc(p.id) + '">'
+    + (ruban ? '<span class="vfo-ruban">' + _esc(ruban) + '</span>' : '')
+    + '<header class="vfo-band">'
+    +   '<div class="vfo-band-l"><span class="vfo-rang">' + _esc(rang) + '</span><div class="vfo-nom">' + _esc(nom) + '</div><div class="vfo-metr">' + _esc(metr) + '</div></div>'
+    +   '<div class="vfo-band-r">' + _esc(pour) + '</div>'
+    + '</header>'
+    + '<div class="vfo-corps">'
+    +   '<div class="vfo-2prix vpk-1">'
+    +     '<button type="button" class="vfo-px vfo-px-m" onclick="_ouvrirAbonnementAncre(\'' + _esc(p.id) + '\')" aria-label="' + _esc(p.nom) + ', ' + _esc(fmt(px.prix)) + '">'
+    +       '<span class="vfo-px-l">' + (promo ? _esc(px.libelle || 'Promotion') : 'Le pack') + '</span>'
+    +       '<span class="vfo-px-v">' + fmtN(px.prix).replace(/\s/g, ' ') + '</span>'
+    +       '<span class="vfo-px-u">' + (promo ? '<s>' + fmtN(px.base) + '</s> ' : '') + 'FCFA · jusqu’au 31 juillet'
+    +         (promo && px.fin ? ' · <em>offre jusqu’au ' + _esc(String(px.fin).split('-').reverse().join('/')) + '</em>' : '') + '</span>'
+    +     '</button>'
+    +   '</div>'
+    +   '<ul class="vfo-av">' + av.map(function(s){ return '<li>' + _ico('check', 15) + '<span>' + _esc(s) + '</span></li>'; }).join('') + '</ul>'
+    +   '<div class="vfo-actions">'
+    +     '<button type="button" class="vfo-cta" onclick="_ouvrirAbonnementAncre(\'' + _esc(p.id) + '\')">Choisir ' + _esc(nom) + ' — ' + fmtN(px.prix) + ' F</button>'
+    +   '</div>'
+    + '</div>'
+    + '</article>';
+}
+
+/* LA GRILLE DES PACKS — remplace la grille des formules élève partout où elle
+   s'affichait (accueil, Tarifs, E-learning) : _formulesGrille() y renvoie. */
+function _packsGrille(opts){
+  opts = opts || {};
+  var P = _packsPlans();
+  if(!P.length) return '';
+  _packsCss();
+  var sc = _sequenceEnCours(), tc = Math.ceil(sc / 2);
+  var seqs = P.filter(function(p){ return p.packType === 'seq'; }),
+      haut = P.filter(function(p){ return p.packType === 'examen' || p.packType === 'trim'; });
+  var rg = window._CODE_AMI_REGLE || {}, remise = (rg.remisePct != null ? rg.remisePct : 10), comm = (rg.commissionPct != null ? rg.commissionPct : 10);
+  var h = '<div class="vfo">';
+  if(opts.codeAmi !== false){
+    h += '<div class="vfo-ami"><span class="vfo-ami-ic" aria-hidden="true">🎁</span>'
+      + '<span class="vfo-ami-tx"><b>Code ami</b> — le code d’un ami vous fait payer <b>' + remise + ' % de moins</b> sur vos packs et achats. '
+      + 'Partagez le vôtre : <b>' + comm + ' %</b> de ce que paient vos amis vous revient, sur votre Mobile Money.</span>'
+      + '<button type="button" class="vfo-ami-btn" onclick="mParrainage()">Mon code ami</button></div>';
+  }
+  if(haut.length) h += '<div class="vfo-grille">' + haut.map(function(p){ return _packsCarte(p, { now:p.packType === 'trim' && p.packN === tc }); }).join('') + '</div>';
+  if(seqs.length) h += '<p class="vpk-titre">Ou une seule séquence</p><p class="vpk-sous">La séquence ' + sc + ' est en cours. Chaque pack ouvre les leçons de sa séquence dans ta classe, avec leurs exercices, quiz et fiches de révision.</p>'
+    + '<div class="vfo-grille vpk-seqs">' + seqs.map(function(p){ return _packsCarte(p, { now:p.packN === sc }); }).join('') + '</div>';
+  h += '<div class="vfo-note">' + _ico('shield', 14) + ' MTN Mobile Money ou Orange Money · accès ouvert dès la confirmation · reçu numéroté · valable jusqu’au 31 juillet, sans reconduction</div>'
+    + '</div>';
+  return h;
+}
+window._packsGrille = _packsGrille;
+
+function _packsActifs(){ try{ return _packsPlans().length > 0; }catch(e){ return false; } }
+window._packsActifs = _packsActifs;
+
+/* L'accroche des pages de prix quand les formules élève sont retirées. */
+function _packsAccroche(){
+  var P = _packsPlans();
+  if(!P.length) return '';
+  var min = Math.min.apply(null, P.map(function(p){ return _planPrix(p).prix; }));
+  return 'Dès ' + fmt(min) + ' la séquence, valable jusqu’à la fin de l’année scolaire.';
+}
+window._packsAccroche = _packsAccroche;
+
+/* ── ADMIN « Prix & calculs » : packs par période, promotions et soldes (01/12/2026) ──
+   Chaque pack : prix, en vente, promotion (prix OU pourcentage, dates, libellé).
+   Soldes : un pourcentage sur TOUS les packs, entre deux dates.
+   Le serveur applique la même règle (vrt_plan_prix_effectif) : promotion et
+   soldes ne descendent jamais sous 50 % du prix ; la plus basse l'emporte. */
+function _pcPacksCarte(carte, num){
+  var base = (DB.elearning && DB.elearning.plans) || [];
+  var so = (DB.tarifs && DB.tarifs.soldesPacks) || {};
+  var date = function(id, v){ return '<input class="fi" id="' + id + '" type="date" value="' + _esc(/^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : '') + '" style="min-width:130px">'; };
+  var txt = function(id, v, ph){ return '<input class="fi" id="' + id + '" value="' + _esc(v || '') + '" placeholder="' + _esc(ph || '') + '" maxlength="60" style="min-width:120px">'; };
+  var lignes = _packsDefaut().map(function(d){
+    var l = base.find(function(x){ return x && x.id === d.id; }) || {};
+    var p = Object.assign({}, d, l), k = d.id;
+    var vend = p.actif !== false && p.enVente !== false;
+    var eff = _planPrix(p);
+    return '<tr>'
+      + '<td><b>' + _esc(d.nom) + '</b><div class="xs2 mut">' + _esc(d.cible) + '</div></td>'
+      + '<td style="min-width:110px">' + num('pk_p_' + k, p.prix || '', 100, 1000000, 100) + '</td>'
+      + '<td style="text-align:center"><input type="checkbox" id="pk_v_' + k + '"' + (vend ? ' checked' : '') + '></td>'
+      + '<td style="min-width:100px">' + num('pk_pp_' + k, p.promoPrix || '', 0, 1000000, 50) + '</td>'
+      + '<td style="min-width:80px">' + num('pk_pc_' + k, p.promoPct || '', 0, 50, 1) + '</td>'
+      + '<td>' + date('pk_pd_' + k, p.promoDebut) + '</td>'
+      + '<td>' + date('pk_pf_' + k, p.promoFin) + '</td>'
+      + '<td>' + txt('pk_pl_' + k, p.promoLibelle, 'Promotion') + '</td>'
+      + '<td class="xs2"><b>' + fmt(eff.prix) + '</b>' + (eff.prix < eff.base ? '<div class="mut">' + _esc(eff.libelle) + '</div>' : '') + '</td>'
+      + '</tr>';
+  }).join('');
+  return carte('Packs par période — séquence, trimestre, examen', 'calendar',
+      '<div class="ib ibi mb8"><span>📅</span><span>Les élèves achètent la <b>période</b> : un pack Séquence n’ouvre que les leçons de sa séquence, un pack Trimestre ses deux séquences, le pack spécial examen toute l’année en mode révision. Valables jusqu’au 31 juillet. '
+      + 'Promotion : un <b>prix</b> OU un <b>pourcentage</b> (50 % au plus), entre deux dates (vides = sans limite). Le serveur exige le prix de la colonne « Aujourd’hui ».</span></div>'
+      + '<div class="tw"><table><thead><tr><th>Pack</th><th>Prix (FCFA)</th><th>En vente</th><th>Prix promo</th><th>ou −%</th><th>Du</th><th>Au</th><th>Libellé</th><th>Aujourd’hui</th></tr></thead><tbody>' + lignes + '</tbody></table></div>'
+      + '<div class="fl mt12">Soldes sur tous les packs</div>'
+      + '<div class="fg2">'
+      +   '<div class="fg"><span class="fl">Remise (%)</span>' + num('pk_s_pct', so.pct || '', 0, 50, 1) + '</div>'
+      +   '<div class="fg"><span class="fl">Du</span>' + date('pk_s_deb', so.debut) + '</div>'
+      +   '<div class="fg"><span class="fl">Au</span>' + date('pk_s_fin', so.fin) + '</div>'
+      +   '<div class="fg"><span class="fl">Libellé affiché</span>' + txt('pk_s_lib', so.libelle, 'Soldes de Noël') + '</div>'
+      + '</div>'
+      + '<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="pk_s_on"' + (so.actif ? ' checked' : '') + '> Soldes actives</label>',
+    '<button class="btn bi" onclick="_pcPacksSave()">' + _ico('check', 15) + ' Enregistrer les packs, promotions et soldes</button>');
+}
+window._pcPacksCarte = _pcPacksCarte;
+
+function _pcPacksSave(){
+  var iso = /^\d{4}-\d{2}-\d{2}$/, err = [];
+  var val = function(id){ var e = document.getElementById(id); return e ? String(e.value || '').trim() : ''; };
+  if(!DB.elearning) DB.elearning = {plans:[],categories:[],contenus:[],abonnements:[],commandes:[]};
+  if(!Array.isArray(DB.elearning.plans)) DB.elearning.plans = [];
+  var maj = [];
+  _packsDefaut().forEach(function(d){
+    var k = d.id, prix = Math.round(_pcVal('pk_p_' + k, 0));
+    var pp = Math.round(_pcVal('pk_pp_' + k, 0)), pc = Math.round(_pcVal('pk_pc_' + k, 0));
+    var deb = val('pk_pd_' + k), fin = val('pk_pf_' + k);
+    if(!(prix >= 100 && prix <= 1000000)) err.push(d.nom + ' : prix');
+    if(pp && (pp >= prix || pp < Math.ceil(prix / 2))) err.push(d.nom + ' : prix promo entre ' + Math.ceil(prix / 2) + ' et ' + (prix - 1) + ' F');
+    if(pc && (pc < 1 || pc > 50)) err.push(d.nom + ' : promotion de 1 à 50 %');
+    if(pp && pc) err.push(d.nom + ' : un prix OU un pourcentage, pas les deux');
+    if(deb && fin && fin < deb) err.push(d.nom + ' : dates inversées');
+    maj.push({ d:d, prix:prix, pp:pp, pc:pc, deb:iso.test(deb) ? deb : '', fin:iso.test(fin) ? fin : '',
+               lib:val('pk_pl_' + k).slice(0, 60), vend:!!(document.getElementById('pk_v_' + k) || {}).checked });
+  });
+  var sp = Math.round(_pcVal('pk_s_pct', 0)), sd = val('pk_s_deb'), sf = val('pk_s_fin'), son = !!(document.getElementById('pk_s_on') || {}).checked;
+  if(son && !(sp >= 1 && sp <= 50)) err.push('Soldes : remise de 1 à 50 %');
+  if(sd && sf && sf < sd) err.push('Soldes : dates inversées');
+  if(err.length){ toast(err.join(' · '), 'warn'); return; }
+  maj.forEach(function(m){
+    var l = DB.elearning.plans.find(function(x){ return x && x.id === m.d.id; });
+    if(!l){ l = JSON.parse(JSON.stringify(m.d)); DB.elearning.plans.push(l); }
+    l.prix = m.prix; l.actif = m.vend; l.enVente = m.vend; l.pack = true; l.formule = true;
+    l.duree = 'fin_annee_scolaire'; l.planTags = m.d.planTags.slice(); l.grille = '20261112';
+    ['promoPrix','promoPct','promoDebut','promoFin','promoLibelle'].forEach(function(c){ delete l[c]; });
+    if(m.pp) l.promoPrix = m.pp;
+    if(m.pc) l.promoPct = m.pc;
+    if(m.pp || m.pc){ if(m.deb) l.promoDebut = m.deb; if(m.fin) l.promoFin = m.fin; if(m.lib) l.promoLibelle = m.lib; }
+  });
+  DB.tarifs = DB.tarifs || {};
+  DB.tarifs.soldesPacks = { actif:son, pct:sp || 0, debut:iso.test(sd) ? sd : '', fin:iso.test(sf) ? sf : '', libelle:val('pk_s_lib').slice(0, 60) };
+  save();
+  toast('✓ Packs, promotions et soldes enregistrés' + ((DB.cloudConfig && DB.cloudConfig.secret) ? '' : ' (non synchronisé : appareil sans clé serveur)'));
+  re();
+}
+window._pcPacksSave = _pcPacksSave;
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACCÈS AUX RESSOURCES — réglé par l'administration (01/12/2026).
+   DB.paywall.acces.<type> = normal | ouvert | payant | ferme
+     normal : la règle habituelle (essais, débuts de leçons et scènes offerts) ;
+     ouvert : libre pour tous, sans compte ni abonnement ;
+     payant : réservé aux abonnés (plus d'essai, ni de début offert) ;
+     ferme  : fermé à tous, sauf l'équipe.
+   Le serveur lit la même clé (vrt_acces_ressource) : leçons et labos y sont
+   gardés pour de bon ; apprendre_config.php la transmet aux pages statiques.
+   ═══════════════════════════════════════════════════════════════════════════ */
+var PW_ACCES_TYPES = [
+  { k:'oeuvres',   l:'📖 Œuvres au programme',      s:'oeuvres' },
+  { k:'lecons',    l:'📘 Leçons d’Apprendre (débuts et suites)' },
+  { k:'scenes',    l:'🎭 Scènes vivantes' },
+  { k:'jeux',      l:'🎮 Jeux éducatifs',            s:'jeux' },
+  { k:'quiz',      l:'🧠 Quiz interactifs',          s:'quiz' },
+  { k:'labos',     l:'🔬 Laboratoire virtuel',       s:'labo' },
+  { k:'elearning', l:'🎓 Catalogue e-learning',      s:'elearning' },
+  { k:'epreuves',  l:'📝 Épreuves et examens blancs' }
+];
+window.PW_ACCES_TYPES = PW_ACCES_TYPES;
+var PW_ACCES_ETATS = [['normal','Normal (essais offerts)'],['ouvert','Ouvert à tous'],['payant','Abonnés seulement'],['ferme','Fermé']];
+
+/* État d'accès d'une SURFACE du mur (oeuvres, jeux, quiz, labo, elearning) ou d'un type. */
+function _pwAcces(k){
+  try{
+    var t = PW_ACCES_TYPES.find(function(x){ return x.s === k || x.k === k; });
+    var a = (typeof DB !== 'undefined' && DB && DB.paywall && DB.paywall.acces) || {};
+    var v = t ? a[t.k] : null;
+    return (v === 'ouvert' || v === 'payant' || v === 'ferme') ? v : 'normal';
+  }catch(e){ return 'normal'; }
+}
+window._pwAcces = _pwAcces;
+
+function _pwFermeModal(label){
+  var corps = '<div style="text-align:center;padding:6px 4px 2px"><div style="font-size:40px;line-height:1;margin-bottom:10px">🚧</div>'
+    + '<div style="font-size:14px;color:#4A5568;line-height:1.65;max-width:420px;margin:0 auto">'
+    + _esc(label || 'Cette ressource') + ' est momentanément fermée. Revenez un peu plus tard.</div></div>';
+  if(typeof M === 'function') M('🚧 Momentanément fermé', '', corps, '<button class="btn bi" onclick="cm()">D’accord</button>');
+  else if(typeof toast === 'function') toast('Ressource momentanément fermée', 'warn');
+}
+window._pwFermeModal = _pwFermeModal;
+
+/* L'analyse littéraire d'une œuvre : libre en temps normal ; sinon suit le réglage. */
+function _pwAccesOeuvreLibre(cle){
+  var a = _pwAcces('oeuvres');
+  if(a === 'normal' || a === 'ouvert') return true;
+  if(typeof iA === 'function' && iA()) return true;
+  if(a === 'ferme'){ _pwFermeModal('L’analyse de cette œuvre'); return false; }
+  var t = (typeof _pwTier === 'function') ? _pwTier() : 'anon';
+  if(t !== 'anon' && t !== 'free') return true;
+  if(typeof _aDroitUnitaire === 'function' && _aDroitUnitaire(cle)) return true;
+  _pwModal('oeuvres', 'L’analyse de cette œuvre');
+  return false;
+}
+window._pwAccesOeuvreLibre = _pwAccesOeuvreLibre;
+
+function _pwAccesCarte(){
+  var a = (DB.paywall && DB.paywall.acces) || {};
+  var lignes = PW_ACCES_TYPES.map(function(t){
+    var v = a[t.k] || 'normal';
+    return '<tr><td><b>' + _esc(t.l) + '</b></td>' + PW_ACCES_ETATS.map(function(e){
+      return '<td style="text-align:center"><input type="radio" name="pwa_' + t.k + '" value="' + e[0] + '"' + (v === e[0] ? ' checked' : '') + ' aria-label="' + _esc(t.l + ' : ' + e[1]) + '"></td>';
+    }).join('') + '</tr>';
+  }).join('');
+  return '<div class="card mt12"><div class="ct"><span class="ct-ico"><svg class="vico" aria-hidden="true"><use href="#lc-lock"/></svg></span>Ouvrir ou bloquer les ressources</div>'
+    + '<div class="xs2 mut mb8">« Ouvert à tous » rend la ressource gratuite pour tout le monde (une opération portes ouvertes, par exemple). « Abonnés seulement » retire les essais et les débuts offerts. « Fermé » la masque à tous, sauf à l’équipe. Leçons et labos sont gardés par le serveur ; le reste par l’application.</div>'
+    + '<div class="tw"><table><thead><tr><th>Ressource</th>' + PW_ACCES_ETATS.map(function(e){ return '<th>' + _esc(e[1]) + '</th>'; }).join('') + '</tr></thead><tbody>' + lignes + '</tbody></table></div>'
+    + '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">'
+    + '<button class="btn bi" onclick="_pwAccesSave()">' + _ico('check', 15) + ' Enregistrer l’accès aux ressources</button>'
+    + '<button class="btn bo" onclick="_pwAccesTout(\'ouvert\')">Tout ouvrir</button>'
+    + '<button class="btn bo" onclick="_pwAccesTout(\'payant\')">Tout réserver aux abonnés</button>'
+    + '<button class="btn bo" onclick="_pwAccesTout(\'normal\')">Tout remettre à la normale</button>'
+    + '</div></div>';
+}
+window._pwAccesCarte = _pwAccesCarte;
+
+function _pwAccesTout(v){
+  PW_ACCES_TYPES.forEach(function(t){
+    var r = document.querySelector('input[name="pwa_' + t.k + '"][value="' + v + '"]');
+    if(r) r.checked = true;
+  });
+  toast('Choix appliqué à toutes les lignes — enregistrez pour valider', 'ok');
+}
+window._pwAccesTout = _pwAccesTout;
+
+function _pwAccesSave(){
+  var acc = {};
+  PW_ACCES_TYPES.forEach(function(t){
+    var r = document.querySelector('input[name="pwa_' + t.k + '"]:checked');
+    var v = r ? r.value : 'normal';
+    if(v !== 'normal') acc[t.k] = v;
+  });
+  DB.paywall = DB.paywall || {};
+  DB.paywall.acces = acc;
+  save();
+  var n = Object.keys(acc).length;
+  toast('✓ Accès enregistré' + (n ? ' — ' + n + ' ressource(s) hors réglage normal' : ' — tout est normal')
+    + ((DB.cloudConfig && DB.cloudConfig.secret) ? '' : ' (non synchronisé : appareil sans clé serveur)'));
+  re();
+}
+window._pwAccesSave = _pwAccesSave;

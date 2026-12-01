@@ -297,6 +297,9 @@ jobs:
       - name: 📅 Packs séquence / trimestre / examen — la bonne période, au bon prix ?
         run: php tests/packs_sequences.php
 
+      - name: 📅 Packs — le prix affiché (app.js) est-il le prix exigé (serveur) ?
+        run: node tests/banc_packs_parite.cjs
+
       # Bulletins blancs, classes virtuelles et labos premium, par HTTP sur une base jetable.
       - name: 📝 Bulletins blancs, direct, labos — servis à qui y a droit, et à lui seul ?
         run: php tests/bulletins_direct.php

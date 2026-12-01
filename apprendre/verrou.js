@@ -21,14 +21,28 @@
   }
 
   /* cb(null) : leçon complète ; cb({raison}) : on affiche le début et le mur. */
+  /* Accès réglé par l'administration (01/12/2026, DB.paywall.acces.lecons via apprendre_config.php). */
+  function acces() { var a = W.VRT_APP_CFG && W.VRT_APP_CFG.acces; return (a && a.lecons) || "normal"; }
   function ouvrir(L, cb) {
-    var t = jeton();
-    if (!t) { cb({ raison: "connexion" }); return; }
-    poste({ id: L.id, token: t }).then(function (j) {
-      if (j && j.ok && j.suite) { fusionner(L, j.suite); cb(null); return; }
+    var t = jeton(), ac = acces();
+    /* « Abonnés seulement » ou « Fermé » : le début offert se cache aussi (il reste
+       dans le fichier public — garde-fou de vitrine, la suite reste serveur). */
+    var cacher = function () { if (ac === "payant" || ac === "ferme") L.parties.forEach(function (p) { p.verrou = true; delete p.illus; }); };
+    var cb0 = cb; cb = function (e) { if (e) cacher(); cb0(e); };
+    if (ac === "ferme" && !t) { cb({ raison: "ferme" }); return; }
+    /* « Ouvert à tous » : le serveur sert la suite sans compte. */
+    if (!t && ac !== "ouvert") { cb({ raison: "connexion" }); return; }
+    poste(t ? { id: L.id, token: t } : { id: L.id }).then(function (j) {
+      if (j && j.ok && j.suite) {
+        fusionner(L, j.suite);
+        /* Pack examen : la leçon d'une autre séquence s'ouvre en RÉVISION (sans le cours entier). */
+        if (j.suite.mode === "revision") L.modeRevision = true;
+        cb(null); return;
+      }
       if (j && j.token) poser(j.token);
       if (j && j.raison === "connexion") poser("");
-      cb({ raison: (j && j.raison) || "reseau", classe: j && j.classe, classes: (j && j.classes) || [], max: j && j.max });
+      cb({ raison: (j && j.raison) || "reseau", classe: j && j.classe, classes: (j && j.classes) || [], max: j && j.max,
+           sequence: j && j.sequence, trimestre: j && j.trimestre, achetees: (j && j.achetees) || [] });
     }).catch(function () { cb({ raison: "reseau" }); });
   }
 
@@ -40,8 +54,19 @@
     debit: "Trop de demandes en même temps depuis ce réseau. Réessaie dans une minute.",
     reseau: "La connexion a échoué. Vérifie ta connexion internet puis recharge la page.",
     classe_a_choisir: "",
-    classe_hors_formule: ""
+    classe_hors_formule: "",
+    sequence: "",
+    ferme: "Les leçons sont momentanément fermées. Reviens un peu plus tard."
   };
+  /* Packs par période (01/12/2026) : la leçon est dans une séquence que l'élève n'a pas achetée. */
+  function blocSequence(etat, A) {
+    var s = +etat.sequence || 0, t = +etat.trimestre || Math.ceil(s / 2), a = etat.achetees || [];
+    var nt = t === 1 ? "1ᵉʳ" : t + "ᵉ";
+    var deja = a.length ? " Tu as déjà " + (a.length > 1 ? "les séquences " : "la séquence ") + a.join(", ") + "." : "";
+    return '<p class="mur-m">Cette leçon est au programme de la <b>séquence ' + s + '</b> (' + nt + ' trimestre).' + A.esc(deja) +
+      ' Pour la lire en entier, prends le <b>pack Séquence ' + s + '</b> ou le <b>pack ' + nt + ' trimestre</b>. En classe d’examen, le <b>pack spécial examen</b> ouvre la révision de toute l’année.</p>' +
+      '<p><a class="btn-l" href="/app.html#tarifs">Voir les packs</a></p>';
+  }
   /* « 1re-c » → « 1re C », « tle » → « Terminale » : la classe telle que l'élève la nomme. */
   function libClasse(c) {
     c = String(c || "");
@@ -77,8 +102,8 @@
         '<label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>' +
         '<button type="submit" class="btn-l">Lire la suite</button></form></details>'
       : "";   /* 14/11/2026 : replié sous l'offre, ouvert d'office après un identifiant refusé */
-    return '<section class="mur" aria-label="Suite réservée aux abonnés"><p class="mur-t">' + CADENAS + (/^classe_/.test(etat.raison) ? 'Cette classe n\'est pas encore dans ta formule' : 'La suite de cette leçon est réservée aux abonnés') + '</p>' +
-      (/^classe_/.test(etat.raison) ? blocClasse(etat, A) : '<p class="mur-m" data-mur-msg>' + A.esc(MSG[etat.raison] || MSG.reseau) + '</p>') +
+    return '<section class="mur" aria-label="Suite réservée aux abonnés"><p class="mur-t">' + CADENAS + (/^classe_/.test(etat.raison) ? 'Cette classe n\'est pas encore dans ta formule' : (etat.raison === "sequence" ? 'Cette séquence n\'est pas dans tes packs' : 'La suite de cette leçon est réservée aux abonnés')) + '</p>' +
+      (/^classe_/.test(etat.raison) ? blocClasse(etat, A) : (etat.raison === "sequence" ? blocSequence(etat, A) : '<p class="mur-m" data-mur-msg>' + A.esc(MSG[etat.raison] || MSG.reseau) + '</p>')) +
       fermees.filter(function (p) { return p.illus; }).map(function (p) { return '<figure class="illus mur-schema">' + ((W.VRT_CM && W.VRT_CM.depuisSvg && W.VRT_CM.depuisSvg(p.illus.svg)) || p.illus.svg) + '<figcaption><b>Schéma offert</b> · ' + A.esc(p.t) + ' — ' + A.esc(p.illus.legende || "") + '</figcaption></figure>'; }).join("") +
       (fermees.length ? '<ol class="mur-l">' + fermees.map(function (p) { return '<li>' + CADENAS + A.esc(p.t) + '</li>'; }).join("") + '</ol>' : "") +
       '<p class="mur-p">Avec ' + (L.labo ? 'un labo à manipuler, ' : '') + 'un entraînement corrigé au format de l\'examen, la fiche de révision et un quiz de ' + (L.nq || 0) + ' questions corrigées.</p>' +
