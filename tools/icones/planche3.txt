@@ -1,0 +1,12 @@
+r-cadenas
+r-ampoule
+r-etoile
+r-lecture
+r-liste
+r-loupe
+r-groupe
+r-ecole
+r-diplome
+r-coche
+r-bulle
+r-flamme

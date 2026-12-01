@@ -1,0 +1,4 @@
+r-mascotte
+r-mascotte-bravo
+r-mascotte-pense
+r-mascotte-lit

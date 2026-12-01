@@ -1,3 +1,7 @@
+## Apprendre : géographie de 6e, lot 3 gratuit (01/12/2026, branche geo-6e-lot3)
+
+Suite des lots 1 et 2 (#446, #453). Fichier `apprendre/_src/45-geo-6e-3.js`, 3 leçons GRATUITES : rang 7 `6e-geo-notion-environnement` (Limbe, éléments de l'environnement, déchets 50 × 0,2 kg, 3 R), rang 8 `6e-geo-milieux-bioclimatiques` (Douala → Maroua, forêt/savane/steppe, − 0,6 °C / 100 m), rang 9 `6e-geo-tp-diagramme-ombrothermique` (Garoua, P = 2T, 6 mois secs). Suite prévue : rangs 10 à 12 (agressions contre les milieux, TD localité, TP gestion des déchets).
+
 ## Apprendre : leçons approfondies de 3e, lot 3 + textes alternatifs des lots 1-2 (24/11/2026, branche apprendre-approfondies-3e-lot3)
 
 Demandes de Jacques : « continue les autres leçons » (leçons approfondies de 3e), puis « synchronise avec les autres agents ».
