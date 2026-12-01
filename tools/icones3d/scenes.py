@@ -644,14 +644,17 @@ def _loupe_sv(p):
     return union((tore(tr(q, (0, 0.35, 0), rot('x', np.pi / 2)), 0.62, 0.09), 1), (capsule(q, (0, -0.3, 0), (0, -1.2, 0), 0.12), 2))
 
 @scene('r-groupe')
-def groupe(p):
+def groupe(p):                       # deux personnes : tête, cou, épaules arrondies
     out = []
-    for dx, dz, k, s in ((-0.45, -0.3, 1, 0.85), (0.4, 0.2, 2, 1.0)):
-        t = sphere(tr(p, (dx, 0.35 * s + 0.1, dz)), 0.36 * s)
-        b = np.maximum(sphere(np.stack([(p[:, 0] - dx) / (0.95 * s), (p[:, 1] + 0.85) / (0.8 * s), (p[:, 2] - dz) / (0.6 * s)], -1), 1.0) * 0.6 * s, -(p[:, 1] + 0.85))
-        out.append((lisse(t, b, 0.04), k))
+    for dx, dz, k, sc in ((-0.48, -0.35, 1, 0.88), (0.42, 0.15, 2, 1.0)):
+        q = (p - np.array([dx, 0, dz])) / sc
+        tete = sphere(tr(q, (0, 0.42, 0)), 0.42)
+        cou = cylY(tr(q, (0, -0.05, 0)), 0.16, 0.14, 0.05)
+        buste = np.maximum(sphere(np.stack([q[:, 0] / 1.15, (q[:, 1] + 1.05) / 0.85, q[:, 2] / 0.65], -1), 0.92) * 0.65, -(q[:, 1] + 1.05))
+        corps = lisse(cou, buste, 0.12)
+        out.append((np.minimum(tete, corps) * sc, k))
     return union(*out)
-M_GROUPE = {1: laque((0.55, 0.40, 0.85), 0.25), 2: laque((0.25, 0.48, 0.90), 0.25)}
+M_GROUPE = {1: laque((0.95, 0.55, 0.35), 0.3), 2: laque((0.25, 0.48, 0.90), 0.3)}
 
 @scene('r-ecole')
 def ecole(p):
