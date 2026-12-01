@@ -1940,6 +1940,45 @@
   "u": "/ressources/sequentielles/3e-seq2-histoire.html"
  },
  {
+  "id": "3e-blanc-t1-1-histoire",
+  "classe": "3e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": "t1-1",
+  "rangs": [
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-1-histoire.html"
+ },
+ {
+  "id": "3e-blanc-t1-2-histoire",
+  "classe": "3e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": "t1-2",
+  "rangs": [
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-2-histoire.html"
+ },
+ {
+  "id": "3e-blanc-t1-3-histoire",
+  "classe": "3e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": "t1-3",
+  "rangs": [
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-3-histoire.html"
+ },
+ {
   "id": "3e-seq3-histoire",
   "classe": "3e",
   "m": "histoire",
