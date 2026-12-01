@@ -147,30 +147,32 @@
   /* ════════ ICÔNES 3D (01/12/2026) ════════
      Jacques : « change mes icônes en 3D ». Pictogrammes Fluent 3D (Microsoft,
      licence MIT), auto-hébergés en WebP 128 px dans /assets/3d/ — aucune
-     dépendance à un CDN, ~4 Ko par icône. Une icône absente de ces tables
+     dépendance à un CDN, ~4 Ko par icône. Les fichiers « r-* » sont les icônes
+     réalistes des maquettes de Jacques (détourées, WebP 128 px) : elles priment
+     sur les Fluent partout où elles existent. Une icône absente de ces tables
      garde son dessin SVG d'origine : rien ne casse. */
   var D3 = "/assets/3d/";
   var M3D = { /* sprite des matières → icône 3D */
-    "m-francais": "livre-ouvert", "m-anglais": "bulle", "m-maths": "equerre", "m-pct": "atome", "m-pct-violet": "atome",
-    "m-pct-orange": "tube", "m-svt": "adn", "m-histoire": "parchemin", "m-geo": "globe", "m-ecm": "balance",
+    "m-francais": "r-francais", "m-anglais": "r-anglais", "m-maths": "r-maths", "m-pct": "atome", "m-pct-violet": "atome",
+    "m-pct-orange": "r-fiole", "m-svt": "adn", "m-histoire": "r-histoire", "m-geo": "globe", "m-ecm": "balance",
     "m-philo": "cerveau", "m-info": "ordi", "m-langues": "bulle", "m-langues-bleu": "bulle", "m-langues-orange": "bulle",
     "m-langues-vert": "bulle", "m-langues-teal": "bulle", "m-lcn": "tambour", "m-lcn-violet": "masques", "m-antique": "temple",
     "m-antique-teal": "temple", "m-eps": "ballon", "m-arts": "palette", "m-tm": "outils", "m-esf": "cuisine", "m-orient": "boussole",
     "p-eleve": "diplome", "p-parent": "maison", "p-enseignant": "ecole"
   };
   var I3D = { /* sprite du site (si) → icône 3D */
-    "i-megaphone": "megaphone", "i-calendar": "calendrier", "i-clipboard-check": "presse-papier", "i-star": "etoile", "i-pen": "crayon", "i-annales": "annales",
+    "i-megaphone": "megaphone", "i-calendar": "r-calendrier", "i-clipboard-check": "r-presse-papier", "i-star": "etoile", "i-pen": "crayon", "i-annales": "annales",
     "i-award": "medaille", "i-school": "ecole", "i-message": "bulle", "i-graduation": "diplome", "i-clock": "reveil",
-    "i-book-open": "livre-ouvert", "i-book": "livre-bleu", "i-lock": "cadenas", "i-users": "groupe", "i-tool": "outils",
-    "i-lightbulb": "ampoule", "i-key": "cle", "i-target": "cible", "i-sparkle": "etincelles", "i-refresh": "fleches",
-    "i-play": "lecture", "i-globe": "reseau", "i-gauge": "graphique", "i-gamepad": "manette", "i-flask": "tube",
-    "i-feather": "plume", "i-calculator": "abaque", "i-brain": "cerveau", "i-file-text": "page", "i-notebook": "memo",
+    "i-book-open": "r-livre-ouvert", "i-book": "r-livre", "i-lock": "cadenas", "i-users": "groupe", "i-tool": "outils",
+    "i-lightbulb": "ampoule", "i-key": "cle", "i-target": "r-cible", "i-sparkle": "etincelles", "i-refresh": "fleches",
+    "i-play": "lecture", "i-globe": "reseau", "i-gauge": "graphique", "i-gamepad": "manette", "i-flask": "r-fiole",
+    "i-feather": "plume", "i-calculator": "r-calculatrice", "i-brain": "cerveau", "i-file-text": "page", "i-notebook": "memo",
     "i-search": "loupe", "i-shield": "bouclier", "i-chart": "graphique", "i-map": "carte", "i-compass": "boussole",
     "i-steps": "liste", "i-mic": "bulle", "i-scale": "balance", "i-home": "maison", "i-badge": "medaille", "i-puzzle": "manette"
   };
   var P3D = { /* pictogrammes décoratifs (pic) → icône 3D ; les pictos d'action (flèche, corbeille…) restent au trait */
-    flamme: "feu", cadeau: "cadeau", livre: "livres", plume: "plume", cible: "cible", boussole: "boussole", masques: "masques",
-    horloge: "reveil", chrono: "sablier", fiole: "tube", manette: "manette", calcul: "abaque", doc: "page", aide: "question"
+    flamme: "feu", cadeau: "cadeau", livre: "r-livres", plume: "plume", cible: "r-cible", boussole: "boussole", masques: "masques",
+    horloge: "reveil", chrono: "r-sablier", fiole: "r-fiole", manette: "manette", calcul: "r-calculatrice", doc: "page", aide: "question"
   };
   function img3d(f, taille, cls, extra) {
     return '<img class="i3d' + (cls ? " " + cls : "") + '" src="' + D3 + f + '.webp" width="' + taille + '" height="' + taille + '" alt="" aria-hidden="true" decoding="async" draggable="false"' + (extra || "") + '>';

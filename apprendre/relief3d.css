@@ -255,3 +255,14 @@ html:root body button.voir-plus{border:0!important;background:none!important;box
 html:root body button.voir-plus::after{content:" ›";font-size:17px}
 html:root body button.voir-plus[aria-expanded="true"]::after{content:" ‹"}
 html:root body button.voir-plus:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ════════ MASCOTTE ET ICÔNES RÉALISTES (01/12/2026) ════════ */
+html:root body .kalao-r{display:flex!important;align-items:center;gap:12px;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.kalao-img{flex:0 0 120px;width:120px;height:120px;filter:drop-shadow(0 8px 10px rgba(16,32,80,.18));animation:kalaoV 4s ease-in-out infinite}
+html:root body .kalao-r p{position:relative;margin:0;padding:14px 16px!important;border:0!important;border-radius:20px!important;
+  background:linear-gradient(160deg,#EAF1FF,#DCE7FB)!important;color:#1F2A44!important;font:500 16px/1.45 var(--sans)!important;box-shadow:0 8px 18px -12px rgba(30,73,155,.5)!important}
+html:root body .kalao-r p::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:0;border-right-color:#E6EEFF}
+@keyframes kalaoV{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.kalao-img{animation:none}}
+/* icônes réalistes : un peu plus grandes là où elles portent la page */
+html:root body .ms-m img.i3d[src*="/r-"]{width:60px!important;height:60px!important}
