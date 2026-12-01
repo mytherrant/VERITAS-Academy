@@ -1,3 +1,11 @@
+## SVT Tle D : qui réécrit quels rangs (coordination anti-doublons, 01/12/2026)
+
+Deux sessions ont réécrit en parallèle des leçons à verrou de SVT Tle D. Elles se sont chevauchées sur 8 rangs : r33, r34, r35, r36, r41, r44, r45 et r46. La session « SVT Tle D réécrites » (lots sciences 5 et 7, PR #439 et #451) et la session des leçons approfondies (PR #442 et #455) ont chacune produit un aperçu et un JSON pour ces rangs.
+- **Aperçus en ligne pour ces 8 rangs** : ceux des lots sciences 5 et 7, fusionnés en dernier. Le JSON à déposer est donc celui de ces lots ; la version « approfondie » de ces 8 JSON est à écarter.
+- **Rangs de la session « SVT Tle D réécrites »** : r02 à r46, puis les rangs encore à l'ancien gabarit : r49, r66, r68, r71 à r83, r85 à r98.
+- **Rangs de la session des leçons approfondies** : r47, r48, r50 à r65, r67, r69, r70, r84 (ne pas les refaire).
+- **Avant tout nouveau lot** : vérifier dans `apprendre/apercus-tle-d.js` que le rang est encore à l'ancien gabarit (pas de clé `enquete`). `ajouter_apercus.cjs --remplace` écrase sans prévenir l'aperçu d'une autre session.
+
 ## Apprendre : leçons approfondies de 3e, lot 3 + textes alternatifs des lots 1-2 (24/11/2026, branche apprendre-approfondies-3e-lot3)
 
 Demandes de Jacques : « continue les autres leçons » (leçons approfondies de 3e), puis « synchronise avec les autres agents ».
