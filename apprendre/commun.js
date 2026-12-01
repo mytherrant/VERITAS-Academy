@@ -144,7 +144,48 @@
     var r = document.documentElement.style;
     r.setProperty("--mt", m.t[0]); r.setProperty("--mt-pale", m.t[1]);
   }
-  function ico(id, taille) { taille = taille || 26; return '<svg width="' + taille + '" height="' + taille + '" aria-hidden="true"><use href="' + ICO + '#' + id + '"/></svg>'; }
+  /* ════════ ICÔNES 3D (01/12/2026) ════════
+     Jacques : « change mes icônes en 3D ». Pictogrammes Fluent 3D (Microsoft,
+     licence MIT), auto-hébergés en WebP 128 px dans /assets/3d/ — aucune
+     dépendance à un CDN, ~4 Ko par icône. Une icône absente de ces tables
+     garde son dessin SVG d'origine : rien ne casse. */
+  var D3 = "/assets/3d/";
+  var M3D = { /* sprite des matières → icône 3D */
+    "m-francais": "livre-ouvert", "m-anglais": "bulle", "m-maths": "equerre", "m-pct": "atome", "m-pct-violet": "atome",
+    "m-pct-orange": "tube", "m-svt": "adn", "m-histoire": "parchemin", "m-geo": "globe", "m-ecm": "balance",
+    "m-philo": "cerveau", "m-info": "ordi", "m-langues": "bulle", "m-langues-bleu": "bulle", "m-langues-orange": "bulle",
+    "m-langues-vert": "bulle", "m-langues-teal": "bulle", "m-lcn": "tambour", "m-lcn-violet": "masques", "m-antique": "temple",
+    "m-antique-teal": "temple", "m-eps": "ballon", "m-arts": "palette", "m-tm": "outils", "m-esf": "cuisine", "m-orient": "boussole",
+    "p-eleve": "diplome", "p-parent": "maison", "p-enseignant": "ecole"
+  };
+  var I3D = { /* sprite du site (si) → icône 3D */
+    "i-megaphone": "megaphone", "i-calendar": "calendrier", "i-clipboard-check": "presse-papier", "i-star": "etoile", "i-pen": "crayon",
+    "i-award": "medaille", "i-school": "ecole", "i-message": "bulle", "i-graduation": "diplome", "i-clock": "reveil",
+    "i-book-open": "livre-ouvert", "i-book": "livre-bleu", "i-lock": "cadenas", "i-users": "groupe", "i-tool": "outils",
+    "i-lightbulb": "ampoule", "i-key": "cle", "i-target": "cible", "i-sparkle": "etincelles", "i-refresh": "fleches",
+    "i-play": "lecture", "i-globe": "reseau", "i-gauge": "graphique", "i-gamepad": "manette", "i-flask": "tube",
+    "i-feather": "plume", "i-calculator": "abaque", "i-brain": "cerveau", "i-file-text": "page", "i-notebook": "memo",
+    "i-search": "loupe", "i-shield": "bouclier", "i-chart": "graphique", "i-map": "carte", "i-compass": "boussole",
+    "i-steps": "liste", "i-mic": "bulle", "i-scale": "balance", "i-home": "maison", "i-badge": "medaille", "i-puzzle": "manette"
+  };
+  var P3D = { /* pictogrammes décoratifs (pic) → icône 3D ; les pictos d'action (flèche, corbeille…) restent au trait */
+    flamme: "feu", cadeau: "cadeau", livre: "livres", plume: "plume", cible: "cible", boussole: "boussole", masques: "masques",
+    horloge: "reveil", chrono: "sablier", fiole: "tube", manette: "manette", calcul: "abaque", doc: "page", aide: "question"
+  };
+  function img3d(f, taille, cls, extra) {
+    return '<img class="i3d' + (cls ? " " + cls : "") + '" src="' + D3 + f + '.webp" width="' + taille + '" height="' + taille + '" alt="" aria-hidden="true" decoding="async" draggable="false"' + (extra || "") + '>';
+  }
+  function ico(id, taille) { taille = taille || 26; if (M3D[id]) return img3d(M3D[id], taille, "i3d-m"); return '<svg width="' + taille + '" height="' + taille + '" aria-hidden="true"><use href="' + ICO + '#' + id + '"/></svg>'; }
+  /* Remplace, dans un fragment déjà dans la page, les <svg><use href="…#id"> statiques par leur icône 3D. */
+  function en3d(racine) {
+    ((racine && racine.querySelectorAll) ? racine : document).querySelectorAll("svg > use").forEach(function (u) {
+      var h = u.getAttribute("href") || u.getAttribute("xlink:href") || "", id = h.split("#")[1], f = M3D[id] || I3D[id], s = u.parentNode;
+      if (!f || !s.parentNode || u.id || s.closest(".no3d")) return;
+      var t = parseInt(s.getAttribute("width"), 10) || Math.round(s.getBoundingClientRect().width) || 24;
+      var w = document.createElement("span"); w.innerHTML = img3d(f, t, s.getAttribute("class") || "");
+      s.parentNode.replaceChild(w.firstChild, s);
+    });
+  }
   /* Pictogrammes d'interface (pas d'émoji) : SVG au trait, couleur = currentColor. */
   var PIC = {
     fiole: '<path d="M9 3h6M10 3v6.2L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9.2V3"/><path d="M7.5 15h9"/>',
@@ -176,7 +217,7 @@
     etoile: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
     livre: '<path d="M3 5.5c2.7-.9 5.6-.6 8.2 1v13c-2.6-1.6-5.5-1.9-8.2-1zM21 5.5c-2.7-.9-5.6-.6-8.2 1v13c2.6-1.6 5.5-1.9 8.2-1z"/>'
   };
-  function pic(nom, taille, extra) { return '<svg class="pic" width="' + (taille || 16) + '" height="' + (taille || 16) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || "") + '>' + (PIC[nom] || "") + '</svg>'; }
+  function pic(nom, taille, extra) { if (nom === "etoile" && !extra) return img3d("etoile", taille || 16, "pic"); if (P3D[nom]) return img3d(P3D[nom], taille || 16, "pic"); return '<svg class="pic" width="' + (taille || 16) + '" height="' + (taille || 16) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || "") + '>' + (PIC[nom] || "") + '</svg>'; }
   function etoiles(n) { var s = ""; for (var i = 0; i < 3; i++) s += pic("etoile", 30, ' style="color:' + (i < n ? "#D9A21B" : "#DCE1EA") + ';fill:' + (i < n ? "#FFC93C" : "#EEF1F6") + '"'); return '<span class="etoiles" role="img" aria-label="' + n + ' étoile' + (n > 1 ? "s" : "") + ' sur 3">' + s + '</span>'; }
 
   /* Les langues partagent une icône : une étiquette les distingue (DE, ES, IT, 中, ع, LN, CU). */
@@ -604,7 +645,7 @@
   }
   function leconsExiste(c, m) { var p = (W.VRT_PROG || {})[c] || {}; return PAR_ID[m] && PAR_ID[m].minesec.some(function (s) { return p[s]; }); }
   /* icônes du site : même sprite et même trait que la vitrine et les pages publiques */
-  function si(nom, taille) { taille = taille || 20; return '<svg class="si" width="' + taille + '" height="' + taille + '" aria-hidden="true" focusable="false"><use href="/assets/veritas-icons.svg#' + nom + '"/></svg>'; }
+  function si(nom, taille) { taille = taille || 20; if (I3D[nom]) return img3d(I3D[nom], taille, "si"); return '<svg class="si" width="' + taille + '" height="' + taille + '" aria-hidden="true" focusable="false"><use href="/assets/veritas-icons.svg#' + nom + '"/></svg>'; }
   /* « -Mouvement… - Mouvement… », « n Langue… », « 39 : Langue… », « 0rthographe », « Titres des leçons » :
      scories de la fiche source. Les rangs ne changent pas ; une ligne d'en-tête renvoie "" et n'est pas affichée. */
   function titreL(t) {
@@ -727,7 +768,24 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", habiller); else habiller();
   }
 
+  /* Icônes 3D partout : la page statique une fois, puis SEULEMENT les nœuds que les autres
+     scripts ajoutent (jamais de re-balayage complet : la page reste fluide). */
+  (function () {
+    if (typeof document === "undefined") return;   /* chargé hors navigateur (bancs, générateurs) */
+    var file = [], att = false;
+    function passe() { att = false; var l = file; file = []; for (var i = 0; i < l.length; i++) { try { if (l[i].isConnected) en3d(l[i]); } catch (e) { } } }
+    function ajoute(n) { file.push(n); if (!att) { att = true; (W.requestAnimationFrame || setTimeout)(passe); } }
+    function obs() {
+      ajoute(document);
+      if (!W.MutationObserver || !document.body) return;
+      new MutationObserver(function (ms) {
+        for (var i = 0; i < ms.length; i++) { var a = ms[i].addedNodes; for (var j = 0; j < a.length; j++) { var n = a[j]; if (n.nodeType === 1 && (n.tagName === "svg" || n.querySelector && n.querySelector("svg > use"))) ajoute(n.tagName === "svg" ? n.parentNode : n); } }
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+    if (document.body) obs(); else document.addEventListener("DOMContentLoaded", obs);
+  })();
+
   W.VRT.app = { cfg: CFG, FORMULES: FORMULES, HUMAIN: HUMAIN, WA: WA_VERITAS, cahierDefaut: cahierDefaut, replier: replier, titreL: titreL, si: si, net: net, ton: ton, GROUPES: GROUPES, chargerCatalogue: chargerCatalogue, FAMILLES: FAMILLES, famDe: famDe, resLecon: resLecon, resDeMatiere: resDeMatiere, resClasse: resClasse, gratuitDabord: gratuitDabord, selectionGratuite: selectionGratuite, leconsDeRes: leconsDeRes, carteRes: carteRes, pastilles: pastilles, MATIERES: MATIERES, PAR_ID: PAR_ID, CLASSES: CLASSES, lire: lire, ecrire: ecrire, noterJour: noterJour, serie: serie,
-    marquerLu: marquerLu, noterQuiz: noterQuiz, teinter: teinter, ico: ico, icoM: icoM, pic: pic, etoiles: etoiles, esc: esc, slug: slug, rail: rail, chiffreSerie: chiffreSerie, scenesPour: scenesPour, jour: jour,
+    marquerLu: marquerLu, noterQuiz: noterQuiz, teinter: teinter, ico: ico, en3d: en3d, img3d: img3d, icoM: icoM, pic: pic, etoiles: etoiles, esc: esc, slug: slug, rail: rail, chiffreSerie: chiffreSerie, scenesPour: scenesPour, jour: jour,
     exporterImage: exporterImage, offre: offre, cahierPour: cahierPour, melanger: melanger, boutonsImage: boutonsImage, filigraneCanvas: filigraneCanvas };
 })(window);
