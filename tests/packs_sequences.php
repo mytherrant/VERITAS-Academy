@@ -134,6 +134,19 @@ ok('Les six séquences sont représentées', count(array_intersect([1, 2, 3, 4, 
 ok('Une leçon connue : 3e-maths-thales située au 1er trimestre', in_array(vrt_sequence_de_lecon('3e-maths-thales'), [1, 2], true), (string) vrt_sequence_de_lecon('3e-maths-thales'));
 ok('Un identifiant inconnu n’est pas une leçon', !vrt_est_lecon('epreuve-qui-n-existe-pas'));
 
+titre('⑦ bis Épreuves et examens blancs selon les packs');
+$P1 = ['toutes' => false, 'seq' => [3], 'revision' => false];
+$T2 = ['toutes' => false, 'seq' => [3, 4], 'revision' => false];
+$EX = ['toutes' => false, 'seq' => [], 'revision' => true];
+ok('Pack séquence 3 : épreuve de la séquence 3 ouverte', vrt_epreuve_dans_periode('3e-seq3-mathematiques', $P1));
+ok('Pack séquence 3 : épreuve de la séquence 4 fermée', !vrt_epreuve_dans_periode('3e-seq4-mathematiques', $P1));
+ok('Pack séquence 3 seul : examen blanc du 2ᵉ trimestre fermé', !vrt_epreuve_dans_periode('3e-blanc-t2-1-mathematiques', $P1));
+ok('Pack 2ᵉ trimestre : ses 3 examens blancs ouverts', vrt_epreuve_dans_periode('3e-blanc-t2-3-mathematiques', $T2));
+ok('Pack 2ᵉ trimestre : examen blanc du 1ᵉʳ trimestre fermé', !vrt_epreuve_dans_periode('3e-blanc-t1-1-mathematiques', $T2));
+ok('Pack 2ᵉ trimestre : examen blanc de fin d’année fermé', !vrt_epreuve_dans_periode('3e-blanc-mathematiques', $T2));
+ok('Pack examen : tout est ouvert', vrt_epreuve_dans_periode('3e-blanc-mathematiques', $EX) && vrt_epreuve_dans_periode('3e-seq1-svt', $EX));
+ok('Identifiant qui n’est pas une épreuve : non concerné', vrt_epreuve_dans_periode('labo-ohm', $P1));
+
 titre('⑧ Interrupteurs d’accès de l’administration');
 ok('Par défaut : normal', vrt_acces_ressource([], 'lecons') === 'normal');
 ok('Réglé : ferme', vrt_acces_ressource(['paywall' => ['acces' => ['scenes' => 'ferme']]], 'scenes') === 'ferme');

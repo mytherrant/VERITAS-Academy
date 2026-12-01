@@ -907,6 +907,22 @@ if (!defined('VRT_AUTH_LIB')) {
     function vrt_sequence_de_lecon(string $id): int {
         return (int) (vrt_table_sequences()[$id] ?? 0);
     }
+    /**
+     * ÉPREUVES ET PACKS (01/12/2026). Une épreuve séquentielle ou un examen blanc
+     * est-il couvert par la période d'un compte (vrt_sequences_compte) ?
+     *   <classe>-seq<N>-<matière>        : séquence N achetée, ou pack examen ;
+     *   <classe>-blanc-t<T>-<n>-<matière> : les DEUX séquences du trimestre T, ou pack examen ;
+     *   <classe>-blanc-<matière>         : pack examen (examen blanc de fin d'année).
+     * Tout autre identifiant n'est pas une épreuve : true.
+     */
+    function vrt_epreuve_dans_periode(string $id, array $periode): bool {
+        if (!empty($periode['toutes']) || !empty($periode['revision'])) return true;
+        $seq = $periode['seq'] ?? [];
+        if (preg_match('/-seq([1-6])-[a-z]+$/', $id, $m)) return in_array((int) $m[1], $seq, true);
+        if (preg_match('/-blanc-t([1-3])-[1-3]-[a-z]+$/', $id, $m)) { $t = (int) $m[1]; return in_array(2 * $t - 1, $seq, true) && in_array(2 * $t, $seq, true); }
+        if (preg_match('/-blanc-[a-z]+$/', $id)) return false;
+        return true;
+    }
     /** Cet identifiant est-il une leçon d'Apprendre (présente dans la carte des séquences) ? */
     function vrt_est_lecon(string $id): bool {
         return array_key_exists($id, vrt_table_sequences());

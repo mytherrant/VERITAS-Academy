@@ -254,6 +254,13 @@ if (!$achetee && $estLecon && !$periode['toutes']) {
     }
 }
 
+/* Épreuve séquentielle ou examen blanc hors des packs du compte (achat à l'unité : toujours ouvert). */
+if (!$achetee && !$estLecon && !$periode['toutes'] && !vrt_epreuve_dans_periode($id, $periode)) {
+    $r = ['ok' => false, 'raison' => 'periode_epreuve', 'achetees' => $periode['seq']];
+    if ($nouveau !== '') $r['token'] = $nouveau;
+    appr_rep($r);
+}
+
 /* PDF d'un abonné : compté avec les fiches (vrt_quota_fiches, fenêtres 24 h / 7 j / 30 j).
    Énoncé et corrigé d'une même épreuve font UN document. Une épreuve achetée à
    l'unité n'est pas comptée : elle est payée pour elle-même. */
