@@ -154,7 +154,7 @@
      son dessin SVG d'origine (sprite des matières, pictos au trait) : jamais d'emoji. */
   var M3D = { /* sprite des matières → illustration réaliste */
     "m-francais": "r-francais", "m-anglais": "r-anglais", "m-maths": "r-maths", "m-pct": "r-fiole-violette", "m-pct-violet": "r-fiole-violette",
-    "m-pct-orange": "r-fiole", "m-svt": "r-feuille", "m-histoire": "r-histoire", "m-geo": "r-globe",
+    "m-pct-orange": "r-fiole", "m-svt": "r-feuille", "m-histoire": "r-histoire", "m-geo": "r-globe", "m-ecm": "r-ecm",
     "m-langues": "r-bulle", "m-langues-bleu": "r-bulle", "m-langues-orange": "r-bulle", "m-langues-vert": "r-bulle", "m-langues-teal": "r-bulle",
     "m-lcn": "r-bulle", "m-antique": "r-antique", "m-antique-teal": "r-antique", "m-orient": "r-boussole",
     "p-eleve": "r-profil", "p-parent": "r-maison"
@@ -163,7 +163,7 @@
     "i-megaphone": "r-megaphone", "i-calendar": "r-calendrier", "i-clipboard-check": "r-presse-papier", "i-pen": "r-crayon",
     "i-award": "r-trophee", "i-badge": "r-trophee", "i-message": "r-bulle", "i-clock": "r-horloge", "i-book-open": "r-livre-ouvert",
     "i-book": "r-livre", "i-target": "r-cible", "i-globe": "r-globe", "i-map": "r-globe", "i-flask": "r-fiole", "i-feather": "r-plume",
-    "i-calculator": "r-calculatrice", "i-compass": "r-boussole", "i-gauge": "r-trophee", "i-home": "r-maison", "i-annales": "r-livres"
+    "i-calculator": "r-calculatrice", "i-compass": "r-boussole", "i-gauge": "r-progres", "i-key": "r-cle", "i-home": "r-maison", "i-annales": "r-livres"
   };
   var P3D = { /* pictogrammes décoratifs (pic) → illustration réaliste ; les pictos d'action restent au trait */
     flamme: "r-flamme", cadeau: "r-cadeau", livre: "r-livres", plume: "r-plume", cible: "r-cible", boussole: "r-boussole",
