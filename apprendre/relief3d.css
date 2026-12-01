@@ -113,7 +113,7 @@ html:root body .pas>img.i3d{width:115%!important;height:115%!important;margin:0!
    cadres qui ont une fonction : cartes de tarifs (.fo) et tableau des notes.
    Spécificité « html:root body » : modele.css et apprendre.css posent leurs
    boîtes avec « html body … !important ». */
-html:root body :is(a.ms-l,a.res-c,a.tp-c,a.mat,a.bloc,a.scene,div.carte-a,div.objectif,div.ms-as,div.cal-cpt,div.prog-niv,div.prog-badges,
+html:root body :is(a.ms-l,a.res-c,a.tp-c,a.mat,a.bloc,a.scene,div.carte-a,div.objectif,div.ms-as,div.prog-niv,div.prog-badges,
   section.gout,section.defi,section.prof-fr,header.bandeau.ent,aside.nt-bilan,a.su-prec,a.su-suiv,button.porte,.formats button){
   background:none!important;border:0!important;box-shadow:none!important;outline-offset:2px}
 /* rangées de liste : filet discret, survol teinté */
@@ -293,3 +293,7 @@ html:root body .res-fam>.res-int{margin-left:0!important;padding-left:0!importan
 /* annales rangées par matière : pas de pastille, alignement sous le nom de la matière */
 html:root body a.res-c.res-cm .res-p{display:none!important}
 html:root body .res-g>a.res-c:not(.res-cm)>span.res-p.res-p{background:color-mix(in srgb,var(--k,#1E499B) 12%,#fff)!important}
+
+/* Calendrier sous Ma semaine (02/12/2026) ; le compte à rebours garde son fond bleu nuit (texte blanc lisible). */
+.mon-cal{margin:8px 0 26px}
+.mon-cal>.carte-a>h3{display:flex;align-items:center;gap:10px;font:800 20px var(--sans);color:#0F1B3D;margin:0 0 12px}
