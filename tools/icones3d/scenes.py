@@ -966,6 +966,20 @@ def _qr(P, N):
     c[mod] = (0.08, 0.09, 0.14); return c
 M_QR = {1: dict(couleur=_qr, rugosite=0.4, vernis=0.4)}
 
+
+@scene('r-manette')
+def manette(p):                      # manette de jeu : corps galbé, poignées, croix, boutons colorés
+    corps = boite(tr(p, (0, 0.15, 0)), (0.85, 0.38, 0.22), 0.22)
+    pg = sphere(np.stack([(p[:, 0] + 0.72) / 0.42, (p[:, 1] + 0.22) / 0.55, p[:, 2] / 0.26], -1), 1.0) * 0.26
+    pd = sphere(np.stack([(p[:, 0] - 0.72) / 0.42, (p[:, 1] + 0.22) / 0.55, p[:, 2] / 0.26], -1), 1.0) * 0.26
+    c = lisse(lisse(corps, pg, 0.18), pd, 0.18)
+    croix = np.minimum(boite(tr(p, (-0.52, 0.2, 0.24)), (0.17, 0.055, 0.04), 0.02), boite(tr(p, (-0.52, 0.2, 0.24)), (0.055, 0.17, 0.04), 0.02))
+    bt = [(sphere(tr(p, (0.52 + dx, 0.2 + dy, 0.22)), 0.075), k) for (dx, dy), k in (((0, 0.13), 3), ((0.13, 0), 4), ((0, -0.13), 5), ((-0.13, 0), 6))]
+    sticks = np.minimum(cylY(tr(p, (-0.22, -0.12, 0.22), rot('x', np.pi / 2)), 0.1, 0.05, 0.04), cylY(tr(p, (0.22, -0.12, 0.22), rot('x', np.pi / 2)), 0.1, 0.05, 0.04))
+    return union((c, 1), (croix, 2), (sticks, 2), *bt)
+M_MANETTE = {1: laque((0.20, 0.42, 0.90), 0.22), 2: mat_((0.12, 0.13, 0.18), 0.4), 3: laque((0.15, 0.75, 0.40), 0.2),
+             4: laque((0.92, 0.22, 0.25), 0.2), 5: laque((1.0, 0.78, 0.15), 0.2), 6: laque((0.55, 0.35, 0.90), 0.2)}
+
 # ───────── tableau des scènes ─────────
 MATS = {'r-francais': M_FR, 'r-maths': M_MATHS, 'r-physique': M_PHY, 'r-chimie': M_CHIMIE, 'r-svt': M_SVT, 'r-ecm': M_ECM, 'r-philo': M_PHILO,
         'r-info': M_INFO, 'r-tambour': M_TAMB, 'r-antique': M_ANT, 'r-ballon': M_BALLON, 'r-palette': M_PAL, 'r-outils': M_OUT, 'r-marmite': M_MAR,
@@ -977,7 +991,7 @@ MATS = {'r-francais': M_FR, 'r-maths': M_MATHS, 'r-physique': M_PHY, 'r-chimie':
         'r-groupe': M_GROUPE, 'r-ecole': M_ECOLE, 'r-diplome': M_DIPL,
         'r-copies': M_COPIES, 'r-parchemin': M_PARCH, 'r-couronne': M_COUR,
         'r-smartphone': M_SMART, 'r-camion': M_CAMION, 'r-enveloppe': M_ENV, 'r-pin': M_PIN, 'r-tableau': M_TAB,
-        'r-portefeuille': M_PORTE, 'r-bouclier': M_BOUC, 'r-etincelles': M_ETINC, 'r-qr': M_QR}
+        'r-portefeuille': M_PORTE, 'r-bouclier': M_BOUC, 'r-etincelles': M_ETINC, 'r-qr': M_QR, 'r-manette': M_MANETTE}
 GONFLE = {'r-boussole': 0.0}   # cavités fines : pas d'arrondi global
 SANS_VERRE = {'r-chimie': _chimie_sv, 'r-sablier': _sab_sv, 'r-ampoule': _amp_sv, 'r-loupe': _loupe_sv}
 for code, nom in (('gb', 'r-anglais'), ('de', 'r-allemand'), ('es', 'r-espagnol'), ('it', 'r-italien'), ('cn', 'r-chinois'), ('sa', 'r-arabe')):
