@@ -152,7 +152,11 @@ seqs.forEach(s => {
   if (!fs.existsSync(path.join(R, s.u))) return err("épreuve séquentielle introuvable : " + s.u);
   const id = "sq_" + s.id.replace(/-/g, "_");
   // Examen blanc de fin d'année : tout le programme, rattaché à la matière seulement.
-  if (s.seq === "blanc") {
+  // Examens blancs de trimestre (01/12/2026, « t1-1 » … « t3-3 ») : rattachés à la matière, comme celui de fin d'année.
+  const tri = /^t([1-3])-([1-3])$/.exec(String(s.seq));
+  if (tri) {
+    items[id] = { t: "epreuve", ti: "Examen blanc n° " + tri[2] + " du " + ["", "1ᵉʳ", "2ᵉ", "3ᵉ"][+tri[1]] + " trimestre · " + s.matiere, d: "Au format de l'examen, sur le programme jusqu'à la fin du trimestre, avec corrigé et barème. Premier exercice ouvert à tous ; ouvert par le pack du trimestre ou le pack examen.", u: s.u, ab: 1 };
+  } else if (s.seq === "blanc") {
     items[id] = { t: "epreuve", ti: "Examen blanc de fin d'année · " + s.matiere, d: "Au format de l'examen, sur le programme de l'année, avec corrigé et barème. Premier exercice ouvert à tous ; 150 F sans abonnement.", u: s.u, ab: 1 };
   } else {
     items[id] = { t: "epreuve", ti: "Épreuve de la séquence " + s.seq + " · " + s.matiere, d: "Au format APC, sur les leçons de la séquence, avec corrigé et barème. Premier exercice ouvert à tous ; 150 F sans abonnement.", u: s.u, ab: 1 };

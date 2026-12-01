@@ -184,7 +184,8 @@
   /* ---------- bulle de la mascotte (pages leçon) ---------- */
   function bulle(el, texte, humeur) {
     if (!el) return;
-    el.innerHTML = '<div class="kalao-bulle">' + mascotte(humeur || "salut", 78) + '<p>' + texte + '</p></div>';
+    /* 01/12/2026 : la mascotte des maquettes de Jacques (illustration détourée, /assets/3d/r-mascotte.webp, ~14 Ko) */
+    el.innerHTML = '<div class="kalao-bulle kalao-r"><img class="kalao-img" src="/assets/3d/r-mascotte.webp" width="120" height="120" alt="" aria-hidden="true" decoding="async"><p>' + texte + '</p></div>';
   }
 
   W.VRT.jeu = { niveau: niveau, BADGES: BADGES, medaille: medaille, mascotte: mascotte, anneau: anneau, majChips: majChips, leconLue: leconLue, quizFini: quizFini,

@@ -61,7 +61,16 @@ const MATIERES = {
 const ORDRE = Object.keys(MATIERES);
 // Examen blanc de fin d'année (seq = "blanc") : même chaîne, même verrou, au format de l'examen de la classe.
 const BLANC = s => s === "blanc";
-const idDe = (classe, mat, seq) => CLASSES[classe] + "-" + (BLANC(seq) ? "blanc" : "seq" + seq) + "-" + mat;
+/* EXAMENS BLANCS DE TRIMESTRE (01/12/2026, packs par période) : seq = "t<T>-<n>",
+   trois par trimestre, au format de l'examen, sur les chapitres du début de
+   l'année jusqu'à la fin du trimestre T. id : <classe>-blanc-t<T>-<n>-<matière>. */
+const TRI = s => /^t[1-3]-[1-3]$/.test(String(s));
+const EXB = s => BLANC(s) || TRI(s);
+const triT = s => +String(s)[1], triN = s => +String(s)[3];
+const ORD_T = ["", "1ᵉʳ", "2ᵉ", "3ᵉ"];
+const TRIM_LIB = { "premier trimestre": 1, "deuxième trimestre": 2, "troisième trimestre": 3 };
+const nomTri = s => "Examen blanc n° " + triN(s) + " du " + ORD_T[triT(s)] + " trimestre";
+const idDe = (classe, mat, seq) => CLASSES[classe] + "-" + (BLANC(seq) ? "blanc" : TRI(seq) ? "blanc-" + seq : "seq" + seq) + "-" + mat;
 const EXAMEN = c => /^3e/.test(c) ? "BEPC" : /^1re/.test(c) ? "Probatoire" : "Baccalauréat";
 const PRIX_UNITE = 150;   // achat à l'unité, sans compte (api : vrt_prix_catalogue « sequentielle »)
 const minutes = d => { const m = /(\d+)\s*h(?:\s*(\d+))?|(\d+)\s*min/.exec(String(d || "")); return m ? (m[1] ? +m[1] * 60 + (+m[2] || 0) : +m[3]) : 120; };
@@ -108,7 +117,7 @@ const equilibre = (h, nom) => {
 const verifMeta = (meta, nom) => {
   if (!CLASSES[meta.classe]) err(nom + " : classe inconnue " + meta.classe);
   if (!MATIERES[meta.matiere]) err(nom + " : matière inconnue " + meta.matiere);
-  if (!BLANC(meta.seq) && !(meta.seq >= 1 && meta.seq <= 6)) err(nom + " : séquence hors de 1..6 (ou « blanc »)");
+  if (!EXB(meta.seq) && !(meta.seq >= 1 && meta.seq <= 6)) err(nom + " : séquence hors de 1..6 (ou « blanc », ou « t1-1 » … « t3-3 »)");
   if (!meta.duree) err(nom + " : durée absente");
 };
 
@@ -119,7 +128,7 @@ if (PUBLIER) {
   const dFtp = path.join(ftp, "uploads/protected/apprendre"); fs.mkdirSync(dFtp, { recursive: true });
   let n = 0;
   for (const c of fs.readdirSync(src).filter(d => fs.statSync(path.join(src, d)).isDirectory())) {
-    for (const f of fs.readdirSync(path.join(src, c)).filter(f => /^[a-z]+-(s\d|blanc)\.html$/.test(f)).sort()) {
+    for (const f of fs.readdirSync(path.join(src, c)).filter(f => /^[a-z]+-(s\d|blanc|t[1-3]-[1-3])\.html$/.test(f)).sort()) {
       const nom = c + "/" + f, s = lireSource(fs.readFileSync(path.join(src, c, f), "utf8"), nom); if (!s) continue;
       const { meta, bloc } = s; verifMeta(meta, nom);
       const sujet = bloc("sujet"), corrige = bloc("corrige"), k = sujet.indexOf("<!--coupe-->");
@@ -130,7 +139,7 @@ if (PUBLIER) {
       if (corrige.length < 400) err(nom + " : corrigé vide ou tronqué");
       [["début", debut], ["suite", suite], ["corrigé", corrige]].forEach(([q, h]) => equilibre(h, nom + " (" + q + ")"));
       const id = idDe(meta.classe, meta.matiere, meta.seq);
-      if (f !== meta.matiere + "-" + (BLANC(meta.seq) ? "blanc" : "s" + meta.seq) + ".html" || CLASSES[meta.classe] !== c) err(nom + " : nom de fichier ou dossier ≠ méta");
+      if (f !== meta.matiere + "-" + (BLANC(meta.seq) ? "blanc" : TRI(meta.seq) ? meta.seq : "s" + meta.seq) + ".html" || CLASSES[meta.classe] !== c) err(nom + " : nom de fichier ou dossier ≠ méta");
       // Ce qui reste visible : combien d'exercices et de points attendent derrière le verrou.
       // Langues : « Exercise / Ejercicio / Übung » et « SECTION / Teil » comptent comme exercices et parties.
       const nEx = (suite.match(/<strong>(Exercice|Exercise|Ejercicio|Übung|Aufgabe)\b/g) || []).length;
@@ -163,7 +172,7 @@ const JS_V = crypto.createHash("sha1").update(fs.readFileSync(path.join(R, "tool
 const CSS = fs.readFileSync(path.join(R, "tools/methodes/_methode.css"), "utf8").trim() + "\n" + fs.readFileSync(path.join(__dirname, "annales/_annales.css"), "utf8").trim() + "\n" + fs.readFileSync(path.join(SRC, "_sequentielles.css"), "utf8").trim();
 
 const epreuves = [];
-for (const f of fs.readdirSync(SRC).filter(f => /^[a-z0-9-]+-(seq\d|blanc)-[a-z]+\.html$/.test(f)).sort()) {
+for (const f of fs.readdirSync(SRC).filter(f => /^[a-z0-9-]+-(seq\d|blanc(?:-t[1-3]-[1-3])?)-[a-z]+\.html$/.test(f)).sort()) {
   const s = lireSource(fs.readFileSync(path.join(SRC, f), "utf8"), f); if (!s) continue;
   const { meta, bloc } = s; verifMeta(meta, f);
   const id = idDe(meta.classe, meta.matiere, meta.seq);
@@ -174,9 +183,13 @@ for (const f of fs.readdirSync(SRC).filter(f => /^[a-z0-9-]+-(seq\d|blanc)-[a-z]
   // « lecons » (rangs de la progression) corrige une fiche mal datée, comme celle du français de 3e.
   const toutes = meta.lecons && leconsDe(meta.classe, meta.matiere, 0) !== null ? PROG[meta.classe][MATIERES[meta.matiere][1].find(n => PROG[meta.classe][n])].flatMap(c => c[1]) : null;
   // Examen blanc : tout le programme de l'année, présenté par chapitre (rang 0).
-  const chapitres = () => { const n = MATIERES[meta.matiere][1].find(x => PROG[meta.classe] && PROG[meta.classe][x]);
-    return n ? PROG[meta.classe][n].map(c => [0, c[0]]).filter((c, i, a) => c[1] && a.findIndex(y => y[1] === c[1]) === i) : null; };
-  const lecons = BLANC(meta.seq) ? chapitres() : toutes ? meta.lecons.map(r => toutes.find(l => l[0] === r) || (err(f + " : rang " + r + " absent de la progression"), null)).filter(Boolean) : leconsDe(meta.classe, meta.matiere, meta.seq);
+  // Examen blanc de trimestre : les chapitres du début de l'année jusqu'à la fin du trimestre (un chapitre sans trimestre suit le précédent).
+  const chapitres = jusqua => { const n = MATIERES[meta.matiere][1].find(x => PROG[meta.classe] && PROG[meta.classe][x]);
+    if (!n) return null;
+    let t = 1;
+    return PROG[meta.classe][n].filter(c => { t = TRIM_LIB[String(c[2] || "").toLowerCase()] || t; return !jusqua || t <= jusqua; })
+      .map(c => [0, c[0]]).filter((c, i, a) => c[1] && a.findIndex(y => y[1] === c[1]) === i); };
+  const lecons = BLANC(meta.seq) ? chapitres() : TRI(meta.seq) ? chapitres(triT(meta.seq)) : toutes ? meta.lecons.map(r => toutes.find(l => l[0] === r) || (err(f + " : rang " + r + " absent de la progression"), null)).filter(Boolean) : leconsDe(meta.classe, meta.matiere, meta.seq);
   if (!lecons || !lecons.length) err(f + " : aucune leçon de la progression pour cette séquence");
   epreuves.push({ id, meta, debut, lecons: lecons || [], page: "ressources/sequentielles/" + id + ".html" });
 }
@@ -218,22 +231,26 @@ const ICO_DIR = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" str
 const ICO_CLE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 
 // Ordre d'affichage : séquences 1 à 6, puis l'examen blanc.
-const rang = q => BLANC(q) ? 99 : +q;
-const nomSeq = q => BLANC(q) ? "Examen blanc" : "Séquence " + q;
+// Un examen blanc de trimestre se range après les deux séquences de son trimestre.
+const rang = q => BLANC(q) ? 99 : TRI(q) ? 2 * triT(q) + triN(q) / 10 : +q;
+const nomSeq = q => BLANC(q) ? "Examen blanc" : TRI(q) ? "Blanc T" + triT(q) + " n° " + triN(q) : "Séquence " + q;
 for (const e of epreuves) {
-  const { meta } = e, lib = MATIERES[meta.matiere][0], blanc = BLANC(meta.seq), exam = EXAMEN(meta.classe);
+  const { meta } = e, lib = MATIERES[meta.matiere][0], tri = TRI(meta.seq), blanc = BLANC(meta.seq) || tri, exam = EXAMEN(meta.classe);
+  const triTxt = tri ? nomTri(meta.seq) : "";
   const soeurs = epreuves.filter(x => x.meta.classe === meta.classe && x.meta.matiere === meta.matiere).sort((a, b) => rang(a.meta.seq) - rang(b.meta.seq));
   const seqs = '<div class="ax-annees">' + soeurs.map(x => x === e ? "<span>" + nomSeq(x.meta.seq) + "</span>" : '<a href="/' + x.page + '">' + nomSeq(x.meta.seq) + "</a>").join("") + "</div>";
-  const titre = blanc ? lib + ", " + meta.classe + " : examen blanc de fin d'année" : lib + ", " + meta.classe + " : épreuve de la séquence " + meta.seq;
-  const description = blanc
+  const titre = tri ? lib + ", " + meta.classe + " : " + triTxt.charAt(0).toLowerCase() + triTxt.slice(1) : blanc ? lib + ", " + meta.classe + " : examen blanc de fin d'année" : lib + ", " + meta.classe + " : épreuve de la séquence " + meta.seq;
+  const description = tri
+    ? triTxt + " de " + lib.toLowerCase() + " en " + meta.classe + " (Cameroun), au format du " + exam + ", sur le programme jusqu'au " + ORD_T[triT(meta.seq)] + " trimestre, avec corrigé et barème."
+    : blanc
     ? "Examen blanc de " + lib.toLowerCase() + " en " + meta.classe + " (Cameroun), au format du " + exam + ", sur le programme de l'année, avec corrigé et barème."
     : "Épreuve séquentielle de " + lib.toLowerCase() + " en " + meta.classe + " (Cameroun, séquence " + meta.seq + ", progression MINESEC 2026-2027) au format APC, avec corrigé et barème.";
-  const outils = '<div class="ax-outils" data-suite="1" data-prix="' + PRIX_UNITE + '" data-id="' + esc(e.id) + '" data-titre="' + esc(titre) + '" data-min="' + minutes(meta.duree) + '" data-meta="' + esc([blanc ? "Examen blanc (format " + exam + ")" : "Évaluation de la séquence " + meta.seq, meta.classe, "Durée : " + meta.duree, meta.coef ? "Coefficient : " + meta.coef : ""].filter(Boolean).join(" · ")) + '">' +
+  const outils = '<div class="ax-outils" data-suite="1" data-prix="' + PRIX_UNITE + '" data-id="' + esc(e.id) + '" data-titre="' + esc(titre) + '" data-min="' + minutes(meta.duree) + '" data-meta="' + esc([tri ? triTxt + " (format " + exam + ")" : blanc ? "Examen blanc (format " + exam + ")" : "Évaluation de la séquence " + meta.seq, meta.classe, "Durée : " + meta.duree, meta.coef ? "Coefficient : " + meta.coef : ""].filter(Boolean).join(" · ")) + '">' +
     '<button type="button" class="ax-btn" data-a="pdf">' + ICO_PDF + "<span>Télécharger en PDF</span></button>" +
     '<button type="button" class="ax-btn ax-plein" data-a="direct">' + ICO_DIR + "<span>Composer en direct</span></button>" +
     '<span class="ax-abo">Abonnés, ou ' + PRIX_UNITE + ' F l\'épreuve</span></div>';
   const fiche = '<div class="ax-meta"><span><b>Classe</b> ' + esc(meta.classe) + "</span><span><b>" + (blanc ? "Format" : "Séquence") + "</b> " + (blanc ? exam : meta.seq) + "</span><span><b>Durée</b> " + esc(meta.duree) + "</span>" + (meta.coef ? "<span><b>Coefficient</b> " + esc(meta.coef) + "</span>" : "") + "</div>" +
-    (blanc ? "<p>Le programme de l'année, chapitre par chapitre, comme à l'examen :</p>" : "<p>Les leçons évaluées, dans l'ordre de la progression nationale 2026-2027 :</p>") +
+    (tri ? "<p>Les chapitres évalués, du début de l'année à la fin du " + ORD_T[triT(meta.seq)] + " trimestre :</p>" : blanc ? "<p>Le programme de l'année, chapitre par chapitre, comme à l'examen :</p>" : "<p>Les leçons évaluées, dans l'ordre de la progression nationale 2026-2027 :</p>") +
     '<ul class="sq-lecons">' + e.lecons.map(l => "<li>" + esc(l[1]) + "</li>").join("") + "</ul>" +
     (soeurs.length > 1 ? "<p>Les autres épreuves de l'année :</p>" + seqs : "");
   const reste = meta.reste || "la suite du sujet";
@@ -249,13 +266,25 @@ for (const e of epreuves) {
       "</li><li>Sujet et corrigé : les enseignants de VÉRITAS, " + (blanc ? "au format de l'examen" : "au format des évaluations APC") + "</li></ul>"],
   ];
   const cta = '<a class="cta" href="/ressources/sequentielles/">Toutes les épreuves séquentielles et les examens blancs<small>Par classe, par matière et par séquence</small></a>';
-  const badge = blanc ? "Examen blanc · " + meta.classe + " · format " + exam : "Épreuve séquentielle · " + meta.classe + " · Séquence " + meta.seq;
-  const chapo = blanc ? "Un examen blanc complet de fin d'année, au format et au barème du " + exam + ". Le premier exercice est ouvert à tous."
+  /* POUR RÉVISER (01/12/2026, demande de Jacques) : chaque épreuve renvoie au livret
+     VÉRITAS de la matière (achat) et aux packs par période (abonnement). Adresses
+     STABLES : le français du collège a son cahier en ligne ; les autres livrets
+     s'ouvrent par le catalogue filtré, qui reste valable quand ils y entrent. */
+  const cl = CLASSES[meta.classe], fr = MATIERES[meta.matiere][2] === "francais";
+  const livret = fr && /^3e$/.test(meta.classe) ? { h: "/livrets/3e.html", t: "Mon cahier de français 3ᵉ" }
+    : { h: "/livrets/?c=" + encodeURIComponent(cl) + "&m=" + encodeURIComponent(meta.matiere), t: "Le livret VÉRITAS de " + lib.replace(/^Français : .*/, "français").toLowerCase().replace(/^svteehb$/, "SVTEEHB") + " · " + meta.classe };
+  parties.splice(3, 0, ["reviser", "Pour réviser",
+    "<p>Cette épreuve suit le programme du livret VÉRITAS de la matière : cours résumés, méthodes, exercices et épreuves corrigées, chapitre par chapitre.</p>" +
+    '<a class="cta" href="' + esc(livret.h) + '">' + esc(livret.t) + "<small>Le livret de la classe, avec ses corrigés : à feuilleter, puis à acheter en ligne</small></a>" +
+    '<a class="cta" href="/app.html#tarifs">Toutes les épreuves et leurs corrigés avec un pack<small>Séquence 1 500 F · trimestre 3 000 F · pack spécial examen 5 000 F, valables jusqu’au 31 juillet</small></a>']);
+  const badge = tri ? "Examen blanc · " + meta.classe + " · " + ORD_T[triT(meta.seq)] + " trimestre · n° " + triN(meta.seq) : blanc ? "Examen blanc · " + meta.classe + " · format " + exam : "Épreuve séquentielle · " + meta.classe + " · Séquence " + meta.seq;
+  const chapo = tri ? "Un examen blanc complet, au format et au barème du " + exam + ", sur tout ce qui a été vu jusqu'au " + ORD_T[triT(meta.seq)] + " trimestre. Le premier exercice est ouvert à tous."
+    : blanc ? "Un examen blanc complet de fin d'année, au format et au barème du " + exam + ". Le premier exercice est ouvert à tous."
     : "Une épreuve de séquence sur les leçons de la progression nationale, au format des évaluations APC. Le premier exercice est ouvert à tous.";
   // En-tête carte, plan de temps, séquences voisines, autres matières de la séquence (17/11/2026).
   const mat = MATIERES[meta.matiere][2];
   const tete = K.entete({ mat, badge, titre, chapo,
-    ligne: "<b>" + esc(lib) + "</b> · " + esc(meta.classe) + " · " + (blanc ? "format du " + exam : "séquence " + meta.seq),
+    ligne: "<b>" + esc(lib) + "</b> · " + esc(meta.classe) + " · " + (tri ? ORD_T[triT(meta.seq)] + " trimestre, format du " + exam : blanc ? "format du " + exam : "séquence " + meta.seq),
     puces: [["horloge", esc(meta.duree)], meta.coef && ["coef", "Coefficient " + esc(meta.coef)], e.lecons.length && ["liste", e.lecons.length + (blanc ? " chapitres" : " leçon" + (e.lecons.length > 1 ? "s" : "") + " évaluée" + (e.lecons.length > 1 ? "s" : ""))], ["libre", "1er exercice gratuit", "#sujet"], ["chrono", "Composer en direct", "#epreuve"]] });
   parties[0][2] += K.planTemps(minutes(meta.duree));
   const k = soeurs.indexOf(e), prec = soeurs[k - 1], suiv = soeurs[k + 1];
@@ -264,7 +293,7 @@ for (const e of epreuves) {
     .map(x => ({ u: "/" + x.page, mat: MATIERES[x.meta.matiere][2], ti: MATIERES[x.meta.matiere][0].replace(/^Français : /, "") }));
   const fin = K.suite(prec && { u: "/" + prec.page, mot: blanc ? "Séquence précédente" : "Épreuve précédente", ti: nomSeq(prec.meta.seq) + " · " + lib },
     suiv && { u: "/" + suiv.page, mot: BLANC(suiv.meta.seq) ? "Fin d'année" : "Épreuve suivante", ti: nomSeq(suiv.meta.seq) + " · " + lib }) +
-    K.voisins((blanc ? "Les autres examens blancs" : "Les autres épreuves de la séquence " + meta.seq) + " en " + meta.classe, autres);
+    K.voisins((tri ? "Les autres matières de cet examen blanc" : blanc ? "Les autres examens blancs" : "Les autres épreuves de la séquence " + meta.seq) + " en " + meta.classe, autres);
   let html = GAB.replace(RE_ART, () => article(badge, titre, chapo, parties, cta, { tete, fin }));
   html = html.replace(/(<script src="\/ressources\/methode\.js\?v=[0-9a-f]+" defer><\/script>)/, m => m + '<script src="/ressources/annales/annales.js?v=' + AX_V + '" defer></script>');
   html = habiller(html, e.page, titre + " | VÉRITAS", description, { "@type": "LearningResource", name: titre, description, educationalLevel: meta.classe, learningResourceType: blanc ? "Examen blanc" : "Évaluation séquentielle", about: lib, isAccessibleForFree: false });
@@ -278,13 +307,15 @@ for (const e of epreuves) {
   const parties = Object.keys(CLASSES).map(c => {
     const xs = epreuves.filter(e => e.meta.classe === c); if (!xs.length) return null;
     const mats = [...new Set(xs.map(e => e.meta.matiere))].sort((a, b) => ORDRE.indexOf(a) - ORDRE.indexOf(b));
+    const avecTri = xs.some(e => TRI(e.meta.seq));
     const lignes = mats.map(m => {
       const ys = xs.filter(e => e.meta.matiere === m).sort((a, b) => rang(a.meta.seq) - rang(b.meta.seq));
-      const seqL = ys.filter(e => !BLANC(e.meta.seq)).map(e => '<a href="/' + e.page + '">Séq. ' + e.meta.seq + "</a>").join(" · ");
+      const seqL = ys.filter(e => !EXB(e.meta.seq)).map(e => '<a href="/' + e.page + '">Séq. ' + e.meta.seq + "</a>").join(" · ");
+      const trL = ys.filter(e => TRI(e.meta.seq)).map(e => '<a href="/' + e.page + '">T' + triT(e.meta.seq) + "·" + triN(e.meta.seq) + "</a>").join(" · ");
       const bl = ys.filter(e => BLANC(e.meta.seq)).map(e => '<a href="/' + e.page + '">Examen blanc</a>').join("");
-      return "<tr><th>" + esc(MATIERES[m][0]) + "</th><td>" + (seqL || "—") + "</td><td>" + (bl || "—") + "</td></tr>";
+      return "<tr><th>" + esc(MATIERES[m][0]) + "</th><td>" + (seqL || "—") + "</td>" + (avecTri ? "<td>" + (trL || "—") + "</td>" : "") + "<td>" + (bl || "—") + "</td></tr>";
     }).join("");
-    return [CLASSES[c], c, '<table class="ax-tbl"><thead><tr><th>Matière</th><th>Séquences</th><th>Fin d\'année</th></tr></thead><tbody>' + lignes + "</tbody></table>"];
+    return [CLASSES[c], c, '<table class="ax-tbl"><thead><tr><th>Matière</th><th>Séquences</th>' + (avecTri ? "<th>Blancs des trimestres</th>" : "") + '<th>Fin d\'année</th></tr></thead><tbody>' + lignes + "</tbody></table>"];
   }).filter(Boolean);
   parties.push(["methode", "Comment s'en servir", "<p>Chaque épreuve de séquence porte sur les leçons de la séquence, dans l'ordre de la progression nationale ; l'examen blanc de fin d'année reprend le format et le barème du BEPC, du Probatoire ou du BAC. " +
     "Le premier exercice est ouvert à tous. La suite, le corrigé avec son barème, le PDF à imprimer et la composition en direct s'ouvrent avec un abonnement, ou sans compte pour " + PRIX_UNITE + " F l'épreuve.</p>" +

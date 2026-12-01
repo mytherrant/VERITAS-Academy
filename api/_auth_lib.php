@@ -373,13 +373,18 @@ if (!defined('VRT_AUTH_LIB')) {
         $plans = vrt_account_active_plans($acc, $db);
         if (!is_array($plans)) $plans = [];
         $defs = $db['elearning']['plans'] ?? [];
-        $formules = vrt_plans_formules();
+        $formules = vrt_plans_catalogue_code();
         $eff = [];
         foreach ($plans as $pid) {
             if (!in_array($pid, $eff, true)) $eff[] = $pid;
             $connu = false;
             foreach ($defs as $pd) {
                 if (($pd['id'] ?? null) !== $pid) continue;
+                /* Ligne de la base SANS étiquettes (un prix ou une promotion réglés
+                   dans « Prix & calculs ») : pour un plan connu du code, ce sont les
+                   étiquettes du code qui valent (01/12/2026). Sinon le pack payé
+                   n'ouvrait rien. */
+                if (empty($pd['planTags']) && isset($formules[$pid])) continue;
                 $connu = true;
                 if (!empty($pd['planTags']) && is_array($pd['planTags'])) {
                     foreach ($pd['planTags'] as $t) {
@@ -753,6 +758,199 @@ if (!defined('VRT_AUTH_LIB')) {
     }
 
     /* ══════════════════════════════════════════════════════════════════════
+       PACKS PAR PÉRIODE (01/12/2026) — décision de Jacques.
+       Une formule au mois laissait attendre le dernier mois pour s'abonner et
+       tout lire. Les élèves achètent désormais la PÉRIODE :
+         · pack_seq1 … pack_seq6   : les leçons d'une séquence (1 500 F) ;
+         · pack_trim1 … pack_trim3 : les deux séquences d'un trimestre (3 000 F) ;
+         · pack_examen             : révisions de toute l'année (fiches de
+           révision, exercices et quiz de chaque leçon, sans le cours entier),
+           épreuves traitées et examens blancs (5 000 F).
+       Valables jusqu'à la fin de l'année scolaire (31 juillet). Une classe.
+       La séquence d'une leçon vient de api/_lecons_sequences.php (généré par
+       tools/lecons_sequences.cjs). Miroir client : _packsDefaut() (app.js).
+       Prix, mise en vente et promotions réglables dans « Prix & calculs » :
+       une ligne de DB.elearning.plans au même identifiant l'emporte.
+       ══════════════════════════════════════════════════════════════════════ */
+    function vrt_plans_packs(): array {
+        $tags = ['plan1', 'plan2', 'plan5', 'plan6'];
+        $out = [];
+        $ajout = function (string $id, string $type, int $n, string $nom, int $prix, array $seqs, string $cible, array $av) use (&$out, $tags) {
+            $out[$id] = [
+                'id' => $id, 'groupe' => 'pack_' . $type, 'variante' => 'pack', 'nom' => $nom,
+                'public' => 'eleve', 'cible' => $cible, 'prix' => $prix, 'ancien' => 0,
+                'duree' => 'fin_annee_scolaire', 'planTags' => $tags, 'avantages' => $av,
+                'populaire' => $type === 'trim', 'enfantsMax' => 0, 'formule' => true, 'pack' => true,
+                'packType' => $type, 'packN' => $n, 'sequences' => $seqs, 'grille' => VRT_GRILLE_FORMULES,
+            ];
+        };
+        for ($s = 1; $s <= 6; $s++) {
+            $ajout('pack_seq' . $s, 'seq', $s, 'PACK SÉQUENCE ' . $s, 1500, [$s], 'Élève · 1 classe · séquence ' . $s,
+                ['Toutes les leçons de la séquence ' . $s . ' dans ta classe', 'Exercices, quiz et fiches de révision de ces leçons',
+                 '5 questions par jour au tuteur IA', 'Valable jusqu’à la fin de l’année scolaire']);
+        }
+        $nomT = [1 => '1ᵉʳ', 2 => '2ᵉ', 3 => '3ᵉ'];
+        for ($t = 1; $t <= 3; $t++) {
+            $ajout('pack_trim' . $t, 'trim', $t, 'PACK ' . ($t === 1 ? '1ER' : $t . 'E') . ' TRIMESTRE', 3000, [2 * $t - 1, 2 * $t],
+                'Élève · 1 classe · ' . $nomT[$t] . ' trimestre',
+                ['Les séquences ' . (2 * $t - 1) . ' et ' . (2 * $t) . ' : toutes les leçons du ' . $nomT[$t] . ' trimestre',
+                 'Exercices, quiz et fiches de révision de ces leçons', '3 examens blancs du trimestre',
+                 '5 questions par jour au tuteur IA', 'Valable jusqu’à la fin de l’année scolaire']);
+        }
+        $ajout('pack_examen', 'examen', 0, 'PACK SPÉCIAL EXAMEN', 5000, [], 'Classes d’examen · 3ᵉ, 1ʳᵉ, Tˡᵉ',
+            ['Révisions de toute l’année : fiches, exercices et quiz de chaque leçon', 'Épreuves traitées et annales corrigées',
+             'Les examens blancs des trois trimestres, chronométrés', 'Bulletins blancs : copies notées sur 20 par le tuteur',
+             '30 questions par jour au tuteur IA', 'Valable jusqu’à la fin de l’année scolaire']);
+        return $out;
+    }
+
+    /** Formules au mois/à l'année ET packs : tout ce que le code sait vendre sans la base. */
+    function vrt_plans_catalogue_code(): array {
+        return vrt_plans_formules() + vrt_plans_packs();
+    }
+
+    /** Les formules ÉLÈVE au mois/à l'année, retirées de la vente par les packs (01/12/2026). */
+    function vrt_formule_eleve_retiree(string $id): bool {
+        return (bool) preg_match('/^abo_(starter|pro|elite|famille)_[ma]$/', $id);
+    }
+
+    /** Fin de l'année scolaire en cours (31 juillet, 23 h 59, heure du Cameroun), en millisecondes. */
+    function vrt_fin_annee_scolaire_ms(?int $maintenant = null): int {
+        $t = $maintenant ?? time();
+        $tz = new DateTimeZone('Africa/Douala');
+        $an = (int) (new DateTime('@' . $t))->setTimezone($tz)->format('Y');
+        $fin = new DateTime($an . '-07-31 23:59:59', $tz);
+        if ($fin->getTimestamp() < $t) $fin = new DateTime(($an + 1) . '-07-31 23:59:59', $tz);
+        return $fin->getTimestamp() * 1000;
+    }
+
+    /**
+     * PRIX EFFECTIF d'un plan : son prix, ou le prix de PROMOTION si une
+     * promotion est en cours. Deux sources, la plus basse l'emporte :
+     *   · sur la ligne du plan : promoPrix (FCFA) ou promoPct (%), promoDebut,
+     *     promoFin ('AAAA-MM-JJ', inclus, heure du Cameroun), promoLibelle ;
+     *   · les SOLDES sur tous les packs : DB.tarifs.soldesPacks {pct, debut, fin, libelle}.
+     * $grace (secondes) prolonge la fin : un paiement lancé au prix affiché et
+     * confirmé après minuit n'est pas refusé (même règle que les livrets).
+     * Rend ['prix'=>int, 'base'=>int, 'libelle'=>string, 'fin'=>string].
+     */
+    function vrt_plan_prix_effectif(array $plan, array $db, int $grace = 0, ?int $maintenant = null): array {
+        $base = (int) ($plan['prix'] ?? 0);
+        $out = ['prix' => $base, 'base' => $base, 'libelle' => '', 'fin' => ''];
+        if ($base <= 0) return $out;
+        $t = $maintenant ?? time();
+        $tz = new DateTimeZone('Africa/Douala');
+        /* Date réelle exigée (checkdate) : « 2026-13-45 », saisi à la main en base,
+           ferait lever DateTime et renverrait une erreur 500 sur la vente et sur la
+           liste publique des plans (relecture du 01/12/2026). Date invalide = promo inactive. */
+        $jour = function ($v, string $h) use ($tz): ?int {
+            if (!is_string($v) || !preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $v, $m) || !checkdate((int) $m[2], (int) $m[3], (int) $m[1])) return null;
+            try { return (new DateTime($v . ' ' . $h, $tz))->getTimestamp(); } catch (\Throwable $e) { return null; }
+        };
+        $enCours = function ($debut, $fin) use ($t, $grace, $jour): bool {
+            if (is_string($debut) && $debut !== '' && $jour($debut, '00:00:00') === null) return false;
+            if (is_string($fin) && $fin !== '' && $jour($fin, '23:59:59') === null) return false;
+            $d = $jour($debut, '00:00:00'); if ($d !== null && $d > $t) return false;
+            $f = $jour($fin, '23:59:59');   if ($f !== null && $f + $grace < $t) return false;
+            return true;
+        };
+        $prop = function (int $prix, string $lib, string $fin) use (&$out, $base) {
+            /* Une promotion ne descend jamais sous 50 % du prix ni à 0 : une faute de frappe ne donne pas l'abonnement. */
+            $prix = max((int) ceil($base / 2), $prix);
+            if ($prix > 0 && $prix < $out['prix']) $out = ['prix' => $prix, 'base' => $base, 'libelle' => $lib, 'fin' => $fin];
+        };
+        $lib = function ($v, string $def): string {
+            $s = is_string($v) ? trim($v) : '';
+            return $s !== '' ? (function_exists('mb_substr') ? mb_substr($s, 0, 60) : substr($s, 0, 60)) : $def;
+        };
+        if ($enCours($plan['promoDebut'] ?? null, $plan['promoFin'] ?? null)) {
+            $pp = (int) ($plan['promoPrix'] ?? 0);
+            $pc = (float) ($plan['promoPct'] ?? 0);
+            if ($pp > 0) $prop($pp, $lib($plan['promoLibelle'] ?? '', 'Promotion'), (string) ($plan['promoFin'] ?? ''));
+            elseif ($pc > 0 && $pc <= 50) $prop((int) round($base * (100 - $pc) / 100), $lib($plan['promoLibelle'] ?? '', 'Promotion'), (string) ($plan['promoFin'] ?? ''));
+        }
+        $so = $db['tarifs']['soldesPacks'] ?? null;
+        if (!empty($plan['pack']) && is_array($so) && !empty($so['actif']) && $enCours($so['debut'] ?? null, $so['fin'] ?? null)) {
+            $pc = (float) ($so['pct'] ?? 0);
+            if ($pc > 0 && $pc <= 50) $prop((int) round($base * (100 - $pc) / 100), $lib($so['libelle'] ?? '', 'Soldes'), (string) ($so['fin'] ?? ''));
+        }
+        return $out;
+    }
+
+    /**
+     * SÉQUENCES qu'un compte peut lire (01/12/2026).
+     * ['toutes' => bool, 'seq' => [1..6], 'revision' => bool]
+     *   toutes   : une formule « au temps » (Starter, Pro, enseignant…) encore
+     *              active, ou un compte de l'équipe : aucune restriction de période ;
+     *   seq      : les séquences achetées (packs séquence et trimestre) ;
+     *   revision : le pack examen — toute l'année en mode RÉVISION.
+     */
+    function vrt_sequences_compte(array $acc, array $db): array {
+        $out = ['toutes' => false, 'seq' => [], 'revision' => false];
+        $packs = vrt_plans_packs();
+        foreach (vrt_account_active_plans($acc, $db) as $pid) {
+            $pid = (string) $pid;
+            if (isset($packs[$pid])) {
+                if ($packs[$pid]['packType'] === 'examen') $out['revision'] = true;
+                foreach ($packs[$pid]['sequences'] as $s) if (!in_array($s, $out['seq'], true)) $out['seq'][] = $s;
+                continue;
+            }
+            if (vrt_groupe_droits($pid) !== null) $out['toutes'] = true;
+        }
+        sort($out['seq']);
+        return $out;
+    }
+
+    /** Carte des séquences (api/_lecons_sequences.php), chargée une fois. */
+    function vrt_table_sequences(): array {
+        static $t = null;
+        if ($t === null) {
+            $f = __DIR__ . '/_lecons_sequences.php';
+            $t = is_file($f) ? (require $f) : [];
+            if (!is_array($t)) $t = [];
+        }
+        return $t;
+    }
+    /** Séquence d'une leçon (1 à 6), 0 si elle n'est pas située. */
+    function vrt_sequence_de_lecon(string $id): int {
+        return (int) (vrt_table_sequences()[$id] ?? 0);
+    }
+    /**
+     * ÉPREUVES ET PACKS (01/12/2026). Une épreuve séquentielle ou un examen blanc
+     * est-il couvert par la période d'un compte (vrt_sequences_compte) ?
+     *   <classe>-seq<N>-<matière>        : séquence N achetée, ou pack examen ;
+     *   <classe>-blanc-t<T>-<n>-<matière> : les DEUX séquences du trimestre T, ou pack examen ;
+     *   <classe>-blanc-<matière>         : pack examen (examen blanc de fin d'année).
+     * Tout autre identifiant n'est pas une épreuve : true.
+     */
+    function vrt_epreuve_dans_periode(string $id, array $periode): bool {
+        if (!empty($periode['toutes']) || !empty($periode['revision'])) return true;
+        $seq = $periode['seq'] ?? [];
+        if (preg_match('/-seq([1-6])-[a-z]+$/', $id, $m)) return in_array((int) $m[1], $seq, true);
+        if (preg_match('/-blanc-t([1-3])-[1-3]-[a-z]+$/', $id, $m)) { $t = (int) $m[1]; return in_array(2 * $t - 1, $seq, true) && in_array(2 * $t, $seq, true); }
+        if (preg_match('/-blanc-[a-z]+$/', $id)) return false;
+        return true;
+    }
+    /** Cet identifiant est-il une leçon d'Apprendre (présente dans la carte des séquences) ? */
+    function vrt_est_lecon(string $id): bool {
+        return array_key_exists($id, vrt_table_sequences());
+    }
+
+    /**
+     * ACCÈS AUX RESSOURCES réglé par l'administration (01/12/2026), dans
+     * « Essais & abonnements » : DB.paywall.acces.<type> =
+     *   normal  : la règle habituelle (essais, débuts de leçons offerts) ;
+     *   ouvert  : libre pour tous, sans compte ;
+     *   payant  : réservé aux abonnés, plus aucun essai ni début offert ;
+     *   ferme   : fermé à tous, sauf l'équipe.
+     * Types : oeuvres, lecons, scenes, jeux, quiz, labos, elearning, epreuves.
+     */
+    function vrt_acces_ressource(array $db, string $type): string {
+        $v = $db['paywall']['acces'][$type] ?? 'normal';
+        return in_array($v, ['normal', 'ouvert', 'payant', 'ferme'], true) ? $v : 'normal';
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════
        DROITS PAR FORMULE (12/11/2026) — LA source unique de ce que chaque
        formule ouvre. Les cartes de prix, le tuteur IA (ia_proxy.php), les
        fiches (content.php) et les leçons (apprendre.php) lisent CETTE table ;
@@ -807,6 +1005,11 @@ if (!defined('VRT_AUTH_LIB')) {
     /** Groupe de droits d'un identifiant de plan (abo_pro_m → pro). Anciens plans payants → pro. */
     function vrt_groupe_droits(string $planId): ?string {
         if (preg_match('/^abo_(starter|pro|elite|famille|prof3|prof6|proftout)_[ma]$/', $planId, $m)) return $m[1];
+        /* Packs par période (01/12/2026) : séquence et trimestre = droits Starter,
+           pack examen = droits Pro (labos, bulletins blancs). La PÉRIODE ouverte
+           est à part : vrt_sequences_compte(). */
+        if (preg_match('/^pack_(seq[1-6]|trim[1-3])$/', $planId)) return 'starter';
+        if ($planId === 'pack_examen') return 'pro';
         if ($planId === 'plan4') return 'famille';
         if ($planId === 'plan2') return 'starter';
         /* plan7 (e-learning enseignant au mois, étiquette plan3) et plan10
@@ -1066,11 +1269,11 @@ if (!defined('VRT_AUTH_LIB')) {
     function vrt_plan_formule(array $db, string $id): ?array {
         foreach (($db['elearning']['plans'] ?? []) as $p) {
             if (is_array($p) && (string) ($p['id'] ?? '') === $id) {
-                $def = vrt_plans_formules()[$id] ?? [];
+                $def = vrt_plans_catalogue_code()[$id] ?? [];
                 return array_merge($def, vrt_formule_ligne_base($p));   // la base gagne champ par champ, si elle suit la grille
             }
         }
-        $f = vrt_plans_formules();
+        $f = vrt_plans_catalogue_code();
         return $f[$id] ?? null;
     }
 
@@ -1211,6 +1414,22 @@ if (!defined('VRT_AUTH_LIB')) {
             $defAtelier = ['ens_mois' => 800, 'ens' => 5000, 'etab' => 30000, 'pro' => 70000];
             $regle = (int) ($db['plateforme']['tarifs'][$targetId] ?? 0);
             return $regle > 0 ? $regle : $defAtelier[$targetId];
+        }
+
+        /* FORMULES ET PACKS CONNUS DU CODE (01/12/2026) : un seul chemin.
+           La ligne de la base l'emporte champ par champ (vrt_plan_formule) ;
+           retirée de la vente → plus de prix, donc refus ; promotion ou soldes
+           en cours → c'est le prix promo que le serveur exige.
+           Les formules ÉLÈVE au mois/à l'année sont retirées par les packs : elles
+           ne se revendent que si l'administration les remet en vente APRÈS la
+           mise en place des packs (venteApresPacks, posé par « Prix & calculs »). */
+        if ($intent === 'subscription' && isset(vrt_plans_catalogue_code()[$targetId])) {
+            $plan = vrt_plan_formule($db, $targetId);
+            if ($plan === null) return null;
+            if ((isset($plan['actif']) && $plan['actif'] === false) || (isset($plan['enVente']) && $plan['enVente'] === false)) return null;
+            if (vrt_formule_eleve_retiree($targetId) && empty($plan['venteApresPacks'])) return null;
+            $e = vrt_plan_prix_effectif($plan, $db);
+            return $e['prix'] > 0 ? $e['prix'] : null;
         }
 
         // Collections du catalogue — miroir EXACT de VERITAS_MONETISATION
@@ -1394,6 +1613,15 @@ if (!defined('VRT_AUTH_LIB')) {
         if (isset($state['parrainage']) && is_array($state['parrainage']) && function_exists('vrt_parr_remise')) {
             $pc = max(0, $attendu - vrt_parr_remise($attendu, $state['parrainage']));
             if ($pc < $plancher) $plancher = $pc;
+        }
+        /* FIN DE PROMOTION D'UN PACK OU D'UNE FORMULE PENDANT LE PAIEMENT (01/12/2026) :
+           même tolérance de 48 h que les livrets ci-dessous. */
+        if ($intent === 'subscription' && isset(vrt_plans_catalogue_code()[$targetId])) {
+            $pl = vrt_plan_formule($db, $targetId);
+            if ($pl !== null) {
+                $tol = vrt_plan_prix_effectif($pl, $db, 48 * 3600)['prix'];
+                if ($tol > 0 && $tol < $plancher) $plancher = $tol;
+            }
         }
         /* FIN DE PROMOTION D'UN LIVRET PENDANT LE PAIEMENT. Le prix promo est
            encore admis 48 h après la fin annoncée : un client qui a payé au
@@ -1898,7 +2126,10 @@ if (!defined('VRT_AUTH_LIB')) {
             }
             // Formule pas encore synchronisée dans la base : sa durée et son nom
             // viennent du repli, sinon « mensuel » retomberait sur 365 jours.
-            if ($plan === null) $plan = vrt_plans_formules()[$targetId] ?? null;
+            if ($plan === null) $plan = vrt_plans_catalogue_code()[$targetId] ?? null;
+            /* Plan connu du code : la ligne de la base le complète champ par champ
+               (une ligne réduite à un prix ou une promo garde la durée du code). */
+            if (isset(vrt_plans_catalogue_code()[$targetId])) $plan = vrt_plan_formule($db, $targetId) ?? $plan;
             $now = (int) round(microtime(true) * 1000);
             /* DURÉE — MIROIR OBLIGATOIRE POUR L'ATELIER.
                La boucle ci-dessus cherche le plan dans `elearning.plans`. Les
@@ -1919,7 +2150,9 @@ if (!defined('VRT_AUTH_LIB')) {
                              'etab' => 'annuel', 'pro' => 'annuel'];
             $duree = $plan['duree'] ?? '';
             if ($duree === '' && isset($dureeAtelier[$targetId])) $duree = $dureeAtelier[$targetId];
-            $finTs = $now + vrt_abo_duree_ms($duree);
+            /* Pack par période (01/12/2026) : valable jusqu'à la fin de l'année scolaire. */
+            $finAnnee = ($duree === 'fin_annee_scolaire');
+            $finTs = $finAnnee ? vrt_fin_annee_scolaire_ms() : $now + vrt_abo_duree_ms($duree);
 
             /* ⚠️ ON RÉSOUT LE TITULAIRE AVANT D'ÉCRIRE QUOI QUE CE SOIT.
                Ce bloc écrivait sa ligne, posait `granted`, répondait
@@ -1952,7 +2185,7 @@ if (!defined('VRT_AUTH_LIB')) {
                nouvelle période partait d'aujourd'hui. Elle part désormais de la
                fin de la période en cours, pour le même plan et le même compte. */
             $duree_ms = $finTs - $now;
-            if ($accountId !== '') {
+            if ($accountId !== '' && !$finAnnee) {   // un pack racheté ne s'allonge pas : il vaut jusqu'au 31 juillet
                 foreach ($db['elearning']['abonnements'] as $a) {
                     if (!is_array($a) || (string) ($a['accountId'] ?? '') !== $accountId) continue;
                     if ((string) ($a['plan'] ?? $a['planId'] ?? '') !== $targetId) continue;

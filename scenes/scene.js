@@ -13,6 +13,39 @@
  * reproduit le texte de l'auteur. */
 (function(){
   'use strict';
+  /* ACCÈS RÉGLÉ PAR L'ADMINISTRATION (01/12/2026) — DB.paywall.acces.scenes,
+     servi par /api/apprendre_config.php : « ferme » masque la scène à tous,
+     « payant » la réserve aux comptes qui ont une formule ou un pack (droits
+     lus sur api/apprendre.php). Garde-fou de vitrine : le texte reste dans la page. */
+  (function accesScenes(){
+    function voile(titre, texte, lien){
+      var v = document.createElement('div');
+      v.setAttribute('role', 'dialog');
+      v.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#F6F8FC;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:Poppins,Arial,sans-serif';
+      v.innerHTML = '<div style="max-width:460px"><h1 style="font-size:1.4rem;color:#142554;margin:0 0 12px">' + titre + '</h1>'
+        + '<p style="font-size:1rem;line-height:1.6;color:#334155;margin:0 0 18px">' + texte + '</p>'
+        + (lien ? '<a href="' + lien + '" style="display:inline-block;background:#142554;color:#fff;padding:11px 18px;border-radius:9px;text-decoration:none;font-weight:700">Voir les packs</a>' : '')
+        + '</div>';
+      (document.body || document.documentElement).appendChild(v);
+    }
+    function appliquer(){
+      var a = (window.VRT_APP_CFG && window.VRT_APP_CFG.acces && window.VRT_APP_CFG.acces.scenes) || 'normal';
+      if(a === 'ferme') return voile('Scène momentanément fermée', 'Les scènes vivantes reviennent très vite.', '');
+      if(a !== 'payant') return;
+      var t = ''; try{ t = localStorage.getItem('vrt_app_jeton') || ''; }catch(e){}
+      var refus = function(){ voile('Scène réservée aux abonnés', 'Cette scène fait partie des packs VÉRITAS. Choisis la séquence, le trimestre ou le pack examen qui te convient.', '/app.html#tarifs'); };
+      if(!t) return refus();
+      fetch('/api/apprendre.php', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ action:'droits', id:'scene-acces', token:t }) })
+        .then(function(r){ return r.json(); })
+        .then(function(j){ if(!(j && j.ok && j.droits && ((j.droits.groupes || []).length || j.droits.classes === -1))) refus(); })
+        .catch(function(){});
+    }
+    if(window.VRT_APP_CFG) return appliquer();
+    var sc = document.createElement('script');
+    sc.src = '/api/apprendre_config.php';
+    sc.onload = appliquer;
+    (document.head || document.documentElement).appendChild(sc);
+  })();
   var S = window.SCENE;
   // Sans SCENE, le fichier sert de bibliothèque : window.VRT_PERSO.iso(perso) rend un personnage.
   if(!S){ S = { etapes: [], personnages: {} }; window.VRT_SANS_SCENE = true; }

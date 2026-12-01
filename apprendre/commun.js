@@ -144,7 +144,49 @@
     var r = document.documentElement.style;
     r.setProperty("--mt", m.t[0]); r.setProperty("--mt-pale", m.t[1]);
   }
-  function ico(id, taille) { taille = taille || 26; return '<svg width="' + taille + '" height="' + taille + '" aria-hidden="true"><use href="' + ICO + '#' + id + '"/></svg>'; }
+  /* ════════ ICÔNES ILLUSTRÉES (01/12/2026) ════════
+     Illustrations réalistes des maquettes de Jacques, auto-hébergées dans /assets/3d/
+     (WebP ≤ 128 px, ~4 Ko chacune) : aucune dépendance à un CDN. */
+  var D3 = "/assets/3d/";
+  /* 01/12/2026 — « pas d'emojis, redessine tout proprement » (Jacques) :
+     les icônes sont des rendus 3D calculés par tools/icones3d (même caméra, même
+     lumière studio, même ombre pour toutes), plus cinq illustrations tirées des
+     maquettes de Jacques (Français, Maths, Histoire, livre ouvert, mascotte) et le
+     globe calculé d'après les images NASA. WebP 128 px, ~4 Ko chacun. */
+  var M3D = { /* sprite des matières → illustration */
+    "m-francais": "r-francais", "m-anglais": "r-anglais", "m-maths": "r-maths", "m-pct": "r-physique", "m-pct-violet": "r-physique",
+    "m-pct-orange": "r-chimie", "m-svt": "r-svt", "m-histoire": "r-histoire", "m-geo": "r-globe", "m-ecm": "r-ecm", "m-philo": "r-parchemin",
+    "m-info": "r-info", "m-langues-bleu": "r-allemand", "m-langues-orange": "r-espagnol", "m-langues-vert": "r-italien",
+    "m-langues": "r-chinois", "m-langues-teal": "r-arabe", "m-lcn": "r-tambour", "m-lcn-violet": "r-tambour",
+    "m-antique": "r-antique", "m-antique-teal": "r-antique", "m-eps": "r-ballon", "m-arts": "r-palette", "m-tm": "r-outils",
+    "m-esf": "r-marmite", "m-orient": "r-boussole", "p-eleve": "r-profil", "p-parent": "r-maison", "p-enseignant": "r-ecole"
+  };
+  var I3D = { /* sprite du site (si) → illustration */
+    "i-megaphone": "r-megaphone", "i-calendar": "r-calendrier", "i-clipboard-check": "r-presse-papier", "i-pen": "r-crayon",
+    "i-award": "r-trophee", "i-badge": "r-trophee", "i-message": "r-bulle", "i-clock": "r-horloge", "i-book-open": "r-livre-ouvert",
+    "i-book": "r-livre", "i-target": "r-cible", "i-globe": "r-globe", "i-map": "r-globe", "i-flask": "r-chimie", "i-feather": "r-stylo",
+    "i-calculator": "r-calculatrice", "i-compass": "r-boussole", "i-home": "r-maison", "i-annales": "r-copies", "i-gauge": "r-progres",
+    "i-key": "r-couronne", "i-lock": "r-cadenas", "i-lightbulb": "r-ampoule", "i-star": "r-etoile", "i-school": "r-ecole",
+    "i-graduation": "r-diplome", "i-users": "r-groupe", "i-search": "r-loupe", "i-play": "r-lecture", "i-gamepad": "r-manette", "i-file-text": "r-livre", "i-puzzle": "r-manette"
+  };
+  var P3D = { /* pictogrammes décoratifs (pic) → illustration ; les pictos d'action restent au trait */
+    flamme: "r-flamme", cadeau: "r-cadeau", livre: "r-livres", plume: "r-stylo", cible: "r-cible", boussole: "r-boussole",
+    horloge: "r-horloge", manette: "r-manette", chrono: "r-sablier", fiole: "r-chimie", calcul: "r-calculatrice", aide: "r-question"
+  };
+  function img3d(f, taille, cls, extra) {
+    return '<img class="i3d' + (cls ? " " + cls : "") + '" src="' + D3 + f + '.webp" width="' + taille + '" height="' + taille + '" alt="" aria-hidden="true" decoding="async" draggable="false"' + (extra || "") + '>';
+  }
+  function ico(id, taille) { taille = taille || 26; if (M3D[id]) return img3d(M3D[id], taille, "i3d-m"); return '<svg width="' + taille + '" height="' + taille + '" aria-hidden="true"><use href="' + ICO + '#' + id + '"/></svg>'; }
+  /* Remplace, dans un fragment déjà dans la page, les <svg><use href="…#id"> statiques par leur icône 3D. */
+  function en3d(racine) {
+    ((racine && racine.querySelectorAll) ? racine : document).querySelectorAll("svg > use").forEach(function (u) {
+      var h = u.getAttribute("href") || u.getAttribute("xlink:href") || "", id = h.split("#")[1], f = M3D[id] || I3D[id], s = u.parentNode;
+      if (!f || !s.parentNode || u.id || s.closest(".no3d")) return;
+      var t = parseInt(s.getAttribute("width"), 10) || Math.round(s.getBoundingClientRect().width) || 24;
+      var w = document.createElement("span"); w.innerHTML = img3d(f, t, s.getAttribute("class") || "");
+      s.parentNode.replaceChild(w.firstChild, s);
+    });
+  }
   /* Pictogrammes d'interface (pas d'émoji) : SVG au trait, couleur = currentColor. */
   var PIC = {
     fiole: '<path d="M9 3h6M10 3v6.2L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9.2V3"/><path d="M7.5 15h9"/>',
@@ -176,12 +218,12 @@
     etoile: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
     livre: '<path d="M3 5.5c2.7-.9 5.6-.6 8.2 1v13c-2.6-1.6-5.5-1.9-8.2-1zM21 5.5c-2.7-.9-5.6-.6-8.2 1v13c2.6-1.6 5.5-1.9 8.2-1z"/>'
   };
-  function pic(nom, taille, extra) { return '<svg class="pic" width="' + (taille || 16) + '" height="' + (taille || 16) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || "") + '>' + (PIC[nom] || "") + '</svg>'; }
+  function pic(nom, taille, extra) { if (P3D[nom]) return img3d(P3D[nom], taille || 16, "pic"); return '<svg class="pic" width="' + (taille || 16) + '" height="' + (taille || 16) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || "") + '>' + (PIC[nom] || "") + '</svg>'; }
   function etoiles(n) { var s = ""; for (var i = 0; i < 3; i++) s += pic("etoile", 30, ' style="color:' + (i < n ? "#D9A21B" : "#DCE1EA") + ';fill:' + (i < n ? "#FFC93C" : "#EEF1F6") + '"'); return '<span class="etoiles" role="img" aria-label="' + n + ' étoile' + (n > 1 ? "s" : "") + ' sur 3">' + s + '</span>'; }
 
   /* Les langues partagent une icône : une étiquette les distingue (DE, ES, IT, 中, ع, LN, CU). */
   var ETIQ = { latin: "LA", grec: "GR", sciences: "SC", allemand: "DE", espagnol: "ES", italien: "IT", chinois: "中", arabe: "ع", ln: "LN", cultures: "CU" };
-  function icoM(m, taille) { return ico(m.ico, taille) + (ETIQ[m.id] ? '<span class="etiq" aria-hidden="true">' + ETIQ[m.id] + '</span>' : ''); }
+  function icoM(m, taille) { return ico(m.ico, taille) + (ETIQ[m.id] && !(M3D[m.ico] && /^m-langues/.test(m.ico)) ? '<span class="etiq" aria-hidden="true">' + ETIQ[m.id] + '</span>' : ''); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function slug(s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 
@@ -333,7 +375,8 @@
   try {
     fetch("/api/public_data.php", { credentials: "omit" }).then(function (r) { return r.json(); }).then(function (j) {
       var pl = (j && j.elearning_plans) || [], t = {};   // même source que la vitrine (assets/vitrine.js, poserFormules)
-      pl.forEach(function (p) { if (p && p.id && +p.prix > 0 && p.actif !== false) t[p.id] = +p.prix; });
+      /* Prix EXIGÉ aujourd'hui : la promotion ou les soldes en cours (p.promo, publié par le serveur). */
+      pl.forEach(function (p) { if (p && p.id && +p.prix > 0 && p.actif !== false) t[p.id] = +((p.promo && p.promo.prix) || p.prix); });
       if (Object.keys(t).length) { TARIFS = t; poserTarifs(); }
     }).catch(function () {});
   } catch (e) { }
@@ -350,16 +393,27 @@
   /* 14/11/2026 « panneaux bien structurés et différenciés » : chaque formule dit ce qu'elle AJOUTE
      à la précédente (base), une ligne-clé la résume (version compacte), plus de contradiction
      avantage / manque (Starter annonçait les labos premium des deux côtés). */
+  /* PACKS PAR PÉRIODE (01/12/2026) : les formules élève au mois sont retirées de la
+     vente ; on achète la séquence, le trimestre ou le pack spécial examen (valables
+     jusqu'au 31 juillet). Prix : ceux du serveur (data-vrt-prix), repli ci-dessous. */
+  var SEQ_2026 = [[1, "2026-09-07", "2026-10-16"], [2, "2026-10-19", "2026-11-27"], [3, "2026-11-30", "2027-01-22"],
+                  [4, "2027-01-25", "2027-03-05"], [5, "2027-03-08", "2027-04-30"], [6, "2027-05-03", "2027-06-11"]];
+  function sequenceEnCours() {
+    var auj = new Date(Date.now() + 3600000).toISOString().slice(0, 10), der = 0;
+    for (var i = 0; i < SEQ_2026.length; i++) {
+      if (auj >= SEQ_2026[i][1] && auj <= SEQ_2026[i][2]) return SEQ_2026[i][0];
+      if (auj > SEQ_2026[i][2]) der = SEQ_2026[i][0];
+    }
+    return der ? Math.min(6, der + 1) : 1;
+  }
+  var SEQ_N = sequenceEnCours(), TRI_N = Math.ceil(SEQ_N / 2), NT = TRI_N === 1 ? "1ᵉʳ" : TRI_N + "ᵉ";
   var FORMULES = [
-    { g: "starter", nom: "Starter", pour: "Pour suivre l'année", mois: "1 200", an: "10 000", cle: "Les leçons, épreuves et annales de ta classe",
-      av: ["Toutes les leçons de ta classe, en entier", "Épreuves, annales et examens blancs corrigés", "Tuteur : 5 questions par jour", "10 fiches PDF par semaine", "Labos premium : 2 à l'essai par semaine"],
-      non: ["Bulletins blancs notés", "Classes virtuelles en direct"] },
-    { g: "pro", nom: "Pro", pour: "Pour l'année d'examen", mois: "1 600", an: "13 500", base: "Tout Starter, plus :", cle: "Starter + tous les labos et des copies notées sur 20",
-      av: ["Tous les labos premium, sans limite", "Bulletins blancs : copies notées sur 20", "Tuteur : 30 questions par jour", "20 fiches PDF par semaine"],
-      non: ["Classes virtuelles en direct"] },
-    { g: "elite", nom: "Élite", pour: "Pour viser la mention", mois: "2 000", an: "16 500", base: "Tout Pro, plus :", cle: "Pro + 2 classes et les classes virtuelles en direct",
-      av: ["2 classes : la tienne et celle d'avant", "Classes virtuelles en direct", "Entretien d'orientation sur rendez-vous", "Tuteur : 100 questions par jour", "40 fiches PDF par semaine"],
-      non: [] }
+    { g: "examen", id: "pack_examen", pack: true, nom: "Pack spécial examen", pour: "Pour l'année d'examen", prix: "5 000", cle: "Les révisions de toute l'année",
+      av: ["Révisions de toute l'année : fiches, exercices et quiz de chaque leçon", "Épreuves traitées et annales corrigées", "Les examens blancs des trois trimestres", "Bulletins blancs : copies notées sur 20", "Tuteur : 30 questions par jour"], non: [] },
+    { g: "trim", id: "pack_trim" + TRI_N, pack: true, nom: "Pack " + NT + " trimestre", pour: "Le trimestre en cours", prix: "3 000", cle: "Les séquences " + (2 * TRI_N - 1) + " et " + (2 * TRI_N),
+      av: ["Toutes les leçons des séquences " + (2 * TRI_N - 1) + " et " + (2 * TRI_N) + " de ta classe", "Exercices, quiz et fiches de révision", "3 examens blancs du trimestre", "Tuteur : 5 questions par jour"], non: [] },
+    { g: "seq", id: "pack_seq" + SEQ_N, pack: true, nom: "Pack séquence " + SEQ_N, pour: "La séquence en cours", prix: "1 500", cle: "Les leçons de la séquence " + SEQ_N,
+      av: ["Toutes les leçons de la séquence " + SEQ_N + " de ta classe", "Exercices, quiz et fiches de révision", "Tuteur : 5 questions par jour"], non: [] }
   ];
   /* Formules : nom, public, prix de repli, avantages, masquage — réglés dans l'admin. */
   (function reglerFormules() {
@@ -394,7 +448,18 @@
     if (!c || CL_PAYANTES.indexOf(c) >= 0) return f.av;
     return f.av.map(function (x) { return /^Toutes les leçons de ta classe/.test(x) ? "Les leçons de ta classe sont déjà libres : l'abonnement ouvre le reste" : x; });
   }
+  function cartePack(f, conseillee, c, mini) {
+    var lien = '<a class="fo-btn" href="/app.html#abonnement?plan=' + f.id + '">Choisir ' + esc(f.nom) + '</a>';
+    var liste = '<ul class="fo-av">' + avantages(f, c).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul>';
+    if (mini) return '<div class="fo fo-mini fo-' + f.g + '"><p class="fo-nom">' + esc(f.nom) + ' <span class="fo-pm"><b data-vrt-prix="' + f.id + '">' + prixConnu(f.id, f.prix) + '</b> F</span></p>' +
+      '<p class="fo-cle">' + esc(f.pour) + '</p>' + liste + lien + '</div>';
+    return '<div class="fo' + (conseillee ? " fo-c" : "") + '">' + (conseillee ? '<span class="fo-badge">Conseillé pour toi</span>' : "") +
+      '<p class="fo-nom">' + esc(f.nom) + '</p><p class="fo-pour">' + esc(f.pour) + '</p>' +
+      '<p class="fo-prix"><b data-vrt-prix="' + f.id + '">' + prixConnu(f.id, f.prix) + '</b> F</p>' +
+      '<p class="fo-an">valable jusqu\u2019au 31 juillet</p>' + liste + lien + '</div>';
+  }
   function carteFormule(f, conseillee, c, mini) {
+    if (f.pack) return cartePack(f, conseillee, c, mini);
     var idM = "abo_" + f.g + "_m", idA = "abo_" + f.g + "_a";
     if (mini) return '<div class="fo fo-mini fo-' + f.g + '"><p class="fo-nom">' + esc(f.nom) + ' <span class="fo-pm"><b data-vrt-prix="' + idM + '">' + prixConnu(idM, f.mois) + '</b> F / mois</span></p>' +
       '<p class="fo-cle">' + esc(f.pour) + '</p>' + (f.base ? '<p class="fo-base">' + esc(f.base) + '</p>' : '') +
@@ -464,27 +529,27 @@
     if (oc.actif === false) return "";
     var cah = cahierPour(c, m), ex = examen(c), tt = obj(oc.titres);
     var titre = txt(tt[ctx]) || { lecon: "Pour aller plus loin", quiz: "Continue sur ta lancée", matiere: "En attendant les prochaines leçons", accueil: "Aller plus loin avec VÉRITAS" }[ctx] || "Pour aller plus loin";
-    var conseil = ex ? (txt(oc.conseilExamen) || "pro") : (txt(oc.conseilAutre) || "starter"), ens = obj(oc.enseignant);
+    var conseil = ex ? "examen" : "trim", ens = obj(oc.enseignant);
     /* Accueil : la vitrine complète. Leçon, matière, quiz : la formule conseillée en entier, les deux
        autres résumées en une ligne, le professeur en un lien (le mur d'une leçon passait 2 800 px). */
     var compact = ctx !== "accueil", fc = FORMULES.filter(function (f) { return f.g === conseil; })[0] || FORMULES[0];
     if (compact) return '<aside class="offre offre-' + ctx + ' offre-compacte" aria-label="' + esc(titre) + '"><p class="offre-t">' + esc(titre) + '</p>' +
-      '<h2 class="offre-h">' + esc(txt(oc.titre) || "Choisis ta formule") + '</h2>' +
+      '<h2 class="offre-h">' + esc(txt(oc.titre) || "Choisis ton pack") + '</h2>' +
       carteFormule(fc, true, c) +
       '<div class="offre-autres">' + FORMULES.filter(function (f) { return f !== fc; }).map(function (f) { return carteFormule(f, false, c, true); }).join("") + '</div>' +
       /* 20/11/2026 « ici c'est touffu : mets juste les infos avec lien coloré en bas pour y accéder ;
          pour les livrets, fais défiler les couvertures » : plus d'encadrés, une info = une ligne + un lien coloré. */
       '<div class="offre-infos">' +
-      infoLien("", "Paiement Orange Money ou MTN MoMo, sans engagement. L'année payée en une fois revient à un peu plus de huit mois. Formule Famille : jusqu'à 4 enfants.", "/app.html#abonnement?plan=abo_famille_m", "Voir la formule Famille", "oi-pay") +
+      infoLien("", "Paiement Orange Money ou MTN MoMo. Chaque pack ouvre sa période dans ta classe et reste valable jusqu'au 31 juillet.", "/app.html#tarifs", "Voir tous les packs", "oi-pay") +
       (oc.humainActif === false ? "" : infoLien("Besoin d'un professeur à côté de toi ?", HUMAIN.tarif + " Suivi en ligne ou répétitions à domicile.", "https://wa.me/" + WA_VERITAS + "?text=" + encodeURIComponent("Bonjour VÉRITAS, je souhaite un devis pour un accompagnement" + (c ? " en " + c : "") + " : suivi particulier en ligne / répétitions à domicile. Ville et quartier : "), "Demander un devis", "oi-prof")) +
       (oc.cahiers === false ? "" : blocLivrets(c, cah)) +
       '</div></aside>';
     return '<aside class="offre offre-' + ctx + '" aria-label="' + esc(titre) + '"><p class="offre-t">' + esc(titre) + '</p>' +
-      '<h2 class="offre-h">' + esc(txt(oc.titre) || "Choisis ta formule") + '</h2>' +
+      '<h2 class="offre-h">' + esc(txt(oc.titre) || "Choisis ton pack") + '</h2>' +
       '<div class="offre-grille"><div class="offre-plans">' +
       FORMULES.map(function (f) { return carteFormule(f, f.g === conseil, c); }).join("") +
       '</div>' + (oc.humainActif === false ? "" : carteHumain(c, m)) + '</div>' +
-      (txt(oc.note) ? '<p class="offre-n">' + gras(txt(oc.note)) + '</p>' : '<p class="offre-n">Payer l\'année en une fois revient à un peu plus de huit mois (Starter : 10 000 F au lieu de 14 400 F). Plusieurs enfants ? La <a href="/app.html#abonnement?plan=abo_famille_m">formule Famille</a> couvre jusqu\'à 4 enfants au niveau Élite pour <span data-vrt-prix="abo_famille_m">' + prixConnu("abo_famille_m", "6 000") + '</span> F par mois. Paiement Orange Money ou MTN MoMo, sans engagement.</p>') +
+      (txt(oc.note) ? '<p class="offre-n">' + gras(txt(oc.note)) + '</p>' : '<p class="offre-n">On paie la période qu\'on étudie : une séquence, un trimestre (deux séquences) ou le pack spécial examen pour réviser toute l\'année. <a href="/app.html#tarifs">Voir les six séquences et les trois trimestres</a>. Paiement Orange Money ou MTN MoMo.</p>') +
       (cah ? lienOffre(cah.h, cah.t, cah.d, PICTO_LIVRE, "ol-cahier") : "") +
       (ens.actif === false ? "" : lienOffre(txt(ens.h) || "/app.html#tarifs", txt(ens.t) || "Enseignant ? Les formules multi-classes", txt(ens.d) || "3 classes, 6 classes ou toutes, dès 2 500 F par mois : leçons à projeter, fiches à distribuer, épreuves corrigées.", PICTO_CLE, "ol-ens")) +
       '</aside>';
@@ -502,7 +567,7 @@
   var GROUPES = [["entrainer", "M'entraîner", "i-target", "Annales, épreuves, labos, compositions, jeux"], ["apprendre", "Comprendre et apprendre", "i-book-open", "Cours, œuvres, méthodes, corrigés"],
                  ["suivi", "Où j'en suis", "i-gauge", "Notes, coefficients, orientation"], ["aide", "Besoin d'aide", "i-message", "Questions, repères, calendrier"]];
   var FAMILLES = [
-    ["epreuve", "Annales et épreuves", "i-pen", "Les anciens sujets de l'examen, corrigés, puis des sujets complets pour t'entraîner.", "entrainer"],
+    ["epreuve", "Annales et épreuves", "i-annales", "Les anciens sujets de l'examen, corrigés, puis des sujets complets pour t'entraîner.", "entrainer"],
     ["notes", "Notes et orientation", "i-calculator", "Où tu en es, ce qui compte vraiment, la série qui t'attend.", "suivi"],
     ["methode", "Méthodes et examens", "i-feather", "Les méthodes attendues le jour de l'épreuve.", "apprendre"],
     ["cours", "Fiches de cours", "i-book-open", "Des cours complets sur une page, en complément des leçons.", "apprendre"],
@@ -604,7 +669,7 @@
   }
   function leconsExiste(c, m) { var p = (W.VRT_PROG || {})[c] || {}; return PAR_ID[m] && PAR_ID[m].minesec.some(function (s) { return p[s]; }); }
   /* icônes du site : même sprite et même trait que la vitrine et les pages publiques */
-  function si(nom, taille) { taille = taille || 20; return '<svg class="si" width="' + taille + '" height="' + taille + '" aria-hidden="true" focusable="false"><use href="/assets/veritas-icons.svg#' + nom + '"/></svg>'; }
+  function si(nom, taille) { taille = taille || 20; if (I3D[nom]) return img3d(I3D[nom], taille, "si"); return '<svg class="si" width="' + taille + '" height="' + taille + '" aria-hidden="true" focusable="false"><use href="/assets/veritas-icons.svg#' + nom + '"/></svg>'; }
   /* « -Mouvement… - Mouvement… », « n Langue… », « 39 : Langue… », « 0rthographe », « Titres des leçons » :
      scories de la fiche source. Les rangs ne changent pas ; une ligne d'en-tête renvoie "" et n'est pas affichée. */
   function titreL(t) {
@@ -630,10 +695,13 @@
     ORDRE_GOUT.forEach(function (f) { if (o.length >= n) return; var ok = function (i) { var it = R0.items[i]; return it && !it.ab && it.t === f && !vu[i]; }, id = ids.find(function (i) { return ok(i) && R0.items[i].an; }) || ids.find(ok); if (id) { vu[id] = 1; o.push(id); } });
     return o;
   }
-  function carteRes(id) {
+  /* mid (facultatif) : la matière du groupe ; l'icône 3D de la matière remplace alors celle de la famille,
+     pour qu'une liste d'annales ne soit pas un mur de crayons identiques (01/12/2026). */
+  function carteRes(id, mid) {
     var it = RES().items[id]; if (!it) return "";
-    var f = LIB_F[it.t] || LIB_F.aide;
-    return '<a class="res-c" href="' + esc(it.u) + '" style="' + f[5] + '"><span class="res-p">' + si(f[2], 22) + '</span><span class="res-x"><strong>' + esc(net(it.ti)) + '</strong>' + (it.d ? '<small>' + esc(net(it.d)) + '</small>' : '') + marque(it) + '</span></a>';
+    var f = LIB_F[it.t] || LIB_F.aide, m = typeof mid === "string" ? PAR_ID[mid] : null;
+    var ic = m && M3D[m.ico] ? img3d(M3D[m.ico], 22, "si") : si(f[2], 22);
+    return '<a class="res-c' + (typeof mid === "string" ? ' res-cm' : '') + '" href="' + esc(it.u) + '" style="' + f[5] + '"><span class="res-p">' + ic + '</span><span class="res-x"><strong>' + esc(net(it.ti)) + '</strong>' + (it.d ? '<small>' + esc(net(it.d)) + '</small>' : '') + marque(it) + '</span></a>';
   }
   function pastilles(ids) {
     return ids.length ? '<div class="res-pa">' + ids.map(function (id) {
@@ -727,7 +795,24 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", habiller); else habiller();
   }
 
+  /* Icônes 3D partout : la page statique une fois, puis SEULEMENT les nœuds que les autres
+     scripts ajoutent (jamais de re-balayage complet : la page reste fluide). */
+  (function () {
+    if (typeof document === "undefined") return;   /* chargé hors navigateur (bancs, générateurs) */
+    var file = [], att = false;
+    function passe() { att = false; var l = file; file = []; for (var i = 0; i < l.length; i++) { try { if (l[i].isConnected) en3d(l[i]); } catch (e) { } } }
+    function ajoute(n) { file.push(n); if (!att) { att = true; (W.requestAnimationFrame || setTimeout)(passe); } }
+    function obs() {
+      ajoute(document);
+      if (!W.MutationObserver || !document.body) return;
+      new MutationObserver(function (ms) {
+        for (var i = 0; i < ms.length; i++) { var a = ms[i].addedNodes; for (var j = 0; j < a.length; j++) { var n = a[j]; if (n.nodeType === 1 && (n.tagName === "svg" || n.querySelector && n.querySelector("svg > use"))) ajoute(n.tagName === "svg" ? n.parentNode : n); } }
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+    if (document.body) obs(); else document.addEventListener("DOMContentLoaded", obs);
+  })();
+
   W.VRT.app = { cfg: CFG, FORMULES: FORMULES, HUMAIN: HUMAIN, WA: WA_VERITAS, cahierDefaut: cahierDefaut, replier: replier, titreL: titreL, si: si, net: net, ton: ton, GROUPES: GROUPES, chargerCatalogue: chargerCatalogue, FAMILLES: FAMILLES, famDe: famDe, resLecon: resLecon, resDeMatiere: resDeMatiere, resClasse: resClasse, gratuitDabord: gratuitDabord, selectionGratuite: selectionGratuite, leconsDeRes: leconsDeRes, carteRes: carteRes, pastilles: pastilles, MATIERES: MATIERES, PAR_ID: PAR_ID, CLASSES: CLASSES, lire: lire, ecrire: ecrire, noterJour: noterJour, serie: serie,
-    marquerLu: marquerLu, noterQuiz: noterQuiz, teinter: teinter, ico: ico, icoM: icoM, pic: pic, etoiles: etoiles, esc: esc, slug: slug, rail: rail, chiffreSerie: chiffreSerie, scenesPour: scenesPour, jour: jour,
+    marquerLu: marquerLu, noterQuiz: noterQuiz, teinter: teinter, ico: ico, en3d: en3d, img3d: img3d, icoM: icoM, pic: pic, etoiles: etoiles, esc: esc, slug: slug, rail: rail, chiffreSerie: chiffreSerie, scenesPour: scenesPour, jour: jour,
     exporterImage: exporterImage, offre: offre, cahierPour: cahierPour, melanger: melanger, boutonsImage: boutonsImage, filigraneCanvas: filigraneCanvas };
 })(window);
