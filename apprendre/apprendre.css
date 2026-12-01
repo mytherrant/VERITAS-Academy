@@ -1285,3 +1285,10 @@ html body .offre-n.offre-n{background:none!important;border:0!important;border-r
 html body .offre-l.offre-l,html body .offre-l.offre-l.ol-ens,html body .offre-l.offre-l.ol-prof,html body .offre-l.offre-l.ol-cahier{background:none!important;border:0!important;border-top:1px solid #EEF0F5!important;border-radius:0!important;padding:14px 2px!important}
 html body .offre-l.offre-l>svg{width:36px!important;height:36px!important;flex-basis:36px!important;padding:9px!important}
 html body .offre-l.offre-l b{font-size:16px!important}
+
+/* 01/12/2026 : modele.css donne au lien « Évaluer · séquence N » flex:1 1 100% dans
+   un en-tête sans retour à la ligne : le titre du chapitre tombait à 0 px de large. */
+.mpage .chap-t{flex-wrap:wrap!important;row-gap:6px}
+.mpage .chap-t>div{flex:1 1 200px;min-width:0}
+.mpage .chap-t .nb{margin-left:auto}
+.mpage .chap-t .atelier-l{flex:0 0 auto!important;order:3;margin-left:60px}

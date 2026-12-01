@@ -29,7 +29,9 @@ h2 img.i3d.si,h3 img.i3d.si{width:1.35em;height:1.35em}
 .niv{background:var(--r3-bleu)!important;color:#fff!important;border:0!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 10px -3px rgba(37,99,235,.55);text-shadow:0 1px 1px rgba(0,0,0,.2)}
 @media (max-width:860px){
-  .rail{left:8px!important;right:8px!important;bottom:8px!important;height:64px!important;border-radius:22px;
+  /* 01/12/2026 : entre 641 et 860 px la barre du bas restait en colonne (top:60px) : une vignette coincée en haut. */
+  .rail{top:auto!important;width:auto!important;flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important;padding:0 8px!important;
+    left:8px!important;right:8px!important;bottom:8px!important;height:64px!important;border-radius:22px;
     border:1px solid rgba(220,228,242,.9)!important;background:#fff!important;box-shadow:0 10px 30px -8px rgba(16,32,80,.28),inset 0 1px 0 #fff;align-items:center}
   .rail a.rm[aria-current]::before{bottom:-6px!important;height:3px;border-radius:3px}
   body{padding-bottom:84px}
