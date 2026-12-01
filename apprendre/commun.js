@@ -159,7 +159,7 @@
     "p-eleve": "diplome", "p-parent": "maison", "p-enseignant": "ecole"
   };
   var I3D = { /* sprite du site (si) → icône 3D */
-    "i-megaphone": "megaphone", "i-calendar": "calendrier", "i-clipboard-check": "presse-papier", "i-star": "etoile", "i-pen": "crayon",
+    "i-megaphone": "megaphone", "i-calendar": "calendrier", "i-clipboard-check": "presse-papier", "i-star": "etoile", "i-pen": "crayon", "i-annales": "annales",
     "i-award": "medaille", "i-school": "ecole", "i-message": "bulle", "i-graduation": "diplome", "i-clock": "reveil",
     "i-book-open": "livre-ouvert", "i-book": "livre-bleu", "i-lock": "cadenas", "i-users": "groupe", "i-tool": "outils",
     "i-lightbulb": "ampoule", "i-key": "cle", "i-target": "cible", "i-sparkle": "etincelles", "i-refresh": "fleches",
@@ -543,7 +543,7 @@
   var GROUPES = [["entrainer", "M'entraîner", "i-target", "Annales, épreuves, labos, compositions, jeux"], ["apprendre", "Comprendre et apprendre", "i-book-open", "Cours, œuvres, méthodes, corrigés"],
                  ["suivi", "Où j'en suis", "i-gauge", "Notes, coefficients, orientation"], ["aide", "Besoin d'aide", "i-message", "Questions, repères, calendrier"]];
   var FAMILLES = [
-    ["epreuve", "Annales et épreuves", "i-pen", "Les anciens sujets de l'examen, corrigés, puis des sujets complets pour t'entraîner.", "entrainer"],
+    ["epreuve", "Annales et épreuves", "i-annales", "Les anciens sujets de l'examen, corrigés, puis des sujets complets pour t'entraîner.", "entrainer"],
     ["notes", "Notes et orientation", "i-calculator", "Où tu en es, ce qui compte vraiment, la série qui t'attend.", "suivi"],
     ["methode", "Méthodes et examens", "i-feather", "Les méthodes attendues le jour de l'épreuve.", "apprendre"],
     ["cours", "Fiches de cours", "i-book-open", "Des cours complets sur une page, en complément des leçons.", "apprendre"],
@@ -671,10 +671,13 @@
     ORDRE_GOUT.forEach(function (f) { if (o.length >= n) return; var ok = function (i) { var it = R0.items[i]; return it && !it.ab && it.t === f && !vu[i]; }, id = ids.find(function (i) { return ok(i) && R0.items[i].an; }) || ids.find(ok); if (id) { vu[id] = 1; o.push(id); } });
     return o;
   }
-  function carteRes(id) {
+  /* mid (facultatif) : la matière du groupe ; l'icône 3D de la matière remplace alors celle de la famille,
+     pour qu'une liste d'annales ne soit pas un mur de crayons identiques (01/12/2026). */
+  function carteRes(id, mid) {
     var it = RES().items[id]; if (!it) return "";
-    var f = LIB_F[it.t] || LIB_F.aide;
-    return '<a class="res-c" href="' + esc(it.u) + '" style="' + f[5] + '"><span class="res-p">' + si(f[2], 22) + '</span><span class="res-x"><strong>' + esc(net(it.ti)) + '</strong>' + (it.d ? '<small>' + esc(net(it.d)) + '</small>' : '') + marque(it) + '</span></a>';
+    var f = LIB_F[it.t] || LIB_F.aide, m = typeof mid === "string" ? PAR_ID[mid] : null;
+    var ic = m && M3D[m.ico] ? img3d(M3D[m.ico], 22, "si") : si(f[2], 22);
+    return '<a class="res-c' + (typeof mid === "string" ? ' res-cm' : '') + '" href="' + esc(it.u) + '" style="' + f[5] + '"><span class="res-p">' + ic + '</span><span class="res-x"><strong>' + esc(net(it.ti)) + '</strong>' + (it.d ? '<small>' + esc(net(it.d)) + '</small>' : '') + marque(it) + '</span></a>';
   }
   function pastilles(ids) {
     return ids.length ? '<div class="res-pa">' + ids.map(function (id) {

@@ -224,3 +224,34 @@ html:root body .chap-t small{font:800 13px var(--sans)!important;letter-spacing:
 html:root body .chap,html:root body .chap-t{background:none!important;border:0!important;box-shadow:none!important}
 html:root body .atelier-l{border:0!important;background:none!important;box-shadow:none!important;padding-left:0!important;color:#1E499B!important;font-weight:700!important}
 @media (max-width:520px){html:root body .res-pa{padding-left:52px}}
+
+/* ════════ ANNALES ET ÉPREUVES (01/12/2026) ════════
+   « Change l'icône, rends plus captivant, dispose très bien » : rubrique ouverte
+   par le classeur d'archives 3D ; une sous-partie par matière, avec son icône 3D,
+   son nom en couleur et le nombre de sujets ; chaque sujet porte l'icône de sa
+   matière. Sur grand écran, deux colonnes. */
+html:root body #epreuve>h2{font:800 26px/1.2 var(--sans)!important;gap:12px}
+html:root body #epreuve>h2 .res-p{flex:0 0 56px!important;width:56px!important;height:56px!important}
+html:root body #epreuve>.res-int{font-size:15.5px!important;max-width:560px;margin:6px 0 18px!important}
+html:root body .res-sm{margin:0 0 22px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html:root body .res-sm>h3{display:flex!important;align-items:center;gap:12px;margin:0 0 4px!important;padding:10px 0 8px!important;
+  border-bottom:2px solid color-mix(in srgb,var(--mc,#1E499B) 22%,#fff)!important;font:800 19px var(--sans)!important;color:var(--mc,#1E499B)!important;background:none!important}
+html:root body .res-sm>h3::before,html:root body .res-sm>h3::after{display:none!important}
+.res-sm>h3 img.i3d,.res-sm>h3 svg{width:34px!important;height:34px!important;margin:0!important;filter:drop-shadow(0 3px 3px rgba(16,32,80,.15))}
+.res-sm>h3 .etiq{display:none}
+.res-sm>h3 em{margin-left:auto;font:700 12.5px var(--sans);font-style:normal;color:var(--mc,#1E499B);background:var(--mcp,#EEF3FF);border-radius:999px;padding:3px 10px}
+html:root body .res-cm{border-bottom:1px solid #F0F2F7!important;padding:12px 4px!important;align-items:center!important}
+html:root body .res-cm .res-p{flex:0 0 44px!important;width:44px!important;height:44px!important}
+html:root body .res-cm .res-x strong{font:700 15.5px/1.35 var(--sans)!important;color:#0F1B3D!important}
+html:root body .res-cm .res-x small{font-size:13.5px!important;color:#5B6478!important}
+html:root body .res-cm::after{content:"›";margin-left:auto;padding-left:10px;font:700 22px var(--sans);color:var(--mc,#9AA3B5);opacity:.7}
+@media (min-width:760px){html:root body .res-sm>.res-g{display:grid!important;grid-template-columns:1fr 1fr;gap:0 26px}}
+/* pas de double emploi : l'icône de la matière est dans l'en-tête, les sujets s'alignent sous son nom */
+html:root body .res-cm .res-p{display:none!important}
+html:root body a.res-c.res-cm{padding:12px 4px 12px 46px!important}
+/* « Voir plus » : un lien, pas un bouton encadré */
+html:root body button.voir-plus{border:0!important;background:none!important;box-shadow:none!important;padding:10px 4px!important;
+  color:var(--mc,#1E499B)!important;font:700 14.5px var(--sans)!important;display:block;margin:4px auto 0 46px!important}
+html:root body button.voir-plus::after{content:" ›";font-size:17px}
+html:root body button.voir-plus[aria-expanded="true"]::after{content:" ‹"}
+html:root body button.voir-plus:hover{text-decoration:underline;text-underline-offset:3px}
