@@ -148,26 +148,30 @@
      Illustrations réalistes des maquettes de Jacques, auto-hébergées dans /assets/3d/
      (WebP ≤ 128 px, ~4 Ko chacune) : aucune dépendance à un CDN. */
   var D3 = "/assets/3d/";
-  /* 01/12/2026 (Jacques : « tous les anciens qui ressemblent aux emojis ne sont plus utilisés ») :
-     SEULES les illustrations réalistes tirées des maquettes de Jacques (fichiers « r-* »,
-     détourés, WebP ≤ 128 px) sont employées. Un sujet sans illustration réaliste garde
-     son dessin SVG d'origine (sprite des matières, pictos au trait) : jamais d'emoji. */
-  var M3D = { /* sprite des matières → illustration réaliste */
-    "m-francais": "r-francais", "m-anglais": "r-anglais", "m-maths": "r-maths", "m-pct": "r-fiole-violette", "m-pct-violet": "r-fiole-violette",
-    "m-pct-orange": "r-fiole", "m-svt": "r-feuille", "m-histoire": "r-histoire", "m-geo": "r-globe", "m-ecm": "r-ecm",
-    "m-langues": "r-bulle", "m-langues-bleu": "r-bulle", "m-langues-orange": "r-bulle", "m-langues-vert": "r-bulle", "m-langues-teal": "r-bulle",
-    "m-lcn": "r-bulle", "m-antique": "r-antique", "m-antique-teal": "r-antique", "m-orient": "r-boussole",
-    "p-eleve": "r-profil", "p-parent": "r-maison"
+  /* 01/12/2026 — « pas d'emojis, redessine tout proprement » (Jacques) :
+     les icônes sont des rendus 3D calculés par tools/icones3d (même caméra, même
+     lumière studio, même ombre pour toutes), plus cinq illustrations tirées des
+     maquettes de Jacques (Français, Maths, Histoire, livre ouvert, mascotte) et le
+     globe calculé d'après les images NASA. WebP 128 px, ~4 Ko chacun. */
+  var M3D = { /* sprite des matières → illustration */
+    "m-francais": "r-francais", "m-anglais": "r-anglais", "m-maths": "r-maths", "m-pct": "r-physique", "m-pct-violet": "r-physique",
+    "m-pct-orange": "r-chimie", "m-svt": "r-svt", "m-histoire": "r-histoire", "m-geo": "r-globe", "m-ecm": "r-ecm", "m-philo": "r-philo",
+    "m-info": "r-info", "m-langues-bleu": "r-allemand", "m-langues-orange": "r-espagnol", "m-langues-vert": "r-italien",
+    "m-langues": "r-chinois", "m-langues-teal": "r-arabe", "m-lcn": "r-tambour", "m-lcn-violet": "r-tambour",
+    "m-antique": "r-antique", "m-antique-teal": "r-antique", "m-eps": "r-ballon", "m-arts": "r-palette", "m-tm": "r-outils",
+    "m-esf": "r-marmite", "m-orient": "r-boussole", "p-eleve": "r-profil", "p-parent": "r-maison", "p-enseignant": "r-ecole"
   };
-  var I3D = { /* sprite du site (si) → illustration réaliste */
+  var I3D = { /* sprite du site (si) → illustration */
     "i-megaphone": "r-megaphone", "i-calendar": "r-calendrier", "i-clipboard-check": "r-presse-papier", "i-pen": "r-crayon",
     "i-award": "r-trophee", "i-badge": "r-trophee", "i-message": "r-bulle", "i-clock": "r-horloge", "i-book-open": "r-livre-ouvert",
-    "i-book": "r-livre", "i-target": "r-cible", "i-globe": "r-globe", "i-map": "r-globe", "i-flask": "r-fiole", "i-feather": "r-plume",
-    "i-calculator": "r-calculatrice", "i-compass": "r-boussole", "i-gauge": "r-progres", "i-key": "r-cle", "i-home": "r-maison", "i-annales": "r-livres"
+    "i-book": "r-livre", "i-target": "r-cible", "i-globe": "r-globe", "i-map": "r-globe", "i-flask": "r-chimie", "i-feather": "r-stylo",
+    "i-calculator": "r-calculatrice", "i-compass": "r-boussole", "i-home": "r-maison", "i-annales": "r-classeur", "i-gauge": "r-progres",
+    "i-key": "r-cle", "i-lock": "r-cadenas", "i-lightbulb": "r-ampoule", "i-star": "r-etoile", "i-school": "r-ecole",
+    "i-graduation": "r-diplome", "i-users": "r-groupe", "i-search": "r-loupe", "i-play": "r-lecture"
   };
-  var P3D = { /* pictogrammes décoratifs (pic) → illustration réaliste ; les pictos d'action restent au trait */
-    flamme: "r-flamme", cadeau: "r-cadeau", livre: "r-livres", plume: "r-plume", cible: "r-cible", boussole: "r-boussole",
-    horloge: "r-horloge", chrono: "r-sablier", fiole: "r-fiole", calcul: "r-calculatrice"
+  var P3D = { /* pictogrammes décoratifs (pic) → illustration ; les pictos d'action restent au trait */
+    flamme: "r-flamme", cadeau: "r-cadeau", livre: "r-livres", plume: "r-stylo", cible: "r-cible", boussole: "r-boussole",
+    horloge: "r-horloge", chrono: "r-sablier", fiole: "r-chimie", calcul: "r-calculatrice", aide: "r-question"
   };
   function img3d(f, taille, cls, extra) {
     return '<img class="i3d' + (cls ? " " + cls : "") + '" src="' + D3 + f + '.webp" width="' + taille + '" height="' + taille + '" alt="" aria-hidden="true" decoding="async" draggable="false"' + (extra || "") + '>';
@@ -219,7 +223,7 @@
 
   /* Les langues partagent une icône : une étiquette les distingue (DE, ES, IT, 中, ع, LN, CU). */
   var ETIQ = { latin: "LA", grec: "GR", sciences: "SC", allemand: "DE", espagnol: "ES", italien: "IT", chinois: "中", arabe: "ع", ln: "LN", cultures: "CU" };
-  function icoM(m, taille) { return ico(m.ico, taille) + (ETIQ[m.id] ? '<span class="etiq" aria-hidden="true">' + ETIQ[m.id] + '</span>' : ''); }
+  function icoM(m, taille) { return ico(m.ico, taille) + (ETIQ[m.id] && !(M3D[m.ico] && /^m-langues/.test(m.ico)) ? '<span class="etiq" aria-hidden="true">' + ETIQ[m.id] + '</span>' : ''); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function slug(s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 
