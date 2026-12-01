@@ -110,9 +110,14 @@ def ombrer(scene, materiaux, p, dirs, mat, opaque=None):
         elif met > 0:
             c = base * (E * (0.35 + 0.65 * ao[s, None]) * 1.05 + 0.25 * lam[:, None]) + sp[:, None] * base * 1.2
         else:
-            diff = base * (0.42 * hemi[:, None] * ao[s, None] + 0.88 * lam[:, None] + 0.32 * lap[:, None])
+            diff = base * (0.38 * hemi[:, None] * ao[s, None] + 0.92 * lam[:, None] + 0.28 * lap[:, None])
             refl = (0.06 + vernis * 0.5) * (fres * 0.85 + 0.15)[:, None] * E * ao[s, None]
             c = diff + refl + sp[:, None] * (0.25 + 0.75 * (1 - rug)) * (0.35 + vernis)
+            if vernis > 0.3:   # vernis transparent : reflet net de la boîte à lumière, comme un objet laqué photographié
+                Hc = CLE + Vv; Hc /= np.linalg.norm(Hc, axis=-1, keepdims=True)
+                cc = np.clip((Nn * Hc).sum(-1), 0, 1) ** 260 * so[s] * 1.6
+                bande = np.exp(-((R[:, 0] + 0.45)**2 / 0.02 + (R[:, 1] - 0.5)**2 / 0.05)) * 0.55
+                c = c + (cc + bande * vernis)[:, None]
         rim = np.clip((Nn * CONTRE).sum(-1), 0, 1) ** 2 * 0.18
         c = c + rim[:, None] * base
         c = c * np.array([1.04, 1.0, 0.94])

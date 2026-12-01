@@ -644,14 +644,17 @@ def _loupe_sv(p):
     return union((tore(tr(q, (0, 0.35, 0), rot('x', np.pi / 2)), 0.62, 0.09), 1), (capsule(q, (0, -0.3, 0), (0, -1.2, 0), 0.12), 2))
 
 @scene('r-groupe')
-def groupe(p):
+def groupe(p):                       # deux personnes : tête, cou, épaules arrondies
     out = []
-    for dx, dz, k, s in ((-0.45, -0.3, 1, 0.85), (0.4, 0.2, 2, 1.0)):
-        t = sphere(tr(p, (dx, 0.35 * s + 0.1, dz)), 0.36 * s)
-        b = np.maximum(sphere(np.stack([(p[:, 0] - dx) / (0.95 * s), (p[:, 1] + 0.85) / (0.8 * s), (p[:, 2] - dz) / (0.6 * s)], -1), 1.0) * 0.6 * s, -(p[:, 1] + 0.85))
-        out.append((lisse(t, b, 0.04), k))
+    for dx, dz, k, sc in ((-0.48, -0.35, 1, 0.88), (0.42, 0.15, 2, 1.0)):
+        q = (p - np.array([dx, 0, dz])) / sc
+        tete = sphere(tr(q, (0, 0.42, 0)), 0.42)
+        cou = cylY(tr(q, (0, -0.05, 0)), 0.16, 0.14, 0.05)
+        buste = np.maximum(sphere(np.stack([q[:, 0] / 1.15, (q[:, 1] + 1.05) / 0.85, q[:, 2] / 0.65], -1), 0.92) * 0.65, -(q[:, 1] + 1.05))
+        corps = lisse(cou, buste, 0.12)
+        out.append((np.minimum(tete, corps) * sc, k))
     return union(*out)
-M_GROUPE = {1: laque((0.55, 0.40, 0.85), 0.25), 2: laque((0.25, 0.48, 0.90), 0.25)}
+M_GROUPE = {1: laque((0.95, 0.55, 0.35), 0.3), 2: laque((0.25, 0.48, 0.90), 0.3)}
 
 @scene('r-ecole')
 def ecole(p):
@@ -822,6 +825,147 @@ def drapeau_hampe(code):
             3: _cuir((0.55, 0.15, 0.13)), 4: _cuir((0.12, 0.32, 0.62)), 5: dict(couleur=_tranche, rugosite=0.85)}
     return fn, mats
 
+
+# ═════════════════ ACCUEIL PUBLIC (vitrine) ═════════════════
+@scene('r-smartphone')
+def smartphone(p):                   # téléphone moderne : cadre métal, écran bord à bord, îlot caméra
+    cadre = boite(p, (0.6, 1.22, 0.075), 0.17)
+    ecran = boite(tr(p, (0, 0, 0.074)), (0.55, 1.17, 0.003), 0.14)
+    ilot = boite(tr(p, (0, 1.06, 0.079)), (0.13, 0.035, 0.003), 0.035)
+    boutons = np.minimum(boite(tr(p, (0.6, 0.45, 0)), (0.012, 0.13, 0.022), 0.01), boite(tr(p, (-0.6, 0.55, 0)), (0.012, 0.08, 0.022), 0.01))
+    return union((np.minimum(cadre, boutons), 1), (ecran, 2), (ilot, 3))
+def _ecran_tel(P, N):
+    x, y = P[:, 0], P[:, 1]; t = np.clip((y + 1.15) / 2.3, 0, 1)
+    c = np.stack([0.28 + 0.45 * t, 0.30 + 0.30 * t, 0.85 + 0.1 * t], -1)
+    vague = np.exp(-((y + 0.25 - 0.25 * np.sin(x * 3)) ** 2) / 0.04); c = c + vague[:, None] * np.array([0.3, 0.15, 0.05])
+    gx = (x + 0.36) / 0.24; gy = (0.72 - y) / 0.27
+    app = (np.abs(gx - np.round(gx)) < 0.32) & (np.abs(gy - np.round(gy)) < 0.3) & (gx > -0.4) & (gx < 3.4) & (gy > -0.4) & (gy < 2.4)
+    tons = np.array([(1, .55, .35), (.35, .85, .6), (1, .85, .3), (.55, .75, 1), (.95, .5, .75), (1, 1, 1)])
+    k = (np.round(gx) + np.round(gy) * 4).astype(int) % 6
+    c[app] = tons[k[app]]
+    dock = (y < -0.9) & (np.abs(x) < 0.45); c[dock] = c[dock] * 0.7 + 0.3
+    return np.clip(c, 0, 1)
+M_SMART = {1: dict(couleur=(0.20, 0.22, 0.28), rugosite=0.18, metal=0.8), 2: dict(couleur=_ecran_tel, rugosite=0.06, vernis=0.9, emissif=0.35), 3: mat_((0.03, 0.03, 0.05), 0.2)}
+
+@scene('r-camion')
+def camion(p):                       # fourgon de livraison VÉRITAS, vu de trois quarts léger
+    q = tr(p, (0, 0, 0), rot('y', -0.35))
+    caisse = boite(tr(q, (-0.25, 0.2, 0)), (0.78, 0.55, 0.48), 0.1)
+    cab = lisse(boite(tr(q, (0.72, -0.02, 0)), (0.3, 0.34, 0.46), 0.14), boite(tr(q, (0.62, 0.32, 0)), (0.2, 0.12, 0.44), 0.1), 0.08)
+    pb = boite(tr(q, (0.92, 0.17, 0)), (0.13, 0.13, 0.4), 0.05)
+    vitre = boite(tr(q, (0.72, 0.17, 0.465)), (0.17, 0.12, 0.01), 0.04)
+    phare = sphere(tr(q, (1.0, -0.15, 0.32)), 0.06)
+    roues = np.minimum.reduce([cylY(tr(q, (x, -0.38, z), rot('x', np.pi / 2)), 0.21, 0.09, 0.05) for x in (-0.6, 0.68) for z in (0.42, -0.42)])
+    jantes = np.minimum.reduce([cylY(tr(q, (x, -0.38, 0.5), rot('x', np.pi / 2)), 0.1, 0.02, 0.015) for x in (-0.6, 0.68)])
+    bande = boite(tr(q, (-0.25, 0.05, 0.485)), (0.7, 0.08, 0.004), 0.003)
+    return union((caisse, 1), (np.minimum(cab, pb), 2), (vitre, 3), (roues, 4), (jantes, 5), (phare, 6), (bande, 7))
+M_CAMION = {1: laque((0.97, 0.97, 0.96), 0.25), 2: laque((0.12, 0.30, 0.70), 0.22), 3: dict(couleur=(0.35, 0.50, 0.70), rugosite=0.05, vernis=1.0),
+            4: mat_((0.10, 0.10, 0.12), 0.7), 5: CHROME, 6: dict(couleur=(1, 0.95, 0.7), rugosite=0.1, emissif=0.6), 7: laque((1.0, 0.78, 0.22), 0.3)}
+
+@scene('r-enveloppe')
+def enveloppe(p):                    # enveloppe kraft avec lettre qui dépasse et cachet de cire
+    corps = boite(p, (1.05, 0.68, 0.05), 0.06)
+    lettre = boite(tr(p, (0, 0.55, -0.01)), (0.85, 0.42, 0.01), 0.01)
+    x, y = p[:, 0], p[:, 1]
+    rabat = extrusion(tr(p, (0, 0, 0.065)), np.maximum(np.abs(x) * 0.64 + y * 0.92 - 0.06, -y - 0.68) * 0.75, 0.008, 0.008)
+    plis = extrusion(tr(p, (0, 0, 0.06)), np.maximum(np.abs(np.abs(x) * 0.64 - y * 0.92 - 0.66) - 0.004, np.abs(x) - 1.0), 0.004, 0.002)
+    sceau = cylY(tr(p, (0, -0.08, 0.1), rot('x', np.pi / 2)), 0.18, 0.035, 0.035)
+    return union((corps, 1), (lettre, 2), (rabat, 3), (plis, 3), (sceau, 4))
+M_ENV = {1: mat_((0.86, 0.72, 0.52), 0.7), 2: mat_((0.99, 0.98, 0.95), 0.8), 3: mat_((0.82, 0.67, 0.47), 0.7), 4: laque((0.75, 0.10, 0.12), 0.3)}
+
+@scene('r-pin')
+def pin(p):
+    tete = sphere(tr(p, (0, 0.35, 0)), 0.62)
+    pointe = cone_arrondi(tr(p, (0, -1.1, 0)), 0.02, 0.45, 1.25)
+    d = lisse(tete, pointe, 0.15)
+    trou = sphere(tr(p, (0, 0.38, 0.45)), 0.24)
+    return union((np.maximum(d, -trou), 1), (trou + 0.05, 2))
+M_PIN = {1: laque((0.88, 0.16, 0.20), 0.2), 2: laque((1, 1, 1), 0.3)}
+
+@scene('r-tableau')
+def tableau(p):                      # tableau d'école sur chevalet, craie et brosse
+    cadre = boite(tr(p, (0, 0.25, 0)), (1.12, 0.74, 0.06), 0.04)
+    ardoise = boite(tr(p, (0, 0.25, 0.05)), (1.0, 0.62, 0.02), 0.01)
+    pieds = np.minimum.reduce([capsule(p, (-0.75, -0.4, 0), (-0.95, -1.25, 0.1), 0.05), capsule(p, (0.75, -0.4, 0), (0.95, -1.25, 0.1), 0.05), capsule(p, (0, 0.6, -0.1), (0, -1.2, -0.5), 0.04)])
+    reb = boite(tr(p, (0, -0.52, 0.1)), (1.02, 0.03, 0.09), 0.02)
+    craie = capsule(p, (0.45, -0.46, 0.13), (0.72, -0.46, 0.13), 0.032)
+    brosse = boite(tr(p, (-0.5, -0.44, 0.13)), (0.2, 0.05, 0.06), 0.025)
+    return union((np.minimum.reduce([cadre, pieds, reb]), 1), (ardoise, 2), (craie, 3), (brosse, 4))
+def _ardoise(P, N):
+    x, y = P[:, 0], P[:, 1]
+    c = np.ones((len(P), 3)) * np.array((0.13, 0.31, 0.24)) * (0.92 + 0.08 * np.sin(x * 9 + y * 4))[:, None]
+    craie = np.array((0.92, 0.95, 0.92))
+    # « A + B = C » stylisé et un soulignement : traits de craie
+    traits = [((-0.78, 0.55), (-0.62, 0.78)), ((-0.62, 0.78), (-0.46, 0.55)), ((-0.72, 0.64), (-0.52, 0.64)),
+              ((-0.33, 0.66), (-0.17, 0.66)), ((-0.25, 0.58), (-0.25, 0.74)),
+              ((0.02, 0.62), (0.16, 0.62)), ((0.02, 0.70), (0.16, 0.70)), ((-0.75, 0.38), (0.25, 0.38))]
+    for a, b in traits: c[segment2d(x, y, a, b, 0.022) < 0] = craie
+    r = np.sqrt((x - 0.55) ** 2 + (y - 0.35) ** 2); c[(r < 0.22) & (r > 0.19)] = (1.0, 0.86, 0.35)
+    tri = segment2d(x, y, (0.42, 0.15), (0.68, 0.15), 0.018); c[tri < 0] = craie
+    for a, b in (((-0.75, 0.15), (-0.2, 0.15)), ((-0.75, 0.0), (0.0, 0.0))): c[segment2d(x, y, a, b, 0.014) < 0] = craie * 0.8
+    return c
+M_TAB = {1: bois((0.66, 0.43, 0.22), 30), 2: dict(couleur=_ardoise, rugosite=0.8), 3: mat_((1, 1, 1), 0.8), 4: mat_((0.85, 0.2, 0.2), 0.6)}
+
+@scene('r-portefeuille')
+def portefeuille(p):                 # portefeuille en cuir surpiqué, billets qui dépassent
+    corps = boite(p, (1.0, 0.68, 0.16), 0.16)
+    rabat = boite(tr(p, (0.52, 0.0, 0.16)), (0.5, 0.32, 0.045), 0.12)
+    bouton = cylY(tr(p, (0.74, 0.0, 0.215), rot('x', np.pi / 2)), 0.075, 0.02, 0.012)
+    b1 = boite(tr(p, (-0.18, 0.66, 0.02), rot('z', 0.06)), (0.62, 0.14, 0.008), 0.01)
+    b2 = boite(tr(p, (0.05, 0.62, -0.03), rot('z', -0.05)), (0.62, 0.13, 0.008), 0.01)
+    piece = cylY(tr(p, (-0.62, 0.72, 0.08), rot('x', np.pi / 2 - 0.2)), 0.14, 0.025, 0.012)
+    return union((corps, 1), (rabat, 2), (bouton, 3), (b1, 4), (b2, 5), (piece, 3))
+def _cuir_pique(c):
+    base = _cuir(c)['couleur']
+    def col(P, N):
+        k = base(P, N).copy(); x, y = P[:, 0], P[:, 1]
+        bord = (np.abs(np.maximum(np.abs(x) - 0.86, np.abs(y) - 0.54)) < 0.012) & (N[:, 2] > 0.6)
+        tir = (np.sin((x + y) * 55) > 0.2); k[bord & tir] = (0.95, 0.85, 0.6); return k
+    return dict(couleur=col, rugosite=0.4, vernis=0.45)
+M_PORTE = {1: _cuir_pique((0.50, 0.27, 0.12)), 2: _cuir((0.42, 0.22, 0.10)), 3: OR, 4: mat_((0.48, 0.74, 0.52), 0.6), 5: mat_((0.40, 0.66, 0.82), 0.6)}
+
+@scene('r-bouclier')
+def bouclier(p):
+    x, y = p[:, 0], p[:, 1]
+    d2 = np.where(y > 0, np.maximum(np.abs(x) - 0.9, y - 1.0), np.sqrt(x**2 / 0.81 + (y / 1.25)**2) - 1.0)
+    d2 = np.maximum(d2, -10)
+    bomb = 0.18 * np.clip(1 - (x / 1.0)**2, 0, 1)
+    s = extrusion(np.stack([x, y, p[:, 2] - bomb * 0.5], -1), d2, 0.07, 0.05) * 0.8
+    bord = np.maximum(s - 0.0, -extrusion(np.stack([x, y, p[:, 2] - bomb * 0.5 - 0.05], -1), d2 + 0.14, 0.2, 0.0))
+    coche = np.minimum(capsule(p, (-0.35, 0.05, 0.25), (-0.08, -0.25, 0.25), 0.09), capsule(p, (-0.08, -0.25, 0.25), (0.4, 0.35, 0.25), 0.09))
+    return union((s, 1), (bord, 2), (coche, 3))
+M_BOUC = {1: laque((0.15, 0.36, 0.80), 0.25), 2: OR, 3: laque((1, 1, 1), 0.3)}
+
+@scene('r-etincelles')
+def etincelles(p):                   # trois étoiles à quatre branches, bombées
+    out = []
+    for (cx, cy, r) in ((-0.22, 0.0, 0.9), (0.72, 0.72, 0.42), (0.7, -0.72, 0.3)):
+        q = tr(p, (cx, cy, 0)); d2 = etoile2d(q[:, 0], q[:, 1], r, r * 0.3, 4)
+        out.append(extrusion(q, d2, 0.07 * r, 0.06 * r) * 0.85)
+    return np.minimum.reduce(out), ids(len(p), 1)
+
+M_ETINC = {1: dict(couleur=(1.0, 0.80, 0.28), rugosite=0.14, metal=1.0)}
+
+@scene('r-qr')
+def qr(p):
+    return boite(p, (1.0, 1.0, 0.06), 0.12), ids(len(p), 1)
+def _qr(P, N):
+    c = np.ones((len(P), 3)) * 0.98
+    m = 0.08; gx = np.floor((P[:, 0] + 0.84) / m).astype(int); gy = np.floor((0.84 - P[:, 1]) / m).astype(int)
+    dans = (gx >= 0) & (gx < 21) & (gy >= 0) & (gy < 21) & (N[:, 2] > 0.5)
+    h = (((gx * 2654435761) ^ (gy * 40503) ^ (gx * gy * 97)) >> 3) & 3
+    mod = dans & (h < 2)
+    for ox, oy in ((0, 0), (14, 0), (0, 14)):
+        fx, fy = gx - ox, gy - oy
+        zone = (fx >= -1) & (fx <= 7) & (fy >= -1) & (fy <= 7) & dans
+        mod[zone] = False
+        f = (fx >= 0) & (fx < 7) & (fy >= 0) & (fy < 7) & dans
+        anneau = f & ((fx == 0) | (fx == 6) | (fy == 0) | (fy == 6))
+        coeur = f & (fx >= 2) & (fx <= 4) & (fy >= 2) & (fy <= 4)
+        mod[anneau | coeur] = True
+    c[mod] = (0.08, 0.09, 0.14); return c
+M_QR = {1: dict(couleur=_qr, rugosite=0.4, vernis=0.4)}
+
 # ───────── tableau des scènes ─────────
 MATS = {'r-francais': M_FR, 'r-maths': M_MATHS, 'r-physique': M_PHY, 'r-chimie': M_CHIMIE, 'r-svt': M_SVT, 'r-ecm': M_ECM, 'r-philo': M_PHILO,
         'r-info': M_INFO, 'r-tambour': M_TAMB, 'r-antique': M_ANT, 'r-ballon': M_BALLON, 'r-palette': M_PAL, 'r-outils': M_OUT, 'r-marmite': M_MAR,
@@ -831,7 +975,9 @@ MATS = {'r-francais': M_FR, 'r-maths': M_MATHS, 'r-physique': M_PHY, 'r-chimie':
         'r-cadenas': M_CADENAS, 'r-ampoule': M_AMP, 'r-etoile': M_ETOILE, 'r-maison': M_MAISON, 'r-profil': M_PROFIL,
         'r-calculatrice': M_CALC, 'r-classeur': M_CLASS, 'r-question': M_QUEST, 'r-lecture': M_LECT, 'r-loupe': M_LOUPE,
         'r-groupe': M_GROUPE, 'r-ecole': M_ECOLE, 'r-diplome': M_DIPL,
-        'r-copies': M_COPIES, 'r-parchemin': M_PARCH, 'r-couronne': M_COUR}
+        'r-copies': M_COPIES, 'r-parchemin': M_PARCH, 'r-couronne': M_COUR,
+        'r-smartphone': M_SMART, 'r-camion': M_CAMION, 'r-enveloppe': M_ENV, 'r-pin': M_PIN, 'r-tableau': M_TAB,
+        'r-portefeuille': M_PORTE, 'r-bouclier': M_BOUC, 'r-etincelles': M_ETINC, 'r-qr': M_QR}
 GONFLE = {'r-boussole': 0.0}   # cavités fines : pas d'arrondi global
 SANS_VERRE = {'r-chimie': _chimie_sv, 'r-sablier': _sab_sv, 'r-ampoule': _amp_sv, 'r-loupe': _loupe_sv}
 for code, nom in (('gb', 'r-anglais'), ('de', 'r-allemand'), ('es', 'r-espagnol'), ('it', 'r-italien'), ('cn', 'r-chinois'), ('sa', 'r-arabe')):
