@@ -73,5 +73,14 @@ $CLES = ['ferme', 'fermeTitre', 'fermeTexte', 'bandeau', 'whatsapp', 'classes', 
 $cfg = [];
 foreach ($CLES as $k) { if (array_key_exists($k, $brut)) $cfg[$k] = $brut[$k]; }
 
+/* ACCÈS AUX RESSOURCES réglé dans « Essais & abonnements » (01/12/2026) :
+   DB.paywall.acces — les pages statiques (leçons, scènes) en ont besoin pour
+   masquer un début de leçon ou une scène fermée. Liste blanche de valeurs. */
+$acces = (is_array($db) && isset($db['paywall']['acces']) && is_array($db['paywall']['acces'])) ? $db['paywall']['acces'] : [];
+foreach (['oeuvres', 'lecons', 'scenes', 'jeux', 'quiz', 'labos', 'elearning', 'epreuves'] as $k) {
+    $v = $acces[$k] ?? 'normal';
+    if (in_array($v, ['ouvert', 'payant', 'ferme'], true)) $cfg['acces'][$k] = $v;
+}
+
 @file_put_contents($cache, json_encode($cfg, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
 vrt_ac_sortir($cfg);

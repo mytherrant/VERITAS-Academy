@@ -154,11 +154,15 @@ ok('public enseignant', ($cat['abo_prof3_m']['public'] ?? '') === 'enseignant');
 ok('prix de catalogue exigé au paiement', vrt_prix_catalogue([], 'subscription', 'abo_prof3_m') === 2500);
 
 titre('5 bis. Grille du 12/11/2026 face aux prix déjà en base');
+/* 01/12/2026 : les formules élève au mois/à l'année sont retirées de la vente par
+   les packs par période. La règle de la grille reste éprouvée sur des lignes que
+   l'administration a remises en vente (venteApresPacks). */
 $dbAncien = ['elearning' => ['plans' => [
-    ['id' => 'abo_elite_m', 'prix' => 3000, 'ancien' => 0, 'formule' => true, 'avantages' => ['Tuteur IA sans limite']],
-    ['id' => 'abo_pro_a', 'prix' => 20000, 'ancien' => 24000, 'formule' => true],
-    ['id' => 'abo_starter_m', 'prix' => 1100, 'formule' => true, 'grille' => '20261112'],
+    ['id' => 'abo_elite_m', 'prix' => 3000, 'ancien' => 0, 'formule' => true, 'avantages' => ['Tuteur IA sans limite'], 'venteApresPacks' => true],
+    ['id' => 'abo_pro_a', 'prix' => 20000, 'ancien' => 24000, 'formule' => true, 'venteApresPacks' => true],
+    ['id' => 'abo_starter_m', 'prix' => 1100, 'formule' => true, 'grille' => '20261112', 'venteApresPacks' => true],
 ]]];
+ok('formule élève non remise en vente : refusée (packs par période)', vrt_prix_catalogue(['elearning' => ['plans' => []]], 'subscription', 'abo_elite_m') === null);
 ok('ligne antérieure à la grille : Élite exigé à 2 000 F, pas 3 000', vrt_prix_catalogue($dbAncien, 'subscription', 'abo_elite_m') === 2000);
 ok('… Pro à l’année exigé à 13 500 F, pas 20 000', vrt_prix_catalogue($dbAncien, 'subscription', 'abo_pro_a') === 13500);
 ok('… et ses avantages sont ceux du code', !in_array('Tuteur IA sans limite', vrt_plan_formule($dbAncien, 'abo_elite_m')['avantages'] ?? [], true));
