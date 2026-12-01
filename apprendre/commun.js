@@ -155,7 +155,7 @@
      globe calculé d'après les images NASA. WebP 128 px, ~4 Ko chacun. */
   var M3D = { /* sprite des matières → illustration */
     "m-francais": "r-francais", "m-anglais": "r-anglais", "m-maths": "r-maths", "m-pct": "r-physique", "m-pct-violet": "r-physique",
-    "m-pct-orange": "r-chimie", "m-svt": "r-svt", "m-histoire": "r-histoire", "m-geo": "r-globe", "m-ecm": "r-ecm", "m-philo": "r-philo",
+    "m-pct-orange": "r-chimie", "m-svt": "r-svt", "m-histoire": "r-histoire", "m-geo": "r-globe", "m-ecm": "r-ecm", "m-philo": "r-parchemin",
     "m-info": "r-info", "m-langues-bleu": "r-allemand", "m-langues-orange": "r-espagnol", "m-langues-vert": "r-italien",
     "m-langues": "r-chinois", "m-langues-teal": "r-arabe", "m-lcn": "r-tambour", "m-lcn-violet": "r-tambour",
     "m-antique": "r-antique", "m-antique-teal": "r-antique", "m-eps": "r-ballon", "m-arts": "r-palette", "m-tm": "r-outils",
@@ -165,8 +165,8 @@
     "i-megaphone": "r-megaphone", "i-calendar": "r-calendrier", "i-clipboard-check": "r-presse-papier", "i-pen": "r-crayon",
     "i-award": "r-trophee", "i-badge": "r-trophee", "i-message": "r-bulle", "i-clock": "r-horloge", "i-book-open": "r-livre-ouvert",
     "i-book": "r-livre", "i-target": "r-cible", "i-globe": "r-globe", "i-map": "r-globe", "i-flask": "r-chimie", "i-feather": "r-stylo",
-    "i-calculator": "r-calculatrice", "i-compass": "r-boussole", "i-home": "r-maison", "i-annales": "r-classeur", "i-gauge": "r-progres",
-    "i-key": "r-cle", "i-lock": "r-cadenas", "i-lightbulb": "r-ampoule", "i-star": "r-etoile", "i-school": "r-ecole",
+    "i-calculator": "r-calculatrice", "i-compass": "r-boussole", "i-home": "r-maison", "i-annales": "r-copies", "i-gauge": "r-progres",
+    "i-key": "r-couronne", "i-lock": "r-cadenas", "i-lightbulb": "r-ampoule", "i-star": "r-etoile", "i-school": "r-ecole",
     "i-graduation": "r-diplome", "i-users": "r-groupe", "i-search": "r-loupe", "i-play": "r-lecture"
   };
   var P3D = { /* pictogrammes décoratifs (pic) → illustration ; les pictos d'action restent au trait */

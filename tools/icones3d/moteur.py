@@ -115,6 +115,7 @@ def ombrer(scene, materiaux, p, dirs, mat, opaque=None):
             c = diff + refl + sp[:, None] * (0.25 + 0.75 * (1 - rug)) * (0.35 + vernis)
         rim = np.clip((Nn * CONTRE).sum(-1), 0, 1) ** 2 * 0.18
         c = c + rim[:, None] * base
+        c = c * np.array([1.04, 1.0, 0.94])
         if M.get('emissif'): c = c + base * M['emissif']
         col[s] = c
     return col, alpha, nrm
@@ -156,7 +157,6 @@ def rendre(scene, materiaux, taille=512, cam=(0.0, 0.55, 5.2), cible=(0, 0, 0), 
     img = np.dstack([col.reshape(N, N, 3), alpha.reshape(N, N)])
     im = Image.fromarray((img * 255).astype(np.uint8), 'RGBA')
     if ss > 1: im = im.resize((taille, taille), Image.LANCZOS)
-    a0 = im.getchannel('A').filter(ImageFilter.GaussianBlur(0.7)); im.putalpha(a0)
     if ombre:   # ombre de contact : silhouette aplatie et floutée sous l'objet
         a = im.getchannel('A'); bb = a.getbbox()
         if bb:

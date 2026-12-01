@@ -12,7 +12,7 @@ from moteur import *
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SORTIE = os.path.join(RACINE, 'assets', '3d')
-TAILLE = 384
+TAILLE = 512
 SC = {}
 
 def scene(nom, cam=(0, 0.75, 7.0), champ=0.27):
@@ -63,9 +63,9 @@ def _bulle(p, c=(0, 0, 0)):
     corps = boite(q, (0.95, 0.68, 0.26), 0.26)
     queue = capsule(q, (-0.45, -0.45, 0), (-0.75, -0.95, 0), 0.12)
     return lisse(corps, queue, 0.18)
-def _drapeau_col(code):
+def _drapeau_col(code, x0=0.12, lx=0.62, y0=-0.62, ly=0.42):
     def col(P, N):
-        u = (P[:, 0] - 0.12) / 0.62; v = (P[:, 1] + 0.62) / 0.42   # u∈[0,1], v∈[0,1] sur la face avant du drapeau
+        u = (P[:, 0] - x0) / lx; v = (P[:, 1] - y0) / ly   # u∈[0,1], v∈[0,1] sur la face avant du drapeau
         u = np.clip(u, 0, 1); v = np.clip(v, 0, 1); c = np.ones((len(P), 3))
         R, B, W, G, Y, K = (0.80, 0.10, 0.16), (0.0, 0.14, 0.49), (0.97, 0.97, 0.97), (0.0, 0.55, 0.27), (1.0, 0.80, 0.0), (0.08, 0.08, 0.08)
         if code == 'gb':
@@ -88,13 +88,14 @@ def _drapeau_col(code):
             c[:] = (0.0, 0.42, 0.21); c[(np.abs(v - 0.55) < 0.06) & (np.abs(u - 0.5) < 0.32)] = W; c[(np.abs(v - 0.3) < 0.025) & (np.abs(u - 0.5) < 0.3)] = W
         return c
     return col
-def _langue(code, teinte=(0.93, 0.48, 0.62)):
+def _vague(x, y): return 0.13 * np.sin(x * 2.1 + 0.6) + 0.04 * np.sin(y * 3.0 + x * 1.3)
+def _langue(code, teinte=None):
+    """Drapeau en tissu satiné, légèrement ondulé, présenté de face."""
     def sc(p):
-        b = _bulle(p, (-0.15, 0.2, 0))
-        pts = np.minimum.reduce([sphere(tr(p, (-0.15 + dx, 0.2, 0.5)), 0.1) for dx in (-0.36, 0, 0.36)])
-        dr = boite(tr(p, (0.43, -0.41, 0.42)), (0.31, 0.21, 0.04), 0.03)
-        return union((b, 1), (pts, 2), (dr, 3))
-    mats = {1: laque(teinte, 0.25), 2: laque((1, 1, 1), 0.2), 3: dict(couleur=_drapeau_col(code), rugosite=0.35, vernis=0.5)}
+        x, y = p[:, 0], p[:, 1] - 0.03 * np.sin(p[:, 0] * 2.1)
+        q = np.stack([x, y, p[:, 2] - _vague(x, y)], -1)
+        return boite(q, (1.2, 0.8, 0.025), 0.06) * 0.7, ids(len(p), 1)
+    mats = {1: dict(couleur=_drapeau_col(code, -1.2, 2.4, -0.8, 1.6), rugosite=0.45, vernis=0.35)}
     return sc, mats
 
 @scene('r-maths')
@@ -317,13 +318,13 @@ M_BOU = {1: LAITON, 2: dict(couleur=_cadran, rugosite=0.5), 3: laque((0.85, 0.12
 # ═════════════════ INTERFACE ═════════════════
 @scene('r-calendrier')
 def calendrier(p):
-    q = tr(p, (0, 0, 0), rot('y', -0.3) @ rot('x', 0.12))
+    q = tr(p, (0, 0, 0), np.eye(3))
     bloc = boite(q, (1.0, 1.0, 0.12), 0.1)
     tete = boite(tr(q, (0, 0.72, 0.02)), (1.0, 0.28, 0.14), 0.1)
     anneaux = np.minimum(tore(tr(q, (-0.45, 1.0, 0.05), rot('x', np.pi / 2) @ rot('z', 0)), 0.13, 0.04), tore(tr(q, (0.45, 1.0, 0.05), rot('x', np.pi / 2)), 0.13, 0.04))
     return union((bloc, 1), (np.maximum(tete, -bloc + 0.0) if False else tete, 2), (anneaux, 3))
 def _grille(P, N):
-    q = tr(P, (0, 0, 0), rot('y', -0.3) @ rot('x', 0.12)); x, y = q[:, 0], q[:, 1]
+    q = tr(P, (0, 0, 0), np.eye(3)); x, y = q[:, 0], q[:, 1]
     c = np.ones((len(P), 3)) * np.array((0.98, 0.98, 0.99))
     gx = (x + 0.78) / 0.39; gy = (0.25 - y) / 0.3
     cel = (np.abs(gx - np.round(gx)) < 0.36) & (np.abs(gy - np.round(gy)) < 0.33) & (gx > -0.4) & (gx < 4.4) & (gy > -0.4) & (gy < 3.4) & (N[:, 2] > 0.5)
@@ -376,7 +377,7 @@ def _livre(p, c, R, l=0.95, h=1.25, e=0.24):
     return np.maximum(np.minimum(cou, dos), -creux), pages
 @scene('r-livre')
 def livre(p):
-    cv, pg = _livre(p, (0, 0, 0), rot('y', -0.75) @ rot('x', 0.12))
+    cv, pg = _livre(p, (0, 0, 0), rot('y', -0.22))
     sig = boite(tr(p, (0.25, -1.35, 0.25)), (0.06, 0.16, 0.01), 0.005)
     return union((cv, 1), (pg, 2), (sig, 3))
 def _cuir(c):
@@ -391,8 +392,8 @@ M_LIVRE = {1: _cuir((0.12, 0.30, 0.68)), 2: dict(couleur=_tranche, rugosite=0.85
 @scene('r-livres')
 def livres(p):
     a1, b1 = _livre(p, (0, -0.85, 0), rot('x', np.pi / 2) @ rot('z', 0.05), 1.05, 0.72, 0.17)
-    a2, b2 = _livre(p, (0.06, -0.47, 0), rot('y', 0.25) @ rot('x', np.pi / 2), 0.95, 0.68, 0.17)
-    a3, b3 = _livre(p, (-0.05, -0.09, 0), rot('y', -0.18) @ rot('x', np.pi / 2), 0.88, 0.62, 0.17)
+    a2, b2 = _livre(p, (0.06, -0.47, 0), rot('y', 0.08) @ rot('x', np.pi / 2), 0.95, 0.68, 0.17)
+    a3, b3 = _livre(p, (-0.05, -0.09, 0), rot('y', -0.06) @ rot('x', np.pi / 2), 0.88, 0.62, 0.17)
     return union((a1, 1), (a2, 2), (a3, 3), (np.minimum.reduce([b1, b2, b3]), 4))
 M_LIVRES = {1: _cuir((0.62, 0.16, 0.14)), 2: _cuir((0.14, 0.38, 0.66)), 3: _cuir((0.12, 0.50, 0.30)), 4: dict(couleur=_tranche, rugosite=0.85)}
 
@@ -422,7 +423,7 @@ M_STYLO = {1: laque((0.06, 0.12, 0.32), 0.12), 2: OR, 3: OR}
 
 @scene('r-presse-papier')
 def presse(p):
-    q = tr(p, (0, 0, 0), rot('y', -0.35) @ rot('x', 0.15))
+    q = tr(p, (0, 0, 0), np.eye(3))
     plaque = boite(q, (0.9, 1.2, 0.05), 0.08)
     feuille = boite(tr(q, (0, -0.08, 0.07)), (0.75, 1.0, 0.01), 0.005)
     pince = boite(tr(q, (0, 1.18, 0.11)), (0.42, 0.14, 0.07), 0.05)
@@ -435,22 +436,22 @@ M_PRESSE = {1: laque((0.95, 0.45, 0.10), 0.3), 2: dict(couleur=(0.98, 0.97, 0.94
 
 @scene('r-cible', cam=(0, 0.6, 7.0))
 def cible(p):
-    q = tr(p, (0, 0, 0), rot('y', -0.45))
+    q = tr(p, (0, 0, 0), np.eye(3))
     disque = cylY(tr(q, (0, 0, 0), rot('x', np.pi / 2)), 1.05, 0.12, 0.08)
     fl = capsule(p, (0.0, 0.0, 0.1), (1.0, 0.85, 0.8), 0.04)
     pointe = sphere(tr(p, (0.0, 0.0, 0.12)), 0.05)
     emp = np.minimum.reduce([boite(tr(p, (0.92, 0.78, 0.74), rot('z', 0.7) @ rot('x', a)), (0.03, 0.18, 0.11), 0.01) for a in (0, 1.05, 2.1)])
     return union((disque, 1), (np.minimum(fl, pointe), 2), (emp, 3))
 def _anneaux(P, N):
-    q = tr(P, (0, 0, 0), rot('y', -0.45)); r = np.sqrt(q[:, 0]**2 + q[:, 1]**2)
+    q = tr(P, (0, 0, 0), np.eye(3)); r = np.sqrt(q[:, 0]**2 + q[:, 1]**2)
     k = np.floor(r / 0.21).astype(int); c = np.where((k % 2 == 0)[:, None], np.array((0.92, 0.18, 0.22)), np.array((0.98, 0.97, 0.95)))
     c[N @ np.array([0, 0, 1]) < 0.3] = (0.90, 0.88, 0.85); return c
 M_CIBLE = {1: dict(couleur=_anneaux, rugosite=0.3, vernis=0.5), 2: CHROME, 3: laque((0.95, 0.75, 0.10), 0.3)}
 
 @scene('r-coche')
 def coche(p):
-    disque = cylY(tr(p, (0, 0, 0), rot('x', np.pi / 2 - 0.25)), 1.0, 0.16, 0.14)
-    q = tr(p, (0, 0, 0.18), rot('x', -0.25))
+    disque = cylY(tr(p, (0, 0, 0), rot('x', np.pi / 2)), 1.0, 0.16, 0.14)
+    q = tr(p, (0, 0, 0.18), np.eye(3))
     ch = lisse(capsule(q, (-0.45, 0.02, 0), (-0.12, -0.32, 0), 0.11), capsule(q, (-0.12, -0.32, 0), (0.48, 0.38, 0), 0.11), 0.05)
     return union((disque, 1), (ch, 2))
 M_COCHE = {1: laque((0.10, 0.62, 0.32), 0.2), 2: laque((1, 1, 1), 0.25)}
@@ -476,7 +477,7 @@ M_MEGA = {1: laque((0.18, 0.40, 0.90), 0.2), 2: mat_((0.15, 0.17, 0.22), 0.4), 3
 
 @scene('r-cadeau')
 def cadeau(p):
-    q = tr(p, (0, -0.15, 0), rot('y', -0.55))
+    q = tr(p, (0, -0.15, 0), rot('y', -0.2))
     boite_ = boite(q, (0.8, 0.65, 0.8), 0.04); couv = boite(tr(q, (0, 0.72, 0)), (0.88, 0.14, 0.88), 0.04)
     ruban = np.minimum(boite(q, (0.17, 0.88, 0.83), 0.01), boite(q, (0.83, 0.88, 0.17), 0.01))
     ruban = np.maximum(ruban, np.minimum(boite_, couv) - 0.025)
@@ -513,7 +514,7 @@ M_TROPH = {1: OR, 2: laque((0.12, 0.12, 0.16), 0.25)}
 
 @scene('r-progres')
 def progres(p):
-    q = tr(p, (0, 0, 0), rot('y', -0.4))
+    q = tr(p, (0, 0, 0), np.eye(3))
     b = [boite(tr(q, (-0.62 + k * 0.62, -0.95 + h, 0)), (0.22, h, 0.22), 0.07) for k, h in enumerate((0.38, 0.62, 0.92))]
     fl = np.minimum(capsule(q, (-0.95, -0.05, 0.4), (-0.25, 0.45, 0.4), 0.08), capsule(q, (-0.25, 0.45, 0.4), (0.15, 0.25, 0.4), 0.08))
     fl = np.minimum(fl, capsule(q, (0.15, 0.25, 0.4), (0.82, 0.95, 0.4), 0.08))
@@ -556,7 +557,7 @@ M_AMP = {1: dict(couleur=(1.0, 0.92, 0.55), rugosite=0.05, verre=True), 2: ACIER
 
 @scene('r-etoile')
 def etoile(p):
-    q = tr(p, (0, 0.05, 0), rot('y', -0.3))
+    q = tr(p, (0, 0.05, 0), np.eye(3))
     d2 = etoile2d(q[:, 0], q[:, 1], 1.15, 0.48)
     bomb = 0.22 * np.clip(1 - np.sqrt(q[:, 0]**2 + q[:, 1]**2) / 1.15, 0, 1)
     return extrusion(np.stack([q[:, 0], q[:, 1], q[:, 2] / (0.12 + bomb) * 0.12], -1), d2, 0.12, 0.05) * 0.7, ids(len(p), 1)
@@ -564,7 +565,7 @@ M_ETOILE = {1: OR}
 
 @scene('r-maison')
 def maison(p):
-    q = tr(p, (0, -0.25, 0), rot('y', -0.55))
+    q = tr(p, (0, -0.25, 0), rot('y', -0.25))
     murs = boite(q, (0.75, 0.62, 0.62), 0.04)
     x, y = q[:, 0], q[:, 1] - 0.62
     toit2 = np.maximum(np.abs(x) * 0.78 + y * 0.62 - 0.70, -y)
@@ -585,7 +586,7 @@ M_PROFIL = {1: laque((0.28, 0.45, 0.85), 0.25)}
 
 @scene('r-calculatrice')
 def calculatrice(p):
-    q = tr(p, (0, 0, 0), rot('y', -0.3) @ rot('x', 0.2))
+    q = tr(p, (0, 0, 0), np.eye(3))
     corps = boite(q, (0.75, 1.1, 0.12), 0.1)
     ecran = boite(tr(q, (0, 0.68, 0.12)), (0.58, 0.22, 0.015), 0.02)
     tou = 1e9; tops = 1e9
@@ -614,7 +615,7 @@ M_CLASS = {1: bois((0.62, 0.38, 0.18), 26), 2: LAITON, 3: dict(couleur=(0.98, 0.
 
 @scene('r-question')
 def question(p):
-    q = tr(p, (0, 0.1, 0), rot('y', -0.3))
+    q = tr(p, (0, 0.1, 0), np.eye(3))
     arc = np.maximum(tore(tr(q, (0, 0.45, 0), rot('x', np.pi / 2)), 0.42, 0.16), -(q[:, 1] - 0.45) * 0 - 1)
     a = np.arctan2(q[:, 1] - 0.45, q[:, 0]); arc = np.where((a < -1.75) & (a > -np.pi), arc + 0.3, arc)
     tige = capsule(q, (0.12, 0.03, 0), (0.0, -0.32, 0), 0.16)
@@ -624,8 +625,8 @@ M_QUEST = {1: laque((0.90, 0.20, 0.25), 0.2)}
 
 @scene('r-lecture')
 def lecture(p):
-    disque = cylY(tr(p, (0, 0, 0), rot('x', np.pi / 2 - 0.2)), 1.0, 0.14, 0.13)
-    q = tr(p, (0.08, 0, 0.17), rot('x', -0.2))
+    disque = cylY(tr(p, (0, 0, 0), rot('x', np.pi / 2)), 1.0, 0.14, 0.13)
+    q = tr(p, (0.08, 0, 0.17), np.eye(3))
     tri = extrusion(q, np.maximum(np.maximum(-q[:, 0] - 0.28, q[:, 0] * 0.5 + np.abs(q[:, 1]) * 0.87 - 0.3), -1), 0.05, 0.05)
     return union((disque, 1), (tri, 2))
 M_LECT = {1: laque((0.18, 0.45, 0.92), 0.2), 2: laque((1, 1, 1), 0.25)}
@@ -654,7 +655,7 @@ M_GROUPE = {1: laque((0.55, 0.40, 0.85), 0.25), 2: laque((0.25, 0.48, 0.90), 0.2
 
 @scene('r-ecole')
 def ecole(p):
-    q = tr(p, (0, -0.3, 0), rot('y', -0.5))
+    q = tr(p, (0, -0.3, 0), rot('y', -0.2))
     bat = boite(q, (1.05, 0.5, 0.5), 0.03)
     tour = boite(tr(q, (0, 0.55, 0)), (0.32, 0.5, 0.48), 0.03)
     x, y = q[:, 0], q[:, 1] - 1.05
@@ -670,7 +671,7 @@ M_ECOLE = {1: mat_((0.96, 0.90, 0.78), 0.6), 2: laque((0.75, 0.22, 0.16), 0.3), 
 
 @scene('r-diplome')
 def diplome(p):
-    q = tr(p, (0, 0.1, 0), rot('y', -0.5) @ rot('x', 0.25))
+    q = tr(p, (0, 0.1, 0), rot('x', 0.3))
     plat = boite(tr(q, (0, 0.35, 0)), (0.9, 0.04, 0.9), 0.02)
     calotte = np.maximum(sphere(np.stack([q[:, 0] / 1.0, (q[:, 1] - 0.3) / 0.55, q[:, 2] / 1.0], -1), 0.55) * 0.55, q[:, 1] - 0.33)
     bouton = cylY(tr(q, (0, 0.42, 0)), 0.07, 0.03, 0.02)
@@ -681,6 +682,146 @@ def diplome(p):
     return union((np.minimum.reduce([plat, calotte, bouton]), 1), (np.minimum(gland, pompon), 2), (rouleau, 3), (ruban, 4))
 M_DIPL = {1: mat_((0.10, 0.11, 0.16), 0.45), 2: OR, 3: dict(couleur=(0.98, 0.95, 0.86), rugosite=0.75), 4: laque((0.80, 0.12, 0.16), 0.3)}
 
+
+@scene('r-copies')
+def copies(p):                       # annales : liasse de copies d'examen tenue par une pince
+    f = [boite(tr(p, (dx, dy, -0.05 * k)), (0.82, 1.08, 0.012), 0.012) for k, (dx, dy) in enumerate(((0, 0), (0.07, -0.06), (0.13, -0.1)))]
+    lignes = np.minimum.reduce([boite(tr(p, (-0.08, 0.42 - k * 0.2, 0.016)), (0.55 - 0.15 * (k % 3 == 2), 0.018, 0.004), 0.003) for k in range(6)])
+    titre = boite(tr(p, (-0.25, 0.7, 0.016)), (0.4, 0.04, 0.004), 0.003)
+    note = tore(tr(p, (0.48, -0.72, 0.03), rot('x', np.pi / 2)), 0.2, 0.03)
+    pince = boite(tr(p, (0, 1.06, 0.05)), (0.36, 0.1, 0.05), 0.03)
+    poign = np.minimum(tore(tr(p, (-0.15, 1.24, 0.05), rot('y', np.pi / 2)), 0.14, 0.022), tore(tr(p, (0.15, 1.24, 0.05), rot('y', np.pi / 2)), 0.14, 0.022))
+    return union((f[0], 1), (np.minimum(f[1], f[2]), 2), (np.minimum(lignes, titre), 3), (note, 4), (pince, 5), (poign, 6))
+M_COPIES = {1: dict(couleur=(0.99, 0.98, 0.95), rugosite=0.8), 2: dict(couleur=(0.93, 0.92, 0.88), rugosite=0.8), 3: mat_((0.45, 0.52, 0.66), 0.7),
+            4: laque((0.85, 0.15, 0.18), 0.35), 5: mat_((0.12, 0.13, 0.16), 0.3), 6: CHROME}
+
+@scene('r-parchemin')
+def parchemin(p):                    # philosophie : parchemin déroulé, sceau de cire
+    x = p[:, 0]; z = p[:, 2] - 0.06 * np.cos(x * 1.6)
+    feuille = boite(np.stack([x, p[:, 1], z], -1), (1.0, 0.82, 0.012), 0.01) * 0.8
+    rouleaux = np.minimum(cylY(tr(p, (-1.05, 0, 0.0)), 0.17, 0.92, 0.06), cylY(tr(p, (1.05, 0, 0.0)), 0.17, 0.92, 0.06))
+    embouts = np.minimum.reduce([sphere(tr(p, (sx * 1.05, sy * 1.0, 0)), 0.1) for sx in (-1, 1) for sy in (-1, 1)])
+    lignes = np.minimum.reduce([boite(tr(p, (0.0, 0.5 - k * 0.2, 0.06 * np.cos(0) * 0 + 0.0)) * np.array([1, 1, 1]) - np.array([0, 0, 0]), (0.62 - 0.12 * (k % 2), 0.016, 0.03), 0.004) for k in range(5)])
+    lignes = np.maximum(lignes, -feuille - 0.02)
+    sceau = cylY(tr(p, (0.38, -0.5, 0.03), rot('x', np.pi / 2)), 0.17, 0.035, 0.03)
+    ruban = np.minimum(boite(tr(p, (0.3, -0.75, 0.02), rot('z', 0.25)), (0.05, 0.2, 0.008), 0.005), boite(tr(p, (0.46, -0.75, 0.02), rot('z', -0.25)), (0.05, 0.2, 0.008), 0.005))
+    return union((feuille, 1), (rouleaux, 2), (embouts, 3), (sceau, 4), (ruban, 4))
+def _vieux_papier(P, N):
+    t = 0.92 + 0.06 * np.sin(P[:, 0] * 5 + P[:, 1] * 3) * np.sin(P[:, 1] * 7)
+    c = np.stack([0.96 * t, 0.88 * t, 0.70 * t], -1)
+    lig = (np.abs(((P[:, 1] - 0.5) / 0.2) - np.round((P[:, 1] - 0.5) / 0.2)) < 0.08) & (np.abs(P[:, 0]) < 0.62) & (P[:, 1] < 0.6) & (P[:, 1] > -0.35) & (N[:, 2] > 0.5)
+    c[lig] = c[lig] * 0.72; return c
+M_PARCH = {1: dict(couleur=_vieux_papier, rugosite=0.85), 2: dict(couleur=_vieux_papier, rugosite=0.7), 3: bois((0.45, 0.25, 0.1), 30), 4: laque((0.72, 0.08, 0.12), 0.35)}
+
+@scene('r-couronne', cam=(0, 1.1, 7.0))
+def couronne(p):                     # abonnement : couronne dorée sertie
+    q = tr(p, (0, -0.35, 0))
+    bande = np.maximum(cylY(q, 0.95, 0.24, 0.05), -cylY(q, 0.84, 0.4))
+    d = bande
+    for k in range(8):
+        a = k / 8 * 2 * np.pi
+        c = (0.9 * np.cos(a), 0.2, 0.9 * np.sin(a))
+        pic = cone_arrondi(tr(q, c), 0.16, 0.035, 0.75)
+        d = np.minimum(d, np.maximum(pic, -cylY(q, 0.80, 2)))
+    perles = np.minimum.reduce([sphere(tr(q, (0.9 * np.cos(k / 8 * 2 * np.pi), 1.0, 0.9 * np.sin(k / 8 * 2 * np.pi))), 0.085) for k in range(8)])
+    pierres_r = np.minimum.reduce([sphere(tr(q, (0.95 * np.sin(a), 0.0, 0.95 * np.cos(a))), 0.1) for a in (-0.7, 0.7)])
+    pierre_b = sphere(tr(q, (0, 0.0, 0.96)), 0.12)
+    return union((d, 1), (perles, 2), (pierres_r, 3), (pierre_b, 4))
+M_COUR = {1: OR, 2: dict(couleur=(0.98, 0.96, 0.92), rugosite=0.15, vernis=0.8), 3: dict(couleur=(0.85, 0.08, 0.15), rugosite=0.08, vernis=1.0),
+          4: dict(couleur=(0.10, 0.30, 0.90), rugosite=0.08, vernis=1.0)}
+
+
+# ═════════════════ ACCESSOIRES ET COMPOSITIONS « objet + accessoire » ═════════════════
+def placer(fn, p, t, k):
+    d, m = fn((p - np.array(t, float)) / k); return d * k, m
+def composer(prin, acc, tp, kp, ta, ka, decal=20):
+    def sc(p):
+        d1, m1 = placer(prin, p, tp, kp); d2, m2 = placer(acc, p, ta, ka)
+        return union((d1, m1), (d2, m2 + decal))
+    return sc
+def fusion(m1, m2, decal=20):
+    m = dict(m1); m.update({k + decal: v for k, v in m2.items()}); return m
+
+def aimant(p):
+    arc = np.maximum(tore(tr(p, (0, 0.2, 0), rot('x', np.pi / 2)), 0.55, 0.2), -(p[:, 1] - 0.2))
+    j = np.minimum(capsule(p, (-0.55, 0.2, 0), (-0.55, -0.55, 0), 0.2), capsule(p, (0.55, 0.2, 0), (0.55, -0.55, 0), 0.2))
+    bouts = np.minimum(cylY(tr(p, (-0.55, -0.75, 0)), 0.2, 0.17, 0.03), cylY(tr(p, (0.55, -0.75, 0)), 0.2, 0.17, 0.03))
+    return union((np.minimum(arc, j), 1), (bouts, 2))
+M_AIMANT = {1: laque((0.85, 0.12, 0.14), 0.25), 2: ACIER}
+
+def eprouvette(p):
+    v = np.minimum(cylY(tr(p, (0, 0.2, 0)), 0.22, 0.95, 0.0), sphere(tr(p, (0, -0.75, 0)), 0.22))
+    v = np.maximum(v, -np.minimum(cylY(tr(p, (0, 0.3, 0)), 0.17, 0.95), sphere(tr(p, (0, -0.75, 0)), 0.17)))
+    bord = tore(tr(p, (0, 1.15, 0)), 0.22, 0.04)
+    liq = np.minimum(cylY(tr(p, (0, -0.4, 0)), 0.17, 0.35), sphere(tr(p, (0, -0.75, 0)), 0.17))
+    return union((np.minimum(v, bord), 1), (liq, 2))
+def eprouvette_sv(p):
+    return union((np.minimum(cylY(tr(p, (0, -0.4, 0)), 0.17, 0.35), sphere(tr(p, (0, -0.75, 0)), 0.17)), 2))
+M_EPR = {1: VERRE, 2: dict(couleur=(0.25, 0.45, 0.95), rugosite=0.1, vernis=0.8, emissif=0.12)}
+
+def feuille(p):
+    q = tr(p, (0, 0, 0), rot('z', 0.7)); u, v = q[:, 1], q[:, 0]
+    d2 = np.maximum(np.sqrt(u**2 + (v - 0.55)**2) - 0.95, np.sqrt(u**2 + (v + 0.55)**2) - 0.95)
+    z = q[:, 2] - 0.12 * (v ** 2) + 0.05 * u
+    f = extrusion(np.stack([v, u, z], -1), d2, 0.025, 0.02) * 0.8
+    tige = capsule(q, (0, -0.85, 0), (0, -1.25, 0.05), 0.04)
+    return union((f, 1), (tige, 2))
+def _feuille_col(P, N):
+    q = P @ rot('z', 0.7); u, v = q[:, 1], q[:, 0]
+    c = np.stack([0.20 + 0.1 * (u + 0.8) / 1.6, 0.62 + 0.12 * (u + 0.8) / 1.6, 0.22 + 0 * u], -1)
+    nerv = (np.abs(v) < 0.03) | ((np.abs(np.abs(v) - np.abs(u - np.round(u * 3) / 3) * 0.9) < 0.02) & (np.abs(v) < 0.45))
+    c[nerv] = (0.62, 0.85, 0.45); return c
+M_FEUILLE = {1: dict(couleur=_feuille_col, rugosite=0.4, vernis=0.4), 2: mat_((0.35, 0.55, 0.2), 0.5)}
+
+def maillet(p):                      # marteau de juge
+    q = tr(p, (0, 0, 0), rot('z', 0.5))
+    tete = cylY(tr(q, (0, 0.55, 0), rot('z', np.pi / 2)), 0.26, 0.55, 0.08)
+    bandes = np.minimum(cylY(tr(q, (0.36, 0.55, 0), rot('z', np.pi / 2)), 0.275, 0.04, 0.02), cylY(tr(q, (-0.36, 0.55, 0), rot('z', np.pi / 2)), 0.275, 0.04, 0.02))
+    manche = capsule(q, (0, 0.3, 0), (0, -1.1, 0), 0.08)
+    socle = cylY(tr(p, (0.2, -1.15, 0)), 0.55, 0.08, 0.04)
+    return union((np.minimum(tete, manche), 1), (bandes, 2), (socle, 1))
+M_MAILLET = {1: bois((0.48, 0.24, 0.10), 30), 2: LAITON}
+
+def bougie(p):
+    corps = cylY(tr(p, (0, -0.35, 0)), 0.3, 0.7, 0.06)
+    meche = capsule(p, (0, 0.33, 0), (0, 0.45, 0), 0.02)
+    fl = lisse(sphere(np.stack([p[:, 0], (p[:, 1] - 0.62) * 0.8, p[:, 2]], -1), 0.13) / 0.8, cone_arrondi(tr(p, (0, 0.6, 0)), 0.12, 0.01, 0.38), 0.08)
+    coup = cylY(tr(p, (0, -1.08, 0)), 0.55, 0.06, 0.05)
+    return union((corps, 1), (meche, 2), (fl, 3), (coup, 4))
+M_BOUGIE = {1: mat_((0.97, 0.93, 0.82), 0.6), 2: mat_((0.1, 0.1, 0.1), 0.6), 3: dict(couleur=_feu, rugosite=0.5, emissif=0.9), 4: LAITON}
+
+def souris(p):
+    c = sphere(np.stack([p[:, 0] / 0.6, p[:, 1] / 0.35, p[:, 2] / 0.85], -1), 1.0) * 0.35
+    c = np.maximum(c, -(p[:, 1] + 0.12))
+    mol = cylY(tr(p, (0, 0.3, 0.35), rot('z', np.pi / 2)), 0.08, 0.04, 0.02)
+    fente = boite(tr(p, (0, 0.33, 0.45)), (0.008, 0.05, 0.35))
+    return union((np.maximum(c, -fente), 1), (mol, 2))
+M_SOURIS = {1: dict(couleur=(0.78, 0.80, 0.84), rugosite=0.25, metal=0.6), 2: mat_((0.15, 0.16, 0.2), 0.4)}
+
+def sifflet(p):
+    q = tr(p, (0, 0, 0), rot('z', 0.25))
+    corps = cylY(tr(q, (0, 0, 0), rot('x', np.pi / 2)), 0.42, 0.3, 0.12)
+    bec = boite(tr(q, (0.65, 0.18, 0)), (0.42, 0.12, 0.22), 0.08)
+    trou = boite(tr(q, (0.25, 0.32, 0)), (0.08, 0.06, 0.14), 0.02)
+    anneau = tore(tr(q, (-0.45, 0.35, 0), rot('z', 0.5)), 0.18, 0.04)
+    cordon = capsule(q, (-0.55, 0.45, 0), (-1.0, 1.0, 0.1), 0.035)
+    return union((np.maximum(np.minimum(corps, bec), -trou), 1), (anneau, 1), (cordon, 2))
+M_SIFFLET = {1: CHROME, 2: laque((0.85, 0.15, 0.18), 0.4)}
+
+def drapeau_hampe(code):
+    def fn(p):
+        hampe = cylY(tr(p, (-0.85, 0.15, 0)), 0.05, 1.15, 0.02)
+        pomme = sphere(tr(p, (-0.85, 1.33, 0)), 0.09)
+        x = p[:, 0] - 0.2; y = p[:, 1] - 0.62
+        q = np.stack([x, y - 0.03 * np.sin((x + 1) * 2.1), p[:, 2] - 0.11 * np.sin((x + 1.05) * 2.3) * np.clip((x + 1.05) / 0.4, 0, 1)], -1)
+        tissu = boite(q, (1.0, 0.62, 0.02), 0.04) * 0.7
+        l1, p1 = _livre(p, (-0.2, -0.98, 0.05), rot('x', np.pi / 2), 0.95, 0.62, 0.12)
+        l2, p2 = _livre(p, (-0.15, -0.73, 0.05), rot('y', 0.1) @ rot('x', np.pi / 2), 0.85, 0.55, 0.11)
+        return union((np.minimum(hampe, pomme), 1), (tissu, 2), (l1, 3), (l2, 4), (np.minimum(p1, p2), 5))
+    mats = {1: LAITON, 2: dict(couleur=_drapeau_col(code, -0.8, 2.0, 0.0, 1.24), rugosite=0.45, vernis=0.35),
+            3: _cuir((0.55, 0.15, 0.13)), 4: _cuir((0.12, 0.32, 0.62)), 5: dict(couleur=_tranche, rugosite=0.85)}
+    return fn, mats
+
 # ───────── tableau des scènes ─────────
 MATS = {'r-francais': M_FR, 'r-maths': M_MATHS, 'r-physique': M_PHY, 'r-chimie': M_CHIMIE, 'r-svt': M_SVT, 'r-ecm': M_ECM, 'r-philo': M_PHILO,
         'r-info': M_INFO, 'r-tambour': M_TAMB, 'r-antique': M_ANT, 'r-ballon': M_BALLON, 'r-palette': M_PAL, 'r-outils': M_OUT, 'r-marmite': M_MAR,
@@ -689,11 +830,28 @@ MATS = {'r-francais': M_FR, 'r-maths': M_MATHS, 'r-physique': M_PHY, 'r-chimie':
         'r-megaphone': M_MEGA, 'r-cadeau': M_CADEAU, 'r-flamme': M_FLAMME, 'r-trophee': M_TROPH, 'r-progres': M_PROG, 'r-cle': M_CLE,
         'r-cadenas': M_CADENAS, 'r-ampoule': M_AMP, 'r-etoile': M_ETOILE, 'r-maison': M_MAISON, 'r-profil': M_PROFIL,
         'r-calculatrice': M_CALC, 'r-classeur': M_CLASS, 'r-question': M_QUEST, 'r-lecture': M_LECT, 'r-loupe': M_LOUPE,
-        'r-groupe': M_GROUPE, 'r-ecole': M_ECOLE, 'r-diplome': M_DIPL}
+        'r-groupe': M_GROUPE, 'r-ecole': M_ECOLE, 'r-diplome': M_DIPL,
+        'r-copies': M_COPIES, 'r-parchemin': M_PARCH, 'r-couronne': M_COUR}
 GONFLE = {'r-boussole': 0.0}   # cavités fines : pas d'arrondi global
 SANS_VERRE = {'r-chimie': _chimie_sv, 'r-sablier': _sab_sv, 'r-ampoule': _amp_sv, 'r-loupe': _loupe_sv}
 for code, nom in (('gb', 'r-anglais'), ('de', 'r-allemand'), ('es', 'r-espagnol'), ('it', 'r-italien'), ('cn', 'r-chinois'), ('sa', 'r-arabe')):
     sc, m = _langue(code); SC[nom] = (sc, (0, 0.75, 7.0), 0.27); MATS[nom] = m
+
+
+# ───────── compositions finales (01/12/2026, « même style que Français, objet + accessoire ») ─────────
+def _compo(nom, prin, mprin, acc, macc, tp, kp, ta, ka, sv_prin=None, sv_acc=None, cam=(0, 0.75, 7.0)):
+    SC[nom] = (composer(prin, acc, tp, kp, ta, ka), cam, 0.27); MATS[nom] = fusion(mprin, macc)
+    if sv_prin or sv_acc:
+        SANS_VERRE[nom] = composer(sv_prin or prin, sv_acc or acc, tp, kp, ta, ka)
+_compo('r-physique', physique, M_PHY, aimant, M_AIMANT, (-0.25, 0.2, 0), 0.82, (0.82, -0.78, 0.3), 0.42)
+_compo('r-chimie', chimie, M_CHIMIE, eprouvette, M_EPR, (-0.3, 0.05, 0), 0.92, (0.85, -0.15, 0.2), 0.62, sv_prin=_chimie_sv, sv_acc=eprouvette_sv)
+_compo('r-svt', svt, M_SVT, feuille, M_FEUILLE, (-0.42, 0.12, 0), 0.82, (0.62, -0.55, 0.3), 0.55)
+_compo('r-ecm', ecm, M_ECM, maillet, M_MAILLET, (-0.2, 0.15, 0), 0.85, (0.92, -0.78, 0.4), 0.42)
+_compo('r-parchemin', parchemin, M_PARCH, bougie, M_BOUGIE, (-0.25, 0.2, 0), 0.82, (0.95, -0.6, 0.4), 0.5)
+_compo('r-info', info, M_INFO, souris, M_SOURIS, (-0.2, 0.15, 0), 0.9, (1.05, -0.85, 0.5), 0.42, cam=(0, 1.2, 7.0))
+_compo('r-ballon', ballon, M_BALLON, sifflet, M_SIFFLET, (-0.25, 0.15, 0), 0.85, (0.85, -0.82, 0.5), 0.42)
+for code, nom in (('gb', 'r-anglais'), ('de', 'r-allemand'), ('es', 'r-espagnol'), ('it', 'r-italien'), ('cn', 'r-chinois'), ('sa', 'r-arabe')):
+    fn, m = drapeau_hampe(code); SC[nom] = (fn, (0, 0.75, 7.0), 0.27); MATS[nom] = m
 
 def produire(noms=None, dossier=SORTIE, apercu=None):
     from PIL import Image
@@ -701,7 +859,7 @@ def produire(noms=None, dossier=SORTIE, apercu=None):
     vign = []
     for nom in noms:
         fn, cam, champ = SC[nom]
-        im = rendre(fn, MATS[nom], taille=TAILLE, cam=cam, champ=champ, sans_verre=SANS_VERRE.get(nom), gonfle=GONFLE.get(nom, 0.022))
+        im = rendre(fn, MATS[nom], taille=TAILLE, cam=cam, champ=champ, sans_verre=SANS_VERRE.get(nom), gonfle=GONFLE.get(nom, 0.022), ombre=False)
         c = finir(im, os.path.join(dossier, nom + '.webp'))
         vign.append((nom, c))
         print('✓', nom, flush=True)
