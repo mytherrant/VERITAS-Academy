@@ -1,3 +1,7 @@
+## Apprendre : géographie de 6e, évaluations au format officiel APC (02/12/2026, branche geo-6e-eval-apc)
+
+Demande de Jacques. Les rangs 1 à 9 (`43-geo-6e.js`, `44-geo-6e-2.js`, `45-geo-6e-3.js`) reçoivent le helper `evalApc()` du lot 4 : l'ancien entraînement `integ()` (1 QCM + 1 exercice + 1 situation) est remplacé par le format des épreuves de géographie (partie A : 4 définitions, 3 questions de cours, 1 savoir-faire, barème ; partie B : situation-problème, 2 documents, 3 consignes à 3 pts, présentation 2 pts). Toute la géographie de 6e (rangs 1 à 12) suit désormais ce format.
+
 ## Apprendre : lot 15 d'anglais de 1re (A, C, D) à verrou — compétences (01/12/2026, branche apprendre-anglais-1re-lot15-v2)
 
 Demande de Jacques : « oui fusionne et continue les autres » (#450 fusionnée). Rangs revérifiés libres (rang + `cle`) sur master 762057a.
