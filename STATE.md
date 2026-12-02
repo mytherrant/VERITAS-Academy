@@ -1,3 +1,11 @@
+## Apprendre : anglais Tle, lot 20 à verrou (02/12/2026, branche apprendre-anglais-tle-lot20)
+
+Dernier module d'anglais de Tle (« Media and communication »), suite des lots 18-19 (#507, #510). 4 leçons NOUVELLES à verrou, chacune en Tle A, C et D (12 JSON) : rang 53 `listening-service-packages` (forfaits internet à Yaoundé : coût par Go 667 F contre 500 F, conditions cachées), rang 56 `speaking-icts-learning` (club d'anglais de Garoua, 10 ordinateurs pour 40 élèves, outils hors ligne), rang 59 `reading-icts-recreation` (loisirs numériques à Bertoua, 4 h × 7 = 28 h d'écran par semaine, cinéma communautaire), rang 64 `writing-ict-difficulties` (cabinet comptable de Bafoussam : virus, hameçonnage de 450 000 F, plan chiffré de 620 000 F). Gabarit complet.
+
+- Évaluations au format de l'annale du Bac 2025 (items repris : *phisher*, *recreational*, *since/for*, lettre formelle avec le barème « format »).
+- **Sources et JSON HORS DÉPÔT** (artifact privé + zip). Aperçus seuls (bloc « AJOUT lot 20 anglais Tle (abonnés) »).
+- Avec ce lot, toutes les leçons de compétences (listening, speaking, reading, writing) d'anglais du second cycle (1re et Tle) sont couvertes ; restent hors lots les leçons de vocabulaire, les révisions et les doublons de contenu (Tle 1, 4, 14).
+
 ## Apprendre : géographie de 6e, lot 7 gratuit — PROGRAMME COMPLET (03/12/2026, branche geo-6e-lot7)
 
 Fichier `apprendre/_src/50-geo-6e-7.js`, 4 leçons GRATUITES avec évaluation APC : rang 19 `6e-geo-structure-interne-globe` (Bétaré-Oya, + 3 °C / 100 m), rang 20 `6e-geo-mouvements-plaques` (Wegener, 2,5 cm/an, Ligne du Cameroun), rang 21 `6e-geo-instabilite-ecorce` (mont Cameroun 1982/1999/2000, lac Nyos 1986, magnitude × 10, 6 km/s), rang 22 `6e-geo-dossier-seisme-eruption` (Buea, se baisser-s'abriter-s'agripper, 900 ÷ (3 × 1) = 300 s, kit 3 L/pers/jour).
