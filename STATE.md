@@ -5,6 +5,10 @@ Fin des compétences d'anglais de 1re (suite des lots 13 à 16). 2 leçons NOUVE
 - Contenus et évaluations tirés des annales du Probatoire 2024-2025 du site (sujet et barème de la section D, items de la section A).
 - **Sources et JSON HORS DÉPÔT** (artifact privé + zip). Aperçus seuls (bloc « AJOUT lot 17 anglais 1re (abonnés) »).
 - Anglais 1re : toutes les leçons de compétences sont couvertes ; restent hors lot les révisions (62, 64), les leçons de vocabulaire et les doublons de grammaire de 3e (tags, phrasal verbs). Suite : anglais Tle.
+## Apprendre : géographie de 6e, lot 5 gratuit (02/12/2026, branche geo-6e-lot5)
+
+Fichier `apprendre/_src/48-geo-6e-5.js` (en-tête = celui de 43 jusqu'au rang 1, `evalApc` inclus), 3 leçons GRATUITES : rang 13 `6e-geo-atmosphere` (vol Douala-Paris, 30 − 6 × 11 = − 36 °C, couches, ozone, effet de serre), rang 14 `6e-geo-circulation-atmospherique` (Maroua, HP → BP, harmattan / mousson, FIT, alizés), rang 15 `6e-geo-perturbations-atmospheriques` (orage à Douala, 6 s × 340 m ≈ 2 km, 80 mm × 2 000 m², consignes de sécurité). Évaluation au format APC. Suite : rangs 16 à 22 (dossier perturbations au Cameroun, TP mécanismes de la pluie, changements climatiques, structure du globe, plaques, instabilité, dossier séismes/volcans).
+⚠️ Pour un nouveau lot de géographie 6e : copier l'en-tête de 43 JUSQU'AU marqueur « RANG 1 » (et non « lignes 5 à 96 », qui coupent désormais `evalApc`).
 
 ## Apprendre : leçons gratuites de français et de philosophie enrichies par les livrets (02/12/2026, branche livrets-enrichissement)
 
