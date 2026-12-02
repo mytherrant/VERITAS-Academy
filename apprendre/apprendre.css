@@ -1342,3 +1342,5 @@ html.amb-ouvert .amb-bulle{display:none}
 .mpage .chap-t>div{flex:1 1 200px;min-width:0}
 .mpage .chap-t .nb{margin-left:auto}
 .mpage .chap-t .atelier-l{flex:0 0 auto!important;order:3;margin-left:60px}
+/* 02/12/2026 : sous 860 px le rail devient une barre du bas (64 px) : la bulle d'Ambassa passe au-dessus. */
+@media (max-width:860px){.amb-bulle{bottom:86px!important}.amb-p{bottom:0!important}}
