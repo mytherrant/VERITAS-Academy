@@ -22256,6 +22256,10 @@ function _cmPage(oeuvreKey,oe,c){
     +'<button class="btn sm bi" onclick="_cmTelecharger(\''+oeuvreKey+'\')"><svg class="vico bico" aria-hidden="true"><use href="#lc-download"/></svg>Télécharger (PNG)</button>'
     +'<button class="btn sm bo" onclick="window.print()"><svg class="vico bico" aria-hidden="true"><use href="#lc-printer"/></svg>Imprimer</button>'
     +'</div></div></div>');
+  /* 26/11/2026 « rends aussi les cartes mentales zoomables » : même visionneuse que les leçons et les pages
+     d'œuvres (apprendre/zoom.js, autonome, une seule fois). Jeton à initiale LETTRE : le déploiement réécrit
+     un ?v= numérique en version du site, dont l'empreinte ignore apprendre/ (l'URL ne changerait plus). */
+  if(!document.getElementById('vrtZoomJs')){ var zs=document.createElement('script'); zs.id='vrtZoomJs'; zs.src='/apprendre/zoom.js?v=z20261125'; zs.defer=true; document.head.appendChild(zs); }
 }
 function _cmTelecharger(oeuvreKey){
   var oe=LITT_OEUVRES[oeuvreKey], box=document.getElementById('cmApp');
