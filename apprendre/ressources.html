@@ -8,9 +8,10 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="../VERITAS_favicon_512.png">
 <link rel="preload" href="/assets/polices/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="apprendre.css?v=s20261126d">
+<link rel="stylesheet" href="apprendre.css?v=s20261202a">
 <link rel="stylesheet" href="jeu.css?v=20261112v">
 <link rel="stylesheet" href="modele.css?v=20261120a">
+<link rel="stylesheet" href="relief3d.css?v=s20261202a">
 </head>
 <body class="eleve">
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -25,10 +26,11 @@
 <script src="/api/apprendre_config.php"></script>
 <script src="scenes.js?v=20261112a"></script>
 <script src="progressions.js?v=20261110g"></script>
-<script src="lecons.js?v=20261125c"></script>
-<script src="ressources.js?v=20261119a"></script>
-<script src="commun.js?v=20261120a"></script>
-<script src="jeu.js?v=20261110g"></script>
+<script src="lecons.js?v=20261203a"></script>
+<script src="ressources.js?v=20261202pk2"></script>
+<script src="commun.js?v=z20261202m"></script>
+<script src="jeu.js?v=20261201e"></script>
+<script src="tuteur.js?v=s20261201a"></script>
 <script>
 (function(){
   "use strict";
@@ -80,7 +82,9 @@
       ids.forEach(function(i){var m=matiereDe(i); if(!parM[m]){parM[m]=[];ordre.push(m)} parM[m].push(i)});
       ordre.sort(function(x,y){return rangM(x)-rangM(y)});
       /* annales et épreuves : toujours rangées par matière (« range-les selon les classes et matières », 13/11/2026) */
-      if(ids.length>6&&ordre.length>1&&!mat&&(filtre||f[0]==="epreuve")) corps=ordre.map(function(m,i){var P=A.PAR_ID[m];return '<div class="res-sm" style="'+A.ton(i).replace(/--k/g,"--sk")+'"><h3>'+esc(P?P.nom:"Toutes matières")+'</h3><div class="res-g">'+parM[m].map(A.carteRes).join("")+'</div></div>'}).join("");
+      if(ids.length>6&&ordre.length>1&&!mat&&(filtre||f[0]==="epreuve")) corps=ordre.map(function(m,i){var P=A.PAR_ID[m], nb=parM[m].length;
+        /* 01/12/2026 : en-tête de matière avec son icône 3D et le nombre de sujets ; chaque carte prend l'icône de la matière */
+        return '<div class="res-sm" style="'+A.ton(i).replace(/--k/g,"--sk")+(P?';--mc:'+P.t[0]+';--mcp:'+P.t[1]:'')+'"><h3>'+(P?A.icoM(P,34):A.img3d("r-livres",34))+'<span>'+esc(P?P.nom:"Toutes matières")+'</span><em>'+nb+' sujet'+(nb>1?'s':'')+'</em></h3><div class="res-g">'+parM[m].map(function(id){return A.carteRes(id,m)}).join("")+'</div></div>'}).join("");
       else corps='<div class="res-g">'+ids.map(A.carteRes).join("")+'</div>';
       return '<section class="res-fam" id="'+f[0]+'" style="'+f[5]+'"><h2><span class="res-p">'+A.si(f[2],22)+'</span>'+esc(f[1])+'</h2><p class="res-int">'+esc(f[3])+'</p>'+corps+'</section>';
     }

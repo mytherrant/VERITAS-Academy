@@ -5,6 +5,79 @@ Deux sessions ont réécrit en parallèle des leçons à verrou de SVT Tle D. El
 - **Rangs de la session « SVT Tle D réécrites »** : r02 à r46, puis les rangs encore à l'ancien gabarit : r49, r66, r68, r71 à r83, r85 à r98.
 - **Rangs de la session des leçons approfondies** : r47, r48, r50 à r65, r67, r69, r70, r84 (ne pas les refaire).
 - **Avant tout nouveau lot** : vérifier dans `apprendre/apercus-tle-d.js` que le rang est encore à l'ancien gabarit (pas de clé `enquete`). `ajouter_apercus.cjs --remplace` écrase sans prévenir l'aperçu d'une autre session.
+## Apprendre : anglais Tle, lot 19 à verrou (02/12/2026, branche apprendre-anglais-tle-lot19)
+
+Module « Citizenship and human rights » d'anglais de Tle, suite du lot 18 (#507). 4 leçons NOUVELLES à verrou, chacune en Tle A, C et D (12 JSON) : rang 40 `listening-gender-equality-volunteering` (association « Girls Can » à Bamenda, 3 filles sur 10 décrochent, 45/120 = 37,5 %), rang 43 `speaking-democracy-training` (formation « Youth and Democracy » à Ebolowa, 60 − 18 = 42 places, simulation de parlement), rang 46 `reading-polls-surveys` (sondage du conseil des élèves à Dschang, échantillon 50/1 500 ≈ 3,3 % non représentatif), rang 51 `writing-campaigning-voting` (élection du senior prefect à Bafia, participation 420/1 100 ≈ 38 %, promesses réalistes). Gabarit complet (définition, 3 parties, APC + labo, 10 QCM, fil d'indices, 2 planches 2D + 1 planche 3D).
+
+- Évaluations au format de l'annale du Bac 2025 (items repris : *volunteering*, *self-esteem*, *speeches*, *illiteracy*, question tags ; discours avec titre, salutations et clôture comme dans le barème officiel).
+- **Sources et JSON HORS DÉPÔT** (artifact privé + zip). Aperçus seuls (bloc « AJOUT lot 19 anglais Tle (abonnés) »).
+- Restent en anglais Tle : rangs 53, 56, 59, 64 (module Media and communication).
+
+## Apprendre : anglais Tle, lot 18 à verrou (02/12/2026, branche apprendre-anglais-tle-lot18)
+
+Début des compétences d'anglais de Tle. 6 leçons NOUVELLES à verrou, chacune en Tle A, C et D (18 JSON) : rang 12 `writing-second-language-work` (comptable de Maroua mutée à Buea, 40 clients/jour dont 80 % anglophones, plan de 114 h), rang 20 `reading-fund-raising` (forage de Babessi, 3 600 000 F, transparence des comptes), rang 25 `writing-managing-time` (Ebai à Limbe, 168 h par semaine, 15 h d'étude), rang 27 `listening-drugs-ageing` (radio de Ngaoundéré : tramadol, tabac, alcool, personnes âgées ; 140 × 60 % = 84), rang 30 `speaking-communicable-diseases` (alerte choléra à Douala, 1 200 élèves, 8 postes de lavage des mains), rang 33 `reading-climate-change` (lac Tchad, 25 000 → 2 500 km², − 90 %). Gabarit complet (définition, 3 parties, APC + labo, 10 QCM, fil d'indices, 2 planches 2D + 1 planche 3D).
+
+- Évaluations au format de l'annale du Bac 2025 du site (dialogue « with your own words », formation de mots, vocabulaire en encadré ; items repris : *multilingual*, *illiteracy*, *responsibility*, *satisfaction*, *consumption*, question tags).
+- **Sources et JSON HORS DÉPÔT** (artifact privé + zip). Aperçus seuls (bloc « AJOUT lot 18 anglais Tle (abonnés) »).
+- Restent en anglais Tle : rangs 40, 43, 46, 51, 53, 56, 59, 64 (1, 4 et 14 recoupent des leçons existantes : entretien d'embauche, passeport, meilleurs achats).
+
+## Apprendre : géographie de 6e, lot 6 gratuit (03/12/2026, branche geo-6e-lot6)
+
+Fichier `apprendre/_src/49-geo-6e-6.js`, 3 leçons GRATUITES avec évaluation APC : rang 16 `6e-geo-dossier-perturbations-cameroun` (clé = intitulé officiel avec la coquille « pertubations », pour le rattachement), rang 17 `6e-geo-tp-mecanismes-pluie` (cycle de l'eau, 3 types de pluie, pluviomètre corrigé × (d bouteille ÷ d entonnoir)²), rang 18 `6e-geo-changements-climatiques` (+ 1,1 °C, CO₂ 280 → 420 ppm = + 50 %, adaptation / atténuation). Suite : rangs 19 à 22 (structure interne du globe, plaques, instabilité de l'écorce, dossier séismes et volcans).
+
+## Apprendre : anglais 1re, lot 17 à verrou (02/12/2026, branche apprendre-anglais-1re-lot17)
+
+Fin des compétences d'anglais de 1re (suite des lots 13 à 16). 2 leçons NOUVELLES à verrou, chacune en 1re A, C et D (6 JSON) : rang 61 `writing-machines-gadgets` (atelier de Kribi, 42/50 pannes évitables = 84 %, stabilisateur 15 000 F contre congélateur 180 000 F), rang 63 `writing-argumentative-essay-review` (Bertoua, essai blanc 4/10 sur le sujet du Probatoire 2025 « online shopping », barème officiel pertinence 3 / cohérence 3 / correction 3 / originalité 1, 200–250 mots). Gabarit complet (définition, 3 parties, APC + labo, 10 QCM, fil d'indices, 2 planches 2D + 1 planche 3D).
+
+- Contenus et évaluations tirés des annales du Probatoire 2024-2025 du site (sujet et barème de la section D, items de la section A).
+- **Sources et JSON HORS DÉPÔT** (artifact privé + zip). Aperçus seuls (bloc « AJOUT lot 17 anglais 1re (abonnés) »).
+- Anglais 1re : toutes les leçons de compétences sont couvertes ; restent hors lot les révisions (62, 64), les leçons de vocabulaire et les doublons de grammaire de 3e (tags, phrasal verbs). Suite : anglais Tle.
+## Apprendre : géographie de 6e, lot 5 gratuit (02/12/2026, branche geo-6e-lot5)
+
+Fichier `apprendre/_src/48-geo-6e-5.js` (en-tête = celui de 43 jusqu'au rang 1, `evalApc` inclus), 3 leçons GRATUITES : rang 13 `6e-geo-atmosphere` (vol Douala-Paris, 30 − 6 × 11 = − 36 °C, couches, ozone, effet de serre), rang 14 `6e-geo-circulation-atmospherique` (Maroua, HP → BP, harmattan / mousson, FIT, alizés), rang 15 `6e-geo-perturbations-atmospheriques` (orage à Douala, 6 s × 340 m ≈ 2 km, 80 mm × 2 000 m², consignes de sécurité). Évaluation au format APC. Suite : rangs 16 à 22 (dossier perturbations au Cameroun, TP mécanismes de la pluie, changements climatiques, structure du globe, plaques, instabilité, dossier séismes/volcans).
+⚠️ Pour un nouveau lot de géographie 6e : copier l'en-tête de 43 JUSQU'AU marqueur « RANG 1 » (et non « lignes 5 à 96 », qui coupent désormais `evalApc`).
+
+## Apprendre : leçons gratuites de français et de philosophie enrichies par les livrets (02/12/2026, branche livrets-enrichissement)
+
+Demande de Jacques : « puise dans mes livrets pour enrichir les situations, les évaluations, les contenus ». Nouveau fichier `apprendre/_src/47-livrets-enrichissement.js` (chargé après les autres) : il AJOUTE des parties aux 8 leçons gratuites de français et de philosophie, sans toucher à leurs sources (insertion avant « Entraînement au format de l'examen », ou à la fin).
+- 3e relative, 5e relative, 3e Ville cruelle, 2nde théâtre, 2nde énonciation : partie « Avec ton cahier » = exercices corrigés tirés de `content/corriges-cahier/` (Yabouza, Kapuscinski, Mebiam'Émane, Eza Boto, Molière, David Diop, Hugo), avec la source.
+- Tle passions : tableau des deux problèmes du livret Tle A4 (chap. 16) + entraînement « Je prépare mon sujet » (QCM du livret, introduction par la polémique Hegel/Kant). Tle liberté : entraînement de dissertation sur la méthode du livret (3e partie). 2nde philo : les 5 types d'exercices de la vérification des ressources du livret 1re A4.
+- Les leçons PAYANTES de français et de philosophie n'ont pas leur source dans le dépôt : à enrichir de la même façon dans la session qui détient les sources (ne pas dupliquer ici).
+
+## Apprendre : géographie de 6e, évaluations au format officiel APC (02/12/2026, branche geo-6e-eval-apc)
+
+Demande de Jacques. Les rangs 1 à 9 (`43-geo-6e.js`, `44-geo-6e-2.js`, `45-geo-6e-3.js`) reçoivent le helper `evalApc()` du lot 4 : l'ancien entraînement `integ()` (1 QCM + 1 exercice + 1 situation) est remplacé par le format des épreuves de géographie (partie A : 4 définitions, 3 questions de cours, 1 savoir-faire, barème ; partie B : situation-problème, 2 documents, 3 consignes à 3 pts, présentation 2 pts). Toute la géographie de 6e (rangs 1 à 12) suit désormais ce format.
+## Apprendre : anglais 1re, lot 16 à verrou (02/12/2026, branche apprendre-anglais-1re-lot16)
+
+Suite des lots 13 à 15 (#448, #450, #480). 6 leçons NOUVELLES à verrou, chacune en 1re A, C et D (18 JSON) : rang 17 `listening-requesting-services` (Garoua, guichet de la mairie, 120 × 3 min), rang 38 `writing-health-issues` (Nkongsamba, déshydratation, 900 × 1,5 L), rang 40 `speaking-work-culture` (boulangerie de Dschang, 6/300 = 2 % de retards), rang 43 `listening-civic-responsibilities` (Bafoussam, caniveaux, 2 000 kg ÷ 40), rang 51 `writing-basic-freedoms` (Ngaoundéré, art. 19 DUDH, 28/40 = 70 %), rang 53 `speaking-verbal-nonverbal-media` (Ebolowa, fausse vidéo, 18 × 300 × 5). Gabarit complet : définition en 1re partie, 3 parties, APC + labo « choix », 10 QCM, fil d'indices, 2 planches 2D + 1 planche 3D par leçon.
+
+- **Évaluations enrichies** au format des annales du Probatoire 2024-2025 et des séquentielles de 1re du site (section A grammaire / B vocabulaire avec mots entre parenthèses, réécriture « as instructed », question tag, voix passive ; items repris de l'épreuve 2025 : *hoisted*, *volunteer*, *credited*, *pin code*, *You cannot travel without a passport*).
+- **Sources et JSON HORS DÉPÔT** (artifact privé + zip remis à Jacques). Aperçus seuls dans `apprendre/apercus-1re-{a,c,d}.js` (bloc « AJOUT lot 16 anglais 1re (abonnés) »).
+- Reste en anglais 1re : rangs 61, 63 ; puis anglais Tle.
+
+## Apprendre : lot 15 d'anglais de 1re (A, C, D) à verrou — compétences (01/12/2026, branche apprendre-anglais-1re-lot15-v2)
+
+Demande de Jacques : « oui fusionne et continue les autres » (#450 fusionnée). Rangs revérifiés libres (rang + `cle`) sur master 762057a.
+
+- 6 leçons NOUVELLES à verrou, chacune posée en 1re A, 1re C et 1re D, soit 18 JSON hors dépôt :
+  - rang 4 `1re-x-anglais-listening-communal-work` (annonce d'investissement humain, les cinq W) ;
+  - rang 12 `1re-x-anglais-writing-recreational-activities` (composition sur un club, plan en quatre paragraphes) ;
+  - rang 25 `1re-x-anglais-writing-trade-interest` (composition sur un métier : la couture) ;
+  - rang 27 `1re-x-anglais-speaking-tourist-sites` (guider des visiteurs aux chutes de la Lobé) ;
+  - rang 30 `1re-x-anglais-listening-planting-trees` (étapes de plantation, discours rapporté) ;
+  - rang 46 `1re-x-anglais-reading-democracy-tolerance` (conseil des élèves, faits et opinions, compromis).
+- Contrôles : build officiel sur copie (18 à verrou), bancs verrou, gabarits et semaine verts, `build_llms.py --controle`, 15 contrôles GEO ; Chromium 390/1200 px visiteur et abonné sans erreur ; 3D contrôlées.
+- Restent en anglais de 1re : 17, 38, 40, 43, 51, 53, 61, 63 (et les répétitions du programme) ; puis l'anglais de Tle.
+
+## Apprendre : géographie de 6e, lot 4 gratuit (02/12/2026, branche geo-6e-lot4)
+
+Suite des lots 1 à 3 (#446, #453, #486). Fichier `apprendre/_src/46-geo-6e-4.js`, 3 leçons GRATUITES : rang 10 `6e-geo-agressions-milieux` (lac Tchad − 90 %, feux, surpâturage, foyers améliorés), rang 11 `6e-geo-td-agressions-localite` (enquête de 40 ménages à Nkolbisson, pourcentages, rapport au maire), rang 12 `6e-geo-tp-gestion-dechets` (tri, compost, 3 kg → 0,7 kg).
+- NOUVEAU : helper `evalApc()` dans ce fichier = entraînement au format OFFICIEL des épreuves de géographie (BEPC 2026, séquentielles de 3e du dépôt) : partie A (définitions + questions de cours avec barème, savoir-faire), partie B (situation-problème, documents supports, 3 consignes à 3 pts, présentation 2 pts). Les livrets du dépôt sont des cahiers de français/philosophie : aucune source de géographie 6e à y puiser.
+- Suite prévue : rangs 13 à 22 (atmosphère, circulation atmosphérique, perturbations, changements climatiques, structure du globe, plaques).
+
+## Apprendre : géographie de 6e, lot 3 gratuit (01/12/2026, branche geo-6e-lot3)
+
+Suite des lots 1 et 2 (#446, #453). Fichier `apprendre/_src/45-geo-6e-3.js`, 3 leçons GRATUITES : rang 7 `6e-geo-notion-environnement` (Limbe, éléments de l'environnement, déchets 50 × 0,2 kg, 3 R), rang 8 `6e-geo-milieux-bioclimatiques` (Douala → Maroua, forêt/savane/steppe, − 0,6 °C / 100 m), rang 9 `6e-geo-tp-diagramme-ombrothermique` (Garoua, P = 2T, 6 mois secs). Suite prévue : rangs 10 à 12 (agressions contre les milieux, TD localité, TP gestion des déchets).
 
 ## Apprendre : leçons approfondies de 3e, lot 3 + textes alternatifs des lots 1-2 (24/11/2026, branche apprendre-approfondies-3e-lot3)
 
@@ -275,7 +348,7 @@ Demande de Jacques : « continue ».
 - Histoire de 6e : rangs 1, 2, 4, 6, 8, 10, 12, 14, 16 couverts (9 leçons). Restent les TD et dossiers (3, 5, 7, 9, 13, 15, 21) et les religions (17 à 20).
 - Audit 89/89 ; `lecons.js?v=20261124h8` ; pages générées → `git add` → habillage (825 pages) → contrôle au vert. Chromium (Pixel 5, 1200 px) : aucune erreur, aucun débordement.
 - Capture des planches 3D : la fenêtre du badge « Premier pas » s'ouvre quand la page est lue jusqu'au bout et masque l'écran ; pour une capture, aller directement à la planche sans parcourir toute la page.
-## Apprendre : SVT de Tle D, leçons à verrou RÉÉCRITES, lots sciences 1 à 7 (19-25/11/2026, branches svt-tle-d-reecrites, -lot4, -lot5, -lot7)
+## Apprendre : SVT de Tle D, leçons à verrou RÉÉCRITES, lots sciences 1 à 8 (19/11-02/12/2026, branches svt-tle-d-reecrites, -lot4, -lot5, -lot7, -lot8)
 
 Demande de Jacques : « J'ai identifié beaucoup d'autres leçons non enrichies (situation-problème, résolution par étapes, animations…), notamment en Tle D », puis « Oui, réécris-les entièrement », « Continue les autres leçons », « continue ».
 
@@ -286,6 +359,7 @@ Demande de Jacques : « J'ai identifié beaucoup d'autres leçons non enrichies 
 - **Lot sciences 5 (rangs 32 à 36, tissu nerveux et réflexes)** : structure du tissu nerveux (dissection à Bamenda, t = d ÷ v, myéline), arc réflexe médullaire (marmite d'Ebolowa, grenouille spinale, temps du réflexe ≈ 32 ms), réflexe myotatique (dispensaire de Sangmélima, délai central 21 − 20 = 1 ms → monosynaptique, neuropathie diabétique), réflexes conditionnels (poules de Foumban, Pavlov, acquisition et extinction), intégration sécurité routière (moto-taxi de Bafoussam : distance d'arrêt 24,2 m sobre, 30,5 m après 0,5 g/L). Rendu Chromium des 5 leçons à 1200 et 390 px complet, aucun débordement. Livraison `livraison-svt-tle-d-lot5.zip`.
 - **Lot sciences 6 (rangs 37 à 41, message nerveux)**, sur la même branche et la même PR que le lot 5 : potentiel de repos (axone de calmar à Buea, E(K⁺) = 58 log(20/400) ≈ −75 mV, pompe Na⁺/K⁺ et cyanure), potentiel d'action (Dschang : seuil, tout ou rien, codage en fréquence), naissance du PA (poisson-globe à Kribi : Na⁺ entre, K⁺ sort, TTX et TEA), propagation (canal carpien à Douala : v = 0,25 ÷ 0,004 = 62,5 m/s, saltation), intégration (fer chaud à Garoua : Aβ 24 ms, Aδ 80 ms, C 1,2 s ; lidocaïne, glace). Notation E(K⁺)/E(Na⁺) (pas de balise sub dans les QCM et labos). La 1re partie (gratuite) doit porter un `def(…)` : la chaîne le vérifie. Livraison `livraison-svt-tle-d-lot6.zip`.
 - **Lot sciences 7 (rangs 42 à 46, synapse et substances)** : structure de la synapse (électronographie à Yaoundé, 1 mm ÷ 50 000 = 20 nm, plaque motrice), fonctionnement (insecticide organophosphoré à Bafang : Ca²⁺, exocytose, 15 ÷ 0,5 = 30 vésicules, acétylcholinestérase), intégration neuronale (plat de ndolè à Édéa : PPSE, PPSI, sommations, inhibition d'un réflexe), substances et synapses (tramadol à Bertoua : agonistes, antagonistes, cocaïne, tolérance 1 ÷ 0,6 ≈ 1,7), intégration caféine (Bafia : antagoniste de l'adénosine, demi-vie 5 h, sommeil et mémoire). Livraison `livraison-svt-tle-d-lot7.zip`.
+- **Lot sciences 8 (rangs 49, 66, 68 : les trous laissés entre les rangs de la session des leçons approfondies)** : AVC (Mbouda : hémisphère gauche, aire motrice et Broca ; 1,9 million de neurones par minute, 1,9 × 90 ≈ 171 millions ; délai de 4 h 30 ; prévention de l'hypertension), santé reproductive (Ngaoundéré : fenêtre fertile = ovulation − 5 à + 1, cycle de 26 à 34 j → J7 à J21, IST sans symptôme ; la pilule face au VIH, déjà traitée dans r63, n'est pas reprise), glycémie (Course de l'Espoir : ablation, ligature et greffe du pancréas, insuline et glucagon, 4,5 g de glucose sanguin, boucle de rétrocontrôle ; distinct de r67, le repas, et de r69, le diabète). Vérifié avant intégration : 97 entrées SVT et aucune en double ; aperçus r47, r48, r50, r67 et r69 de l'autre session intacts.
 - **Outils** : `VRT_QCMR` / `VRT_EXAMR` dans `build_apprendre_payant.cjs` ; `--remplace` dans `ajouter_apercus.cjs` ; `--payant` dans `audit_lecons.cjs`. Sources `40-tle-d-svt-*.js` HORS DÉPÔT ; livraisons `livraison-svt-tle-d-lot1.zip` (8 sources + 7 JSON) `livraison-svt-tle-d-lot2.zip` (9 sources dont les aides à jour + 8 JSON) et `livraison-svt-tle-d-lot3.zip` (8 sources dont les aides à jour, avec l'échiquier de croisement + 7 JSON) remises à Jacques. **Tant que les JSON ne sont pas déposés par FTP, un abonné voit l'ANCIENNE suite sous le nouveau début.**
 - Blocs d'aperçus « lot sciences 1 », « 2 » et « 3 » (noms distincts des « AJOUT lot N » de philosophie). La branche part de master à jour : les blocs ont été RÉGÉNÉRÉS par `ajouter_apercus.cjs`, jamais fusionnés à la main. (L'ancienne branche `svt-tle-d-reecrites-lot1` est remplacée par celle-ci.)
 - Vérifié : build officiel sur copie (fiches APC d'essai) sans erreur ; Chromium 1200 et 390 px, visiteur et abonné (suite servie par interception de `api/apprendre.php`) : aucune erreur JS, aucun débordement ; bancs Apprendre et empreintes au vert.
