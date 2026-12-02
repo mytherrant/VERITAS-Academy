@@ -6,6 +6,20 @@ Suite des lots 13 à 15 (#448, #450, #480). 6 leçons NOUVELLES à verrou, chacu
 - **Sources et JSON HORS DÉPÔT** (artifact privé + zip remis à Jacques). Aperçus seuls dans `apprendre/apercus-1re-{a,c,d}.js` (bloc « AJOUT lot 16 anglais 1re (abonnés) »).
 - Reste en anglais 1re : rangs 61, 63 ; puis anglais Tle.
 
+## Apprendre : lot 15 d'anglais de 1re (A, C, D) à verrou — compétences (01/12/2026, branche apprendre-anglais-1re-lot15-v2)
+
+Demande de Jacques : « oui fusionne et continue les autres » (#450 fusionnée). Rangs revérifiés libres (rang + `cle`) sur master 762057a.
+
+- 6 leçons NOUVELLES à verrou, chacune posée en 1re A, 1re C et 1re D, soit 18 JSON hors dépôt :
+  - rang 4 `1re-x-anglais-listening-communal-work` (annonce d'investissement humain, les cinq W) ;
+  - rang 12 `1re-x-anglais-writing-recreational-activities` (composition sur un club, plan en quatre paragraphes) ;
+  - rang 25 `1re-x-anglais-writing-trade-interest` (composition sur un métier : la couture) ;
+  - rang 27 `1re-x-anglais-speaking-tourist-sites` (guider des visiteurs aux chutes de la Lobé) ;
+  - rang 30 `1re-x-anglais-listening-planting-trees` (étapes de plantation, discours rapporté) ;
+  - rang 46 `1re-x-anglais-reading-democracy-tolerance` (conseil des élèves, faits et opinions, compromis).
+- Contrôles : build officiel sur copie (18 à verrou), bancs verrou, gabarits et semaine verts, `build_llms.py --controle`, 15 contrôles GEO ; Chromium 390/1200 px visiteur et abonné sans erreur ; 3D contrôlées.
+- Restent en anglais de 1re : 17, 38, 40, 43, 51, 53, 61, 63 (et les répétitions du programme) ; puis l'anglais de Tle.
+
 ## Apprendre : géographie de 6e, lot 4 gratuit (02/12/2026, branche geo-6e-lot4)
 
 Suite des lots 1 à 3 (#446, #453, #486). Fichier `apprendre/_src/46-geo-6e-4.js`, 3 leçons GRATUITES : rang 10 `6e-geo-agressions-milieux` (lac Tchad − 90 %, feux, surpâturage, foyers améliorés), rang 11 `6e-geo-td-agressions-localite` (enquête de 40 ménages à Nkolbisson, pourcentages, rapport au maire), rang 12 `6e-geo-tp-gestion-dechets` (tri, compost, 3 kg → 0,7 kg).
