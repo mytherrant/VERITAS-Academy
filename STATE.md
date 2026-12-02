@@ -1,3 +1,10 @@
+## Apprendre : leçons gratuites de français et de philosophie enrichies par les livrets (02/12/2026, branche livrets-enrichissement)
+
+Demande de Jacques : « puise dans mes livrets pour enrichir les situations, les évaluations, les contenus ». Nouveau fichier `apprendre/_src/47-livrets-enrichissement.js` (chargé après les autres) : il AJOUTE des parties aux 8 leçons gratuites de français et de philosophie, sans toucher à leurs sources (insertion avant « Entraînement au format de l'examen », ou à la fin).
+- 3e relative, 5e relative, 3e Ville cruelle, 2nde théâtre, 2nde énonciation : partie « Avec ton cahier » = exercices corrigés tirés de `content/corriges-cahier/` (Yabouza, Kapuscinski, Mebiam'Émane, Eza Boto, Molière, David Diop, Hugo), avec la source.
+- Tle passions : tableau des deux problèmes du livret Tle A4 (chap. 16) + entraînement « Je prépare mon sujet » (QCM du livret, introduction par la polémique Hegel/Kant). Tle liberté : entraînement de dissertation sur la méthode du livret (3e partie). 2nde philo : les 5 types d'exercices de la vérification des ressources du livret 1re A4.
+- Les leçons PAYANTES de français et de philosophie n'ont pas leur source dans le dépôt : à enrichir de la même façon dans la session qui détient les sources (ne pas dupliquer ici).
+
 ## Apprendre : géographie de 6e, évaluations au format officiel APC (02/12/2026, branche geo-6e-eval-apc)
 
 Demande de Jacques. Les rangs 1 à 9 (`43-geo-6e.js`, `44-geo-6e-2.js`, `45-geo-6e-3.js`) reçoivent le helper `evalApc()` du lot 4 : l'ancien entraînement `integ()` (1 QCM + 1 exercice + 1 situation) est remplacé par le format des épreuves de géographie (partie A : 4 définitions, 3 questions de cours, 1 savoir-faire, barème ; partie B : situation-problème, 2 documents, 3 consignes à 3 pts, présentation 2 pts). Toute la géographie de 6e (rangs 1 à 12) suit désormais ce format.
