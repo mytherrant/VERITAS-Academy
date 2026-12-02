@@ -1,3 +1,7 @@
+## Apprendre : géographie de 6e, lot 7 gratuit — PROGRAMME COMPLET (03/12/2026, branche geo-6e-lot7)
+
+Fichier `apprendre/_src/50-geo-6e-7.js`, 4 leçons GRATUITES avec évaluation APC : rang 19 `6e-geo-structure-interne-globe` (Bétaré-Oya, + 3 °C / 100 m), rang 20 `6e-geo-mouvements-plaques` (Wegener, 2,5 cm/an, Ligne du Cameroun), rang 21 `6e-geo-instabilite-ecorce` (mont Cameroun 1982/1999/2000, lac Nyos 1986, magnitude × 10, 6 km/s), rang 22 `6e-geo-dossier-seisme-eruption` (Buea, se baisser-s'abriter-s'agripper, 900 ÷ (3 × 1) = 300 s, kit 3 L/pers/jour).
+- La géographie de 6e est COMPLÈTE : rangs 1 à 22, fichiers 43 à 50, tous en accès libre, tous avec l'évaluation au format APC.
 ## Apprendre : anglais Tle, lot 19 à verrou (02/12/2026, branche apprendre-anglais-tle-lot19)
 
 Module « Citizenship and human rights » d'anglais de Tle, suite du lot 18 (#507). 4 leçons NOUVELLES à verrou, chacune en Tle A, C et D (12 JSON) : rang 40 `listening-gender-equality-volunteering` (association « Girls Can » à Bamenda, 3 filles sur 10 décrochent, 45/120 = 37,5 %), rang 43 `speaking-democracy-training` (formation « Youth and Democracy » à Ebolowa, 60 − 18 = 42 places, simulation de parlement), rang 46 `reading-polls-surveys` (sondage du conseil des élèves à Dschang, échantillon 50/1 500 ≈ 3,3 % non représentatif), rang 51 `writing-campaigning-voting` (élection du senior prefect à Bafia, participation 420/1 100 ≈ 38 %, promesses réalistes). Gabarit complet (définition, 3 parties, APC + labo, 10 QCM, fil d'indices, 2 planches 2D + 1 planche 3D).
