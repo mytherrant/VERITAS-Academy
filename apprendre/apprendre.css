@@ -1335,3 +1335,12 @@ html.amb-ouvert .amb-bulle{display:none}
 }
 @media (prefers-reduced-motion:reduce){.amb-bulle,.amb-p{animation:none}.amb-bulle::before{animation:none}}
 @media print{.amb-bulle,.amb-p{display:none!important}}
+
+/* 01/12/2026 : modele.css donne au lien « Évaluer · séquence N » flex:1 1 100% dans
+   un en-tête sans retour à la ligne : le titre du chapitre tombait à 0 px de large. */
+.mpage .chap-t{flex-wrap:wrap!important;row-gap:6px}
+.mpage .chap-t>div{flex:1 1 200px;min-width:0}
+.mpage .chap-t .nb{margin-left:auto}
+.mpage .chap-t .atelier-l{flex:0 0 auto!important;order:3;margin-left:60px}
+/* 02/12/2026 : sous 860 px le rail devient une barre du bas (64 px) : la bulle d'Ambassa passe au-dessus. */
+@media (max-width:860px){.amb-bulle{bottom:86px!important}.amb-p{bottom:0!important}}
