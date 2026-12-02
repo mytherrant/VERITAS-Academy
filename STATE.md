@@ -1,3 +1,7 @@
+## Apprendre : géographie de 6e, lot 6 gratuit (03/12/2026, branche geo-6e-lot6)
+
+Fichier `apprendre/_src/49-geo-6e-6.js`, 3 leçons GRATUITES avec évaluation APC : rang 16 `6e-geo-dossier-perturbations-cameroun` (clé = intitulé officiel avec la coquille « pertubations », pour le rattachement), rang 17 `6e-geo-tp-mecanismes-pluie` (cycle de l'eau, 3 types de pluie, pluviomètre corrigé × (d bouteille ÷ d entonnoir)²), rang 18 `6e-geo-changements-climatiques` (+ 1,1 °C, CO₂ 280 → 420 ppm = + 50 %, adaptation / atténuation). Suite : rangs 19 à 22 (structure interne du globe, plaques, instabilité de l'écorce, dossier séismes et volcans).
+
 ## Apprendre : anglais 1re, lot 17 à verrou (02/12/2026, branche apprendre-anglais-1re-lot17)
 
 Fin des compétences d'anglais de 1re (suite des lots 13 à 16). 2 leçons NOUVELLES à verrou, chacune en 1re A, C et D (6 JSON) : rang 61 `writing-machines-gadgets` (atelier de Kribi, 42/50 pannes évitables = 84 %, stabilisateur 15 000 F contre congélateur 180 000 F), rang 63 `writing-argumentative-essay-review` (Bertoua, essai blanc 4/10 sur le sujet du Probatoire 2025 « online shopping », barème officiel pertinence 3 / cohérence 3 / correction 3 / originalité 1, 200–250 mots). Gabarit complet (définition, 3 parties, APC + labo, 10 QCM, fil d'indices, 2 planches 2D + 1 planche 3D).
