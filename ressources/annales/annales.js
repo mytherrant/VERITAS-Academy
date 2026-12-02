@@ -184,6 +184,8 @@
     classe_hors_formule: "Ta formule ne couvre pas cette classe : toutes ses places de classe sont déjà prises. Change de formule pour ouvrir une classe de plus.",
     non_depose: "Cette épreuve est en cours de mise en ligne. Réessaie un peu plus tard.",
     quota: "Tu as atteint le nombre de documents différents que ta formule ouvre sur cette période. Ceux déjà ouverts restent disponibles.",
+    /* Packs par période (01/12/2026) : l'épreuve est d'une autre période que celle des packs du compte. */
+    periode_epreuve: "Cette épreuve n'est pas dans tes packs : une épreuve de séquence s'ouvre avec le pack de sa séquence, un examen blanc avec le pack de son trimestre, et le pack spécial examen ouvre tout. Tu peux aussi acheter cette seule épreuve.",
     reseau: "La connexion a échoué. Vérifie ta connexion internet puis réessaie."
   };
   function fenetre(html) {

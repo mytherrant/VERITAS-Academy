@@ -17965,6 +17965,683 @@ VRT_PLUS("3e-en-articles", [
   });
 })();
 
+/* Leçons GRATUITES — Géographie de 6e, lot 3 (01/12/2026) : rangs 7 (la notion d'environnement), 8 (les milieux
+   bioclimatiques du Cameroun), 9 (TP 4 : le diagramme ombrothermique). Même gabarit que les lots 1 et 2. */
+(function () {
+  "use strict";
+  var NUIT = "#001136", BLEU = "#1E499B", GRIS = "#4D5163", VERT = "#17784D", ROUGE = "#C62828", TERRE = "#C46A2B";
+  function txt(x, y, t, o) {
+    o = o || {};
+    return "<text x='" + x + "' y='" + y + "' text-anchor='" + (o.a || "middle") + "' font-size='" + (o.s || 12) + "' font-weight='" + (o.w || 700) + "' fill='" + (o.c || NUIT) + "'" + (o.i ? " font-style='italic'" : "") + (o.halo ? " stroke='#fff' stroke-width='3' paint-order='stroke'" : "") + ">" + t + "</text>";
+  }
+  function lin(id, cs, vertical) {
+    var s = "<linearGradient id='" + id + "'" + (vertical ? " x1='0' y1='0' x2='0' y2='1'" : "") + ">";
+    cs.forEach(function (c, i) { s += "<stop offset='" + (i / (cs.length - 1)).toFixed(2) + "' stop-color='" + c + "'/>"; });
+    return s + "</linearGradient>";
+  }
+  function rad(id, cs) {
+    var s = "<radialGradient id='" + id + "' cx='35%' cy='30%' r='75%'>";
+    cs.forEach(function (c, i) { s += "<stop offset='" + (i / (cs.length - 1)).toFixed(2) + "' stop-color='" + c + "'/>"; });
+    return s + "</radialGradient>";
+  }
+  function fleche(id, c) { return "<marker id='" + id + "' markerWidth='10' markerHeight='10' refX='7' refY='5' orient='auto'><path d='M0 1L8 5L0 9Z' fill='" + c + "'/></marker>"; }
+  function svg(w, h, alt, defs, corps) {
+    return "<svg viewBox='0 0 " + w + " " + h + "' role='img' aria-label='" + alt + "' font-family='Inter,Arial,sans-serif'><rect width='" + w + "' height='" + h + "' fill='#fff'/><defs>" + defs + "</defs>" + corps +
+      "<text x='" + (w - 6) + "' y='" + (h - 5) + "' font-size='8' text-anchor='end' fill='#8A93A6'>Planche VÉRITAS</text></svg>";
+  }
+  function q(qq, bonne, f1, f2, e) { return { q: qq, r: [bonne, f1, f2], b: 0, e: e }; }
+  function bulle(x, y, w, t, c) { return "<rect x='" + x + "' y='" + y + "' width='" + w + "' height='30' rx='12' fill='#fff' stroke='" + (c || "#C9D2E3") + "'/>" + txt(x + w / 2, y + 20, t, { s: 11.5 }); }
+  function perso(x, y, peau, habit, bas) {
+    bas = bas || "#2E3445";
+    return "<g transform='translate(" + x + " " + y + ")'><ellipse cx='0' cy='84' rx='18' ry='4' fill='#001136' opacity='.18'/>" +
+      "<rect x='-9' y='44' width='8' height='36' rx='3' fill='" + bas + "'/><rect x='1' y='44' width='8' height='36' rx='3' fill='" + bas + "'/>" +
+      "<ellipse cx='-6' cy='81' rx='7' ry='3.5' fill='#1F2328'/><ellipse cx='6' cy='81' rx='7' ry='3.5' fill='#1F2328'/>" +
+      "<path d='M-13 46L-16 18C-16 13 -12 11 -6 10H6C12 11 16 13 16 18L13 46Z' fill='" + habit + "'/>" +
+      "<path d='M-15 16L-20 40' stroke='" + habit + "' stroke-width='7' stroke-linecap='round'/><path d='M15 16L20 40' stroke='" + habit + "' stroke-width='7' stroke-linecap='round'/>" +
+      "<circle cx='-20' cy='42' r='3.6' fill='" + peau + "'/><circle cx='20' cy='42' r='3.6' fill='" + peau + "'/>" +
+      "<rect x='-3.5' y='5' width='7' height='7' fill='" + peau + "'/><ellipse cx='0' cy='-2' rx='9' ry='10.5' fill='" + peau + "'/>" +
+      "<path d='M-9 -4C-10 -14 -4 -13.5 0 -13.5S10 -14 9 -4C7 -9 -7 -9 -9 -4Z' fill='#1B1410'/><ellipse cx='-9' cy='-1' rx='1.8' ry='3' fill='" + peau + "'/><ellipse cx='9' cy='-1' rx='1.8' ry='3' fill='" + peau + "'/></g>";
+  }
+  function def(t, h) { return "<div class='def'><b>" + t + "</b>" + h + "</div>"; }
+  function formule(h) { return "<p class='formule'>" + h + "</p>"; }
+  function ex(h, t) { return "<div class='ex'><b>" + (t || "Exemple") + "</b>" + h + "</div>"; }
+  function astuce(h, t) { return "<div class='astuce'><b>" + (t || "Astuce") + "</b>" + h + "</div>"; }
+  function attention(h, t) { return "<div class='attention'><b>" + (t || "Attention") + "</b>" + h + "</div>"; }
+  function savais(h) { return "<div class='savais'><b>Le savais-tu ?</b>" + h + "</div>"; }
+  function F(nom, f, calcul) { return { nom: nom, f: f, calcul: calcul }; }
+  function colonnes(titre, cols, h, alt) {
+    var W = 640, n = cols.length, w = (W - 30 - (n - 1) * 12) / n, s = "<rect width='640' height='" + h + "' fill='#FBF8F2'/>" + txt(320, 28, titre, { s: 15 });
+    cols.forEach(function (c, i) {
+      var x = 15 + i * (w + 12);
+      s += "<rect x='" + x + "' y='44' width='" + w + "' height='" + (h - 58) + "' rx='12' fill='#fff' stroke='" + c.c + "' stroke-width='2'/><rect x='" + x + "' y='44' width='" + w + "' height='34' rx='11' fill='" + c.c + "'/>" + txt(x + w / 2, 66, c.t, { s: 13.5, c: "#fff" });
+      c.l.forEach(function (l, k) { s += txt(x + 10, 100 + k * 23, l, { s: 11.5, a: "start", w: l.charAt(0) === "→" ? 800 : 550, c: l.charAt(0) === "→" ? c.c : NUIT }); });
+    });
+    return svg(640, h, alt || titre, "", s);
+  }
+  function P2(titre, legende, s) { return { type: "2D", titre: titre, legende: legende, svg: s }; }
+  function exercice(el, C, suivant, lib) {
+    var i = 0, ok = 0;
+    el.innerHTML = "<p class='labo-r' data-q style='font-size:16px'></p><div style='display:flex;gap:8px;flex-wrap:wrap' data-c></div><p class='an-note' data-e></p><p class='labo-r' data-s></p>";
+    function $(s) { return el.querySelector(s); }
+    function poser() {
+      var c = C[i];
+      $("[data-q]").innerHTML = (i + 1) + ". " + c[0].replace("___", "<b style='border-bottom:2px dashed #1E499B;padding:0 14px'>?</b>");
+      $("[data-e]").textContent = ""; $("[data-s]").innerHTML = lib + " " + (i + 1) + " / " + C.length + " · score : <b>" + ok + "</b>";
+      $("[data-c]").innerHTML = c[1].slice().sort().map(function (x) { return "<button type='button' class='btn-l' data-v='" + x + "'>" + x + "</button>"; }).join("");
+      el.querySelectorAll("[data-v]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var bon = b.dataset.v === c[1][0]; if (bon) ok++;
+          $("[data-q]").innerHTML = (i + 1) + ". " + c[0].replace("___", "<b style='color:" + (bon ? VERT : ROUGE) + "'>" + c[1][0] + "</b>");
+          $("[data-e]").innerHTML = (bon ? "✔ " : "✘ ") + c[2];
+          el.querySelectorAll("[data-v]").forEach(function (x) { x.disabled = true; });
+          var nx = document.createElement("button"); nx.type = "button"; nx.className = "btn-l"; nx.textContent = i + 1 < C.length ? suivant : "↺";
+          nx.addEventListener("click", function () { i = (i + 1) % C.length; if (!i) ok = 0; poser(); });
+          $("[data-c]").appendChild(nx);
+          $("[data-s]").innerHTML = lib + " " + (i + 1) + " / " + C.length + " · score : <b>" + ok + "</b>";
+        });
+      });
+    }
+    poser();
+  }
+  function apc(situation, tache) { return { module: "Géographie de 6e", famille: "Vie sociale et culturelle", agir: "Se situer dans l'espace et comprendre son milieu pour mieux l'habiter et le protéger", situation: situation, tache: tache }; }
+  function integ(qc, opts, bonne, rep, exo, exoRep, sit, tache, attendu) {
+    return "<div class='integ'><h3>Partie A : évaluation des ressources</h3><p><strong>Question de cours.</strong> " + qc + "</p><ol type='a'>" + opts.map(function (o) { return "<li>" + o + "</li>"; }).join("") + "</ol><details><summary>Voir la réponse</summary><p><strong>" + bonne + "</strong>. " + rep + "</p></details>" +
+      "<p><strong>Exercice.</strong> " + exo + "</p><details><summary>Voir la réponse</summary><p>" + exoRep + "</p></details>" +
+      "<h3>Partie B : évaluation des compétences</h3><p><strong>Situation.</strong> " + sit + "</p><p><strong>Tâche.</strong> " + tache + "</p><details><summary>Voir une réponse attendue</summary><p>" + attendu + "</p></details></div>";
+  }
+  function frise(titre, pts, h, alt) {
+    var s = "<rect width='640' height='" + h + "' fill='#FBF8F2'/>" + txt(320, 28, titre, { s: 15 }) + "<line x1='30' y1='" + (h / 2 + 6) + "' x2='610' y2='" + (h / 2 + 6) + "' stroke='#1E499B' stroke-width='4' stroke-linecap='round'/>";
+    var n = pts.length, pas = 580 / (n - 1);
+    pts.forEach(function (p, i) {
+      var x = 30 + i * pas, haut = i % 2 === 0, y0 = h / 2 + 6;
+      s += "<circle cx='" + x + "' cy='" + y0 + "' r='8' fill='" + (p.c || "#C2540A") + "' stroke='#fff' stroke-width='3'/>" + txt(x, haut ? y0 - 20 : y0 + 30, p.a, { s: 12.5, c: p.c || "#C2540A" });
+      (p.l || []).forEach(function (l, k) { s += txt(x, haut ? y0 - 38 - k * 15 : y0 + 48 + k * 15, l, { s: 10.5, w: 550 }); });
+    });
+    return svg(640, h, alt || titre, "", s);
+  }
+
+  function arbre(x, z, h, coul) {
+    return [{ f: "cylindre", c: [x, 0, z], r: 4, h: h * 0.55, n: 8, coul: "#6B4423" }, { f: "sphere", c: [x, h * 0.65, z], r: h * 0.3, coul: coul || "#2F7D32" }];
+  }
+
+  /* ═══════════════ RANG 7 : LA NOTION D'ENVIRONNEMENT ═══════════════ */
+  function cour3D() {
+    var o = [{ f: "boite", c: [0, -6, 0], d: [480, 6, 260], coul: "#B5834E", dessus: "#C99A63" }];
+    o.push({ f: "boite", c: [0, -2, 90], d: [480, 3, 46], coul: "#2E86AB", dessus: "#4FA3C8", div: false });
+    o.push({ f: "boite", c: [-140, 34, -50], d: [150, 68, 70], coul: "#E8DFC9", dessus: "#C62828" });
+    o.push({ f: "boite", c: [-140, 20, -86], d: [24, 40, 2], coul: "#6B4423", div: false });
+    o = o.concat(arbre(60, -40, 110), arbre(120, 10, 90, "#3E8E41"), arbre(170, -60, 100));
+    o.push({ f: "cylindre", c: [-20, 0, -100], r: 12, h: 30, n: 12, coul: VERT });
+    o.push({ f: "boite", c: [-20, 31, -100], d: [26, 3, 26], coul: "#145A3A", div: false });
+    o.push({ f: "boite", c: [20, 2, -100], d: [14, 4, 10], coul: "#9AA3AF", div: false });
+    return o;
+  }
+  VRT_L("6e-geo-notion-environnement", {
+    c: "6e", m: "geo", cle: "La notion de l’environnement", titre: "La notion d'environnement : ses éléments et ses liens avec l'homme", duree: 30,
+    accroche: "Au lycée de Limbe, le club « Environnement » prépare la journée de salubrité. Un élève dit : « L'environnement, c'est la forêt ; notre cour n'a rien à voir. » A-t-il raison ?",
+    intro: "La journée de salubrité d'un lycée de Limbe te sert de fil rouge : à chaque partie, un indice t'aide à trancher entre trois idées sur l'environnement.",
+    objectifs: ["définir l'environnement", "distinguer les éléments naturels et les éléments créés par l'homme", "expliquer les liens entre l'homme et son environnement", "calculer des quantités simples liées à la gestion de l'environnement"],
+    enquete: {
+      titre: "La cour du lycée, est-ce l'environnement ?",
+      svg: svg(640, 220, "Cour de lycée à Limbe au bord de la mer avec des élèves qui ramassent des déchets près d'une poubelle verte", lin("geC", ["#D6ECF5", "#EEF3E2"], true),
+        "<rect width='640' height='220' fill='url(#geC)'/><path d='M0 120 Q200 110 400 122 T640 116 V140 H0Z' fill='#4FA3C8'/><rect y='140' width='640' height='80' fill='#C99A63'/>" +
+        "<rect x='60' y='88' width='150' height='60' fill='#E8DFC9'/><path d='M50 92l85 -34l85 34Z' fill='#C62828'/>" + txt(135, 126, "LYCÉE", { s: 11 }) +
+        "<rect x='520' y='118' width='8' height='40' fill='#6B4423'/><circle cx='524' cy='104' r='26' fill='#2F7D32'/><rect x='420' y='150' width='24' height='30' fill='#17784D'/>" +
+        perso(300, 106, "#5A3A1E", "#1E499B", "#2E3445") + perso(370, 112, "#6B4423", "#F7C948", "#2E3445") + "<rect x='396' y='170' width='14' height='8' fill='#9AA3AF'/>" +
+        bulle(170, 14, 300, "L'environnement, c'est la forêt seulement !", "#F7C948")),
+      legende: "Au lycée de Limbe, près de la mer, les élèves du club Environnement préparent la journée de salubrité.",
+      contexte: "<p>Pour la journée de salubrité, Ewane pense que « l'environnement, c'est seulement la forêt et les animaux sauvages ; notre cour n'en fait pas partie ». Ngozi croit que « l'environnement, c'est la nature, et l'homme n'y change rien ». Leur professeure leur demande de faire l'inventaire de tout ce qui les entoure et de calculer les déchets produits par la classe.</p>",
+      documents: [{ t: "Une définition", html: "<p>L'environnement est l'ensemble des éléments naturels et humains qui entourent un être vivant et avec lesquels il est en relation.</p>" },
+        { t: "Les déchets de la classe", html: "<p>Chacun des 50 élèves de la classe jette en moyenne 0,2 kg de déchets par jour au lycée (emballages, papiers, restes de nourriture).</p>" }],
+      question: "Qu'est-ce que l'environnement et quels liens l'homme a-t-il avec lui ?",
+      tache: "Définis l'environnement, classe ses éléments, explique comment l'homme l'utilise et le transforme, puis calcule les déchets de la classe.",
+      hypotheses: ["L'environnement, c'est seulement la forêt et les animaux sauvages.", "L'environnement, c'est la nature, et l'homme ne le modifie pas.", "L'environnement est tout ce qui nous entoure, naturel ou construit ; l'homme l'utilise, le transforme et doit le protéger."]
+    },
+    parties: [
+      { t: "Qu'est-ce que l'environnement ?", html: def("Environnement", "Ensemble des éléments naturels (air, eau, sol, relief, climat, végétation, animaux) et des éléments créés par l'homme (maisons, routes, champs, écoles) qui nous entourent et avec lesquels nous sommes en relation.") +
+          "<ul><li>L'environnement existe à toutes les échelles : la salle de classe, la cour, le quartier, la ville, le pays, la planète.</li><li>Il comprend des éléments <strong>vivants</strong> (plantes, animaux, hommes) et <strong>non vivants</strong> (air, eau, roches, sol).</li><li>Ces éléments sont <strong>liés</strong> : l'arbre a besoin du sol et de l'eau ; il donne de l'ombre, de l'oxygène et abrite des oiseaux.</li></ul>" +
+          ex("Dans la cour du lycée de Limbe, on trouve des éléments naturels (la mer, l'air marin, les manguiers, le sol) et des éléments humains (les bâtiments, la poubelle, la clôture, l'allée cimentée).", "L'environnement du lycée") +
+          savais("Le 5 juin est la Journée mondiale de l'environnement ; au Cameroun, elle est souvent l'occasion de campagnes de plantation d'arbres et de nettoyage des quartiers."),
+        planches: [P2("Les éléments de l'environnement", "L'environnement associe des éléments naturels et des éléments créés par l'homme ; ensemble, ils forment notre cadre de vie.",
+          colonnes("Les éléments de l'environnement", [{ t: "Naturels non vivants", c: BLEU, l: ["air, eau", "sol, roches", "relief, climat"] }, { t: "Naturels vivants", c: VERT, l: ["plantes", "animaux", "micro-organismes"] }, { t: "Créés par l'homme", c: TERRE, l: ["maisons, écoles", "routes, ponts", "champs, usines"] }], 210, "Les éléments de l'environnement"))],
+        fil: { html: "<p>Ewane se trompe : l'environnement n'est pas seulement la forêt. La cour du lycée, avec ses arbres, son sol, ses bâtiments et la mer toute proche, est aussi un <strong>environnement</strong>.</p>", verdicts: [[0, "rejetee", "L'environnement est tout ce qui nous entoure, y compris la cour du lycée."]] },
+        retenir: "Environnement : éléments naturels (vivants et non vivants) + éléments créés par l'homme, à toutes les échelles." },
+      { t: "L'homme utilise et transforme son environnement", html: "<ul><li>L'homme <strong>utilise</strong> les ressources de l'environnement : l'eau pour boire et cultiver, le bois pour construire et cuisiner, le sol pour l'agriculture, les poissons de la mer.</li><li>Il le <strong>transforme</strong> : il défriche la forêt pour les champs, construit des villes et des routes, creuse des carrières.</li><li>Ces transformations peuvent être <strong>positives</strong> (reboisement, jardins, assainissement) ou <strong>négatives</strong> (déchets, pollution, déforestation).</li></ul>" +
+          def("Ressource naturelle", "Élément de la nature que l'homme utilise pour vivre : eau, sol, bois, poissons, minerais. Certaines se renouvellent (bois, poissons), à condition de ne pas les épuiser ; d'autres non (pétrole, minerais).") +
+          formule("déchets de la classe par jour = nombre d'élèves × déchets par élève = 50 × 0,2 kg = 10 kg") +
+          ex("En 5 jours de classe : 10 × 5 = 50 kg par semaine. Sur 36 semaines de cours : 50 × 36 = 1 800 kg, soit près de 2 tonnes de déchets pour une seule classe en une année.", "Le poids des déchets de la classe") +
+          attention("Jeter les déchets dans la rigole ou dans la mer ne les fait pas disparaître : ils bouchent les caniveaux, provoquent des inondations et tuent les poissons."),
+        planches: [{ type: "3d", titre: "La cour du lycée, un environnement", legende: "Tourne la scène : la cour du lycée réunit des éléments naturels (le sol, les arbres, la mer au fond) et des éléments créés par l'homme (le bâtiment au toit rouge, la poubelle verte). Le déchet gris resté par terre montre l'action négative de l'homme ; la poubelle, son action positive.", modele: { h: 330, rx: -20, ry: 24, echelle: 0.85, alt: "Sol brun avec une bande bleue de mer, un bâtiment au toit rouge, trois arbres, une poubelle verte et un petit déchet gris", objets: cour3D(), etiquettes: [{ p: [-140, 72, -50], t: "bâtiment (créé par l'homme)", cote: "g" }, { p: [60, 110, -40], t: "arbres (naturels, vivants)", cote: "d" }, { p: [-20, 34, -100], t: "poubelle", cote: "g" }, { p: [200, 0, 90], t: "la mer (naturelle)", cote: "d" }] } }],
+        fil: { html: "<p>Ngozi se trompe : l'homme modifie beaucoup son environnement. La classe produit à elle seule <strong>10 kg de déchets par jour</strong> ; mal gérés, ils salissent la cour, les caniveaux et la mer.</p>", verdicts: [[1, "rejetee", "L'homme transforme fortement son environnement, en bien ou en mal."]] },
+        retenir: "L'homme utilise les ressources et transforme l'environnement ; 50 élèves × 0,2 kg = 10 kg de déchets par jour." },
+      { t: "Protéger l'environnement", html: "<ul><li>Protéger l'environnement, c'est préserver un cadre de vie sain pour aujourd'hui et pour les générations futures : c'est le <strong>développement durable</strong>.</li><li>Gestes simples : jeter les déchets dans la poubelle, trier, réduire les emballages, économiser l'eau, planter et entretenir des arbres.</li><li>L'État protège aussi l'environnement : parcs nationaux (Waza, Korup, Campo-Ma'an), lois sur les forêts, interdiction des emballages plastiques non biodégradables depuis 2014.</li></ul>" +
+          def("Développement durable", "Développement qui répond aux besoins des hommes d'aujourd'hui sans empêcher les générations futures de répondre aux leurs.") +
+          formule("règle des 3 R : Réduire, Réutiliser, Recycler") +
+          ex("Si la classe trie ses déchets et que la moitié (papiers, restes) est compostée ou recyclée, elle n'envoie plus que 10 ÷ 2 = 5 kg par jour à la décharge.", "L'effet du tri") +
+          astuce("Avant de jeter, pose-toi trois questions : puis-je m'en passer (réduire) ? le réutiliser ? le recycler ?"),
+        planches: [P2("Les 3 R", "Trois gestes pour réduire la quantité de déchets et protéger l'environnement.",
+          colonnes("La règle des 3 R", [{ t: "Réduire", c: BLEU, l: ["moins", "d'emballages", "gourde réutilisable"] }, { t: "Réutiliser", c: VERT, l: ["bouteilles,", "sacs, cahiers", "une deuxième vie"] }, { t: "Recycler", c: TERRE, l: ["trier papier,", "plastique, restes", "compost"] }], 210, "La règle des 3 R"))],
+        fil: { html: "<p>La professeure conclut : l'environnement est <strong>tout ce qui nous entoure</strong>, naturel ou construit ; l'homme l'utilise et le transforme, et il doit le protéger. La journée de salubrité est un geste pour l'environnement.</p>", verdicts: [[2, "validee", "L'environnement est tout ce qui nous entoure ; l'homme le transforme et doit le protéger."]] },
+        retenir: "Protéger l'environnement : 3 R (réduire, réutiliser, recycler) ; parcs nationaux ; développement durable." },
+      { t: "Entraînement au format de l'examen", html: integ("L'environnement est…", ["seulement la forêt", "l'ensemble des éléments naturels et humains qui nous entourent", "seulement les animaux sauvages", "seulement la ville"], "L'ensemble des éléments naturels et humains qui nous entourent", "Il existe à toutes les échelles.", "Un quartier de 2 000 habitants produit 0,5 kg de déchets par habitant et par jour. Calcule la quantité produite en une semaine.", "2 000 × 0,5 = 1 000 kg par jour ; 1 000 × 7 = 7 000 kg, soit 7 tonnes par semaine.", "Dans ton quartier, les habitants jettent leurs déchets dans le caniveau ; à chaque grosse pluie, la rue est inondée.", "Rédige un court message pour le chef de quartier, expliquant le problème et proposant deux solutions.", "Monsieur le chef de quartier, les déchets jetés dans le caniveau le bouchent ; à chaque grosse pluie, l'eau ne peut plus s'écouler et la rue est inondée, ce qui abîme les maisons et favorise les maladies. Nous proposons d'installer des bacs à ordures et d'organiser une journée de salubrité chaque mois pour curer les caniveaux. Respectueusement."), retenir: "Savoir-être : responsabilité envers son cadre de vie et respect du bien commun." }
+    ],
+    denouement: { titre: "La journée de salubrité a un sens", etapes: ["L'environnement, c'est tout ce qui nous entoure, même la cour (indice 1).", "L'homme l'utilise et le transforme : 10 kg de déchets par jour (indice 2).", "Il doit le protéger : 3 R, tri, plantations (indice 3)."],
+      formules: [F("Déchets par jour", "50 × 0,2 kg", "10 kg"), F("Déchets par an", "10 kg × 5 j × 36 semaines", "1 800 kg"), F("Après tri", "10 kg ÷ 2", "5 kg à la décharge par jour")],
+      reponse: "<p>L'environnement est l'ensemble des éléments naturels (air, eau, sol, relief, climat, plantes, animaux) et des éléments créés par l'homme (bâtiments, routes, champs) qui nous entourent. Il existe à toutes les échelles, de la salle de classe à la planète : la cour du lycée de Limbe en fait donc partie. L'homme utilise les ressources de son environnement et le transforme, en bien comme en mal : la classe de 50 élèves produit 50 × 0,2 = 10 kg de déchets par jour, soit environ 1 800 kg par année scolaire. Pour protéger l'environnement, chacun peut appliquer la règle des 3 R (réduire, réutiliser, recycler) : en triant, la classe n'enverrait que 5 kg par jour à la décharge.</p>",
+      transfert: "<p>Fais l'inventaire de l'environnement de ta maison : classe en trois colonnes ses éléments naturels non vivants, naturels vivants et créés par l'homme. Propose deux gestes pour le protéger.</p>" },
+    revision: ["<strong>Environnement</strong> : tout ce qui nous entoure, naturel ou créé par l'homme.", "Éléments naturels non vivants (air, eau, sol) et vivants (plantes, animaux).", "Éléments créés par l'homme : maisons, routes, champs.", "L'homme utilise les ressources et transforme l'environnement.", "Règle des 3 R : réduire, réutiliser, recycler.", "Développement durable : penser aux générations futures."],
+    exo: "<p>Un arbre planté par le club absorbe environ 25 kg de gaz carbonique par an. Combien en absorbent 40 arbres ? <em>(40 × 25 = 1 000 kg, soit 1 tonne par an.)</em></p>",
+    quiz: [q("L'environnement comprend…", "les éléments naturels et ceux créés par l'homme", "seulement la forêt", "seulement les animaux", "Tout ce qui nous entoure."), q("L'eau, l'air et le sol sont des éléments…", "naturels non vivants", "créés par l'homme", "vivants", "Ils ne naissent pas et ne meurent pas."), q("Une route est un élément…", "créé par l'homme", "naturel", "vivant", "Construit par l'homme."), q("Une ressource naturelle est…", "un élément de la nature utilisé par l'homme", "un déchet", "une usine", "Eau, bois, poissons…"), q("50 élèves × 0,2 kg = …", "10 kg", "100 kg", "1 kg", "Déchets de la classe par jour."), q("La règle des 3 R signifie…", "réduire, réutiliser, recycler", "ranger, rire, rêver", "remplir, rouler, rentrer", "Trois gestes contre les déchets."), q("Le développement durable pense…", "aux générations futures", "seulement à aujourd'hui", "seulement aux villes", "Ne pas épuiser les ressources."), q("Un parc national du Cameroun est…", "Waza", "Mvog-Mbi", "Bonanjo", "Dans l'Extrême-Nord."), q("Les déchets dans les caniveaux provoquent…", "des inondations", "de la pluie", "des récoltes", "L'eau ne s'écoule plus."), q("La Journée mondiale de l'environnement a lieu le…", "5 juin", "1er janvier", "20 mai", "Chaque année.")],
+    apc: apc("Un club d'élèves pense que l'environnement se limite à la forêt et que l'homme ne le modifie pas.", "Définir l'environnement, classer ses éléments, calculer les déchets produits et proposer des gestes de protection.")
+  });
+  VRT_A("6e-geo-notion-environnement", 2, "Classe les éléments de l'environnement", function (el) {
+    exercice(el, [["Le fleuve Sanaga est un élément ___.", ["naturel non vivant", "créé par l'homme", "naturel vivant"], "L'eau ne vit pas."], ["Le manguier de la cour est un élément ___.", ["naturel vivant", "naturel non vivant", "créé par l'homme"], "Une plante vit."], ["Le pont sur le Wouri est un élément ___.", ["créé par l'homme", "naturel vivant", "naturel non vivant"], "Construit par l'homme."], ["30 élèves × 0,2 kg = ___.", ["6 kg", "60 kg", "3 kg"], "Déchets par jour."], ["Garder un sac pour le réutiliser, c'est ___.", ["réutiliser", "recycler", "réduire"], "Une deuxième vie pour l'objet."], ["Composter les restes de repas, c'est ___.", ["recycler", "réduire", "jeter"], "Ils deviennent de l'engrais."]], "Élément suivant", "Élément");
+  });
+
+  /* ═══════════════ RANG 8 : LES MILIEUX BIOCLIMATIQUES DU CAMEROUN ═══════════════ */
+  function bandes3D() {
+    var o = [], zones = [[-180, "#2F7D32", "#1F5E22", 5, 110], [-60, "#7FA347", "#4E7D2E", 3, 80], [60, "#C9B46A", "#6E8E3A", 2, 60], [180, "#E3C98E", "#8A9A4A", 1, 46]], k;
+    zones.forEach(function (zn) {
+      o.push({ f: "boite", c: [zn[0], -6, 0], d: [120, 6, 220], coul: zn[1], dessus: zn[1] });
+      for (k = 0; k < zn[3]; k++) o = o.concat(arbre(zn[0] - 40 + (k % 3) * 40, -70 + Math.floor(k / 3) * 70 + (k % 2) * 30, zn[4], zn[2]));
+    });
+    return o;
+  }
+  VRT_L("6e-geo-milieux-bioclimatiques", {
+    c: "6e", m: "geo", cle: "les milieux bioclimatiques du Cameroun", titre: "Les milieux bioclimatiques du Cameroun, de la forêt au Sahel", duree: 35,
+    accroche: "Junior, de Douala, va passer les vacances chez son oncle à Maroua. Il emporte son parapluie et ses vêtements de pluie « comme à Douala ». A-t-il bien préparé sa valise ?",
+    intro: "Le voyage de Junior de Douala à Maroua, en passant par Bafoussam et Ngaoundéré, te sert de fil rouge : à chaque partie, un indice t'aide à trancher entre trois idées sur les climats du Cameroun.",
+    objectifs: ["définir un milieu bioclimatique", "nommer et localiser les grands milieux bioclimatiques du Cameroun", "relier climat, végétation et activités humaines", "calculer des écarts de pluies et l'effet de l'altitude sur la température"],
+    enquete: {
+      titre: "Le parapluie de Junior",
+      svg: svg(640, 220, "Un bus de voyage traverse le Cameroun de la forêt verte au sud jusqu'à la savane sèche au nord", lin("gbC", ["#D6E9F5", "#F6EBD5"], false),
+        "<rect width='640' height='220' fill='url(#gbC)'/><rect y='150' width='160' height='70' fill='#2F7D32'/><rect x='160' y='150' width='160' height='70' fill='#7FA347'/><rect x='320' y='150' width='160' height='70' fill='#C9B46A'/><rect x='480' y='150' width='160' height='70' fill='#E3C98E'/>" +
+        [30, 70, 110, 140].map(function (x) { return "<circle cx='" + x + "' cy='132' r='22' fill='#1F5E22'/>"; }).join("") + "<circle cx='230' cy='138' r='16' fill='#4E7D2E'/><circle cx='400' cy='142' r='12' fill='#6E8E3A'/><circle cx='580' cy='144' r='9' fill='#8A9A4A'/>" +
+        "<rect x='250' y='168' width='120' height='34' rx='8' fill='#F7C948'/><circle cx='275' cy='204' r='8' fill='#2E3445'/><circle cx='345' cy='204' r='8' fill='#2E3445'/>" +
+        txt(80, 214, "Douala", { s: 11, c: "#fff" }) + txt(540, 200, "Maroua", { s: 11 }) + "<path d='M40 40 q20 -14 40 0' stroke='#9AA3AF' fill='none'/>" + [44, 56, 68].map(function (x) { return "<line x1='" + x + "' y1='46' x2='" + (x - 4) + "' y2='60' stroke='#4FA3C8' stroke-width='2'/>"; }).join("") +
+        "<circle cx='590' cy='44' r='22' fill='#F7C948'/>" + bulle(170, 20, 300, "Parapluie, comme à Douala ?", "#F7C948")),
+      legende: "De Douala, au sud, à Maroua, à l'Extrême-Nord, le bus de Junior traverse des paysages de plus en plus secs.",
+      contexte: "<p>Junior pense qu'« il pleut partout au Cameroun autant qu'à Douala ». Sa sœur Marie croit que « le climat dépend seulement de la distance à la mer ». Leur oncle de Maroua leur envoie quelques chiffres et les invite à comparer les régions traversées.</p>",
+      documents: [{ t: "Pluies annuelles", html: "<p>Douala : environ 4 000 mm par an. Bafoussam : environ 1 800 mm. Ngaoundéré : environ 1 500 mm. Maroua : environ 800 mm.</p>" },
+        { t: "Altitude et température", html: "<p>En montagne, la température baisse d'environ 0,6 °C chaque fois que l'on monte de 100 m. Douala est presque au niveau de la mer (environ 27 °C en moyenne) ; Bafoussam est à environ 1 450 m d'altitude.</p>" }],
+      question: "Quels sont les grands milieux bioclimatiques du Cameroun et qu'est-ce qui les distingue ?",
+      tache: "Définis un milieu bioclimatique, décris les grands milieux du Cameroun du sud au nord, explique le rôle de l'altitude, puis calcule des écarts de pluies et de températures.",
+      hypotheses: ["Il pleut partout au Cameroun autant qu'à Douala.", "Le climat dépend seulement de la distance à la mer.", "Le Cameroun a plusieurs milieux bioclimatiques : de plus en plus secs du sud au nord, et plus frais en altitude."]
+    },
+    parties: [
+      { t: "Climat, végétation : la notion de milieu bioclimatique", html: def("Milieu bioclimatique", "Espace caractérisé par un type de climat (températures, pluies, saisons) et par la végétation et les êtres vivants qui s'y adaptent.") +
+          "<ul><li>Le <strong>climat</strong> est l'ensemble des conditions de l'atmosphère (températures, pluies, vents) observées sur une longue durée, au moins 30 ans. Il ne faut pas le confondre avec le <strong>temps</strong> qu'il fait un jour donné.</li><li>La <strong>végétation</strong> dépend surtout de la quantité de pluie et de la durée de la saison sèche.</li><li>Au Cameroun, il fait chaud presque partout : ce qui change le plus d'une région à l'autre, ce sont les <strong>pluies</strong> et la <strong>longueur de la saison sèche</strong>.</li></ul>" +
+          formule("écart des pluies = 4 000 mm (Douala) ÷ 800 mm (Maroua) = 5 : il pleut 5 fois plus à Douala") +
+          ex("« Aujourd'hui il pleut à Maroua » décrit le temps. « À Maroua, la saison sèche dure environ 7 mois » décrit le climat.", "Temps ou climat ?") +
+          attention("Une averse en saison sèche ne change pas le climat d'une région : le climat se mesure sur de nombreuses années."),
+        planches: [P2("Du sud au nord, de moins en moins de pluie", "Les pluies diminuent fortement quand on va de la côte vers l'Extrême-Nord.",
+          colonnes("Pluies annuelles (mm)", [{ t: "Douala", c: "#1F5E22", l: ["≈ 4 000 mm", "côte, forêt"] }, { t: "Bafoussam", c: "#4E7D2E", l: ["≈ 1 800 mm", "hauts plateaux"] }, { t: "Ngaoundéré", c: "#6E8E3A", l: ["≈ 1 500 mm", "Adamaoua, savane"] }, { t: "Maroua", c: TERRE, l: ["≈ 800 mm", "Sahel, steppe"] }], 200, "Pluies annuelles du sud au nord"))],
+        fil: { html: "<p>Junior se trompe : il ne pleut pas partout comme à Douala. À Maroua, il tombe environ <strong>5 fois moins</strong> de pluie, et la saison sèche dure plus de la moitié de l'année.</p>", verdicts: [[0, "rejetee", "Les pluies diminuent du sud au nord : 4 000 mm à Douala, 800 mm à Maroua."]] },
+        retenir: "Milieu bioclimatique = climat + végétation ; au Cameroun, les pluies diminuent du sud au nord (Douala ÷ Maroua = 5)." },
+      { t: "Les grands milieux du sud au nord", html: "<table class='donnees'><thead><tr><th>Milieu</th><th>Où ?</th><th>Climat</th><th>Végétation</th></tr></thead><tbody><tr><td><strong>Équatorial</strong></td><td>Sud, Centre, Est, Littoral</td><td>chaud et très humide ; plus de 1 500 mm ; 2 saisons des pluies et 2 saisons sèches</td><td>forêt dense, mangrove sur la côte</td></tr><tr><td><strong>Tropical humide (soudanien)</strong></td><td>Adamaoua, Nord</td><td>1 000 à 1 500 mm ; une saison des pluies et une saison sèche</td><td>savane arborée et boisée</td></tr><tr><td><strong>Sahélien</strong></td><td>Extrême-Nord</td><td>moins de 900 mm ; saison sèche de 7 à 9 mois</td><td>steppe à épineux, herbes courtes</td></tr></tbody></table>" +
+          def("Savane et steppe", "La savane est une formation d'herbes hautes parsemée d'arbres ; la steppe, plus sèche, a des herbes courtes et des arbustes épineux.") +
+          ex("Dans le milieu équatorial, les paysans cultivent le cacao et le café et ramassent le bois ; dans le milieu soudanien, ils élèvent des bovins et cultivent le coton ; dans le milieu sahélien, ils cultivent le mil et le sorgho.", "Des activités adaptées au milieu") +
+          savais("Debundscha, au pied du mont Cameroun, reçoit environ 10 000 mm de pluie par an : c'est l'un des endroits les plus pluvieux du monde."),
+        planches: [{ type: "3d", titre: "Du sud au nord, la végétation change", legende: "Tourne la scène : de gauche à droite, quatre bandes de sol figurent le voyage du sud au nord. La forêt dense (beaucoup de grands arbres) laisse la place à la savane arborée, puis à la savane plus claire et enfin à la steppe sahélienne, presque sans arbres. Moins il pleut, moins les arbres sont nombreux et grands.", modele: { h: 330, rx: -22, ry: 18, echelle: 0.8, alt: "Quatre bandes de sol du vert foncé au beige, avec de moins en moins d'arbres de gauche à droite", objets: bandes3D(), etiquettes: [{ p: [-180, 110, -70], t: "forêt dense (sud)", cote: "g" }, { p: [-60, 70, -70], t: "savane arborée", cote: "g" }, { p: [60, 50, -70], t: "savane claire (Nord)", cote: "d" }, { p: [180, 36, -70], t: "steppe (Extrême-Nord)", cote: "d" }] } }],
+        fil: { html: "<p>En voyageant, Junior voit défiler la <strong>forêt</strong>, puis la <strong>savane</strong>, puis la <strong>steppe</strong> : chaque milieu a ses pluies, sa végétation et ses activités.</p>", verdicts: [] },
+        retenir: "Équatorial (forêt, > 1 500 mm) ; tropical soudanien (savane, 1 000-1 500 mm) ; sahélien (steppe, < 900 mm)." },
+      { t: "Le rôle de l'altitude : le milieu montagnard", html: "<ul><li>Sur les <strong>hauts plateaux de l'Ouest et du Nord-Ouest</strong> et sur l'<strong>Adamaoua</strong>, l'altitude rafraîchit le climat : c'est le <strong>milieu montagnard</strong>.</li><li>La température baisse d'environ <strong>0,6 °C tous les 100 m</strong>.</li><li>Les montagnes reçoivent souvent plus de pluie (les nuages se refroidissent en montant) : le relief compte autant que la distance à la mer.</li><li>Climat frais, sols volcaniques fertiles : forte densité de population et cultures variées (maraîchage, café arabica, pomme de terre).</li></ul>" +
+          formule("baisse de température = (altitude ÷ 100) × 0,6 °C") +
+          ex("Bafoussam (1 450 m) : 1 450 ÷ 100 × 0,6 ≈ 8,7 °C de moins qu'au niveau de la mer. 27 − 8,7 ≈ 18 °C : il fait bien plus frais qu'à Douala.", "Plus frais à Bafoussam") +
+          astuce("Pour retrouver les milieux : « au sud la forêt, au nord la steppe, en haut la fraîcheur »."),
+        planches: [P2("Monter, c'est se rafraîchir", "La température baisse d'environ 0,6 °C tous les 100 m : les régions d'altitude sont plus fraîches.",
+          colonnes("Altitude et température moyenne", [{ t: "Douala (≈ 10 m)", c: ROUGE, l: ["≈ 27 °C", "chaud et humide"] }, { t: "Bafoussam (1 450 m)", c: VERT, l: ["≈ 27 − 8,7", "≈ 18 °C, frais"] }, { t: "Mont Cameroun (4 040 m)", c: BLEU, l: ["≈ 27 − 24", "≈ 3 °C au sommet"] }], 200, "Altitude et température moyenne"))],
+        fil: { html: "<p>Marie se trompe aussi : la distance à la mer ne suffit pas. Bafoussam n'est pas loin de la côte, mais l'<strong>altitude</strong> y rend le climat frais. Junior refait sa valise : un pull pour Bafoussam, un chapeau et de l'eau pour Maroua.</p>", verdicts: [[1, "rejetee", "L'altitude compte aussi : Bafoussam est plus frais à cause de ses 1 450 m."], [2, "validee", "Du sud au nord, de plus en plus sec ; en altitude, plus frais."]] },
+        retenir: "Milieu montagnard : plus frais (− 0,6 °C / 100 m), plus pluvieux, fertile et très peuplé." },
+      { t: "Entraînement au format de l'examen", html: integ("Le milieu sahélien se trouve…", ["dans le Sud", "dans l'Extrême-Nord", "sur la côte", "à l'Est"], "Dans l'Extrême-Nord", "Moins de 900 mm de pluie par an.", "Ngaoundéré est à environ 1 100 m d'altitude. Calcule la baisse de température due à l'altitude par rapport au niveau de la mer.", "1 100 ÷ 100 × 0,6 = 6,6 °C de moins.", "Un cousin de Bertoua veut créer un élevage de bovins et hésite entre le Sud forestier et l'Adamaoua.", "Conseille-le en t'appuyant sur les milieux bioclimatiques.", "Je lui conseille l'Adamaoua : son climat tropical d'altitude, assez frais, et ses vastes savanes d'herbes offrent de bons pâturages, et la mouche tsé-tsé y est moins présente que dans la forêt humide. La forêt dense du Sud, très humide, convient mieux au cacao et au café qu'à l'élevage bovin."), retenir: "Savoir-être : adaptation à son milieu et respect de la diversité des régions." }
+    ],
+    denouement: { titre: "La valise est refaite", etapes: ["Du sud au nord, les pluies diminuent : 4 000 → 800 mm (indice 1).", "Forêt, savane, steppe : chaque milieu a sa végétation (indice 2).", "En altitude, il fait plus frais : Bafoussam ≈ 18 °C (indice 3)."],
+      formules: [F("Rapport des pluies", "4 000 ÷ 800", "5 fois plus à Douala"), F("Baisse due à l'altitude", "1 450 ÷ 100 × 0,6", "≈ 8,7 °C"), F("Température de Bafoussam", "27 − 8,7", "≈ 18 °C")],
+      reponse: "<p>Un milieu bioclimatique associe un climat et la végétation qui s'y adapte. Au Cameroun, la chaleur est présente presque partout, mais les pluies diminuent du sud au nord : environ 4 000 mm à Douala, 1 500 mm à Ngaoundéré, 800 mm à Maroua, soit 5 fois moins qu'à Douala. On distingue ainsi le milieu équatorial du Sud (forêt dense, deux saisons des pluies), le milieu tropical soudanien de l'Adamaoua et du Nord (savane, une saison des pluies) et le milieu sahélien de l'Extrême-Nord (steppe, longue saison sèche). Sur les hauts plateaux, l'altitude rafraîchit le climat : à Bafoussam, 1 450 m, il fait environ 27 − 8,7 ≈ 18 °C en moyenne. Junior doit donc emporter un pull pour Bafoussam et des vêtements légers, un chapeau et de l'eau pour Maroua.</p>",
+      transfert: "<p>Dans quel milieu bioclimatique se trouve ta localité ? Décris son climat, sa végétation et une activité adaptée à ce milieu.</p>" },
+    revision: ["<strong>Milieu bioclimatique</strong> : un climat + sa végétation.", "Climat (longue durée) ≠ temps (un jour).", "Équatorial (Sud) : forêt dense, plus de 1 500 mm, 4 saisons.", "Tropical soudanien (Adamaoua, Nord) : savane, 2 saisons.", "Sahélien (Extrême-Nord) : steppe, moins de 900 mm.", "Montagnard (Ouest) : − 0,6 °C tous les 100 m."],
+    exo: "<p>Le sommet du mont Cameroun est à 4 040 m. Calcule la baisse de température par rapport au niveau de la mer. <em>(4 040 ÷ 100 × 0,6 ≈ 24 °C ; il fait environ 27 − 24 = 3 °C au sommet.)</em></p>",
+    quiz: [q("Un milieu bioclimatique associe…", "un climat et une végétation", "une ville et une route", "un fleuve et un pont", "Bio = vivant."), q("La forêt dense se trouve surtout…", "dans le Sud", "dans l'Extrême-Nord", "au Sahel", "Milieu équatorial."), q("Le milieu sahélien a une végétation de…", "steppe", "forêt dense", "mangrove", "Herbes courtes et épineux."), q("Douala reçoit environ…", "4 000 mm de pluie par an", "400 mm", "40 000 mm", "Côte très pluvieuse."), q("4 000 ÷ 800 = …", "5", "50", "3 200", "Rapport des pluies Douala / Maroua."), q("La température baisse d'environ … tous les 100 m.", "0,6 °C", "6 °C", "60 °C", "Effet de l'altitude."), q("Le milieu équatorial a…", "deux saisons des pluies et deux saisons sèches", "une seule saison", "neuf mois secs", "Quatre saisons."), q("L'Adamaoua est favorable…", "à l'élevage bovin", "au cacao", "à la pêche en mer", "Savanes d'altitude."), q("Le climat se mesure sur…", "au moins 30 ans", "un jour", "une semaine", "Le temps, c'est un jour."), q("Un endroit très pluvieux du Cameroun est…", "Debundscha", "Kousseri", "Maroua", "Environ 10 000 mm par an.")],
+    apc: apc("Un élève de Douala prépare un voyage jusqu'à Maroua en croyant qu'il pleut partout comme chez lui.", "Décrire et localiser les milieux bioclimatiques du Cameroun et calculer les écarts de pluie et l'effet de l'altitude.")
+  });
+  VRT_A("6e-geo-milieux-bioclimatiques", 2, "Quel milieu bioclimatique ?", function (el) {
+    exercice(el, [["Forêt dense, 2 saisons des pluies : milieu ___.", ["équatorial", "sahélien", "montagnard"], "Le Sud du Cameroun."], ["Steppe, 8 mois secs : milieu ___.", ["sahélien", "équatorial", "soudanien"], "L'Extrême-Nord."], ["Savane, une saison des pluies : milieu ___.", ["tropical soudanien", "équatorial", "sahélien"], "Adamaoua et Nord."], ["Climat frais, sols volcaniques : milieu ___.", ["montagnard", "sahélien", "équatorial"], "Hauts plateaux de l'Ouest."], ["2 000 m d'altitude : baisse de ___.", ["12 °C", "1,2 °C", "20 °C"], "20 × 0,6."], ["1 500 ÷ 750 = ___.", ["2", "20", "750"], "Rapport de deux pluies annuelles."]], "Milieu suivant", "Milieu");
+  });
+
+  /* ═══════════════ RANG 9 : TP 4, LE DIAGRAMME OMBROTHERMIQUE ═══════════════ */
+  var MOIS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+  var GT = [27, 29, 32, 33, 31, 28, 27, 26, 27, 28, 28, 27], GP = [0, 0, 3, 30, 100, 140, 180, 230, 200, 70, 2, 0];
+  function ombro(titre, T, P, h, alt) {
+    var x0 = 70, x1 = 590, yb = h - 40, sc = 1.6, pas = (x1 - x0) / 12, s = "<rect width='640' height='" + h + "' fill='#FBF8F2'/>" + txt(320, 24, titre, { s: 14 }), i, y;
+    for (i = 0; i < 12; i++) if (P[i] < 2 * T[i]) s += "<rect x='" + (x0 + i * pas) + "' y='" + (yb - 100 * sc) + "' width='" + pas + "' height='" + (100 * sc) + "' fill='#FBE3B5'/>";
+    for (i = 0; i <= 5; i++) { y = yb - i * 20 * sc; s += "<line x1='" + x0 + "' y1='" + y + "' x2='" + x1 + "' y2='" + y + "' stroke='#D9DEEA'/>" + txt(x0 - 8, y + 4, String(i * 20), { s: 10, a: "end", c: BLEU, w: 600 }) + txt(x1 + 8, y + 4, String(i * 10), { s: 10, a: "start", c: ROUGE, w: 600 }); }
+    s += txt(x0 - 8, yb - 100 * sc - 14, "P (mm)", { s: 10, a: "end", c: BLEU }) + txt(x1 + 8, yb - 100 * sc - 14, "T (°C)", { s: 10, a: "start", c: ROUGE });
+    for (i = 0; i < 12; i++) {
+      var hp = Math.min(P[i], 100) * sc, bx = x0 + i * pas + pas * 0.2;
+      s += "<rect x='" + bx + "' y='" + (yb - hp) + "' width='" + pas * 0.6 + "' height='" + hp + "' fill='#4FA3C8'/>";
+      if (P[i] > 100) s += "<path d='M" + bx + " " + (yb - hp) + " l" + (pas * 0.15) + " -6 l" + (pas * 0.15) + " 6 l" + (pas * 0.15) + " -6 l" + (pas * 0.15) + " 6' stroke='#1E499B' stroke-width='2' fill='none'/>" + txt(bx + pas * 0.3, yb - hp - 10, String(P[i]), { s: 9.5, c: BLEU });
+      s += txt(x0 + i * pas + pas / 2, yb + 16, MOIS[i], { s: 11 });
+    }
+    s += "<polyline points='" + T.map(function (t, k) { return (x0 + k * pas + pas / 2) + "," + (yb - 2 * t * sc); }).join(" ") + "' fill='none' stroke='" + ROUGE + "' stroke-width='3'/>";
+    T.forEach(function (t, k) { s += "<circle cx='" + (x0 + k * pas + pas / 2) + "' cy='" + (yb - 2 * t * sc) + "' r='3.5' fill='" + ROUGE + "'/>"; });
+    s += "<line x1='" + x0 + "' y1='" + yb + "' x2='" + x1 + "' y2='" + yb + "' stroke='" + NUIT + "' stroke-width='1.5'/>" + "<rect x='" + x0 + "' y='" + (h - 16) + "' width='14' height='10' fill='#FBE3B5' stroke='#C2540A'/>" + txt(x0 + 20, h - 7, "mois secs (P < 2T)", { s: 10, a: "start", w: 600 }) + txt(320, 46, "au-delà de 100 mm, les barres sont coupées (valeur indiquée au-dessus)", { s: 9.5, w: 500, c: GRIS });
+    return svg(640, h, alt || titre, "", s);
+  }
+  function station3D() {
+    var o = [{ f: "boite", c: [0, -6, 0], d: [440, 6, 240], coul: "#7FA347", dessus: "#8DB255" }];
+    [[-60, -40], [60, -40], [-60, 40], [60, 40]].forEach(function (p) { o.push({ f: "boite", c: [p[0] * 0.5 - 90, 40, p[1] * 0.5], d: [6, 80, 6], coul: "#ECEFF1" }); });
+    o.push({ f: "boite", c: [-90, 104, 0], d: [90, 48, 70], coul: "#FFFFFF", dessus: "#ECEFF1" });
+    o.push({ f: "cylindre", c: [-90, 84, -36], r: 3, h: 40, n: 8, coul: "#ECEFF1" });
+    o.push({ f: "cylindre", c: [-90, 90, -38], r: 2, h: 26, n: 8, coul: ROUGE });
+    o.push({ f: "cylindre", c: [100, 0, 0], r: 6, h: 60, n: 10, coul: "#9AA3AF" });
+    o.push({ f: "cylindre", c: [100, 60, 0], r: 22, h: 40, n: 18, coul: "#B0BEC5", op: 0.7 });
+    o.push({ f: "cylindre", c: [100, 62, 0], r: 18, h: 14, n: 18, coul: "#4FA3C8" });
+    return o;
+  }
+  VRT_L("6e-geo-tp-diagramme-ombrothermique", {
+    c: "6e", m: "geo", cle: "TP 4 : Diagramme ombrothermique", titre: "TP 4 : construire et lire un diagramme ombrothermique", duree: 40,
+    accroche: "À Garoua, la coopérative de coton veut savoir combien de mois de pluie elle aura pour cultiver. Le technicien lui donne un tableau de températures et de pluies. Comment le transformer en un graphique clair ?",
+    intro: "Les données de la station météo de Garoua te servent de fil rouge : à chaque partie, un indice t'aide à trancher entre trois manières de lire un climat.",
+    objectifs: ["calculer la température moyenne annuelle, l'amplitude thermique et le total des pluies", "construire un diagramme ombrothermique avec l'échelle P = 2T", "repérer les mois secs et les mois humides", "en déduire le type de climat et ses conséquences pour l'agriculture"],
+    enquete: {
+      titre: "Le calendrier du coton",
+      svg: svg(640, 220, "Champ de coton à Garoua avec une station météo et deux agriculteurs consultant un tableau", lin("goC", ["#E6F0F8", "#F4ECD8"], true),
+        "<rect width='640' height='220' fill='url(#goC)'/><rect y='140' width='640' height='80' fill='#C9A97A'/>" + [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return "<circle cx='" + (300 + i * 40) + "' cy='150' r='9' fill='#4E7D2E'/><circle cx='" + (304 + i * 40) + "' cy='144' r='4' fill='#fff'/>"; }).join("") +
+        "<rect x='60' y='86' width='60' height='40' fill='#fff' stroke='#9AA3AF'/><rect x='70' y='126' width='4' height='26' fill='#ECEFF1'/><rect x='106' y='126' width='4' height='26' fill='#ECEFF1'/><rect x='150' y='112' width='12' height='40' fill='#9AA3AF'/><rect x='144' y='100' width='24' height='14' fill='#B0BEC5'/>" +
+        perso(220, 92, "#5A3A1E", "#7B3F99", "#2E3445") + "<rect x='238' y='112' width='34' height='26' fill='#fff' stroke='#9AA3AF'/>" + bulle(300, 30, 300, "Combien de mois de pluie ?", "#F7C948")),
+      legende: "Près d'un champ de coton de Garoua, la station météo relève chaque mois la température et les pluies.",
+      contexte: "<p>Aminatou, membre de la coopérative, pense qu'« il suffit de regarder le total des pluies de l'année : 955 mm, c'est assez pour cultiver toute l'année ». Son voisin croit qu'« un mois est humide dès qu'il tombe un peu de pluie ». Le technicien propose de construire un diagramme ombrothermique pour trancher.</p>",
+      documents: [{ t: "Les relevés de Garoua", html: "<table class='donnees'><thead><tr><th>Mois</th>" + MOIS.map(function (m) { return "<th>" + m + "</th>"; }).join("") + "</tr></thead><tbody><tr><td>T (°C)</td>" + GT.map(function (t) { return "<td>" + t + "</td>"; }).join("") + "</tr><tr><td>P (mm)</td>" + GP.map(function (p) { return "<td>" + p + "</td>"; }).join("") + "</tr></tbody></table>" },
+        { t: "La règle de Gaussen", html: "<p>Un mois est sec quand ses précipitations, en millimètres, sont inférieures au double de sa température, en degrés : P < 2T.</p>" }],
+      question: "Comment construire et lire un diagramme ombrothermique pour connaître la saison des pluies ?",
+      tache: "Calcule les caractéristiques du climat de Garoua, construis le diagramme avec l'échelle P = 2T, compte les mois secs et conseille la coopérative.",
+      hypotheses: ["Le total des pluies de l'année suffit : avec 955 mm, on peut cultiver toute l'année.", "Un mois est humide dès qu'il tombe un peu de pluie.", "Un mois est sec quand P < 2T : le diagramme montre une saison des pluies de 6 mois et une saison sèche de 6 mois à Garoua."]
+    },
+    parties: [
+      { t: "Calculer les caractéristiques d'un climat", html: "<ul><li>La <strong>température moyenne annuelle</strong> est la somme des 12 températures mensuelles divisée par 12.</li><li>L'<strong>amplitude thermique annuelle</strong> est l'écart entre le mois le plus chaud et le mois le plus froid.</li><li>Le <strong>total des précipitations</strong> est la somme des pluies des 12 mois.</li></ul>" +
+          formule("T moyenne = (27 + 29 + 32 + 33 + 31 + 28 + 27 + 26 + 27 + 28 + 28 + 27) ÷ 12 = 343 ÷ 12 ≈ 28,6 °C") +
+          formule("amplitude = 33 (avril) − 26 (août) = 7 °C ; total P = 0 + 0 + 3 + 30 + 100 + 140 + 180 + 230 + 200 + 70 + 2 + 0 = 955 mm") +
+          def("Précipitations", "Eau qui tombe de l'atmosphère (pluie, grêle), mesurée en millimètres avec un pluviomètre : 1 mm correspond à 1 litre d'eau sur 1 m².") +
+          ex("En août, il tombe 230 mm à Garoua : 230 litres d'eau sur chaque mètre carré du champ de coton.", "Les millimètres de pluie") +
+          astuce("Pour l'amplitude, cherche d'abord le maximum et le minimum dans la ligne des températures, puis fais la soustraction."),
+        planches: [{ type: "3d", titre: "La station météo", legende: "Tourne la scène : à gauche, l'abri météorologique blanc, sur pieds, protège le thermomètre (rouge) du soleil direct et de la pluie ; à droite, le pluviomètre recueille l'eau de pluie, que l'on mesure chaque jour en millimètres. Ces relevés, faits pendant de nombreuses années, permettent de construire le diagramme ombrothermique.", modele: { h: 330, rx: -18, ry: 24, echelle: 0.9, alt: "Petite cabane blanche sur quatre pieds avec un thermomètre rouge, et un cylindre gris contenant de l'eau bleue", objets: station3D(), etiquettes: [{ p: [-90, 130, 0], t: "abri météo", cote: "g" }, { p: [-90, 100, -40], t: "thermomètre", cote: "g" }, { p: [100, 82, 0], t: "pluviomètre", cote: "d" }] } }],
+        fil: { html: "<p>Aminatou se trompe : 955 mm, c'est un total. Il ne dit pas <strong>quand</strong> la pluie tombe. À Garoua, presque toute l'eau tombe de mai à octobre ; de novembre à mars, il ne pleut presque pas.</p>", verdicts: [[0, "rejetee", "Le total ne dit pas la répartition : presque toute la pluie tombe de mai à octobre."]] },
+        retenir: "T moyenne = somme ÷ 12 ≈ 28,6 °C ; amplitude = 33 − 26 = 7 °C ; total P = 955 mm." },
+      { t: "Construire le diagramme", html: "<div class='methode'><b>Construire un diagramme ombrothermique</b><ol><li>Trace l'axe horizontal des <strong>12 mois</strong>, de janvier à décembre.</li><li>Trace à gauche l'axe des <strong>précipitations</strong> (mm) et à droite celui des <strong>températures</strong> (°C), avec <strong>P = 2T</strong> : 20 mm à la même hauteur que 10 °C.</li><li>Représente les précipitations par des <strong>barres bleues</strong>.</li><li>Représente les températures par une <strong>courbe rouge</strong> reliant les points placés au milieu de chaque mois.</li><li>Donne un <strong>titre</strong> (lieu), une <strong>légende</strong> et la <strong>source</strong>.</li></ol></div>" +
+          def("Diagramme ombrothermique", "Graphique qui associe les précipitations (barres) et les températures (courbe) de chaque mois d'un lieu, avec une échelle où P = 2T ; il permet de voir d'un coup d'œil les mois secs et les mois humides.") +
+          attention("Si tu oublies la règle P = 2T pour les échelles, la comparaison entre barres et courbe ne veut plus rien dire."),
+        planches: [P2("Diagramme ombrothermique de Garoua", "Barres bleues : précipitations ; courbe rouge : températures ; échelle P = 2T. Les mois sur fond orangé sont secs : la barre reste sous la courbe.", ombro("Garoua : précipitations et températures", GT, GP, 300, "Diagramme ombrothermique de Garoua : barres de pluie de mai à octobre, courbe des températures entre 26 et 33 °C, six mois secs de novembre à avril"))],
+        fil: { html: "<p>Le voisin se trompe : en avril, il tombe 30 mm de pluie, mais la barre reste sous la courbe (30 < 2 × 33 = 66). Le mois est <strong>sec</strong> : un peu de pluie ne suffit pas à faire un mois humide.</p>", verdicts: [[1, "rejetee", "Avril reçoit 30 mm, mais 30 < 2 × 33 = 66 : c'est un mois sec."]] },
+        retenir: "Diagramme : barres P (gauche, mm), courbe T (droite, °C), échelle P = 2T, titre, légende, source." },
+      { t: "Lire le diagramme et conseiller", html: "<ul><li>Un mois est <strong>sec</strong> quand <strong>P < 2T</strong> : la barre est sous la courbe.</li><li>Un mois est <strong>humide</strong> quand <strong>P ≥ 2T</strong> : la barre dépasse la courbe.</li><li>À Garoua : mois humides de <strong>mai à octobre</strong> (6 mois) ; mois secs de <strong>novembre à avril</strong> (6 mois).</li><li>Une seule saison des pluies et une seule saison sèche, une forte chaleur toute l'année : c'est un <strong>climat tropical soudanien</strong>.</li></ul>" +
+          formule("octobre : 70 ≥ 2 × 28 = 56 → humide ; avril : 30 < 2 × 33 = 66 → sec") +
+          ex("La coopérative doit semer le coton en mai-juin, au début des pluies, pour que les plants profitent des 6 mois humides ; la récolte se fait en saison sèche, de novembre à janvier.", "Le calendrier agricole") +
+          savais("Le diagramme ombrothermique a été mis au point par le botaniste Henri Gaussen, d'où le nom de « règle de Gaussen » pour P = 2T."),
+        planches: [P2("Mois secs, mois humides à Garoua", "En comparant P et 2T mois par mois, on obtient le calendrier des saisons.",
+          colonnes("Les saisons de Garoua", [{ t: "Saison sèche", c: TERRE, l: ["novembre → avril", "6 mois", "P < 2T", "récolte, élevage"] }, { t: "Saison des pluies", c: BLEU, l: ["mai → octobre", "6 mois", "P ≥ 2T", "semis, cultures"] }], 220, "Les saisons de Garoua"))],
+        fil: { html: "<p>Le technicien conclut : avec la règle <strong>P < 2T</strong>, le diagramme montre 6 mois humides (mai à octobre) et 6 mois secs à Garoua. La coopérative semera le coton dès les premières pluies de mai.</p>", verdicts: [[2, "validee", "P < 2T : 6 mois secs et 6 mois humides ; semis en mai."]] },
+        retenir: "Mois sec : P < 2T ; mois humide : P ≥ 2T ; Garoua : 6 mois humides (mai-octobre), climat tropical soudanien." },
+      { t: "Entraînement au format de l'examen", html: integ("Sur un diagramme ombrothermique, un mois est sec quand…", ["P < 2T", "P > 2T", "T > 30 °C", "P = 0 seulement"], "P < 2T", "La barre des pluies est sous la courbe des températures.", "En juillet à Maroua, T = 28 °C et P = 160 mm ; en octobre, T = 29 °C et P = 40 mm. Ces mois sont-ils secs ou humides ?", "Juillet : 160 ≥ 2 × 28 = 56 → humide. Octobre : 40 < 2 × 29 = 58 → sec.", "Le maire d'une commune du Nord veut organiser une grande foire agricole en plein air et hésite entre juillet et décembre.", "En t'appuyant sur le diagramme de Garoua, conseille-le.", "Je lui conseille décembre : d'après le diagramme, décembre est un mois sec (0 mm, P < 2T), alors que juillet, avec 180 mm, est en pleine saison des pluies. En décembre, les routes seront praticables, la foire ne sera pas gâchée par les averses et les récoltes de coton et de céréales seront disponibles à la vente."), retenir: "Savoir-être : rigueur dans le traitement des données et sens de l'anticipation." }
+    ],
+    denouement: { titre: "Le calendrier de la coopérative est prêt", etapes: ["Moyenne 28,6 °C, amplitude 7 °C, total 955 mm (indice 1).", "Diagramme avec P = 2T : barres et courbe (indice 2).", "P < 2T de novembre à avril : 6 mois secs ; semis en mai (indice 3)."],
+      formules: [F("Température moyenne", "343 ÷ 12", "≈ 28,6 °C"), F("Amplitude thermique", "33 − 26", "7 °C"), F("Total des pluies", "0 + 0 + 3 + 30 + 100 + 140 + 180 + 230 + 200 + 70 + 2 + 0", "955 mm"), F("Mois secs", "P < 2T", "novembre à avril : 6 mois")],
+      reponse: "<p>Pour connaître le climat de Garoua, on calcule d'abord ses caractéristiques : température moyenne annuelle 343 ÷ 12 ≈ 28,6 °C, amplitude thermique 33 − 26 = 7 °C et total des précipitations 955 mm. On construit ensuite le diagramme ombrothermique : les mois en abscisse, les précipitations en barres bleues sur l'axe de gauche, les températures en courbe rouge sur l'axe de droite, avec l'échelle P = 2T. Un mois est sec quand ses précipitations sont inférieures au double de sa température (P < 2T) : la barre reste alors sous la courbe. À Garoua, les mois de mai à octobre sont humides et ceux de novembre à avril sont secs : 6 mois de pluie et 6 mois de saison sèche, sous une forte chaleur. C'est un climat tropical soudanien. La coopérative doit donc semer le coton en mai, au début de la saison des pluies, et récolter en saison sèche.</p>",
+      transfert: "<p>Avec les relevés de ta localité (ou de Yaoundé : T entre 23 et 26 °C ; P de 20 mm en janvier à 290 mm en octobre), construis le diagramme ombrothermique et compte les mois secs.</p>" },
+    revision: ["<strong>Diagramme ombrothermique</strong> : barres P (mm) + courbe T (°C).", "Échelle : P = 2T (20 mm à la hauteur de 10 °C).", "T moyenne = somme des 12 mois ÷ 12.", "Amplitude = T maximale − T minimale.", "Mois sec : P < 2T ; mois humide : P ≥ 2T.", "Garoua : 28,6 °C, 955 mm, 6 mois secs : climat tropical soudanien."],
+    exo: "<p>À Yaoundé, en janvier, T = 24 °C et P = 20 mm ; en mars, T = 25 °C et P = 140 mm. Ces mois sont-ils secs ou humides ? <em>(Janvier : 20 < 48, sec. Mars : 140 ≥ 50, humide.)</em></p>",
+    quiz: [q("Un diagramme ombrothermique représente…", "les pluies et les températures de chaque mois", "la population d'une ville", "le relief d'une région", "Ombro = pluie, thermo = chaleur."), q("Les précipitations sont représentées par…", "des barres", "une courbe", "des points seulement", "Barres bleues."), q("Les températures sont représentées par…", "une courbe", "des barres", "un camembert", "Courbe rouge."), q("L'échelle du diagramme respecte…", "P = 2T", "P = T", "T = 2P", "Règle de Gaussen."), q("Un mois est sec quand…", "P < 2T", "P > 2T", "T < 20 °C", "La barre est sous la courbe."), q("343 ÷ 12 ≈ …", "28,6 °C", "34,3 °C", "12 °C", "Température moyenne de Garoua."), q("L'amplitude thermique de Garoua est…", "7 °C", "33 °C", "59 °C", "33 − 26."), q("Le total des pluies de Garoua est…", "955 mm", "230 mm", "9 550 mm", "Somme des 12 mois."), q("Avril à Garoua (T = 33, P = 30) est un mois…", "sec", "humide", "froid", "30 < 66."), q("Garoua a un climat…", "tropical soudanien", "équatorial", "montagnard", "6 mois secs, une saison des pluies.")],
+    apc: apc("Une coopérative agricole veut connaître la durée de la saison des pluies à partir des relevés de la station météo.", "Calculer les caractéristiques d'un climat, construire un diagramme ombrothermique et repérer les mois secs avec P < 2T.")
+  });
+  VRT_A("6e-geo-tp-diagramme-ombrothermique", 2, "Mois sec ou mois humide ?", function (el) {
+    exercice(el, [["T = 30 °C, P = 40 mm : mois ___.", ["sec", "humide", "froid"], "40 < 60."], ["T = 25 °C, P = 120 mm : mois ___.", ["humide", "sec", "froid"], "120 ≥ 50."], ["T = 28 °C, P = 56 mm : mois ___.", ["humide", "sec", "impossible"], "56 = 2 × 28 : P ≥ 2T."], ["Sur le diagramme, 20 mm sont à la hauteur de ___.", ["10 °C", "20 °C", "40 °C"], "P = 2T."], ["(26 + 30 + 34) ÷ 3 = ___.", ["30 °C", "90 °C", "34 °C"], "Une moyenne."], ["T max 33 °C, T min 26 °C : amplitude ___.", ["7 °C", "59 °C", "29,5 °C"], "33 − 26."]], "Mois suivant", "Mois");
+  });
+})();
+
+/* Leçons GRATUITES — Géographie de 6e, lot 4 (02/12/2026) : rangs 10 (les agressions contre les milieux), 11 (TD 1 :
+   les agressions dans la localité), 12 (TP 5 : la gestion des déchets). Même gabarit que les lots 1 à 3. */
+(function () {
+  "use strict";
+  var NUIT = "#001136", BLEU = "#1E499B", GRIS = "#4D5163", VERT = "#17784D", ROUGE = "#C62828", TERRE = "#C46A2B";
+  function txt(x, y, t, o) {
+    o = o || {};
+    return "<text x='" + x + "' y='" + y + "' text-anchor='" + (o.a || "middle") + "' font-size='" + (o.s || 12) + "' font-weight='" + (o.w || 700) + "' fill='" + (o.c || NUIT) + "'" + (o.i ? " font-style='italic'" : "") + (o.halo ? " stroke='#fff' stroke-width='3' paint-order='stroke'" : "") + ">" + t + "</text>";
+  }
+  function lin(id, cs, vertical) {
+    var s = "<linearGradient id='" + id + "'" + (vertical ? " x1='0' y1='0' x2='0' y2='1'" : "") + ">";
+    cs.forEach(function (c, i) { s += "<stop offset='" + (i / (cs.length - 1)).toFixed(2) + "' stop-color='" + c + "'/>"; });
+    return s + "</linearGradient>";
+  }
+  function rad(id, cs) {
+    var s = "<radialGradient id='" + id + "' cx='35%' cy='30%' r='75%'>";
+    cs.forEach(function (c, i) { s += "<stop offset='" + (i / (cs.length - 1)).toFixed(2) + "' stop-color='" + c + "'/>"; });
+    return s + "</radialGradient>";
+  }
+  function fleche(id, c) { return "<marker id='" + id + "' markerWidth='10' markerHeight='10' refX='7' refY='5' orient='auto'><path d='M0 1L8 5L0 9Z' fill='" + c + "'/></marker>"; }
+  function svg(w, h, alt, defs, corps) {
+    return "<svg viewBox='0 0 " + w + " " + h + "' role='img' aria-label='" + alt + "' font-family='Inter,Arial,sans-serif'><rect width='" + w + "' height='" + h + "' fill='#fff'/><defs>" + defs + "</defs>" + corps +
+      "<text x='" + (w - 6) + "' y='" + (h - 5) + "' font-size='8' text-anchor='end' fill='#8A93A6'>Planche VÉRITAS</text></svg>";
+  }
+  function q(qq, bonne, f1, f2, e) { return { q: qq, r: [bonne, f1, f2], b: 0, e: e }; }
+  function bulle(x, y, w, t, c) { return "<rect x='" + x + "' y='" + y + "' width='" + w + "' height='30' rx='12' fill='#fff' stroke='" + (c || "#C9D2E3") + "'/>" + txt(x + w / 2, y + 20, t, { s: 11.5 }); }
+  function perso(x, y, peau, habit, bas) {
+    bas = bas || "#2E3445";
+    return "<g transform='translate(" + x + " " + y + ")'><ellipse cx='0' cy='84' rx='18' ry='4' fill='#001136' opacity='.18'/>" +
+      "<rect x='-9' y='44' width='8' height='36' rx='3' fill='" + bas + "'/><rect x='1' y='44' width='8' height='36' rx='3' fill='" + bas + "'/>" +
+      "<ellipse cx='-6' cy='81' rx='7' ry='3.5' fill='#1F2328'/><ellipse cx='6' cy='81' rx='7' ry='3.5' fill='#1F2328'/>" +
+      "<path d='M-13 46L-16 18C-16 13 -12 11 -6 10H6C12 11 16 13 16 18L13 46Z' fill='" + habit + "'/>" +
+      "<path d='M-15 16L-20 40' stroke='" + habit + "' stroke-width='7' stroke-linecap='round'/><path d='M15 16L20 40' stroke='" + habit + "' stroke-width='7' stroke-linecap='round'/>" +
+      "<circle cx='-20' cy='42' r='3.6' fill='" + peau + "'/><circle cx='20' cy='42' r='3.6' fill='" + peau + "'/>" +
+      "<rect x='-3.5' y='5' width='7' height='7' fill='" + peau + "'/><ellipse cx='0' cy='-2' rx='9' ry='10.5' fill='" + peau + "'/>" +
+      "<path d='M-9 -4C-10 -14 -4 -13.5 0 -13.5S10 -14 9 -4C7 -9 -7 -9 -9 -4Z' fill='#1B1410'/><ellipse cx='-9' cy='-1' rx='1.8' ry='3' fill='" + peau + "'/><ellipse cx='9' cy='-1' rx='1.8' ry='3' fill='" + peau + "'/></g>";
+  }
+  function def(t, h) { return "<div class='def'><b>" + t + "</b>" + h + "</div>"; }
+  function formule(h) { return "<p class='formule'>" + h + "</p>"; }
+  function ex(h, t) { return "<div class='ex'><b>" + (t || "Exemple") + "</b>" + h + "</div>"; }
+  function astuce(h, t) { return "<div class='astuce'><b>" + (t || "Astuce") + "</b>" + h + "</div>"; }
+  function attention(h, t) { return "<div class='attention'><b>" + (t || "Attention") + "</b>" + h + "</div>"; }
+  function savais(h) { return "<div class='savais'><b>Le savais-tu ?</b>" + h + "</div>"; }
+  function F(nom, f, calcul) { return { nom: nom, f: f, calcul: calcul }; }
+  function colonnes(titre, cols, h, alt) {
+    var W = 640, n = cols.length, w = (W - 30 - (n - 1) * 12) / n, s = "<rect width='640' height='" + h + "' fill='#FBF8F2'/>" + txt(320, 28, titre, { s: 15 });
+    cols.forEach(function (c, i) {
+      var x = 15 + i * (w + 12);
+      s += "<rect x='" + x + "' y='44' width='" + w + "' height='" + (h - 58) + "' rx='12' fill='#fff' stroke='" + c.c + "' stroke-width='2'/><rect x='" + x + "' y='44' width='" + w + "' height='34' rx='11' fill='" + c.c + "'/>" + txt(x + w / 2, 66, c.t, { s: 13.5, c: "#fff" });
+      c.l.forEach(function (l, k) { s += txt(x + 10, 100 + k * 23, l, { s: 11.5, a: "start", w: l.charAt(0) === "→" ? 800 : 550, c: l.charAt(0) === "→" ? c.c : NUIT }); });
+    });
+    return svg(640, h, alt || titre, "", s);
+  }
+  function P2(titre, legende, s) { return { type: "2D", titre: titre, legende: legende, svg: s }; }
+  function exercice(el, C, suivant, lib) {
+    var i = 0, ok = 0;
+    el.innerHTML = "<p class='labo-r' data-q style='font-size:16px'></p><div style='display:flex;gap:8px;flex-wrap:wrap' data-c></div><p class='an-note' data-e></p><p class='labo-r' data-s></p>";
+    function $(s) { return el.querySelector(s); }
+    function poser() {
+      var c = C[i];
+      $("[data-q]").innerHTML = (i + 1) + ". " + c[0].replace("___", "<b style='border-bottom:2px dashed #1E499B;padding:0 14px'>?</b>");
+      $("[data-e]").textContent = ""; $("[data-s]").innerHTML = lib + " " + (i + 1) + " / " + C.length + " · score : <b>" + ok + "</b>";
+      $("[data-c]").innerHTML = c[1].slice().sort().map(function (x) { return "<button type='button' class='btn-l' data-v='" + x + "'>" + x + "</button>"; }).join("");
+      el.querySelectorAll("[data-v]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var bon = b.dataset.v === c[1][0]; if (bon) ok++;
+          $("[data-q]").innerHTML = (i + 1) + ". " + c[0].replace("___", "<b style='color:" + (bon ? VERT : ROUGE) + "'>" + c[1][0] + "</b>");
+          $("[data-e]").innerHTML = (bon ? "✔ " : "✘ ") + c[2];
+          el.querySelectorAll("[data-v]").forEach(function (x) { x.disabled = true; });
+          var nx = document.createElement("button"); nx.type = "button"; nx.className = "btn-l"; nx.textContent = i + 1 < C.length ? suivant : "↺";
+          nx.addEventListener("click", function () { i = (i + 1) % C.length; if (!i) ok = 0; poser(); });
+          $("[data-c]").appendChild(nx);
+          $("[data-s]").innerHTML = lib + " " + (i + 1) + " / " + C.length + " · score : <b>" + ok + "</b>";
+        });
+      });
+    }
+    poser();
+  }
+  function apc(situation, tache) { return { module: "Géographie de 6e", famille: "Vie sociale et culturelle", agir: "Se situer dans l'espace et comprendre son milieu pour mieux l'habiter et le protéger", situation: situation, tache: tache }; }
+  function integ(qc, opts, bonne, rep, exo, exoRep, sit, tache, attendu) {
+    return "<div class='integ'><h3>Partie A : évaluation des ressources</h3><p><strong>Question de cours.</strong> " + qc + "</p><ol type='a'>" + opts.map(function (o) { return "<li>" + o + "</li>"; }).join("") + "</ol><details><summary>Voir la réponse</summary><p><strong>" + bonne + "</strong>. " + rep + "</p></details>" +
+      "<p><strong>Exercice.</strong> " + exo + "</p><details><summary>Voir la réponse</summary><p>" + exoRep + "</p></details>" +
+      "<h3>Partie B : évaluation des compétences</h3><p><strong>Situation.</strong> " + sit + "</p><p><strong>Tâche.</strong> " + tache + "</p><details><summary>Voir une réponse attendue</summary><p>" + attendu + "</p></details></div>";
+  }
+  /* Évaluation au format APC des épreuves de géographie (BEPC 2026, séquentielles de 3e) : partie A (savoirs, savoir-faire)
+     et partie B (situation-problème, supports, trois consignes notées), avec barème et corrigé. */
+  function evalApc(o) {
+    function det(r) { return "<details><summary>Voir la réponse</summary><p>" + r + "</p></details>"; }
+    var s = "<div class='integ'><h3>Partie A : la vérification des ressources (9 points)</h3><p><strong>A1. La vérification des savoirs</strong></p>" +
+      "<p>1. <strong>Définitions</strong> : " + o.defs.map(function (d) { return d[0]; }).join(" ; ") + ". <em>(0,5 pt × " + o.defs.length + " = " + (o.defs.length * 0.5).toString().replace(".", ",") + " pts)</em></p>" + det(o.defs.map(function (d) { return "<strong>" + d[0] + "</strong> : " + d[1]; }).join("<br>")) +
+      o.cours.map(function (c, i) { return "<p>" + (i + 2) + ". " + c[0] + " <em>(" + c[2] + ")</em></p>" + det(c[1]); }).join("") +
+      "<p><strong>A2. La vérification des savoir-faire</strong></p><p>" + o.sf[0] + " <em>(" + o.sf[2] + ")</em></p>" + det(o.sf[1]) +
+      "<h3>Partie B : la vérification de l'agir compétent (9 points)</h3><p><strong>Situation-problème.</strong> " + o.sit + "</p>" +
+      o.supports.map(function (d, i) { return "<p><strong>Document " + (i + 1) + " : " + d[0] + "</strong><br>" + d[1] + "</p>"; }).join("") +
+      "<p><strong>Consigne</strong> : effectue les tâches suivantes.</p>" + o.consignes.map(function (c, i) { return "<p>" + (i + 1) + ". " + c[0] + " <em>(3 pts)</em></p>" + det(c[1]); }).join("") +
+      "<p><em>Présentation : 2 points.</em></p></div>";
+    return s;
+  }
+  function frise(titre, pts, h, alt) {
+    var s = "<rect width='640' height='" + h + "' fill='#FBF8F2'/>" + txt(320, 28, titre, { s: 15 }) + "<line x1='30' y1='" + (h / 2 + 6) + "' x2='610' y2='" + (h / 2 + 6) + "' stroke='#1E499B' stroke-width='4' stroke-linecap='round'/>";
+    var n = pts.length, pas = 580 / (n - 1);
+    pts.forEach(function (p, i) {
+      var x = 30 + i * pas, haut = i % 2 === 0, y0 = h / 2 + 6;
+      s += "<circle cx='" + x + "' cy='" + y0 + "' r='8' fill='" + (p.c || "#C2540A") + "' stroke='#fff' stroke-width='3'/>" + txt(x, haut ? y0 - 20 : y0 + 30, p.a, { s: 12.5, c: p.c || "#C2540A" });
+      (p.l || []).forEach(function (l, k) { s += txt(x, haut ? y0 - 38 - k * 15 : y0 + 48 + k * 15, l, { s: 10.5, w: 550 }); });
+    });
+    return svg(640, h, alt || titre, "", s);
+  }
+
+  function arbre(x, z, h, coul) {
+    return [{ f: "cylindre", c: [x, 0, z], r: 4, h: h * 0.55, n: 8, coul: "#6B4423" }, { f: "sphere", c: [x, h * 0.65, z], r: h * 0.3, coul: coul || "#2F7D32" }];
+  }
+
+  /* ═══════════════ RANG 10 : LES AGRESSIONS CONTRE LES MILIEUX ═══════════════ */
+  function agression3D() {
+    var o = [{ f: "boite", c: [-150, -6, 0], d: [160, 6, 220], coul: "#2F7D32", dessus: "#3E8E41" }, { f: "boite", c: [0, -6, 0], d: [140, 6, 220], coul: "#8D6E4A", dessus: "#9C7B52" }, { f: "boite", c: [150, -6, 0], d: [160, 6, 220], coul: "#E3C98E", dessus: "#EAD3A0" }];
+    o = o.concat(arbre(-190, -60, 110), arbre(-130, -20, 100), arbre(-180, 40, 120), arbre(-110, 70, 90));
+    [[-30, -60], [20, -20], [-20, 30], [30, 70], [0, -90]].forEach(function (p) { o.push({ f: "cylindre", c: [p[0], 0, p[1]], r: 9, h: 10, n: 10, coul: "#6B4423" }); });
+    o.push({ f: "sphere", c: [40, 14, -60], r: 14, coul: "#F57C00" });
+    o.push({ f: "sphere", c: [46, 30, -60], r: 9, coul: "#FFC107" });
+    o.push({ f: "sphere", c: [46, 60, -60], r: 16, coul: "#9AA3AF", op: 0.6 });
+    o.push({ f: "boite", c: [150, -2, 30], d: [90, 3, 60], coul: "#C9A97A", dessus: "#B89464", div: false });
+    o.push({ f: "boite", c: [150, -1, 30], d: [30, 3, 20], coul: "#4FA3C8", dessus: "#4FA3C8", div: false });
+    o = o.concat(arbre(190, -70, 40, "#8A9A4A"));
+    return o;
+  }
+  VRT_L("6e-geo-agressions-milieux", {
+    c: "6e", m: "geo", cle: "les agressions contre les milieux bioclimatiques du Cameroun", titre: "Les agressions contre les milieux bioclimatiques du Cameroun", duree: 35,
+    accroche: "Le grand-père d'Abba raconte qu'à Kousseri, dans sa jeunesse, le lac Tchad arrivait presque au village. Aujourd'hui, il faut marcher des heures pour voir l'eau. Qui a « volé » le lac ?",
+    intro: "Le récit d'un grand-père de l'Extrême-Nord te sert de fil rouge : à chaque partie, un indice t'aide à trancher entre trois explications de la dégradation des milieux.",
+    objectifs: ["définir une agression contre le milieu", "citer les principales agressions dans chaque milieu bioclimatique du Cameroun", "distinguer causes naturelles et causes humaines", "mesurer une dégradation avec un pourcentage et proposer des solutions"],
+    enquete: {
+      titre: "Le lac qui recule",
+      svg: svg(640, 220, "Un grand-père et son petit-fils devant une plaine sèche ; au loin, une mince bande d'eau ; à gauche, des souches d'arbres", lin("gaC", ["#F8E6C4", "#F1DDB2"], true),
+        "<rect width='640' height='220' fill='url(#gaC)'/><circle cx='560' cy='46' r='26' fill='#F7C948'/><rect y='130' width='640' height='90' fill='#D9BE88'/><path d='M380 126 Q500 118 640 124 V132 H380Z' fill='#4FA3C8'/>" +
+        [40, 90, 140].map(function (x) { return "<rect x='" + x + "' y='150' width='16' height='10' fill='#6B4423'/>"; }).join("") + "<path d='M180 160 l10 -20 l10 20Z' fill='#8A9A4A'/>" +
+        perso(250, 92, "#4A2E18", "#ECEFF1", "#9AA3AF") + perso(310, 112, "#5A3A1E", "#C62828", "#2E3445") + bulle(150, 16, 320, "Avant, l'eau arrivait jusqu'ici…", "#F7C948")),
+      legende: "Près de Kousseri, le grand-père d'Abba montre l'endroit où arrivait autrefois l'eau du lac Tchad.",
+      contexte: "<p>Abba pense que « le recul du lac, c'est la volonté de Dieu ou le manque de chance ; l'homme n'y est pour rien ». Son cousin croit au contraire que « seuls les hommes abîment la nature ; le climat ne change pas ». Leur professeur leur propose d'étudier les agressions contre les milieux du Cameroun et leurs causes.</p>",
+      documents: [{ t: "Le lac Tchad", html: "<p>La surface du lac Tchad est passée d'environ 25 000 km² dans les années 1960 à environ 2 500 km² aujourd'hui, à cause de sécheresses répétées, mais aussi des prélèvements d'eau pour l'irrigation.</p>" },
+        { t: "La forêt", html: "<p>Dans le Sud, des forêts sont abattues pour le bois d'exportation, de nouveaux champs et le bois de chauffe ; dans le Nord, les feux de brousse et le surpâturage dénudent les sols.</p>" }],
+      question: "Quelles sont les agressions contre les milieux du Cameroun, leurs causes et leurs conséquences ?",
+      tache: "Définis une agression, décris celles de chaque milieu, distingue causes naturelles et humaines, calcule le recul du lac Tchad et propose des solutions.",
+      hypotheses: ["Le recul du lac est une fatalité ; l'homme n'y est pour rien.", "Seuls les hommes abîment la nature ; le climat ne joue aucun rôle.", "Les milieux sont agressés à la fois par des causes naturelles (sécheresses) et surtout par des actions humaines (déforestation, feux, surpâturage, pollution), que l'on peut limiter."]
+    },
+    parties: [
+      { t: "Qu'est-ce qu'une agression contre le milieu ?", html: def("Agression contre le milieu", "Action, naturelle ou humaine, qui dégrade un milieu : elle détruit la végétation, appauvrit les sols, pollue l'air ou l'eau, ou fait disparaître des espèces.") +
+          "<ul><li><strong>Causes naturelles</strong> : sécheresses, irrégularité des pluies, vents violents, érosion par les fortes pluies.</li><li><strong>Causes humaines</strong> : coupe abusive du bois, défrichements, feux de brousse, surpâturage, braconnage, pollution par les déchets et les produits chimiques.</li><li>Les deux se combinent : une sécheresse est plus grave quand les arbres ont déjà été coupés.</li></ul>" +
+          formule("recul en % = (surface ancienne − surface actuelle) ÷ surface ancienne × 100 = (25 000 − 2 500) ÷ 25 000 × 100 = 90 %") +
+          ex("Le lac Tchad a perdu environ 90 % de sa surface en une soixantaine d'années : il ne reste qu'environ un dixième du lac des années 1960.", "Mesurer le recul du lac Tchad") +
+          attention("Une cause naturelle n'excuse pas les actions humaines : quand la pluie manque, prélever encore plus d'eau ou couper plus de bois aggrave la situation."),
+        planches: [P2("Causes naturelles et causes humaines", "Les agressions contre les milieux ont deux types de causes, souvent combinées.",
+          colonnes("Les causes des agressions", [{ t: "Causes naturelles", c: BLEU, l: ["sécheresses", "pluies irrégulières", "vents, érosion"] }, { t: "Causes humaines", c: ROUGE, l: ["coupe du bois, feux", "surpâturage, braconnage", "déchets, pollution"] }], 200, "Les causes des agressions"))],
+        fil: { html: "<p>Abba se trompe : le recul du lac n'est pas une simple fatalité. Les sécheresses jouent un rôle, mais les <strong>prélèvements d'eau</strong> et la destruction de la végétation par l'homme l'ont aggravé. Le lac a perdu environ 90 % de sa surface.</p>", verdicts: [[0, "rejetee", "L'homme y est pour beaucoup : prélèvements d'eau, déforestation, surpâturage."]] },
+        retenir: "Agression = dégradation du milieu ; causes naturelles + causes humaines ; lac Tchad : − 90 % de surface." },
+      { t: "Les agressions dans chaque milieu", html: "<table class='donnees'><thead><tr><th>Milieu</th><th>Agressions principales</th><th>Conséquences</th></tr></thead><tbody><tr><td>Équatorial (Sud, Est)</td><td>exploitation forestière abusive, défrichement agricole, braconnage</td><td>disparition des forêts et des animaux (gorilles, éléphants), érosion des sols</td></tr><tr><td>Littoral</td><td>coupe de la mangrove, déchets plastiques, pollution industrielle</td><td>moins de poissons, inondations, eaux sales</td></tr><tr><td>Soudanien et sahélien (Nord, Extrême-Nord)</td><td>feux de brousse, surpâturage, coupe du bois de chauffe</td><td>désertification, sols nus, recul du lac Tchad</td></tr><tr><td>Montagnard (Ouest)</td><td>cultures sur les pentes fortes, déboisement</td><td>glissements de terrain, érosion, sources taries</td></tr></tbody></table>" +
+          def("Désertification", "Transformation progressive de terres en zones désertiques, à cause des sécheresses et surtout des actions humaines qui détruisent la végétation (feux, surpâturage, coupe du bois).") +
+          ex("Un troupeau trop nombreux broute toute l'herbe ; le sol nu est emporté par le vent et la pluie ; plus rien ne repousse : la désertification avance.", "Le cercle de la désertification") +
+          savais("Le Cameroun a créé de nombreuses aires protégées, comme le parc national de Waza (savane du Nord), de Lobéké (forêt de l'Est) ou de la Bénoué, pour protéger les milieux et leurs animaux."),
+        planches: [{ type: "3d", titre: "Un milieu agressé", legende: "Tourne la scène : à gauche, la forêt intacte ; au centre, la forêt abattue, dont il ne reste que des souches, et un feu de brousse avec sa fumée ; à droite, un sol nu et sableux, où une mare rétrécie et un arbuste isolé montrent l'avancée de la désertification.", modele: { h: 330, rx: -20, ry: 20, echelle: 0.82, alt: "Bande verte boisée, bande brune avec des souches et un feu, bande beige sableuse avec une petite mare", objets: agression3D(), etiquettes: [{ p: [-180, 120, 40], t: "forêt intacte", cote: "g" }, { p: [20, 10, -20], t: "souches (déforestation)", cote: "g" }, { p: [46, 76, -60], t: "feu de brousse", cote: "d" }, { p: [150, 2, 30], t: "mare qui rétrécit", cote: "d" }] } }],
+        fil: { html: "<p>En comparant les milieux, Abba voit que chaque région subit ses propres agressions : la forêt est abattue au Sud, la mangrove coupée sur la côte, la savane brûlée et surpâturée au Nord.</p>", verdicts: [] },
+        retenir: "Sud : déforestation, braconnage ; côte : mangrove coupée, déchets ; Nord : feux, surpâturage, désertification ; Ouest : érosion des pentes." },
+      { t: "Lutter contre les agressions", html: "<ul><li><strong>Reboiser</strong> et protéger les arbres : opération « Sahel vert » dans l'Extrême-Nord, plantations d'arbres dans les écoles.</li><li><strong>Lutter contre les feux de brousse</strong> et organiser le pâturage.</li><li><strong>Économiser le bois de chauffe</strong> : foyers améliorés, gaz domestique.</li><li><strong>Gérer les déchets</strong> et réduire le plastique.</li><li><strong>Protéger</strong> les parcs nationaux et lutter contre le braconnage.</li></ul>" +
+          formule("bois économisé = consommation × part économisée ; ex. 10 kg/jour × 40 % = 4 kg/jour") +
+          ex("Une famille de Maroua brûle 10 kg de bois par jour. Avec un foyer amélioré qui en économise 40 %, elle n'en brûle plus que 6 kg : 4 kg × 365 = 1 460 kg de bois épargnés par an, soit environ un arbre et demi.", "L'effet d'un foyer amélioré") +
+          astuce("Pour chaque agression, cherche le geste contraire : couper → planter ; brûler → protéger ; jeter → trier."),
+        planches: [P2("Des solutions pour chaque agression", "À chaque agression correspond une solution, individuelle ou collective.",
+          colonnes("Agressions et solutions", [{ t: "Déforestation", c: VERT, l: ["→ reboiser", "→ foyers améliorés"] }, { t: "Feux, surpâturage", c: TERRE, l: ["→ pare-feux", "→ organiser l'élevage"] }, { t: "Déchets, pollution", c: BLEU, l: ["→ trier, recycler", "→ moins de plastique"] }, { t: "Braconnage", c: ROUGE, l: ["→ parcs nationaux", "→ écogardes"] }], 200, "Agressions et solutions"))],
+        fil: { html: "<p>Le cousin se trompe aussi : le climat joue un rôle, avec les sécheresses. Mais les agressions humaines sont les plus nombreuses, et on peut les <strong>limiter</strong> : reboisement, foyers améliorés, lutte contre les feux et le braconnage.</p>", verdicts: [[1, "rejetee", "Le climat compte aussi : les sécheresses aggravent la dégradation."], [2, "validee", "Causes naturelles et surtout humaines, qu'on peut limiter par des actions concrètes."]] },
+        retenir: "Solutions : reboiser, foyers améliorés, lutte contre les feux, tri des déchets, parcs nationaux ; 10 kg × 40 % = 4 kg de bois épargnés par jour." },
+      { t: "Entraînement au format de l'examen", html: evalApc({ defs: [["Désertification", "transformation progressive de terres en zones désertiques, à cause des sécheresses et surtout des actions humaines qui détruisent la végétation."], ["Surpâturage", "excès de bétail sur un pâturage, qui détruit l'herbe plus vite qu'elle ne repousse."], ["Braconnage", "chasse ou pêche illégale, sans autorisation ou d'espèces protégées."], ["Reboisement", "plantation d'arbres sur un espace déboisé."]],
+          cours: [["Cite deux agressions contre le milieu équatorial du Cameroun.", "La coupe abusive du bois (exploitation forestière) ; le braconnage ; le défrichement agricole.", "0,5 pt × 2 = 1 pt"], ["Donne deux causes naturelles de la dégradation des milieux.", "Les sécheresses ; l'irrégularité des pluies ; l'érosion par les vents ou les fortes pluies.", "0,5 pt × 2 = 1 pt"], ["Cite deux parcs nationaux du Cameroun.", "Waza, Bénoué, Lobéké, Korup, Campo-Ma'an.", "0,5 pt × 2 = 1 pt"]],
+          sf: ["La surface du lac Tchad est passée d'environ 25 000 km² à environ 2 500 km². Calcule le pourcentage de surface perdue, puis indique sur un fond de carte du Cameroun la région où se trouve le lac.", "(25 000 − 2 500) ÷ 25 000 × 100 = 90 % de surface perdue. Le lac Tchad se trouve à l'extrême nord du Cameroun, dans la région de l'Extrême-Nord, à la frontière avec le Tchad, le Nigeria et le Niger.", "2 pts + 2 pts = 4 pts"],
+          sit: "Tu es membre du club environnement de ton établissement. Chaque année, en saison sèche, les jeunes de ton village allument des feux de brousse pour chasser les rats. Le responsable du club te demande de préparer un message pour la radio communautaire.",
+          supports: [["Les effets des feux de brousse", "« Les feux répétés détruisent l'herbe et les jeunes arbres, tuent la petite faune et laissent le sol nu ; le vent et les premières pluies emportent alors la terre fertile. »"], ["Un chiffre", "Un village perd chaque année par le feu environ 300 ha de brousse sur les 1 200 ha qui l'entourent."]],
+          consignes: [["Présente le problème posé dans la situation.", "Les jeunes du village allument chaque année des feux de brousse pour chasser ; ces feux dégradent le milieu (végétation détruite, sols nus, érosion) : il faut les convaincre d'arrêter."], ["Relève deux conséquences des feux de brousse et calcule la part de brousse brûlée chaque année.", "Conséquences : destruction de l'herbe et des jeunes arbres, sols nus emportés par le vent et la pluie (désertification). Part brûlée : 300 ÷ 1 200 × 100 = 25 % de la brousse chaque année."], ["Rédige le message à lire à la radio communautaire (5 à 6 lignes).", "Chers jeunes, les feux de brousse détruisent chaque année le quart de notre brousse : l'herbe qui nourrit nos troupeaux, les jeunes arbres et les petits animaux. Le sol nu est emporté par le vent et la pluie, nos champs s'appauvrissent et la désertification avance ; le feu peut aussi brûler des cases et des greniers. Chassons autrement et protégeons notre brousse : elle nourrit nos familles."]] }), retenir: "Savoir-être : responsabilité envers la nature et respect des générations futures." }
+    ],
+    denouement: { titre: "Le lac n'a pas été « volé » par hasard", etapes: ["Une agression dégrade le milieu ; le lac a perdu 90 % de sa surface (indice 1).", "Chaque milieu a ses agressions : déforestation, feux, surpâturage, pollution (indice 2).", "Causes naturelles et humaines ; des solutions existent (indice 3)."],
+      formules: [F("Recul du lac Tchad", "(25 000 − 2 500) ÷ 25 000 × 100", "90 %"), F("Bois économisé par jour", "10 kg × 40 %", "4 kg"), F("Bois économisé par an", "4 kg × 365", "1 460 kg")],
+      reponse: "<p>Une agression contre le milieu est une action qui le dégrade. Au Cameroun, chaque milieu en subit : déforestation et braconnage dans la forêt du Sud, coupe de la mangrove et déchets sur la côte, feux de brousse, surpâturage et coupe du bois au Nord, érosion des pentes à l'Ouest. Les causes sont à la fois naturelles (sécheresses, pluies irrégulières) et surtout humaines. Le lac Tchad en est un exemple frappant : sa surface est passée d'environ 25 000 km² à 2 500 km², soit un recul de 90 %, à cause des sécheresses aggravées par les prélèvements d'eau et la destruction de la végétation. On peut lutter contre ces agressions : reboiser, utiliser des foyers améliorés (une famille économise ainsi environ 1 460 kg de bois par an), combattre les feux de brousse et le braconnage, trier les déchets et protéger les parcs nationaux.</p>",
+      transfert: "<p>Cite une agression contre le milieu que tu observes près de chez toi, sa cause et deux solutions possibles.</p>" },
+    revision: ["<strong>Agression</strong> : action qui dégrade un milieu.", "Causes naturelles (sécheresses) et humaines (coupe, feux, surpâturage, pollution).", "Sud : déforestation, braconnage ; côte : mangrove, déchets.", "Nord : feux de brousse, surpâturage, désertification.", "Lac Tchad : environ − 90 % de surface depuis les années 1960.", "Solutions : reboiser, foyers améliorés, parcs nationaux, tri des déchets."],
+    exo: "<p>Un troupeau de 200 bœufs pâture sur une parcelle qui ne peut en nourrir que 150. De combien le troupeau dépasse-t-il la capacité, en pourcentage ? <em>(50 ÷ 150 × 100 ≈ 33 % de trop.)</em></p>",
+    quiz: [q("Une agression contre le milieu…", "le dégrade", "le protège", "le reboise", "Elle détruit végétation, sols, eaux…"), q("La désertification touche surtout…", "le Nord et l'Extrême-Nord", "la forêt du Sud", "la côte", "Feux, surpâturage, sécheresses."), q("Le surpâturage, c'est…", "trop de bétail sur un pâturage", "trop de pluie", "trop d'arbres", "L'herbe ne repousse plus."), q("La mangrove est menacée surtout…", "sur la côte", "au Sahel", "en montagne", "Littoral."), q("Le lac Tchad a perdu environ…", "90 % de sa surface", "10 %", "50 %", "25 000 → 2 500 km²."), q("Une cause naturelle d'agression est…", "la sécheresse", "le braconnage", "les feux allumés par l'homme", "Le manque de pluie."), q("Un foyer amélioré permet…", "d'économiser le bois", "de brûler plus de bois", "de chasser", "Moins de déforestation."), q("Le braconnage est…", "la chasse illégale", "une culture", "une pluie", "Il menace éléphants et gorilles."), q("Waza est…", "un parc national", "une ville côtière", "un fleuve", "Dans l'Extrême-Nord."), q("10 kg × 40 % = …", "4 kg", "40 kg", "0,4 kg", "Bois économisé par jour.")],
+    apc: apc("Des élèves de l'Extrême-Nord se demandent pourquoi le lac Tchad a reculé et si l'homme en est responsable.", "Identifier les agressions contre les milieux du Cameroun, leurs causes, mesurer une dégradation et proposer des solutions.")
+  });
+  VRT_A("6e-geo-agressions-milieux", 2, "Agression ou solution ?", function (el) {
+    exercice(el, [["Brûler la savane pour chasser, c'est ___.", ["une agression", "une solution", "sans effet"], "Le feu détruit la végétation."], ["Planter des arbres autour de l'école, c'est ___.", ["une solution", "une agression", "sans effet"], "Le reboisement protège le milieu."], ["Couper la mangrove pour le bois de fumage, c'est ___.", ["une agression", "une solution", "une pluie"], "Les poissons y pondent."], ["La sécheresse est une cause ___.", ["naturelle", "humaine", "industrielle"], "Le manque de pluie."], ["(1 000 − 750) ÷ 1 000 × 100 = ___.", ["25 %", "75 %", "250 %"], "Part perdue."], ["Le braconnage menace surtout ___.", ["les animaux sauvages", "les rivières", "les villes"], "Chasse illégale."]], "Situation suivante", "Situation");
+  });
+
+  /* ═══════════════ RANG 11 : TD 1, LES AGRESSIONS DANS LA LOCALITÉ ═══════════════ */
+  function quartier3D() {
+    var o = [{ f: "boite", c: [0, -6, 0], d: [460, 6, 260], coul: "#B5834E", dessus: "#C99A63" }];
+    o.push({ f: "boite", c: [0, -2, 0], d: [460, 3, 40], coul: "#6B6B6B", dessus: "#7D7D7D", div: false });
+    o.push({ f: "boite", c: [0, -3, 30], d: [460, 4, 10], coul: "#5B7F95", dessus: "#4FA3C8", div: false });
+    [[-170, -80, "#E8DFC9"], [-80, -80, "#F2E2B8"], [20, -80, "#E0E6EE"], [-170, 90, "#F2E2B8"], [120, 90, "#E8DFC9"]].forEach(function (b) { o.push({ f: "boite", c: [b[0], 25, b[1]], d: [60, 50, 50], coul: b[2], dessus: "#9E9E9E" }); });
+    [[100, -70], [120, -90], [140, -64], [116, -50], [132, -78]].forEach(function (p, i) { o.push({ f: "sphere", c: [p[0], 8 + (i % 2) * 6, p[1]], r: 14, coul: i % 2 ? "#6D6D6D" : "#5D4037" }); });
+    [[60, 32], [-40, 31], [-120, 33]].forEach(function (p) { o.push({ f: "boite", c: [p[0], 2, p[1]], d: [12, 5, 8], coul: "#ECEFF1", div: false }); });
+    o = o.concat(arbre(-40, 100, 80), arbre(10, 110, 70));
+    return o;
+  }
+  VRT_L("6e-geo-td-agressions-localite", {
+    c: "6e", m: "geo", cle: "TD 1 : Les agressions contre les milieux bioclimatiques de la localité", titre: "TD 1 : enquêter sur les agressions contre le milieu de sa localité", duree: 40,
+    accroche: "Au CES de Nkolbisson, à Yaoundé, la classe de 6e doit présenter au maire un rapport sur les problèmes d'environnement du quartier. Par où commencer une vraie enquête ?",
+    intro: "L'enquête d'une classe de Nkolbisson te sert de fil rouge : à chaque partie, un indice t'aide à trancher entre trois manières de mener un travail dirigé de géographie.",
+    objectifs: ["observer et décrire les agressions contre le milieu de sa localité", "mener une petite enquête et traiter ses résultats en pourcentages", "représenter les résultats par un graphique", "proposer des solutions réalistes dans un court rapport"],
+    enquete: {
+      titre: "Le rapport pour le maire",
+      svg: svg(640, 220, "Rue d'un quartier de Yaoundé avec un dépôt d'ordures sauvage, un caniveau bouché et des élèves qui prennent des notes", lin("gtC", ["#DDEBF5", "#F1E7D6"], true),
+        "<rect width='640' height='220' fill='url(#gtC)'/><rect y='140' width='640' height='80' fill='#C99A63'/><rect y='160' width='640' height='18' fill='#6B6B6B'/><rect y='178' width='640' height='8' fill='#5B7F95'/>" +
+        "<rect x='40' y='86' width='110' height='54' fill='#E8DFC9'/><path d='M30 90l65 -30l65 30Z' fill='#9E9E9E'/><rect x='460' y='92' width='120' height='48' fill='#F2E2B8'/><path d='M450 96l70 -28l70 28Z' fill='#C62828'/>" +
+        [[350, 150, 16, "#5D4037"], [372, 146, 14, "#6D6D6D"], [392, 152, 12, "#5D4037"], [360, 136, 10, "#6D6D6D"]].map(function (c) { return "<circle cx='" + c[0] + "' cy='" + c[1] + "' r='" + c[2] + "' fill='" + c[3] + "'/>"; }).join("") +
+        perso(220, 94, "#5A3A1E", "#1E499B", "#2E3445") + perso(280, 98, "#6B4423", "#17784D", "#2E3445") + "<rect x='236' y='116' width='22' height='16' fill='#fff' stroke='#9AA3AF'/>" + bulle(180, 16, 300, "Comment prouver ce qu'on voit ?", "#F7C948")),
+      legende: "Dans une rue de Nkolbisson, deux élèves de 6e observent un dépôt d'ordures sauvage et un caniveau bouché.",
+      contexte: "<p>Pour le rapport, Ondoa propose d'« écrire simplement que le quartier est sale, tout le monde le sait ». Sa camarade Mbarga veut « recopier un texte trouvé sur internet sur la pollution en Afrique ». Leur professeur leur rappelle qu'un TD de géographie se fait sur le terrain : observer, enquêter, compter, représenter, proposer.</p>",
+      documents: [{ t: "Les résultats de l'enquête", html: "<p>La classe a interrogé 40 ménages du quartier sur ce qu'ils font de leurs ordures : 18 les donnent au camion de ramassage, 12 les jettent dans un dépôt sauvage ou un caniveau, 8 les brûlent, 2 les compostent.</p>" },
+        { t: "Les observations", html: "<p>Sur 500 m de rue, les élèves ont compté 3 dépôts d'ordures sauvages et 2 caniveaux bouchés ; après chaque grosse pluie, la rue est inondée.</p>" }],
+      question: "Comment mener une enquête sur les agressions contre le milieu de sa localité et en tirer des propositions ?",
+      tache: "Observe et décris les agressions du quartier, traite les résultats de l'enquête en pourcentages, construis un graphique et rédige des propositions pour le maire.",
+      hypotheses: ["Il suffit d'écrire que le quartier est sale : tout le monde le sait.", "Il suffit de recopier un texte général sur la pollution en Afrique.", "Il faut observer sur le terrain, enquêter, calculer des pourcentages, représenter les résultats et proposer des solutions adaptées au quartier."]
+    },
+    parties: [
+      { t: "Observer et décrire sur le terrain", html: "<div class='methode'><b>Préparer l'observation</b><ol><li>Délimite l'espace étudié : une rue, un quartier, les abords de l'école.</li><li>Prépare une <strong>grille d'observation</strong> : type d'agression, lieu, nombre, gravité.</li><li>Sur le terrain, <strong>note</strong>, <strong>compte</strong>, fais un croquis ou des photos.</li><li>Localise chaque agression sur un plan simple du quartier.</li></ol></div>" +
+          def("Travail dirigé (TD)", "Exercice pratique où l'élève, guidé par le professeur, collecte et analyse lui-même des informations (observation, enquête, documents) pour répondre à une question.") +
+          formule("densité des dépôts sauvages = nombre de dépôts ÷ longueur de rue = 3 ÷ 0,5 km = 6 dépôts par km") +
+          ex("Dans la grille, la classe note : dépôts d'ordures sauvages (3), caniveaux bouchés (2), arbres abattus le long de la rivière (5), fumées de déchets brûlés (observées 4 soirs sur 5).", "Une grille d'observation remplie") +
+          attention("Respecte toujours les habitants : présente-toi, explique le but scolaire de l'enquête et ne photographie personne sans son accord."),
+        planches: [{ type: "3d", titre: "Le croquis en relief du quartier", legende: "Tourne la scène : une rue goudronnée traverse le quartier, longée par un caniveau (bleu) où traînent des déchets (petits blocs blancs). À droite, un dépôt d'ordures sauvage forme un tas au bord des maisons ; à l'arrière, deux arbres. C'est ce que la classe repère et localise pendant l'observation.", modele: { h: 330, rx: -24, ry: 22, echelle: 0.82, alt: "Quartier en maquette avec une rue grise, un caniveau bleu, des maisons, un tas d'ordures et deux arbres", objets: quartier3D(), etiquettes: [{ p: [120, 22, -70], t: "dépôt d'ordures sauvage", cote: "d" }, { p: [-40, 6, 31], t: "caniveau bouché par des déchets", cote: "g" }, { p: [-170, 52, -80], t: "maisons", cote: "g" }, { p: [-40, 90, 100], t: "arbres", cote: "d" }] } }],
+        fil: { html: "<p>Ondoa se trompe : « le quartier est sale » n'est pas une preuve. Avec la grille, la classe peut <strong>compter et localiser</strong> : 3 dépôts sauvages sur 500 m, soit 6 par kilomètre, et 2 caniveaux bouchés.</p>", verdicts: [[0, "rejetee", "Une affirmation vague ne prouve rien : il faut observer, compter et localiser."]] },
+        retenir: "Observer : grille, comptage, croquis, localisation ; 3 dépôts ÷ 0,5 km = 6 dépôts par km." },
+      { t: "Traiter et représenter les résultats de l'enquête", html: "<ul><li>Une <strong>enquête</strong> consiste à interroger un échantillon d'habitants avec les mêmes questions.</li><li>On traite les réponses en <strong>pourcentages</strong> pour pouvoir les comparer.</li><li>On les représente par un <strong>diagramme en barres</strong> ou un diagramme circulaire, avec un titre et une source.</li></ul>" +
+          formule("pourcentage = effectif ÷ total × 100 ; ramassage : 18 ÷ 40 × 100 = 45 % ; dépôt sauvage ou caniveau : 12 ÷ 40 × 100 = 30 % ; brûlage : 8 ÷ 40 × 100 = 20 % ; compost : 2 ÷ 40 × 100 = 5 %") +
+          ex("Vérification : 45 + 30 + 20 + 5 = 100 %. La moitié des ménages (30 % + 20 % = 50 %) agresse le milieu en jetant ou en brûlant ses ordures.", "Lire les résultats") +
+          astuce("Vérifie toujours que la somme de tes pourcentages fait 100 % : sinon, il y a une erreur de calcul."),
+        planches: [P2("Que font les ménages de leurs ordures ?", "Résultats de l'enquête auprès de 40 ménages de Nkolbisson, traités en pourcentages.",
+          svg(640, 260, "Diagramme en barres : ramassage 45 %, dépôt sauvage ou caniveau 30 %, brûlage 20 %, compost 5 %", "", "<rect width='640' height='260' fill='#FBF8F2'/>" + txt(320, 26, "Devenir des ordures de 40 ménages (en %)", { s: 14 }) +
+            "<line x1='90' y1='220' x2='600' y2='220' stroke='" + NUIT + "' stroke-width='1.5'/>" + [0, 10, 20, 30, 40, 50].map(function (v) { var y = 220 - v * 3.2; return "<line x1='90' y1='" + y + "' x2='600' y2='" + y + "' stroke='#D9DEEA'/>" + txt(80, y + 4, v + " %", { s: 10, a: "end", w: 600, c: GRIS }); }).join("") +
+            [["ramassage", 45, VERT], ["dépôt / caniveau", 30, ROUGE], ["brûlage", 20, TERRE], ["compost", 5, BLEU]].map(function (b, i) { var x = 120 + i * 120, hh = b[1] * 3.2; return "<rect x='" + x + "' y='" + (220 - hh) + "' width='70' height='" + hh + "' fill='" + b[2] + "'/>" + txt(x + 35, 214 - hh, b[1] + " %", { s: 12, c: b[2] }) + txt(x + 35, 238, b[0], { s: 11 }); }).join("") + txt(90, 254, "Source : enquête de la classe de 6e", { s: 9, a: "start", w: 500, c: GRIS })))],
+        fil: { html: "<p>Mbarga se trompe : un texte général sur l'Afrique ne décrit pas Nkolbisson. Les chiffres de <strong>l'enquête du quartier</strong> montrent que 50 % des ménages jettent ou brûlent leurs ordures : c'est la vraie situation locale.</p>", verdicts: [[1, "rejetee", "Un texte général ne remplace pas les données recueillies dans la localité."]] },
+        retenir: "Pourcentage = effectif ÷ total × 100 ; la somme fait 100 % ; diagramme avec titre et source." },
+      { t: "Expliquer et proposer : le rapport", html: "<div class='methode'><b>Rédiger un court rapport</b><ol><li><strong>Introduction</strong> : le lieu, la date, la question étudiée.</li><li><strong>Constats</strong> : les agressions observées, avec les chiffres et le graphique.</li><li><strong>Causes et conséquences</strong> : pourquoi ? quels effets sur la santé et le milieu ?</li><li><strong>Propositions</strong> : des solutions précises, réalistes, avec qui doit agir.</li><li><strong>Conclusion</strong> : une phrase qui résume et engage.</li></ol></div>" +
+          def("Rapport", "Texte court et organisé qui présente les résultats d'une observation ou d'une enquête et propose des solutions à un responsable.") +
+          ex("Causes : bacs à ordures trop éloignés, passage irrégulier du camion. Conséquences : caniveaux bouchés, inondations, moustiques, paludisme, fumées toxiques. Propositions : deux bacs supplémentaires, une journée mensuelle de salubrité, une campagne de sensibilisation des élèves dans les familles.", "Le cœur du rapport") +
+          savais("Au Cameroun, les communes sont chargées de la salubrité ; dans plusieurs villes, des associations de quartier collectent les ordures et fabriquent du compost vendu aux maraîchers."),
+        planches: [P2("Les étapes d'un TD de géographie", "Du terrain au rapport, chaque étape prépare la suivante.",
+          frise("Les étapes du TD", [{ a: "Observer", l: ["grille"], c: BLEU }, { a: "Enquêter", l: ["40 ménages"], c: VERT }, { a: "Calculer", l: ["en %"], c: TERRE }, { a: "Représenter", l: ["graphique"], c: "#7B3F99" }, { a: "Proposer", l: ["rapport"], c: ROUGE }], 220, "Frise des cinq étapes du TD : observer, enquêter, calculer, représenter, proposer"))],
+        fil: { html: "<p>Le professeur conclut : un TD réussi suit toutes les étapes, de l'observation au rapport. La classe remet au maire un rapport chiffré, avec un graphique et trois propositions concrètes.</p>", verdicts: [[2, "validee", "Observer, enquêter, calculer, représenter et proposer : c'est la démarche du TD."]] },
+        retenir: "Rapport : introduction, constats chiffrés, causes et conséquences, propositions, conclusion." },
+      { t: "Entraînement au format de l'examen", html: evalApc({ defs: [["Travail dirigé (TD)", "exercice pratique où l'élève, guidé par le professeur, collecte et analyse lui-même des informations."], ["Enquête", "série de questions posées de la même façon à un échantillon de personnes."], ["Dépôt sauvage", "tas d'ordures abandonné hors des lieux prévus pour la collecte."], ["Salubrité", "état de propreté d'un lieu, favorable à la santé."]],
+          cours: [["Cite les cinq étapes d'un TD de géographie.", "Observer, enquêter, calculer, représenter, proposer.", "0,2 pt × 5 = 1 pt"], ["Donne deux conséquences des caniveaux bouchés par les déchets.", "Les inondations ; la prolifération des moustiques (paludisme) ; les mauvaises odeurs et les maladies.", "0,5 pt × 2 = 1 pt"], ["Cite deux éléments obligatoires d'un graphique.", "Un titre ; une source (et une légende ou des axes gradués).", "0,5 pt × 2 = 1 pt"]],
+          sf: ["Sur 50 ménages interrogés, 20 donnent leurs ordures au camion, 15 les jettent dans un caniveau, 10 les brûlent et 5 les compostent. Calcule les pourcentages et construis un diagramme en barres.", "Camion : 20 ÷ 50 × 100 = 40 % ; caniveau : 30 % ; brûlage : 20 % ; compost : 10 % (total 100 %). Diagramme : 4 barres de hauteurs 40, 30, 20 et 10 sur un axe gradué de 0 à 50 %, avec un titre et la source « enquête de la classe ».", "2 pts + 2 pts = 4 pts"],
+          sit: "Dans la cour de ton établissement, les élèves jettent leurs emballages par terre ; la cour est sale après chaque récréation. Le chef d'établissement demande à ta classe un court rapport avec des propositions.",
+          supports: [["Une observation", "Après trois récréations, la classe a compté en moyenne 120 emballages par terre, dont 90 près des vendeuses de beignets."], ["Une enquête", "Sur 30 élèves interrogés, 21 disent jeter leurs emballages par terre « parce qu'il n'y a pas de poubelle à côté »."]],
+          consignes: [["Présente le problème posé dans la situation.", "La cour de l'établissement est salie par les emballages jetés par terre à chaque récréation : il faut comprendre pourquoi et proposer des solutions."], ["Calcule deux pourcentages utiles à partir des documents et explique la cause principale.", "Part des emballages près des vendeuses : 90 ÷ 120 × 100 = 75 %. Élèves qui disent manquer de poubelles : 21 ÷ 30 × 100 = 70 %. Cause principale : il n'y a pas de poubelles près des points de vente."], ["Rédige deux propositions précises pour le chef d'établissement.", "1) Installer deux poubelles près des vendeuses de beignets, là où se trouvent 75 % des emballages. 2) Organiser un roulement des classes pour l'entretien de la cour, avec une récompense mensuelle pour la classe la plus propre, et une campagne d'affiches réalisée par les élèves."]] }), retenir: "Savoir-être : esprit d'initiative, travail en équipe et respect des personnes interrogées." }
+    ],
+    denouement: { titre: "Le rapport est remis au maire", etapes: ["Observer et compter : 6 dépôts sauvages par km (indice 1).", "Enquêter et calculer : 50 % des ménages jettent ou brûlent (indice 2).", "Expliquer et proposer dans un rapport (indice 3)."],
+      formules: [F("Densité des dépôts", "3 ÷ 0,5 km", "6 dépôts par km"), F("Ménages qui jettent", "12 ÷ 40 × 100", "30 %"), F("Ménages qui brûlent", "8 ÷ 40 × 100", "20 %"), F("Pratiques nuisibles", "30 % + 20 %", "50 % des ménages")],
+      reponse: "<p>Pour étudier les agressions contre le milieu de sa localité, on suit la démarche du travail dirigé. On observe d'abord le terrain avec une grille : à Nkolbisson, la classe a compté 3 dépôts d'ordures sauvages sur 500 m de rue, soit 6 par kilomètre, et 2 caniveaux bouchés. On mène ensuite une enquête auprès des habitants et on traite les réponses en pourcentages : sur 40 ménages, 45 % donnent leurs ordures au camion, 30 % les jettent dans un dépôt sauvage ou un caniveau, 20 % les brûlent et 5 % les compostent ; la moitié des ménages agresse donc le milieu. On représente ces résultats par un diagramme en barres avec un titre et une source. Enfin, on rédige un rapport qui expose les constats, les causes (bacs trop éloignés, ramassage irrégulier), les conséquences (inondations, paludisme, fumées) et des propositions concrètes : bacs supplémentaires, journée de salubrité mensuelle, sensibilisation des familles.</p>",
+      transfert: "<p>Mène la même enquête auprès de 10 familles de ton entourage : calcule les pourcentages et compare-les avec ceux de Nkolbisson.</p>" },
+    revision: ["<strong>TD</strong> : l'élève collecte et analyse lui-même des informations.", "Observer : grille, comptage, croquis, localisation.", "Enquêter : mêmes questions à un échantillon d'habitants.", "Pourcentage = effectif ÷ total × 100 ; somme = 100 %.", "Représenter : diagramme avec titre et source.", "Rapport : constats, causes, conséquences, propositions."],
+    exo: "<p>Sur 60 ménages, 21 brûlent leurs ordures. Quel pourcentage cela représente-t-il ? <em>(21 ÷ 60 × 100 = 35 %.)</em></p>",
+    quiz: [q("Un TD de géographie commence par…", "l'observation du terrain", "la conclusion", "le graphique", "Collecter les informations."), q("Une grille d'observation sert à…", "noter et compter de façon organisée", "dessiner une carte du monde", "faire un calcul d'heure", "Type, lieu, nombre, gravité."), q("18 ménages sur 40 représentent…", "45 %", "18 %", "40 %", "18 ÷ 40 × 100."), q("La somme des pourcentages d'une enquête fait…", "100 %", "50 %", "40 %", "Sinon, il y a une erreur."), q("3 dépôts sur 0,5 km font…", "6 dépôts par km", "1,5 dépôt par km", "3 dépôts par km", "3 ÷ 0,5."), q("Un graphique doit avoir…", "un titre et une source", "seulement des couleurs", "aucun texte", "Pour être lu et vérifié."), q("Les caniveaux bouchés provoquent…", "des inondations", "la sécheresse", "des séismes", "L'eau ne s'écoule plus."), q("Un rapport se termine par…", "des propositions et une conclusion", "une liste de prénoms", "un QCM", "Il s'adresse à un responsable."), q("Avant d'interroger un habitant, il faut…", "se présenter et expliquer le but", "le photographier", "lui demander de l'argent", "Respect des personnes."), q("La salubrité d'une ville relève surtout…", "de la commune", "de l'école seule", "des touristes", "Avec l'aide des habitants.")],
+    apc: apc("Une classe doit présenter au maire un rapport sur les problèmes d'environnement de son quartier.", "Observer, enquêter, calculer des pourcentages, représenter les résultats et proposer des solutions dans un rapport.")
+  });
+  VRT_A("6e-geo-td-agressions-localite", 2, "Traite les résultats d'une enquête", function (el) {
+    exercice(el, [["12 ménages sur 40 = ___.", ["30 %", "12 %", "40 %"], "12 ÷ 40 × 100."], ["5 sur 20 = ___.", ["25 %", "5 %", "20 %"], "5 ÷ 20 × 100."], ["45 % + 30 % + 20 % + ___ = 100 %.", ["5 %", "15 %", "10 %"], "Le reste : 100 − 95."], ["4 dépôts sur 2 km = ___.", ["2 par km", "8 par km", "4 par km"], "4 ÷ 2."], ["La première étape d'un TD est d'___.", ["observer", "conclure", "proposer"], "Collecter les informations."], ["Dans un rapport, les solutions viennent ___.", ["après les constats", "avant l'observation", "au début du titre"], "Constats → causes → propositions."]], "Calcul suivant", "Calcul");
+  });
+
+  /* ═══════════════ RANG 12 : TP 5, LA GESTION DES DÉCHETS ═══════════════ */
+  function tri3D() {
+    var o = [{ f: "boite", c: [0, -6, 0], d: [460, 6, 220], coul: "#9E9E9E", dessus: "#BDBDBD" }];
+    [[-150, VERT, "#145A3A"], [-60, BLEU, "#12306B"], [30, "#F7C948", "#B8860B"]].forEach(function (b) { o.push({ f: "boite", c: [b[0], 35, -30], d: [60, 70, 60], coul: b[1], dessus: b[2] }); });
+    [[140, 0, -10, 40], [150, 18, 0, 30], [130, 30, -6, 22], [146, 42, -2, 14]].forEach(function (p, i) { o.push({ f: "sphere", c: [p[0], p[1], p[2]], r: p[3], coul: i % 2 ? "#6D4C2F" : "#5D4037" }); });
+    o.push({ f: "sphere", c: [128, 48, -20], r: 6, coul: "#8BC34A" });
+    o.push({ f: "sphere", c: [154, 56, 6], r: 5, coul: "#FF9800" });
+    return o;
+  }
+  VRT_L("6e-geo-tp-gestion-dechets", {
+    c: "6e", m: "geo", cle: "TP 5 : La gestion des déchets", titre: "TP 5 : la gestion des déchets, trier, composter, réduire", duree: 40,
+    accroche: "À Ngaoundéré, la famille de Hadja jette chaque jour un grand seau d'ordures. Sa mère dit qu'« il n'y a rien à faire, les ordures sont les ordures ». Hadja veut lui prouver que deux tiers de ce seau peuvent devenir de l'engrais pour le jardin.",
+    intro: "Le seau d'ordures d'une famille de Ngaoundéré te sert de fil rouge : à chaque partie, un indice t'aide à trancher entre trois manières de traiter les déchets.",
+    objectifs: ["définir un déchet et classer les déchets ménagers", "calculer la composition des déchets d'une famille", "expliquer le tri, le compostage et le recyclage", "proposer un plan de gestion des déchets à la maison et à l'école"],
+    enquete: {
+      titre: "Le seau de la famille de Hadja",
+      svg: svg(640, 220, "Cour d'une maison de Ngaoundéré avec un seau d'ordures, trois bacs de couleur et un petit jardin", lin("gdC", ["#E8F1E2", "#F3E9D6"], true),
+        "<rect width='640' height='220' fill='url(#gdC)'/><rect y='150' width='640' height='70' fill='#C99A63'/><rect x='30' y='80' width='160' height='70' fill='#E8DFC9'/><path d='M20 84l90 -36l90 36Z' fill='#6B4423'/>" +
+        "<path d='M240 122 h50 l-6 40 h-38Z' fill='#9AA3AF'/><circle cx='256' cy='118' r='8' fill='#8BC34A'/><circle cx='272' cy='116' r='7' fill='#FF9800'/><rect x='262' y='108' width='10' height='8' fill='#fff'/>" +
+        "<rect x='420' y='120' width='40' height='44' fill='" + VERT + "'/><rect x='470' y='120' width='40' height='44' fill='" + BLEU + "'/><rect x='520' y='120' width='40' height='44' fill='#F7C948'/>" +
+        [580, 600, 620].map(function (x) { return "<path d='M" + x + " 160 q4 -18 0 -26 q-4 8 0 26Z' fill='#5A9A3A'/>"; }).join("") +
+        perso(330, 98, "#5A3A1E", "#7B3F99", "#2E3445") + bulle(200, 16, 330, "Deux tiers peuvent devenir de l'engrais !", "#F7C948")),
+      legende: "Dans la cour de sa maison à Ngaoundéré, Hadja compare le seau d'ordures de la famille et trois bacs de tri.",
+      contexte: "<p>La mère de Hadja pense que « les ordures sont les ordures : on les jette ou on les brûle, il n'y a rien d'autre à faire ». Son frère croit que « brûler les ordures est la meilleure solution : elles disparaissent ». Hadja, en 6e, propose de peser et de trier les déchets pendant une semaine avant de décider.</p>",
+      documents: [{ t: "La pesée de la semaine", html: "<p>La famille produit en moyenne 3 kg de déchets par jour : 2 kg de restes de cuisine et d'épluchures, 0,3 kg de papiers et cartons, 0,4 kg de plastiques, 0,3 kg de verre, de métal et d'autres déchets.</p>" },
+        { t: "Le compost", html: "<p>Les restes organiques mis en tas et retournés régulièrement se transforment en deux à trois mois en compost, un engrais naturel ; ils perdent environ la moitié de leur poids.</p>" }],
+      question: "Comment réduire et mieux gérer les déchets d'une famille ?",
+      tache: "Classe les déchets de la famille, calcule leur composition en pourcentages, explique le tri, le compost et les dangers du brûlage, puis propose un plan de gestion.",
+      hypotheses: ["Il n'y a rien à faire : on jette les ordures, c'est tout.", "Brûler les ordures est la meilleure solution, car elles disparaissent.", "En triant, on peut composter les déchets organiques (deux tiers du seau), recycler une partie du reste et réduire beaucoup ce qui part à la décharge."]
+    },
+    parties: [
+      { t: "Classer les déchets et calculer leur composition", html: def("Déchet", "Tout objet ou reste dont on veut se débarrasser après usage. Un déchet biodégradable (épluchures, papier) se décompose naturellement ; un déchet non biodégradable (plastique, verre, métal) reste des dizaines, voire des centaines d'années dans la nature.") +
+          "<ul><li><strong>Déchets organiques</strong> : restes de repas, épluchures, feuilles.</li><li><strong>Papiers et cartons</strong>.</li><li><strong>Plastiques</strong> : sachets, bouteilles, emballages.</li><li><strong>Verre, métal</strong> et <strong>déchets dangereux</strong> (piles, produits chimiques, médicaments).</li></ul>" +
+          formule("part organique = 2 ÷ 3 × 100 ≈ 67 % ; plastiques = 0,4 ÷ 3 × 100 ≈ 13 % ; papiers = 0,3 ÷ 3 × 100 = 10 % ; verre, métal, autres = 10 %") +
+          ex("Les deux tiers (environ 67 %) du seau de la famille sont des déchets organiques : ils peuvent être compostés au lieu d'être jetés.", "La composition du seau") +
+          savais("Un sachet plastique met plusieurs centaines d'années à se dégrader ; c'est pourquoi le Cameroun a interdit en 2014 les emballages plastiques non biodégradables de faible épaisseur."),
+        planches: [P2("La composition du seau d'ordures", "Plus des deux tiers des déchets de la famille sont organiques et peuvent être compostés.",
+          colonnes("Composition des 3 kg de déchets quotidiens", [{ t: "Organiques", c: VERT, l: ["2 kg", "≈ 67 %", "→ compost"] }, { t: "Plastiques", c: "#B8860B", l: ["0,4 kg", "≈ 13 %", "→ réduire, recycler"] }, { t: "Papiers, cartons", c: BLEU, l: ["0,3 kg", "10 %", "→ recycler"] }, { t: "Verre, métal, autres", c: GRIS, l: ["0,3 kg", "10 %", "→ réutiliser, collecter"] }], 210, "Composition des déchets quotidiens de la famille"))],
+        fil: { html: "<p>La mère de Hadja se trompe : les ordures ne se valent pas toutes. La pesée montre que <strong>67 %</strong> du seau est organique et peut devenir du compost ; une autre partie peut être recyclée.</p>", verdicts: [[0, "rejetee", "Trier permet de composter 67 % du seau et de recycler une partie du reste."]] },
+        retenir: "Déchets : organiques, papiers, plastiques, verre, métal, dangereux ; part organique = 2 ÷ 3 ≈ 67 %." },
+      { t: "Trier, composter, recycler : la chaîne de gestion", html: "<div class='methode'><b>Organiser le tri à la maison</b><ol><li>Prévois trois contenants : <strong>vert</strong> pour l'organique, <strong>bleu</strong> pour papiers et cartons, <strong>jaune</strong> pour plastiques et métaux.</li><li>Mets les restes organiques dans un <strong>tas de compost</strong> au fond de la cour ; retourne-le chaque semaine et garde-le humide.</li><li>Réutilise les bouteilles et les sacs ; confie papiers, plastiques et métaux aux récupérateurs ou aux points de collecte.</li><li>Garde à part les piles et les médicaments périmés : ils sont dangereux.</li></ol></div>" +
+          def("Compostage", "Transformation naturelle des déchets organiques en compost, un engrais riche, grâce à l'action des micro-organismes et des vers de terre.") +
+          formule("organique par an = 2 kg × 365 = 730 kg ; compost obtenu ≈ 730 ÷ 2 ≈ 365 kg") +
+          ex("Avec 365 kg de compost par an, Hadja peut fertiliser le petit jardin de légumes de la famille sans acheter d'engrais chimique.", "Du seau au jardin") +
+          astuce("Couleurs du tri : vert comme les feuilles (organique), bleu comme le papier d'écolier, jaune pour les emballages."),
+        planches: [{ type: "3d", titre: "Les bacs de tri et le compost", legende: "Tourne la scène : trois bacs de couleur reçoivent les déchets triés (vert : organiques ; bleu : papiers et cartons ; jaune : plastiques et métaux). À droite, le tas de compost, où les épluchures se transforment en engrais en quelques mois.", modele: { h: 320, rx: -18, ry: 22, echelle: 0.9, alt: "Trois bacs verts, bleus et jaunes sur un sol gris, et un tas brun de compost avec des épluchures", objets: tri3D(), etiquettes: [{ p: [-150, 72, -30], t: "bac vert : organique", cote: "g" }, { p: [-60, 72, -30], t: "bac bleu : papiers", cote: "g" }, { p: [30, 72, -30], t: "bac jaune : plastiques, métaux", cote: "d" }, { p: [146, 56, -2], t: "tas de compost", cote: "d" }] } }],
+        fil: { html: "<p>Avec le tri, la famille ne jette plus tout ensemble : l'organique va au <strong>compost</strong> (365 kg d'engrais par an), les papiers et les plastiques vont au recyclage.</p>", verdicts: [] },
+        retenir: "Tri en trois bacs ; compost : 730 kg d'organique par an → environ 365 kg d'engrais ; piles et médicaments à part." },
+      { t: "Ne pas brûler : réduire ce qui reste", html: "<ul><li><strong>Brûler</strong> les ordures ne les fait pas disparaître : elles se transforment en <strong>fumées toxiques</strong> (surtout les plastiques), dangereuses pour les poumons, et en cendres polluantes.</li><li>Les dépôts sauvages attirent les rats, les mouches et les moustiques : paludisme, choléra, typhoïde.</li><li>La meilleure solution reste de <strong>réduire</strong> les déchets à la source : acheter en vrac, refuser les sachets inutiles, réparer.</li></ul>" +
+          formule("reste à la décharge = 3 kg − 2 kg (compost) − 0,3 kg (papiers recyclés) = 0,7 kg par jour ; baisse = (3 − 0,7) ÷ 3 × 100 ≈ 77 %") +
+          ex("Grâce au tri et au compost, la famille de Hadja ne jette plus que 0,7 kg par jour au lieu de 3 kg : ses ordures à la décharge baissent d'environ 77 %.", "Le résultat du plan de Hadja") +
+          attention("Ne brûle jamais de plastique, de pneus ou de piles : leurs fumées contiennent des substances qui provoquent des maladies respiratoires et des cancers."),
+        planches: [P2("De 3 kg à 0,7 kg par jour", "En triant, en compostant et en recyclant, la famille réduit d'environ 77 % les déchets envoyés à la décharge.",
+          colonnes("Avant et après le plan de Hadja", [{ t: "Avant", c: ROUGE, l: ["3 kg par jour", "tout jeté ou brûlé", "fumées, rats"] }, { t: "Après", c: VERT, l: ["0,7 kg à la décharge", "2 kg compostés", "0,3 kg recyclés"] }, { t: "Bilan", c: BLEU, l: ["≈ − 77 %", "365 kg d'engrais", "par an"] }], 200, "Avant et après le plan de gestion des déchets"))],
+        fil: { html: "<p>Le frère de Hadja se trompe : brûler les ordures les transforme en <strong>fumées toxiques</strong>. Hadja conclut : trier, composter, recycler et réduire fait baisser de 77 % les déchets jetés, sans rien brûler.</p>", verdicts: [[1, "rejetee", "Brûler crée des fumées toxiques ; les déchets ne disparaissent pas."], [2, "validee", "Trier, composter, recycler : 3 kg → 0,7 kg par jour, soit − 77 %."]] },
+        retenir: "Ne pas brûler (fumées toxiques) ; réduire à la source ; 3 kg → 0,7 kg par jour = − 77 %." },
+      { t: "Entraînement au format de l'examen", html: evalApc({ defs: [["Déchet", "objet ou reste dont on se débarrasse après usage."], ["Biodégradable", "qui se décompose naturellement grâce aux micro-organismes."], ["Compost", "engrais naturel obtenu par la décomposition des déchets organiques."], ["Recyclage", "transformation d'un déchet en matière première pour fabriquer un nouvel objet."]],
+          cours: [["Cite deux déchets non biodégradables.", "Le sachet ou la bouteille en plastique ; la canette en métal ; le verre.", "0,5 pt × 2 = 1 pt"], ["Donne deux dangers du brûlage des ordures.", "Les fumées toxiques (maladies respiratoires) ; les cendres polluantes ; les risques d'incendie.", "0,5 pt × 2 = 1 pt"], ["Associe chaque bac à ses déchets : vert, bleu, jaune.", "Vert : déchets organiques ; bleu : papiers et cartons ; jaune : plastiques et métaux.", "1 pt"]],
+          sf: ["Une famille produit 3 kg de déchets par jour, dont 2 kg organiques et 0,3 kg de papiers. Calcule la part organique en pourcentage, puis la masse jetée chaque jour si elle composte l'organique et recycle les papiers.", "Part organique : 2 ÷ 3 × 100 ≈ 67 %. Masse jetée : 3 − 2 − 0,3 = 0,7 kg par jour, soit une baisse d'environ 77 %.", "2 pts + 2 pts = 4 pts"],
+          sit: "Le chef de ton établissement veut installer un coin compost et des bacs de tri, mais certains enseignants pensent que « cela ne sert à rien ». Il te demande de l'aider à les convaincre.",
+          supports: [["Les déchets de l'école", "L'établissement compte 600 élèves, qui produisent en moyenne 0,1 kg de déchets chacun par jour, dont 60 % de déchets organiques."], ["Le compost", "« En deux à trois mois, les restes organiques mis en tas et retournés deviennent un engrais naturel ; ils perdent environ la moitié de leur poids. »"]],
+          consignes: [["Présente le problème posé dans la situation.", "L'école produit beaucoup de déchets non triés ; le chef d'établissement veut installer un coin compost et des bacs de tri, mais doit convaincre des enseignants sceptiques."], ["Calcule la masse de déchets de l'école, la masse compostable par jour et le compost obtenu en une semaine de 5 jours.", "600 × 0,1 = 60 kg par jour ; 60 × 60 % = 36 kg compostables par jour ; 36 × 5 = 180 kg par semaine, soit environ 180 ÷ 2 = 90 kg de compost par semaine."], ["Rédige un court argumentaire (4 à 5 lignes) pour convaincre les enseignants.", "Chers collègues, notre école produit 60 kg de déchets par jour, dont 36 kg de restes organiques que nous jetons ou brûlons. En les compostant, nous obtiendrions environ 90 kg d'engrais par semaine pour le jardin scolaire, sans fumées toxiques ni dépôts sales. Les bacs de tri éduquent aussi les élèves aux bons gestes, qu'ils rapporteront dans leurs familles."]] }), retenir: "Savoir-être : sens des responsabilités et esprit d'économie." }
+    ],
+    denouement: { titre: "Le seau de Hadja a fondu", etapes: ["Trier : 67 % du seau est organique (indice 1).", "Composter : 730 kg par an → 365 kg d'engrais (indice 2).", "Ne pas brûler, réduire : 3 kg → 0,7 kg par jour, − 77 % (indice 3)."],
+      formules: [F("Part organique", "2 ÷ 3 × 100", "≈ 67 %"), F("Organique par an", "2 kg × 365", "730 kg"), F("Compost obtenu", "730 ÷ 2", "≈ 365 kg"), F("Baisse des déchets jetés", "(3 − 0,7) ÷ 3 × 100", "≈ 77 %")],
+      reponse: "<p>Un déchet est un objet ou un reste dont on se débarrasse ; certains sont biodégradables (restes de cuisine, papier), d'autres non (plastique, verre, métal), et d'autres dangereux (piles, médicaments). La pesée de la famille de Hadja montre que sur 3 kg de déchets par jour, 2 kg, soit environ 67 %, sont organiques. En triant ses déchets dans trois bacs, la famille peut composter ces restes : 2 × 365 = 730 kg par an, qui donnent environ 365 kg de compost pour le jardin, et confier papiers et plastiques au recyclage. Brûler les ordures n'est pas une solution, car les fumées, surtout celles des plastiques, sont toxiques. Avec le tri, le compost et le recyclage, la famille ne jette plus que 0,7 kg par jour : ses déchets à la décharge baissent d'environ 77 %.</p>",
+      transfert: "<p>Pèse ou estime pendant trois jours les déchets de ta famille, classe-les en quatre catégories, calcule leur part en pourcentages et propose un plan de tri.</p>" },
+    revision: ["<strong>Déchet</strong> : ce dont on se débarrasse après usage.", "Biodégradables (organique, papier) et non biodégradables (plastique, verre, métal).", "Tri en trois bacs : vert (organique), bleu (papier), jaune (plastique, métal).", "Compost : engrais naturel à partir des restes organiques.", "Ne pas brûler : fumées toxiques ; dépôts sauvages : maladies.", "Famille de Hadja : 67 % d'organique ; 3 kg → 0,7 kg par jour (− 77 %)."],
+    exo: "<p>Un quartier produit 5 000 kg de déchets par jour, dont 65 % d'organique. Combien de kilogrammes pourrait-il composter chaque jour ? <em>(5 000 × 0,65 = 3 250 kg.)</em></p>",
+    quiz: [q("Un déchet biodégradable est…", "une épluchure de banane", "une bouteille en plastique", "une canette", "Il se décompose naturellement."), q("Le compost est…", "un engrais naturel", "un plastique", "un produit toxique", "Fait de restes organiques."), q("2 kg sur 3 kg représentent environ…", "67 %", "23 %", "50 %", "2 ÷ 3 × 100."), q("Le bac vert reçoit…", "les déchets organiques", "les piles", "le verre", "Comme les feuilles."), q("Brûler le plastique produit…", "des fumées toxiques", "de l'engrais", "de l'eau propre", "Danger pour les poumons."), q("Les piles usagées sont…", "des déchets dangereux", "du compost", "des déchets organiques", "À collecter à part."), q("2 kg × 365 = …", "730 kg", "365 kg", "73 kg", "Organique par an."), q("Réduire les déchets, c'est…", "en produire moins à la source", "les brûler", "les cacher", "Ex. refuser les sachets inutiles."), q("Les dépôts sauvages attirent…", "rats, mouches et moustiques", "des touristes", "des poissons", "Risques de maladies."), q("De 3 kg à 0,7 kg, la baisse est d'environ…", "77 %", "23 %", "30 %", "(3 − 0,7) ÷ 3 × 100.")],
+    apc: apc("Une famille jette ou brûle tous ses déchets sans les trier.", "Classer les déchets, calculer leur composition, expliquer le tri et le compostage et proposer un plan de gestion chiffré.")
+  });
+  VRT_A("6e-geo-tp-gestion-dechets", 2, "Dans quel bac ?", function (el) {
+    exercice(el, [["Des épluchures de plantain vont dans le bac ___.", ["vert", "bleu", "jaune"], "Organique : compost."], ["Un vieux cahier va dans le bac ___.", ["bleu", "vert", "jaune"], "Papier et carton."], ["Une bouteille d'eau en plastique va dans le bac ___.", ["jaune", "vert", "bleu"], "Plastiques et métaux."], ["Une pile usagée va ___.", ["dans une collecte spéciale", "dans le compost", "dans le feu"], "Déchet dangereux."], ["1,5 kg sur 2 kg = ___.", ["75 %", "15 %", "50 %"], "1,5 ÷ 2 × 100."], ["4 kg × 365 ÷ 2 = ___ de compost.", ["730 kg", "1 460 kg", "365 kg"], "Le compost perd la moitié du poids."]], "Déchet suivant", "Déchet");
+  });
+})();
+
 /* ENRICHISSEMENT des leçons de sciences (18/11/2026), consignes de Jacques :
    « Résoudre la situation-problème de départ en donnant des formules avec les étapes de la leçon ; illustrer par des
      exemples ; formules, détails précis, astuces pour mieux retenir ; planches 2D et 3D. »
