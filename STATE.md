@@ -9,6 +9,60 @@ Demandes de Jacques : « cette leçon n'est pas enrichie, identifie et corrige t
 - **FTP** : `livraison-payant-tle-c-svt-lot1.zip` (racine du dépôt, non versionné) — 4 JSON (r04 à r07) ; à déposer avant la fusion.
 - **Banc** : le routeur php passé à `php -S` disparaît quand le serveur de prévisualisation s'arrête : en garder un modèle et le recopier avant chaque démarrage.
 
+## Apprendre : géographie de 6e, lot 6 gratuit (03/12/2026, branche geo-6e-lot6)
+
+Fichier `apprendre/_src/49-geo-6e-6.js`, 3 leçons GRATUITES avec évaluation APC : rang 16 `6e-geo-dossier-perturbations-cameroun` (clé = intitulé officiel avec la coquille « pertubations », pour le rattachement), rang 17 `6e-geo-tp-mecanismes-pluie` (cycle de l'eau, 3 types de pluie, pluviomètre corrigé × (d bouteille ÷ d entonnoir)²), rang 18 `6e-geo-changements-climatiques` (+ 1,1 °C, CO₂ 280 → 420 ppm = + 50 %, adaptation / atténuation). Suite : rangs 19 à 22 (structure interne du globe, plaques, instabilité de l'écorce, dossier séismes et volcans).
+
+## Apprendre : anglais 1re, lot 17 à verrou (02/12/2026, branche apprendre-anglais-1re-lot17)
+
+Fin des compétences d'anglais de 1re (suite des lots 13 à 16). 2 leçons NOUVELLES à verrou, chacune en 1re A, C et D (6 JSON) : rang 61 `writing-machines-gadgets` (atelier de Kribi, 42/50 pannes évitables = 84 %, stabilisateur 15 000 F contre congélateur 180 000 F), rang 63 `writing-argumentative-essay-review` (Bertoua, essai blanc 4/10 sur le sujet du Probatoire 2025 « online shopping », barème officiel pertinence 3 / cohérence 3 / correction 3 / originalité 1, 200–250 mots). Gabarit complet (définition, 3 parties, APC + labo, 10 QCM, fil d'indices, 2 planches 2D + 1 planche 3D).
+
+- Contenus et évaluations tirés des annales du Probatoire 2024-2025 du site (sujet et barème de la section D, items de la section A).
+- **Sources et JSON HORS DÉPÔT** (artifact privé + zip). Aperçus seuls (bloc « AJOUT lot 17 anglais 1re (abonnés) »).
+- Anglais 1re : toutes les leçons de compétences sont couvertes ; restent hors lot les révisions (62, 64), les leçons de vocabulaire et les doublons de grammaire de 3e (tags, phrasal verbs). Suite : anglais Tle.
+## Apprendre : géographie de 6e, lot 5 gratuit (02/12/2026, branche geo-6e-lot5)
+
+Fichier `apprendre/_src/48-geo-6e-5.js` (en-tête = celui de 43 jusqu'au rang 1, `evalApc` inclus), 3 leçons GRATUITES : rang 13 `6e-geo-atmosphere` (vol Douala-Paris, 30 − 6 × 11 = − 36 °C, couches, ozone, effet de serre), rang 14 `6e-geo-circulation-atmospherique` (Maroua, HP → BP, harmattan / mousson, FIT, alizés), rang 15 `6e-geo-perturbations-atmospheriques` (orage à Douala, 6 s × 340 m ≈ 2 km, 80 mm × 2 000 m², consignes de sécurité). Évaluation au format APC. Suite : rangs 16 à 22 (dossier perturbations au Cameroun, TP mécanismes de la pluie, changements climatiques, structure du globe, plaques, instabilité, dossier séismes/volcans).
+⚠️ Pour un nouveau lot de géographie 6e : copier l'en-tête de 43 JUSQU'AU marqueur « RANG 1 » (et non « lignes 5 à 96 », qui coupent désormais `evalApc`).
+
+## Apprendre : leçons gratuites de français et de philosophie enrichies par les livrets (02/12/2026, branche livrets-enrichissement)
+
+Demande de Jacques : « puise dans mes livrets pour enrichir les situations, les évaluations, les contenus ». Nouveau fichier `apprendre/_src/47-livrets-enrichissement.js` (chargé après les autres) : il AJOUTE des parties aux 8 leçons gratuites de français et de philosophie, sans toucher à leurs sources (insertion avant « Entraînement au format de l'examen », ou à la fin).
+- 3e relative, 5e relative, 3e Ville cruelle, 2nde théâtre, 2nde énonciation : partie « Avec ton cahier » = exercices corrigés tirés de `content/corriges-cahier/` (Yabouza, Kapuscinski, Mebiam'Émane, Eza Boto, Molière, David Diop, Hugo), avec la source.
+- Tle passions : tableau des deux problèmes du livret Tle A4 (chap. 16) + entraînement « Je prépare mon sujet » (QCM du livret, introduction par la polémique Hegel/Kant). Tle liberté : entraînement de dissertation sur la méthode du livret (3e partie). 2nde philo : les 5 types d'exercices de la vérification des ressources du livret 1re A4.
+- Les leçons PAYANTES de français et de philosophie n'ont pas leur source dans le dépôt : à enrichir de la même façon dans la session qui détient les sources (ne pas dupliquer ici).
+
+## Apprendre : géographie de 6e, évaluations au format officiel APC (02/12/2026, branche geo-6e-eval-apc)
+
+Demande de Jacques. Les rangs 1 à 9 (`43-geo-6e.js`, `44-geo-6e-2.js`, `45-geo-6e-3.js`) reçoivent le helper `evalApc()` du lot 4 : l'ancien entraînement `integ()` (1 QCM + 1 exercice + 1 situation) est remplacé par le format des épreuves de géographie (partie A : 4 définitions, 3 questions de cours, 1 savoir-faire, barème ; partie B : situation-problème, 2 documents, 3 consignes à 3 pts, présentation 2 pts). Toute la géographie de 6e (rangs 1 à 12) suit désormais ce format.
+## Apprendre : anglais 1re, lot 16 à verrou (02/12/2026, branche apprendre-anglais-1re-lot16)
+
+Suite des lots 13 à 15 (#448, #450, #480). 6 leçons NOUVELLES à verrou, chacune en 1re A, C et D (18 JSON) : rang 17 `listening-requesting-services` (Garoua, guichet de la mairie, 120 × 3 min), rang 38 `writing-health-issues` (Nkongsamba, déshydratation, 900 × 1,5 L), rang 40 `speaking-work-culture` (boulangerie de Dschang, 6/300 = 2 % de retards), rang 43 `listening-civic-responsibilities` (Bafoussam, caniveaux, 2 000 kg ÷ 40), rang 51 `writing-basic-freedoms` (Ngaoundéré, art. 19 DUDH, 28/40 = 70 %), rang 53 `speaking-verbal-nonverbal-media` (Ebolowa, fausse vidéo, 18 × 300 × 5). Gabarit complet : définition en 1re partie, 3 parties, APC + labo « choix », 10 QCM, fil d'indices, 2 planches 2D + 1 planche 3D par leçon.
+
+- **Évaluations enrichies** au format des annales du Probatoire 2024-2025 et des séquentielles de 1re du site (section A grammaire / B vocabulaire avec mots entre parenthèses, réécriture « as instructed », question tag, voix passive ; items repris de l'épreuve 2025 : *hoisted*, *volunteer*, *credited*, *pin code*, *You cannot travel without a passport*).
+- **Sources et JSON HORS DÉPÔT** (artifact privé + zip remis à Jacques). Aperçus seuls dans `apprendre/apercus-1re-{a,c,d}.js` (bloc « AJOUT lot 16 anglais 1re (abonnés) »).
+- Reste en anglais 1re : rangs 61, 63 ; puis anglais Tle.
+
+## Apprendre : lot 15 d'anglais de 1re (A, C, D) à verrou — compétences (01/12/2026, branche apprendre-anglais-1re-lot15-v2)
+
+Demande de Jacques : « oui fusionne et continue les autres » (#450 fusionnée). Rangs revérifiés libres (rang + `cle`) sur master 762057a.
+
+- 6 leçons NOUVELLES à verrou, chacune posée en 1re A, 1re C et 1re D, soit 18 JSON hors dépôt :
+  - rang 4 `1re-x-anglais-listening-communal-work` (annonce d'investissement humain, les cinq W) ;
+  - rang 12 `1re-x-anglais-writing-recreational-activities` (composition sur un club, plan en quatre paragraphes) ;
+  - rang 25 `1re-x-anglais-writing-trade-interest` (composition sur un métier : la couture) ;
+  - rang 27 `1re-x-anglais-speaking-tourist-sites` (guider des visiteurs aux chutes de la Lobé) ;
+  - rang 30 `1re-x-anglais-listening-planting-trees` (étapes de plantation, discours rapporté) ;
+  - rang 46 `1re-x-anglais-reading-democracy-tolerance` (conseil des élèves, faits et opinions, compromis).
+- Contrôles : build officiel sur copie (18 à verrou), bancs verrou, gabarits et semaine verts, `build_llms.py --controle`, 15 contrôles GEO ; Chromium 390/1200 px visiteur et abonné sans erreur ; 3D contrôlées.
+- Restent en anglais de 1re : 17, 38, 40, 43, 51, 53, 61, 63 (et les répétitions du programme) ; puis l'anglais de Tle.
+
+## Apprendre : géographie de 6e, lot 4 gratuit (02/12/2026, branche geo-6e-lot4)
+
+Suite des lots 1 à 3 (#446, #453, #486). Fichier `apprendre/_src/46-geo-6e-4.js`, 3 leçons GRATUITES : rang 10 `6e-geo-agressions-milieux` (lac Tchad − 90 %, feux, surpâturage, foyers améliorés), rang 11 `6e-geo-td-agressions-localite` (enquête de 40 ménages à Nkolbisson, pourcentages, rapport au maire), rang 12 `6e-geo-tp-gestion-dechets` (tri, compost, 3 kg → 0,7 kg).
+- NOUVEAU : helper `evalApc()` dans ce fichier = entraînement au format OFFICIEL des épreuves de géographie (BEPC 2026, séquentielles de 3e du dépôt) : partie A (définitions + questions de cours avec barème, savoir-faire), partie B (situation-problème, documents supports, 3 consignes à 3 pts, présentation 2 pts). Les livrets du dépôt sont des cahiers de français/philosophie : aucune source de géographie 6e à y puiser.
+- Suite prévue : rangs 13 à 22 (atmosphère, circulation atmosphérique, perturbations, changements climatiques, structure du globe, plaques).
+
 ## Apprendre : géographie de 6e, lot 3 gratuit (01/12/2026, branche geo-6e-lot3)
 
 Suite des lots 1 et 2 (#446, #453). Fichier `apprendre/_src/45-geo-6e-3.js`, 3 leçons GRATUITES : rang 7 `6e-geo-notion-environnement` (Limbe, éléments de l'environnement, déchets 50 × 0,2 kg, 3 R), rang 8 `6e-geo-milieux-bioclimatiques` (Douala → Maroua, forêt/savane/steppe, − 0,6 °C / 100 m), rang 9 `6e-geo-tp-diagramme-ombrothermique` (Garoua, P = 2T, 6 mois secs). Suite prévue : rangs 10 à 12 (agressions contre les milieux, TD localité, TP gestion des déchets).
