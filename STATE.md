@@ -1,3 +1,11 @@
+## Apprendre : anglais Tle, lot 18 à verrou (02/12/2026, branche apprendre-anglais-tle-lot18)
+
+Début des compétences d'anglais de Tle. 6 leçons NOUVELLES à verrou, chacune en Tle A, C et D (18 JSON) : rang 12 `writing-second-language-work` (comptable de Maroua mutée à Buea, 40 clients/jour dont 80 % anglophones, plan de 114 h), rang 20 `reading-fund-raising` (forage de Babessi, 3 600 000 F, transparence des comptes), rang 25 `writing-managing-time` (Ebai à Limbe, 168 h par semaine, 15 h d'étude), rang 27 `listening-drugs-ageing` (radio de Ngaoundéré : tramadol, tabac, alcool, personnes âgées ; 140 × 60 % = 84), rang 30 `speaking-communicable-diseases` (alerte choléra à Douala, 1 200 élèves, 8 postes de lavage des mains), rang 33 `reading-climate-change` (lac Tchad, 25 000 → 2 500 km², − 90 %). Gabarit complet (définition, 3 parties, APC + labo, 10 QCM, fil d'indices, 2 planches 2D + 1 planche 3D).
+
+- Évaluations au format de l'annale du Bac 2025 du site (dialogue « with your own words », formation de mots, vocabulaire en encadré ; items repris : *multilingual*, *illiteracy*, *responsibility*, *satisfaction*, *consumption*, question tags).
+- **Sources et JSON HORS DÉPÔT** (artifact privé + zip). Aperçus seuls (bloc « AJOUT lot 18 anglais Tle (abonnés) »).
+- Restent en anglais Tle : rangs 40, 43, 46, 51, 53, 56, 59, 64 (1, 4 et 14 recoupent des leçons existantes : entretien d'embauche, passeport, meilleurs achats).
+
 ## Apprendre : géographie de 6e, lot 5 gratuit (02/12/2026, branche geo-6e-lot5)
 
 Fichier `apprendre/_src/48-geo-6e-5.js` (en-tête = celui de 43 jusqu'au rang 1, `evalApc` inclus), 3 leçons GRATUITES : rang 13 `6e-geo-atmosphere` (vol Douala-Paris, 30 − 6 × 11 = − 36 °C, couches, ozone, effet de serre), rang 14 `6e-geo-circulation-atmospherique` (Maroua, HP → BP, harmattan / mousson, FIT, alizés), rang 15 `6e-geo-perturbations-atmospheriques` (orage à Douala, 6 s × 340 m ≈ 2 km, 80 mm × 2 000 m², consignes de sécurité). Évaluation au format APC. Suite : rangs 16 à 22 (dossier perturbations au Cameroun, TP mécanismes de la pluie, changements climatiques, structure du globe, plaques, instabilité, dossier séismes/volcans).
