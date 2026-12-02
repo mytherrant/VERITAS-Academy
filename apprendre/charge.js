@@ -1,5 +1,5 @@
 /* Fichier GÉNÉRÉ par tools/build_apprendre_payant.cjs. Charge les leçons de la classe affichée. */
-(function(){var D={"1re A":"5bf5c15b","1re C":"15132d52","1re D":"8938f240","3e":"ec1ae6a0","Tle A":"3db0e3dd","Tle C":"8676fe6a","Tle D":"bc303e7f"},q=new URLSearchParams(location.search),c=q.get("c"),i=q.get("id")||"",m=/^(3e|1re-[acd]|tle-[acd])-/.exec(i);
+(function(){var D={"1re A":"1fc7e9a0","1re C":"aac8908a","1re D":"dcfa8b79","3e":"ec1ae6a0","Tle A":"3db0e3dd","Tle C":"8676fe6a","Tle D":"bc303e7f"},q=new URLSearchParams(location.search),c=q.get("c"),i=q.get("id")||"",m=/^(3e|1re-[acd]|tle-[acd])-/.exec(i);
 if(m&&!c){c=m[1].replace(/^(1re|tle)-(.)/,function(x,a,b){return (a==="tle"?"Tle":"1re")+" "+b.toUpperCase()})}
 if(!c){try{c=JSON.parse(localStorage.getItem("vrt_app_classe")||"null")}catch(e){}}
 if(!c&&!i)c="3e";
