@@ -4188,11 +4188,35 @@
       im.className = 'i3d ' + (s.getAttribute('class') || '');
       im.src = D3 + f + '.webp'; im.width = t; im.height = t; im.alt = ''; im.setAttribute('aria-hidden', 'true');
       im.decoding = 'async'; im.loading = 'eager'; im.draggable = false;
-      im.style.cssText = 'width:' + t + 'px;height:' + t + 'px;object-fit:contain;vertical-align:middle;filter:none;stroke:none';
+      im.style.cssText = 'width:' + t + 'px;height:' + t + 'px;object-fit:contain;vertical-align:middle';
       s.parentNode.replaceChild(im, s);
     });
   }
   function demarrer() { try { poser(); setTimeout(function () { poser(); }, 1500); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
   else demarrer();
+})();
+
+/* ============================================================================
+ *  AVATAR DU PROF. AMBASSA DANS LA BULLE IA  (02/12/2026)
+ *  « Change l'avatar IA » (Jacques) : la bulle flottante portait un cerveau
+ *  violet ; elle prend la photo du Prof. Ambassa, comme dans Apprendre (point
+ *  doré, liseré or). Le bouton et son comportement ne changent pas.
+ * ==========================================================================*/
+(function () {
+  'use strict';
+  function poser() {
+    var b = document.querySelector('button[aria-label="Professeur Ambassa"]');
+    if (!b || b.getAttribute('data-avatar')) return;
+    b.setAttribute('data-avatar', '1');
+    b.innerHTML = '<img src="/ambassa-avatar.png" alt="" width="56" height="56" loading="eager" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block">'
+      + '<span aria-hidden="true" style="position:absolute;right:2px;bottom:2px;width:13px;height:13px;border-radius:50%;background:#FFC93C;border:2px solid #fff"></span>';
+    b.style.background = '#fff';
+    b.style.padding = '0';
+    b.style.boxShadow = '0 10px 26px rgba(0,17,54,.22),0 0 0 2px #FFC93C';
+    b.style.position = b.style.position || 'relative';
+    b.style.overflow = 'visible';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', poser); else poser();
+  setTimeout(poser, 1200);
 })();

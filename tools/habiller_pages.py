@@ -805,6 +805,44 @@ html body .cl .go *{color:#fff!important}
 ):not([style*="text-align"]){text-align:inherit!important;hyphens:manual!important;-webkit-hyphens:manual!important}
 #VISITOR#VISITOR#VISITOR :is(p,.acc-plan-av li,.vbook-desc,.lx-catcard-desc,.lws-path-d,.vsec-tx,.acc-foot-tx,.acc-promesse-tx):not([style*="text-align"]){
   text-align:inherit!important;hyphens:manual!important;-webkit-hyphens:manual!important}
+
+/* ════════════════════════════════════════════════════════════════════════
+   ICÔNES 3D SANS FORME · EN-TÊTE DES PAGES DE COURS — 02/12/2026
+   ════════════════════════════════════════════════════════════════════════
+   « Icônes en 3D sans forme autour ; utilise la bonne en-tête de cours »
+   (Jacques). Sur les pages de cours d'Apprendre, l'illustration 3D est posée
+   à nu (ni rond, ni tuile) et l'en-tête est sobre : fond blanc, pastille de
+   couleur, titre bleu nuit aligné à gauche, chapeau gris, pas de carte.
+   Placé EN FIN de feuille : l'emporte, à importance égale, sur le dégradé
+   maillé (29/10) et sur les en-têtes #mx de tools/methodes/_methode.css.
+   background-color passe au blanc : veritas-harmonie.js le lit pour choisir
+   l'encre du titre (bleu nuit sur blanc). */
+/* #vrt-3d-sans-forme n'existe pas : dans :is(), il donne à la règle le poids d'un identifiant,
+   seul moyen de battre .orb.t-cyan .ic{…!important} des pages. */
+:is(.ic,.ico,.disc,.mx-med,.res-p,.med,.medaillon,.pastille,#vrt-3d-sans-forme):has(> img.i3d),
+span:has(> img.i3d:only-child){background:none!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important}
+:is(.ic,.ico,.disc,.mx-med,.med,.medaillon,#vrt-3d-sans-forme):has(> img.i3d)::before,
+:is(.ic,.ico,.disc,.mx-med,.med,.medaillon,#vrt-3d-sans-forme):has(> img.i3d)::after{display:none!important}
+
+/* Sans rond, l'illustration prend toute la place du médaillon (comme sur les pages de cours). */
+:is(.ic,.ico,.disc,.med,.medaillon,#vrt-3d-sans-forme):has(> img.i3d) > img.i3d{width:100%!important;height:100%!important;max-width:56px;max-height:56px}
+
+header.top,.eh,.vh-hero{background:#fff!important;background-color:#fff!important;color:#001136;text-align:left;overflow:visible}
+header.top,.vh-hero{padding:2.4rem 1rem 1.2rem!important}
+header.top::after,.vh-hero::after{display:none!important}
+header.top .badge,.eh .kicker,.vh-hero .badge{border:0!important;background:#0E7C86!important;color:#fff!important;
+  padding:.38rem .9rem!important;letter-spacing:.09em}
+header.top h1,.eh h1,.vh-hero h1{color:#001136!important;margin:.75rem 0 .55rem!important;text-align:left;font-weight:700!important}
+header.top p,.eh p.sub,.vh-hero p,.vh-hero>div:not(.badge){color:#4D5163!important;margin:.2rem 0 0!important;text-align:left!important}
+header.top p a,.vh-hero p a{color:#1E499B}
+header.top :is(p,div) :is(strong,b),.eh :is(strong,b),.vh-hero :is(strong,b){color:#001136!important}
+.eh .chip .i,.eh .chip b,.eh h1 .or{color:#A84200!important}
+html body #mx .mx-ent{background:none!important;border:0!important;border-radius:0!important;padding:4px 0 8px!important;margin:0 0 20px!important}
+html body #mx .mx-med{flex:0 0 72px!important;width:72px!important;height:72px!important}
+html body #mx .mx-med img.i3d{width:64px!important;height:64px!important}
+html body #mx .mx-bref{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 12px!important}
+html body #mx .mx-bref .mx-chapo{font-style:normal!important;color:#4D5163!important;text-align:left!important}
+html body #mx .mx-puces :is(span,a,button){background:none!important;border:0!important;padding:4px 12px 4px 0!important}
 """
 
 
@@ -834,7 +872,7 @@ def retirer_blocs(s):
     return re.sub(r'<!--vrt-habillage:([a-z]+)-->[\s\S]*?<!--/vrt-habillage:\1-->\n', '', s)
 
 
-REV_HABILLAGE = '.36'   # 02/12/2026 : icônes 3D et numérotation des pages de cours ;   # 02/12/2026 : polices des pages de cours (Roboto) ;   # 30/10/2026 (sombre par inversion, traducteur, jeton IA) — à changer quand veritas-habillage.css, veritas-harmonie.js ou vitrine.js changent
+REV_HABILLAGE = '.37'   # 02/12/2026 : icônes 3D à nu, en-tête de cours, avatar Ambassa ;   # 02/12/2026 : icônes 3D et numérotation des pages de cours ;   # 02/12/2026 : polices des pages de cours (Roboto) ;   # 30/10/2026 (sombre par inversion, traducteur, jeton IA) — à changer quand veritas-habillage.css, veritas-harmonie.js ou vitrine.js changent
 
 
 def _empreinte(chemin):
