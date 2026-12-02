@@ -1,3 +1,8 @@
+## Apprendre : géographie de 6e, lot 7 gratuit — PROGRAMME COMPLET (03/12/2026, branche geo-6e-lot7)
+
+Fichier `apprendre/_src/50-geo-6e-7.js`, 4 leçons GRATUITES avec évaluation APC : rang 19 `6e-geo-structure-interne-globe` (Bétaré-Oya, + 3 °C / 100 m), rang 20 `6e-geo-mouvements-plaques` (Wegener, 2,5 cm/an, Ligne du Cameroun), rang 21 `6e-geo-instabilite-ecorce` (mont Cameroun 1982/1999/2000, lac Nyos 1986, magnitude × 10, 6 km/s), rang 22 `6e-geo-dossier-seisme-eruption` (Buea, se baisser-s'abriter-s'agripper, 900 ÷ (3 × 1) = 300 s, kit 3 L/pers/jour).
+- La géographie de 6e est COMPLÈTE : rangs 1 à 22, fichiers 43 à 50, tous en accès libre, tous avec l'évaluation au format APC.
+
 ## Apprendre : géographie de 6e, lot 6 gratuit (03/12/2026, branche geo-6e-lot6)
 
 Fichier `apprendre/_src/49-geo-6e-6.js`, 3 leçons GRATUITES avec évaluation APC : rang 16 `6e-geo-dossier-perturbations-cameroun` (clé = intitulé officiel avec la coquille « pertubations », pour le rattachement), rang 17 `6e-geo-tp-mecanismes-pluie` (cycle de l'eau, 3 types de pluie, pluviomètre corrigé × (d bouteille ÷ d entonnoir)²), rang 18 `6e-geo-changements-climatiques` (+ 1,1 °C, CO₂ 280 → 420 ppm = + 50 %, adaptation / atténuation). Suite : rangs 19 à 22 (structure interne du globe, plaques, instabilité de l'écorce, dossier séismes et volcans).
