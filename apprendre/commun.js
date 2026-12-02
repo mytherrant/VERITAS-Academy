@@ -514,7 +514,7 @@
         var mien = b.getAttribute("data-vrt-livrets"), l = ouv.slice().sort(function (a, z) { return (z.slug === mien) - (a.slug === mien); });
         var une = l.map(function (o) {
           var v = String(o.couverture).replace(/\.jpg(\?|$)/, "_v.webp$1");
-          return '<a class="oi-couv" href="' + esc(/^(\/|https?:)/.test(o.lien || "") ? o.lien : "/livrets/" + (o.lien || o.slug + ".html")) + '" title="' + esc(o.titre || o.slug) + '"><img src="' + esc(v) + '" alt="' + esc(o.titre || "") + '" width="90" height="120" loading="lazy" decoding="async" onerror="var a=this.parentNode;a.parentNode&&a.parentNode.removeChild(a)"></a>';
+          return '<a class="oi-couv" href="' + esc(/^(\/|https?:)/.test(o.lien || "") ? o.lien : "/livrets/" + (o.lien || o.slug + ".html")) + '" title="' + esc(o.titre || o.slug) + '"><img src="' + esc(v) + '" alt="' + esc(o.titre || "") + '" width="90" height="120" loading="eager" decoding="async" onerror="var a=this.parentNode;a.parentNode&&a.parentNode.removeChild(a)"></a>';
         }).join("");
         var d = b.querySelector(".oi-defile");
         /* deux fois la même suite : la bande boucle sans à-coup (translateX -50 %) ; la copie est masquée aux lecteurs d'écran */
@@ -550,7 +550,7 @@
       FORMULES.map(function (f) { return carteFormule(f, f.g === conseil, c); }).join("") +
       '</div>' + (oc.humainActif === false ? "" : carteHumain(c, m)) + '</div>' +
       (txt(oc.note) ? '<p class="offre-n">' + gras(txt(oc.note)) + '</p>' : '<p class="offre-n">On paie la période qu\'on étudie : une séquence, un trimestre (deux séquences) ou le pack spécial examen pour réviser toute l\'année. <a href="/app.html#tarifs">Voir les six séquences et les trois trimestres</a>. Paiement Orange Money ou MTN MoMo.</p>') +
-      (cah ? lienOffre(cah.h, cah.t, cah.d, PICTO_LIVRE, "ol-cahier") : "") +
+      (oc.cahiers === false ? "" : '<div class="offre-infos offre-livrets">' + blocLivrets(c, cah) + '</div>') +
       (ens.actif === false ? "" : lienOffre(txt(ens.h) || "/app.html#tarifs", txt(ens.t) || "Enseignant ? Les formules multi-classes", txt(ens.d) || "3 classes, 6 classes ou toutes, dès 2 500 F par mois : leçons à projeter, fiches à distribuer, épreuves corrigées.", PICTO_CLE, "ol-ens")) +
       '</aside>';
   }
