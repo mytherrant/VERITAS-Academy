@@ -6,6 +6,18 @@ Module « Citizenship and human rights » d'anglais de Tle, suite du lot 18 (#50
 - **Sources et JSON HORS DÉPÔT** (artifact privé + zip). Aperçus seuls (bloc « AJOUT lot 19 anglais Tle (abonnés) »).
 - Restent en anglais Tle : rangs 53, 56, 59, 64 (module Media and communication).
 
+## Apprendre : anglais Tle, lot 18 à verrou (02/12/2026, branche apprendre-anglais-tle-lot18)
+
+Début des compétences d'anglais de Tle. 6 leçons NOUVELLES à verrou, chacune en Tle A, C et D (18 JSON) : rang 12 `writing-second-language-work` (comptable de Maroua mutée à Buea, 40 clients/jour dont 80 % anglophones, plan de 114 h), rang 20 `reading-fund-raising` (forage de Babessi, 3 600 000 F, transparence des comptes), rang 25 `writing-managing-time` (Ebai à Limbe, 168 h par semaine, 15 h d'étude), rang 27 `listening-drugs-ageing` (radio de Ngaoundéré : tramadol, tabac, alcool, personnes âgées ; 140 × 60 % = 84), rang 30 `speaking-communicable-diseases` (alerte choléra à Douala, 1 200 élèves, 8 postes de lavage des mains), rang 33 `reading-climate-change` (lac Tchad, 25 000 → 2 500 km², − 90 %). Gabarit complet (définition, 3 parties, APC + labo, 10 QCM, fil d'indices, 2 planches 2D + 1 planche 3D).
+
+- Évaluations au format de l'annale du Bac 2025 du site (dialogue « with your own words », formation de mots, vocabulaire en encadré ; items repris : *multilingual*, *illiteracy*, *responsibility*, *satisfaction*, *consumption*, question tags).
+- **Sources et JSON HORS DÉPÔT** (artifact privé + zip). Aperçus seuls (bloc « AJOUT lot 18 anglais Tle (abonnés) »).
+- Restent en anglais Tle : rangs 40, 43, 46, 51, 53, 56, 59, 64 (1, 4 et 14 recoupent des leçons existantes : entretien d'embauche, passeport, meilleurs achats).
+
+## Apprendre : géographie de 6e, lot 6 gratuit (03/12/2026, branche geo-6e-lot6)
+
+Fichier `apprendre/_src/49-geo-6e-6.js`, 3 leçons GRATUITES avec évaluation APC : rang 16 `6e-geo-dossier-perturbations-cameroun` (clé = intitulé officiel avec la coquille « pertubations », pour le rattachement), rang 17 `6e-geo-tp-mecanismes-pluie` (cycle de l'eau, 3 types de pluie, pluviomètre corrigé × (d bouteille ÷ d entonnoir)²), rang 18 `6e-geo-changements-climatiques` (+ 1,1 °C, CO₂ 280 → 420 ppm = + 50 %, adaptation / atténuation). Suite : rangs 19 à 22 (structure interne du globe, plaques, instabilité de l'écorce, dossier séismes et volcans).
+
 ## Apprendre : anglais 1re, lot 17 à verrou (02/12/2026, branche apprendre-anglais-1re-lot17)
 
 Fin des compétences d'anglais de 1re (suite des lots 13 à 16). 2 leçons NOUVELLES à verrou, chacune en 1re A, C et D (6 JSON) : rang 61 `writing-machines-gadgets` (atelier de Kribi, 42/50 pannes évitables = 84 %, stabilisateur 15 000 F contre congélateur 180 000 F), rang 63 `writing-argumentative-essay-review` (Bertoua, essai blanc 4/10 sur le sujet du Probatoire 2025 « online shopping », barème officiel pertinence 3 / cohérence 3 / correction 3 / originalité 1, 200–250 mots). Gabarit complet (définition, 3 parties, APC + labo, 10 QCM, fil d'indices, 2 planches 2D + 1 planche 3D).

@@ -273,8 +273,8 @@
 
      Les fiches MINESEC (VRT_PROG) donnent le RANG des leçons, jamais leur
      semaine. On la calcule donc, de façon déterministe :
-       · les semaines de cours sont celles des séquences 1 à 5 (la 6ᵉ porte les
-         compositions de fin d'année), vacances de Noël et de Pâques retirées ;
+       · les semaines de cours sont celles des six séquences, vacances de Noël et
+         de Pâques retirées ;
        · la dernière semaine de chaque séquence est la semaine d'évaluation ;
        · il reste 25 semaines de cours (5 par séquence) : les leçons de chaque
          progression y sont réparties dans l'ordre, à parts égales.
@@ -290,7 +290,6 @@
     var L = [];
     TRIMESTRES.forEach(function (T) {
       T.seq.forEach(function (s) {
-        if (s[0] > 5) return;
         var fin = d(s[2], "23:59").getTime(), propres = [];
         for (var t = d(s[1]).getTime(); t <= fin; t += 7 * JOUR) {
           var de = new Date(t), v = VACANCES.filter(function (x) { return de >= x[1] && de < x[2]; })[0];
@@ -336,18 +335,61 @@
 
   /* Plan d'une matière : un tableau de NB_COURS semaines, chacune portant ses leçons. */
   var PLANS = {};
+  /* 02/12/2026 — « vérifie que les séquences sont bien coupées selon la
+     progression nationale ainsi que les packs » (Jacques). Les leçons étaient
+     réparties à parts égales sur les séquences 1 à 5 ; les packs, eux, coupent
+     chaque TRIMESTRE de la progression en deux moitiés (séquences 2T-1 et 2T),
+     et le français suit l'Atelier. En 3e maths : 9/9/12/12/7/7 leçons côté packs
+     contre ~11 par séquence ici — l'élève du pack « Séquence 3 » voyait des
+     leçons d'une autre séquence. Une seule règle désormais, À GARDER ÉGALE à
+     tools/lecons_sequences.cjs (le banc banc_apprendre_semaine compare les deux). */
+  var TRIM = { "premier trimestre": 1, "deuxieme trimestre": 2, "troisieme trimestre": 3 };
+  function sansAcc(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[\u2019']/g, "'").replace(/\s+/g, " ").trim(); }
+  var SEQS = {};
+  function sequencesDe(c, intitule) {
+    var cle = c + "|" + intitule;
+    if (SEQS[cle]) return SEQS[cle];
+    var chaps = ((W.VRT_PROG || {})[c] || {})[intitule] || [], parT = { 1: [], 2: [], 3: [] }, t = 0, seq = {};
+    chaps.forEach(function (ch) {
+      var lu = TRIM[sansAcc(ch[2])];
+      if (lu) t = lu;
+      if (!t) return;
+      (ch[1] || []).forEach(function (l) { parT[t].push(l[0]); });
+    });
+    [1, 2, 3].forEach(function (T) {
+      var r = parT[T], mo = Math.ceil(r.length / 2);
+      r.forEach(function (x, i) { seq[x] = i < mo ? 2 * T - 1 : 2 * T; });
+    });
+    var at = (W.VRT_ATELIER || {})[c];
+    if (!Object.keys(seq).length && intitule === "Français" && at && at.seq) {
+      chaps.forEach(function (ch, i) { var s = at.seq[i]; if (s) (ch[1] || []).forEach(function (l) { seq[l[0]] = s; }); });
+    }
+    return (SEQS[cle] = seq);
+  }
+  /* Semaines de cours de chaque séquence (rangs k). */
+  var SEQK = { 0: [] };
+  SEMAINES.forEach(function (w) { if (w.type === "cours") { (SEQK[w.seq] = SEQK[w.seq] || []).push(w.k); SEQK[0].push(w.k); } });
+
   function plan(c, m) {
     var cle = c + "|" + m;
     if (PLANS[cle]) return PLANS[cle];
     var M = A && A.PAR_ID[m], P = (W.VRT_PROG || {})[c] || {}, sem = [];
     for (var i = 0; i < NB_COURS; i++) sem.push([]);
     if (M) M.minesec.forEach(function (s) {
-      var lst = [];
-      (P[s] || []).forEach(function (ch) { ch[1].forEach(function (l) { var t = A.titreL(l[1]); if (t) lst.push({ n: l[0], t: t, o: l[1], chap: ch[0] }); }); });
-      lst.forEach(function (L, j) {
-        L.k = Math.min(NB_COURS - 1, Math.max(0, Math.floor(j * NB_COURS / lst.length) + DECALAGE));
-        L.id = redigee(c, m, L);
-        sem[L.k].push(L);
+      var sq = sequencesDe(c, s), situe = Object.keys(sq).length > 0, lst = [], parS = {};
+      (P[s] || []).forEach(function (ch) { ch[1].forEach(function (l) { var t = A.titreL(l[1]); if (t) lst.push({ n: l[0], t: t, o: l[1], chap: ch[0], seq: sq[l[0]] || 0 }); }); });
+      /* Une progression sans aucun repère se répartit sur l'année ; une leçon non
+         située dans une progression qui en a (chapitres d'avant le 1er trimestre)
+         va en séquence 1. */
+      lst.forEach(function (L) { var q = L.seq || (situe ? 1 : 0); (parS[q] = parS[q] || []).push(L); });
+      Object.keys(parS).forEach(function (q) {
+        var grp = parS[q], ks = SEQK[+q] && SEQK[+q].length ? SEQK[+q] : SEQK[0];
+        grp.forEach(function (L, j) {
+          var k = ks[Math.min(ks.length - 1, Math.floor(j * ks.length / grp.length))];
+          L.k = Math.min(NB_COURS - 1, Math.max(0, k + DECALAGE));
+          L.id = redigee(c, m, L);
+          sem[L.k].push(L);
+        });
       });
     });
     return (PLANS[cle] = sem);
@@ -654,5 +696,5 @@
 
   W.VRT = W.VRT || {};
   W.VRT.annee = { SESSION: SESSION, rendre: rendre, echeances: echeances, examen: examen, situation: situation,
-    SEMAINES: SEMAINES, NB_COURS: NB_COURS, semaineDe: semaineDe, plan: plan, bilan: bilan, kCourant: kCourant, maSemaine: maSemaine, edtRevision: edtRevision };
+    SEMAINES: SEMAINES, NB_COURS: NB_COURS, sequencesDe: sequencesDe, semaineDe: semaineDe, plan: plan, bilan: bilan, kCourant: kCourant, maSemaine: maSemaine, edtRevision: edtRevision };
 })(window);
