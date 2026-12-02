@@ -4170,7 +4170,7 @@
     'i-key': 'r-couronne', 'i-lock': 'r-cadenas', 'i-lightbulb': 'r-ampoule', 'i-star': 'r-etoile', 'i-school': 'r-ecole',
     'i-graduation': 'r-diplome', 'i-users': 'r-groupe', 'i-search': 'r-loupe', 'i-play': 'r-lecture', 'i-gamepad': 'r-manette',
     'i-file-text': 'r-livre', 'i-puzzle': 'r-manette',
-    'i-notebook': 'r-livre', 'i-backpack': 'r-profil', 'i-scan': 'r-qr', 'i-type': 'r-lecture', 'i-teacher': 'r-tableau',
+    'i-notebook': 'r-livres', 'i-backpack': 'r-diplome', 'i-scan': 'r-qr', 'i-type': 'r-lecture', 'i-teacher': 'r-tableau',
     'i-bot': 'r-mascotte', 'i-volume': 'r-smartphone', 'i-chart': 'r-progres',
     /* pictogrammes « lc- » de l'habillage, quand ils illustrent un contenu */
     'lc-graduation': 'r-diplome', 'lc-bookopen': 'r-livre-ouvert', 'lc-book': 'r-livre', 'lc-target': 'r-cible', 'lc-compass': 'r-boussole',
@@ -4181,6 +4181,8 @@
   function poser(racine) {
     (racine || document).querySelectorAll('svg > use').forEach(function (u) {
       var h = u.getAttribute('href') || u.getAttribute('xlink:href') || '', id = h.split('#')[1], f = M3D[id] || I3D[id], s = u.parentNode;
+      /* La coche n'est une illustration que dans un médaillon (« Les corrigés en ligne ») ; dans une liste, elle reste un pictogramme. */
+      if (!f && (id === 'i-check' || id === 'lc-checkcircle') && s && s.parentNode && s.parentNode.matches && s.parentNode.matches('.ic,.ico,.disc,.med,.medaillon')) f = 'r-coche';
       if (!f || !s || !s.parentNode || u.id || (s.closest && s.closest(HORS))) return;
       var t = parseInt(s.getAttribute('width'), 10) || Math.round(s.getBoundingClientRect().width) || 24;
       t = Math.max(18, Math.round(t * 1.15));     /* le dessin 3D a de l'air autour : un cran plus grand */

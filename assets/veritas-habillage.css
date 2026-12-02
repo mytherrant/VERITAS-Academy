@@ -887,3 +887,14 @@ html body #mx .mx-med img.i3d{width:64px!important;height:64px!important}
 html body #mx .mx-bref{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 12px!important}
 html body #mx .mx-bref .mx-chapo{font-style:normal!important;color:#4D5163!important;text-align:left!important}
 html body #mx .mx-puces :is(span,a,button){background:none!important;border:0!important;padding:4px 12px 4px 0!important}
+
+/* 02/12/2026 « enlève les encadrés ; change les puces et réduis l'interligne »
+   (Jacques). Les cartes de la Constellation (.loupe, .orb, .intro) perdent cadre
+   et ombre. Les puces deviennent le point de couleur des pages de cours (au lieu
+   de la coche verte de 24 px) ; interligne 1,55, 8 px entre deux éléments.
+   L'identifiant fictif de :is() donne le poids qui bat les !important des pages. */
+:is(.loupe,.orb,.intro,#vrt-sans-cadre){border-color:transparent!important;box-shadow:none!important;background-color:transparent!important;background-image:none!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li{padding-left:24px!important;margin:0 0 8px!important;font-size:17px!important;line-height:1.55!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li::before{width:8px!important;height:8px!important;left:6px!important;top:.62em!important;border-radius:50%!important;-webkit-mask:none!important;mask:none!important;background:var(--vl,#1E499B)!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]){margin:10px 0 16px!important}
+@media (max-width:600px){:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li{font-size:16px!important}}
