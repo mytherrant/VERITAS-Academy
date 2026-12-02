@@ -1,3 +1,14 @@
+## Apprendre : SVT Tle C approfondie, lot 1 + encadré « Situation de vie » + documents d'enquête (02/12/2026, branche apprendre-tlec-svt-lot1)
+
+Demandes de Jacques : « cette leçon n'est pas enrichie, identifie et corrige tous les cas pareils » (tle-c-svt-r01), « fond blanc, enrichis la situation de vie et résous-la tout au long du cours », « mets situation de vie au-dessus du cadre et laisse l'intérieur clair, de même que la tâche ».
+
+- **Recensement (01/12)** : 1 577 leçons sur 2 432 sans version approfondie (maths 264, SVT 263, info 230, histoire 126, ECM 124, géo 118, allemand 108, français 83, espagnol 61, philo 59, anglais 57…). SVT Tle C : 27 leçons, dont 9 jumelles de rangs de Tle D (r34 r35 r37 r40 à r45 ↔ tle-d r73 r74 r85 r91 r94 à r98) qui appartiennent à la session « SVT Tle D réécrites » : NON traitées ici, à faire en accord avec elle (une seule version pour les deux identifiants).
+- **Lot 1** (source privée `79-approfondies-tle-c-svt-1.js`) : r01 cellule au microscope (gratuite), r04 endocytose/exocytose, r05 intégration échanges (perfusion de Bertoua), r06 ADN et réplication (maquette de Mutengene, hélice 3D, Meselson-Stahl), r07 biosynthèse des protéines (hémoglobine S, Laquintinie). Grille d'audit remplie (F/E/A, 2 planches 2D, 1 3D, 1 labo, résolution chiffrée, 10 QCM). Reste en Tle C : r09 r11 r13 r17 r19 r23 r24 r25 r28 r29 r31 r38 r39.
+- **Documents d'enquête** : le gabarit (lecon.html) attend `documents: [{t, html}]` ; des chaînes affichaient « undefined ». 8 leçons de 3e EN LIGNE (pct r03 r17 r25 r33, svt r04 r29 r35 r45, sources 77-78) corrigées ici : seule la partie publique change, pas de redépôt FTP.
+- **Affichage (lecon-epure.css?v=e20261202a)** : « Situation de vie » au-dessus du cadre, cadre BLANC (situation puis tâche, filet pointillé) ; schémas légendés : premier rectangle #FBFAF7 rendu blanc.
+- **FTP** : `livraison-payant-tle-c-svt-lot1.zip` (racine du dépôt, non versionné) — 4 JSON (r04 à r07) ; à déposer avant la fusion.
+- **Banc** : le routeur php passé à `php -S` disparaît quand le serveur de prévisualisation s'arrête : en garder un modèle et le recopier avant chaque démarrage.
+
 ## Apprendre : géographie de 6e, lot 3 gratuit (01/12/2026, branche geo-6e-lot3)
 
 Suite des lots 1 et 2 (#446, #453). Fichier `apprendre/_src/45-geo-6e-3.js`, 3 leçons GRATUITES : rang 7 `6e-geo-notion-environnement` (Limbe, éléments de l'environnement, déchets 50 × 0,2 kg, 3 R), rang 8 `6e-geo-milieux-bioclimatiques` (Douala → Maroua, forêt/savane/steppe, − 0,6 °C / 100 m), rang 9 `6e-geo-tp-diagramme-ombrothermique` (Garoua, P = 2T, 6 mois secs). Suite prévue : rangs 10 à 12 (agressions contre les milieux, TD localité, TP gestion des déchets).
