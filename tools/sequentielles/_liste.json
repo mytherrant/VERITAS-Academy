@@ -34,6 +34,57 @@
   "u": "/ressources/sequentielles/3e-seq2-etudetexte.html"
  },
  {
+  "id": "3e-blanc-t1-1-etudetexte",
+  "classe": "3e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": "t1-1",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-1-etudetexte.html"
+ },
+ {
+  "id": "3e-blanc-t1-2-etudetexte",
+  "classe": "3e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": "t1-2",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-2-etudetexte.html"
+ },
+ {
+  "id": "3e-blanc-t1-3-etudetexte",
+  "classe": "3e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": "t1-3",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-3-etudetexte.html"
+ },
+ {
   "id": "3e-seq3-etudetexte",
   "classe": "3e",
   "m": "etudetexte",
@@ -70,6 +121,57 @@
   "u": "/ressources/sequentielles/3e-seq4-etudetexte.html"
  },
  {
+  "id": "3e-blanc-t2-1-etudetexte",
+  "classe": "3e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": "t2-1",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-1-etudetexte.html"
+ },
+ {
+  "id": "3e-blanc-t2-2-etudetexte",
+  "classe": "3e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": "t2-2",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-2-etudetexte.html"
+ },
+ {
+  "id": "3e-blanc-t2-3-etudetexte",
+  "classe": "3e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": "t2-3",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-3-etudetexte.html"
+ },
+ {
   "id": "3e-seq5-etudetexte",
   "classe": "3e",
   "m": "etudetexte",
@@ -103,6 +205,57 @@
    108
   ],
   "u": "/ressources/sequentielles/3e-seq6-etudetexte.html"
+ },
+ {
+  "id": "3e-blanc-t3-1-etudetexte",
+  "classe": "3e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": "t3-1",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-1-etudetexte.html"
+ },
+ {
+  "id": "3e-blanc-t3-2-etudetexte",
+  "classe": "3e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": "t3-2",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-2-etudetexte.html"
+ },
+ {
+  "id": "3e-blanc-t3-3-etudetexte",
+  "classe": "3e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": "t3-3",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-3-etudetexte.html"
  },
  {
   "id": "3e-blanc-etudetexte",
@@ -229,6 +382,57 @@
   "u": "/ressources/sequentielles/3e-seq2-expression.html"
  },
  {
+  "id": "3e-blanc-t1-1-expression",
+  "classe": "3e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": "t1-1",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-1-expression.html"
+ },
+ {
+  "id": "3e-blanc-t1-2-expression",
+  "classe": "3e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": "t1-2",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-2-expression.html"
+ },
+ {
+  "id": "3e-blanc-t1-3-expression",
+  "classe": "3e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": "t1-3",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-3-expression.html"
+ },
+ {
   "id": "3e-seq3-expression",
   "classe": "3e",
   "m": "expression",
@@ -257,6 +461,57 @@
   "u": "/ressources/sequentielles/3e-seq4-expression.html"
  },
  {
+  "id": "3e-blanc-t2-1-expression",
+  "classe": "3e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": "t2-1",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-1-expression.html"
+ },
+ {
+  "id": "3e-blanc-t2-2-expression",
+  "classe": "3e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": "t2-2",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-2-expression.html"
+ },
+ {
+  "id": "3e-blanc-t2-3-expression",
+  "classe": "3e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": "t2-3",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-3-expression.html"
+ },
+ {
   "id": "3e-seq5-expression",
   "classe": "3e",
   "m": "expression",
@@ -282,6 +537,57 @@
    109
   ],
   "u": "/ressources/sequentielles/3e-seq6-expression.html"
+ },
+ {
+  "id": "3e-blanc-t3-1-expression",
+  "classe": "3e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": "t3-1",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-1-expression.html"
+ },
+ {
+  "id": "3e-blanc-t3-2-expression",
+  "classe": "3e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": "t3-2",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-2-expression.html"
+ },
+ {
+  "id": "3e-blanc-t3-3-expression",
+  "classe": "3e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": "t3-3",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-3-expression.html"
  },
  {
   "id": "3e-blanc-expression",
@@ -2756,6 +3062,45 @@
   "u": "/ressources/sequentielles/3e-seq2-anglais.html"
  },
  {
+  "id": "3e-blanc-t1-1-anglais",
+  "classe": "3e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": "t1-1",
+  "rangs": [
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-1-anglais.html"
+ },
+ {
+  "id": "3e-blanc-t1-2-anglais",
+  "classe": "3e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": "t1-2",
+  "rangs": [
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-2-anglais.html"
+ },
+ {
+  "id": "3e-blanc-t1-3-anglais",
+  "classe": "3e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": "t1-3",
+  "rangs": [
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-3-anglais.html"
+ },
+ {
   "id": "1re-c-seq3-anglais",
   "classe": "1re C",
   "m": "anglais",
@@ -2926,6 +3271,51 @@
   "u": "/ressources/sequentielles/3e-seq4-anglais.html"
  },
  {
+  "id": "3e-blanc-t2-1-anglais",
+  "classe": "3e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": "t2-1",
+  "rangs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-1-anglais.html"
+ },
+ {
+  "id": "3e-blanc-t2-2-anglais",
+  "classe": "3e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": "t2-2",
+  "rangs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-2-anglais.html"
+ },
+ {
+  "id": "3e-blanc-t2-3-anglais",
+  "classe": "3e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": "t2-3",
+  "rangs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-3-anglais.html"
+ },
+ {
   "id": "1re-c-seq5-anglais",
   "classe": "1re C",
   "m": "anglais",
@@ -3008,6 +3398,54 @@
    130
   ],
   "u": "/ressources/sequentielles/3e-seq6-anglais.html"
+ },
+ {
+  "id": "3e-blanc-t3-1-anglais",
+  "classe": "3e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": "t3-1",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-1-anglais.html"
+ },
+ {
+  "id": "3e-blanc-t3-2-anglais",
+  "classe": "3e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": "t3-2",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-2-anglais.html"
+ },
+ {
+  "id": "3e-blanc-t3-3-anglais",
+  "classe": "3e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": "t3-3",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-3-anglais.html"
  },
  {
   "id": "3e-blanc-anglais",
@@ -3244,6 +3682,51 @@
   "u": "/ressources/sequentielles/3e-seq4-histoire.html"
  },
  {
+  "id": "3e-blanc-t2-1-histoire",
+  "classe": "3e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": "t2-1",
+  "rangs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-1-histoire.html"
+ },
+ {
+  "id": "3e-blanc-t2-2-histoire",
+  "classe": "3e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": "t2-2",
+  "rangs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-2-histoire.html"
+ },
+ {
+  "id": "3e-blanc-t2-3-histoire",
+  "classe": "3e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": "t2-3",
+  "rangs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-3-histoire.html"
+ },
+ {
   "id": "1re-c-seq5-histoire",
   "classe": "1re C",
   "m": "histoire",
@@ -3309,6 +3792,54 @@
   "u": "/ressources/sequentielles/3e-seq6-histoire.html"
  },
  {
+  "id": "3e-blanc-t3-1-histoire",
+  "classe": "3e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": "t3-1",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-1-histoire.html"
+ },
+ {
+  "id": "3e-blanc-t3-2-histoire",
+  "classe": "3e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": "t3-2",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-2-histoire.html"
+ },
+ {
+  "id": "3e-blanc-t3-3-histoire",
+  "classe": "3e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": "t3-3",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-3-histoire.html"
+ },
+ {
   "id": "3e-blanc-histoire",
   "classe": "3e",
   "m": "histoire",
@@ -3354,6 +3885,42 @@
   "u": "/ressources/sequentielles/3e-seq2-geographie.html"
  },
  {
+  "id": "3e-blanc-t1-1-geographie",
+  "classe": "3e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": "t1-1",
+  "rangs": [
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-1-geographie.html"
+ },
+ {
+  "id": "3e-blanc-t1-2-geographie",
+  "classe": "3e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": "t1-2",
+  "rangs": [
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-2-geographie.html"
+ },
+ {
+  "id": "3e-blanc-t1-3-geographie",
+  "classe": "3e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": "t1-3",
+  "rangs": [
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-3-geographie.html"
+ },
+ {
   "id": "3e-seq3-geographie",
   "classe": "3e",
   "m": "geographie",
@@ -3382,6 +3949,45 @@
    15
   ],
   "u": "/ressources/sequentielles/3e-seq4-geographie.html"
+ },
+ {
+  "id": "3e-blanc-t2-1-geographie",
+  "classe": "3e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": "t2-1",
+  "rangs": [
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-1-geographie.html"
+ },
+ {
+  "id": "3e-blanc-t2-2-geographie",
+  "classe": "3e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": "t2-2",
+  "rangs": [
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-2-geographie.html"
+ },
+ {
+  "id": "3e-blanc-t2-3-geographie",
+  "classe": "3e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": "t2-3",
+  "rangs": [
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-3-geographie.html"
  },
  {
   "id": "3e-seq5-geographie",
@@ -3414,6 +4020,51 @@
    25
   ],
   "u": "/ressources/sequentielles/3e-seq6-geographie.html"
+ },
+ {
+  "id": "3e-blanc-t3-1-geographie",
+  "classe": "3e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": "t3-1",
+  "rangs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-1-geographie.html"
+ },
+ {
+  "id": "3e-blanc-t3-2-geographie",
+  "classe": "3e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": "t3-2",
+  "rangs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-2-geographie.html"
+ },
+ {
+  "id": "3e-blanc-t3-3-geographie",
+  "classe": "3e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": "t3-3",
+  "rangs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-3-geographie.html"
  },
  {
   "id": "3e-blanc-geographie",
@@ -3518,6 +4169,42 @@
   "u": "/ressources/sequentielles/3e-seq2-ecm.html"
  },
  {
+  "id": "3e-blanc-t1-1-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t1-1",
+  "rangs": [
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-1-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t1-2-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t1-2",
+  "rangs": [
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-2-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t1-3-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t1-3",
+  "rangs": [
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-3-ecm.html"
+ },
+ {
   "id": "1re-c-seq3-ecm",
   "classe": "1re C",
   "m": "ecm",
@@ -3611,6 +4298,48 @@
   "u": "/ressources/sequentielles/3e-seq4-ecm.html"
  },
  {
+  "id": "3e-blanc-t2-1-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t2-1",
+  "rangs": [
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-1-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t2-2-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t2-2",
+  "rangs": [
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-2-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t2-3-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t2-3",
+  "rangs": [
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-3-ecm.html"
+ },
+ {
   "id": "1re-c-seq5-ecm",
   "classe": "1re C",
   "m": "ecm",
@@ -3661,6 +4390,54 @@
    21
   ],
   "u": "/ressources/sequentielles/3e-seq6-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t3-1-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t3-1",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-1-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t3-2-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t3-2",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-2-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t3-3-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t3-3",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-3-ecm.html"
  },
  {
   "id": "3e-blanc-ecm",
@@ -4098,6 +4875,45 @@
   "u": "/ressources/sequentielles/3e-seq2-espagnol.html"
  },
  {
+  "id": "3e-blanc-t1-1-espagnol",
+  "classe": "3e",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": "t1-1",
+  "rangs": [
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-1-espagnol.html"
+ },
+ {
+  "id": "3e-blanc-t1-2-espagnol",
+  "classe": "3e",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": "t1-2",
+  "rangs": [
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-2-espagnol.html"
+ },
+ {
+  "id": "3e-blanc-t1-3-espagnol",
+  "classe": "3e",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": "t1-3",
+  "rangs": [
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-3-espagnol.html"
+ },
+ {
   "id": "3e-seq3-espagnol",
   "classe": "3e",
   "m": "espagnol",
@@ -4126,6 +4942,51 @@
   "u": "/ressources/sequentielles/3e-seq4-espagnol.html"
  },
  {
+  "id": "3e-blanc-t2-1-espagnol",
+  "classe": "3e",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": "t2-1",
+  "rangs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-1-espagnol.html"
+ },
+ {
+  "id": "3e-blanc-t2-2-espagnol",
+  "classe": "3e",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": "t2-2",
+  "rangs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-2-espagnol.html"
+ },
+ {
+  "id": "3e-blanc-t2-3-espagnol",
+  "classe": "3e",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": "t2-3",
+  "rangs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-3-espagnol.html"
+ },
+ {
   "id": "3e-seq5-espagnol",
   "classe": "3e",
   "m": "espagnol",
@@ -4149,6 +5010,54 @@
    16
   ],
   "u": "/ressources/sequentielles/3e-seq6-espagnol.html"
+ },
+ {
+  "id": "3e-blanc-t3-1-espagnol",
+  "classe": "3e",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": "t3-1",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-1-espagnol.html"
+ },
+ {
+  "id": "3e-blanc-t3-2-espagnol",
+  "classe": "3e",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": "t3-2",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-2-espagnol.html"
+ },
+ {
+  "id": "3e-blanc-t3-3-espagnol",
+  "classe": "3e",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": "t3-3",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-3-espagnol.html"
  },
  {
   "id": "3e-blanc-espagnol",
