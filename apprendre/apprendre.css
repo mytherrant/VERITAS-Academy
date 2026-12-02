@@ -1285,3 +1285,62 @@ html body .offre-n.offre-n{background:none!important;border:0!important;border-r
 html body .offre-l.offre-l,html body .offre-l.offre-l.ol-ens,html body .offre-l.offre-l.ol-prof,html body .offre-l.offre-l.ol-cahier{background:none!important;border:0!important;border-top:1px solid #EEF0F5!important;border-radius:0!important;padding:14px 2px!important}
 html body .offre-l.offre-l>svg{width:36px!important;height:36px!important;flex-basis:36px!important;padding:9px!important}
 html body .offre-l.offre-l b{font-size:16px!important}
+
+/* ── Prof. Ambassa en bouton flottant (26/11/2026) ── */
+.amb-bulle{position:fixed;right:18px;bottom:18px;z-index:9000;display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border:0;border-radius:999px;
+  background:#fff;box-shadow:0 10px 30px rgba(0,17,54,.22),0 0 0 2px #FFC93C;cursor:pointer;font:inherit;color:#001136;animation:amb-apparait .5s cubic-bezier(.34,1.56,.64,1) both}
+.amb-bulle img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#EEF3FC}
+.amb-bulle::before{content:"";position:absolute;left:6px;top:6px;width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 0 rgba(255,201,60,.6);animation:amb-pouls 2.4s ease-out infinite}
+.amb-pt{position:absolute;left:46px;top:44px;width:13px;height:13px;border-radius:50%;background:#FFC93C;border:2px solid #fff}
+.amb-pt.ok{background:#16A34A}
+.amb-lib{display:flex;flex-direction:column;line-height:1.2;text-align:left}
+.amb-lib b{font:700 15px var(--sans)}.amb-lib small{font:500 12.5px var(--sans);color:var(--gris)}
+.amb-bulle:hover{transform:translateY(-2px)}
+html.amb-ouvert .amb-bulle{display:none}
+.amb-p{position:fixed;right:18px;bottom:18px;z-index:9001;width:min(400px,calc(100vw - 36px));height:min(620px,calc(100vh - 110px));display:flex;flex-direction:column;
+  background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,17,54,.28);overflow:hidden;animation:amb-monte .25s cubic-bezier(.22,1,.36,1)}
+.amb-p[hidden]{display:none}
+.amb-h{display:flex;align-items:center;gap:12px;padding:14px 14px 12px 16px;background:linear-gradient(135deg,#1E499B,#13307A);color:#fff}
+.amb-h img{width:44px;height:44px;border-radius:50%;border:2px solid #FFC93C;object-fit:cover;background:#fff}
+.amb-h b{display:block;font:700 16px var(--sans)}.amb-h small{font:400 12.5px var(--sans);opacity:.85}
+.amb-x{margin-left:auto;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center}
+.amb-etat{padding:8px 16px;border-bottom:1px solid #EEF0F5;font-size:12.5px;color:var(--gris);display:flex;flex-direction:column;gap:2px}
+.amb-st i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FFC93C;margin-right:6px;vertical-align:1px}
+.amb-st.ok i{background:#16A34A}.amb-st a{color:#1E499B;font-weight:600}
+.amb-q{color:#0B6B1C}
+.amb-fil{flex:1;overflow:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px;background:#F7F9FD}
+.amb-m{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.55;color:#1D2330}
+.amb-m p{margin:0 0 6px}.amb-m p:last-child{margin:0}.amb-m ul{margin:0 0 6px;padding-left:18px}
+.amb-ia{align-self:flex-start;background:#fff;border:1px solid #E6EAF2;border-bottom-left-radius:4px}
+.amb-moi{align-self:flex-end;background:#1E499B;color:#fff;border-bottom-right-radius:4px}
+.amb-ko{background:#FFF7F5;border-color:#F1C9C1}
+.amb-att{color:var(--gris);font-style:italic}
+.amb-ab{display:inline-block;margin-top:4px;background:#FFC93C;color:#001136;font-weight:700;border-radius:999px;padding:6px 14px;text-decoration:none}
+.amb-idees{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 0;background:#F7F9FD}
+.amb-idees[hidden]{display:none}
+.amb-idees button{border:1px solid #DCE3F0;background:#fff;border-radius:999px;padding:6px 11px;font:500 12.5px var(--sans);color:#1E499B;cursor:pointer;text-align:left}
+.amb-f{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid #EEF0F5;background:#fff}
+.amb-f textarea{flex:1;resize:none;min-height:42px;max-height:120px;padding:10px 12px;border:1px solid #D5DCEA;border-radius:14px;font:400 15px var(--sans);color:#001136}
+.amb-f textarea:focus{outline:none;border-color:#1E499B;box-shadow:0 0 0 3px rgba(30,73,155,.14)}
+.amb-go{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#FFC93C;color:#001136;cursor:pointer;display:grid;place-items:center}
+.amb-go:disabled{opacity:.5;cursor:wait}
+.amb-pied{margin:0;padding:0 14px 10px;font-size:11.5px;color:var(--gris);background:#fff}
+@keyframes amb-apparait{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes amb-monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes amb-pouls{0%{box-shadow:0 0 0 0 rgba(255,201,60,.55)}70%{box-shadow:0 0 0 14px rgba(255,201,60,0)}100%{box-shadow:0 0 0 0 rgba(255,201,60,0)}}
+@media (max-width:640px){
+  .amb-bulle{right:12px;bottom:12px;padding:5px}
+  .amb-lib{display:none}
+  .amb-p{right:0;bottom:0;width:100vw;height:88vh;border-radius:20px 20px 0 0}
+}
+@media (prefers-reduced-motion:reduce){.amb-bulle,.amb-p{animation:none}.amb-bulle::before{animation:none}}
+@media print{.amb-bulle,.amb-p{display:none!important}}
+
+/* 01/12/2026 : modele.css donne au lien « Évaluer · séquence N » flex:1 1 100% dans
+   un en-tête sans retour à la ligne : le titre du chapitre tombait à 0 px de large. */
+.mpage .chap-t{flex-wrap:wrap!important;row-gap:6px}
+.mpage .chap-t>div{flex:1 1 200px;min-width:0}
+.mpage .chap-t .nb{margin-left:auto}
+.mpage .chap-t .atelier-l{flex:0 0 auto!important;order:3;margin-left:60px}
+/* 02/12/2026 : sous 860 px le rail devient une barre du bas (64 px) : la bulle d'Ambassa passe au-dessus. */
+@media (max-width:860px){.amb-bulle{bottom:86px!important}.amb-p{bottom:0!important}}
