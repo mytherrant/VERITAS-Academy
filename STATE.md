@@ -1,3 +1,9 @@
+## Apprendre : géographie de 6e, lot 4 gratuit (02/12/2026, branche geo-6e-lot4)
+
+Suite des lots 1 à 3 (#446, #453, #486). Fichier `apprendre/_src/46-geo-6e-4.js`, 3 leçons GRATUITES : rang 10 `6e-geo-agressions-milieux` (lac Tchad − 90 %, feux, surpâturage, foyers améliorés), rang 11 `6e-geo-td-agressions-localite` (enquête de 40 ménages à Nkolbisson, pourcentages, rapport au maire), rang 12 `6e-geo-tp-gestion-dechets` (tri, compost, 3 kg → 0,7 kg).
+- NOUVEAU : helper `evalApc()` dans ce fichier = entraînement au format OFFICIEL des épreuves de géographie (BEPC 2026, séquentielles de 3e du dépôt) : partie A (définitions + questions de cours avec barème, savoir-faire), partie B (situation-problème, documents supports, 3 consignes à 3 pts, présentation 2 pts). Les livrets du dépôt sont des cahiers de français/philosophie : aucune source de géographie 6e à y puiser.
+- Suite prévue : rangs 13 à 22 (atmosphère, circulation atmosphérique, perturbations, changements climatiques, structure du globe, plaques).
+
 ## Apprendre : géographie de 6e, lot 3 gratuit (01/12/2026, branche geo-6e-lot3)
 
 Suite des lots 1 et 2 (#446, #453). Fichier `apprendre/_src/45-geo-6e-3.js`, 3 leçons GRATUITES : rang 7 `6e-geo-notion-environnement` (Limbe, éléments de l'environnement, déchets 50 × 0,2 kg, 3 R), rang 8 `6e-geo-milieux-bioclimatiques` (Douala → Maroua, forêt/savane/steppe, − 0,6 °C / 100 m), rang 9 `6e-geo-tp-diagramme-ombrothermique` (Garoua, P = 2T, 6 mois secs). Suite prévue : rangs 10 à 12 (agressions contre les milieux, TD localité, TP gestion des déchets).
