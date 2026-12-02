@@ -1,3 +1,11 @@
+## Apprendre : anglais Tle, lot 19 à verrou (02/12/2026, branche apprendre-anglais-tle-lot19)
+
+Module « Citizenship and human rights » d'anglais de Tle, suite du lot 18 (#507). 4 leçons NOUVELLES à verrou, chacune en Tle A, C et D (12 JSON) : rang 40 `listening-gender-equality-volunteering` (association « Girls Can » à Bamenda, 3 filles sur 10 décrochent, 45/120 = 37,5 %), rang 43 `speaking-democracy-training` (formation « Youth and Democracy » à Ebolowa, 60 − 18 = 42 places, simulation de parlement), rang 46 `reading-polls-surveys` (sondage du conseil des élèves à Dschang, échantillon 50/1 500 ≈ 3,3 % non représentatif), rang 51 `writing-campaigning-voting` (élection du senior prefect à Bafia, participation 420/1 100 ≈ 38 %, promesses réalistes). Gabarit complet (définition, 3 parties, APC + labo, 10 QCM, fil d'indices, 2 planches 2D + 1 planche 3D).
+
+- Évaluations au format de l'annale du Bac 2025 (items repris : *volunteering*, *self-esteem*, *speeches*, *illiteracy*, question tags ; discours avec titre, salutations et clôture comme dans le barème officiel).
+- **Sources et JSON HORS DÉPÔT** (artifact privé + zip). Aperçus seuls (bloc « AJOUT lot 19 anglais Tle (abonnés) »).
+- Restent en anglais Tle : rangs 53, 56, 59, 64 (module Media and communication).
+
 ## Apprendre : anglais 1re, lot 17 à verrou (02/12/2026, branche apprendre-anglais-1re-lot17)
 
 Fin des compétences d'anglais de 1re (suite des lots 13 à 16). 2 leçons NOUVELLES à verrou, chacune en 1re A, C et D (6 JSON) : rang 61 `writing-machines-gadgets` (atelier de Kribi, 42/50 pannes évitables = 84 %, stabilisateur 15 000 F contre congélateur 180 000 F), rang 63 `writing-argumentative-essay-review` (Bertoua, essai blanc 4/10 sur le sujet du Probatoire 2025 « online shopping », barème officiel pertinence 3 / cohérence 3 / correction 3 / originalité 1, 200–250 mots). Gabarit complet (définition, 3 parties, APC + labo, 10 QCM, fil d'indices, 2 planches 2D + 1 planche 3D).
