@@ -893,8 +893,23 @@ html body #mx .mx-puces :is(span,a,button){background:none!important;border:0!im
    et ombre. Les puces deviennent le point de couleur des pages de cours (au lieu
    de la coche verte de 24 px) ; interligne 1,55, 8 px entre deux éléments.
    L'identifiant fictif de :is() donne le poids qui bat les !important des pages. */
-:is(.loupe,.orb,.intro,#vrt-sans-cadre){border-color:transparent!important;box-shadow:none!important;background-color:transparent!important;background-image:none!important}
+:is(.loupe,.orb,.intro,.constel,#vrt-sans-cadre){border-color:transparent!important;box-shadow:none!important;background-color:transparent!important;background-image:none!important}
 :root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li{padding-left:24px!important;margin:0 0 8px!important;font-size:17px!important;line-height:1.55!important}
 :root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li::before{width:8px!important;height:8px!important;left:6px!important;top:.62em!important;border-radius:50%!important;-webkit-mask:none!important;mask:none!important;background:var(--vl,#1E499B)!important}
 :root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]){margin:10px 0 16px!important}
 @media (max-width:600px){:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li{font-size:16px!important}}
+/* « Varie les styles de puces » (Jacques) : la teinte change d'un élément à
+   l'autre (les six du site), la forme d'une liste à l'autre : rond, carré
+   arrondi, losange. */
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li:nth-child(6n+1)::before{background:#1E499B!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li:nth-child(6n+2)::before{background:#0E7C86!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li:nth-child(6n+3)::before{background:#007E11!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li:nth-child(6n+4)::before{background:#5B4FA8!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li:nth-child(6n+5)::before{background:#B03A6E!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li:nth-child(6n+6)::before{background:#A84200!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]):nth-of-type(3n+2) > li::before{border-radius:2px!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]):nth-of-type(3n+3) > li::before{border-radius:1px!important;transform:rotate(45deg)!important;width:7px!important;height:7px!important}
+/* Une liste par bloc (cas de la Constellation) : la forme suit le rang du BLOC. */
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) :nth-child(3n+2) > ul:not([class]) > li::before{border-radius:2px!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) :nth-child(3n+3) > ul:not([class]) > li::before{border-radius:1px!important;transform:rotate(45deg)!important;width:7px!important;height:7px!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.retenir-box,.obj-box,.corpus-box,.upsell,.vabo-inline) ul:not([class]) > li::before{background:var(--vl)!important}
