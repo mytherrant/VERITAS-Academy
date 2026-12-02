@@ -2006,6 +2006,51 @@
   "u": "/ressources/sequentielles/3e-seq4-histoire.html"
  },
  {
+  "id": "3e-blanc-t2-1-histoire",
+  "classe": "3e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": "t2-1",
+  "rangs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-1-histoire.html"
+ },
+ {
+  "id": "3e-blanc-t2-2-histoire",
+  "classe": "3e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": "t2-2",
+  "rangs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-2-histoire.html"
+ },
+ {
+  "id": "3e-blanc-t2-3-histoire",
+  "classe": "3e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": "t2-3",
+  "rangs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-3-histoire.html"
+ },
+ {
   "id": "3e-seq5-histoire",
   "classe": "3e",
   "m": "histoire",
@@ -2037,6 +2082,54 @@
    22
   ],
   "u": "/ressources/sequentielles/3e-seq6-histoire.html"
+ },
+ {
+  "id": "3e-blanc-t3-1-histoire",
+  "classe": "3e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": "t3-1",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-1-histoire.html"
+ },
+ {
+  "id": "3e-blanc-t3-2-histoire",
+  "classe": "3e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": "t3-2",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-2-histoire.html"
+ },
+ {
+  "id": "3e-blanc-t3-3-histoire",
+  "classe": "3e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": "t3-3",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-3-histoire.html"
  },
  {
   "id": "3e-blanc-histoire",
@@ -2084,6 +2177,42 @@
   "u": "/ressources/sequentielles/3e-seq2-geographie.html"
  },
  {
+  "id": "3e-blanc-t1-1-geographie",
+  "classe": "3e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": "t1-1",
+  "rangs": [
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-1-geographie.html"
+ },
+ {
+  "id": "3e-blanc-t1-2-geographie",
+  "classe": "3e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": "t1-2",
+  "rangs": [
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-2-geographie.html"
+ },
+ {
+  "id": "3e-blanc-t1-3-geographie",
+  "classe": "3e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": "t1-3",
+  "rangs": [
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-3-geographie.html"
+ },
+ {
   "id": "3e-seq3-geographie",
   "classe": "3e",
   "m": "geographie",
@@ -2112,6 +2241,45 @@
    15
   ],
   "u": "/ressources/sequentielles/3e-seq4-geographie.html"
+ },
+ {
+  "id": "3e-blanc-t2-1-geographie",
+  "classe": "3e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": "t2-1",
+  "rangs": [
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-1-geographie.html"
+ },
+ {
+  "id": "3e-blanc-t2-2-geographie",
+  "classe": "3e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": "t2-2",
+  "rangs": [
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-2-geographie.html"
+ },
+ {
+  "id": "3e-blanc-t2-3-geographie",
+  "classe": "3e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": "t2-3",
+  "rangs": [
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-3-geographie.html"
  },
  {
   "id": "3e-seq5-geographie",
@@ -2144,6 +2312,51 @@
    25
   ],
   "u": "/ressources/sequentielles/3e-seq6-geographie.html"
+ },
+ {
+  "id": "3e-blanc-t3-1-geographie",
+  "classe": "3e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": "t3-1",
+  "rangs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-1-geographie.html"
+ },
+ {
+  "id": "3e-blanc-t3-2-geographie",
+  "classe": "3e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": "t3-2",
+  "rangs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-2-geographie.html"
+ },
+ {
+  "id": "3e-blanc-t3-3-geographie",
+  "classe": "3e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": "t3-3",
+  "rangs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-3-geographie.html"
  },
  {
   "id": "3e-blanc-geographie",
@@ -2218,6 +2431,42 @@
   "u": "/ressources/sequentielles/3e-seq2-ecm.html"
  },
  {
+  "id": "3e-blanc-t1-1-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t1-1",
+  "rangs": [
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-1-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t1-2-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t1-2",
+  "rangs": [
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-2-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t1-3-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t1-3",
+  "rangs": [
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-3-ecm.html"
+ },
+ {
   "id": "3e-seq3-ecm",
   "classe": "3e",
   "m": "ecm",
@@ -2249,6 +2498,48 @@
   "u": "/ressources/sequentielles/3e-seq4-ecm.html"
  },
  {
+  "id": "3e-blanc-t2-1-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t2-1",
+  "rangs": [
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-1-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t2-2-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t2-2",
+  "rangs": [
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-2-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t2-3-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t2-3",
+  "rangs": [
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-3-ecm.html"
+ },
+ {
   "id": "3e-seq5-ecm",
   "classe": "3e",
   "m": "ecm",
@@ -2274,6 +2565,54 @@
    21
   ],
   "u": "/ressources/sequentielles/3e-seq6-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t3-1-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t3-1",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-1-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t3-2-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t3-2",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-2-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t3-3-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t3-3",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-3-ecm.html"
  },
  {
   "id": "3e-blanc-ecm",
