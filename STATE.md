@@ -1,3 +1,11 @@
+## Apprendre : anglais Tle, lot 21 à verrou — grammaire (02/12/2026, branche apprendre-anglais-tle-lot21)
+
+Après les compétences (lots 18 à 20), 3 leçons de grammaire de Tle sans doublon, chacune en Tle A, C et D (9 JSON) : rang 21 `grammar-preferences` (marchés Central et Mokolo à Yaoundé : prefer… to, would rather… than, would rather + sujet + prétérit, had better), rang 36 `grammar-adjective-structures` (mont Cameroun : how + adj., superlatif, too/enough + infinitif, so/such… that), rang 47 `grammar-sequence-tenses-word-order` (barrage d'Edéa : concordance des temps, questions indirectes, ordre des mots, since/for). Gabarit complet.
+
+- Leçons et évaluations construites sur la section A de l'annale du Bac 2025 (dialogue de Mrs Toh et Mrs Soh, texte sur ENEO : *for*, *have been*, *a lot of*, *were going*, *has it*).
+- **Sources et JSON HORS DÉPÔT** (artifact privé + zip). Aperçus seuls (bloc « AJOUT lot 21 anglais Tle (abonnés) »).
+- Restent non couverts en anglais Tle : révisions générales (2, 54, 57, 62, 65), grammaire déjà traitée ailleurs (28 propositions ≈ complex-sentences, 31 style indirect, 44/49 phrasal verbs) et leçons de vocabulaire.
+
 ## Apprendre : anglais Tle, lot 20 à verrou (02/12/2026, branche apprendre-anglais-tle-lot20)
 
 Dernier module d'anglais de Tle (« Media and communication »), suite des lots 18-19 (#507, #510). 4 leçons NOUVELLES à verrou, chacune en Tle A, C et D (12 JSON) : rang 53 `listening-service-packages` (forfaits internet à Yaoundé : coût par Go 667 F contre 500 F, conditions cachées), rang 56 `speaking-icts-learning` (club d'anglais de Garoua, 10 ordinateurs pour 40 élèves, outils hors ligne), rang 59 `reading-icts-recreation` (loisirs numériques à Bertoua, 4 h × 7 = 28 h d'écran par semaine, cinéma communautaire), rang 64 `writing-ict-difficulties` (cabinet comptable de Bafoussam : virus, hameçonnage de 450 000 F, plan chiffré de 620 000 F). Gabarit complet.
