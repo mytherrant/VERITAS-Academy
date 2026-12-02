@@ -2431,6 +2431,42 @@
   "u": "/ressources/sequentielles/3e-seq2-ecm.html"
  },
  {
+  "id": "3e-blanc-t1-1-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t1-1",
+  "rangs": [
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-1-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t1-2-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t1-2",
+  "rangs": [
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-2-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t1-3-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t1-3",
+  "rangs": [
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t1-3-ecm.html"
+ },
+ {
   "id": "3e-seq3-ecm",
   "classe": "3e",
   "m": "ecm",
@@ -2462,6 +2498,48 @@
   "u": "/ressources/sequentielles/3e-seq4-ecm.html"
  },
  {
+  "id": "3e-blanc-t2-1-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t2-1",
+  "rangs": [
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-1-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t2-2-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t2-2",
+  "rangs": [
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-2-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t2-3-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t2-3",
+  "rangs": [
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t2-3-ecm.html"
+ },
+ {
   "id": "3e-seq5-ecm",
   "classe": "3e",
   "m": "ecm",
@@ -2487,6 +2565,54 @@
    21
   ],
   "u": "/ressources/sequentielles/3e-seq6-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t3-1-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t3-1",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-1-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t3-2-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t3-2",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-2-ecm.html"
+ },
+ {
+  "id": "3e-blanc-t3-3-ecm",
+  "classe": "3e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": "t3-3",
+  "rangs": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "u": "/ressources/sequentielles/3e-blanc-t3-3-ecm.html"
  },
  {
   "id": "3e-blanc-ecm",
