@@ -4138,3 +4138,61 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
   else demarrer();
 })();
+
+/* ============================================================================
+ *  ICÔNES 3D DES PAGES DE COURS SUR LES PAGES HABILLÉES  (02/12/2026)
+ *
+ *  « Sur les autres pages, harmonise les icônes, numérotations, 3D » (Jacques).
+ *  Les pages de cours d'Apprendre affichent des illustrations 3D (assets/3d/,
+ *  WebP 128 px) là où les pages habillées gardaient l'icône au trait du sprite.
+ *  Même substitution qu'apprendre/commun.js (en3d, tables M3D et I3D — À GARDER
+ *  ÉGALES) : chaque <svg><use href="…#id"> dont l'id a son illustration devient
+ *  l'image 3D, à la même taille. La barre, les menus, le pied et les bulles
+ *  gardent leurs pictogrammes d'interface ; l'accueil (vitrine) et l'application
+ *  ne sont pas touchés (« conserve l'accueil », Jacques). Les coches (i-check),
+ *  flèches et pictos d'action restent au trait : ce ne sont pas des illustrations.
+ * ==========================================================================*/
+(function () {
+  'use strict';
+  if (!document.querySelector('link[href*="veritas-habillage.css"]')) return;
+  if (/app\.html|VERITAS_v/i.test(location.pathname)) return;
+  var D3 = '/assets/3d/';
+  var M3D = { 'm-francais': 'r-francais', 'm-anglais': 'r-anglais', 'm-maths': 'r-maths', 'm-pct': 'r-physique', 'm-pct-violet': 'r-physique',
+    'm-pct-orange': 'r-chimie', 'm-svt': 'r-svt', 'm-histoire': 'r-histoire', 'm-geo': 'r-globe', 'm-ecm': 'r-ecm', 'm-philo': 'r-parchemin',
+    'm-info': 'r-info', 'm-langues-bleu': 'r-allemand', 'm-langues-orange': 'r-espagnol', 'm-langues-vert': 'r-italien',
+    'm-langues': 'r-chinois', 'm-langues-teal': 'r-arabe', 'm-lcn': 'r-tambour', 'm-lcn-violet': 'r-tambour',
+    'm-antique': 'r-antique', 'm-antique-teal': 'r-antique', 'm-eps': 'r-ballon', 'm-arts': 'r-palette', 'm-tm': 'r-outils',
+    'm-esf': 'r-marmite', 'm-orient': 'r-boussole', 'p-eleve': 'r-profil', 'p-parent': 'r-maison', 'p-enseignant': 'r-ecole' };
+  var I3D = { 'i-megaphone': 'r-megaphone', 'i-calendar': 'r-calendrier', 'i-clipboard-check': 'r-presse-papier', 'i-pen': 'r-crayon',
+    'i-award': 'r-trophee', 'i-badge': 'r-trophee', 'i-message': 'r-bulle', 'i-clock': 'r-horloge', 'i-book-open': 'r-livre-ouvert',
+    'i-book': 'r-livre', 'i-target': 'r-cible', 'i-globe': 'r-globe', 'i-map': 'r-globe', 'i-flask': 'r-chimie', 'i-feather': 'r-stylo',
+    'i-calculator': 'r-calculatrice', 'i-compass': 'r-boussole', 'i-home': 'r-maison', 'i-annales': 'r-copies', 'i-gauge': 'r-progres',
+    'i-key': 'r-couronne', 'i-lock': 'r-cadenas', 'i-lightbulb': 'r-ampoule', 'i-star': 'r-etoile', 'i-school': 'r-ecole',
+    'i-graduation': 'r-diplome', 'i-users': 'r-groupe', 'i-search': 'r-loupe', 'i-play': 'r-lecture', 'i-gamepad': 'r-manette',
+    'i-file-text': 'r-livre', 'i-puzzle': 'r-manette',
+    'i-notebook': 'r-livre', 'i-backpack': 'r-profil', 'i-scan': 'r-qr', 'i-type': 'r-lecture', 'i-teacher': 'r-tableau',
+    'i-bot': 'r-mascotte', 'i-volume': 'r-smartphone', 'i-chart': 'r-progres',
+    /* pictogrammes « lc- » de l'habillage, quand ils illustrent un contenu */
+    'lc-graduation': 'r-diplome', 'lc-bookopen': 'r-livre-ouvert', 'lc-book': 'r-livre', 'lc-target': 'r-cible', 'lc-compass': 'r-boussole',
+    'lc-brain': 'r-ampoule', 'lc-trophy': 'r-trophee', 'lc-award': 'r-trophee', 'lc-calendar': 'r-calendrier', 'lc-gift': 'r-cadeau',
+    'lc-megaphone': 'r-megaphone', 'lc-users': 'r-groupe', 'lc-qr': 'r-qr', 'lc-shop': 'r-portefeuille', 'lc-wallet': 'r-portefeuille',
+    'lc-calculator': 'r-calculatrice', 'lc-sparkles': 'r-etincelles' };
+  var HORS = 'nav, footer, header.vrt-barre, #vrtPlus, #vrtBurger, .vmn, .vmd, [id^="vrtIA"], [id^="vrtTrad"], .no3d, button[aria-label], .vrt-bulle';
+  function poser(racine) {
+    (racine || document).querySelectorAll('svg > use').forEach(function (u) {
+      var h = u.getAttribute('href') || u.getAttribute('xlink:href') || '', id = h.split('#')[1], f = M3D[id] || I3D[id], s = u.parentNode;
+      if (!f || !s || !s.parentNode || u.id || (s.closest && s.closest(HORS))) return;
+      var t = parseInt(s.getAttribute('width'), 10) || Math.round(s.getBoundingClientRect().width) || 24;
+      t = Math.max(18, Math.round(t * 1.15));     /* le dessin 3D a de l'air autour : un cran plus grand */
+      var im = document.createElement('img');
+      im.className = 'i3d ' + (s.getAttribute('class') || '');
+      im.src = D3 + f + '.webp'; im.width = t; im.height = t; im.alt = ''; im.setAttribute('aria-hidden', 'true');
+      im.decoding = 'async'; im.loading = 'eager'; im.draggable = false;
+      im.style.cssText = 'width:' + t + 'px;height:' + t + 'px;object-fit:contain;vertical-align:middle;filter:none;stroke:none';
+      s.parentNode.replaceChild(im, s);
+    });
+  }
+  function demarrer() { try { poser(); setTimeout(function () { poser(); }, 1500); } catch (e) {} }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
+  else demarrer();
+})();
