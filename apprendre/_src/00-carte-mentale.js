@@ -1100,6 +1100,61 @@
     });
     return svgDe("cm-large", Wd, H, alt, B, grad + tt.s + s + dessus);
   }
+  /* ENGRENAGE (02/12/2026, « une autre forme de carte mentale à ajouter au catalogue ») : une roue dentée découpée en secteurs
+     colorés qui s'emboîtent comme un puzzle, une icône par secteur, des étiquettes en pastille reliées par un trait coudé. */
+  function engrenage(C, B, alt, Wd) {
+    var et = Wd < 600, n = B.length, PI = Math.PI, dA = 2 * PI / n, tt = titresAmp(Wd / 2, 18, C, et ? Wd - 60 : 360), top0 = 18 + tt.h + 28;
+    function roueD(cx, cy, R) {
+      var Rb = R - 20, T = Math.max(12, n * Math.round(16 / n)), g = "<defs><pattern id='" + P + "pd' width='9' height='9' patternUnits='userSpaceOnUse'><circle cx='2.5' cy='2.5' r='1.2' fill='#fff' opacity='.28'/></pattern></defs>";
+      function coul(a) { var t = ((a + PI / 2) % (2 * PI) + 2 * PI) % (2 * PI); return B[Math.min(n - 1, Math.floor(t / dA))].color; }
+      B.forEach(function (b, i) {
+        var a0 = -PI / 2 + i * dA, a1 = a0 + dA;
+        g += "<path class='cm-h' d='" + secteur(cx, cy, 1, Rb, a0, a1) + "' fill='" + b.color + "' stroke='#fff' stroke-width='4' stroke-linejoin='round'/><path d='" + secteur(cx, cy, 1, Rb, a0, a1) + "' fill='url(#" + P + "pd)'/>";
+      });
+      for (var k = 0; k < T; k++) {
+        var a = -PI / 2 + (k + .5) * 2 * PI / T, wb = PI / T * .62, wt = PI / T * .42, r0 = Rb - 3, c = Math.cos, sn = Math.sin;
+        g += "<path d='M" + f1(cx + r0 * c(a - wb)) + " " + f1(cy + r0 * sn(a - wb)) + " L" + f1(cx + R * c(a - wt)) + " " + f1(cy + R * sn(a - wt)) + " L" + f1(cx + R * c(a + wt)) + " " + f1(cy + R * sn(a + wt)) + " L" + f1(cx + r0 * c(a + wb)) + " " + f1(cy + r0 * sn(a + wb)) + "Z' fill='" + coul(a) + "'/>";
+      }
+      g += "<circle cx='" + f1(cx) + "' cy='" + f1(cy) + "' r='" + f1(Rb - 16) + "' fill='none' stroke='#fff' stroke-opacity='.35' stroke-width='2'/>";
+      /* tenons de puzzle : chaque secteur avance une languette dans le suivant */
+      B.forEach(function (b, i) {
+        var ab = -PI / 2 + (i + 1) * dA, rk = Rb * .56, rr = Math.max(10, Rb * .1), da = (rr * .7) / rk, kx = cx + rk * Math.cos(ab + da), ky = cy + rk * Math.sin(ab + da);
+        g += "<circle cx='" + f1(kx) + "' cy='" + f1(ky) + "' r='" + f1(rr) + "' fill='" + b.color + "' stroke='#fff' stroke-width='4'/>";
+        g += "<path d='M" + f1(cx + (rk - rr - 2) * Math.cos(ab)) + " " + f1(cy + (rk - rr - 2) * Math.sin(ab)) + " L" + f1(cx + (rk + rr + 2) * Math.cos(ab)) + " " + f1(cy + (rk + rr + 2) * Math.sin(ab)) + "' stroke='" + b.color + "' stroke-width='7'/>";
+        g += "<circle cx='" + f1(kx) + "' cy='" + f1(ky) + "' r='" + f1(rr - 2) + "' fill='" + b.color + "'/>";
+      });
+      B.forEach(function (b, i) {
+        var am = -PI / 2 + (i + .5) * dA, ri = Rb * (n > 4 ? .66 : .6), ix = cx + ri * Math.cos(am), iy = cy + ri * Math.sin(am);
+        g += "<circle cx='" + f1(ix) + "' cy='" + f1(iy) + "' r='" + (et ? 19 : 23) + "' fill='#fff' opacity='.94'/>" + icone(ix, iy, i % 6, b.color);
+      });
+      return g + "<circle cx='" + f1(cx) + "' cy='" + f1(cy) + "' r='7' fill='#fff' stroke='" + fonce(B[0].color, .2) + "' stroke-width='2'/>";
+    }
+    function pastille(x, y, w, b) {
+      var L = couper(b.label, Math.floor((w - 28) / 9)), h = 16 + L.length * 19, s = "<g class='cm-h'><rect x='" + f1(x + 2) + "' y='" + f1(y + 4) + "' width='" + f1(w) + "' height='" + f1(h) + "' rx='" + f1(Math.min(h / 2, 22)) + "' fill='#000' opacity='.12'/><rect x='" + f1(x) + "' y='" + f1(y) + "' width='" + f1(w) + "' height='" + f1(h) + "' rx='" + f1(Math.min(h / 2, 22)) + "' fill='" + b.color + "'/>";
+      L.forEach(function (l, k) { s += "<text x='" + f1(x + w / 2) + "' y='" + f1(y + 25 + k * 19) + "' text-anchor='middle' font-size='16.5' font-weight='900' fill='#fff'>" + esc(l) + "</text>"; });
+      return { s: s + "</g>", h: h };
+    }
+    function bloc(x, y, w, b) { var p = pastille(x, y, w, b), NC = Math.floor((w - 24) / 7.9); return { s: p.s + liste(b.items, x + 10, y + p.h + 20, NC, b.color), h: p.h + 12 + hListe(b.items, NC) + 8, ph: p.h }; }
+    function hBloc(b, w) { return 16 + couper(b.label, Math.floor((w - 28) / 9)).length * 19 + 12 + hListe(b.items, Math.floor((w - 24) / 7.9)) + 8; }
+    if (et) {
+      var R = 128, cx = Wd / 2, cy = top0 + R, y = cy + R + 34, s = "", w = Wd - 40;
+      B.forEach(function (b, i) { var bl = bloc(20, y, w, b); s += bl.s; y += bl.h + 22; });
+      return svgDe("cm-etroit", Wd, y, alt, B, tt.s + roueD(cx, cy, R) + s);
+    }
+    var R = 165, cx = Wd / 2, bw = 230, cols = [[], []];
+    B.forEach(function (b, i) { var am = -PI / 2 + (i + .5) * dA; cols[Math.cos(am) < -1e-6 ? 0 : 1].push({ b: b, i: i, am: am }); });
+    cols.forEach(function (c) { c.sort(function (p, q) { return Math.sin(p.am) - Math.sin(q.am); }); });
+    var hs = cols.map(function (c) { return c.reduce(function (a, e) { return a + hBloc(e.b, bw) + 30; }, -30); }), Hc = Math.max(hs[0], hs[1], 2 * R + 20), H = top0 + Hc + 30, cy = top0 + Hc / 2, s = "", dessus = "";
+    cols.forEach(function (c, cote) {
+      var y = top0 + (Hc - hs[cote]) / 2, x = cote ? Wd - 20 - bw : 20;
+      c.forEach(function (e) {
+        var bl = bloc(x, y, bw, e.b), my = y + bl.ph / 2, ax = cx + (R + 2) * Math.cos(e.am), ay = cy + (R + 2) * Math.sin(e.am), ex = cx + (R + 26) * Math.cos(e.am), px = cote ? x : x + bw;
+        s += "<path class='cm-l' d='M" + f1(ax) + " " + f1(ay) + " L" + f1(ex) + " " + f1(ay + (my - ay) * .15) + " L" + f1(ex) + " " + f1(my) + " L" + f1(px) + " " + f1(my) + "' fill='none' stroke='" + fonce(e.b.color, .1) + "' stroke-width='3' stroke-linejoin='round'/>";
+        dessus += bl.s; y += bl.h + 30;
+      });
+    });
+    return svgDe("cm-large", Wd, H, alt, B, tt.s + s + roueD(cx, cy, R) + dessus);
+  }
   function bouquet(C, B, alt, Wd) {
     var et = Wd < 600, n = B.length, s = "", dessus = "", tt = titresAmp(Wd / 2, 18, C, et ? Wd - 60 : 300), top0 = 18 + tt.h + 30;
     var G = ["#5D4037", "#1B5E20", "#2E7D32", "#388E3C", "#33691E", "#43A047", "#558B2F", "#2E7D32"];
@@ -1180,13 +1235,14 @@
     var gauche = B.map(function (b) { return /cause|origine|facteur|pourquoi/i.test(b.label) && !/conséquence|effet|impact/i.test(b.label); });
     if (forme === "causes" && (gauche.indexOf(true) < 0 || gauche.indexOf(false) < 0)) forme = "radiale";
     if (forme === "organigramme" && B.length > 5) forme = "radiale";
+    if (forme === "engrenage" && B.length < 2) forme = "radiale";
     var n = ++NUM, h = "", cp = function () { return B.map(function (b) { return Object.assign({}, b); }); };
     if (st === "ardoise" && !carte.garderCouleurs) B.forEach(function (b, i) { b.color = ["#FFD166", "#FF8FA3", "#8BE9FD", "#B9F18C", "#FFB86B", "#D0A9FF"][i % 6]; });
     STYLE = st;
     P = "cm" + n + "a";
-    h += forme === "organigramme" ? arbre(C, cp(), alt) : forme === "diagonale" ? diagonale(C, cp(), alt, 920) : forme === "medaillons" ? medaillons(C, cp(), alt, 920) : forme === "pont" ? pont(C, cp(), alt, 920) : forme === "bouquet" ? bouquet(C, cp(), alt, 920) : forme === "serpentin" ? serpentin(C, cp(), alt, 920) : forme === "onglets" ? onglets(C, cp(), alt, 920) : forme === "capsules" ? capsules(C, cp(), alt, 920) : forme === "zigzag" ? zigzag(C, cp(), alt, 920) : forme === "gouttes" ? gouttes(C, cp(), alt, 920) : forme === "rameaux" ? rameaux(C, cp(), alt, 920) : forme === "tige" ? tige(C, cp(), alt, 920) : forme === "frisev" ? frisev(C, cp(), alt, 920) : forme === "arbreinfo" ? arbreInfo(C, cp(), alt, 920) : forme === "route" ? route(C, cp(), alt, 920) : forme === "fourche" ? fourche(C, cp(), alt, 920) : forme === "doodle" ? doodle(C, cp(), alt, 920) : forme === "blobs" ? blobs(C, cp(), alt, 920) : forme === "arc" ? arc(C, cp(), alt, 920) : forme === "livre" ? livre(C, cp(), alt, 920) : forme === "escalier" ? escalier(C, cp(), alt, 920) : forme === "fleur" ? fleur(C, cp(), alt, 920) : forme === "liege" ? liege(C, cp(), alt, 920) : forme === "ampoule" ? ampoule(C, cp(), alt, 920) : forme === "roue" ? roue(C, cp(), alt, 920) : forme === "poisson" ? poisson(C, cp(), alt, 920) : forme === "arbre" ? arbreDessin(C, cp(), alt, 920) : forme === "frise" ? frise(C, cp(), alt, 920) : forme === "bulles" ? bulles(C, cp(), alt) : forme === "accolade" ? accolade(C, cp(), alt) : forme === "alveoles" ? alveoles(C, cp(), alt, 920) : forme === "flux" ? flux(C, cp(), alt, 920) : forme === "causes" ? causes(C, cp(), alt, 920, gauche) : large(C, cp(), alt);
+    h += forme === "organigramme" ? arbre(C, cp(), alt) : forme === "engrenage" ? engrenage(C, cp(), alt, 920) : forme === "diagonale" ? diagonale(C, cp(), alt, 920) : forme === "medaillons" ? medaillons(C, cp(), alt, 920) : forme === "pont" ? pont(C, cp(), alt, 920) : forme === "bouquet" ? bouquet(C, cp(), alt, 920) : forme === "serpentin" ? serpentin(C, cp(), alt, 920) : forme === "onglets" ? onglets(C, cp(), alt, 920) : forme === "capsules" ? capsules(C, cp(), alt, 920) : forme === "zigzag" ? zigzag(C, cp(), alt, 920) : forme === "gouttes" ? gouttes(C, cp(), alt, 920) : forme === "rameaux" ? rameaux(C, cp(), alt, 920) : forme === "tige" ? tige(C, cp(), alt, 920) : forme === "frisev" ? frisev(C, cp(), alt, 920) : forme === "arbreinfo" ? arbreInfo(C, cp(), alt, 920) : forme === "route" ? route(C, cp(), alt, 920) : forme === "fourche" ? fourche(C, cp(), alt, 920) : forme === "doodle" ? doodle(C, cp(), alt, 920) : forme === "blobs" ? blobs(C, cp(), alt, 920) : forme === "arc" ? arc(C, cp(), alt, 920) : forme === "livre" ? livre(C, cp(), alt, 920) : forme === "escalier" ? escalier(C, cp(), alt, 920) : forme === "fleur" ? fleur(C, cp(), alt, 920) : forme === "liege" ? liege(C, cp(), alt, 920) : forme === "ampoule" ? ampoule(C, cp(), alt, 920) : forme === "roue" ? roue(C, cp(), alt, 920) : forme === "poisson" ? poisson(C, cp(), alt, 920) : forme === "arbre" ? arbreDessin(C, cp(), alt, 920) : forme === "frise" ? frise(C, cp(), alt, 920) : forme === "bulles" ? bulles(C, cp(), alt) : forme === "accolade" ? accolade(C, cp(), alt) : forme === "alveoles" ? alveoles(C, cp(), alt, 920) : forme === "flux" ? flux(C, cp(), alt, 920) : forme === "causes" ? causes(C, cp(), alt, 920, gauche) : large(C, cp(), alt);
     P = "cm" + n + "b";
-    h += forme === "diagonale" ? diagonale(C, cp(), alt, 400) : forme === "medaillons" ? medaillons(C, cp(), alt, 400) : forme === "pont" ? pont(C, cp(), alt, 400) : forme === "bouquet" ? bouquet(C, cp(), alt, 400) : forme === "serpentin" ? serpentin(C, cp(), alt, 400) : forme === "onglets" ? onglets(C, cp(), alt, 400) : forme === "capsules" ? capsules(C, cp(), alt, 400) : forme === "zigzag" ? zigzag(C, cp(), alt, 400) : forme === "gouttes" ? gouttes(C, cp(), alt, 400) : forme === "rameaux" ? rameaux(C, cp(), alt, 400) : forme === "tige" ? tige(C, cp(), alt, 400) : forme === "frisev" ? frisev(C, cp(), alt, 400) : forme === "arbreinfo" ? arbreInfo(C, cp(), alt, 400) : forme === "route" ? route(C, cp(), alt, 400) : forme === "fourche" ? fourche(C, cp(), alt, 400) : forme === "doodle" ? doodle(C, cp(), alt, 400) : forme === "blobs" ? blobs(C, cp(), alt, 400) : forme === "arc" ? arc(C, cp(), alt, 400) : forme === "livre" ? livre(C, cp(), alt, 400) : forme === "escalier" ? escalier(C, cp(), alt, 400) : forme === "fleur" ? fleur(C, cp(), alt, 400) : forme === "liege" ? liege(C, cp(), alt, 400) : forme === "ampoule" ? ampoule(C, cp(), alt, 400) : forme === "roue" ? roue(C, cp(), alt, 400) : forme === "poisson" ? poisson(C, cp(), alt, 400) : forme === "arbre" ? arbreDessin(C, cp(), alt, 400) : forme === "frise" ? frise(C, cp(), alt, 400) : forme === "bulles" ? bullesEtroit(C, cp(), alt) : forme === "accolade" ? accoladeEtroit(C, cp(), alt) : forme === "alveoles" ? alveoles(C, cp(), alt, 400) : forme === "flux" ? flux(C, cp(), alt, 400) : forme === "causes" ? causes(C, cp(), alt, 400, gauche) : etroit(C, cp(), alt);
+    h += forme === "engrenage" ? engrenage(C, cp(), alt, 400) : forme === "diagonale" ? diagonale(C, cp(), alt, 400) : forme === "medaillons" ? medaillons(C, cp(), alt, 400) : forme === "pont" ? pont(C, cp(), alt, 400) : forme === "bouquet" ? bouquet(C, cp(), alt, 400) : forme === "serpentin" ? serpentin(C, cp(), alt, 400) : forme === "onglets" ? onglets(C, cp(), alt, 400) : forme === "capsules" ? capsules(C, cp(), alt, 400) : forme === "zigzag" ? zigzag(C, cp(), alt, 400) : forme === "gouttes" ? gouttes(C, cp(), alt, 400) : forme === "rameaux" ? rameaux(C, cp(), alt, 400) : forme === "tige" ? tige(C, cp(), alt, 400) : forme === "frisev" ? frisev(C, cp(), alt, 400) : forme === "arbreinfo" ? arbreInfo(C, cp(), alt, 400) : forme === "route" ? route(C, cp(), alt, 400) : forme === "fourche" ? fourche(C, cp(), alt, 400) : forme === "doodle" ? doodle(C, cp(), alt, 400) : forme === "blobs" ? blobs(C, cp(), alt, 400) : forme === "arc" ? arc(C, cp(), alt, 400) : forme === "livre" ? livre(C, cp(), alt, 400) : forme === "escalier" ? escalier(C, cp(), alt, 400) : forme === "fleur" ? fleur(C, cp(), alt, 400) : forme === "liege" ? liege(C, cp(), alt, 400) : forme === "ampoule" ? ampoule(C, cp(), alt, 400) : forme === "roue" ? roue(C, cp(), alt, 400) : forme === "poisson" ? poisson(C, cp(), alt, 400) : forme === "arbre" ? arbreDessin(C, cp(), alt, 400) : forme === "frise" ? frise(C, cp(), alt, 400) : forme === "bulles" ? bullesEtroit(C, cp(), alt) : forme === "accolade" ? accoladeEtroit(C, cp(), alt) : forme === "alveoles" ? alveoles(C, cp(), alt, 400) : forme === "flux" ? flux(C, cp(), alt, 400) : forme === "causes" ? causes(C, cp(), alt, 400, gauche) : etroit(C, cp(), alt);
     STYLE = "main";
     return "<div class='cm cm-" + forme + " cm-s-" + st + "' data-forme='" + forme + "'>" + h + "</div>";
   }
