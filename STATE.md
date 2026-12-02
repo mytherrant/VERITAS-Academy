@@ -1,3 +1,11 @@
+## Apprendre : anglais 1re, lot 16 à verrou (02/12/2026, branche apprendre-anglais-1re-lot16)
+
+Suite des lots 13 à 15 (#448, #450, #480). 6 leçons NOUVELLES à verrou, chacune en 1re A, C et D (18 JSON) : rang 17 `listening-requesting-services` (Garoua, guichet de la mairie, 120 × 3 min), rang 38 `writing-health-issues` (Nkongsamba, déshydratation, 900 × 1,5 L), rang 40 `speaking-work-culture` (boulangerie de Dschang, 6/300 = 2 % de retards), rang 43 `listening-civic-responsibilities` (Bafoussam, caniveaux, 2 000 kg ÷ 40), rang 51 `writing-basic-freedoms` (Ngaoundéré, art. 19 DUDH, 28/40 = 70 %), rang 53 `speaking-verbal-nonverbal-media` (Ebolowa, fausse vidéo, 18 × 300 × 5). Gabarit complet : définition en 1re partie, 3 parties, APC + labo « choix », 10 QCM, fil d'indices, 2 planches 2D + 1 planche 3D par leçon.
+
+- **Évaluations enrichies** au format des annales du Probatoire 2024-2025 et des séquentielles de 1re du site (section A grammaire / B vocabulaire avec mots entre parenthèses, réécriture « as instructed », question tag, voix passive ; items repris de l'épreuve 2025 : *hoisted*, *volunteer*, *credited*, *pin code*, *You cannot travel without a passport*).
+- **Sources et JSON HORS DÉPÔT** (artifact privé + zip remis à Jacques). Aperçus seuls dans `apprendre/apercus-1re-{a,c,d}.js` (bloc « AJOUT lot 16 anglais 1re (abonnés) »).
+- Reste en anglais 1re : rangs 61, 63 ; puis anglais Tle.
+
 ## Apprendre : lot 15 d'anglais de 1re (A, C, D) à verrou — compétences (01/12/2026, branche apprendre-anglais-1re-lot15-v2)
 
 Demande de Jacques : « oui fusionne et continue les autres » (#450 fusionnée). Rangs revérifiés libres (rang + `cle`) sur master 762057a.
