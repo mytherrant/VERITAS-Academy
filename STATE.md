@@ -1,3 +1,8 @@
+## Apprendre : géographie de 6e, lot 5 gratuit (02/12/2026, branche geo-6e-lot5)
+
+Fichier `apprendre/_src/48-geo-6e-5.js` (en-tête = celui de 43 jusqu'au rang 1, `evalApc` inclus), 3 leçons GRATUITES : rang 13 `6e-geo-atmosphere` (vol Douala-Paris, 30 − 6 × 11 = − 36 °C, couches, ozone, effet de serre), rang 14 `6e-geo-circulation-atmospherique` (Maroua, HP → BP, harmattan / mousson, FIT, alizés), rang 15 `6e-geo-perturbations-atmospheriques` (orage à Douala, 6 s × 340 m ≈ 2 km, 80 mm × 2 000 m², consignes de sécurité). Évaluation au format APC. Suite : rangs 16 à 22 (dossier perturbations au Cameroun, TP mécanismes de la pluie, changements climatiques, structure du globe, plaques, instabilité, dossier séismes/volcans).
+⚠️ Pour un nouveau lot de géographie 6e : copier l'en-tête de 43 JUSQU'AU marqueur « RANG 1 » (et non « lignes 5 à 96 », qui coupent désormais `evalApc`).
+
 ## Apprendre : leçons gratuites de français et de philosophie enrichies par les livrets (02/12/2026, branche livrets-enrichissement)
 
 Demande de Jacques : « puise dans mes livrets pour enrichir les situations, les évaluations, les contenus ». Nouveau fichier `apprendre/_src/47-livrets-enrichissement.js` (chargé après les autres) : il AJOUTE des parties aux 8 leçons gratuites de français et de philosophie, sans toucher à leurs sources (insertion avant « Entraînement au format de l'examen », ou à la fin).
