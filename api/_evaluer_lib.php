@@ -101,10 +101,20 @@ if (!function_exists('ev_dir')) {
      * élèves qui commencent ensemble ne doivent rien déclencher. On borne donc
      * chaque évaluation et chaque copie, et on refuse en 200 {ok:false}.
      */
-    function ev_debit(string $cle, int $maxParMinute): bool {
+    /**
+     * Compteur de débit : vrai si la limite est dépassée. $fenetre en secondes
+     * (60 par défaut). $compter = false lit sans compter : vrai si le compteur
+     * a déjà atteint $max (pour refuser AVANT de répondre quoi que ce soit).
+     */
+    function ev_debit(string $cle, int $maxParMinute, bool $compter = true, int $fenetre = 60): bool {
         $dir = (defined('VRT_RATE_DIR') ? (string) VRT_RATE_DIR : __DIR__ . '/data/_rate') . '/';
         if (!is_dir($dir)) @mkdir($dir, 0750, true);
-        $f = $dir . 'ev_' . substr(hash('sha256', $cle), 0, 20) . '_' . intdiv(time(), 60) . '.txt';
+        $fenetre = max(1, $fenetre);
+        $f = $dir . 'ev_' . substr(hash('sha256', $cle . '|' . $fenetre), 0, 20) . '_' . intdiv(time(), $fenetre) . '.txt';
+        if (!$compter) {
+            if (!is_file($f)) return false;
+            return (int) @file_get_contents($f) >= $maxParMinute;
+        }
         $h = @fopen($f, 'c+');
         if (!$h) return true;   // compteur illisible : on refuse (sinon toutes les limites tombent)
         flock($h, LOCK_EX);
@@ -112,7 +122,7 @@ if (!function_exists('ev_dir')) {
         ftruncate($h, 0); rewind($h); fwrite($h, (string) $n);
         flock($h, LOCK_UN); fclose($h);
         if (random_int(1, 200) === 1) {   // ménage des compteurs des minutes passées
-            foreach ((array) glob($dir . 'ev_*_*.txt') as $v) { if (is_file($v) && filemtime($v) < time() - 300) @unlink($v); }
+            foreach ((array) glob($dir . 'ev_*_*.txt') as $v) { if (is_file($v) && filemtime($v) < time() - 7200) @unlink($v); }
         }
         return $n > $maxParMinute;
     }

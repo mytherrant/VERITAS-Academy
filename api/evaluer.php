@@ -189,6 +189,11 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
         if ($ev['groupes'] && !in_array($groupe, (array) $ev['groupes'], true)) ev_refus('groupe');
         /* Une copie par élève : par compte s'il est connecté, sinon par nom + prénom + matricule. */
         $ident = $acc !== null ? 'a:' . ev_acc_id($acc) : 'n:' . ev_norm($nom) . '|' . ev_norm($pre) . '|' . ev_norm($mat);
+        /* « Déjà commencé » dit qu'un nom a composé : on ne laisse pas sonder une
+           classe nom par nom. Au-delà de 20 refus par minute (60 par heure)
+           depuis une adresse, plus aucune réponse, avant même de chercher. */
+        $cleDj = $jeton . '|' . vrt_client_ip();
+        if (ev_debit('dj_' . $cleDj, 20, false) || ev_debit('djh_' . $cleDj, 60, false, 3600)) ev_refus('debit');
         $res = ev_verrou('ev_' . $jeton, function () use ($ev, $jeton, $ident, $nom, $pre, $mat, $groupe, $acc) {
             $fIds = ev_dir() . '/ev_' . $jeton . '/_ids.json';
             $ids = ev_lire($fIds);
@@ -197,7 +202,7 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
                 $ids = [];
             }
             $h = hash('sha256', $ident);
-            if (isset($ids[$h])) return ['deja' => true];
+            if (isset($ids[$h])) return ['deja' => true, 'cid' => (string) ($ids[$h]['cid'] ?? '')];
             if (count($ids) >= (int) $ev['maxCopies']) return ['complet' => true];
             $cid = ev_rand(9);
             $code = ev_code();
@@ -220,15 +225,29 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
             if (!ev_ecrire($fIds, $ids)) { @unlink(ev_copie_fichier($jeton, $cid)); return ['erreur' => true]; }
             return ['copie' => $c, 'code' => $code];
         });
-        if (!empty($res['deja'])) ev_refus('deja_commence');
+        if (!empty($res['deja'])) {
+            ev_debit('dj_' . $cleDj, 20); ev_debit('djh_' . $cleDj, 60, true, 3600);
+            /* L'enseignant voit, sur la copie, qu'on a tenté de l'ouvrir de nouveau
+               à ce nom (l'élève sur un autre appareil, ou quelqu'un d'autre). */
+            if (ev_cid_ok((string) $res['cid'])) {
+                /* Empreinte salée : l'adresse ne se retrouve pas en essayant les 4 milliards d'IPv4. */
+                $empreinte = substr(hash_hmac('sha256', vrt_client_ip(), defined('VRT_HMAC_KEY') ? (string) VRT_HMAC_KEY : __FILE__), 0, 8);
+                ev_copie_modifier($jeton, (string) $res['cid'], function (array &$c) use ($empreinte) {
+                    $c['refusN'] = (int) ($c['refusN'] ?? 0) + 1;
+                    $l = (array) ($c['refus'] ?? []); $l[] = ['t' => time(), 'ip' => $empreinte];
+                    $c['refus'] = array_slice($l, -20);
+                });
+            }
+            ev_refus('deja_commence');
+        }
         if (!empty($res['complet'])) ev_refus('complet');
         if (empty($res['copie'])) ev_refus('indisponible');
         /* Élève connecté : le lien circule (groupes WhatsApp), il n'ouvre donc
            la classe — son forum, ses annonces — qu'à un élève de la liste
-           d'appel, reconnu au nom DE SON COMPTE (pas au nom tapé) et, si la
-           liste porte un matricule, au matricule saisi. Le nom d'un compte se
-           déclare librement : le matricule est la vraie barrière, quand
-           l'enseignant l'a mis. Un élève que l'enseignant a retiré ne rentre
+           d'appel, reconnu au nom DE SON COMPTE (pas au nom tapé) ET au
+           matricule saisi, qui doit figurer sur sa ligne. Le nom d'un compte se
+           déclare librement : sans matricule sur la liste, pas d'entrée seule,
+           l'élève fait une demande. Un élève que l'enseignant a retiré ne rentre
            pas seul. Les autres composent et attendent son accord. */
         if ($acc !== null && (string) ($ev['classeId'] ?? '') !== '') {
             $a = ev_acc_id($acc); $nomA = ev_acc_nom($acc);
@@ -242,7 +261,7 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
                         $ne = ev_norm((string) ($e['n'] ?? ''));
                         $me = ev_norm((string) ($e['m'] ?? ''));
                         if ($ne !== '' && ($ne === trim($an . ' ' . $ap) || $ne === trim($ap . ' ' . $an))
-                            && ($me === '' || $me === $mn)) { $surListe = true; break; }
+                            && $me !== '' && $me === $mn) { $surListe = true; break; }
                     }
                 }
                 if ($surListe && count((array) $cl['membres']) < 300) {
@@ -603,6 +622,7 @@ if ($action === 'suivi') {
                 'compte' => $c['compte'] !== '', 'etat' => ev_etat_copie($c, $t), 'debut' => (int) $c['debut'], 'fin' => (int) $c['fin'],
                 'remise' => (int) $c['remise'], 'mode' => (string) $c['remiseMode'], 'sorties' => (int) $c['sorties'],
                 'appareils' => (int) ($c['appareils'] ?? 1), 'maj' => (int) ($c['maj'] ?? 0), 'sujet' => $c['sujetLettre'],
+                'refus' => (int) ($c['refusN'] ?? 0),
                 'repondues' => count(array_filter((array) $c['reponses'], function ($v) { return trim((string) $v) !== ''; })),
                 'photos' => array_sum(array_map('count', array_map(function ($x) { return (array) $x; }, (array) $c['photos']))),
                 'note' => ev_note20($c, (array) ($s['zones'] ?? []), (float) $ev['bareme']), 'valide' => !empty($c['valide'])];
