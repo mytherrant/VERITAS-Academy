@@ -898,6 +898,8 @@ html body #mx .mx-puces :is(span,a,button){background:none!important;border:0!im
 :is(:is(.card,.tile) > a.dl:only-of-type,:is(.card,.tile,.loupe) a.go,a.pl-c,#vrt-lien):hover :is(.pl-go,#vrt-lien),:is(:is(.card,.tile,.loupe) a.go,#vrt-lien):hover{filter:none;text-decoration:underline}
 /* Illustration de profil (titres du plan : Élèves, Parents, Enseignants…). */
 a.pl-c .pl-go{align-self:center!important}  /* cartes du plan : contenu centré */
+img.i3d.i3d-photo{border-radius:50%!important;object-fit:cover!important;box-shadow:0 4px 12px rgba(0,17,54,.18)}
+img.i3d.i3d-profil{border-radius:50%!important;object-fit:cover!important;box-shadow:0 6px 16px rgba(0,17,54,.18)}
 img.i3d.i3d-profil{width:72px!important;height:72px!important;display:block;margin:0 auto 6px}
 
 /* 02/12/2026 « enlève les encadrés ; change les puces et réduis l'interligne »

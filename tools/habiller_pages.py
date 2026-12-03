@@ -854,6 +854,8 @@ html body #mx .mx-puces :is(span,a,button){background:none!important;border:0!im
 :is(:is(.card,.tile) > a.dl:only-of-type,:is(.card,.tile,.loupe) a.go,a.pl-c,#vrt-lien):hover :is(.pl-go,#vrt-lien),:is(:is(.card,.tile,.loupe) a.go,#vrt-lien):hover{filter:none;text-decoration:underline}
 /* Illustration de profil (titres du plan : Élèves, Parents, Enseignants…). */
 a.pl-c .pl-go{align-self:center!important}  /* cartes du plan : contenu centré */
+img.i3d.i3d-photo{border-radius:50%!important;object-fit:cover!important;box-shadow:0 4px 12px rgba(0,17,54,.18)}
+img.i3d.i3d-profil{border-radius:50%!important;object-fit:cover!important;box-shadow:0 6px 16px rgba(0,17,54,.18)}
 img.i3d.i3d-profil{width:72px!important;height:72px!important;display:block;margin:0 auto 6px}
 
 /* 02/12/2026 « enlève les encadrés ; change les puces et réduis l'interligne »
@@ -915,7 +917,7 @@ def retirer_blocs(s):
     return re.sub(r'<!--vrt-habillage:([a-z]+)-->[\s\S]*?<!--/vrt-habillage:\1-->\n', '', s)
 
 
-REV_HABILLAGE = '.40'   # 03/12/2026 : liens au lieu des boutons pleins, icônes du plan ;   # 03/12/2026 : sans cadres sur toutes les familles ;   # 02/12/2026 : sans cadres, puces de cours, interligne ;   # 02/12/2026 : icônes 3D à nu, en-tête de cours, avatar Ambassa ;   # 02/12/2026 : icônes 3D et numérotation des pages de cours ;   # 02/12/2026 : polices des pages de cours (Roboto) ;   # 30/10/2026 (sombre par inversion, traducteur, jeton IA) — à changer quand veritas-habillage.css, veritas-harmonie.js ou vitrine.js changent
+REV_HABILLAGE = '.41'   # 03/12/2026 : illustrations photographiques des personnes ;   # 03/12/2026 : liens au lieu des boutons pleins, icônes du plan ;   # 03/12/2026 : sans cadres sur toutes les familles ;   # 02/12/2026 : sans cadres, puces de cours, interligne ;   # 02/12/2026 : icônes 3D à nu, en-tête de cours, avatar Ambassa ;   # 02/12/2026 : icônes 3D et numérotation des pages de cours ;   # 02/12/2026 : polices des pages de cours (Roboto) ;   # 30/10/2026 (sombre par inversion, traducteur, jeton IA) — à changer quand veritas-habillage.css, veritas-harmonie.js ou vitrine.js changent
 
 
 def _empreinte(chemin):
