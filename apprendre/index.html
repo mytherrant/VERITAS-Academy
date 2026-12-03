@@ -106,6 +106,17 @@
 .act-l a:hover{background:#F7F9FE}
 .act-l b{display:block;font-size:14px;line-height:1.35;color:var(--titre);font-weight:600}
 .act-l small{font-size:12px;color:var(--gris)}
+/* 03/12/2026 : « mets un peu de couleur à infos MINESEC pour qu’on la remarque vite » (Jacques). */
+.carte-a.act-min{background:#EAF6EE;box-shadow:0 4px 0 #BCE0C8}
+.act-min h3{color:#0B5E33}
+.act-ico{flex:0 0 34px;object-fit:contain}
+.act-off{margin-left:auto;font:700 11px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:#fff;background:#0E7A43;border-radius:999px;padding:3px 9px}
+.act-min .act-l a{background:#fff;margin-bottom:6px}
+.act-min .act-l a:hover{background:#F4FBF6;box-shadow:0 0 0 2px #BCE0C8}
+.act-min .act-l b{color:#0B3D24}
+.act-min .act-src a{color:#0B5E33}
+.cv-img{width:44px;height:44px;object-fit:contain}
+.cv-i:has(.cv-img){background:none}
 .act-tag{display:inline-block;font:700 11px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:#C24E00;background:#FDF1E8;border-radius:999px;padding:2px 8px;margin-bottom:4px}
 .act-att,.act-vide{color:var(--gris);font-size:14px;margin:0}
 .cv{margin-top:16px}
@@ -211,7 +222,7 @@
         <div class="carte-a cv" id="anCv"></div>
       </div>
       <div>
-        <div class="carte-a"><h3><svg class="si" width="20" height="20" aria-hidden="true"><use href="/assets/veritas-icons.svg#i-megaphone"/></svg>Actualités MINESEC</h3><div id="anAct" aria-live="polite"></div></div>
+        <div class="carte-a act-min"><h3><img class="act-ico" src="/assets/3d/r-parchemin.webp" width="34" height="34" alt="" aria-hidden="true" decoding="async" draggable="false">Actualités MINESEC<span class="act-off">Officiel</span></h3><div id="anAct" aria-live="polite"></div></div>
       </div>
     </div>
   </section>
@@ -252,7 +263,7 @@
 <script src="jeu.js?v=20261201e"></script>
 <script src="tuteur.js?v=s20261201a"></script>
 <script src="atelier.js?v=20261110a"></script>
-<script src="calendrier.js?v=s20261202s"></script>
+<script src="calendrier.js?v=s20261203i"></script>
 <script>
 (function(){
   "use strict";

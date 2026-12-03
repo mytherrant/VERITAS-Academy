@@ -251,7 +251,7 @@
     var ex = examen(c), salons = (Array.isArray(CC.salons) && CC.salons.length) ? CC.salons.map(String) : ["Général", "Annonces", "Français", "Mathématiques", "Sciences"];
     if (CC.cvMasquer) { el.innerHTML = ""; el.hidden = true; return; }
     el.innerHTML =
-      '<div class="cv-t"><span class="cv-i">' + si("i-users", 26) + '</span><div><b>Classe virtuelle de ' + esc(c) + '</b>' +
+      '<div class="cv-t"><span class="cv-i">' + '<img class="cv-img" src="/assets/3d/r-tableau.webp" width="44" height="44" alt="" aria-hidden="true" decoding="async" draggable="false">' + '</span><div><b>Classe virtuelle de ' + esc(c) + '</b>' +
       '<small>Tes enseignants et les élèves de ta classe, au même endroit.</small></div></div>' +
       '<ul class="cv-s">' + salons.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") + '</ul>' +
       '<p class="cv-p">Pose une question sur une leçon, récupère les annonces et les corrigés' + (ex ? ", prépare le " + esc(ex.nom) + " à plusieurs" : "") + '. Réservée aux élèves inscrits au centre.</p>' +
