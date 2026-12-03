@@ -39,6 +39,10 @@ vm.createContext(ctx);
 const charger = (f) => vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: f });
 
 charger(A('progressions.js'));
+/* 02/12/2026 : le français n'a AUCUN trimestre dans la progression (12 classes) :
+   ses leçons valaient 0 (ouvertes à tout pack). L'Atelier aligne chaque chapitre
+   de français sur sa séquence (apprendre/atelier.js) : on prend ce découpage. */
+charger(A('atelier.js'));
 /* lecons.js déclare VRT_L ; les aperçus l'appellent. */
 vm.runInContext('var VRT_L, VRT_A;', ctx);
 const lecons = fs.readFileSync(A('lecons.js'), 'utf8')
@@ -80,6 +84,11 @@ function sequencesDe(classe, intitule) {
     const moitie = Math.ceil(rangs.length / 2);
     rangs.forEach((r, i) => { seq[r] = i < moitie ? 2 * T - 1 : 2 * T; });
   });
+  /* Règle à garder ÉGALE à sequencesDe() d'apprendre/calendrier.js (« Ma semaine »). */
+  const at = (ctx.window.VRT_ATELIER || {})[classe];
+  if (!Object.keys(seq).length && intitule === 'Français' && at && Array.isArray(at.seq)) {
+    chaps.forEach((ch, i) => { const s = at.seq[i]; if (s) (ch[1] || []).forEach((l) => { seq[l[0]] = s; }); });
+  }
   return (cacheSeq[k] = seq);
 }
 
