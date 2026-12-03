@@ -607,6 +607,25 @@
   "u": "/ressources/sequentielles/3e-blanc-expression.html"
  },
  {
+  "id": "1re-a-seq1-langue",
+  "classe": "1re A",
+  "m": "langue",
+  "mat": "francais",
+  "matiere": "Français : langue française",
+  "seq": 1,
+  "rangs": [
+   26,
+   27,
+   28,
+   31,
+   32,
+   33,
+   16,
+   17
+  ],
+  "u": "/ressources/sequentielles/1re-a-seq1-langue.html"
+ },
+ {
   "id": "1re-c-seq1-langue",
   "classe": "1re C",
   "m": "langue",
@@ -859,6 +878,23 @@
   "u": "/ressources/sequentielles/1re-d-seq5-langue.html"
  },
  {
+  "id": "1re-a-seq1-litterature",
+  "classe": "1re A",
+  "m": "litterature",
+  "mat": "francais",
+  "matiere": "Français : littérature",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   14,
+   15,
+   29,
+   30
+  ],
+  "u": "/ressources/sequentielles/1re-a-seq1-litterature.html"
+ },
+ {
   "id": "1re-c-seq1-litterature",
   "classe": "1re C",
   "m": "litterature",
@@ -1109,6 +1145,28 @@
    71
   ],
   "u": "/ressources/sequentielles/1re-d-seq5-litterature.html"
+ },
+ {
+  "id": "1re-a-seq1-mathematiques",
+  "classe": "1re A",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "u": "/ressources/sequentielles/1re-a-seq1-mathematiques.html"
  },
  {
   "id": "1re-c-seq1-mathematiques",
@@ -2892,6 +2950,30 @@
   "u": "/ressources/sequentielles/3e-blanc-svt.html"
  },
  {
+  "id": "1re-a-seq1-anglais",
+  "classe": "1re A",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "u": "/ressources/sequentielles/1re-a-seq1-anglais.html"
+ },
+ {
   "id": "1re-c-seq1-anglais",
   "classe": "1re C",
   "m": "anglais",
@@ -3464,6 +3546,21 @@
   "u": "/ressources/sequentielles/3e-blanc-anglais.html"
  },
  {
+  "id": "1re-a-seq1-histoire",
+  "classe": "1re A",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "u": "/ressources/sequentielles/1re-a-seq1-histoire.html"
+ },
+ {
   "id": "1re-c-seq1-histoire",
   "classe": "1re C",
   "m": "histoire",
@@ -3856,6 +3953,21 @@
   "u": "/ressources/sequentielles/3e-blanc-histoire.html"
  },
  {
+  "id": "1re-a-seq1-geographie",
+  "classe": "1re A",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "u": "/ressources/sequentielles/1re-a-seq1-geographie.html"
+ },
+ {
   "id": "3e-seq1-geographie",
   "classe": "3e",
   "m": "geographie",
@@ -4080,6 +4192,20 @@
    0
   ],
   "u": "/ressources/sequentielles/3e-blanc-geographie.html"
+ },
+ {
+  "id": "1re-a-seq1-ecm",
+  "classe": "1re A",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3
+  ],
+  "u": "/ressources/sequentielles/1re-a-seq1-ecm.html"
  },
  {
   "id": "1re-c-seq1-ecm",
@@ -4456,6 +4582,22 @@
   "u": "/ressources/sequentielles/3e-blanc-ecm.html"
  },
  {
+  "id": "1re-a-seq1-philosophie",
+  "classe": "1re A",
+  "m": "philosophie",
+  "mat": "philo",
+  "matiere": "Philosophie",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "u": "/ressources/sequentielles/1re-a-seq1-philosophie.html"
+ },
+ {
   "id": "1re-c-seq3-philosophie",
   "classe": "1re C",
   "m": "philosophie",
@@ -4546,6 +4688,24 @@
    21
   ],
   "u": "/ressources/sequentielles/1re-d-seq5-philosophie.html"
+ },
+ {
+  "id": "1re-a-seq1-informatique",
+  "classe": "1re A",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "u": "/ressources/sequentielles/1re-a-seq1-informatique.html"
  },
  {
   "id": "1re-c-seq1-informatique",
@@ -4846,6 +5006,21 @@
   "u": "/ressources/sequentielles/3e-blanc-informatique.html"
  },
  {
+  "id": "1re-a-seq1-espagnol",
+  "classe": "1re A",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "u": "/ressources/sequentielles/1re-a-seq1-espagnol.html"
+ },
+ {
   "id": "3e-seq1-espagnol",
   "classe": "3e",
   "m": "espagnol",
@@ -5074,6 +5249,26 @@
    0
   ],
   "u": "/ressources/sequentielles/3e-blanc-espagnol.html"
+ },
+ {
+  "id": "1re-a-seq1-allemand",
+  "classe": "1re A",
+  "m": "allemand",
+  "mat": "allemand",
+  "matiere": "Allemand",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "u": "/ressources/sequentielles/1re-a-seq1-allemand.html"
  },
  {
   "id": "3e-seq1-allemand",
