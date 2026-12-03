@@ -47778,9 +47778,15 @@ window._vtProofFeed = function(){
     // « Live » : un message surgit, vit quelques secondes, puis s'efface ; ils
     // s'empilent (max MAX). GAP < LIFE => on en voit souvent 2 à l'écran.
     var LIFE = 5200; // durée d'affichage d'un message (ms)
-    var GAP  = 3400; // délai entre deux apparitions (ms)
+    // 03/12/2026 (fluidité) : chaque carte ajoutée relance les passes de mise en
+    // forme de toute la page (icônes, couleurs) — sans fin, toutes les 3,4 s, la
+    // page des packs ne se posait jamais. Plus espacé, et 8 messages au plus.
+    var GAP  = 6000; // délai entre deux apparitions (ms)
+    var NB_MAX = 8, nb = 0;
     var MAX  = (window.innerWidth < 1000) ? 2 : 3; // moins de cartes empilées sur mobile
     var pop = function(){
+      if(document.hidden) return;                       // onglet caché : rien à montrer
+      if(++nb > NB_MAX){ clearInterval(window._vtProofTimer); return; }  // timer gardé : pas de relance
       var e = evs[i % evs.length]; i++;
       var when = _vtProofWhen(e.d);
       var card = document.createElement('div');
