@@ -276,6 +276,35 @@ html:has(#vrtBurger:not([hidden])) body > div:has([aria-label="Professeur Ambass
 :root[data-vrt-theme="sombre"] .vmn-col:hover,:root[data-vrt-theme="sombre"] .vmn-i:hover{background:rgba(255,255,255,.06)!important;color:#F2F5FC!important}
 
 
+/* ── 02/12/2026 « les polices et styles des pages de cours » (Jacques) ──────
+   Les pages de cours d'Apprendre affichent Roboto : modele.css y fait pointer
+   le nom « Poppins » vers les fichiers Roboto (assets/polices/). Même geste
+   ici, pour toutes les pages habillées (constellation, parcours, corrigés,
+   ressources, livrets…) : chaque règle qui demande Poppins s'affiche en
+   Roboto, sans retoucher les ~950 pages une à une. Déclarées APRÈS
+   polices.css, ces règles l'emportent sur les vraies faces Poppins. */
+@font-face{font-family:'Roboto';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/polices/roboto-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/polices/roboto-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/polices/roboto-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/polices/roboto-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/polices/roboto-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/polices/roboto-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Roboto';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/polices/roboto-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Graisses 600 et 800 (titres des pages LWS) : sur Roboto 700, sinon la vraie Poppins revient. */
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/polices/roboto-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/polices/roboto-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/polices/roboto-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/polices/roboto-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Roboto';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/polices/roboto-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/polices/roboto-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/polices/roboto-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/polices/roboto-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/polices/roboto-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/polices/roboto-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/polices/roboto-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/polices/roboto-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/polices/roboto-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
 /* ════════════════════════════════════════════════════════════════════════
    EXEMPTIONS — l'habillage garde ses graisses et sa mise en page
    ════════════════════════════════════════════════════════════════════════
@@ -453,6 +482,15 @@ nav.vrt-outil [aria-controls="vrtBurger"]{width:42px!important;height:42px!impor
 :root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ol:not([class]) > li:nth-child(6n+4)::before{background-color:#5B4FA8!important}
 :root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ol:not([class]) > li:nth-child(6n+5)::before{background-color:#B03A6E!important}
 :root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ol:not([class]) > li:nth-child(6n+6)::before{background-color:#A84200!important}
+/* 02/12/2026 « harmonise les numérotations » : le numéro des pages de cours
+   (apprendre/modele.css, .lg .n) — cercle blanc, bord et chiffre de la teinte,
+   halo pâle — au lieu de la pastille pleine. Même alternance de six teintes. */
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ol:not([class]) > li:nth-child(6n+1)::before{background:#fff!important;color:#1E499B!important;border:2px solid #1E499B!important;box-shadow:0 0 0 3px color-mix(in srgb,#1E499B 14%,transparent)!important;font-weight:700!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ol:not([class]) > li:nth-child(6n+2)::before{background:#fff!important;color:#0E7C86!important;border:2px solid #0E7C86!important;box-shadow:0 0 0 3px color-mix(in srgb,#0E7C86 14%,transparent)!important;font-weight:700!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ol:not([class]) > li:nth-child(6n+3)::before{background:#fff!important;color:#007E11!important;border:2px solid #007E11!important;box-shadow:0 0 0 3px color-mix(in srgb,#007E11 14%,transparent)!important;font-weight:700!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ol:not([class]) > li:nth-child(6n+4)::before{background:#fff!important;color:#5B4FA8!important;border:2px solid #5B4FA8!important;box-shadow:0 0 0 3px color-mix(in srgb,#5B4FA8 14%,transparent)!important;font-weight:700!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ol:not([class]) > li:nth-child(6n+5)::before{background:#fff!important;color:#B03A6E!important;border:2px solid #B03A6E!important;box-shadow:0 0 0 3px color-mix(in srgb,#B03A6E 14%,transparent)!important;font-weight:700!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ol:not([class]) > li:nth-child(6n+6)::before{background:#fff!important;color:#A84200!important;border:2px solid #A84200!important;box-shadow:0 0 0 3px color-mix(in srgb,#A84200 14%,transparent)!important;font-weight:700!important}
 
 /* ════════════════════════════════════════════════════════════════════════
    LECTURE « LWS » — fond blanc, texte plus grand, téléphone rempli (25/10/2026)
@@ -811,3 +849,86 @@ html body .cl .go *{color:#fff!important}
 ):not([style*="text-align"]){text-align:inherit!important;hyphens:manual!important;-webkit-hyphens:manual!important}
 #VISITOR#VISITOR#VISITOR :is(p,.acc-plan-av li,.vbook-desc,.lx-catcard-desc,.lws-path-d,.vsec-tx,.acc-foot-tx,.acc-promesse-tx):not([style*="text-align"]){
   text-align:inherit!important;hyphens:manual!important;-webkit-hyphens:manual!important}
+
+/* ════════════════════════════════════════════════════════════════════════
+   ICÔNES 3D SANS FORME · EN-TÊTE DES PAGES DE COURS — 02/12/2026
+   ════════════════════════════════════════════════════════════════════════
+   « Icônes en 3D sans forme autour ; utilise la bonne en-tête de cours »
+   (Jacques). Sur les pages de cours d'Apprendre, l'illustration 3D est posée
+   à nu (ni rond, ni tuile) et l'en-tête est sobre : fond blanc, pastille de
+   couleur, titre bleu nuit aligné à gauche, chapeau gris, pas de carte.
+   Placé EN FIN de feuille : l'emporte, à importance égale, sur le dégradé
+   maillé (29/10) et sur les en-têtes #mx de tools/methodes/_methode.css.
+   background-color passe au blanc : veritas-harmonie.js le lit pour choisir
+   l'encre du titre (bleu nuit sur blanc). */
+/* #vrt-3d-sans-forme n'existe pas : dans :is(), il donne à la règle le poids d'un identifiant,
+   seul moyen de battre .orb.t-cyan .ic{…!important} des pages. */
+:is(.ic,.ico,.disc,.mx-med,.res-p,.med,.medaillon,.pastille,.pl-ico,#vrt-3d-sans-forme):has(> img.i3d),
+span:has(> img.i3d:only-child){background:none!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important}
+:is(.ic,.ico,.disc,.mx-med,.med,.medaillon,#vrt-3d-sans-forme):has(> img.i3d)::before,
+:is(.ic,.ico,.disc,.mx-med,.med,.medaillon,#vrt-3d-sans-forme):has(> img.i3d)::after{display:none!important}
+
+/* Sans rond, l'illustration prend toute la place du médaillon (comme sur les pages de cours). */
+:is(.ic,.ico,.disc,.med,.medaillon,.pl-ico,#vrt-3d-sans-forme):has(> img.i3d) > img.i3d{width:100%!important;height:100%!important;max-width:56px;max-height:56px}
+
+header.top,.eh,.vh-hero{background:#fff!important;background-color:#fff!important;color:#001136;text-align:left;overflow:visible}
+header.top,.vh-hero{padding:2.4rem 1rem 1.2rem!important}
+header.top::after,.vh-hero::after{display:none!important}
+header.top .badge,.eh .kicker,.vh-hero .badge{border:0!important;background:#0E7C86!important;color:#fff!important;
+  padding:.38rem .9rem!important;letter-spacing:.09em}
+header.top h1,.eh h1,.vh-hero h1{color:#001136!important;margin:.75rem 0 .55rem!important;text-align:left;font-weight:700!important}
+header.top p,.eh p.sub,.vh-hero p,.vh-hero>div:not(.badge){color:#4D5163!important;margin:.2rem 0 0!important;text-align:left!important}
+header.top p a,.vh-hero p a{color:#1E499B}
+header.top :is(p,div) :is(strong,b),.eh :is(strong,b),.vh-hero :is(strong,b){color:#001136!important}
+.eh .chip .i,.eh .chip b,.eh h1 .or{color:#A84200!important}
+html body #mx .mx-ent{background:none!important;border:0!important;border-radius:0!important;padding:4px 0 8px!important;margin:0 0 20px!important}
+html body #mx .mx-med{flex:0 0 72px!important;width:72px!important;height:72px!important}
+html body #mx .mx-med img.i3d{width:64px!important;height:64px!important}
+html body #mx .mx-bref{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 12px!important}
+html body #mx .mx-bref .mx-chapo{font-style:normal!important;color:#4D5163!important;text-align:left!important}
+html body #mx .mx-puces :is(span,a,button){background:none!important;border:0!important;padding:4px 12px 4px 0!important}
+/* 03/12/2026 « change les encadrés colorés » (Jacques) : le bouton plein
+   « Ouvrir → » des cartes (plan, corrigés, livrets, Constellation…) devient le
+   lien coloré des pages de cours (« Voir tout le chapitre › ») : sans fond, à la
+   teinte de la carte. */
+:is(:is(.card,.tile) > a.dl:only-of-type,:is(.card,.tile,.loupe) a.go,.pl-go,#vrt-lien){display:inline-flex!important;width:auto!important;
+  justify-content:flex-start!important;align-self:flex-start;padding:6px 0 0!important;border-radius:0!important;background:none!important;
+  color:var(--vt,var(--trait,#1E499B))!important;font-weight:700!important;box-shadow:none!important}
+:is(:is(.card,.tile) > a.dl:only-of-type,:is(.card,.tile,.loupe) a.go,.pl-go,#vrt-lien) *{color:var(--vt,var(--trait,#1E499B))!important}
+:is(:is(.card,.tile) > a.dl:only-of-type,:is(.card,.tile,.loupe) a.go,a.pl-c,#vrt-lien):hover :is(.pl-go,#vrt-lien),:is(:is(.card,.tile,.loupe) a.go,#vrt-lien):hover{filter:none;text-decoration:underline}
+/* Illustration de profil (titres du plan : Élèves, Parents, Enseignants…). */
+a.pl-c .pl-go{align-self:center!important}  /* cartes du plan : contenu centré */
+img.i3d.i3d-photo{border-radius:50%!important;object-fit:cover!important;box-shadow:0 4px 12px rgba(0,17,54,.18)}
+img.i3d.i3d-profil{border-radius:50%!important;object-fit:cover!important;box-shadow:0 6px 16px rgba(0,17,54,.18)}
+img.i3d.i3d-profil{width:72px!important;height:72px!important;display:block;margin:0 auto 6px}
+
+/* 02/12/2026 « enlève les encadrés ; change les puces et réduis l'interligne »
+   (Jacques). Les cartes de la Constellation (.loupe, .orb, .intro) perdent cadre
+   et ombre. Les puces deviennent le point de couleur des pages de cours (au lieu
+   de la coche verte de 24 px) ; interligne 1,55, 8 px entre deux éléments.
+   L'identifiant fictif de :is() donne le poids qui bat les !important des pages. */
+/* 03/12/2026 « toutes les autres pages, pas seulement la Constellation » : mêmes
+   cartes sans cadre sur chaque famille, relevées page par page (plan, corrigés,
+   livrets, espace élève/enseignant, ressources, œuvres, découvrir, niveaux,
+   parcours, adopter, flash, évaluations). Restent encadrés : les avertissements
+   (.enc), les tableaux et le bandeau de contact (.vrtc). */
+:is(.loupe,.orb,.intro,.constel,.card,.pl-c,.tile,.cardlv,.cl,.ft,.step,.exam,.bloc,.trim,.serie,.gate,.formule,.simu,.verdict,.escalier,.impact,.disciplines,.oe-qcm,#vrt-sans-cadre){border-color:transparent!important;box-shadow:none!important;background-color:transparent!important;background-image:none!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li{padding-left:24px!important;margin:0 0 8px!important;font-size:17px!important;line-height:1.55!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li::before{width:8px!important;height:8px!important;left:6px!important;top:.62em!important;border-radius:50%!important;-webkit-mask:none!important;mask:none!important;background:var(--vl,#1E499B)!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]){margin:10px 0 16px!important}
+@media (max-width:600px){:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li{font-size:16px!important}}
+/* « Varie les styles de puces » (Jacques) : la teinte change d'un élément à
+   l'autre (les six du site), la forme d'une liste à l'autre : rond, carré
+   arrondi, losange. */
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li:nth-child(6n+1)::before{background:#1E499B!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li:nth-child(6n+2)::before{background:#0E7C86!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li:nth-child(6n+3)::before{background:#007E11!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li:nth-child(6n+4)::before{background:#5B4FA8!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li:nth-child(6n+5)::before{background:#B03A6E!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li:nth-child(6n+6)::before{background:#A84200!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]):nth-of-type(3n+2) > li::before{border-radius:2px!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]):nth-of-type(3n+3) > li::before{border-radius:1px!important;transform:rotate(45deg)!important;width:7px!important;height:7px!important}
+/* Une liste par bloc (cas de la Constellation) : la forme suit le rang du BLOC. */
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) :nth-child(3n+2) > ul:not([class]) > li::before{border-radius:2px!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) :nth-child(3n+3) > ul:not([class]) > li::before{border-radius:1px!important;transform:rotate(45deg)!important;width:7px!important;height:7px!important}
+:root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.retenir-box,.obj-box,.corpus-box,.upsell,.vabo-inline) ul:not([class]) > li::before{background:var(--vl)!important}
