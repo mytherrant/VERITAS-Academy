@@ -4189,7 +4189,11 @@
     'lc-checkcircle': 'r-coche', 'lc-coins': 'r-portefeuille', 'lc-trending': 'r-progres', 'lc-game': 'r-manette',
     'lc-globe': 'r-globe', 'lc-monitor': 'r-smartphone', 'lc-doc': 'r-copies', 'lc-map': 'r-globe', 'lc-university': 'r-ecole',
     'lc-swords': 'r-bouclier', 'lc-clock': 'r-horloge', 'lc-users': 'r-groupe', 'lc-clipboard': 'r-presse-papier',
-    'lc-handshake': 'r-groupe', 'lc-presentation': 'r-tableau' };
+    'lc-handshake': 'r-groupe', 'lc-presentation': 'r-tableau',
+    /* 03/12/2026 : pictogrammes restés au trait, relevés page par page sur la prod */
+    'i-grid': 'r-tableau', 'i-steps': 'r-progres', 'i-eye': 'r-loupe', 'i-scale': 'r-ecm', 'i-tool': 'r-outils',
+    'i-refresh': 'r-sablier', 'i-warning': 'r-ampoule', 'i-credit-card': 'r-portefeuille', 'i-shield': 'r-bouclier',
+    'i-briefcase': 'r-outils', 'i-box': 'r-cadeau', 'lc-chart': 'r-progres', 'lc-flask': 'r-chimie', 'lc-play': 'r-lecture' };
   /* 03/12/2026 « mets les icônes plus réalistes » (Jacques) : là où l'icône
      représente des PERSONNES, l'illustration photographique (ph-*) remplace le
      personnage 3D, recadrée en rond. */

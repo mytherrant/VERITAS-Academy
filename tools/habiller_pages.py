@@ -74,6 +74,9 @@ EN_PLUS = [re.compile(x) for x in (
     r'^plateforme/index\.html$',
     r'^livrets/mode-emploi\.html$',
     r'^seo/.+\.html$',
+    # 03/12/2026 « toutes les pages avec l'ancien style » : l'accueil des
+    # Scènes vivantes (les scènes elles-mêmes gardent leur théâtre).
+    r'^scenes/index\.html$',
 )]
 
 # OUTILS DE TRAVAIL : l'écran appartient à la planche. Barre de la vitrine
@@ -934,7 +937,7 @@ def retirer_blocs(s):
     return re.sub(r'<!--vrt-habillage:([a-z]+)-->[\s\S]*?<!--/vrt-habillage:\1-->\n', '', s)
 
 
-REV_HABILLAGE = '.42'   # 03/12/2026 : blocs sombres en clair ;   # 03/12/2026 : illustrations photographiques des personnes ;   # 03/12/2026 : liens au lieu des boutons pleins, icônes du plan ;   # 03/12/2026 : sans cadres sur toutes les familles ;   # 02/12/2026 : sans cadres, puces de cours, interligne ;   # 02/12/2026 : icônes 3D à nu, en-tête de cours, avatar Ambassa ;   # 02/12/2026 : icônes 3D et numérotation des pages de cours ;   # 02/12/2026 : polices des pages de cours (Roboto) ;   # 30/10/2026 (sombre par inversion, traducteur, jeton IA) — à changer quand veritas-habillage.css, veritas-harmonie.js ou vitrine.js changent
+REV_HABILLAGE = '.43'   # 03/12/2026 : accueil des scènes, icônes restantes ;   # 03/12/2026 : blocs sombres en clair ;   # 03/12/2026 : illustrations photographiques des personnes ;   # 03/12/2026 : liens au lieu des boutons pleins, icônes du plan ;   # 03/12/2026 : sans cadres sur toutes les familles ;   # 02/12/2026 : sans cadres, puces de cours, interligne ;   # 02/12/2026 : icônes 3D à nu, en-tête de cours, avatar Ambassa ;   # 02/12/2026 : icônes 3D et numérotation des pages de cours ;   # 02/12/2026 : polices des pages de cours (Roboto) ;   # 30/10/2026 (sombre par inversion, traducteur, jeton IA) — à changer quand veritas-habillage.css, veritas-harmonie.js ou vitrine.js changent
 
 
 def _empreinte(chemin):
