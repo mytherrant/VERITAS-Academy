@@ -2018,6 +2018,19 @@ jobs:
       - name: 🔤 Poppins servie par le site, plus par Google
         run: python tools/polices_locales.py deploy
 
+      # ── 🔤 CHAQUE POLICE DEMANDÉE EXISTE. Le 16/11, les woff2 Poppins ont
+      #    quitté le dépôt alors que polices.css (posée sur toutes les pages)
+      #    les demandait encore : 404 sur tout le site pendant deux semaines,
+      #    sans un rouge. Toute url() de polices.css doit avoir son fichier.
+      - name: 🔤 Les polices de polices.css existent
+        run: |
+          manque=0
+          for u in $(grep -o 'url([^)]*)' deploy/assets/polices.css | sed 's/^url(//;s/)$//' | tr -d "\"'" | sort -u); do
+            [ -s "deploy/assets/$u" ] || { echo "::error::police absente : assets/$u (demandée par assets/polices.css)"; manque=1; }
+          done
+          [ "$manque" = 0 ] && echo "  ✓ toutes les polices de polices.css sont livrées"
+          exit $manque
+
       # ── 🪶 LE LOGO EN 7 Ko, SOUS UNE URL NEUVE (audit 3G du 28/10/2026).
       #    Affiché en 46 px partout, le logo vient de assets/veritas-logo.png,
       #    servi « immutable » SANS ?v= : allégé le 21/10, il reste à 91 Ko
