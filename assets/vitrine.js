@@ -227,9 +227,10 @@
        que les formules au mois ont été retirées (#483), l'écran « tarifs » de
        la vitrine n'a plus d'offre à montrer. Les packs (séquence, trimestre,
        examen) se vendent dans l'application : toute arrivée sur #tarifs —
-       liens des pages, adresse collée, bouton du menu — y est conduite. */
+       liens des pages, adresse collée, bouton du menu — y est conduite
+       (pgTarifs de l'application affiche la grille des packs). */
     if (page === 'tarifs' && !/app\.html|VERITAS_v/i.test(location.pathname)) {
-      location.replace('/app.html#abonnement');
+      location.replace('/app.html#tarifs');
       return;
     }
     /* Ce script tourne aussi sur des pages qui reprennent la barre de la

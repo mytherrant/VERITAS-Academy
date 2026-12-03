@@ -512,8 +512,8 @@
     var astuce = tirage(ASTUCES, graine), motive = tirage(MOTIVE[s.etat] || MOTIVE.cours, graine + "m");
     /* L'abonnement, au moment où il sert : quand une leçon de CETTE semaine ne montre que son début. */
     var cta = verrous
-      ? '<div class="ms-ab">' + entete("i-key", "#5B4FA8", "Abonnement", "Débloque ta semaine", "", "h3") + '<p><b>Cette semaine, ' + verrous + ' leçon' + (verrous > 1 ? 's ne montrent' : ' ne montre') + ' que ' + (verrous > 1 ? 'leur' : 'son') + ' début.</b> Avec l\'abonnement, tu lis chaque leçon en entier, toute l\'année, et tu ne prends jamais de retard.</p><a class="ms-go" href="/app.html#abonnement">Je débloque ma semaine</a></div>'
-      : '<div class="ms-ab doux">' + entete("i-award", "#5B4FA8", "Abonnement", "Va plus loin", "", "h3") + '<p>Envie d\'aller plus loin que la leçon ? Découvre ce que l\'abonnement ajoute pour ta classe.</p><a class="ms-go" href="/app.html#abonnement">Voir l\'abonnement</a></div>';
+      ? '<div class="ms-ab">' + entete("i-key", "#5B4FA8", "Abonnement", "Débloque ta semaine", "", "h3") + '<p><b>Cette semaine, ' + verrous + ' leçon' + (verrous > 1 ? 's ne montrent' : ' ne montre') + ' que ' + (verrous > 1 ? 'leur' : 'son') + ' début.</b> Avec l\'abonnement, tu lis chaque leçon en entier, toute l\'année, et tu ne prends jamais de retard.</p><a class="ms-go" href="/app.html#tarifs">Je débloque ma semaine</a></div>'
+      : '<div class="ms-ab doux">' + entete("i-award", "#5B4FA8", "Abonnement", "Va plus loin", "", "h3") + '<p>Envie d\'aller plus loin que la leçon ? Découvre ce que l\'abonnement ajoute pour ta classe.</p><a class="ms-go" href="/app.html#tarifs">Voir l\'abonnement</a></div>';
 
     var ie = ICO_ETAT[s.etat] || ICO_ETAT.cours;
     el.innerHTML = '<div class="ms-t">' + entete(ie[0], ie[1], "Ma semaine", titre, sous) +

@@ -81,7 +81,7 @@ a.lg:hover{background:var(--kp)}
 <script src="charge.js?v=45ef199d"></script>
 <script src="commun.js?v=z20261202m"></script>
 <script src="jeu.js?v=20261201e"></script>
-<script src="tuteur.js?v=s20261201a"></script>
+<script src="tuteur.js?v=s20261203t"></script>
 <script src="calendrier.js?v=s20261203m"></script>
 <script>
 (function(){
@@ -174,7 +174,7 @@ a.lg:hover{background:var(--kp)}
     z.innerHTML='<div class="ouj-t">'+vt(A.icoM(M,30),M.t[0],"Mon avancement en "+esc(M.nom),"Où j\'en suis","h2"," vt-m")+'<p>'+etat+'</p></div>'+
       (r?'<div class="ouj-l">'+vt("i-refresh","#A84200","","À rattraper","h3"," vt-s")+b.retard.slice(0,3).map(function(L){return '<a href="lecon.html?id='+L.id+'">'+esc(L.t)+'<span>Rattraper ›</span></a>'}).join("")+(r>3?'<span class="ouj-plus">et '+(r-3)+' autre'+(r-3>1?'s':'')+'</span>':'')+'</div>':'')+
       (cet.length?'<div class="ouj-s">'+vt("i-calendar",M.t[0],"Au programme",libSem(),"h3")+cet.map(function(L){return '<a href="'+lien(L)+'">'+esc(L.t)+'</a>'}).join("")+'</div>':'')+
-      (ver?'<div class="ouj-ab"><span class="vt-n vt-mini" style="--k:#5B4FA8">'+A.si("i-key",18)+'</span><p>'+ver+' leçon'+(ver>1?'s':'')+' de '+(libSem()==="Cette semaine"?'cette semaine':'la semaine à venir')+' ne montre'+(ver>1?'nt':'')+' que '+(ver>1?'leur':'son')+' début. Avec l\'abonnement, tu les lis en entier et tu restes à jour toute l\'année.</p><a href="/app.html#abonnement">Je m\'abonne</a></div>':'')+
+      (ver?'<div class="ouj-ab"><span class="vt-n vt-mini" style="--k:#5B4FA8">'+A.si("i-key",18)+'</span><p>'+ver+' leçon'+(ver>1?'s':'')+' de '+(libSem()==="Cette semaine"?'cette semaine':'la semaine à venir')+' ne montre'+(ver>1?'nt':'')+' que '+(ver>1?'leur':'son')+' début. Avec l\'abonnement, tu les lis en entier et tu restes à jour toute l\'année.</p><a href="/app.html#tarifs">Je m\'abonne</a></div>':'')+
       '<p class="ouj-n">Estimé d\'après la progression officielle et le calendrier 2026-2027.</p>';
     z.hidden=false}
   rendu("");marquer();ouJ();

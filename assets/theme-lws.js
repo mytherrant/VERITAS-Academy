@@ -673,7 +673,7 @@
       }
     });
   }
-  var _vusApp = new WeakSet();
+  var _vusApp = new WeakSet(), _vusPortail = new WeakSet();
   window._vtPasseApp = function () { try { passeApp(); } catch (e) {} };
 
   function passe(racine) {
@@ -695,7 +695,7 @@
     enLot(function () {
     var teintes = portail.querySelectorAll(
       '[style*="color"],[style*="fill"],[style*="stroke"]');
-    for (var j = 0; j < teintes.length; j++) if (horsHabillage(teintes[j])) corrigerCouleur(teintes[j]);
+    for (var j = 0; j < teintes.length; j++) if (!_vusPortail.has(teintes[j]) && horsHabillage(teintes[j])) corrigerCouleur(teintes[j]);
 
     /* 3. Le filet de sécurité — DANS LES DEUX THÈMES.
           Les étapes 1 et 2 ne regardent que les éléments qui DÉCLARENT une
@@ -723,9 +723,18 @@
           sort immédiatement dès que l'écart de luminance est suffisant :
           un gris secondaire à 0,37 d'écart n'est pas touché, seul
           l'illisible l'est. */
+    /* 03/12/2026 « que le site soit très fluide » (Jacques) : cette passe
+       se rejouait EN ENTIER à chaque ajout de nœud dans #VISITOR — ~300 ms
+       de calcul de styles à chaque fois, une dizaine de fois pendant
+       l'ouverture d'app.html (mesuré au navigateur : 8 s avant la fin du
+       chargement). Un élément déjà examiné ne l'est plus ; les nouveaux le
+       sont. La bascule de thème et la passe de rattrapage (4 s) repartent
+       de zéro. */
     var noeuds = portail.querySelectorAll('*');
     for (var k = 0; k < noeuds.length; k++) {
       var el = noeuds[k];
+      if (_vusPortail.has(el)) continue;
+      _vusPortail.add(el);
       var porteDuTexte = false;
       for (var c = 0; c < el.childNodes.length; c++) {
         var n = el.childNodes[c];
@@ -774,11 +783,16 @@
        aplats calculés sous l'ancien thème restaient en place. On écoute
        donc l'attribut, sur la racine — pas sur le portail, où il n'est
        pas posé. */
-    new MutationObserver(function () {
-      _vusApp = new WeakSet();
+    new MutationObserver(function (ms) {
+      /* Seulement si le thème CHANGE : plusieurs scripts réécrivent la même
+         valeur au démarrage, et chaque écriture relançait la passe entière. */
+      var change = false;
+      for (var i = 0; i < ms.length; i++) if (ms[i].oldValue !== document.documentElement.getAttribute('data-theme')) change = true;
+      if (!change) return;
+      _vusApp = new WeakSet(); _vusPortail = new WeakSet();
       requestAnimationFrame(function () { passe(); });
     }).observe(document.documentElement, {
-      attributes: true, attributeFilter: ['data-theme']
+      attributes: true, attributeOldValue: true, attributeFilter: ['data-theme']
     });
   }
 
@@ -789,7 +803,11 @@
        vitrine après nous, et certains blocs arrivent d'un fetch. Même
        idiome que _vChromeCompact() / _vAmbassaFab() dans la coquille. */
     setTimeout(passe, 1200);
-    setTimeout(passe, 4000);
+    /* Rattrapage complet, quand le navigateur est libre. */
+    setTimeout(function () {
+      var go = function () { _vusApp = new WeakSet(); _vusPortail = new WeakSet(); passe(); };
+      if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 }); else go();
+    }, 4000);
   }
 
   if (document.readyState === 'loading') {

@@ -202,7 +202,7 @@
     var m = SUITE && raison === "connexion" ? "La suite du sujet, son corrigé, le PDF et la composition en direct s'ouvrent avec un abonnement, ou en achetant cette seule épreuve." : MSG[raison] || MSG.reseau;
     var f = fenetre('<h3>' + (SUITE ? "Abonnés ou achat à l'unité" : "Réservé aux abonnés") + '</h3><p class="ax-fen-m">' + esc(m) + "</p>" +
       (SUITE ? achatHtml() : "") +
-      '<a class="ax-btn' + (SUITE ? "" : " ax-plein") + '" href="/app.html#abonnement">Choisir une formule</a>' +
+      '<a class="ax-btn' + (SUITE ? "" : " ax-plein") + '" href="/app.html#tarifs">Choisir une formule</a>' +
       '<form class="ax-log"><p>Déjà abonné ?</p><input name="l" autocomplete="username" placeholder="Identifiant ou téléphone" required>' +
       '<input name="p" type="password" autocomplete="current-password" placeholder="Mot de passe" required><button class="ax-btn" type="submit">Me connecter</button></form>');
     if (SUITE) brancherAchat(f, suite);
