@@ -43,9 +43,10 @@ if ($ev !== null) {
         . ' · à rendre avant le ' . $date((int) $ev['echeance']) . ' · proposée par ' . $ev['proprioNom'] . '. Sans compte : ton nom suffit.';
     $titrePage = $ev['titre'] . ' — VÉRITAS';
 } elseif ($codeClasse !== '') {
-    $cl = ev_cl_par_code($codeClasse);
-    $titreOg = $cl ? 'Rejoins la classe « ' . $cl['nom'] . ' » sur VÉRITAS' : 'Rejoindre une classe sur VÉRITAS';
-    $descOg = $cl ? 'Classe de ' . $cl['proprioNom'] . ' : évaluations, annonces et forum de la classe.' : 'Code de classe VÉRITAS.';
+    /* Titre GÉNÉRIQUE : afficher le nom de la classe pour un code valide ferait
+       de cette page un oracle (codes devinables sans limite de débit). */
+    $titreOg = 'Rejoindre ta classe sur VÉRITAS';
+    $descOg = 'Évaluations, annonces et forum de ta classe. Connecte-toi pour entrer avec le code de ton enseignant.';
     $titrePage = $titreOg;
 } else {
     $titreOg = 'Évaluation VÉRITAS'; $descOg = 'Ce lien d\'évaluation n\'existe pas ou n\'est plus disponible.'; $titrePage = 'Évaluation — VÉRITAS';

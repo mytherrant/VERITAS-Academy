@@ -47,7 +47,7 @@
     classe_inconnue: 'Classe introuvable.', introuvable: 'Évaluation introuvable.', aucune_note: "Aucune copie n'est encore validée.",
     debit: 'Trop de demandes : réessayez dans quelques secondes.', indisponible: 'Le serveur est momentanément indisponible.',
     nom: 'Donnez un nom à la classe.', trop_de_classes: 'Nombre maximal de classes atteint (30).', texte: 'Écrivez le texte.',
-    copie_inconnue: 'Copie introuvable.', photo_inconnue: 'Photo introuvable.'
+    copie_inconnue: 'Copie introuvable.', formule_prof: "Cette épreuve est réservée aux formules Prof. L'essai porte sur les annales corrigées.", photo_inconnue: 'Photo introuvable.'
   };
   function msg(r) { return RAISONS[r && r.raison] || (r && r.error) || 'Une erreur est survenue.'; }
   function alerte(texte, type) { return '<div class="ev-alerte ev-' + (type || 'erreur') + '" role="alert">' + texte + '</div>'; }
@@ -178,9 +178,10 @@
     });
     var trop = l.length > 120; l = l.slice(0, 120);
     $('choixListe').innerHTML = l.length ? l.map(function (e) {
+      if (e.verrou) return '<button type="button" disabled aria-disabled="true" title="Réservée aux formules Prof"><b>' + esc(e.ti) + '</b><small>Formule Prof · ' + esc(TYPES[e.t] || e.t) + '</small></button>';
       return '<button type="button" data-id="' + esc(e.id) + '" aria-pressed="' + (choix.indexOf(e.id) >= 0) + '"><b>' + esc(e.ti) + '</b><small>' + esc(TYPES[e.t] || e.t) + ' · ' + duree(e.min) + (e.nl ? ' · ' + e.nl + ' leçon' + (e.nl > 1 ? 's' : '') + ' évaluée' + (e.nl > 1 ? 's' : '') : '') + (e.pub ? ' · corrigé public' : '') + '</small></button>';
     }).join('') + (trop ? '<p class="ev-note">Affinez la recherche : seules les 120 premières épreuves sont affichées.</p>' : '') : '<p class="ev-note">Aucune épreuve pour ce choix.</p>';
-    Array.prototype.forEach.call($('choixListe').querySelectorAll('button'), function (b) {
+    Array.prototype.forEach.call($('choixListe').querySelectorAll('button[data-id]'), function (b) {
       b.onclick = function () {
         var id = b.getAttribute('data-id'), i = choix.indexOf(id);
         if (i >= 0) choix.splice(i, 1); else if (choix.length < 3) choix.push(id); else return window.alert('Trois sujets au plus (A, B, C).');
@@ -329,7 +330,7 @@
             + '<td>' + heure(x.debut) + '</td><td>' + (x.remise ? heure(x.remise) : '—') + '</td>'
             + '<td>' + x.repondues + (x.photos ? ' · ' + x.photos + ' photo' + (x.photos > 1 ? 's' : '') : '') + '</td>'
             + '<td>' + (x.sorties ? '<span title="Nombre de fois où l\'élève a quitté la page">' + x.sorties + '</span>' : '0') + (x.appareils > 1 ? '<br><small>' + x.appareils + ' appareils</small>' : '') + '</td>'
-            + '<td>' + note(x.note) + (x.valide ? ' · validée' : '') + '</td><td><button class="ev-btn ev-second ev-petit" data-cid="' + esc(x.cid) + '">Corriger</button></td></tr>';
+            + '<td>' + note(x.note) + (x.valide ? ' · validée' : '') + '</td><td><div class="ev-actions"><button class="ev-btn ev-second ev-petit" data-cid="' + esc(x.cid) + '">Corriger</button><button class="ev-btn ev-danger ev-petit" data-sup="' + esc(x.cid) + '" title="Copie ouverte au nom d\'un autre, ou copie de test">Retirer</button></div></td></tr>';
         }).join('') + '</tbody></table></div>' : '<div class="ev-carte"><p>Aucune copie pour l\'instant. La page se met à jour toute seule toutes les 15 secondes.</p></div>')
       + (r.absents.length ? '<details class="ev-carte"><summary><b>' + r.absents.length + ' élève' + (r.absents.length > 1 ? 's' : '') + ' de la liste d\'appel sans copie</b></summary><ul>' + r.absents.map(function (a) { return '<li>' + esc(a.n) + (a.m ? ' · ' + esc(a.m) : '') + '</li>'; }).join('') + '</ul></details>' : '')
       + '<div class="ev-carte"><h3 style="margin-top:0">Pendant l\'épreuve</h3><label>Erratum (affiché aux élèves en train de composer' + (e.classeForum ? ' et dans le forum' : '') + ')<textarea id="errTx" maxlength="600" style="min-height:60px"></textarea></label>'
@@ -349,6 +350,9 @@
     $('bSup').onclick = function () { if (window.confirm('Supprimer cette évaluation ? Le lien ne fonctionnera plus.')) api({ action: 'supprimer', jeton: j }).then(function () { onglets('liste'); }); };
     var cids = c.map(function (x) { return x.cid; });
     Array.prototype.forEach.call($('vue').querySelectorAll('[data-cid]'), function (b) { b.onclick = function () { corriger(j, b.getAttribute('data-cid'), cids); }; });
+    Array.prototype.forEach.call($('vue').querySelectorAll('[data-sup]'), function (b) {
+      b.onclick = function () { if (window.confirm('Retirer cette copie ? Ses réponses et ses photos sont effacées ; l\'élève pourra recommencer sous son nom.')) api({ action: 'copie_supprimer', jeton: j, cid: b.getAttribute('data-sup') }).then(function (x) { if (!x.ok) window.alert(msg(x)); suiviRafraichir(j); }); };
+    });
   }
   function suiviRafraichir(j) { api({ action: 'suivi', jeton: j }).then(function (r) { if (vueSuivi === j) dessinerSuivi(j, r); }); }
 

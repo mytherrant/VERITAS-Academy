@@ -506,7 +506,7 @@ jobs:
       #    (bannissement LWS), une copie par élève, reprise par code, remise
       #    différée, photos, corrigé jamais servi avant l'échéance, carte du
       #    forum qui survit à la synchro admin, fil verrouillé pendant l'épreuve.
-      #    Éprouvé par mutation : 3 contrôles au rouge sur 52.
+      #    Éprouvé par mutation (3 rouges sur 52, puis 3 sur 60 après la relecture PHP).
       - name: 📝 L'évaluation par lien tient-elle une vraie classe ?
         run: node tests/banc_evaluer.cjs
 

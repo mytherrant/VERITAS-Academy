@@ -72,11 +72,17 @@ if (!function_exists('ev_dir')) {
     }
     /** Section critique sur un fichier verrou (création de copie, index des classes). */
     function ev_verrou(string $nom, callable $fn) {
+        /* Réentrant : ev_cl_modifier tient déjà « classes » quand il appelle
+           ev_cl_ecrire ; un second flock du même processus se bloquerait. */
+        static $tenus = [];
+        if (isset($tenus[$nom])) return $fn();
         $f = ev_dir() . '/' . $nom . '.lock';
+        if (!is_dir(dirname($f))) @mkdir(dirname($f), 0750, true);
         $h = @fopen($f, 'c');
         if (!$h) return $fn();
         flock($h, LOCK_EX);
-        try { return $fn(); } finally { flock($h, LOCK_UN); fclose($h); }
+        $tenus[$nom] = true;
+        try { return $fn(); } finally { unset($tenus[$nom]); flock($h, LOCK_UN); fclose($h); }
     }
     function ev_norm(string $s): string {
         $s = trim(mb_strtolower($s, 'UTF-8'));
@@ -99,7 +105,7 @@ if (!function_exists('ev_dir')) {
         if (!is_dir($dir)) @mkdir($dir, 0750, true);
         $f = $dir . 'ev_' . substr(hash('sha256', $cle), 0, 20) . '_' . intdiv(time(), 60) . '.txt';
         $h = @fopen($f, 'c+');
-        if (!$h) return false;
+        if (!$h) return true;   // compteur illisible : on refuse (sinon toutes les limites tombent)
         flock($h, LOCK_EX);
         $n = (int) stream_get_contents($h) + 1;
         ftruncate($h, 0); rewind($h); fwrite($h, (string) $n);
@@ -352,6 +358,33 @@ if (!function_exists('ev_dir')) {
             return ev_ecrire(ev_cl_dir() . '/_index.json', $idx);
         });
     }
+    /** Lecture-modification-écriture d'une classe SOUS VERROU : 40 élèves qui la rejoignent ensemble ne s'écrasent pas. */
+    function ev_cl_modifier(string $id, callable $fn): ?array {
+        return ev_verrou('classes', function () use ($id, $fn) {
+            $cl = ev_cl_lire($id);
+            if ($cl === null) return null;
+            $r = $fn($cl);
+            if ($r === false) return $cl;           // rien à changer
+            return ev_cl_ecrire($cl) ? $cl : null;
+        });
+    }
+    /**
+     * Lecture-modification-écriture d'une copie SOUS VERROU. Sans lui,
+     * l'autosauvegarde de l'élève effaçait la photo qu'il venait d'envoyer,
+     * et un « noter » simultané perdait les points de l'enseignant.
+     * $fn reçoit la copie par référence ; elle renvoie false pour ne rien écrire.
+     */
+    function ev_copie_modifier(string $jeton, string $cid, callable $fn) {
+        if (!ev_jeton_ok($jeton) || !ev_cid_ok($cid)) return null;
+        return ev_verrou('ev_' . $jeton . '/c_' . $cid, function () use ($jeton, $cid, $fn) {
+            $f = ev_copie_fichier($jeton, $cid);
+            $c = ev_lire($f);
+            if ($c === null) return null;
+            $r = $fn($c);
+            if ($r === false) return $c;
+            return ev_ecrire($f, $c) ? $c : null;
+        });
+    }
     function ev_cl_par_code(string $code): ?array {
         $idx = ev_cl_index(); $id = (string) ($idx['codes'][ev_code_norm($code)] ?? '');
         return $id !== '' ? ev_cl_lire($id) : null;
@@ -396,9 +429,14 @@ if (!function_exists('ev_dir')) {
         $db['lastModified'] = (int) round(microtime(true) * 1000);
         $enc = json_encode($db, JSON_UNESCAPED_UNICODE);
         if ($enc === false) { flock($fp, LOCK_UN); fclose($fp); return false; }
-        ftruncate($fp, 0); rewind($fp); fwrite($fp, $enc); fflush($fp);
+        /* Base principale (TOUS les comptes) : une écriture incomplète (disque
+           plein) laisserait un JSON coupé. On vérifie, et on remet l'ancien. */
+        rewind($fp); $avant = (string) stream_get_contents($fp);
+        ftruncate($fp, 0); rewind($fp);
+        $ok = fwrite($fp, $enc) === strlen($enc) && fflush($fp);
+        if (!$ok) { ftruncate($fp, 0); rewind($fp); fwrite($fp, $avant); fflush($fp); }
         flock($fp, LOCK_UN); fclose($fp);
-        return true;
+        return $ok;
     }
     /** Carte d'évaluation : le message ne porte que le jeton ; l'état se lit en direct. */
     function ev_forum_carte(array $ev, array $cl): ?string {

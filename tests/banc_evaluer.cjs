@@ -73,7 +73,8 @@ const DBJ = {
   school: { nom: 'VÉRITAS' }, students: [], studentAccounts: [], grades: [], absences: [], payments: [], devoirs: [], submissions: [],
   classrooms: [], forumPosts: [], elearning: { contenus: [] }, lastModified: 1000,
   visitorAccounts: [
-    { id: 'va_prof', user: 'prof.essai', nom: 'MBALLA', pre: 'Rose', pwd: s256('motdepasse', 'prof.essai'), role: 'enseignant', isTeacher: true },
+    { id: 'va_prof', user: 'prof.pro', nom: 'MBALLA', pre: 'Rose', pwd: s256('motdepasse', 'prof.pro'), role: 'enseignant', isTeacher: true, equipe: true },
+    { id: 'va_essai', user: 'prof.essai', nom: 'ESSAI', pre: 'Jean', pwd: s256('motdepasse', 'prof.essai'), role: 'enseignant', isTeacher: true },
     { id: 'va_prof2', user: 'prof.autre', nom: 'NGO', pre: 'Paul', pwd: s256('motdepasse', 'prof.autre'), role: 'enseignant', isTeacher: true },
     { id: 'va_el', user: 'eleve.compte', nom: 'ATANGANA', pre: 'Luc', pwd: s256('motdepasse', 'eleve.compte'), cls: '3ème' }
   ]
@@ -102,10 +103,25 @@ const lireJ = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
   for (let i = 0; i < 60; i++) { try { await fetch(BASE + '/e.php'); break; } catch (e) { await new Promise(r => setTimeout(r, 120)); } }
   try {
     console.log('\nPréparation : l\'enseignant se connecte, crée sa classe');
-    let r = await ev({ action: 'connexion', login: 'prof.essai', password: 'motdepasse' });
-    const P = r.token; t(r.ok && !!P && r.enseignant, 'connexion de l\'enseignant (formule d\'essai)');
-    r = await ev({ action: 'droits', token: P });
+    let r = await ev({ action: 'connexion', login: 'prof.pro', password: 'motdepasse' });
+    const P = r.token; t(r.ok && !!P && r.enseignant, 'connexion de l\'enseignante (équipe)');
+
+    console.log('\n7 bis. Essai gratuit : annales seulement (le rôle « enseignant » se déclare librement)');
+    r = await ev({ action: 'connexion', login: 'prof.essai', password: 'motdepasse' });
+    const PE = r.token;
+    r = await ev({ action: 'droits', token: PE });
     t(r.ok && r.droits.essai && r.restant === 2, 'droits : essai, 2 évaluations');
+    r = await ev({ action: 'apercu', token: PE, id: 'banc-seq' });
+    t(!r.ok && r.raison === 'formule_prof', 'essai : pas d\'aperçu (ni corrigé) d\'une séquentielle payante');
+    r = await ev({ action: 'creer', token: PE, epreuves: ['banc-seq'] });
+    t(!r.ok && r.raison === 'formule_prof', 'essai : pas de publication d\'une séquentielle');
+    r = await ev({ action: 'catalogue', token: PE });
+    t(r.ok && r.epreuves.find(e => e.id === 'banc-seq').verrou === true && r.epreuves.find(e => e.id === 'banc-annale').verrou === false, 'catalogue : séquentielle marquée « formule Prof »');
+    r = await ev({ action: 'creer', token: PE, epreuves: ['banc-annale'] });
+    const r2 = await ev({ action: 'creer', token: PE, epreuves: ['banc-annale'] });
+    t(r.ok && r2.ok, 'essai : deux annales publiées');
+    r = await ev({ action: 'creer', token: PE, epreuves: ['banc-annale'] });
+    t(!r.ok && r.raison === 'quota', 'quota d\'essai : la 3e évaluation est refusée');
     r = await ev({ action: 'apercu', token: P, id: 'banc-seq' });
     t(r.ok && r.zones.length === 2 && r.baremeDetecte === 20, 'aperçu : 1re partie publique + suite protégée = 2 zones, 20 points');
     r = await ev({ action: 'classe_creer', token: P, nom: '3e B', liste: 'ABENA Marie ; M001\nABSENT Total ; M999' });
@@ -122,8 +138,6 @@ const lireJ = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
     r = await ev({ action: 'creer', token: P, epreuves: ['banc-seq'], duree: 60, echeance: Date.now() + 2 * 86400e3, classeId: CL.id,
       corrigePublic: true, bareme: 20, consignes: 'Rédigez proprement.' });
     const J = r.jeton; t(r.ok && r.forum === true, 'publiée, carte posée dans le forum de la classe');
-    r = await ev({ action: 'creer', token: P, epreuves: ['banc-annale'] });
-    t(!r.ok && r.raison === 'quota', 'quota d\'essai : la 3e évaluation est refusée');
 
     console.log('\n5. L\'aperçu WhatsApp (e.php) ne montre ni sujet ni corrigé');
     const page = await (await fetch(BASE + '/e.php?j=' + J)).text();
@@ -170,6 +184,14 @@ const lireJ = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
     t(img.headers.get('content-type') === 'image/jpeg' && (await img.arrayBuffer()).byteLength === 604, 'l\'enseignant voit la photo');
     t(!fs.existsSync(path.join(WWW, 'api', 'data', 'evaluer', 'ev_' + J, fPhoto)) && fs.existsSync(path.join(WWW, 'uploads', 'protected', 'evaluer', J, e35.cid, fPhoto)), 'la photo est rangée sous uploads/protected');
 
+    const e34 = eleves[33];
+    await Promise.all([
+      ev({ action: 'photo', jeton: J, cid: e34.cid, code: e34.code, k: 'z1', data: JPEG }),
+      ...Array.from({ length: 6 }, () => ev({ action: 'sauver', jeton: J, cid: e34.cid, code: e34.code, reponses: { z1: 'en même temps' } }))
+    ]);
+    const c34 = lireJ(path.join(EVDIR, 'ev_' + J, 'c_' + e34.cid + '.json'));
+    t((c34.photos.z1 || []).length === 1, 'photo envoyée pendant l\'autosauvegarde : conservée (copie sous verrou)');
+
     console.log('\n3. Fin du temps et remise différée');
     const e36 = eleves[35], f36 = path.join(EVDIR, 'ev_' + J, 'c_' + e36.cid + '.json');
     let c = lireJ(f36); c.fin = Math.floor(Date.now() / 1000) - 600; fs.writeFileSync(f36, JSON.stringify(c));
@@ -177,6 +199,13 @@ const lireJ = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
     t(!r.ok && r.raison === 'temps_ecoule', 'sauvegarde après fin + 2 min → temps_ecoule');
     r = await ev({ action: 'remettre', jeton: J, cid: e36.cid, code: e36.code, reponses: { z1: 'écrit hors ligne' }, remiseLocale: c.fin });
     t(r.ok && r.mode === 'differee', 'remise après coupure réseau → reçue, marquée « différée »');
+
+    r = await ev({ action: 'commencer', jeton: J, nom: 'VICTIME', pre: 'Usurpée' });
+    const usurpe = r.cid;
+    r = await ev({ action: 'copie_supprimer', token: P, jeton: J, cid: usurpe });
+    const r3 = await ev({ action: 'commencer', jeton: J, nom: 'VICTIME', pre: 'Usurpée' });
+    t(r.ok && r3.ok && r3.cid !== usurpe, 'copie usurpée retirée : la vraie élève recommence sous son nom');
+    await ev({ action: 'copie_supprimer', token: P, jeton: J, cid: r3.cid });
 
     console.log('\n8. Forum de la classe');
     r = await ev({ action: 'connexion', login: 'eleve.compte', password: 'motdepasse' });
@@ -228,6 +257,14 @@ const lireJ = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
     t(r.ok && r.evaluation.etat === 'close', 'évaluation close');
     r = await ev({ action: 'bilan', jeton: J, cid: e1.cid, code: e1.code });
     t(r.ok && /CORRIGE_TOP_SECRET/.test(r.corrige || ''), 'après la clôture, le corrigé sort (l\'enseignant l\'a permis)');
+    const e38 = eleves[37];
+    r = await ev({ action: 'bilan', jeton: J, cid: e38.cid, code: e38.code });
+    t(r.ok && r.corrige === undefined, '… mais pas à un élève dont le temps court encore (clôture manuelle)');
+    const e39 = eleves[38], f39 = path.join(EVDIR, 'ev_' + J, 'c_' + e39.cid + '.json');
+    c = lireJ(f39); c.fin = Math.floor(Date.now() / 1000) - 600; fs.writeFileSync(f39, JSON.stringify(c));
+    r = await ev({ action: 'bilan', jeton: J, cid: e39.cid, code: e39.code });
+    const triche = await ev({ action: 'remettre', jeton: J, cid: e39.cid, code: e39.code, reponses: { z1: 'copié du corrigé' } });
+    t(r.ok && /CORRIGE_TOP_SECRET/.test(r.corrige || '') && triche.ok && lireJ(f39).reponses.z1 === 'AB = 4 cm', 'remise tardive après lecture du corrigé : les réponses ne changent plus');
     r = await ev({ action: 'commencer', jeton: J, nom: 'RETARD', pre: 'Tard' });
     t(!r.ok && r.raison === 'close', 'plus de nouvelle copie après la clôture');
     f = await sd({ action: 'forum_post', token: E, payload: { classroomId: CL.id, channelId: 'ch_eval_' + k, contenu: 'Merci !', replyTo: carte.id } });

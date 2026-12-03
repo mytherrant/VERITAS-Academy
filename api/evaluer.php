@@ -127,13 +127,15 @@ if ($action === 'classe_rejoindre') {
     if ($acc === null) ev_refus('connexion');
     $cl = ev_cl_par_code((string) ($in['code'] ?? ''));
     if ($cl === null) ev_refus('code_inconnu');
-    $a = ev_acc_id($acc);
-    if (!in_array($a, (array) $cl['membres'], true) && (string) $cl['proprio'] !== $a) {
-        if (count((array) $cl['membres']) >= 300) ev_refus('classe_pleine');
+    $a = ev_acc_id($acc); $nomA = ev_acc_nom($acc); $pleine = false;
+    $cl = ev_cl_modifier((string) $cl['id'], function (array &$cl) use ($a, $nomA, &$pleine) {
+        if (in_array($a, (array) $cl['membres'], true) || (string) $cl['proprio'] === $a) return false;
+        if (count((array) $cl['membres']) >= 300) { $pleine = true; return false; }
         $cl['membres'][] = $a;
-        $cl['entrees'][$a] = ['nom' => ev_acc_nom($acc), 't' => time()];
-        if (!ev_cl_ecrire($cl)) ev_refus('indisponible');
-    }
+        $cl['entrees'][$a] = ['nom' => $nomA, 't' => time()];
+    });
+    if ($pleine) ev_refus('classe_pleine');
+    if ($cl === null) ev_refus('indisponible');
     ev_rep(['ok' => true, 'classe' => ['id' => $cl['id'], 'nom' => $cl['nom'], 'enseignant' => $cl['proprioNom']]]);
 }
 
@@ -144,9 +146,9 @@ $actionsEleve = ['ouvrir', 'commencer', 'reprendre', 'sauver', 'photo', 'remettr
 if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset($in['code']))) {
     $jeton = (string) ($in['jeton'] ?? '');
     if (!ev_jeton_ok($jeton)) ev_refus('lien_invalide');
-    if (ev_debit('ev_' . $jeton, 1500)) ev_refus('debit');
     $ev = ev_charger($jeton);
     if ($ev === null || !empty($ev['supprimee'])) ev_refus('lien_invalide');
+    if (ev_debit('ev_' . $jeton, 1500)) ev_refus('debit');
     $etat = ev_etat($ev);
 
     if ($action === 'ouvrir') ev_rep(['ok' => true, 'evaluation' => ev_public($ev)]);
@@ -154,7 +156,7 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
     /* La copie désignée par cid + code de reprise (le code n'est gardé qu'en empreinte). */
     $copieAuth = function () use ($in, $jeton): array {
         $cid = (string) ($in['cid'] ?? '');
-        if (!ev_cid_ok($cid)) ev_refus('copie_inconnue');
+        if (!ev_cid_ok($cid) || !is_file(ev_copie_fichier($jeton, $cid))) ev_refus('copie_inconnue');
         if (ev_debit('cp_' . $jeton . $cid, 90)) ev_refus('debit');
         $c = ev_lire(ev_copie_fichier($jeton, $cid));
         if ($c === null || !hash_equals((string) $c['code_h'], hash('sha256', $jeton . ev_code_norm((string) ($in['code'] ?? ''))))) ev_refus('copie_inconnue');
@@ -189,7 +191,11 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
         $ident = $acc !== null ? 'a:' . ev_acc_id($acc) : 'n:' . ev_norm($nom) . '|' . ev_norm($pre) . '|' . ev_norm($mat);
         $res = ev_verrou('ev_' . $jeton, function () use ($ev, $jeton, $ident, $nom, $pre, $mat, $groupe, $acc) {
             $fIds = ev_dir() . '/ev_' . $jeton . '/_ids.json';
-            $ids = ev_lire($fIds) ?? [];
+            $ids = ev_lire($fIds);
+            if ($ids === null) {
+                if (is_file($fIds)) return ['erreur' => true];   // illisible : ne surtout pas repartir de zéro
+                $ids = [];
+            }
             $h = hash('sha256', $ident);
             if (isset($ids[$h])) return ['deja' => true];
             if (count($ids) >= (int) $ev['maxCopies']) return ['complet' => true];
@@ -211,7 +217,7 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
                   'commentaires' => [], 'valide' => false, 'appareils' => 1];
             if (!ev_ecrire(ev_copie_fichier($jeton, $cid), $c)) return ['erreur' => true];
             $ids[$h] = ['cid' => $cid, 's' => $s];
-            ev_ecrire($fIds, $ids);
+            if (!ev_ecrire($fIds, $ids)) { @unlink(ev_copie_fichier($jeton, $cid)); return ['erreur' => true]; }
             return ['copie' => $c, 'code' => $code];
         });
         if (!empty($res['deja'])) ev_refus('deja_commence');
@@ -219,9 +225,12 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
         if (empty($res['copie'])) ev_refus('indisponible');
         /* Élève connecté : il entre dans la classe de l'enseignant (le lien vaut invitation). */
         if ($acc !== null && (string) ($ev['classeId'] ?? '') !== '') {
-            $cl = ev_cl_lire((string) $ev['classeId']);
-            $a = ev_acc_id($acc);
-            if ($cl && !in_array($a, (array) $cl['membres'], true) && (string) $cl['proprio'] !== $a) { $cl['membres'][] = $a; ev_cl_ecrire($cl); }
+            $a = ev_acc_id($acc); $nomA = ev_acc_nom($acc);
+            ev_cl_modifier((string) $ev['classeId'], function (array &$cl) use ($a, $nomA) {
+                if (in_array($a, (array) $cl['membres'], true) || (string) $cl['proprio'] === $a || count((array) $cl['membres']) >= 300) return false;
+                $cl['membres'][] = $a;
+                $cl['entrees'][$a] = ['nom' => $nomA, 't' => time()];
+            });
         }
         ev_rep($paquet($res['copie'], $ev, $res['code']));
     }
@@ -240,35 +249,43 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
         /* Connecté au même compte : pas besoin du code. Sinon, le code est exigé. */
         if (!($acc !== null && (string) $c['compte'] === ev_acc_id($acc))
             && !hash_equals((string) $c['code_h'], hash('sha256', $jeton . ev_code_norm((string) ($in['code'] ?? ''))))) ev_refus('code_faux');
-        $c['appareils'] = (int) ($c['appareils'] ?? 1) + 1;
-        ev_ecrire(ev_copie_fichier($jeton, (string) $c['cid']), $c);
-        ev_rep($paquet($c, $ev));
+        $c2 = ev_copie_modifier($jeton, (string) $c['cid'], function (array &$c) { $c['appareils'] = (int) ($c['appareils'] ?? 1) + 1; });
+        ev_rep($paquet($c2 ?? $c, $ev));
     }
 
     if ($action === 'sauver' || $action === 'remettre') {
-        $c = $copieAuth();
+        $c0 = $copieAuth();
         $t = time();
-        if (!empty($c['remise'])) ev_refus('deja_remise', ['remise' => (int) $c['remise']]);
-        $retard = $t - (int) $c['fin'];
-        /* Après la fin + 2 min, plus de sauvegarde ; une remise reste reçue, marquée
-           « différée » (réseau coupé) — l'enseignant décide. 24 h après l'échéance, tout est clos. */
-        $limite = max((int) $c['fin'], (int) $ev['echeance']) + 86400;
-        if ($t > $limite) ev_refus('close');
-        if ($action === 'sauver' && $retard > 120) ev_refus('temps_ecoule', ['fin' => (int) $c['fin']]);
+        $refus = null;
+        $s = ev_sujet_fige($jeton, (string) $c0['sujet']);
         $zonesOk = [];
-        $s = ev_sujet_fige($jeton, (string) $c['sujet']);
         foreach ((array) ($s['zones'] ?? []) as $z) $zonesOk[$z['k']] = true;
-        foreach ((array) ($in['reponses'] ?? []) as $k => $v) {
-            if (isset($zonesOk[$k]) && is_string($v)) $c['reponses'][$k] = ev_coupe($v, 20000);
-        }
-        $c['sorties'] = max((int) $c['sorties'], min(999, (int) ($in['sorties'] ?? 0)));
-        $c['maj'] = $t;
-        if ($action === 'remettre') {
-            $c['remise'] = $t;
-            $c['remiseMode'] = $retard > 120 ? 'differee' : (!empty($in['auto']) ? 'auto' : 'eleve');
-            if ($retard > 120) $c['remiseLocale'] = (int) ($in['remiseLocale'] ?? 0);
-        }
-        if (!ev_ecrire(ev_copie_fichier($jeton, (string) $c['cid']), $c)) ev_refus('indisponible');
+        /* Le corrigé est-il déjà lisible (clôture + corrigé public) ? Alors une
+           remise tardive ne peut plus changer les réponses : seulement l'heure. */
+        $corrigeVisible = !empty($ev['corrigePublic']) && $etat === 'close';
+        $c = ev_copie_modifier($jeton, (string) $c0['cid'], function (array &$c) use ($action, $in, $ev, $t, $zonesOk, $corrigeVisible, &$refus) {
+            if (!empty($c['remise'])) { $refus = ['deja_remise', ['remise' => (int) $c['remise']]]; return false; }
+            $retard = $t - (int) $c['fin'];
+            /* Après la fin + 2 min, plus de sauvegarde ; une remise reste reçue, marquée
+               « différée » (réseau coupé) — l'enseignant décide. 24 h après l'échéance, tout est clos. */
+            $limite = max((int) $c['fin'], (int) $ev['echeance']) + 86400;
+            if ($t > $limite) { $refus = ['close', []]; return false; }
+            if ($action === 'sauver' && $retard > 120) { $refus = ['temps_ecoule', ['fin' => (int) $c['fin']]]; return false; }
+            if (!($retard > 120 && $corrigeVisible)) {
+                foreach ((array) ($in['reponses'] ?? []) as $k => $v) {
+                    if (isset($zonesOk[$k]) && is_string($v)) $c['reponses'][$k] = ev_coupe($v, 20000);
+                }
+            }
+            $c['sorties'] = max((int) $c['sorties'], min(999, (int) ($in['sorties'] ?? 0)));
+            $c['maj'] = $t;
+            if ($action === 'remettre') {
+                $c['remise'] = $t;
+                $c['remiseMode'] = $retard > 120 ? 'differee' : (!empty($in['auto']) ? 'auto' : 'eleve');
+                if ($retard > 120) $c['remiseLocale'] = (int) ($in['remiseLocale'] ?? 0);
+            }
+        });
+        if ($refus !== null) ev_refus($refus[0], $refus[1]);
+        if ($c === null) ev_refus('indisponible');
         $r = ['ok' => true, 'fin' => (int) $c['fin'], 'maintenant' => $t, 'erratums' => array_values((array) ($ev['erratums'] ?? []))];
         if ($action === 'remettre') {
             $ids = ev_lire(ev_dir() . '/ev_' . $jeton . '/_ids.json') ?? [];
@@ -296,8 +313,13 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
         if (!is_dir($dir)) @mkdir($dir, 0750, true);
         $nomF = $k . '_' . ev_rand(6) . '.' . $ext;
         if (@file_put_contents($dir . '/' . $nomF, $bin) === false) ev_refus('indisponible');
-        $c['photos'][$k][] = $nomF;
-        ev_ecrire(ev_copie_fichier($jeton, (string) $c['cid']), $c);
+        $trop = false;
+        $c = ev_copie_modifier($jeton, (string) $c['cid'], function (array &$c) use ($k, $nomF, &$trop) {
+            $total = 0; foreach ((array) $c['photos'] as $l) $total += count((array) $l);
+            if (!empty($c['remise']) || count((array) ($c['photos'][$k] ?? [])) >= 6 || $total >= 25) { $trop = true; return false; }
+            $c['photos'][$k][] = $nomF;
+        });
+        if ($trop || $c === null) { @unlink($dir . '/' . $nomF); ev_refus($trop ? 'photo_nombre' : 'indisponible'); }
         ev_rep(['ok' => true, 'f' => $nomF, 'photos' => $c['photos']]);
     }
 
@@ -327,7 +349,8 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
             $r['classeCat'] = (string) (ev_catalogue()[$c['sujet']]['c'] ?? '');
         }
         /* Corrigé : seulement si l'enseignant l'a permis, et seulement l'évaluation close. */
-        if (!empty($ev['corrigePublic']) && $etat === 'close') $r['corrige'] = (string) ($s['corrige'] ?? '');
+        /* …et jamais à une copie encore en cours (clôture manuelle avant la fin de son temps). */
+        if (!empty($ev['corrigePublic']) && $etat === 'close' && ev_etat_copie($c) !== 'en_cours') $r['corrige'] = (string) ($s['corrige'] ?? '');
         ev_rep($r);
     }
 }
@@ -354,13 +377,18 @@ if ($action === 'catalogue') {
     foreach (ev_catalogue() as $id => $f) {
         $l[] = ['id' => $id, 't' => $f['t'], 'ti' => $f['ti'], 'c' => $f['c'], 'cc' => $f['cc'] ?? [$f['c']], 'm' => $f['m'], 'ms' => $f['ms'],
                 's' => $f['s'], 'tr' => $f['tr'], 'n' => $f['n'], 'min' => $f['min'], 'pub' => (bool) $f['pub'],
-                'an' => $f['an'] ?? 0, 'ex' => $f['ex'] ?? '', 'u' => $f['u'], 'nl' => count((array) $f['l'])];
+                'an' => $f['an'] ?? 0, 'ex' => $f['ex'] ?? '', 'u' => $f['u'], 'nl' => count((array) $f['l']),
+                'verrou' => $droits['essai'] && empty($f['pub'])];
     }
     ev_rep(['ok' => true, 'epreuves' => $l]);
 }
 
 if ($action === 'apercu') {
     $id = (string) ($in['id'] ?? '');
+    /* Essai : le rôle « enseignant » se déclare librement à l'inscription. Les
+       épreuves séquentielles et les blancs (suite et corrigé payants) restent
+       aux formules Prof ; l'essai porte sur les annales, au corrigé déjà public. */
+    if ($droits['essai'] && empty(ev_catalogue()[$id]['pub'])) ev_refus('formule_prof');
     $a = ev_assembler($id);
     if (isset($a['erreur'])) ev_refus($a['erreur']);
     $p = ev_parties($a['sujet']); $pc = ev_parties($a['corrige']);
@@ -425,6 +453,7 @@ if ($action === 'creer') {
     $figes = [];
     foreach ($eps as $id) {
         if (!isset($cat[$id])) ev_refus('epreuve_inconnue', ['id' => $id]);
+        if ($droits['essai'] && empty($cat[$id]['pub'])) ev_refus('formule_prof', ['id' => $id]);
         $a = ev_assembler($id);
         if (isset($a['erreur'])) ev_refus($a['erreur'], ['id' => $id]);
         $p = ev_parties($a['sujet']); $pc = ev_parties($a['corrige']);
@@ -455,12 +484,20 @@ if ($action === 'creer') {
            'corrigePublic' => !empty($in['corrigePublic']), 'consignes' => ev_coupe((string) ($in['consignes'] ?? ''), 1500),
            'bareme' => $bareme, 'maxCopies' => (int) $droits['copies'], 'cree' => $t, 'close' => false,
            'erratums' => [], 'annale' => (bool) $f0['pub'], 'postId' => ''];
-    foreach ($figes as $id => $sj) ev_ecrire(ev_dir() . '/ev_' . $jeton . '/sujet_' . $id . '.json', $sj);
+    foreach ($figes as $id => $sj) { if (!ev_ecrire(ev_dir() . '/ev_' . $jeton . '/sujet_' . $id . '.json', $sj)) ev_refus('indisponible'); }
+    /* Quota décompté SOUS VERROU : deux publications simultanées ne le dépassent pas. */
+    $quota = ev_verrou('ens_' . substr(hash('sha256', $moi), 0, 24), function () use ($moi, $droits, $jeton, $t) {
+        $idx = ev_index_ens($moi);
+        if ($droits['essai'] && (int) $idx['essai_utilise'] >= 2) return 'quota';
+        if (!$droits['essai'] && $droits['evals'] >= 0 && ev_publiees_mois($idx) >= $droits['evals']) return 'quota';
+        $idx['evals'][] = ['jeton' => $jeton, 'cree' => $t];
+        if ($droits['essai']) $idx['essai_utilise'] = (int) $idx['essai_utilise'] + 1;
+        ev_index_ens_ecrire($moi, $idx);
+        return is_file(ev_dir() . '/ens_' . substr(hash('sha256', $moi), 0, 24) . '.json') ? 'ok' : 'indisponible';
+    });
+    if ($quota !== 'ok') ev_refus($quota, ['formule' => $droits['formule']]);
     if ($cl !== null) $ev['postId'] = (string) (ev_forum_carte($ev, $cl) ?? '');
     if (!ev_ecrire(ev_fichier($jeton), $ev)) ev_refus('indisponible');
-    $idx['evals'][] = ['jeton' => $jeton, 'cree' => $t];
-    if ($droits['essai']) $idx['essai_utilise'] = (int) $idx['essai_utilise'] + 1;
-    ev_index_ens_ecrire($moi, $idx);
     ev_rep(['ok' => true, 'jeton' => $jeton, 'lien' => ev_lien($jeton), 'evaluation' => ev_public($ev), 'forum' => $ev['postId'] !== '']);
 }
 
@@ -515,8 +552,9 @@ if ($action === 'suivi') {
 }
 
 if ($action === 'copie') {
-    $c = ev_lire(ev_copie_fichier($jeton, (string) ($in['cid'] ?? '')));
-    if ($c === null || !ev_cid_ok((string) ($in['cid'] ?? ''))) ev_refus('copie_inconnue');
+    if (!ev_cid_ok((string) ($in['cid'] ?? ''))) ev_refus('copie_inconnue');
+    $c = ev_lire(ev_copie_fichier($jeton, (string) $in['cid']));
+    if ($c === null) ev_refus('copie_inconnue');
     $s = ev_sujet_fige($jeton, (string) $c['sujet']) ?? [];
     unset($c['code_h']);
     ev_rep(['ok' => true, 'copie' => $c, 'intro' => $s['intro'] ?? '', 'zones' => $s['zones'] ?? [], 'corrige' => $s['corrige'] ?? '',
@@ -538,22 +576,44 @@ if ($action === 'photo_voir') {
 if ($action === 'noter') {
     $cid = (string) ($in['cid'] ?? '');
     if (!ev_cid_ok($cid)) ev_refus('copie_inconnue');
-    $f = ev_copie_fichier($jeton, $cid);
-    $c = ev_lire($f);
-    if ($c === null) ev_refus('copie_inconnue');
-    $s = ev_sujet_fige($jeton, (string) $c['sujet']) ?? [];
+    $c0 = ev_lire(ev_copie_fichier($jeton, $cid));
+    if ($c0 === null) ev_refus('copie_inconnue');
+    $s = ev_sujet_fige($jeton, (string) $c0['sujet']) ?? [];
     $ks = array_column((array) ($s['zones'] ?? []), 'k');
-    foreach ((array) ($in['points'] ?? []) as $k => $v) {
-        if ($v === null || $v === '') { unset($c['points'][$k]); continue; }
-        if (in_array($k, $ks, true) || $k === '_total') $c['points'][$k] = round(max(0.0, min(200.0, (float) str_replace(',', '.', (string) $v))), 2);
-    }
-    foreach ((array) ($in['commentaires'] ?? []) as $k => $v) {
-        if (in_array($k, $ks, true) || $k === '_general') $c['commentaires'][$k] = ev_coupe((string) $v, 1500);
-    }
-    if (isset($in['valider'])) $c['valide'] = (bool) $in['valider'];
-    if (!empty($in['remettre']) && empty($c['remise'])) { $c['remise'] = time(); $c['remiseMode'] = 'enseignant'; }
-    ev_ecrire($f, $c);
+    $c = ev_copie_modifier($jeton, $cid, function (array &$c) use ($in, $ks) {
+        foreach ((array) ($in['points'] ?? []) as $k => $v) {
+            if ($v === null || $v === '') { unset($c['points'][$k]); continue; }
+            if (!is_scalar($v)) continue;
+            if (in_array($k, $ks, true) || $k === '_total') $c['points'][$k] = round(max(0.0, min(200.0, (float) str_replace(',', '.', (string) $v))), 2);
+        }
+        foreach ((array) ($in['commentaires'] ?? []) as $k => $v) {
+            if (is_scalar($v) && (in_array($k, $ks, true) || $k === '_general')) $c['commentaires'][$k] = ev_coupe((string) $v, 1500);
+        }
+        if (isset($in['valider'])) $c['valide'] = (bool) $in['valider'];
+        if (!empty($in['remettre']) && empty($c['remise'])) { $c['remise'] = time(); $c['remiseMode'] = 'enseignant'; }
+    });
+    if ($c === null) ev_refus('indisponible');
     ev_rep(['ok' => true, 'note' => ev_note20($c, (array) ($s['zones'] ?? []), (float) $ev['bareme']), 'valide' => !empty($c['valide'])]);
+}
+
+if ($action === 'copie_supprimer') {
+    /* Un camarade a ouvert une copie au nom d'un autre, ou une copie de test :
+       l'enseignant la retire ; l'élève peut alors recommencer sous son nom. */
+    $cid = (string) ($in['cid'] ?? '');
+    if (!ev_cid_ok($cid) || !is_file(ev_copie_fichier($jeton, $cid))) ev_refus('copie_inconnue');
+    $ok = ev_verrou('ev_' . $jeton, function () use ($jeton, $cid) {
+        $fIds = ev_dir() . '/ev_' . $jeton . '/_ids.json';
+        $ids = ev_lire($fIds);
+        if (!is_array($ids)) return false;
+        foreach ($ids as $h => $v) { if ((string) ($v['cid'] ?? '') === $cid) unset($ids[$h]); }
+        if (!ev_ecrire($fIds, $ids)) return false;
+        @unlink(ev_copie_fichier($jeton, $cid));
+        foreach ((array) glob(ev_photos_dir() . '/' . $jeton . '/' . $cid . '/*') as $ph) @unlink($ph);
+        @rmdir(ev_photos_dir() . '/' . $jeton . '/' . $cid);
+        return true;
+    });
+    if (!$ok) ev_refus('indisponible');
+    ev_rep(['ok' => true]);
 }
 
 if ($action === 'erratum') {
