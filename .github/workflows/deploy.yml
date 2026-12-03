@@ -19,6 +19,7 @@ on:
       - '404.html'
       - '404.php'
       - 'index.php'
+      - 'e.php'
       - 'app.css'
       - 'app.js'
       - '.htaccess'
@@ -499,6 +500,15 @@ jobs:
       #    l'ancienne version : 6 contrôles au rouge sur 12.
       - name: 🏫 Chaque élève écrit-il dans sa classe virtuelle ?
         run: node tests/banc_forum_classes.cjs
+
+      # ── 📝 L'ÉVALUATION PAR LIEN tient-elle une vraie classe ? (03/12/2026)
+      #    40 élèves sans compte depuis une même IP sans un seul 401/403/429
+      #    (bannissement LWS), une copie par élève, reprise par code, remise
+      #    différée, photos, corrigé jamais servi avant l'échéance, carte du
+      #    forum qui survit à la synchro admin, fil verrouillé pendant l'épreuve.
+      #    Éprouvé par mutation : 3 contrôles au rouge sur 52.
+      - name: 📝 L'évaluation par lien tient-elle une vraie classe ?
+        run: node tests/banc_evaluer.cjs
 
       # ── 🔑 LA CLÉ D'UN EXERCICE survit-elle à une correction du cahier ?
       #    Si elle bouge, l'élève retrouve ses réponses sous les mauvaises
@@ -1105,6 +1115,10 @@ jobs:
           # la même raison que les pages ci-dessus — une leçon ajoutée par une autre
           # session doit être située avant que le serveur ne la serve.
           node tools/lecons_sequences.cjs
+          # Évaluation par lien (03/12/2026) : catalogue des épreuves publiables
+          # (api/_evaluer_catalogue.php) et feuille des sujets, RÉGÉNÉRÉS pour la
+          # même raison — une épreuve ajoutée ailleurs doit pouvoir être donnée.
+          node tools/evaluer_catalogue.cjs
           node tools/pages_decouverte.js --controle
           python tools/build_llms.py --controle
           python tools/geo_vitrine.py --controle
@@ -1261,6 +1275,10 @@ jobs:
             exit 1
           fi
           cp index.php         deploy/index.php
+          # Évaluation par lien : /e/<jeton> (réécrit par .htaccess) → e.php.
+          # ÉCHEC BRUYANT : sans lui, tous les liens envoyés par WhatsApp sont des 404.
+          if [ ! -f e.php ]; then echo "::error title=e.php manquant::la page des évaluations par lien est absente du dépôt."; exit 1; fi
+          cp e.php deploy/e.php && echo "  ✓ e.php (évaluation par lien)"
           # v1.2.2 : CSS + JS principaux extraits (cacheables séparément → 1er chargement allégé)
           if [ -f app.css ]; then cp app.css deploy/; echo "  ✓ app.css"; fi
           if [ -f app.js ];  then cp app.js  deploy/; echo "  ✓ app.js"; fi
@@ -1699,7 +1717,7 @@ jobs:
             api/manuels.php \
             api/apprendre.php \
             api/apprendre_config.php \
-            api/_lecons_sequences.php \
+            api/_lecons_sequences.php             api/evaluer.php             api/_evaluer_lib.php             api/_evaluer_catalogue.php \
             api/_labos_premium.php \
             api/examens.php \
             api/direct.php \

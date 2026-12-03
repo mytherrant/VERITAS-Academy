@@ -59091,3 +59091,67 @@ function _pwAccesSave(){
   re();
 }
 window._pwAccesSave = _pwAccesSave;
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ÉVALUATION PAR LIEN dans les classes virtuelles (03/12/2026).
+   - Le serveur (api/student_data.php, forum_fetch) renvoie en plus les CLASSES
+     PRIVÉES des enseignants (créées dans /enseignant/evaluations.html, rejointes
+     par un code) : on les range dans DB.classrooms, marquées prive:true.
+   - La carte d'une évaluation (type 'evaluation', posée par api/evaluer.php)
+     porte un bouton « Composer » vers /e/<jeton>, page qui marche AVEC OU SANS
+     compte : le jeton du compte y est transmis pour rattacher la copie.
+   - Un enseignant trouve l'entrée « Mes évaluations par lien » dans l'accueil
+     des classes.
+   Raccord posé ici, en fin de fichier, par enveloppes : aucun corps de fonction
+   du forum n'est modifié.
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function(){
+  function passerJeton(){ try{ var t=_cvToken(); if(t&&!localStorage.getItem('vrt_app_jeton')) localStorage.setItem('vrt_app_jeton',t); }catch(e){} }
+  window._evPasserJeton=passerJeton;
+  var api0=_cvApi;
+  _cvApi=function(action,payload){
+    var p=api0(action,payload);
+    if(action!=='forum_fetch') return p;
+    return p.then(function(j){
+      var privees=Array.isArray(j.classesPrivees)?j.classesPrivees:[];
+      var ids={}; privees.forEach(function(c){ if(c&&c.id) ids[c.id]=1; });
+      DB.classrooms=(DB.classrooms||[]).filter(function(c){ return !(c&&c.prive&&!ids[c.id]); });
+      privees.forEach(function(c){
+        if(!c||!c.id) return;
+        c.prive=true; c.ico=c.ico||'🏫'; c.couleur=c.couleur||'#0E7C86';
+        var i=DB.classrooms.findIndex(function(x){ return x.id===c.id; });
+        if(i>=0) DB.classrooms[i]=c; else DB.classrooms.push(c);
+      });
+      window._cvProfDe=j.profDe||[];
+      return j;
+    });
+  };
+  var carte0=_cvPostCard;
+  _cvPostCard=function(p,cls,ch){
+    if(!p||p.type!=='evaluation'||!p.evalJeton) return carte0(p,cls,ch);
+    var q={}; for(var k in p){ if(Object.prototype.hasOwnProperty.call(p,k)) q[k]=p[k]; }
+    delete q.fichierUrl; delete q.fichierNom;
+    var h=carte0(q,cls,ch);
+    var j=String(p.evalJeton).replace(/[^A-Za-z0-9_-]/g,'');
+    var prof=(window._cvProfDe||[]).indexOf(cls&&cls.id)>-1;
+    var bloc="<div style='margin:4px 0 10px;padding:12px;border-radius:12px;background:#DBE8FE;display:flex;gap:8px;flex-wrap:wrap;align-items:center'>"
+      +"<span style='flex:1;min-width:180px;font-size:13px;color:var(--ink2)'>Avec ou sans compte : le chronomètre part au clic sur « Commencer ». Les réponses sous cette carte rouvrent après l'échéance.</span>"
+      +"<a href='/e/"+j+"' target='_blank' rel='noopener' onclick='_evPasserJeton()' style='background:#FFC93C;color:#001136;border-radius:999px;padding:9px 18px;font-weight:600;text-decoration:none;font-size:13.5px'>"+(prof?"Voir la page élève":"Composer")+"</a>"
+      +(prof?"<a href='/enseignant/evaluations.html' target='_blank' rel='noopener' onclick='_evPasserJeton()' style='background:#fff;color:#1E499B;border:1px solid #D3D9E6;border-radius:999px;padding:9px 18px;font-weight:600;text-decoration:none;font-size:13.5px'>Suivre et corriger</a>":"")
+      +"</div>";
+    h=h.replace("💬 evaluation","📝 évaluation");
+    var ancre="<div style='font-size:14px;color:var(--ink2);line-height:1.7;white-space:pre-wrap;word-break:break-word'>";
+    var i=h.indexOf(ancre);
+    return i<0?h+bloc:h.slice(0,i)+bloc+h.slice(i);
+  };
+  var accueil0=_cvRenderHome;
+  _cvRenderHome=function(){
+    accueil0.apply(this,arguments);
+    if(!SES||SES.type!=='enseignant') return;
+    var a=document.querySelector('#cvHome .cvx-actions'); if(!a||a.querySelector('[data-ev-ens]')) return;
+    var l=document.createElement('a');
+    l.className='cvx-b2'; l.href='/enseignant/evaluations.html'; l.setAttribute('data-ev-ens','1');
+    l.textContent='Mes évaluations par lien'; l.onclick=passerJeton;
+    a.insertBefore(l,a.firstChild);
+  };
+})();
