@@ -4176,7 +4176,18 @@
     'lc-graduation': 'r-diplome', 'lc-bookopen': 'r-livre-ouvert', 'lc-book': 'r-livre', 'lc-target': 'r-cible', 'lc-compass': 'r-boussole',
     'lc-brain': 'r-ampoule', 'lc-trophy': 'r-trophee', 'lc-award': 'r-trophee', 'lc-calendar': 'r-calendrier', 'lc-gift': 'r-cadeau',
     'lc-megaphone': 'r-megaphone', 'lc-users': 'r-groupe', 'lc-qr': 'r-qr', 'lc-shop': 'r-portefeuille', 'lc-wallet': 'r-portefeuille',
-    'lc-calculator': 'r-calculatrice', 'lc-sparkles': 'r-etincelles' };
+    'lc-calculator': 'r-calculatrice', 'lc-sparkles': 'r-etincelles',
+    'lc-checkcircle': 'r-coche', 'lc-coins': 'r-portefeuille', 'lc-trending': 'r-progres', 'lc-game': 'r-manette',
+    'lc-globe': 'r-globe', 'lc-monitor': 'r-smartphone', 'lc-doc': 'r-copies', 'lc-map': 'r-globe', 'lc-university': 'r-ecole',
+    'lc-swords': 'r-bouclier', 'lc-clock': 'r-horloge', 'lc-users': 'r-groupe', 'lc-clipboard': 'r-presse-papier',
+    'lc-handshake': 'r-groupe', 'lc-presentation': 'r-tableau' };
+  /* 03/12/2026 « mets les icônes plus réalistes » (Jacques) : là où l'icône
+     représente des PERSONNES, l'illustration photographique (ph-*) remplace le
+     personnage 3D, recadrée en rond. */
+  var PHOTOS = { 'i-users': 'ph-equipe', 'lc-users': 'ph-equipe', 'lc-handshake': 'ph-partenaires', 'i-teacher': 'ph-enseignant',
+    'lc-presentation': 'ph-enseignant', 'i-backpack': 'ph-eleve', 'p-eleve': 'ph-eleve', 'p-parent': 'ph-parents', 'p-enseignant': 'ph-enseignant' };
+  /* Dans un TITRE de profil (plan du site), l'icône devient l'illustration du profil. */
+  var PROFILS = { 'lc-graduation': 'ph-eleve', 'lc-users': 'ph-parents', 'lc-presentation': 'ph-enseignant', 'lc-handshake': 'ph-partenaires', 'lc-globe': 'ph-centre' };
   var HORS = 'nav, footer, header.vrt-barre, #vrtPlus, #vrtBurger, .vmn, .vmd, [id^="vrtIA"], [id^="vrtTrad"], .no3d, button[aria-label], .vrt-bulle';
   function poser(racine) {
     (racine || document).querySelectorAll('svg > use').forEach(function (u) {
@@ -4184,10 +4195,14 @@
       /* La coche n'est une illustration que dans un médaillon (« Les corrigés en ligne ») ; dans une liste, elle reste un pictogramme. */
       if (!f && (id === 'i-check' || id === 'lc-checkcircle') && s && s.parentNode && s.parentNode.matches && s.parentNode.matches('.ic,.ico,.disc,.med,.medaillon')) f = 'r-coche';
       if (!f || !s || !s.parentNode || u.id || (s.closest && s.closest(HORS))) return;
+      var titre = s.closest && s.closest('h2') && PROFILS[id];
+      if (titre) f = PROFILS[id];
+      var photo = !titre && PHOTOS[id];
+      if (photo) f = photo;
       var t = parseInt(s.getAttribute('width'), 10) || Math.round(s.getBoundingClientRect().width) || 24;
       t = Math.max(18, Math.round(t * 1.15));     /* le dessin 3D a de l'air autour : un cran plus grand */
       var im = document.createElement('img');
-      im.className = 'i3d ' + (s.getAttribute('class') || '');
+      im.className = 'i3d ' + (titre ? 'i3d-profil ' : '') + (photo ? 'i3d-photo ' : '') + (s.getAttribute('class') || '');
       im.src = D3 + f + '.webp'; im.width = t; im.height = t; im.alt = ''; im.setAttribute('aria-hidden', 'true');
       im.decoding = 'async'; im.loading = 'eager'; im.draggable = false;
       im.style.cssText = 'width:' + t + 'px;height:' + t + 'px;object-fit:contain;vertical-align:middle';
