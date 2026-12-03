@@ -236,7 +236,7 @@
           BLOQUE = /quota|essais/i.test(j.error || "");
           att.className = "amb-m amb-ia amb-ko";
           att.innerHTML = '<p>' + esc(j.error || "Trop de questions d'un coup. Attends une minute avant de recommencer.") + '</p>' +
-            (BLOQUE ? '<p><a class="amb-ab" href="/app.html#abonnement">' + (jeton() ? "Passer à une formule supérieure" : "Créer mon compte gratuit") + '</a></p>' : '');
+            (BLOQUE ? '<p><a class="amb-ab" href="/app.html#tarifs">' + (jeton() ? "Passer à une formule supérieure" : "Créer mon compte gratuit") + '</a></p>' : '');
           if (BLOQUE) { q.disabled = true; q.placeholder = "Ton quota de questions est épuisé pour aujourd'hui."; }
           return;
         }

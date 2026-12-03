@@ -5504,7 +5504,8 @@ var _VITRINE_COUVRE = {
      L'accueil de l'application n'est plus RENDU du tout (voir initVisitor) :
      il n'y a donc plus rien à intercepter. Rediriger un rendu qui n'existe pas
      ne servirait qu'à rouvrir la course qui éjectait les visiteurs. */
-  tarifs:       '#tarifs',
+  /* « tarifs » retiré le 03/12/2026 : la page /#tarifs de la vitrine montre encore les
+     formules au mois retirées par #483 (cartes vides). pgTarifs, ici, affiche les packs. */
   boutique:     '#boutique',
   elearning:    '#elearning',
   parents:      '#parents'
@@ -45191,7 +45192,9 @@ setTimeout(function(){initTickerFixed();},3000);
       // v1.2.2 : scan périodique BORNÉ (10 passes max) au lieu d'un setInterval
       // permanent → évite le coût batterie/CPU continu sur mobile.
       var passes=0;
-      var iv=setInterval(function(){ runEmojiReplace(); if(++passes>=10) clearInterval(iv); }, 3000);
+      // 03/12/2026 (fluidité) : l'observateur ci-dessus couvre déjà les rendus ;
+      // deux filets suffisent (chaque passe balaie tout le body, ~85 ms).
+      var iv=setInterval(function(){ runEmojiReplace(); if(++passes>=2) clearInterval(iv); }, 4000);
     }
     if(document.fonts && document.fonts.ready && document.fonts.ready.then){
       document.fonts.ready.then(start);
