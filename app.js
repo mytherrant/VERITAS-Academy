@@ -13095,6 +13095,8 @@ function pgMesDevoirs(){
 function submitDevoir(dvid){
   const s=SES;const txt=($(`subText_${dvid}`)?.value||'').trim();
   if(DB.submissions.find(sb=>sb.dvid===dvid&&sb.eid===s.id)){toast('Devoir déjà soumis','warn');return;}
+  const dvx=(DB.devoirs||[]).find(d=>d.id===dvid);
+  if(dvx&&/^\d{4}-\d{2}-\d{2}$/.test(dvx.dateLimit||'')&&Date.now()/1000>_cvDlaTs(dvx.dateLimit+'T23:59')+59){toast('Date limite dépassée : la remise n\'est plus possible.','warn');return;}
   DB.submissions.push({id:gid(),dvid,eid:s.id,date:today(),contenu:txt,note:null,commentaire:''});
   save();re();toast('✓ Devoir soumis avec succès');
   // S3 v1.3.x : pousser AUSSI au serveur — sinon le prof ne voit jamais la soumission
@@ -13110,8 +13112,14 @@ function _studentSubmitToServer(payload){
     if(!url||!tok||(typeof navigator!=='undefined'&&navigator.onLine===false)) return;
     fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({action:'submit',token:tok,payload:payload})})
-      .then(function(r){return r.ok?r.json():null;})
-      .then(function(j){ if(j&&j.ok&&!j.duplicate&&typeof toast==='function') toast('☁️ Transmis au professeur','ok'); })
+      .then(function(r){return r.json().catch(function(){return null;}).then(function(j){return {st:r.status,j:j};});})
+      .then(function(x){
+        var j=x&&x.j;
+        if(j&&j.ok){ if(!j.duplicate&&typeof toast==='function') toast('Transmis au professeur','ok'); return; }
+        // Refus du serveur (date limite passée, devoir d'une autre classe ou supprimé) :
+        // on le DIT à l'élève, la copie locale n'est pas parvenue au professeur.
+        if(x&&x.st>=400&&x.st<500&&j&&j.error&&typeof toast==='function') toast(j.error+' Votre travail n\'a pas été transmis.','err');
+      })
       .catch(function(){});
   }catch(e){}
 }
@@ -25502,7 +25510,7 @@ function _cvRenderChannel(){
   _CV.channelId=ch.id;
   var nPosts=_cvPostsCanal(ch.id).length;
   var isMob=window.innerWidth<660;
-  var estProf=iA()||(SES&&SES.type==='enseignant');
+  var estProf=iA()||(SES&&SES.type==='enseignant')||(window._cvProfDe||[]).indexOf(cls.id)>-1;
   var canPost=!!SES&&!(ch.teacherOnly&&!estProf);
 
   var h="<div style='display:flex;min-height:78vh;background:var(--bg);border-radius:var(--r3);overflow:hidden;border:var(--br)'>";
@@ -25548,11 +25556,12 @@ function _cvRenderChannel(){
     h+="<div style='display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap'>";
     var types=[{v:'discussion',l:'💬 Discussion'},{v:'question',l:'❓ Question'},{v:'ressource',l:'📎 Ressource'}];
     if(estProf){types.push({v:'devoir',l:'📝 Devoir'});types.push({v:'annonce',l:'📢 Annonce'});}
-    h+="<select id='cvPostType' aria-label='Type de message' style='font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid var(--bg3);background:var(--sur);color:var(--ink2);cursor:pointer'>";
+    h+="<select id='cvPostType' aria-label='Type de message' onchange='_cvTypeChange()' style='font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid var(--bg3);background:var(--sur);color:var(--ink2);cursor:pointer'>";
     types.forEach(function(t){h+="<option value='"+t.v+"'>"+t.l+"</option>";});
     h+="</select>";
     if(estProf){h+="<input id='cvPostTitre' maxlength='150' placeholder='Titre (optionnel)' style='flex:1;font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid var(--bg3);background:var(--sur);min-width:120px'>";}
     h+="</div>";
+    if(estProf){h+=_cvChampsDevoir('cvDv','none');}
     h+="<div style='display:flex;gap:8px;align-items:flex-end'>";
     h+="<textarea id='cvMsgInput' maxlength='4000' placeholder='Écrire un message…  (Ctrl + Entrée pour envoyer)' rows='2' onkeydown=\"if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){event.preventDefault();_cvSubmitPost('"+_esc(cls.id)+"','"+_esc(ch.id)+"');}\" style='flex:1;resize:vertical;padding:10px;border-radius:12px;border:1px solid var(--bg3);background:var(--bg);font-size:14px;font-family:inherit;line-height:1.5'></textarea>";
     h+="<button id='cvSendBtn' onclick=\"_cvSubmitPost('"+_esc(cls.id)+"','"+_esc(ch.id)+"')\" class='btn bi' aria-label='Envoyer' style='padding:10px 16px;border-radius:12px;flex-shrink:0;font-size:14px'>➤</button>";
@@ -25589,11 +25598,15 @@ function _cvPostCard(p,cls,ch){
   if(iA()||isMe){html+="<button onclick=\"_cvDeletePost('"+pid+"')\" style='background:none;border:none;cursor:pointer;font-size:14px;line-height:1;padding:4px' title='Supprimer' aria-label='Supprimer'>🗑️</button>";}
   html+="</div></div>";
   if(p.titre){html+="<div style='font-size:14.5px;font-weight:700;color:var(--bl);margin-bottom:6px'>"+_esc(p.titre)+"</div>";}
+  var dvEtat=p.type==='devoir'?_cvEtatDevoir(p):null;
+  var profIci=iA()||(SES&&SES.type==='enseignant')||(window._cvProfDe||[]).indexOf(cls&&cls.id)>-1;
+  if(dvEtat){html+=_cvBandeauDevoir(p,dvEtat,profIci);}
   html+="<div style='font-size:14px;color:var(--ink2);line-height:1.7;white-space:pre-wrap;word-break:break-word'>"+_esc(p.contenu||'')+"</div>";
   if(p.fichierUrl&&/^(https?:|\/)/i.test(String(p.fichierUrl))){html+="<div style='margin-top:8px'><a href='"+_esc(p.fichierUrl)+"' target='_blank' rel='noopener' style='display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--bl);background:var(--blb);border:1px solid var(--bld);border-radius:8px;padding:5px 10px;text-decoration:none'>📎 "+_esc(p.fichierNom||'Ressource')+"</a></div>";}
   html+="<div style='display:flex;align-items:center;gap:16px;margin-top:10px;padding-top:10px;border-top:1px solid var(--bg3);flex-wrap:wrap'>";
   html+="<button onclick=\"_cvLike('"+pid+"')\" aria-pressed='"+(iLiked?'true':'false')+"' style='background:none;border:none;cursor:pointer;font-size:12.5px;color:"+(iLiked?"#B42318":"var(--ink4)")+";font-weight:"+(iLiked?"700":"400")+";padding:4px 0'>"+(iLiked?"❤️":"🤍")+" "+(p.likes||[]).length+"</button>";
-  if(SES){html+="<button onclick=\"_cvStartReply('"+pid+"')\" style='background:none;border:none;cursor:pointer;font-size:12.5px;color:var(--ink3);padding:4px 0'>💬 Répondre ("+(p.replies||[]).length+")</button>";}
+  if(SES&&dvEtat&&!profIci&&(dvEtat.code==='avant'||dvEtat.code==='close')){html+="<span style='font-size:12.5px;color:#4D5163;padding:4px 0'>"+(dvEtat.code==='avant'?'Remise pas encore ouverte':'Remise close')+"</span>";}
+  else if(SES){html+="<button onclick=\"_cvStartReply('"+pid+"')\" style='background:none;border:none;cursor:pointer;font-size:12.5px;color:var(--ink3);padding:4px 0'>"+(dvEtat&&!profIci?'Rendre mon devoir':'💬 Répondre ('+(p.replies||[]).length+')')+"</button>";}
   html+="</div>";
   var reps=(p.replies||[]).slice().sort(function(a,b){return (a.dateISO||'').localeCompare(b.dateISO||'');});
   if(reps.length){
@@ -25607,6 +25620,7 @@ function _cvPostCard(p,cls,ch){
       html+="<span style='font-size:12.5px;font-weight:700;color:var(--bl)'>"+_cvNom(r.auteurNom||'')+"</span>";
       if(r.auteurType==='enseignant'||r.auteurType==='admin')html+="<span style='font-size:10px;background:#FFF7ED;color:#9A5B00;border-radius:6px;padding:1px 5px'>Enseignant</span>";
       html+="<span style='font-size:11px;color:var(--ink4)'>"+_cvRelTime(r.dateISO)+"</span>";
+      if(r.retard)html+="<span style='font-size:10.5px;background:#FDECEC;color:#B42318;border-radius:6px;padding:1px 6px;font-weight:600'>En retard"+(r.retardMin?' de '+_cvDuree(r.retardMin):'')+"</span>";
       if(iA()||rMe){html+="<button onclick=\"_cvDeleteReply('"+pid+"','"+rid+"')\" aria-label='Supprimer la réponse' style='background:none;border:none;cursor:pointer;font-size:12px;color:var(--ink4);margin-left:auto'>🗑️</button>";}
       html+="</div>";
       html+="<div style='font-size:13.5px;color:var(--ink2);line-height:1.65;white-space:pre-wrap;word-break:break-word'>"+_esc(r.contenu||'')+"</div>";
@@ -25617,6 +25631,93 @@ function _cvPostCard(p,cls,ch){
   }
   html+="</div>";
   return html;
+}
+
+// ─ Devoirs : heure limite (heure de Douala, UTC+1, sans heure d'été) ───
+// Le SERVEUR fait foi (api/student_data.php) ; ces fonctions n'affichent que l'état.
+function _cvDlaTs(s){
+  var m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(String(s||''));
+  if(!m)return 0;
+  return Math.floor(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-1,+m[5])/1000);
+}
+function _cvDlaChamps(ts){ // ts (s) -> {d:'YYYY-MM-DD',h:'HH:MM'} à Douala
+  var d=new Date((ts+3600)*1000),z=function(n){return (n<10?'0':'')+n;};
+  return {d:d.getUTCFullYear()+'-'+z(d.getUTCMonth()+1)+'-'+z(d.getUTCDate()),h:z(d.getUTCHours())+':'+z(d.getUTCMinutes())};
+}
+function _cvDlaLisible(ts){ var c=_cvDlaChamps(ts),d=c.d.split('-'); return d[2]+'/'+d[1]+'/'+d[0]+' à '+c.h.replace(':',' h '); }
+function _cvDuree(min){
+  min=Math.max(1,Math.round(min));
+  if(min<60)return min+' min';
+  if(min<1440)return Math.floor(min/60)+' h'+(min%60?' '+(min%60<10?'0':'')+(min%60):'');
+  var j=Math.floor(min/1440);return j+' jour'+(j>1?'s':'');
+}
+function _cvChampsDevoir(pre,affiche,valeurs){
+  var v=valeurs||{};
+  var defaut=_cvDlaChamps(Math.floor(Date.now()/1000)+7*86400);
+  var e=v.echeance?_cvDlaChamps(v.echeance):{d:defaut.d,h:'18:00'};
+  var o=v.ouverture?_cvDlaChamps(v.ouverture):{d:'',h:''};
+  var st="font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #D3D9E6;background:#fff;color:#001136;font-family:inherit";
+  var h="<div id='"+pre+"Opts' style='display:"+affiche+";flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:8px;padding:10px;border:1px solid #D3D9E6;border-radius:10px;background:#fff;font-size:12.5px;color:#4D5163'>";
+  h+="<label style='display:flex;gap:6px;align-items:center'><b style='color:#001136;font-weight:600'>À rendre avant le</b><input type='date' id='"+pre+"Date' value='"+e.d+"' style='"+st+"'><input type='time' id='"+pre+"Heure' value='"+e.h+"' style='"+st+"'></label>";
+  if(!v.sansOuverture)h+="<label style='display:flex;gap:6px;align-items:center'>Ouvre le (facultatif)<input type='date' id='"+pre+"OuvD' value='"+o.d+"' style='"+st+"'><input type='time' id='"+pre+"OuvH' value='"+o.h+"' style='"+st+"'></label>";
+  h+="<label style='display:flex;gap:6px;align-items:center'><input type='checkbox' id='"+pre+"Retard'"+(v.retardAccepte?' checked':'')+"> Accepter les remises en retard (marquées)</label>";
+  h+="<span style='flex-basis:100%;font-size:11.5px'>Heure de Douala. Après l'heure limite, la plateforme refuse les remises (sauf retard accepté). Chaque élève ne voit que sa propre remise.</span>";
+  return h+"</div>";
+}
+function _cvLireChampsDevoir(pre){
+  var g=function(id){var el=document.getElementById(pre+id);return el?el.value:'';};
+  var d=g('Date'),hh=g('Heure')||'18:00';
+  if(!d)return {erreur:'Indiquez la date limite de remise du devoir.'};
+  var ech=d+'T'+hh;
+  if(_cvDlaTs(ech)<=Date.now()/1000)return {erreur:'L\'heure limite est déjà passée.'};
+  var r={echeance:ech,retardAccepte:!!(document.getElementById(pre+'Retard')||{}).checked};
+  var od=g('OuvD');
+  if(od){r.ouverture=od+'T'+(g('OuvH')||'00:00');if(_cvDlaTs(r.ouverture)>=_cvDlaTs(ech))return {erreur:'L\'ouverture doit précéder l\'heure limite.'};}
+  return r;
+}
+function _cvTypeChange(){
+  var t=document.getElementById('cvPostType'),o=document.getElementById('cvDvOpts');
+  if(o)o.style.display=(t&&t.value==='devoir')?'flex':'none';
+}
+function _cvEtatDevoir(p){
+  var t=Date.now()/1000,ech=+p.echeance||0,ouv=+p.ouverture||0;
+  if(ouv&&t<ouv)return {code:'avant'};
+  if(!ech)return {code:'ouvert'};
+  if(t<=ech)return {code:'ouvert',reste:(ech-t)/60};
+  return {code:p.retardAccepte?'retard':'close'};
+}
+function _cvBandeauDevoir(p,e,profIci){
+  var ech=+p.echeance||0,ouv=+p.ouverture||0;
+  var txt=ech?'À rendre avant le <b style="color:#001136;font-weight:600">'+_cvDlaLisible(ech)+'</b>':'Sans heure limite';
+  var etat=e.code==='avant'?'Ouvre le '+_cvDlaLisible(ouv)
+    :e.code==='ouvert'?(e.reste!=null?'Remise ouverte, il reste '+_cvDuree(e.reste):'Remise ouverte')
+    :e.code==='retard'?'Heure limite passée : remises acceptées, marquées en retard'
+    :'Remise close';
+  var coul=e.code==='close'?'#B42318':'#1E499B';
+  var h="<div style='margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid #D3D9E6;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12.5px;color:#4D5163'>";
+  h+="<span>"+txt+"</span><span style='color:"+coul+";font-weight:600'>"+etat+"</span>";
+  if(profIci&&p.nbRemises!=null)h+="<span>"+p.nbRemises+" remise"+(p.nbRemises>1?'s':'')+"</span>";
+  if(profIci)h+="<button onclick=\"_cvProlonger('"+_esc(p.id)+"')\" style='margin-left:auto;background:#fff;color:#1E499B;border:1px solid #D3D9E6;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit'>Modifier l'heure limite</button>";
+  return h+"</div>";
+}
+function _cvProlonger(pid){
+  var p=(DB.forumPosts||[]).find(function(x){return x.id===pid;});if(!p)return;
+  M('Heure limite du devoir',_esc(p.titre||'Devoir'),_cvChampsDevoir('cvPr','flex',{echeance:+p.echeance||0,retardAccepte:!!p.retardAccepte,sansOuverture:true}),
+    "<button class='btn bo' onclick='cm()'>Annuler</button><button class='btn bi' onclick=\"_cvEnregistrerEcheance('"+_esc(pid)+"')\">Enregistrer</button>");
+}
+function _cvEnregistrerEcheance(pid){
+  var dv=_cvLireChampsDevoir('cvPr');
+  if(dv.erreur){toast(dv.erreur,'warn');return;}
+  if(_cvServeur()){
+    _cvApi('forum_echeance',{postId:pid,echeance:dv.echeance,retardAccepte:dv.retardAccepte})
+      .then(function(j){_cvMergePost(j.post);save();cm();_cvRafraichirVue();toast('Heure limite enregistrée','ok');})
+      .catch(function(e){toast(e.message,'warn');});
+    return;
+  }
+  var p=(DB.forumPosts||[]).find(function(x){return x.id===pid;});if(!p)return;
+  p.echeance=_cvDlaTs(dv.echeance);p.retardAccepte=dv.retardAccepte;
+  save();cm();_cvRafraichirVue();toast('Heure limite enregistrée','ok');
+  if(typeof _triggerAutoSync==='function')_triggerAutoSync();
 }
 
 // ─ Helpers ──────────────────────────────────────────────────────
@@ -25645,10 +25746,17 @@ function _cvSubmitPost(clsId,chId){
   if(!msg){toast('Message vide','warn');return;}
   if(!SES){toast('Connectez-vous d\'abord','warn');return;}
   var btn=document.getElementById('cvSendBtn');
+  var dv=null;
+  if(!_CV.replyTo&&typeEl&&typeEl.value==='devoir'){
+    dv=_cvLireChampsDevoir('cvDv');
+    if(dv.erreur){toast(dv.erreur,'warn');return;}
+  }
   var fini=function(txt){ input.value='';_CV.replyTo=null;_cvCancelReply();save();_cvRafraichirVue();var f=document.getElementById('cvFeed');if(f)f.scrollTop=f.scrollHeight;toast(txt,'ok'); };
   if(_cvServeur()){
     if(btn)btn.disabled=true;
-    _cvApi('forum_post',{classroomId:clsId,channelId:chId,type:typeEl?typeEl.value:'discussion',titre:titreEl?titreEl.value.trim():'',contenu:msg,replyTo:_CV.replyTo||''})
+    var charge={classroomId:clsId,channelId:chId,type:typeEl?typeEl.value:'discussion',titre:titreEl?titreEl.value.trim():'',contenu:msg,replyTo:_CV.replyTo||''};
+    if(dv){charge.echeance=dv.echeance;if(dv.ouverture)charge.ouverture=dv.ouverture;charge.retardAccepte=dv.retardAccepte;}
+    _cvApi('forum_post',charge)
       .then(function(j){ _cvMergePost(j.post); fini(_CV.replyTo?'✓ Réponse envoyée':'✓ Message envoyé'); })
       .catch(function(e){ toast(e.message,'warn'); })
       .then(function(){ if(btn)btn.disabled=false; });
@@ -25666,7 +25774,9 @@ function _cvSubmitPost(clsId,chId){
     }
   } else {
     DB.forumPosts=DB.forumPosts||[];
-    DB.forumPosts.push({id:gid(),classroomId:clsId,channelId:chId,auteurId:_cvUid(),auteurNom:auteurNom,auteurType:auteurType,type:(typeEl?typeEl.value:'discussion'),titre:(titreEl?titreEl.value.trim():''),contenu:msg,date:today(),dateISO:new Date().toISOString(),likes:[],pinned:false,replies:[]});
+    var np={id:gid(),classroomId:clsId,channelId:chId,auteurId:_cvUid(),auteurNom:auteurNom,auteurType:auteurType,type:(typeEl?typeEl.value:'discussion'),titre:(titreEl?titreEl.value.trim():''),contenu:msg,date:today(),dateISO:new Date().toISOString(),likes:[],pinned:false,replies:[]};
+    if(dv){np.echeance=_cvDlaTs(dv.echeance);if(dv.ouverture)np.ouverture=_cvDlaTs(dv.ouverture);np.retardAccepte=dv.retardAccepte;}
+    DB.forumPosts.push(np);
   }
   if(typeof _triggerAutoSync==='function')setTimeout(_triggerAutoSync,400);
   fini(iA()?'✓ Message envoyé':'✓ Enregistré sur cet appareil — reconnectez-vous pour le partager avec la classe');

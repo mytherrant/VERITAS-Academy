@@ -78,6 +78,7 @@ const DBJ = {
     { id: 'va_prof2', user: 'prof.autre', nom: 'NGO', pre: 'Paul', pwd: s256('motdepasse', 'prof.autre'), role: 'enseignant', isTeacher: true },
     { id: 'va_el', user: 'eleve.compte', nom: 'ATANGANA', pre: 'Luc', pwd: s256('motdepasse', 'eleve.compte'), cls: '3ème' },
     { id: 'va_liste', user: 'eleve.liste', nom: 'ABENA', pre: 'Marie', pwd: s256('motdepasse', 'eleve.liste'), cls: '3ème' },
+    { id: 'va_sm', user: 'eleve.sm', nom: 'SANS', pre: 'Matricule', pwd: s256('motdepasse', 'eleve.sm'), cls: '3ème' },
     { id: 'va_intrus', user: 'eleve.intrus', nom: 'INTRUS', pre: 'Paul', pwd: s256('motdepasse', 'eleve.intrus'), cls: '3ème' },
     ...[1, 2, 3, 4].map(i => ({ id: 'va_c' + i, user: 'eleve.c' + i, nom: 'CONCURRENT', pre: 'N' + i, pwd: s256('motdepasse', 'eleve.c' + i), cls: '3ème' }))
   ]
@@ -174,6 +175,21 @@ const lireJ = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
     console.log('\n2. Une copie par élève, reprise par le code');
     r = await ev({ action: 'commencer', jeton: J, nom: 'eleve1', pre: 'PRÉNOM1' });
     t(!r.ok && r.raison === 'deja_commence', 'même nom (casse, accents) → deja_commence');
+    {
+      // Sonder une classe nom par nom : au-delà de 20 refus par minute, plus de réponse.
+      const JD = (await ev({ action: 'creer', token: P, epreuves: ['banc-annale'], duree: 60 })).jeton;
+      r = await ev({ action: 'commencer', jeton: JD, nom: 'SONDE', pre: 'Cible' });
+      let dj = 0, bloque = false;
+      for (let i = 0; i < 24; i++) {
+        r = await ev({ action: 'commencer', jeton: JD, nom: 'SONDE', pre: 'Cible' });
+        if (r.raison === 'deja_commence') dj++; else if (r.raison === 'debit') { bloque = true; break; }
+      }
+      t(dj === 20 && bloque, '20 « déjà commencé » par minute depuis une adresse, puis plus rien');
+      r = await ev({ action: 'commencer', jeton: JD, nom: 'NOUVEAU', pre: 'Nom' });
+      t(!r.ok && r.raison === 'debit', 'bloqué : même un nom neuf n\'ouvre plus de copie (la réponse ne trahit rien)');
+      const sv = await ev({ action: 'suivi', token: P, jeton: JD });
+      t(sv.ok && sv.copies.length === 1 && sv.copies[0].refus === 20, 'l\'enseignant voit 20 ouvertures refusées sur la copie visée');
+    }
     const e35 = eleves[34];
     r = await ev({ action: 'reprendre', jeton: J, nom: e35.nom, pre: e35.pre, code: 'XXXXXX' });
     t(!r.ok && r.raison === 'copie_inconnue', 'reprise avec un mauvais code → refusée, même réponse qu\'un nom inconnu (rien ne dit qui a composé)');
@@ -274,6 +290,7 @@ const lireJ = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
     r = await ev({ action: 'suivi', token: P, jeton: J });
     t(r.ok && r.copies.length === 41 && r.copies.filter(x => x.etat !== 'en_cours').length === 31, 'suivi : 41 copies, 31 remises');
     t(r.ok && r.absents.length === 2 && r.absents.some(a => a.m === 'M999'), 'liste d\'appel : les 2 élèves sans copie sont signalés');
+    t(r.ok && (r.copies.find(x => x.nom === 'ELEVE1') || {}).refus === 1, 'suivi : la nouvelle tentative au nom d\'ELEVE1 est signalée sur sa copie');
 
     console.log('\n8 bis. Le lien n\'ouvre la classe qu\'aux élèves de la liste d\'appel');
     const JM = (await ev({ action: 'creer', token: P, epreuves: ['banc-annale'], duree: 60, classeId: CL.id })).jeton;
@@ -299,6 +316,11 @@ const lireJ = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
     r = await ev({ action: 'commencer', jeton: JM2, token: EL, matricule: 'M001' });
     cls = (await ev({ action: 'classe_liste', token: P })).classes.find(x => x.id === CL.id);
     t(r.ok && !cls.membres.includes('va_liste') && cls.demandesNoms.some(d => d.id === 'va_liste'), 'élève retiré par l\'enseignante : un autre lien ne le fait pas rentrer seul');
+    await ev({ action: 'classe_modifier', token: P, id: CL.id, liste: 'ABENA Marie ; M001\nABSENT Total ; M999\nSANS Matricule' });
+    const ESM = (await ev({ action: 'connexion', login: 'eleve.sm', password: 'motdepasse' })).token;
+    r = await ev({ action: 'commencer', jeton: JM2, token: ESM });
+    cls = (await ev({ action: 'classe_liste', token: P })).classes.find(x => x.id === CL.id);
+    t(r.ok && !cls.membres.includes('va_sm') && cls.demandesNoms.some(d => d.id === 'va_sm'), 'ligne de liste SANS matricule : l\'élève compose mais fait une demande (le nom d\'un compte se déclare)');
     const jetons = [];
     for (const i of [1, 2, 3, 4]) jetons.push((await ev({ action: 'connexion', login: 'eleve.c' + i, password: 'motdepasse' })).token);
     // L'enregistrement part d'abord ; les élèves rejoignent PENDANT, sur les autres serveurs.

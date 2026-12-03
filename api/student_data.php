@@ -380,6 +380,34 @@ if ($action === 'submit' || $action === 'progress') {
             if (is_array($exist) && (string)($exist['eid'] ?? '') === $eid && (string)($exist['dvid'] ?? '') === (string)$sub['dvid']) { $dup = true; break; }
         }
         if ($dup) { flock($fp, LOCK_UN); fclose($fp); echo json_encode(['ok' => true, 'duplicate' => true]); exit; }
+        /* 03/12/2026 — le devoir doit exister, être celui de la classe de l'élève,
+           et la date limite (jusqu'à 23 h 59 à Douala) n'être pas passée. Avant,
+           n'importe quel identifiant de devoir était accepté, à n'importe quelle date. */
+        $refusSub = function (int $code, string $msg) use ($fp) {
+            flock($fp, LOCK_UN); fclose($fp); http_response_code($code);
+            echo json_encode(['ok' => false, 'error' => $msg], JSON_UNESCAPED_UNICODE); exit;
+        };
+        $dv = null;
+        foreach ((array) ($cdb['devoirs'] ?? []) as $d) {
+            if (is_array($d) && (string) ($d['id'] ?? '') !== '' && (string) $d['id'] === (string) $sub['dvid']) { $dv = $d; break; }
+        }
+        if ($dv === null) $refusSub(404, 'Devoir introuvable (supprimé par l\'enseignant ?)');
+        /* La classe vient de la FICHE de l'élève (tenue par le centre), jamais
+           du compte : la classe d'un compte se déclare à l'inscription. */
+        $clsSub = null;
+        foreach ((array) ($cdb['students'] ?? []) as $st) {
+            if (is_array($st) && (string) ($st['id'] ?? '') === $eid) { $clsSub = (string) ($st['cls'] ?? ''); break; }
+        }
+        if ((string) ($dv['cls'] ?? '') !== '' && ($clsSub === null || trim((string) $dv['cls']) !== trim($clsSub))) $refusSub(403, 'Ce devoir est donné à une autre classe.');
+        $dl = trim((string) ($dv['dateLimit'] ?? ''));
+        if (preg_match('#^(\d{2})/(\d{2})/(\d{4})#', $dl, $mdl)) $dl = $mdl[3] . '-' . $mdl[2] . '-' . $mdl[1];   // « 10/12/2026 »
+        $dl = substr($dl, 0, 10);                                                                                    // « 2026-12-10T… »
+        if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $dl)) {
+            $finJour = DateTime::createFromFormat('!Y-m-d H:i:s', $dl . ' 23:59:59', new DateTimeZone('Africa/Douala'));
+            if ($finJour && time() > $finJour->getTimestamp()) {
+                $refusSub(423, 'Date limite dépassée : la remise était possible jusqu\'au ' . $finJour->format('d/m/Y') . ' à 23 h 59.');
+            }
+        }
         $cdb['submissions'][] = $sub;
         $result['submission'] = $sub;
     } else { // progress
@@ -419,7 +447,7 @@ if ($action === 'submit' || $action === 'progress') {
    propriétaire jamais pris dans l'entrée, écriture sous verrou.
    db.php conserve ces messages (`srv`) face à un envoi admin qui ne les
    contient pas, sauf s'ils figurent dans `forumDeleted` (suppression voulue). */
-if (in_array($action, ['forum_fetch', 'forum_post', 'forum_like', 'forum_delete'], true)) {
+if (in_array($action, ['forum_fetch', 'forum_post', 'forum_like', 'forum_delete', 'forum_echeance'], true)) {
     // mbstring n'est pas garanti sur l'hébergement (voir vrt_pd_coupe, public_data.php).
     $coupe = function (string $t, int $n): string {
         return function_exists('mb_substr') ? mb_substr($t, 0, $n) : substr($t, 0, $n);
@@ -505,10 +533,44 @@ if (in_array($action, ['forum_fetch', 'forum_post', 'forum_like', 'forum_delete'
         if ((string) $clp['proprio'] === ev_acc_id($acc)) $profDe[$clp['id']] = true;
     }
 
+    /* DEVOIRS DU FORUM (03/12/2026). Un devoir porte une échéance (date et
+       heure de Douala, entier Unix), une ouverture facultative et, au choix de
+       l'enseignant, l'acceptation des remises en retard (marquées). Le SERVEUR
+       fait respecter ces heures : l'horloge du téléphone de l'élève ne compte pas. */
+    $tzDla = new DateTimeZone('Africa/Douala');
+    $lireDate = function ($v) use ($tzDla): ?int {
+        if (!is_string($v) || !preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $v)) return null;
+        $d = DateTime::createFromFormat('!Y-m-d\TH:i', $v, $tzDla);
+        if (!$d || $d->format('Y-m-d\TH:i') !== $v) return null;
+        return $d->getTimestamp();
+    };
+    $dateLisible = function (int $t) use ($tzDla): string {
+        $d = new DateTime('@' . $t); $d->setTimezone($tzDla);
+        return $d->format('d/m/Y') . ' à ' . $d->format('H') . ' h ' . $d->format('i');
+    };
+    $profDeLaClasse = function (string $cls) use ($isProf, $profDe): bool { return $isProf || isset($profDe[$cls]); };
+    /* Les remises d'un devoir restent privées : l'élève ne voit que la sienne et
+       les réponses de l'enseignant, tant que la remise est possible (avant
+       l'échéance, ou toujours si le retard est accepté, ou sans échéance). */
+    $masquerRemises = function (array $p) use ($eid, $profDeLaClasse): array {
+        if ((string) ($p['type'] ?? '') !== 'devoir') return $p;
+        $reps = array_values(array_filter((array) ($p['replies'] ?? []), 'is_array'));
+        $p['nbRemises'] = count(array_filter($reps, function ($r) { return (string) ($r['auteurType'] ?? '') !== 'enseignant'; }));
+        if ($profDeLaClasse((string) ($p['classroomId'] ?? ''))) return $p;
+        $ech = (int) ($p['echeance'] ?? 0);
+        $ouverte = $ech <= 0 || time() <= $ech || !empty($p['retardAccepte']);
+        if ($ouverte) {
+            $p['replies'] = array_values(array_filter($reps, function ($r) use ($eid) {
+                return (string) ($r['auteurId'] ?? '') === $eid || (string) ($r['auteurType'] ?? '') === 'enseignant';
+            }));
+        }
+        return $p;
+    };
+
     if ($action === 'forum_fetch') {
         $posts = [];
         foreach ((array) ($db['forumPosts'] ?? []) as $p) {
-            if (is_array($p) && isset($mesClasses[(string) ($p['classroomId'] ?? '')])) $posts[] = $p;
+            if (is_array($p) && isset($mesClasses[(string) ($p['classroomId'] ?? '')])) $posts[] = $masquerRemises($p);
         }
         // Les plus récents d'abord, bornés : un forum actif ne doit pas faire
         // télécharger des mois d'historique à chaque rafraîchissement.
@@ -573,9 +635,19 @@ if (in_array($action, ['forum_fetch', 'forum_post', 'forum_like', 'forum_delete'
                 if ((string) ($p['classroomId'] ?? '') !== $clsId) $refus(403, 'Message d\'une autre classe');
                 /* Pendant la composition, aucune réponse d'élève sous la carte d'une évaluation. */
                 if (!$profIci && ev_fil_verrouille($p)) $refus(423, 'Évaluation en cours : le fil rouvre après l\'échéance');
+                $retardMin = 0;
+                if (!$profIci && (string) ($p['type'] ?? '') === 'devoir') {
+                    $ouvP = (int) ($p['ouverture'] ?? 0); $echP = (int) ($p['echeance'] ?? 0); $tNow = time();
+                    if ($ouvP > 0 && $tNow < $ouvP) $refus(423, 'Ce devoir ouvre le ' . $dateLisible($ouvP) . '.');
+                    if ($echP > 0 && $tNow > $echP) {
+                        if (empty($p['retardAccepte'])) $refus(423, 'Remise close depuis le ' . $dateLisible($echP) . '.');
+                        $retardMin = (int) ceil(($tNow - $echP) / 60);
+                    }
+                }
                 $r = ['id' => 'r' . bin2hex(random_bytes(5)), 'auteurId' => $eid, 'auteurNom' => $nomAuteur,
                       'auteurType' => $typeAuteur, 'contenu' => $texte, 'date' => date('d/m/Y'),
                       'dateISO' => $nowIso, 'likes' => [], 'srv' => true, 'srvAt' => $nowMs];
+                if ($retardMin > 0) { $r['retard'] = true; $r['retardMin'] = $retardMin; }
                 if (!isset($cdb['forumPosts'][$i]['replies']) || !is_array($cdb['forumPosts'][$i]['replies'])) $cdb['forumPosts'][$i]['replies'] = [];
                 $cdb['forumPosts'][$i]['replies'][] = $r;
                 $result['post'] = $cdb['forumPosts'][$i];
@@ -591,6 +663,20 @@ if (in_array($action, ['forum_fetch', 'forum_post', 'forum_like', 'forum_delete'
                   'titre' => $profIci ? $coupe(trim((string) ($payload['titre'] ?? '')), 150) : '',
                   'contenu' => $texte, 'date' => date('d/m/Y'), 'dateISO' => $nowIso,
                   'likes' => [], 'pinned' => false, 'replies' => [], 'srv' => true, 'srvAt' => $nowMs];
+            if ($type === 'devoir') {
+                $ech = $lireDate($payload['echeance'] ?? null);
+                if ($ech === null) $refus(400, 'Indiquez la date et l\'heure limites de remise du devoir.');
+                if ($ech <= time()) $refus(400, 'L\'heure limite est déjà passée.');
+                if ($ech > time() + 366 * 86400) $refus(400, 'L\'heure limite doit tomber dans l\'année.');
+                if (!empty($payload['ouverture'])) {
+                    $ouv = $lireDate($payload['ouverture']);
+                    if ($ouv === null) $refus(400, 'Date d\'ouverture illisible.');
+                    if ($ouv >= $ech) $refus(400, 'L\'ouverture doit précéder l\'heure limite.');
+                    $p['ouverture'] = $ouv;
+                }
+                $p['echeance'] = $ech;
+                $p['retardAccepte'] = !empty($payload['retardAccepte']);
+            }
             $cdb['forumPosts'][] = $p;
             $result['post'] = $p;
         }
@@ -618,6 +704,25 @@ if (in_array($action, ['forum_fetch', 'forum_post', 'forum_like', 'forum_delete'
             $trouve = true; break;
         }
         if (!$trouve) $refus(404, 'Message introuvable');
+    } elseif ($action === 'forum_echeance') {
+        $pid = (string) ($payload['postId'] ?? '');
+        $trouve = false;
+        foreach ($cdb['forumPosts'] as $i => $p) {
+            if (!is_array($p) || (string) ($p['id'] ?? '') !== $pid) continue;
+            $cls = (string) ($p['classroomId'] ?? '');
+            if (!isset($mesClasses[$cls]) || !$profDeLaClasse($cls)) $refus(403, 'Seul l\'enseignant de la classe modifie l\'heure limite');
+            if ((string) ($p['type'] ?? '') !== 'devoir') $refus(400, 'Ce message n\'est pas un devoir');
+            $ech = $lireDate($payload['echeance'] ?? null);
+            if ($ech === null) $refus(400, 'Indiquez la date et l\'heure limites.');
+            if ($ech <= time()) $refus(400, 'L\'heure limite est déjà passée.');
+            if ($ech > time() + 366 * 86400) $refus(400, 'L\'heure limite doit tomber dans l\'année.');
+            if ((int) ($p['ouverture'] ?? 0) >= $ech) $refus(400, 'L\'ouverture doit précéder l\'heure limite.');
+            $cdb['forumPosts'][$i]['echeance'] = $ech;
+            if (array_key_exists('retardAccepte', $payload)) $cdb['forumPosts'][$i]['retardAccepte'] = !empty($payload['retardAccepte']);
+            $result['post'] = $cdb['forumPosts'][$i];
+            $trouve = true; break;
+        }
+        if (!$trouve) $refus(404, 'Message introuvable');
     } else { // forum_delete — seulement ce qu'on a soi-même écrit
         $pid = (string) ($payload['postId'] ?? ''); $rid = (string) ($payload['replyId'] ?? '');
         $trouve = false;
@@ -634,6 +739,8 @@ if (in_array($action, ['forum_fetch', 'forum_post', 'forum_like', 'forum_delete'
                 foreach ($reps as $j => $r) {
                     if (is_array($r) && (string) ($r['id'] ?? '') === $rid) {
                         if ((string) ($r['auteurId'] ?? '') !== $eid) $refus(403, 'Vous ne pouvez supprimer que vos propres réponses');
+                        if ((string) ($p['type'] ?? '') === 'devoir' && !$profDeLaClasse((string) ($p['classroomId'] ?? ''))
+                            && (int) ($p['echeance'] ?? 0) > 0 && time() > (int) $p['echeance']) $refus(423, 'Remise close : le devoir rendu ne peut plus être retiré.');
                         array_splice($reps, $j, 1);
                         break;
                     }
@@ -646,6 +753,7 @@ if (in_array($action, ['forum_fetch', 'forum_post', 'forum_like', 'forum_delete'
         if (!$trouve) $refus(404, 'Message introuvable');
     }
 
+    if (isset($result['post']) && is_array($result['post'])) $result['post'] = $masquerRemises($result['post']);
     $cdb['lastModified'] = $nowMs;
     $enc = json_encode($cdb, JSON_UNESCAPED_UNICODE);
     if ($enc === false) $refus(500, 'Encodage échoué');
