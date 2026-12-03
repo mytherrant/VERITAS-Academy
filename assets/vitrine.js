@@ -223,6 +223,15 @@
 
   /* ── Navigation entre les sept écrans ──────────────────────────────────── */
   function aller(page) {
+    /* 03/12/2026 « #tarifs n'ouvre pas les abonnements » (Jacques) : depuis
+       que les formules au mois ont été retirées (#483), l'écran « tarifs » de
+       la vitrine n'a plus d'offre à montrer. Les packs (séquence, trimestre,
+       examen) se vendent dans l'application : toute arrivée sur #tarifs —
+       liens des pages, adresse collée, bouton du menu — y est conduite. */
+    if (page === 'tarifs' && !/app\.html|VERITAS_v/i.test(location.pathname)) {
+      location.replace('/app.html#abonnement');
+      return;
+    }
     /* Ce script tourne aussi sur des pages qui reprennent la barre de la
        vitrine (plan.html, constellation.html…) mais n'ont aucun écran
        [data-vp] : rien à y basculer, c'est une redirection vers l'accueil
