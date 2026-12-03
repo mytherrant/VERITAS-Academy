@@ -120,77 +120,153 @@
     return "Il te reste " + reste + " question" + (reste > 1 ? "s" : "") + " aujourd'hui sur " + q.limit + " (" + nom + ").";
   }
 
+  /* ════════ PROF. AMBASSA EN BOUTON FLOTTANT (26/11/2026) ════════
+     « L'IA doit s'afficher en bouton flottant et connecté » (Jacques).
+     Le tuteur ne vivait qu'au pied de la page leçon. Il est désormais sur
+     TOUTES les pages d'Apprendre : une bulle en bas à droite (la photo du
+     Prof. Ambassa, un point vert quand l'élève est connecté), qui ouvre un
+     panneau de discussion. Les questions partent vers api/ia_proxy.php avec
+     le jeton du compte, comme avant : le serveur fixe le quota selon la
+     formule. Contexte envoyé :
+       · sur une leçon : la leçon telle que l'élève la voit (contexte()) et sa
+         place dans la progression (consignes()), inchangés ;
+       · ailleurs : la classe, la matière de la page s'il y en a une, et les
+         leçons que la progression prévoit cette semaine (calendrier.js). */
+  var CTX = null, PANNEAU = null, A0 = null, FIL = [], BLOQUE = false;
+
+  function pageCtx() {
+    var A = A0, u = new URLSearchParams(W.location.search), c = u.get("c") || (A && A.lire ? A.lire("classe", "") : "");
+    if (A && A.CLASSES && A.CLASSES.indexOf(c) < 0) c = "";
+    var m = u.get("m"), M = m && A && A.PAR_ID ? A.PAR_ID[m] : null;
+    return { c: c, M: M };
+  }
+  function semaine(c, M) {
+    var Y = W.VRT && W.VRT.annee, A = A0;
+    if (!c || !Y || !Y.plan || !A) return [];
+    var k = Y.kCourant(), out = [];
+    (M ? [M] : A.MATIERES).forEach(function (m) { ((Y.plan(c, m.id) || [])[k] || []).slice(0, M ? 6 : 2).forEach(function (L) { out.push(m.nom + " : " + L.t); }); });
+    return out.slice(0, 24);
+  }
+  function consignesPage(c, M) {
+    var t = ["TUTEUR DE L'ESPACE APPRENDRE — VÉRITAS."];
+    t.push(c ? "Tu réponds à un élève de " + c + (M ? ", en " + M.nom : "") + " (programme camerounais, progression harmonisée MINESEC)." : "Tu réponds à un élève du secondaire camerounais (programme MINESEC). Demande-lui sa classe si elle compte pour la réponse.");
+    var s = semaine(c, M);
+    if (s.length) t.push("CETTE SEMAINE, la progression prévoit : " + s.join(" | "));
+    t.push("RÈGLES :");
+    t.push("• Explique simplement, avec un exemple tiré de la vie au Cameroun quand c'est utile ; tutoiement bienveillant.");
+    t.push("• Termine par une courte question ou un mini-défi pour vérifier que l'élève a compris.");
+    t.push("• Si la question sort de l'école, réponds brièvement puis ramène l'élève à ses leçons.");
+    t.push("• Mise en forme simple : paragraphes, listes « - », **gras** pour les mots-clés. Pas de tableau, pas de LaTeX : écris les formules en clair (x², √, ≤).");
+    return t.join("\n");
+  }
+
+  function etatConnexion() {
+    var ok = !!jeton();
+    return ok ? '<span class="amb-st ok"><i></i>Connecté · tes questions comptent sur ta formule</span>'
+      : '<span class="amb-st"><i></i>Sans compte : 2 questions par jour · <a href="/app.html#connexion">Se connecter</a></span>';
+  }
+
+  function construire() {
+    if (PANNEAU || !A0) return;
+    var esc = A0.esc;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "amb-bulle"; b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-controls", "ambPanneau");
+    b.innerHTML = '<img src="/ambassa-avatar.png" alt="" width="52" height="52" loading="eager"><span class="amb-pt' + (jeton() ? ' ok' : '') + '" aria-hidden="true"></span>' +
+      '<span class="amb-lib"><b>Prof. Ambassa</b><small>Une question ?</small></span>';
+    b.setAttribute("aria-label", "Poser une question au Prof. Ambassa, ton tuteur IA");
+    var p = document.createElement("div");
+    p.id = "ambPanneau"; p.className = "amb-p"; p.hidden = true; p.setAttribute("role", "dialog"); p.setAttribute("aria-labelledby", "ambT");
+    p.innerHTML = '<div class="amb-h"><img src="/ambassa-avatar.png" alt="" width="44" height="44"><div><b id="ambT">Prof. Ambassa</b><small>Ton tuteur IA · <span class="amb-sur"></span></small></div>' +
+      '<button type="button" class="amb-x" aria-label="Fermer">' + '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
+      '<div class="amb-etat"></div>' +
+      '<div class="amb-fil" aria-live="polite"><div class="amb-m amb-ia"><p>Bonjour ! Pose-moi ta question : je t\'explique autrement, avec un exemple ou un exercice corrigé.</p></div></div>' +
+      '<div class="amb-idees">' + IDEES.map(function (i) { return '<button type="button" data-idee>' + esc(i) + '</button>'; }).join("") + '</div>' +
+      '<form class="amb-f" novalidate><label class="vsr" for="ambQ">Ta question</label><textarea id="ambQ" rows="2" maxlength="' + MAXQ + '" placeholder="Écris ta question…"></textarea>' +
+      '<button type="submit" class="amb-go" aria-label="Envoyer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>' +
+      '<p class="amb-pied">Réponses générées par une IA : vérifie-les avec ton cours.</p>';
+    document.body.appendChild(b); document.body.appendChild(p);
+    PANNEAU = p;
+    b.addEventListener("click", function () { basculer(!(!p.hidden)); });
+    p.querySelector(".amb-x").addEventListener("click", function () { basculer(false); });
+    W.addEventListener("keydown", function (e) { if (e.key === "Escape" && !p.hidden) basculer(false); });
+    [].forEach.call(p.querySelectorAll("[data-idee]"), function (x) { x.addEventListener("click", function () { var q = p.querySelector("textarea"); q.value = x.textContent; q.focus(); }); });
+    p.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); envoyer(); });
+    p.querySelector("textarea").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); envoyer(); } });
+  }
+  function basculer(ouvrir) {
+    if (!PANNEAU) return;
+    PANNEAU.hidden = !ouvrir;
+    document.documentElement.classList.toggle("amb-ouvert", ouvrir);
+    if (ouvrir) {
+      var c = CTX ? CTX.L.c : pageCtx().c, M = CTX ? CTX.M : pageCtx().M;
+      PANNEAU.querySelector(".amb-sur").textContent = CTX ? "sur « " + CTX.L.titre + " »" : (c ? c + (M ? " · " + M.nom : "") : "toutes les matières");
+      PANNEAU.querySelector(".amb-etat").innerHTML = etatConnexion();
+      var q = PANNEAU.querySelector("textarea"); if (q && !BLOQUE) setTimeout(function () { q.focus(); }, 30);
+    }
+  }
+  function bulleMsg(html, cl) {
+    var f = PANNEAU.querySelector(".amb-fil"), d = document.createElement("div");
+    d.className = "amb-m " + cl; d.innerHTML = html; f.appendChild(d); f.scrollTop = f.scrollHeight; return d;
+  }
+  function envoyer() {
+    var A = A0, esc = A.esc, q = PANNEAU.querySelector("textarea"), go = PANNEAU.querySelector(".amb-go"), question = q.value.trim();
+    if (go.disabled || BLOQUE) return;
+    if (question.length < 3) { q.focus(); return; }
+    PANNEAU.querySelector(".amb-idees").hidden = true;
+    bulleMsg('<p>' + esc(question) + '</p>', "amb-moi");
+    var att = bulleMsg('<p class="amb-att">Le Prof. Ambassa réfléchit…</p>', "amb-ia");
+    q.value = ""; go.disabled = true;
+    var pc = pageCtx(), c = CTX ? CTX.L.c : pc.c, M = CTX ? CTX.M : pc.M, dernier = FIL[FIL.length - 1] || null;
+    var corps = { prompt: avecSuite(question.slice(0, MAXQ), dernier), sysPrompt: CTX ? consignes(CTX.L, CTX.M) : consignesPage(c, M),
+      ragContext: CTX ? contexte(CTX.L, CTX.M) : semaine(c, M).join("\n"), action: "apprendre_tuteur", classe: c || "", matiere: M ? M.id : (CTX ? CTX.L.m : ""),
+      userId: "", plan: jeton() ? "compte" : "anon" };
+    var t = jeton(); if (t) corps.token = t;
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { code: r.status, j: j || {} }; }); })
+      .then(function (o) {
+        var j = o.j;
+        if (o.code === 200 && j.text) {
+          att.innerHTML = rendu(j.text, esc);
+          FIL.push({ q: question, r: j.text });
+          var lq = j.cached ? "Réponse déjà validée par un enseignant : elle ne compte pas dans ton quota." : libQuota(j.quota);
+          if (lq) PANNEAU.querySelector(".amb-etat").innerHTML = etatConnexion() + '<span class="amb-q">' + esc(lq) + '</span>';
+          return;
+        }
+        if (o.code === 429) {
+          BLOQUE = /quota|essais/i.test(j.error || "");
+          att.className = "amb-m amb-ia amb-ko";
+          att.innerHTML = '<p>' + esc(j.error || "Trop de questions d'un coup. Attends une minute avant de recommencer.") + '</p>' +
+            (BLOQUE ? '<p><a class="amb-ab" href="/app.html#abonnement">' + (jeton() ? "Passer à une formule supérieure" : "Créer mon compte gratuit") + '</a></p>' : '');
+          if (BLOQUE) { q.disabled = true; q.placeholder = "Ton quota de questions est épuisé pour aujourd'hui."; }
+          return;
+        }
+        att.className = "amb-m amb-ia amb-ko";
+        att.innerHTML = '<p>' + esc(j.error || "Le Prof. Ambassa est momentanément indisponible. Réessaie dans quelques instants.") + '</p>';
+      })
+      .catch(function () { att.className = "amb-m amb-ia amb-ko"; att.innerHTML = "<p>La connexion a échoué. Vérifie ta connexion internet puis réessaie.</p>"; })
+      .then(function () { go.disabled = BLOQUE; });
+  }
+
+  /* Page leçon : le bandeau au pied de la leçon ouvre la bulle, avec la leçon pour contexte. */
   function monter(racine, L, M, A) {
-    if (!racine || !L) return;
-    var esc = A.esc, connecte = !!jeton();
+    if (!L) return;
+    A0 = A0 || A; CTX = { L: L, M: M }; construire();
+    if (!racine) return;
     var sec = document.createElement("section");
     sec.className = "tuteur";
     sec.setAttribute("aria-labelledby", "tuteurT");
     sec.innerHTML =
       '<div class="tuteur-t"><img src="../ambassa-avatar.png" alt="" width="44" height="44" loading="lazy">' +
       '<div><h2 id="tuteurT">Une question sur la leçon ?</h2><p>Le Prof. Ambassa, ton tuteur IA, t\'explique autrement, avec un exemple ou un exercice corrigé.</p>' +
-      /* 20/11/2026 « même pour l'IA mets l'icône et le message pour pousser les apprenants à consulter » : le formulaire se déplie au clic. */
-      '<button type="button" class="oi-a tuteur-ouvrir" aria-expanded="false" aria-controls="tuteurCorps">Poser ma question au Prof. Ambassa <span aria-hidden="true">›</span></button></div></div>' +
-      '<div id="tuteurCorps" class="tuteur-corps" hidden>' +
-      '<div class="tuteur-idees">' + IDEES.map(function (i) { return '<button type="button" class="btn-l" data-idee>' + esc(i) + '</button>'; }).join("") + '</div>' +
-      '<form class="tuteur-f" novalidate><label class="vsr" for="tuteurQ">Ta question</label>' +
-      '<textarea id="tuteurQ" rows="3" maxlength="' + MAXQ + '" placeholder="Ex. : je ne comprends pas la deuxième partie, peux-tu me la réexpliquer ?"></textarea>' +
-      '<div class="tuteur-b"><span class="tuteur-n" aria-live="polite">' + (connecte ? "" : "Sans compte : 2 questions par jour. Connecte-toi pour en avoir plus.") + '</span>' +
-      '<button type="submit" class="tuteur-go">Demander</button></div></form>' +
-      '<div class="tuteur-r" aria-live="polite" hidden></div></div>';
+      '<button type="button" class="oi-a tuteur-ouvrir" aria-controls="ambPanneau">Poser ma question au Prof. Ambassa <span aria-hidden="true">›</span></button></div></div>';
     racine.appendChild(sec);
-    var ouvrir = sec.querySelector(".tuteur-ouvrir"), corps = sec.querySelector(".tuteur-corps");
-    ouvrir.addEventListener("click", function () {
-      corps.hidden = false; ouvrir.hidden = true; ouvrir.setAttribute("aria-expanded", "true");
-      var t = sec.querySelector("textarea"); if (t) t.focus();
-    });
-
-    var f = sec.querySelector("form"), q = sec.querySelector("textarea"), go = sec.querySelector(".tuteur-go"),
-        rep = sec.querySelector(".tuteur-r"), note = sec.querySelector(".tuteur-n"), bloque = false, dernier = null;
-
-    [].forEach.call(sec.querySelectorAll("[data-idee]"), function (b) {
-      b.addEventListener("click", function () { q.value = b.textContent; q.focus(); });
-    });
-
-    function afficher(html, classe) { rep.hidden = false; rep.className = "tuteur-r" + (classe ? " " + classe : ""); rep.innerHTML = html; }
-
-    f.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var question = q.value.trim();
-      if (go.disabled || bloque) return;
-      if (question.length < 3) { q.focus(); return; }
-      go.disabled = true; go.textContent = "Ambassa réfléchit…";
-      afficher('<p class="tuteur-att">Le Prof. Ambassa prépare sa réponse…</p>');
-      var corps = { prompt: avecSuite(question.slice(0, MAXQ), dernier), sysPrompt: consignes(L, M), ragContext: contexte(L, M),
-        action: "apprendre_tuteur", classe: L.c, matiere: L.m, userId: "", plan: connecte ? "compte" : "anon" };
-      var t = jeton(); if (t) corps.token = t;
-      fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { code: r.status, j: j || {} }; }); })
-        .then(function (o) {
-          var j = o.j;
-          if (o.code === 200 && j.text) {
-            afficher('<p class="tuteur-qui">Ta question : ' + esc(question) + '</p>' + rendu(j.text, esc) +
-              '<p class="tuteur-pied">Réponse générée par une IA : vérifie-la avec ton cours.</p>');
-            note.textContent = j.cached ? "Réponse déjà validée par un enseignant : elle ne compte pas dans ton quota." : libQuota(j.quota);
-            q.value = ""; dernier = { q: question, r: j.text };
-            q.placeholder = "Une autre question ? Le tuteur se souvient de sa dernière réponse.";
-            return;
-          }
-          if (o.code === 429) {
-            /* Quota du jour atteint (ou débit trop rapide) : on n'insiste pas. */
-            bloque = /quota|essais/i.test(j.error || "");
-            afficher('<p>' + esc(j.error || "Trop de questions d'un coup. Attends une minute avant de recommencer.") + '</p>' +
-              (bloque ? A.offre(L.c, L.m, "lecon") : ""), "tuteur-ko");
-            if (bloque) { q.disabled = true; note.textContent = "Ton quota de questions est épuisé pour aujourd'hui."; }
-            return;
-          }
-          afficher('<p>' + esc(j.error || "Le Prof. Ambassa est momentanément indisponible. Réessaie dans quelques instants.") + '</p>', "tuteur-ko");
-        })
-        .catch(function () { afficher("<p>La connexion a échoué. Vérifie ta connexion internet puis réessaie.</p>", "tuteur-ko"); })
-        .then(function () { go.disabled = bloque; go.textContent = "Demander"; });
-    });
+    sec.querySelector(".tuteur-ouvrir").addEventListener("click", function () { basculer(true); });
   }
 
+  /* Toutes les autres pages : la bulle seule, contexte de la page. */
+  function demarrer() { if (!A0 && W.VRT && W.VRT.app) A0 = W.VRT.app; try { construire(); } catch (e) {} }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer); else setTimeout(demarrer, 0);
+
   W.VRT = W.VRT || {};
-  W.VRT.tuteur = { monter: monter, contexte: contexte, consignes: consignes, progression: progression, avecSuite: avecSuite, rendu: rendu, libQuota: libQuota };
+  W.VRT.tuteur = { monter: monter, contexte: contexte, consignes: consignes, progression: progression, avecSuite: avecSuite, rendu: rendu, libQuota: libQuota, ouvrir: function () { basculer(true); } };
 })(window);

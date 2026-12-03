@@ -805,7 +805,7 @@ function vrt_pd_activite(array $db): array {
 function vrt_pd_plans_en_vente(array $db): array {
     $base = (isset($db['elearning']['plans']) && is_array($db['elearning']['plans'])) ? $db['elearning']['plans'] : [];
     $retires = function_exists('vrt_plans_retires_de_la_vente') ? vrt_plans_retires_de_la_vente() : [];
-    $formules = function_exists('vrt_plans_formules') ? vrt_plans_formules() : [];
+    $formules = function_exists('vrt_plans_catalogue_code') ? vrt_plans_catalogue_code() : [];
     $out = []; $vus = [];
     foreach ($base as $p) {
         if (!is_array($p) || !isset($p['id'])) continue;
@@ -817,12 +817,26 @@ function vrt_pd_plans_en_vente(array $db): array {
         if (isset($p['enVente']) && $p['enVente'] === false) continue;
         if (isset($formules[$id]) && isset($p['actif']) && $p['actif'] === false) continue;
         if (isset($formules[$id])) $p = array_merge($formules[$id], function_exists('vrt_formule_ligne_base') ? vrt_formule_ligne_base($p) : $p);
-        $out[] = $p; $vus[$id] = true;
+        // Formules élève au mois/à l'année : retirées par les packs (01/12/2026), sauf remise en vente explicite.
+        if (function_exists('vrt_formule_eleve_retiree') && vrt_formule_eleve_retiree($id) && empty($p['venteApresPacks'])) continue;
+        $out[] = vrt_pd_promo($p, $db); $vus[$id] = true;
     }
     foreach ($formules as $id => $f) {
-        if (!isset($vus[$id])) $out[] = $f;
+        if (isset($vus[$id])) continue;
+        if (function_exists('vrt_formule_eleve_retiree') && vrt_formule_eleve_retiree($id)) continue;
+        $out[] = vrt_pd_promo($f, $db);
     }
     return $out;
+}
+
+/* PROMOTION EN COURS d'un plan (01/12/2026) : le prix que le serveur EXIGE
+   aujourd'hui (vrt_plan_prix_effectif), publié à côté du prix de base pour
+   l'afficher barré. Les champs de réglage (dates, pourcentage) ne sortent pas. */
+function vrt_pd_promo(array $p, array $db): array {
+    $e = function_exists('vrt_plan_prix_effectif') ? vrt_plan_prix_effectif($p, $db) : null;
+    unset($p['promoPrix'], $p['promoPct'], $p['promoDebut'], $p['promoFin'], $p['promoLibelle']);
+    if ($e && $e['prix'] < $e['base']) $p['promo'] = ['prix' => $e['prix'], 'libelle' => $e['libelle'], 'fin' => $e['fin']];
+    return $p;
 }
 
 /**
