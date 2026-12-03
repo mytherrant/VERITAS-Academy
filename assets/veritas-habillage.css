@@ -863,13 +863,13 @@ html body .cl .go *{color:#fff!important}
    l'encre du titre (bleu nuit sur blanc). */
 /* #vrt-3d-sans-forme n'existe pas : dans :is(), il donne à la règle le poids d'un identifiant,
    seul moyen de battre .orb.t-cyan .ic{…!important} des pages. */
-:is(.ic,.ico,.disc,.mx-med,.res-p,.med,.medaillon,.pastille,#vrt-3d-sans-forme):has(> img.i3d),
+:is(.ic,.ico,.disc,.mx-med,.res-p,.med,.medaillon,.pastille,.pl-ico,#vrt-3d-sans-forme):has(> img.i3d),
 span:has(> img.i3d:only-child){background:none!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important}
 :is(.ic,.ico,.disc,.mx-med,.med,.medaillon,#vrt-3d-sans-forme):has(> img.i3d)::before,
 :is(.ic,.ico,.disc,.mx-med,.med,.medaillon,#vrt-3d-sans-forme):has(> img.i3d)::after{display:none!important}
 
 /* Sans rond, l'illustration prend toute la place du médaillon (comme sur les pages de cours). */
-:is(.ic,.ico,.disc,.med,.medaillon,#vrt-3d-sans-forme):has(> img.i3d) > img.i3d{width:100%!important;height:100%!important;max-width:56px;max-height:56px}
+:is(.ic,.ico,.disc,.med,.medaillon,.pl-ico,#vrt-3d-sans-forme):has(> img.i3d) > img.i3d{width:100%!important;height:100%!important;max-width:56px;max-height:56px}
 
 header.top,.eh,.vh-hero{background:#fff!important;background-color:#fff!important;color:#001136;text-align:left;overflow:visible}
 header.top,.vh-hero{padding:2.4rem 1rem 1.2rem!important}
@@ -887,13 +887,30 @@ html body #mx .mx-med img.i3d{width:64px!important;height:64px!important}
 html body #mx .mx-bref{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 12px!important}
 html body #mx .mx-bref .mx-chapo{font-style:normal!important;color:#4D5163!important;text-align:left!important}
 html body #mx .mx-puces :is(span,a,button){background:none!important;border:0!important;padding:4px 12px 4px 0!important}
+/* 03/12/2026 « change les encadrés colorés » (Jacques) : le bouton plein
+   « Ouvrir → » des cartes (plan, corrigés, livrets, Constellation…) devient le
+   lien coloré des pages de cours (« Voir tout le chapitre › ») : sans fond, à la
+   teinte de la carte. */
+:is(:is(.card,.tile) > a.dl:only-of-type,:is(.card,.tile,.loupe) a.go,.pl-go,#vrt-lien){display:inline-flex!important;width:auto!important;
+  justify-content:flex-start!important;align-self:flex-start;padding:6px 0 0!important;border-radius:0!important;background:none!important;
+  color:var(--vt,var(--trait,#1E499B))!important;font-weight:700!important;box-shadow:none!important}
+:is(:is(.card,.tile) > a.dl:only-of-type,:is(.card,.tile,.loupe) a.go,.pl-go,#vrt-lien) *{color:var(--vt,var(--trait,#1E499B))!important}
+:is(:is(.card,.tile) > a.dl:only-of-type,:is(.card,.tile,.loupe) a.go,a.pl-c,#vrt-lien):hover :is(.pl-go,#vrt-lien),:is(:is(.card,.tile,.loupe) a.go,#vrt-lien):hover{filter:none;text-decoration:underline}
+/* Illustration de profil (titres du plan : Élèves, Parents, Enseignants…). */
+a.pl-c .pl-go{align-self:center!important}  /* cartes du plan : contenu centré */
+img.i3d.i3d-profil{width:72px!important;height:72px!important;display:block;margin:0 auto 6px}
 
 /* 02/12/2026 « enlève les encadrés ; change les puces et réduis l'interligne »
    (Jacques). Les cartes de la Constellation (.loupe, .orb, .intro) perdent cadre
    et ombre. Les puces deviennent le point de couleur des pages de cours (au lieu
    de la coche verte de 24 px) ; interligne 1,55, 8 px entre deux éléments.
    L'identifiant fictif de :is() donne le poids qui bat les !important des pages. */
-:is(.loupe,.orb,.intro,.constel,#vrt-sans-cadre){border-color:transparent!important;box-shadow:none!important;background-color:transparent!important;background-image:none!important}
+/* 03/12/2026 « toutes les autres pages, pas seulement la Constellation » : mêmes
+   cartes sans cadre sur chaque famille, relevées page par page (plan, corrigés,
+   livrets, espace élève/enseignant, ressources, œuvres, découvrir, niveaux,
+   parcours, adopter, flash, évaluations). Restent encadrés : les avertissements
+   (.enc), les tableaux et le bandeau de contact (.vrtc). */
+:is(.loupe,.orb,.intro,.constel,.card,.pl-c,.tile,.cardlv,.cl,.ft,.step,.exam,.bloc,.trim,.serie,.gate,.formule,.simu,.verdict,.escalier,.impact,.disciplines,.oe-qcm,#vrt-sans-cadre){border-color:transparent!important;box-shadow:none!important;background-color:transparent!important;background-image:none!important}
 :root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li{padding-left:24px!important;margin:0 0 8px!important;font-size:17px!important;line-height:1.55!important}
 :root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]) > li::before{width:8px!important;height:8px!important;left:6px!important;top:.62em!important;border-radius:50%!important;-webkit-mask:none!important;mask:none!important;background:var(--vl,#1E499B)!important}
 :root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) ul:not([class]){margin:10px 0 16px!important}
