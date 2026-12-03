@@ -223,13 +223,43 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
         if (!empty($res['deja'])) ev_refus('deja_commence');
         if (!empty($res['complet'])) ev_refus('complet');
         if (empty($res['copie'])) ev_refus('indisponible');
-        /* Élève connecté : il entre dans la classe de l'enseignant (le lien vaut invitation). */
+        /* Élève connecté : le lien circule (groupes WhatsApp), il n'ouvre donc
+           la classe — son forum, ses annonces — qu'à un élève de la liste
+           d'appel, reconnu au nom DE SON COMPTE (pas au nom tapé) et, si la
+           liste porte un matricule, au matricule saisi. Le nom d'un compte se
+           déclare librement : le matricule est la vraie barrière, quand
+           l'enseignant l'a mis. Un élève que l'enseignant a retiré ne rentre
+           pas seul. Les autres composent et attendent son accord. */
         if ($acc !== null && (string) ($ev['classeId'] ?? '') !== '') {
             $a = ev_acc_id($acc); $nomA = ev_acc_nom($acc);
-            ev_cl_modifier((string) $ev['classeId'], function (array &$cl) use ($a, $nomA) {
-                if (in_array($a, (array) $cl['membres'], true) || (string) $cl['proprio'] === $a || count((array) $cl['membres']) >= 300) return false;
-                $cl['membres'][] = $a;
-                $cl['entrees'][$a] = ['nom' => $nomA, 't' => time()];
+            $an = ev_norm((string) ($acc['nom'] ?? '')); $ap = ev_norm((string) ($acc['pre'] ?? $acc['prenom'] ?? ''));
+            $mn = ev_norm($mat);
+            ev_cl_modifier((string) $ev['classeId'], function (array &$cl) use ($a, $nomA, $an, $ap, $mn) {
+                if (in_array($a, (array) $cl['membres'], true) || (string) $cl['proprio'] === $a) return false;
+                $surListe = false;
+                if ($an !== '' && $ap !== '' && !isset($cl['retires'][$a])) {
+                    foreach ((array) ($cl['liste'] ?? []) as $e) {
+                        $ne = ev_norm((string) ($e['n'] ?? ''));
+                        $me = ev_norm((string) ($e['m'] ?? ''));
+                        if ($ne !== '' && ($ne === trim($an . ' ' . $ap) || $ne === trim($ap . ' ' . $an))
+                            && ($me === '' || $me === $mn)) { $surListe = true; break; }
+                    }
+                }
+                if ($surListe && count((array) $cl['membres']) < 300) {
+                    $cl['membres'][] = $a;
+                    $cl['entrees'][$a] = ['nom' => $nomA, 't' => time()];
+                    unset($cl['demandes'][$a]);
+                    return;
+                }
+                if (isset($cl['demandes'][$a])) return false;
+                /* 300 demandes au plus : la plus ancienne cède sa place (des comptes
+                   inventés ne bloquent pas les vraies demandes). */
+                while (count((array) ($cl['demandes'] ?? [])) >= 300) {
+                    $vieux = null; $tv = PHP_INT_MAX;
+                    foreach ($cl['demandes'] as $x => $d) { if ((int) ($d['t'] ?? 0) < $tv) { $tv = (int) ($d['t'] ?? 0); $vieux = $x; } }
+                    unset($cl['demandes'][$vieux]);
+                }
+                $cl['demandes'][$a] = ['nom' => $nomA, 't' => time()];
             });
         }
         ev_rep($paquet($res['copie'], $ev, $res['code']));
@@ -239,6 +269,9 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
         $nom = (string) ($in['nom'] ?? ''); $pre = (string) ($in['pre'] ?? ''); $mat = (string) ($in['matricule'] ?? '');
         $acc = null;
         if ((string) ($in['token'] ?? '') !== '') $acc = ev_compte($in, vrt_load_db());
+        /* Débit par appareil AVANT la recherche : sans lui, on sondait librement
+           qui a composé (« copie inconnue » ou non) avec la liste de la classe. */
+        if (ev_debit('rpi_' . $jeton . vrt_client_ip(), 150)) ev_refus('debit');   // une salle entière, une adresse, après une coupure ; le code reste gardé par copie (12/min)
         $ident = $acc !== null ? 'a:' . ev_acc_id($acc) : 'n:' . ev_norm($nom) . '|' . ev_norm($pre) . '|' . ev_norm($mat);
         $ids = ev_lire(ev_dir() . '/ev_' . $jeton . '/_ids.json') ?? [];
         $e = $ids[hash('sha256', $ident)] ?? null;
@@ -248,7 +281,7 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
         if ($c === null) ev_refus('copie_inconnue');
         /* Connecté au même compte : pas besoin du code. Sinon, le code est exigé. */
         if (!($acc !== null && (string) $c['compte'] === ev_acc_id($acc))
-            && !hash_equals((string) $c['code_h'], hash('sha256', $jeton . ev_code_norm((string) ($in['code'] ?? ''))))) ev_refus('code_faux');
+            && !hash_equals((string) $c['code_h'], hash('sha256', $jeton . ev_code_norm((string) ($in['code'] ?? ''))))) ev_refus('copie_inconnue');   // même réponse qu'un nom inconnu : rien ne dit qui a composé
         $c2 = ev_copie_modifier($jeton, (string) $c['cid'], function (array &$c) { $c['appareils'] = (int) ($c['appareils'] ?? 1) + 1; });
         ev_rep($paquet($c2 ?? $c, $ev));
     }
@@ -309,17 +342,32 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
         $deja = (array) ($c['photos'][$k] ?? []);
         $total = 0; foreach ((array) $c['photos'] as $l) $total += count((array) $l);
         if (count($deja) >= 6 || $total >= 25) ev_refus('photo_nombre');
+        /* Volume : quiconque a le lien peut ouvrir autant de copies que la
+           formule en permet (≈ 6 Go à 25 photos de 800 Ko). Deux plafonds :
+           12 Mo par copie (une copie ne vide pas celui de la classe) et, pour
+           l'évaluation, 10 Mo par copie permise (500 Mo à 3 Go), réservé SOUS
+           VERROU avant l'écriture. Le disque garde 500 Mo de marge. */
+        $taille = strlen($bin);
+        if ((int) ($c['photoOctets'] ?? 0) + $taille > 12582912) ev_refus('photo_volume');
+        $libre = @disk_free_space(ev_dir());
+        if ($libre !== false && $libre < 524288000) {
+            @file_put_contents(__DIR__ . '/data/_security_log.txt', date('c') . ' [EVALUER_DISQUE] photo refusée, ' . (int) ($libre / 1048576) . " Mo libres\n", FILE_APPEND);
+            ev_refus('photo_stockage');
+        }
+        if (!ev_photos_reserver($jeton, $taille, ev_photos_plafond($ev))) ev_refus('photo_stockage');
         $dir = ev_photos_dir() . '/' . $jeton . '/' . $c['cid'];
         if (!is_dir($dir)) @mkdir($dir, 0750, true);
         $nomF = $k . '_' . ev_rand(6) . '.' . $ext;
-        if (@file_put_contents($dir . '/' . $nomF, $bin) === false) ev_refus('indisponible');
+        if (@file_put_contents($dir . '/' . $nomF, $bin) === false) { ev_photos_reserver($jeton, -$taille, PHP_INT_MAX); ev_refus('indisponible'); }
         $trop = false;
-        $c = ev_copie_modifier($jeton, (string) $c['cid'], function (array &$c) use ($k, $nomF, &$trop) {
+        $c = ev_copie_modifier($jeton, (string) $c['cid'], function (array &$c) use ($k, $nomF, $taille, &$trop) {
             $total = 0; foreach ((array) $c['photos'] as $l) $total += count((array) $l);
-            if (!empty($c['remise']) || count((array) ($c['photos'][$k] ?? [])) >= 6 || $total >= 25) { $trop = true; return false; }
+            if (!empty($c['remise']) || count((array) ($c['photos'][$k] ?? [])) >= 6 || $total >= 25
+                || (int) ($c['photoOctets'] ?? 0) + $taille > 12582912) { $trop = true; return false; }
             $c['photos'][$k][] = $nomF;
+            $c['photoOctets'] = (int) ($c['photoOctets'] ?? 0) + $taille;
         });
-        if ($trop || $c === null) { @unlink($dir . '/' . $nomF); ev_refus($trop ? 'photo_nombre' : 'indisponible'); }
+        if ($trop || $c === null) { @unlink($dir . '/' . $nomF); ev_photos_reserver($jeton, -$taille, PHP_INT_MAX); ev_refus($trop ? 'photo_nombre' : 'indisponible'); }
         ev_rep(['ok' => true, 'f' => $nomF, 'photos' => $c['photos']]);
     }
 
@@ -407,27 +455,51 @@ if ($action === 'classe_creer' || $action === 'classe_modifier') {
         $cl = ['id' => 'clp_' . substr(bin2hex(random_bytes(8)), 0, 10), 'nom' => $nom, 'niveau' => ev_coupe((string) ($in['niveau'] ?? ''), 20),
                'etab' => ev_coupe((string) ($in['etab'] ?? ''), 80), 'proprio' => $moi, 'proprioNom' => ev_acc_nom($acc),
                'code' => $code, 'membres' => [], 'entrees' => [], 'liste' => [], 'cree' => time()];
-    } else {
-        $cl = ev_cl_lire((string) ($in['id'] ?? ''));
-        if ($cl === null || (string) $cl['proprio'] !== $moi) ev_refus('introuvable');
+    }
+    /* Liste d'appel collée depuis Excel ou WhatsApp : « NOM Prénom ; matricule » par ligne. */
+    $liste = null;
+    if (isset($in['liste']) && is_string($in['liste'])) {
+        $liste = [];
+        foreach (preg_split('/\r?\n/', $in['liste']) as $ligne) {
+            $p = array_map('trim', preg_split('/[;\t,]/', $ligne));
+            if (($p[0] ?? '') === '') continue;
+            $liste[] = ['n' => ev_coupe($p[0], 90), 'm' => ev_coupe($p[1] ?? '', 30)];
+            if (count($liste) >= 300) break;
+        }
+    }
+    if ($action === 'classe_creer') {
+        if ($liste !== null) $cl['liste'] = $liste;
+        if (!ev_cl_ecrire($cl)) ev_refus('indisponible');
+        ev_rep(['ok' => true, 'classe' => $cl]);
+    }
+    /* Modification SOUS VERROU : un élève qui rejoint la classe pendant que
+       l'enseignant enregistre sa liste n'est plus effacé. */
+    $id = (string) ($in['id'] ?? '');
+    $cl0 = ev_cl_lire($id);
+    if ($cl0 === null || (string) $cl0['proprio'] !== $moi) ev_refus('introuvable');
+    $plein = false;
+    $cl = ev_cl_modifier($id, function (array &$cl) use ($in, $nom, $liste, &$plein) {
         if (trim($nom) !== '') $cl['nom'] = $nom;
         if (isset($in['etab'])) $cl['etab'] = ev_coupe((string) $in['etab'], 80);
         if (!empty($in['archiver'])) $cl['archivee'] = true;
         if (!empty($in['nouveauCode'])) { $idx2 = ev_cl_index(); $code = ev_code(); while (isset($idx2['codes'][$code])) $code = ev_code(); $cl['code'] = $code; }
-        if (isset($in['retirer'])) $cl['membres'] = array_values(array_diff((array) $cl['membres'], [(string) $in['retirer']]));
-    }
-    /* Liste d'appel collée depuis Excel ou WhatsApp : « NOM Prénom ; matricule » par ligne. */
-    if (isset($in['liste']) && is_string($in['liste'])) {
-        $l = [];
-        foreach (preg_split('/\r?\n/', $in['liste']) as $ligne) {
-            $p = array_map('trim', preg_split('/[;\t,]/', $ligne));
-            if (($p[0] ?? '') === '') continue;
-            $l[] = ['n' => ev_coupe($p[0], 90), 'm' => ev_coupe($p[1] ?? '', 30)];
-            if (count($l) >= 300) break;
+        if (isset($in['retirer'])) {
+            $cl['membres'] = array_values(array_diff((array) $cl['membres'], [(string) $in['retirer']]));
+            $cl['retires'][(string) $in['retirer']] = time();   // ne rentre plus seul par un lien d'évaluation
         }
-        $cl['liste'] = $l;
-    }
-    if (!ev_cl_ecrire($cl)) ev_refus('indisponible');
+        /* Demande d'entrée venue d'un lien d'évaluation : l'enseignant tranche. */
+        if (isset($in['accepter']) && isset($cl['demandes'][(string) $in['accepter']])) {
+            $a = (string) $in['accepter'];
+            if (count((array) $cl['membres']) >= 300) { $plein = true; return false; }
+            if (!in_array($a, (array) $cl['membres'], true)) $cl['membres'][] = $a;
+            $cl['entrees'][$a] = ['nom' => (string) $cl['demandes'][$a]['nom'], 't' => time()];
+            unset($cl['demandes'][$a], $cl['retires'][$a]);
+        }
+        if (isset($in['refuser'])) unset($cl['demandes'][(string) $in['refuser']]);
+        if ($liste !== null) $cl['liste'] = $liste;
+    });
+    if ($plein) ev_refus('classe_pleine');
+    if ($cl === null) ev_refus('indisponible');
     ev_rep(['ok' => true, 'classe' => $cl]);
 }
 
@@ -437,6 +509,8 @@ if ($action === 'classe_liste') {
         if ((string) $cl['proprio'] !== $moi) continue;
         $cl['nbMembres'] = count((array) $cl['membres']);
         $cl['membresNoms'] = array_values(array_map(function ($a) use ($cl) { return ['id' => $a, 'nom' => (string) ($cl['entrees'][$a]['nom'] ?? $a)]; }, (array) $cl['membres']));
+        $cl['demandesNoms'] = [];
+        foreach ((array) ($cl['demandes'] ?? []) as $a => $d) $cl['demandesNoms'][] = ['id' => (string) $a, 'nom' => (string) ($d['nom'] ?? $a), 't' => (int) ($d['t'] ?? 0)];
         $l[] = $cl;
     }
     ev_rep(['ok' => true, 'classes' => $l]);
@@ -609,6 +683,7 @@ if ($action === 'copie_supprimer') {
         if (!ev_ecrire($fIds, $ids)) return false;
         @unlink(ev_copie_fichier($jeton, $cid));
         foreach ((array) glob(ev_photos_dir() . '/' . $jeton . '/' . $cid . '/*') as $ph) @unlink($ph);
+        ev_photos_recompter($jeton);
         @rmdir(ev_photos_dir() . '/' . $jeton . '/' . $cid);
         return true;
     });

@@ -780,12 +780,16 @@ function plat_muter(callable $mutateur, bool $obligatoire = true)
        message ni bouton, parce que la requête n'a simplement jamais rendu la
        main. On tente le verrou pendant deux secondes, puis on abandonne. */
     $obtenu = false;
-    for ($essai = 0; $essai < 20; $essai++) {
+    for ($essai = 0; $essai < 60; $essai++) {   // 6 s : une synchro admin (db.php) tient le verrou le temps de sa relecture
         if (flock($fp, LOCK_EX | LOCK_NB)) { $obtenu = true; break; }
         usleep(100000); // 100 ms
     }
     if (!$obtenu) {
         fclose($fp);
+        if (!$obligatoire) return null;
+        jsonResponse(['ok' => false, 'error' => 'Base occupée — réessayez'], 503);
+    }
+    if (($fp = vrt_db_suivre($fp, $DB_FILE, true)) === false) {
         if (!$obligatoire) return null;
         jsonResponse(['ok' => false, 'error' => 'Base occupée — réessayez'], 503);
     }

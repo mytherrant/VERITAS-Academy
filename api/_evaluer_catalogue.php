@@ -4,6 +4,7 @@
    t : sequentielle | blanc_trimestre | blanc | annale ; c : classe ; m : matière ;
    s : séquence ; tr : trimestre ; n : n° du sujet blanc ; min : durée ; u : page publique ;
    pub : corrigé public (annales) ; suite : sujet complété par la partie protégée ; l : leçons évaluées. */
+if (realpath((string) ($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }
 return [
   '1re-a-seq1-allemand' => [
     't' => 'sequentielle',

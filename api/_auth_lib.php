@@ -110,6 +110,35 @@ if (!defined('VRT_AUTH_LIB')) {
         if (defined('VRT_DB_FICHIER') && (string) VRT_DB_FICHIER !== '') return (string) VRT_DB_FICHIER;
         return dirname(__DIR__) . '/data/veritas_db.json';
     }
+
+    /**
+     * La base est-elle encore CE fichier ? db.php la remplace par rename() :
+     * qui attendait le verrou sur l'ancien fichier l'obtient sur un fichier
+     * détaché, et tout ce qu'il y écrit se perd sans un mot (octroi payé,
+     * crédit du Code ami, inscription, message du forum). Après chaque flock
+     * sur la base, on vérifie ; si elle a été remplacée, on rouvre et on
+     * reverrouille. Renvoie le handle verrouillé (peut-être un autre), ou
+     * false (handle fermé, verrou non obtenu). $nb : verrou borné à 6 s.
+     */
+    function vrt_db_suivre($fp, string $f, bool $nb = false) {
+        /* Windows (poste de travail) : identifiants de fichier peu fiables, et
+           db.php n'y verrouille pas ; rien à suivre. */
+        if (PHP_OS_FAMILY === 'Windows') return $fp;
+        for ($i = 0; $i < 8; $i++) {
+            clearstatcache(true, $f);
+            $a = @fstat($fp); $b = @stat($f);
+            if ($a && $b && $a['ino'] === $b['ino'] && $a['dev'] === $b['dev']) return $fp;
+            @flock($fp, LOCK_UN); @fclose($fp);
+            $fp = @fopen($f, 'c+');
+            if (!$fp) return false;
+            $ok = false;
+            if ($nb) { for ($j = 0; $j < 60 && !$ok; $j++) { $ok = flock($fp, LOCK_EX | LOCK_NB); if (!$ok) usleep(100000); } }
+            else $ok = flock($fp, LOCK_EX);
+            if (!$ok) { fclose($fp); return false; }
+        }
+        @flock($fp, LOCK_UN); @fclose($fp);
+        return false;
+    }
     function vrt_load_db(): ?array {
         $f = vrt_db_file();
         if (!is_file($f)) return null;
@@ -226,6 +255,7 @@ if (!defined('VRT_AUTH_LIB')) {
         $fp = @fopen($f, 'c+');
         if (!$fp) return false;
         if (!@flock($fp, LOCK_EX)) { @fclose($fp); return false; }
+        if (($fp = vrt_db_suivre($fp, $f)) === false) return false;
 
         try {
             $db = json_decode((string) stream_get_contents($fp), true);
@@ -1977,6 +2007,7 @@ if (!defined('VRT_AUTH_LIB')) {
         // Non bloquant : cette tâche est opportuniste, elle ne doit JAMAIS
         // faire attendre une requête de visiteur derrière un verrou.
         if (!flock($fp, LOCK_EX | LOCK_NB)) { fclose($fp); return 0; }
+        if (($fp = vrt_db_suivre($fp, $f, true)) === false) return 0;
         $cur = stream_get_contents($fp);
         $db  = json_decode((string) $cur, true);
         if (!is_array($db)) { flock($fp, LOCK_UN); fclose($fp); return 0; }
@@ -1997,6 +2028,7 @@ if (!defined('VRT_AUTH_LIB')) {
         $fp = @fopen($f, 'c+');
         if (!$fp) return ['ok' => false, 'msg' => 'ouverture impossible'];
         if (!flock($fp, LOCK_EX)) { fclose($fp); return ['ok' => false, 'msg' => 'verrou indisponible']; }
+        if (($fp = vrt_db_suivre($fp, $f)) === false) return ['ok' => false, 'msg' => 'verrou indisponible'];
         $cur = stream_get_contents($fp);
         $db  = json_decode((string) $cur, true);
         if (!is_array($db)) { flock($fp, LOCK_UN); fclose($fp); return ['ok' => false, 'msg' => 'base illisible']; }
@@ -3002,6 +3034,7 @@ if (!defined('VRT_AUTH_LIB')) {
         $fp = @fopen($f, 'c+');
         if (!$fp) return ['ok' => false, 'changed' => false, 'msg' => 'ouverture impossible'];
         if (!flock($fp, LOCK_EX)) { fclose($fp); return ['ok' => false, 'changed' => false, 'msg' => 'verrou indisponible']; }
+        if (($fp = vrt_db_suivre($fp, $f)) === false) return ['ok' => false, 'changed' => false, 'msg' => 'verrou indisponible'];
         $cur = stream_get_contents($fp);
         $db = json_decode((string) $cur, true);
         if (!is_array($db)) { flock($fp, LOCK_UN); fclose($fp); return ['ok' => false, 'changed' => false, 'msg' => 'base illisible']; }

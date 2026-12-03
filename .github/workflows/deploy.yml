@@ -510,6 +510,14 @@ jobs:
       - name: 📝 L'évaluation par lien tient-elle une vraie classe ?
         run: node tests/banc_evaluer.cjs
 
+      # ── 🔒 UNE ÉCRITURE SUR LA BASE survit-elle au rename de db.php ?
+      #    db.php remplace la base par rename() : qui attendait le verrou sur
+      #    l'ancien fichier écrivait dans un fichier détaché (octroi payé,
+      #    crédit du Code ami, inscription perdus sans un mot). Le banc montre
+      #    le défaut sur un handle brut, puis vrt_db_suivre() qui le corrige.
+      - name: 🔒 Les écritures sur la base suivent-elles son remplacement ?
+        run: php tests/banc_verrou_base.php
+
       # ── 🔑 LA CLÉ D'UN EXERCICE survit-elle à une correction du cahier ?
       #    Si elle bouge, l'élève retrouve ses réponses sous les mauvaises
       #    questions et l'annotation du professeur désigne un autre exercice.

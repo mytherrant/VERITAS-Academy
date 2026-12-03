@@ -333,6 +333,11 @@ if ($action === 'submit' || $action === 'progress') {
         echo json_encode(['ok' => false, 'error' => 'Base occupée — réessayez']);
         exit;
     }
+    if (($fp = vrt_db_suivre($fp, $DB_FILE)) === false) {
+        http_response_code(503);
+        echo json_encode(['ok' => false, 'error' => 'Base occupée — réessayez']);
+        exit;
+    }
     $cur = stream_get_contents($fp);
     $cdb = json_decode((string)$cur, true);
     if (!is_array($cdb)) {
@@ -524,7 +529,7 @@ if (in_array($action, ['forum_fetch', 'forum_post', 'forum_like', 'forum_delete'
     if (!is_array($payload)) { http_response_code(400); echo json_encode(['ok' => false, 'error' => 'payload invalide']); exit; }
 
     $fp = fopen($DB_FILE, 'c+');
-    if (!$fp || !flock($fp, LOCK_EX)) {
+    if (!$fp || !flock($fp, LOCK_EX) || ($fp = vrt_db_suivre($fp, $DB_FILE)) === false) {
         if ($fp) fclose($fp);
         http_response_code(503); echo json_encode(['ok' => false, 'error' => 'Base occupée — réessayez']); exit;
     }
