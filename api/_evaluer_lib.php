@@ -25,6 +25,7 @@
  * Inclus par api/evaluer.php, e.php et api/student_data.php (classes privées).
  */
 declare(strict_types=1);
+if (realpath((string) ($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }   // bibliothèque : jamais appelée en direct
 
 if (!function_exists('ev_dir')) {
 
@@ -300,6 +301,46 @@ if (!function_exists('ev_dir')) {
         if ((int) ($ev['echeance'] ?? 0) > 0 && $t >= (int) $ev['echeance']) return 'close';
         return 'ouverte';
     }
+    /** Plafond du volume de photos d'une évaluation : 10 Mo par copie permise, entre 500 Mo et 3 Go. */
+    function ev_photos_plafond(array $ev): int {
+        return (int) min(3072, max(500, 10 * (int) ($ev['maxCopies'] ?? 50))) * 1048576;
+    }
+    /** Volume réellement sur le disque pour une évaluation. */
+    function ev_photos_disque(string $jeton): int {
+        $n = 0;
+        foreach ((array) glob(ev_photos_dir() . '/' . $jeton . '/*/*') as $ph) $n += (int) @filesize($ph);
+        return $n;
+    }
+    /**
+     * Recompte le volume depuis le disque, sous le verrou du compteur : rattrape
+     * une réservation jamais rendue (requête interrompue) comme les photos
+     * déposées avant que le compteur existe.
+     */
+    function ev_photos_recompter(string $jeton): bool {
+        if (!ev_jeton_ok($jeton)) return false;
+        return (bool) ev_verrou('ev_' . $jeton . '/_photos', function () use ($jeton) {
+            return ev_ecrire(ev_dir() . '/ev_' . $jeton . '/_photos.json', ['octets' => ev_photos_disque($jeton), 'recompte' => time()]);
+        });
+    }
+    /**
+     * Réserve (ou rend, $octets < 0) du volume de photos d'une évaluation, sous
+     * verrou. Refuse au-delà du plafond. Compteur absent ou illisible :
+     * recompté depuis le disque.
+     */
+    function ev_photos_reserver(string $jeton, int $octets, int $plafond): bool {
+        if (!ev_jeton_ok($jeton)) return false;
+        return (bool) ev_verrou('ev_' . $jeton . '/_photos', function () use ($jeton, $octets, $plafond) {
+            $f = ev_dir() . '/ev_' . $jeton . '/_photos.json';
+            $p = ev_lire($f);
+            /* Absent (évaluation d'avant le compteur) ou illisible : on recompte le
+               disque, on ne repart jamais de zéro (le plafond sauterait). */
+            if ($p === null) $p = ['octets' => ev_photos_disque($jeton)];
+            $n = (int) ($p['octets'] ?? 0) + $octets;
+            if ($octets > 0 && $n > $plafond) return false;
+            $p['octets'] = max(0, $n);
+            return ev_ecrire($f, $p);
+        });
+    }
     function ev_copie_fichier(string $jeton, string $cid): string { return ev_dir() . '/ev_' . $jeton . '/c_' . $cid . '.json'; }
     function ev_copies(string $jeton): array {
         $l = [];
@@ -422,6 +463,7 @@ if (!function_exists('ev_dir')) {
         if (!is_file($f)) return false;
         $fp = @fopen($f, 'c+');
         if (!$fp || !flock($fp, LOCK_EX)) { if ($fp) fclose($fp); return false; }
+        if (function_exists('vrt_db_suivre') && ($fp = vrt_db_suivre($fp, $f)) === false) return false;
         $db = json_decode((string) stream_get_contents($fp), true);
         if (!is_array($db)) { flock($fp, LOCK_UN); fclose($fp); return false; }
         if (!isset($db['forumPosts']) || !is_array($db['forumPosts'])) $db['forumPosts'] = [];

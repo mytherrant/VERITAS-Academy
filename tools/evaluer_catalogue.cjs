@@ -126,6 +126,7 @@ const php = '<?php\n'
   + '   t : sequentielle | blanc_trimestre | blanc | annale ; c : classe ; m : matière ;\n'
   + '   s : séquence ; tr : trimestre ; n : n° du sujet blanc ; min : durée ; u : page publique ;\n'
   + '   pub : corrigé public (annales) ; suite : sujet complété par la partie protégée ; l : leçons évaluées. */\n'
+  + "if (realpath((string) ($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) { http_response_code(404); exit; }\n"
   + 'return ' + enPhp(tri, 0) + ';\n';
 
 const css = '/* GÉNÉRÉ par tools/evaluer_catalogue.cjs depuis tools/annales/_annales.css et\n'

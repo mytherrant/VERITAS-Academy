@@ -53,7 +53,7 @@
     copie_inconnue: 'Copie introuvable : vérifie ton nom, ton prénom, ton matricule et ton code.', code_faux: 'Ce code de reprise ne correspond pas.',
     temps_ecoule: 'Le temps de composition est écoulé.', deja_remise: 'Ta copie est déjà remise.', debit: 'Trop de demandes en même temps : réessaie dans quelques secondes.',
     identifiants: 'Identifiant ou mot de passe incorrect.', indisponible: 'Le serveur est momentanément indisponible. Réessaie.',
-    photo_taille: 'Photo trop lourde ou illisible.', photo_format: 'Seules les photos JPEG et PNG sont acceptées.', photo_nombre: 'Nombre maximal de photos atteint.',
+    photo_taille: 'Photo trop lourde ou illisible.', photo_format: 'Seules les photos JPEG et PNG sont acceptées.', photo_nombre: 'Nombre maximal de photos atteint.', photo_volume: 'Ta copie a atteint la limite de photos (12 Mo) : écris la suite au clavier.', photo_stockage: 'Les photos de cette évaluation ont atteint leur limite : écris ta réponse au clavier, ou préviens ton enseignant.',
     code_inconnu: 'Ce code de classe est inconnu.', connexion: 'Connecte-toi d\'abord à ton compte VÉRITAS.'
   };
   function msgRaison(r) { return RAISONS[r && r.raison] || (r && r.error) || 'Une erreur est survenue.'; }
