@@ -200,7 +200,6 @@
   <!-- 13/11/2026 « trop touffu » : les matières d'abord, juste sous la classe choisie. -->
   <div class="sec-t"><h2 id="matsT">Mes matières</h2><a href="#defi">Défi express ›</a></div>
   <div class="mats" id="mats"></div>
-  <section class="gout" id="goutA" aria-labelledby="goutAT" hidden></section>
 
   <section class="annee" aria-labelledby="anneeT">
     <div class="sec-t"><h2 id="anneeT">Mon année</h2><span class="lu">Calendrier officiel 2026-2027</span></div>
@@ -317,15 +316,8 @@
 
     /* tout ce que le site offre à cette classe, par usage */
     var tous=A.gratuitDabord(A.resClasse(classe)), parT={};
-    /* « Gratuit pour commencer » (11/11/2026) : une ressource gratuite par famille,
-       avant tout le reste — il goûte, l'envie vient, l'abonnement suit. */
-    (function(){var g=$("#goutA"),gr=tous.filter(function(i){return !VRT_RES.items[i].ab}),sel=A.selectionGratuite(tous,6),nr=lecs(classe).length;
-      if(!g)return; if(!sel.length){g.hidden=true;return;}
-      g.innerHTML='<div class="gout-t"><span class="gout-eb">'+A.pic("cadeau",16)+'Gratuit · sans abonnement</span><h2 id="goutAT">Gratuit pour commencer en '+esc(classe)+'</h2>'+
-        '<p><b>'+gr.length+' ressource'+(gr.length>1?'s':'')+' gratuite'+(gr.length>1?'s':'')+'</b> pour ta classe'+(function(){var lib=lecs(classe).filter(function(k){return !LE[k].verrou}).length, ver=nr-lib; return (lib?', <b>'+lib+' leçon'+(lib>1?'s':'')+' entière'+(lib>1?'s':'')+'</b>':'')+(ver?', et le début de <b>'+ver+' autres leçons</b>':'');})()+'. Essaie, et passe à la formule quand tu en veux plus.</p></div>'+
-        '<div class="res-g">'+sel.map(A.carteRes).join("")+'</div>'+
-        '<a class="gout-l" href="ressources.html?c='+encodeURIComponent(classe)+'">Voir les '+gr.length+' ressources gratuites ›</a>';
-      g.hidden=false; A.replier(g.querySelector(".res-g"),2,"ressources");})(); tous.forEach(function(i){var t=VRT_RES.items[i].t;parT[t]=(parT[t]||0)+1});
+    /* « Gratuit pour commencer » retiré le 03/12/2026 (demande de Jacques). */
+    tous.forEach(function(i){var t=VRT_RES.items[i].t;parT[t]=(parT[t]||0)+1});
     $("#tpT").textContent="Tout pour progresser en "+classe; $("#tpL").href="ressources.html?c="+encodeURIComponent(classe);
     /* 11/11/2026 — « Structure et dispose bien les icônes » (Jacques) : les
        familles sont rangées sous leurs quatre rubriques (A.GROUPES), et chaque
