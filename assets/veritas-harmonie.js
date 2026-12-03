@@ -201,7 +201,7 @@
     var t0 = Date.now();
     for (; i < els.length; i++) {
       if (els[i].isConnected) examiner(els[i]);
-      if ((i & 31) === 31 && Date.now() - t0 > 12) { i++; break; }
+      if ((i & 7) === 7 && Date.now() - t0 > 12) { i++; break; }
     }
     ecrire();
     if (i < els.length) setTimeout(function () {
@@ -219,8 +219,14 @@
      élément, ~1,1 s mesurée au navigateur), cinq fois pendant l'ouverture.
      Désormais : au plus une passe complète toutes les 6 s, quand le
      navigateur est libre. Les nœuds ajoutés restent traités aussitôt. */
-  var tRattrapage = 0, dernierComplet = 0, ECART = 6000;
+  var tRattrapage = 0, dernierComplet = 0, ECART = 6000, tDebut = Date.now(), tClic = 0;
   function rattraper() {
+    /* Page posée : une carte « preuve sociale » ou la barre latérale qui se
+       redessine toutes les quelques secondes relançaient une passe complète
+       sans fin (page des packs : 23 images longues en 8 s, mesuré en prod).
+       La passe complète ne sert qu'à l'ouverture et après un clic. */
+    var t = Date.now();
+    if (t - tDebut > 20000 && t - tClic > 5000) return;
     clearTimeout(tRattrapage);
     var attente = Math.max(800, dernierComplet + ECART - Date.now());
     tRattrapage = setTimeout(function () {
@@ -257,7 +263,7 @@
       /* Ce qui apparaît sans rien ajouter au document (onglet, accordéon,
          révélation au défilement) : une passe après chaque clic, et sur
          l'élément qui finit une animation ou une transition. */
-      document.addEventListener('click', function () { setTimeout(function () { planifier(); }, 350); }, true);
+      document.addEventListener('click', function () { tClic = Date.now(); setTimeout(function () { planifier(); }, 350); }, true);
       document.addEventListener('animationend', function (e) { planifier(e.target); }, true);
       document.addEventListener('transitionend', function (e) { if (e.propertyName === 'opacity' || e.propertyName === 'transform') planifier(e.target); }, true);
       // Bascule clair/sombre : le fond des anneaux suit.

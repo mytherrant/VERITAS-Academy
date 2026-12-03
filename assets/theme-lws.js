@@ -673,7 +673,7 @@
       }
     });
   }
-  var _vusApp = new WeakSet(), _vusPortail = new WeakSet();
+  var _vusApp = new WeakSet(), _vusPortail = new WeakSet(), _dernierePasse = 0;
   window._vtPasseApp = function () { try { passeApp(); } catch (e) {} };
 
   function passe(racine) {
@@ -758,7 +758,11 @@
       for (var i = 0; i < mutations.length; i++) {
         if (mutations[i].addedNodes && mutations[i].addedNodes.length) {
           enAttente = true;
-          requestAnimationFrame(function () { enAttente = false; passe(); });
+          /* Au plus une passe toutes les 1,5 s : un widget qui se redessine en
+             boucle (carte « preuve sociale ») relançait ~200 ms de calcul à
+             chaque fois. Un changement d'écran isolé passe aussitôt. */
+          var reste = Math.max(0, _dernierePasse + 1500 - Date.now());
+          setTimeout(function () { requestAnimationFrame(function () { enAttente = false; _dernierePasse = Date.now(); passe(); }); }, reste);
           return;
         }
       }
