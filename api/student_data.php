@@ -35,6 +35,7 @@ require_once __DIR__ . '/_json_boot.php'; // display_errors=0 + purge des parasi
 
 require_once __DIR__ . '/config_sync.php'; // CORS allowlist + préflight OPTIONS
 require_once __DIR__ . '/_auth_lib.php';    // S3 v1.2.x : auth (bcrypt+S256), token, droits contenu
+require_once __DIR__ . '/_evaluer_lib.php'; // classes privées des enseignants + fil d'évaluation verrouillé (03/12/2026)
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
@@ -486,6 +487,18 @@ if (in_array($action, ['forum_fetch', 'forum_post', 'forum_like', 'forum_delete'
             $mesClasses['cls_' . $k] = ['id' => 'cls_' . $k, 'nom' => $nomDefaut, 'channels' => $canaux];
         }
     }
+    /* CLASSES DE L'ENSEIGNANT (03/12/2026, évaluation par lien). Les classes
+       ci-dessus sont celles de la PLATEFORME (« 3e » = toute la 3e VÉRITAS).
+       Un enseignant crée la sienne (api/evaluer.php, stockée hors de la base
+       synchronisée) ; ses élèves la rejoignent par un code. Il y a les droits
+       « prof » DANS CETTE CLASSE SEULEMENT : la règle d'équipe du 19/11 ne
+       bouge pas pour le reste du forum. */
+    $classesPrivees = []; $profDe = [];
+    foreach (ev_cl_du_compte(ev_acc_id($acc)) as $clp) {
+        $fcl = ev_cl_forum($clp);
+        $mesClasses[$clp['id']] = $fcl; $classesPrivees[] = $fcl;
+        if ((string) $clp['proprio'] === ev_acc_id($acc)) $profDe[$clp['id']] = true;
+    }
 
     if ($action === 'forum_fetch') {
         $posts = [];
@@ -498,6 +511,8 @@ if (in_array($action, ['forum_fetch', 'forum_post', 'forum_like', 'forum_delete'
         echo json_encode([
             'ok' => true,
             'classrooms' => array_keys($mesClasses),
+            'classesPrivees' => $classesPrivees,
+            'profDe' => array_keys($profDe),
             'posts' => array_slice($posts, 0, 400),
             'uid' => $eid,
             'server_time' => time(),
@@ -536,18 +551,23 @@ if (in_array($action, ['forum_fetch', 'forum_post', 'forum_like', 'forum_delete'
         $replyTo = (string) ($payload['replyTo'] ?? '');
         if ($texte === '') $refus(400, 'Message vide');
         if (!isset($mesClasses[$clsId])) $refus(403, 'Ce forum est réservé aux membres de la classe');
+        $profIci = $isProf || isset($profDe[$clsId]);
+        if ($profIci) $typeAuteur = 'enseignant';
         $canal = null;
         foreach ((array) ($mesClasses[$clsId]['channels'] ?? []) as $c) {
             if (is_array($c) && (string) ($c['id'] ?? '') === $chId) { $canal = $c; break; }
         }
         if ($canal === null) $refus(404, 'Canal introuvable');
-        if (!empty($canal['teacherOnly']) && !$isProf) $refus(403, 'Canal réservé aux enseignants');
+        /* Un canal réservé reste ouvert aux RÉPONSES des élèves (sous une annonce, sous une évaluation close). */
+        if (!empty($canal['teacherOnly']) && !$profIci && $replyTo === '') $refus(403, 'Canal réservé aux enseignants');
 
         if ($replyTo !== '') {
             $trouve = false;
             foreach ($cdb['forumPosts'] as $i => $p) {
                 if (!is_array($p) || (string) ($p['id'] ?? '') !== $replyTo) continue;
                 if ((string) ($p['classroomId'] ?? '') !== $clsId) $refus(403, 'Message d\'une autre classe');
+                /* Pendant la composition, aucune réponse d'élève sous la carte d'une évaluation. */
+                if (!$profIci && ev_fil_verrouille($p)) $refus(423, 'Évaluation en cours : le fil rouvre après l\'échéance');
                 $r = ['id' => 'r' . bin2hex(random_bytes(5)), 'auteurId' => $eid, 'auteurNom' => $nomAuteur,
                       'auteurType' => $typeAuteur, 'contenu' => $texte, 'date' => date('d/m/Y'),
                       'dateISO' => $nowIso, 'likes' => [], 'srv' => true, 'srvAt' => $nowMs];
@@ -558,12 +578,12 @@ if (in_array($action, ['forum_fetch', 'forum_post', 'forum_like', 'forum_delete'
             }
             if (!$trouve) $refus(404, 'Message d\'origine introuvable (supprimé ?)');
         } else {
-            $types = $isProf ? ['discussion', 'question', 'ressource', 'devoir', 'annonce'] : ['discussion', 'question', 'ressource'];
+            $types = $profIci ? ['discussion', 'question', 'ressource', 'devoir', 'annonce'] : ['discussion', 'question', 'ressource'];
             $type = (string) ($payload['type'] ?? 'discussion');
             if (!in_array($type, $types, true)) $type = 'discussion';
             $p = ['id' => 'fp' . bin2hex(random_bytes(6)), 'classroomId' => $clsId, 'channelId' => $chId,
                   'auteurId' => $eid, 'auteurNom' => $nomAuteur, 'auteurType' => $typeAuteur, 'type' => $type,
-                  'titre' => $isProf ? $coupe(trim((string) ($payload['titre'] ?? '')), 150) : '',
+                  'titre' => $profIci ? $coupe(trim((string) ($payload['titre'] ?? '')), 150) : '',
                   'contenu' => $texte, 'date' => date('d/m/Y'), 'dateISO' => $nowIso,
                   'likes' => [], 'pinned' => false, 'replies' => [], 'srv' => true, 'srvAt' => $nowMs];
             $cdb['forumPosts'][] = $p;
@@ -599,7 +619,9 @@ if (in_array($action, ['forum_fetch', 'forum_post', 'forum_like', 'forum_delete'
         foreach ($cdb['forumPosts'] as $i => $p) {
             if (!is_array($p) || (string) ($p['id'] ?? '') !== $pid) continue;
             if ($rid === '') {
-                if ((string) ($p['auteurId'] ?? '') !== $eid) $refus(403, 'Vous ne pouvez supprimer que vos propres messages');
+                // L'enseignant d'une classe privée modère son salon (jamais la carte d'évaluation, gérée par api/evaluer.php).
+                $moderateur = isset($profDe[(string) ($p['classroomId'] ?? '')]) && (string) ($p['type'] ?? '') !== 'evaluation';
+                if ((string) ($p['auteurId'] ?? '') !== $eid && !$moderateur) $refus(403, 'Vous ne pouvez supprimer que vos propres messages');
                 array_splice($cdb['forumPosts'], $i, 1);
                 $result['deleted'] = $pid;
             } else {
