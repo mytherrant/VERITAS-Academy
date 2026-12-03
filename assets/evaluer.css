@@ -78,6 +78,9 @@ details.ev-carte summary{cursor:pointer;color:var(--ev-titre)}
 .ev-onglets{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
 .ev-onglets button{border:1px solid var(--ev-ligne);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;font-weight:500;color:var(--ev-titre);cursor:pointer}
 .ev-onglets button[aria-pressed="true"]{background:var(--ev-ciel);color:var(--ev-bleu);border-color:var(--ev-ciel)}
+/* Lien vers les leçons d'Apprendre (03/12/2026) : un lien, pas un onglet. */
+.ev-onglets a.ev-onglet-lien{padding:8px 4px;font-size:14px;font-weight:600;color:var(--ev-bleu);text-decoration:none}
+.ev-onglets a.ev-onglet-lien:hover{text-decoration:underline}
 .ev-liste{display:grid;gap:12px}
 .ev-ligne{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
 .ev-actions{display:flex;gap:8px;flex-wrap:wrap}

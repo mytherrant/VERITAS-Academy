@@ -903,7 +903,12 @@ const MENU = [
      (e-learning, corrigés, annales, évaluations, œuvres, programmes, outils,
      test de niveau, progression, jeux, examen blanc, espace élève, cahier en
      ligne, Flash) sont TOUTES reliées depuis apprendre/ (ressources.js, rail,
-     progressions). Une seule porte, donc. */
+     progressions). Une seule porte, donc.
+     03/12/2026 — « mets tous les liens vers Apprendre pour inciter les
+     enseignants, les élèves ou les responsables d'établissement à s'y
+     intéresser et s'abonner » (Jacques). La même porte, annoncée aussi dans
+     les colonnes Enseignant et Partenaire, et ouverte sur le bloc de CE public
+     (apprendre/index.html, #pour-enseignants, #pour-etablissements). */
   { titre: 'Élève', sous: 'Apprendre et réviser', entrees: [
     { t: 'Apprendre',            d: 'Leçons, quiz, corrigés, annales', i: 'lc-graduation', c: '#1E499B', f: '#DBE8FE', h: 'apprendre/' }
   ]},
@@ -919,6 +924,7 @@ const MENU = [
     { t: 'Classement junior',    d: 'Le tableau d’honneur',        i: 'lc-award',       c: '#5B4FA8', f: '#EAE7F7', h: APP + '#leaderboard-junior' }
   ]},
   { titre: 'Enseignant', sous: 'Enseigner et publier', entrees: [
+    { t: 'Apprendre en classe',  d: 'Leçons à projeter, manuel de classe', i: 'lc-graduation', c: '#1E499B', f: '#DBE8FE', h: 'apprendre/#pour-enseignants' },
     { t: 'Ressources et cours',  d: 'Leçons interactives',         i: 'lc-presentation',c: '#B03A6E', f: '#FBE4EE', h: 'ressources/' },
     { t: 'Corrigés du cahier papier', d: 'La page des QR codes',   i: 'lc-qr',          c: '#1E499B', f: '#DBE8FE', h: 'manuels.html' },
     { t: 'Boutique de manuels',  d: 'Cahiers et études d’œuvres',  i: 'lc-shop',        c: '#A84200', f: '#FFF3E4', vp: 'boutique' },
@@ -944,6 +950,7 @@ const MENU = [
     { t: 'Devenir partenaire',   d: '9 formules, marges revendeur',i: 'lc-users',       c: '#B03A6E', f: '#FBE4EE', h: APP + '#partenariat' },
     { t: 'Nos partenaires',      d: 'Ceux qui nous accompagnent',  i: 'lc-handshake',   c: '#0E7C86', f: '#DDF2F4', h: APP + '#nos-partenaires' },
     { t: 'VÉRITAS Campus',       d: 'Pour les établissements',     i: 'lc-university',  c: '#0C2A6A', f: '#E4E9F2', h: 'campus/' },
+    { t: 'Apprendre dans l’établissement', d: 'Toutes vos classes, 6ᵉ à Tˡᵉ', i: 'lc-graduation', c: '#1E499B', f: '#DBE8FE', h: 'apprendre/#pour-etablissements' },
     { t: 'Constellation VÉRITAS',d: 'Tout l’écosystème',           i: 'lc-sparkles',    c: '#B03A6E', f: '#FBE4EE', h: 'constellation.html' },
     /* 22/10/2026 : la porte du plan partenaire vivait au pied de page, retiré
        ce jour (il doublait ce menu). Sans elle, ce public n'aurait plus aucune
