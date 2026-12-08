@@ -443,18 +443,27 @@ $idx = ev_index_ens($moi);
 
 if ($action === 'droits') {
     $pub = ev_publiees_mois($idx);
+    $drC = ev_droits_matieres($acc, $db);
     ev_rep(['ok' => true, 'nom' => ev_acc_nom($acc), 'droits' => $droits,
             'restant' => $droits['essai'] ? max(0, 2 - (int) $idx['essai_utilise']) : ($droits['evals'] < 0 ? -1 : max(0, $droits['evals'] - $pub)),
-            'publieesMois' => $pub, 'iaRestant' => ev_ia_restant($idx, $droits)]);
+            'publieesMois' => $pub, 'iaRestant' => ev_ia_restant($idx, $droits),
+            'matieres' => array_keys(vrt_matieres_compte($acc)), 'maxMatieres' => (int) ($drC['matieres'] ?? 0)]);
 }
 
 if ($action === 'catalogue') {
+    /* Prof 1 / 2 matières (08/12/2026) : une épreuve d'une autre matière est
+       verrouillée quand les places de matière sont toutes prises. */
+    $drC = ev_droits_matieres($acc, $db);
+    $maC = (int) ($drC['matieres'] ?? 0);
+    $retC = $maC > 0 ? array_keys(vrt_matieres_compte($acc)) : [];
     $l = [];
     foreach (ev_catalogue() as $id => $f) {
+        $horsMat = $maC > 0 && count($retC) >= $maC
+                && !vrt_matiere_couvre($retC, vrt_matiere_famille((string) $f['ms']));
         $l[] = ['id' => $id, 't' => $f['t'], 'ti' => $f['ti'], 'c' => $f['c'], 'cc' => $f['cc'] ?? [$f['c']], 'm' => $f['m'], 'ms' => $f['ms'],
                 's' => $f['s'], 'tr' => $f['tr'], 'n' => $f['n'], 'min' => $f['min'], 'pub' => (bool) $f['pub'],
                 'an' => $f['an'] ?? 0, 'ex' => $f['ex'] ?? '', 'u' => $f['u'], 'nl' => count((array) $f['l']),
-                'verrou' => $droits['essai'] && empty($f['pub'])];
+                'verrou' => ($droits['essai'] && empty($f['pub'])) || $horsMat, 'horsMatiere' => $horsMat];
     }
     ev_rep(['ok' => true, 'epreuves' => $l]);
 }
@@ -465,6 +474,19 @@ if ($action === 'apercu') {
        épreuves séquentielles et les blancs (suite et corrigé payants) restent
        aux formules Prof ; l'essai porte sur les annales, au corrigé déjà public. */
     if ($droits['essai'] && empty(ev_catalogue()[$id]['pub'])) ev_refus('formule_prof');
+    /* L'aperçu montre le sujet ET le corrigé : il n'est servi que pour une matière
+       DÉJÀ ouverte. Une matière encore libre se retient d'abord (confirmation côté
+       client, puis renvoi avec retenir + matiere), sinon un Prof 1 matière lirait
+       les corrigés de toutes les matières tant que sa place reste libre. */
+    if (isset(ev_catalogue()[$id])) {
+        $e = ev_matiere_ouverte($acc, $db, ev_catalogue()[$id], !empty($in['retenir']), (string) ($in['matiere'] ?? ''));
+        if ($e['etat'] === 'complet')
+            ev_refus('matiere_hors_formule', ['matieres' => array_keys(vrt_matieres_compte($acc))]);
+        if ($e['etat'] === 'a_choisir')
+            ev_refus('matiere_a_retenir', ['id' => $id, 'matiere' => vrt_matiere_famille((string) (ev_catalogue()[$id]['ms'] ?? '')),
+                                           'options' => $e['options'], 'matieres' => array_keys(vrt_matieres_compte($acc)),
+                                           'maxMatieres' => (int) ev_droits_matieres($acc, $db)['matieres']]);
+    }
     $a = ev_assembler($id);
     if (isset($a['erreur'])) ev_refus($a['erreur']);
     $p = ev_parties($a['sujet']); $pc = ev_parties($a['corrige']);
@@ -561,6 +583,24 @@ if ($action === 'creer') {
         $p = ev_parties($a['sujet']); $pc = ev_parties($a['corrige']);
         $figes[$id] = ['intro' => $p['intro'], 'zones' => $p['zones'], 'corrige' => $a['corrige'],
                        'corrigeZones' => ev_apparier($p['zones'], $pc['zones'])];
+    }
+    /* MATIÈRES (08/12/2026) : Prof 1 / 2 matières ne publient que dans leurs
+       matières. Tout est vérifié AVANT de retenir quoi que ce soit : une
+       publication refusée ne doit pas consommer une place de matière. */
+    $choixM = (string) ($in['matiere'] ?? '');
+    $nouv = [];
+    foreach ($eps as $id) {
+        $e = ev_matiere_ouverte($acc, $db, $cat[$id], false, $choixM);
+        if ($e['etat'] === 'complet') ev_refus('matiere_hors_formule', ['id' => $id, 'matieres' => array_keys(vrt_matieres_compte($acc))]);
+        if ($e['etat'] === 'a_choisir') $nouv[vrt_matiere_famille((string) $cat[$id]['ms'])] = $id;
+    }
+    if ($nouv) {
+        $libres = (int) ev_droits_matieres($acc, $db)['matieres'] - count(vrt_matieres_compte($acc));
+        if (count($nouv) > $libres) ev_refus('matiere_hors_formule', ['matieres' => array_keys(vrt_matieres_compte($acc))]);
+        foreach ($nouv as $id) {
+            $e = ev_matiere_ouverte($acc, $db, $cat[$id], true, $choixM);
+            if ($e['etat'] !== 'ok') ev_refus($e['etat'] === 'a_choisir' ? 'matiere_a_choisir' : 'matiere_hors_formule', ['id' => $id, 'options' => $e['options']]);
+        }
     }
     $f0 = $cat[$eps[0]];
     $t = time();

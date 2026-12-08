@@ -190,7 +190,8 @@ $periode = $equipe ? ['toutes' => true, 'seq' => [], 'revision' => false] : vrt_
 
 /* Ce que la formule ouvre : lu par les pages pour afficher les bons verrous. */
 if (($in['action'] ?? '') === 'droits') {
-    $r = ['ok' => true, 'droits' => $droits, 'classes' => array_keys(vrt_classes_compte($acc)), 'periode' => $periode];
+    $r = ['ok' => true, 'droits' => $droits, 'classes' => array_keys(vrt_classes_compte($acc)),
+          'matieres' => array_keys(vrt_matieres_compte($acc)), 'periode' => $periode];
     if ($nouveau !== '') $r['token'] = $nouveau;
     appr_rep($r);
 }
@@ -213,8 +214,11 @@ if (($in['action'] ?? '') === 'labo') {
 /* Changer de classe : une classe retenue depuis plus de 30 jours se libère. */
 if (($in['action'] ?? '') === 'liberer') {
     $c = (string) ($in['classe'] ?? '');
-    $okL = preg_match('/^[a-z0-9-]{2,12}$/', $c) && vrt_classe_liberer($acc, $c);
-    appr_rep(['ok' => (bool) $okL, 'classes' => array_keys(vrt_classes_compte($acc))]);
+    $mL = (string) ($in['matiere'] ?? '');
+    $okL = $mL !== ''
+        ? (preg_match('/^[a-z]{2,20}$/', $mL) && vrt_matiere_liberer($acc, $mL))   // Prof 1 / 2 matières (08/12/2026)
+        : (preg_match('/^[a-z0-9-]{2,12}$/', $c) && vrt_classe_liberer($acc, $c));
+    appr_rep(['ok' => (bool) $okL, 'classes' => array_keys(vrt_classes_compte($acc)), 'matieres' => array_keys(vrt_matieres_compte($acc))]);
 }
 
 /* Épreuve achetée à l'unité et rattachée au compte (connecté au paiement, ou
@@ -225,12 +229,20 @@ if (!$achetee && !appr_a_une_formule($acc, $db)) appr_refus('abonnement', $nouve
 /* CLASSES DE LA FORMULE (12/11/2026). Starter et Pro ouvrent 1 classe,
    Élite 2, Famille 4, les formules enseignant 3, 6 ou toutes. La classe se
    retient à la première leçon ouverte, APRÈS confirmation : un clic égaré
-   ne doit pas consommer la place. */
+   ne doit pas consommer la place.
+   MATIÈRES (08/12/2026) : Prof 1 / 2 matières ouvrent une matière dans toutes
+   les classes ; la matière se retient de même, après confirmation (`matiere`
+   = pct ou svt pour une leçon de « Sciences »). */
 $classe = vrt_classe_de_lecon($id);
-$etat = $achetee ? 'ok' : vrt_classe_couverte($acc, $droits, $classe, !empty($in['retenir']));
-if ($etat !== 'ok') {
-    $r = ['ok' => false, 'raison' => $etat === 'complet' ? 'classe_hors_formule' : 'classe_a_choisir',
+$matiere = vrt_matiere_de_lecon($id);
+$cv = $achetee ? ['etat' => 'ok', 'quoi' => '', 'options' => []]
+    : vrt_lecon_couverte($acc, $droits, $classe, $matiere, !empty($in['retenir']), (string) ($in['matiere'] ?? ''));
+if ($cv['etat'] !== 'ok') {
+    $parMat = $cv['quoi'] === 'matiere';
+    $r = ['ok' => false, 'raison' => ($parMat ? 'matiere' : 'classe') . ($cv['etat'] === 'complet' ? '_hors_formule' : '_a_choisir'),
           'classe' => $classe, 'classes' => array_keys(vrt_classes_compte($acc)), 'max' => (int) $droits['classes']];
+    if ($parMat) $r += ['matiere' => $matiere, 'matieres' => array_keys(vrt_matieres_compte($acc)),
+                        'maxMatieres' => (int) ($droits['matieres'] ?? 0), 'options' => $cv['options']];
     if ($nouveau !== '') $r['token'] = $nouveau;
     appr_rep($r);
 }

@@ -1205,21 +1205,28 @@ function _formulesDefaut(){
      av:['Tout Pro','2 classes : la sienne + celle d’avant pour revoir les bases','100 questions par jour au tuteur IA','40 fiches PDF par semaine','Classes virtuelles en direct avec un enseignant','Entretien d’orientation sur rendez-vous']},
     {g:'famille', nom:'FAMILLE', pub:'parent', mois:6000, an:50000, cible:'Jusqu’à 4 enfants', tags:complet, enfants:4,
      av:['Jusqu’à 4 enfants sur un seul paiement','Chaque enfant au niveau Élite, dans sa classe','Classes virtuelles en direct et bulletins blancs','40 fiches PDF par semaine et par enfant','Suivi parent : notes, absences, progression']},
-    // Formules ENSEIGNANT multi-classes (12/11/2026) — miroir de vrt_plans_formules().
-    {g:'prof3',   nom:'PROF 3 CLASSES', pub:'enseignant', mois:2500, an:21000, cible:'Enseignant · 3 classes', tags:complet,
+    // Formules ENSEIGNANT PAR MATIÈRE (08/12/2026) — miroir de vrt_plans_formules().
+    // Prof 3 / 6 classes : hors vente (enVente:false), valables pour leurs abonnés jusqu'à échéance.
+    {g:'profmat1',nom:'PROF 1 MATIÈRE', pub:'enseignant', mois:2000, an:15000, cible:'Enseignant · une matière', tags:complet, pop:true,
+     av:['Toutes les leçons de votre matière, de la 6ᵉ à la Tˡᵉ','Épreuves, annales et examens blancs de la matière à projeter','Évaluations par lien : 10 par mois','40 fiches PDF par semaine','40 questions par jour au tuteur IA']},
+    {g:'profmat2',nom:'PROF 2 MATIÈRES', pub:'enseignant', mois:2500, an:20000, cible:'Enseignant bivalent', tags:complet,
+     av:['Toutes les leçons de 2 matières (maths et PCT, PCT et SVT…), de la 6ᵉ à la Tˡᵉ','Épreuves, annales et examens blancs des deux matières','Évaluations par lien : 25 par mois','60 fiches PDF par semaine','80 questions par jour au tuteur IA']},
+    {g:'proftout',nom:'PROF TOUTES MATIÈRES', pub:'enseignant', mois:6000, an:50000, cible:'Direction, animateur pédagogique', tags:complet,
+     av:['Toutes les matières et toutes les classes, de la 6ᵉ à la Tˡᵉ','Évaluations par lien sans limite','120 fiches PDF par semaine','150 questions par jour au tuteur IA','Tous les labos virtuels premium']},
+    {g:'prof3',   nom:'PROF 3 CLASSES', pub:'enseignant', mois:2500, an:21000, cible:'Enseignant · 3 classes', tags:complet, horsVente:true,
      av:['Toutes les leçons de 3 classes au choix','40 fiches PDF par semaine','40 questions par jour au tuteur IA','Tous les labos virtuels premium','Épreuves, annales et examens blancs à projeter']},
-    {g:'prof6',   nom:'PROF 6 CLASSES', pub:'enseignant', mois:4000, an:33500, cible:'Enseignant · 6 classes', tags:complet, pop:true,
-     av:['Toutes les leçons de 6 classes au choix','60 fiches PDF par semaine','80 questions par jour au tuteur IA','Tous les labos virtuels premium','Épreuves, annales et examens blancs à projeter']},
-    {g:'proftout',nom:'PROF TOUTES CLASSES', pub:'enseignant', mois:6000, an:50000, cible:'Enseignant · de la 6ᵉ à la Tˡᵉ', tags:complet,
-     av:['Toutes les classes, de la 6ᵉ à la Tˡᵉ','120 fiches PDF par semaine','150 questions par jour au tuteur IA','Tous les labos virtuels premium','Épreuves, annales et examens blancs à projeter']}
+    {g:'prof6',   nom:'PROF 6 CLASSES', pub:'enseignant', mois:4000, an:33500, cible:'Enseignant · 6 classes', tags:complet, horsVente:true,
+     av:['Toutes les leçons de 6 classes au choix','60 fiches PDF par semaine','80 questions par jour au tuteur IA','Tous les labos virtuels premium','Épreuves, annales et examens blancs à projeter']}
   ];
   var out = [];
   F.forEach(function(d){
     [['m','mensuel'],['a','annuel']].forEach(function(v){
       var an = v[0] === 'a';
-      out.push({ id:'abo_'+d.g+'_'+v[0], groupe:d.g, variante: an?'an':'mois', nom: d.nom + (an?' — ANNÉE':''),
+      var o = { id:'abo_'+d.g+'_'+v[0], groupe:d.g, variante: an?'an':'mois', nom: d.nom + (an?' — ANNÉE':''),
         public:d.pub, cible:d.cible, prix: an ? (d.an || d.mois*10) : d.mois, ancien: an ? d.mois*12 : 0, duree:v[1],
-        planTags:d.tags.slice(), avantages:d.av.slice(), populaire:!!d.pop, enfantsMax:d.enfants||0, formule:true, grille:'20261112' });
+        planTags:d.tags.slice(), avantages:d.av.slice(), populaire:!!d.pop, enfantsMax:d.enfants||0, formule:true, grille:'20261112' };
+      if (d.horsVente) o.enVente = false;
+      out.push(o);
     });
   });
   return out;
@@ -1559,6 +1566,20 @@ function _migrateDB(){
         ex.prix = f.prix; ex.ancien = f.ancien; ex.avantages = f.avantages.slice(); ex.cible = f.cible; ex.grille = f.grille;
       });
       DB._grille20261112 = 1;
+    }
+    /* FORMULES ENSEIGNANT PAR MATIÈRE (08/12/2026), appliquées UNE fois :
+       Prof 1 matière (15 000 F/an) et Prof 2 matières (20 000 F/an) ajoutées,
+       « Prof toutes classes » devient « Prof toutes matières », Prof 3 / 6
+       classes quittent la vente (leurs abonnés gardent leurs droits). */
+    if(!DB._grille20261208){
+      _formulesDefaut().forEach(function(f){
+        if(['profmat1','profmat2','proftout','prof3','prof6'].indexOf(f.groupe) < 0) return;
+        var ex = _pl.find(function(p){ return p && p.id === f.id; });
+        if(!ex){ _pl.push(f); return; }
+        if(f.groupe === 'proftout'){ ex.nom = f.nom; ex.cible = f.cible; ex.avantages = f.avantages.slice(); }
+        if(f.enVente === false) ex.enVente = false;
+      });
+      DB._grille20261208 = 1;
     }
   }catch(e){ console.warn('[migration grille tarifaire]', e); }
   /* PRODUIT DE TEST À 100 FCFA — pour éprouver l'encaissement en conditions
@@ -18748,20 +18769,20 @@ function _vheroToggleSound(ev){
 // - Visiteur anonyme : 2 / jour
 // - Compte gratuit (« découverte ») et Starter : 5 / jour
 // - Pro : 30 / jour · Élite et Famille : 100 / jour
-// - Prof 3 / 6 / toutes classes : 40 / 80 / 150 par jour
+// - Prof 1 / 2 / toutes matières : 40 / 80 / 150 par jour (anciennes Prof 3 / 6 classes : 40 / 80)
 // - Enseignant de l'établissement : 120 / jour · Admin : illimité
 
 /* Quotas alignés sur la table des droits (vrt_droits_formules, api/_auth_lib.php)
    le 12/11/2026 : Élite = 100 / jour (plus « illimité » : le serveur bornait à 100),
    et les formules Famille et enseignant ont leur colonne. */
 window.AI_QUOTAS = {
-  // [type d'action] : { anonyme_j, gratuit_j, starter_j, pro_j, élite_j, famille_j, prof3_j, prof6_j, proftout_j, enseignant_j, admin }
-  default:  { anon:2, free:5, starter:5, pro:30, elite:100, famille:100, prof3:40, prof6:80, proftout:150, teach:120, admin:-1 },
-  ambassa:  { anon:2, free:5, starter:5, pro:30, elite:100, famille:100, prof3:40, prof6:80, proftout:150, teach:120, admin:-1 },
-  devoir:   { anon:2, free:5, starter:5, pro:30, elite:100, famille:100, prof3:40, prof6:80, proftout:150, teach:120, admin:-1 },
-  photo_ia: { anon:1, free:2, starter:3, pro:15, elite:50,  famille:50,  prof3:20, prof6:40, proftout:75,  teach:20, admin:-1 },
-  orient:   { anon:1, free:2, starter:3, pro:10, elite:30,  famille:30,  prof3:10, prof6:20, proftout:30,  teach:20, admin:-1 },
-  correct:  { anon:2, free:5, starter:5, pro:30, elite:100, famille:100, prof3:40, prof6:80, proftout:150, teach:120, admin:-1 }
+  // [type d'action] : { anonyme_j, gratuit_j, starter_j, pro_j, élite_j, famille_j, prof3_j, prof6_j, proftout_j, profmat1_j, profmat2_j, enseignant_j, admin }
+  default:  { anon:2, free:5, starter:5, pro:30, elite:100, famille:100, prof3:40, prof6:80, proftout:150, profmat1:40, profmat2:80, teach:120, admin:-1 },
+  ambassa:  { anon:2, free:5, starter:5, pro:30, elite:100, famille:100, prof3:40, prof6:80, proftout:150, profmat1:40, profmat2:80, teach:120, admin:-1 },
+  devoir:   { anon:2, free:5, starter:5, pro:30, elite:100, famille:100, prof3:40, prof6:80, proftout:150, profmat1:40, profmat2:80, teach:120, admin:-1 },
+  photo_ia: { anon:1, free:2, starter:3, pro:15, elite:50,  famille:50,  prof3:20, prof6:40, proftout:75, profmat1:20, profmat2:40,  teach:20, admin:-1 },
+  orient:   { anon:1, free:2, starter:3, pro:10, elite:30,  famille:30,  prof3:10, prof6:20, proftout:30, profmat1:10, profmat2:20,  teach:20, admin:-1 },
+  correct:  { anon:2, free:5, starter:5, pro:30, elite:100, famille:100, prof3:40, prof6:80, proftout:150, profmat1:40, profmat2:80, teach:120, admin:-1 }
 };
 
 // Helper : déterminer le tier de l'utilisateur courant
@@ -18784,7 +18805,7 @@ window._aiTier = function(){
   // retombait en 'free'. Désormais : tout abonnement actif vaut au moins 'pro',
   // et on retient le tier le plus élevé si l'utilisateur cumule plusieurs plans.
   var abos = (DB.elearning && DB.elearning.abonnements) || [];
-  var _rank = {free:0, starter:1, pro:2, prof3:3, prof6:4, elite:5, famille:5, proftout:6};
+  var _rank = {free:0, starter:1, pro:2, prof3:3, profmat1:3, prof6:4, profmat2:4, elite:5, famille:5, proftout:6};
   var _best = 'free', _bestR = -1;
   abos.forEach(function(x){
     if(!_statutActif(x.statut)) return;
@@ -18796,7 +18817,7 @@ window._aiTier = function(){
     if(!match) return;
     var p = (x.plan||x.planId||'').toLowerCase();
     var t;
-    var mg = /^abo_(starter|pro|elite|famille|prof3|prof6|proftout)_[ma]$/.exec(p);   // groupe de droits (même règle que vrt_groupe_droits)
+    var mg = /^abo_(starter|pro|elite|famille|prof3|prof6|proftout|profmat1|profmat2)_[ma]$/.exec(p);   // groupe de droits (même règle que vrt_groupe_droits)
     if(mg) t=mg[1];
     else if(/^pack_(seq[1-6]|trim[1-3])$/.test(p)) t='starter';   // packs par période (même règle que vrt_groupe_droits)
     else if(p==='pack_examen') t='pro';
@@ -18828,6 +18849,8 @@ window.PLAN_FEATURES = {
   prof3:    { labos:true,  bulletins:false, direct:false, classes:false },
   prof6:    { labos:true,  bulletins:false, direct:false, classes:false },
   proftout: { labos:true,  bulletins:false, direct:false, classes:false },
+  profmat1: { labos:true,  bulletins:false, direct:false, classes:false },
+  profmat2: { labos:true,  bulletins:false, direct:false, classes:false },
   teach:    { labos:true,  bulletins:true,  direct:true,  classes:true  },
   admin:    { labos:true,  bulletins:true,  direct:true,  classes:true  }
 };
@@ -19081,7 +19104,7 @@ window._showQuotaExceeded = function(action, tier, used, limit){
       +'</div>';
   } else {
     // Plans payants : message simple + upgrade vers plan supérieur
-    var upgradeMap = { starter: 'Pro', pro: 'Élite', prof3: 'Prof 6 classes', prof6: 'Prof toutes classes', teach: 'illimité' };
+    var upgradeMap = { starter: 'Pro', pro: 'Élite', prof3: 'Prof 2 matières', prof6: 'Prof toutes matières', profmat1: 'Prof 2 matières', profmat2: 'Prof toutes matières', teach: 'illimité' };
     var upgrade = upgradeMap[tier] || 'supérieur';
     body = '<div style="text-align:center;padding:10px">'
       +'<div style="font-size:56px;margin-bottom:14px">📊</div>'
@@ -51525,7 +51548,7 @@ window._accOffre = _accOffre;
    Chaque carte dit le prix au mois ET l'offre à l'année avec son ancien prix
    barré (demande de Jacques, 13/09/2026) — pas de bascule à manipuler pour
    découvrir la remise. */
-var _GROUPES_ELEVE = ['starter','pro','elite','famille'], _GROUPES_PROF = ['prof3','prof6','proftout'];
+var _GROUPES_ELEVE = ['starter','pro','elite','famille'], _GROUPES_PROF = ['profmat1','profmat2','proftout'];   // par matière (08/12/2026) ; prof3 / prof6 hors vente
 function _formulesPlans(groupes){
   var plans = (typeof DB!=='undefined' && DB.elearning && DB.elearning.plans) || [];
   var g = {};
@@ -51617,9 +51640,18 @@ var _PALIERS = {
     fort:'Du premier au second cycle', suite:' — six classes, deux fois plus de fiches et de questions au tuteur pour préparer vos séquences.',
     specs:[['Classes','6'],['Tuteur IA','80 / jour'],['Fiches PDF','60 / semaine'],['Labos premium','Tous']],
     cmp:{} },
-  proftout:{ rang:'E3', pour:'Toutes les classes', metrique:'De la 6ᵉ à la Tˡᵉ',
-    fort:'Tout le programme, sans compter les classes', suite:' — toutes les classes et séries, pour le professeur principal ou le répétiteur polyvalent.',
-    specs:[['Classes','Toutes'],['Tuteur IA','150 / jour'],['Fiches PDF','120 / semaine'],['Labos premium','Tous']],
+  /* Par matière (08/12/2026) : le professeur d'allemand n'a que faire des leçons de maths. */
+  profmat1:{ rang:'E1', pour:'Un enseignant, sa matière', metrique:'1 matière · de la 6ᵉ à la Tˡᵉ',
+    fort:'Votre matière, dans toutes vos classes', suite:' — leçons complètes, fiches à distribuer, épreuves et examens blancs corrigés, évaluations par lien.',
+    specs:[['Matières','1'],['Classes','6ᵉ → Tˡᵉ'],['Tuteur IA','40 / jour'],['Fiches PDF','40 / semaine']],
+    cmp:{} },
+  profmat2:{ rang:'E2', pour:'Enseignant bivalent', metrique:'2 matières · de la 6ᵉ à la Tˡᵉ',
+    fort:'Vos deux matières, du premier au second cycle', suite:' — maths et PCT, PCT et SVT, français et latin : deux matières, deux fois plus de fiches et de questions au tuteur.',
+    specs:[['Matières','2'],['Classes','6ᵉ → Tˡᵉ'],['Tuteur IA','80 / jour'],['Fiches PDF','60 / semaine']],
+    cmp:{} },
+  proftout:{ rang:'E3', pour:'Toutes les matières', metrique:'Toutes matières · 6ᵉ → Tˡᵉ',
+    fort:'Tout le programme, sans compter', suite:' — toutes les matières, classes et séries, pour la direction, l’animateur pédagogique ou le répétiteur polyvalent.',
+    specs:[['Matières','Toutes'],['Classes','6ᵉ → Tˡᵉ'],['Tuteur IA','150 / jour'],['Fiches PDF','120 / semaine']],
     cmp:{} }
 };
 var _PALIERS_ORDRE = ['starter','pro','elite','famille'];
@@ -51844,12 +51876,13 @@ function _formulesOnglets(){
 }
 window._formulesOnglets = _formulesOnglets;
 
-/* Formules ENSEIGNANT multi-classes (12/11/2026) : même grille, même comparatif. */
+/* Formules ENSEIGNANT par matière (08/12/2026) : même grille, même comparatif. */
 function _formulesProfs(){
   var grille = _formulesGrille({ groupes:_GROUPES_PROF, codeAmi:false });
   if(!grille) return '';
-  return '<p class="vfo-profs-int">Le contenu de plusieurs classes pour préparer, projeter et distribuer. '
-    + 'Vos classes se fixent à la première leçon que vous ouvrez dans chacune ; une classe peut être changée après 30 jours.</p>'
+  return '<p class="vfo-profs-int">Votre matière, de la 6ᵉ à la Tˡᵉ : leçons, épreuves, examens blancs et évaluations par lien pour préparer, projeter et distribuer. '
+    + 'Histoire-géographie et ECM comptent pour une matière, comme physique et chimie. '
+    + 'Votre matière se fixe à la première leçon ou épreuve que vous ouvrez ; elle peut être changée après 30 jours.</p>'
     + grille + _formulesComparatif(_GROUPES_PROF);
 }
 window._formulesProfs = _formulesProfs;
@@ -58432,7 +58465,7 @@ window._platSonder      = _platSonder;
 function pgPrixCalculs(){
   if(!iA()) return na();
   var T = DB.tarifs || {};
-  var nomsG = { starter:'Starter', pro:'Pro', elite:'Élite', famille:'Famille', prof3:'Prof 3 classes', prof6:'Prof 6 classes', proftout:'Prof toutes classes' };
+  var nomsG = { starter:'Starter', pro:'Pro', elite:'Élite', famille:'Famille', prof3:'Prof 3 classes', prof6:'Prof 6 classes', proftout:'Prof toutes matières', profmat1:'Prof 1 matière', profmat2:'Prof 2 matières' };
   var moisOff = (T.formules && T.formules.moisOfferts != null) ? T.formules.moisOfferts : 2;
   var defs = (typeof _formulesDefaut === 'function') ? _formulesDefaut() : [];
   var ligne = function(id){

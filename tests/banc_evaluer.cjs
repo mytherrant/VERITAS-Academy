@@ -57,6 +57,8 @@ fs.writeFileSync(path.join(WWW, 'api', '_evaluer_catalogue.php'), `<?php return 
   'banc-seq' => ['t' => 'sequentielle', 'ti' => 'Mathématiques, 3e : épreuve de banc', 'c' => '3e', 'cs' => '3e', 'm' => 'Mathématiques', 'ms' => 'maths',
     's' => 2, 'tr' => 1, 'n' => 0, 'min' => 60, 'meta' => '', 'u' => '/ressources/sequentielles/banc-seq.html', 'pub' => false, 'suite' => true,
     'l' => [['id' => 'VRT_L_M3_04', 't' => 'Théorème de Thalès']]],
+  'banc-allemand' => ['t' => 'sequentielle', 'ti' => 'Allemand, 3e : épreuve de banc', 'c' => '3e', 'cs' => '3e', 'm' => 'Allemand', 'ms' => 'allemand',
+    's' => 2, 'tr' => 1, 'n' => 0, 'min' => 60, 'meta' => '', 'u' => '/ressources/sequentielles/banc-allemand.html', 'pub' => false, 'suite' => true, 'l' => []],
   'banc-annale' => ['t' => 'annale', 'ti' => 'Mathématiques, BEPC 2019', 'c' => '3e', 'cs' => '3e', 'm' => 'Mathématiques', 'ms' => 'maths',
     's' => 0, 'tr' => 0, 'n' => 0, 'min' => 120, 'meta' => '', 'u' => '/ressources/annales/banc-annale.html', 'pub' => true, 'suite' => false, 'l' => []],
 ];`);
@@ -69,6 +71,10 @@ fs.writeFileSync(path.join(WWW, 'uploads', 'protected', 'apprendre', 'banc-seq.j
   sujet: '<h3>Exercice 2 (12 points)</h3><p>Énoncé deux, protégé.</p>',
   corrige: '<h3>Exercice 1</h3><p>CORRIGE_TOP_SECRET un.</p><h3>Exercice 2</h3><p>CORRIGE_TOP_SECRET deux.</p>'
 }));
+fs.writeFileSync(path.join(WWW, 'ressources', 'sequentielles', 'banc-allemand.html'),
+  '<html><body><div class="ax-sujet"><h3>Exercice 1 (10 points)</h3><p>Lies den Text.</p></div></body></html>');
+fs.writeFileSync(path.join(WWW, 'uploads', 'protected', 'apprendre', 'banc-allemand.json'), JSON.stringify({
+  sujet: '<h3>Exercice 2 (10 points)</h3><p>Schreib.</p>', corrige: '<h3>Exercice 1</h3><p>K.</p><h3>Exercice 2</h3><p>K.</p>' }));
 fs.writeFileSync(path.join(WWW, 'ressources', 'annales', 'banc-annale.html'),
   '<html><body><div class="ax-sujet"><h3>Exercice 1 (20 points)</h3><p>Annale.</p></div><div class="ax-corrige"><h3>Exercice 1</h3><p>Corrigé public.</p></div></body></html>');
 
@@ -79,6 +85,10 @@ const DBJ = {
     { id: 'va_prof', user: 'prof.pro', nom: 'MBALLA', pre: 'Rose', pwd: s256('motdepasse', 'prof.pro'), role: 'enseignant', isTeacher: true, equipe: true },
     { id: 'va_essai', user: 'prof.essai', nom: 'ESSAI', pre: 'Jean', pwd: s256('motdepasse', 'prof.essai'), role: 'enseignant', isTeacher: true },
     { id: 'va_prof2', user: 'prof.autre', nom: 'NGO', pre: 'Paul', pwd: s256('motdepasse', 'prof.autre'), role: 'enseignant', isTeacher: true },
+    // Formules enseignant PAR MATIÈRE (08/12/2026)
+    { id: 'va_de', user: 'prof.allemand', nom: 'KAMGA', pre: 'Eva', pwd: s256('motdepasse', 'prof.allemand'), role: 'enseignant', isTeacher: true, plans: ['abo_profmat1_a'] },
+    { id: 'va_de2', user: 'prof.allemand2', nom: 'FOTSO', pre: 'Ida', pwd: s256('motdepasse', 'prof.allemand2'), role: 'enseignant', isTeacher: true, plans: ['abo_profmat1_m'] },
+    { id: 'va_mix', user: 'prof.mixte', nom: 'MIXTE', pre: 'Ada', pwd: s256('motdepasse', 'prof.mixte'), role: 'enseignant', isTeacher: true, plans: ['abo_starter_m', 'abo_profmat1_a'] },
     { id: 'va_el', user: 'eleve.compte', nom: 'ATANGANA', pre: 'Luc', pwd: s256('motdepasse', 'eleve.compte'), cls: '3ème' },
     { id: 'va_liste', user: 'eleve.liste', nom: 'ABENA', pre: 'Marie', pwd: s256('motdepasse', 'eleve.liste'), cls: '3ème' },
     { id: 'va_sm', user: 'eleve.sm', nom: 'SANS', pre: 'Matricule', pwd: s256('motdepasse', 'eleve.sm'), cls: '3ème' },
@@ -137,6 +147,40 @@ const lireJ = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
     t(r.ok && r2.ok, 'essai : deux annales publiées');
     r = await ev({ action: 'creer', token: PE, epreuves: ['banc-annale'] });
     t(!r.ok && r.raison === 'quota', 'quota d\'essai : la 3e évaluation est refusée');
+
+    console.log('\n7 ter. Prof 1 matière : seules les épreuves de SA matière (08/12/2026)');
+    r = await ev({ action: 'connexion', login: 'prof.allemand', password: 'motdepasse' });
+    const PD = r.token;
+    r = await ev({ action: 'droits', token: PD });
+    t(r.ok && r.droits.formule === 'profmat1' && r.droits.evals === 10 && r.maxMatieres === 1 && r.matieres.length === 0, 'droits : Prof 1 matière, 10 évaluations, aucune matière encore retenue');
+    r = await ev({ action: 'catalogue', token: PD });
+    t(r.ok && !r.epreuves.find(e => e.id === 'banc-seq').verrou, 'catalogue : rien de verrouillé tant que la matière n’est pas choisie');
+    r = await ev({ action: 'apercu', token: PD, id: 'banc-seq' });
+    const rDr = await ev({ action: 'droits', token: PD });
+    t(!r.ok && r.raison === 'matiere_a_retenir' && r.matiere === 'maths' && !r.corrige && !r.zones && rDr.matieres.length === 0,
+      'place libre : l’aperçu (sujet + corrigé) n’est pas servi sans retenir la matière, et rien n’est retenu', JSON.stringify(r));
+    r = await ev({ action: 'creer', token: PD, epreuves: ['banc-allemand'] });
+    t(r.ok, 'publication d’une épreuve d’allemand : acceptée (l’allemand est retenu)', JSON.stringify(r));
+    r = await ev({ action: 'catalogue', token: PD });
+    t(r.ok && r.epreuves.find(e => e.id === 'banc-seq').verrou && r.epreuves.find(e => e.id === 'banc-seq').horsMatiere && !r.epreuves.find(e => e.id === 'banc-allemand').verrou,
+      'catalogue : les maths passent « hors de vos matières », l’allemand reste ouvert');
+    r = await ev({ action: 'apercu', token: PD, id: 'banc-seq' });
+    t(!r.ok && r.raison === 'matiere_hors_formule' && !r.corrige, 'aperçu (et corrigé) des maths refusés au prof d’allemand');
+    r = await ev({ action: 'creer', token: PD, epreuves: ['banc-seq'] });
+    t(!r.ok && r.raison === 'matiere_hors_formule', 'publication des maths refusée');
+    r = await ev({ action: 'connexion', login: 'prof.allemand2', password: 'motdepasse' });
+    const PD2 = r.token;
+    r = await ev({ action: 'creer', token: PD2, epreuves: ['banc-allemand', 'banc-seq'] });
+    const rD2 = await ev({ action: 'droits', token: PD2 });
+    t(!r.ok && r.raison === 'matiere_hors_formule' && rD2.matieres.length === 0, 'deux matières d’un coup pour une place : refus, et AUCUNE matière consommée');
+    r = await ev({ action: 'creer', token: PD2, epreuves: ['banc-seq'] });
+    t(r.ok, '… la même enseignante peut ensuite choisir les maths', JSON.stringify(r));
+    r = await ev({ action: 'connexion', login: 'prof.mixte', password: 'motdepasse' });
+    const PX = r.token;
+    r = await ev({ action: 'creer', token: PX, epreuves: ['banc-allemand'] });
+    const rX = await ev({ action: 'creer', token: PX, epreuves: ['banc-seq'] });
+    t(r.ok && !rX.ok && rX.raison === 'matiere_hors_formule', 'Starter + Prof 1 matière : la place de classe de l’élève n’ouvre pas les évaluations d’une autre matière', JSON.stringify(rX));
+
     r = await ev({ action: 'apercu', token: P, id: 'banc-seq' });
     t(r.ok && r.zones.length === 2 && r.baremeDetecte === 20, 'aperçu : 1re partie publique + suite protégée = 2 zones, 20 points');
     r = await ev({ action: 'classe_creer', token: P, nom: '3e B', liste: 'ABENA Marie ; M001\nABSENT Total ; M999' });

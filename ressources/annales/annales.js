@@ -59,7 +59,17 @@
           f.querySelector("[data-ok='0']").addEventListener("click", fermer);
           return;
         }
-        if (r === "classe_hors_formule" || r === "non_depose") { fenetre("<h3>Réservé aux abonnés</h3><p class=\"ax-fen-m\">" + esc(MSG[r]) + "</p>"); return; }
+        if (r === "matiere_a_choisir") {   /* Prof 1 / 2 matières (08/12/2026) */
+          var NM = { maths: "Mathématiques", pct: "PCT", svt: "SVT", francais: "Français", hgecm: "Histoire-géographie et ECM", info: "Informatique", philo: "Philosophie" };
+          var op = (j.options && j.options.length) ? j.options : [j.matiere];
+          var g = fenetre("<h3>Choisir cette matière</h3><p class=\"ax-fen-m\">Votre formule ouvre " + esc(j.maxMatieres) + " matière" + (j.maxMatieres > 1 ? "s" : "") + ", dans toutes les classes. Ouvrir cette épreuve retient la matière pour au moins 30 jours.</p>" +
+            op.map(function (o) { return '<button class="ax-btn ax-plein" type="button" data-mat="' + esc(o) + '">Retenir ' + esc(NM[o] || (o.charAt(0).toUpperCase() + o.slice(1))) + '</button>'; }).join("") +
+            '<button class="ax-btn" type="button" data-ok="0">Annuler</button>');
+          [].forEach.call(g.querySelectorAll("[data-mat]"), function (b) { b.addEventListener("click", function () { corps.retenir = true; corps.matiere = b.getAttribute("data-mat"); charger(corps, suite); }); });
+          g.querySelector("[data-ok='0']").addEventListener("click", fermer);
+          return;
+        }
+        if (r === "classe_hors_formule" || r === "matiere_hors_formule" || r === "non_depose") { fenetre("<h3>Réservé aux abonnés</h3><p class=\"ax-fen-m\">" + esc(MSG[r]) + "</p>"); return; }
         mur(r, suite);
       })
       .catch(function () { occupe(false); mur("reseau", suite); });
@@ -182,6 +192,7 @@
     abonnement: "Ton compte n'a pas encore de formule active. Choisis-en une pour télécharger les sujets et composer en direct.",
     debit: "Trop de demandes depuis ce réseau. Réessaie dans une minute.",
     classe_hors_formule: "Ta formule ne couvre pas cette classe : toutes ses places de classe sont déjà prises. Change de formule pour ouvrir une classe de plus.",
+    matiere_hors_formule: "Cette épreuve est dans une matière que votre formule ne couvre pas. Passez à Prof 2 matières ou Prof toutes matières, ou libérez une matière retenue depuis plus de 30 jours.",
     non_depose: "Cette épreuve est en cours de mise en ligne. Réessaie un peu plus tard.",
     quota: "Tu as atteint le nombre de documents différents que ta formule ouvre sur cette période. Ceux déjà ouverts restent disponibles.",
     /* Packs par période (01/12/2026) : l'épreuve est d'une autre période que celle des packs du compte. */
