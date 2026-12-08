@@ -465,42 +465,54 @@
     if (!c || CL_PAYANTES.indexOf(c) >= 0) return f.av;
     return f.av.map(function (x) { return /^Toutes les leçons de ta classe/.test(x) ? "Les leçons de ta classe sont déjà libres : l'abonnement ouvre le reste" : x; });
   }
-  function cartePack(f, conseillee, c, mini) {
-    var lien = '<a class="fo-btn" href="/app.html#abonnement?plan=' + f.id + '">Choisir ' + esc(f.nom) + '</a>';
-    var liste = '<ul class="fo-av">' + avantages(f, c).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul>';
-    if (mini) return '<div class="fo fo-mini fo-' + f.g + '"><p class="fo-nom">' + esc(f.nom) + ' <span class="fo-pm"><b data-vrt-prix="' + f.id + '">' + prixConnu(f.id, f.prix) + '</b> F</span></p>' +
-      '<p class="fo-cle">' + esc(f.pour) + '</p>' + liste + lien + '</div>';
-    return '<div class="fo' + (conseillee ? " fo-c" : "") + '">' + (conseillee ? '<span class="fo-badge">Conseillé pour toi</span>' : "") +
-      '<p class="fo-nom">' + esc(f.nom) + '</p><p class="fo-pour">' + esc(f.pour) + '</p>' +
-      '<p class="fo-prix"><b data-vrt-prix="' + f.id + '">' + prixConnu(f.id, f.prix) + '</b> F</p>' +
-      '<p class="fo-an">valable jusqu\u2019au 31 juillet</p>' + liste + lien + '</div>';
+  /* 08/12/2026 — « Harmonise les panneaux d'abonnement partout » (Jacques) : le même
+     panneau que l'application (app.js, _panneauAbo ; styles /assets/panneaux-abo.css) :
+     en-tête en dégradé, prix dans un demi-cercle, avantages sur lignes alternées,
+     bouton-pilule. La teinte dit la période : trimestre et séquences d'un même
+     trimestre partagent la leur, l'examen est en or. */
+  var TEINTE_TRI = ["bleu", "turquoise", "corail"];
+  var TEINTE_G = { examen: "or", trim: TEINTE_TRI[(TRI_N - 1) % 3], seq: TEINTE_TRI[(TRI_N - 1) % 3], starter: "bleu", pro: "nuit", elite: "or", famille: "corail" };
+  function cssPanneaux() {
+    if (document.querySelector('link[href*="panneaux-abo.css"]')) return;
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/panneaux-abo.css?v=20261208e"; document.head.appendChild(l);
   }
-  function carteFormule(f, conseillee, c, mini) {
-    if (f.pack) return cartePack(f, conseillee, c, mini);
+  function panneau(o) {
+    cssPanneaux();
+    var haut = (o.haut || []).filter(Boolean);
+    return '<article class="vpa vpa-' + (o.teinte || "bleu") + (o.ruban ? " vpa-pop" : "") + (o.court ? " vpa-mini" : "") + '">' +
+      (o.ruban ? '<span class="vpa-ruban">' + esc(o.ruban) + '</span>' : '') +
+      '<header class="vpa-tete">' + (haut.length ? '<div class="vpa-haut">' + haut.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join("") + '</div>' : '') +
+        '<h3 class="vpa-nom">' + esc(o.nom) + '</h3>' + (o.metr ? '<p class="vpa-metr">' + esc(o.metr) + '</p>' : '') + '</header>' +
+      '<a class="vpa-prix" href="' + esc(o.href) + '"' + (o.ext ? ' target="_blank" rel="noopener"' : '') + '><span class="vpa-px-l">' + esc(o.lib) + '</span>' +
+        (o.prix ? '<span class="vpa-px-v">' + o.prix + '<small>F</small></span>' : '<span class="vpa-px-v vpa-devis">Sur devis</span>') +
+        '<span class="vpa-px-u">' + esc(o.unite || "") + '</span></a>' +
+      '<div class="vpa-bande"></div><div class="vpa-corps">' +
+        (o.desc ? '<p class="vpa-desc">' + o.desc + '</p>' : '') + (o.alt || '') +
+        (o.court ? '' : '<ul class="vpa-av">') + (o.court ? [] : o.av || []).map(function (x) { return '<li><i aria-hidden="true"></i><span>' + x + '</span></li>'; }).join("") +
+          (o.court ? [] : o.non || []).map(function (x) { return '<li class="vpa-non"><i aria-hidden="true"></i><span>' + esc(x) + '</span></li>'; }).join("") + (o.court ? '' : '</ul>') +
+        '<div class="vpa-pied"><a class="vpa-cta" href="' + esc(o.href) + '"' + (o.ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(o.cta) + '</a>' +
+          (o.lien ? '<a class="vpa-lien" href="' + esc(o.lien[0]) + '">' + esc(o.lien[1]) + '</a>' : '') + '</div>' +
+      '</div></article>';
+  }
+  /* court : sans la liste des avantages (offre d'une leçon : seul le pack conseillé est détaillé). */
+  function cartePack(f, conseillee, c, court) {
+    return panneau({ court: court, teinte: TEINTE_G[f.g], ruban: conseillee ? "Conseillé pour toi" : "", nom: f.nom, metr: f.cle,
+      lib: "Le pack", prix: '<b data-vrt-prix="' + f.id + '">' + prixConnu(f.id, f.prix) + '</b>', unite: "jusqu’au 31 juillet",
+      av: avantages(f, c).map(esc), non: f.non, href: "/app.html#abonnement?plan=" + f.id, cta: "Acheter" });
+  }
+  function carteFormule(f, conseillee, c, court) {
+    if (f.pack) return cartePack(f, conseillee, c, court);
     var idM = "abo_" + f.g + "_m", idA = "abo_" + f.g + "_a";
-    if (mini) return '<div class="fo fo-mini fo-' + f.g + '"><p class="fo-nom">' + esc(f.nom) + ' <span class="fo-pm"><b data-vrt-prix="' + idM + '">' + prixConnu(idM, f.mois) + '</b> F / mois</span></p>' +
-      '<p class="fo-cle">' + esc(f.pour) + '</p>' + (f.base ? '<p class="fo-base">' + esc(f.base) + '</p>' : '') +
-      /* 18/11/2026 « encadre aussi les autres plans et leurs offres » : la liste des avantages, en entier. */
-      '<ul class="fo-av">' + avantages(f, c).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
-        f.non.map(function (x) { return '<li class="fo-non">' + esc(x) + "</li>"; }).join("") + '</ul>' +
-      '<a class="fo-btn" href="/app.html#abonnement?plan=' + idM + '">Choisir ' + esc(f.nom) + '</a></div>';
-    return '<div class="fo' + (conseillee ? " fo-c" : "") + '">' +
-      (conseillee ? '<span class="fo-badge">Conseillée pour toi</span>' : "") +
-      '<p class="fo-nom">' + esc(f.nom) + '</p><p class="fo-pour">' + esc(f.pour) + '</p>' +
-      '<p class="fo-prix"><b data-vrt-prix="' + idM + '">' + prixConnu(idM, f.mois) + '</b> F<small> / mois</small></p>' +
-      '<p class="fo-an">ou <a href="/app.html#abonnement?plan=' + idA + '"><b><span data-vrt-prix="' + idA + '">' + prixConnu(idA, f.an) + '</span> F l\'année</b></a>, payée en une fois</p>' +
-      (f.base ? '<p class="fo-base">' + esc(f.base) + '</p>' : '') +
-      '<ul class="fo-av">' + avantages(f, c).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
-        f.non.map(function (x) { return '<li class="fo-non">' + esc(x) + "</li>"; }).join("") + '</ul>' +
-      '<a class="fo-btn" href="/app.html#abonnement?plan=' + idM + '">Choisir ' + esc(f.nom) + '</a></div>';
+    return panneau({ court: court, teinte: TEINTE_G[f.g] || "bleu", ruban: conseillee ? "Conseillée pour toi" : "", haut: [f.pour], nom: f.nom, metr: f.base || "",
+      lib: "Au mois", prix: '<b data-vrt-prix="' + idM + '">' + prixConnu(idM, f.mois) + '</b>', unite: "sans engagement",
+      alt: '<a class="vpa-alt" href="/app.html#abonnement?plan=' + idA + '">ou <b><span data-vrt-prix="' + idA + '">' + prixConnu(idA, f.an) + '</span> F</b> l’année</a>',
+      av: avantages(f, c).map(esc), non: f.non, href: "/app.html#abonnement?plan=" + idM, cta: "Choisir " + f.nom });
   }
   function carteHumain(c, m) {
     var txt = "Bonjour VÉRITAS, je souhaite un devis pour un accompagnement" + (c ? " en " + c : "") + (m ? " (" + m + ")" : "") + " : suivi particulier en ligne / répétitions à domicile. Ville et quartier : ";
-    return '<div class="fo fo-h"><p class="fo-nom">' + esc(HUMAIN.nom) + '</p><p class="fo-pour">' + esc(HUMAIN.pour) + '</p>' +
-      '<ul class="fo-av fo-av-h">' + HUMAIN.points.map(function (x) { return "<li>" + gras(x) + "</li>"; }).join("") + '</ul>' +
-      '<p class="fo-an">' + esc(HUMAIN.tarif) + '</p>' +
-      '<a class="fo-btn fo-btn-h" href="https://wa.me/' + WA_VERITAS + '?text=' + encodeURIComponent(txt) + '" target="_blank" rel="noopener">' + esc(HUMAIN.bouton) + '</a>' +
-      (HUMAIN.lien ? '<a class="fo-lien" href="' + esc(HUMAIN.lien) + '">' + esc(HUMAIN.lienT) + '</a>' : '') + '</div>';
+    return panneau({ teinte: "violet", haut: [HUMAIN.pour], nom: HUMAIN.nom, lib: "Tarif", unite: "réponse sous 24 h",
+      av: HUMAIN.points.map(gras), href: "https://wa.me/" + WA_VERITAS + "?text=" + encodeURIComponent(txt), ext: true, cta: HUMAIN.bouton,
+      lien: HUMAIN.lien ? [HUMAIN.lien, HUMAIN.lienT] : null });
   }
   /* Une info sans cadre : titre facultatif, une phrase, un lien coloré en dessous. */
   function infoLien(t, d, h, lien, cl) {
@@ -552,8 +564,7 @@
     var compact = ctx !== "accueil", fc = FORMULES.filter(function (f) { return f.g === conseil; })[0] || FORMULES[0];
     if (compact) return '<aside class="offre offre-' + ctx + ' offre-compacte" aria-label="' + esc(titre) + '"><p class="offre-t">' + esc(titre) + '</p>' +
       '<h2 class="offre-h">' + esc(txt(oc.titre) || "Choisis ton pack") + '</h2>' +
-      carteFormule(fc, true, c) +
-      '<div class="offre-autres">' + FORMULES.filter(function (f) { return f !== fc; }).map(function (f) { return carteFormule(f, false, c, true); }).join("") + '</div>' +
+      '<div class="vpa-grille vpa-g3">' + [fc].concat(FORMULES.filter(function (f) { return f !== fc; })).map(function (f) { return carteFormule(f, f === fc, c, f !== fc); }).join("") + '</div>' +
       /* 20/11/2026 « ici c'est touffu : mets juste les infos avec lien coloré en bas pour y accéder ;
          pour les livrets, fais défiler les couvertures » : plus d'encadrés, une info = une ligne + un lien coloré. */
       '<div class="offre-infos">' +
@@ -563,9 +574,9 @@
       '</div></aside>';
     return '<aside class="offre offre-' + ctx + '" aria-label="' + esc(titre) + '"><p class="offre-t">' + esc(titre) + '</p>' +
       '<h2 class="offre-h">' + esc(txt(oc.titre) || "Choisis ton pack") + '</h2>' +
-      '<div class="offre-grille"><div class="offre-plans">' +
+      '<div class="vpa-grille vpa-g4">' +
       FORMULES.map(function (f) { return carteFormule(f, f.g === conseil, c); }).join("") +
-      '</div>' + (oc.humainActif === false ? "" : carteHumain(c, m)) + '</div>' +
+      (oc.humainActif === false ? "" : carteHumain(c, m)) + '</div>' +
       (txt(oc.note) ? '<p class="offre-n">' + gras(txt(oc.note)) + '</p>' : '<p class="offre-n">On paie la période qu\'on étudie : une séquence, un trimestre (deux séquences) ou le pack spécial examen pour réviser toute l\'année. <a href="/app.html#tarifs">Voir les six séquences et les trois trimestres</a>. Paiement Orange Money ou MTN MoMo.</p>') +
       (oc.cahiers === false ? "" : '<div class="offre-infos offre-livrets">' + blocLivrets(c, cah) + '</div>') +
       (ens.actif === false ? "" : lienOffre(txt(ens.h) || "/app.html#tarifs", txt(ens.t) || "Enseignant ? Les formules multi-classes", txt(ens.d) || "3 classes, 6 classes ou toutes, dès 2 500 F par mois : leçons à projeter, fiches à distribuer, épreuves corrigées.", PICTO_CLE, "ol-ens")) +

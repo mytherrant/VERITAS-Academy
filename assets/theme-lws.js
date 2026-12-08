@@ -321,7 +321,10 @@
      « Orange Money » passait du brique au blanc. */
   function horsHabillage(el) {
     // Ronds numérotés et médaillons : couleur maîtrisée par le § 40.
-    return !(el.closest && el.closest('.vrt-hab, .vm-num, .vm-med'));
+    // 08/12/2026 : les panneaux d'abonnement (.vpa, assets/panneaux-abo.css) ont
+    // leurs propres contrastes ; « corrigés » ici, les titres blancs des en-têtes
+    // dégradés passaient au bleu sur turquoise et corail.
+    return !(el.closest && el.closest('.vrt-hab, .vm-num, .vm-med, .vpa'));
   }
 
   /* ═══ LA VITRINE DANS LE CONTENU (17/10/2026) ═══════════════════════════
@@ -336,7 +339,7 @@
      est dans theme-lws.css, § 40). Même ordre de teintes que
      assets/veritas-medaillons.js sur les pages statiques. */
   var TEINTES = ['bleu', 'sarcelle', 'vert', 'violet', 'rose', 'brique'];
-  var HORS_CONTENU = 'button,.btn,input,select,textarea,label,nav,.vftab,.vftabs,[role="tablist"],[role="menu"],.vrt-hab,.vm-puce,.vfo-ligne-t,[id^="payStep"]';
+  var HORS_CONTENU = 'button,.btn,input,select,textarea,label,nav,.vftab,.vftabs,[role="tablist"],[role="menu"],.vrt-hab,.vm-puce,.vfo-ligne-t,[id^="payStep"],.vpa';
   var EN_LIGNE = /^(H[1-6]|P|SPAN|B|STRONG|SMALL|EM|I|A|LABEL|LI|TD|TH|BUTTON)$/;
   var PUCE_TEXTE = /^[\s ]*[✓✔✅•·▸►→–\-]️?[\s ]*/;
   var NS = 'http://www.w3.org/2000/svg';

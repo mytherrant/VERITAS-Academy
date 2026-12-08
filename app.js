@@ -6491,14 +6491,6 @@ function vShowSec(sec,btn,_boot){
     }
 
     // ── Les AUTRES offres (enseignants, prestations parents, établissements) ──
-    var _picBaseP='https://em-content.zobj.net/source/microsoft-3D-fluent/406/';
-    var planPictos={
-      plan1:_picBaseP+'graduation-cap_1f393.png',           // Examen
-      plan2:_picBaseP+'open-book_1f4d6.png',                // Intermédiaire
-      plan3:_picBaseP+'briefcase_1f4bc.png',                // Enseignant
-      plan4:_picBaseP+'family_1f46a.png'                    // Famille
-    };
-    var planCssMap={plan1:'p1',plan2:'p2',plan3:'p3',plan4:'p4'};
     // Les formules ont leur grille ; les anciens forfaits élève qu'elles
     // remplacent ne se proposent plus (api/public_data.php ne les sert plus).
     var _retiresVente={plan1:1,plan2:1,plan4:1,plan5:1,plan6:1};
@@ -6510,49 +6502,31 @@ function vShowSec(sec,btn,_boot){
     if(_plansSorted.length){
       h+='<div style="text-align:center;margin:30px 0 16px"><div style="font-family:Montserrat,sans-serif;font-size:20px;font-weight:800;color:#142554">Enseignants, parents et établissements</div></div>';
     }
-    h+='<div class="vplan-grid v-reveal">';
+    /* 08/12/2026 : le panneau commun (_panneauAbo), comme les packs et les formules juste au-dessus. */
+    h+='<div class="vpa-grille vpa-g3">';
     _plansSorted.forEach(function(plan,idx){
-      var pct=(plan.ancien&&plan.prix>0)?Math.round((1-plan.prix/plan.ancien)*100):0;
       var isPopular=plan.populaire||(idx===1);
       var isReco=(typeof _planProfileScore==='function')&&_planProfileScore(plan)>0;
-      var cssClass=planCssMap[plan.id]||'p1';
-      var picto=plan.pictoUrl||planPictos[plan.id]||_picBaseP+'memo_1f4dd.png';
       var nbRessources=(el.contenus||[]).filter(function(c){return c.plans&&c.plans.indexOf(plan.id)>-1;}).length;
       // Une prestation chiffrée au cas par cas ne s'affiche pas « 0 XAF ».
       var _surDevis=!!plan.surDevis||!(plan.prix>0);
       var _u=_planUnite(plan);
-
-      h+='<div class="vplan-card '+cssClass+(isPopular?' is-popular':'')+'">';
-      h+='  <div class="vplan-top"></div>';
-      h+=  (isReco?'<div class="vplan-badge-pop" style="background:linear-gradient(135deg,#059669,#3A8F73)">🎯 Recommandé pour vous</div>':(isPopular?'<div class="vplan-badge-pop">Populaire</div>':''));
-      h+='  <div class="vplan-body">';
-      h+='    <div class="vplan-ico"><img src="'+_esc(picto)+'" alt="" loading="lazy" data-ef="🎓"></div>';
-      h+=    (pct&&!_surDevis?'<div class="vplan-promo">'+ICO("lc-flame")+'-'+pct+'% ÉCONOMIE</div>':'');
-      h+='    <div class="vplan-name">'+_esc(plan.nom)+'</div>';
-      h+='    <div class="vplan-cible">'+_esc(plan.cible)+'</div>';
-      h+='    <div class="vplan-divider"></div>';
-      h+=    (plan.ancien&&!_surDevis?'<div class="vplan-old-price">'+fmtN(plan.ancien)+' XAF</div>':'');
-      h+=    (_surDevis
-               ? '<div class="vplan-price" style="font-size:26px">Sur devis</div>'
-               : '<div class="vplan-price">'+fmtN(plan.prix)+'<span style="font-size:14px;font-weight:600;color:#94A3B8;margin-left:4px">XAF</span></div>');
-      h+='    <div class="vplan-price-unit">'+_esc(_surDevis?'selon vos besoins':(_u||''))+'</div>';
-      h+=    (nbRessources>0?'<div class="vplan-resources">📚 '+nbRessources+' ressources incluses</div>':'');
-      h+='    <div class="vplan-feats">';
+      var _nomJs=String(plan.nom||'').replace(/[\'"\\]/g,'');
+      var go=_surDevis
+        ? '(typeof mDevisAccompagnement===\'function\'?mDevisAccompagnement():window.open(\'https://wa.me/237697637739?text=\'+encodeURIComponent(\'Bonjour VÉRITAS, je souhaite un devis : '+_nomJs+'\'),\'_blank\'))'
+        : '_ouvrirAbonnementAncre(\''+String(plan.id||'').replace(/[\'"\\]/g,'')+'\')';
       // Un plan créé sans avantages faisait tomber TOUTE la section e-learning
       // (plans, catalogue et quiz) sur un TypeError — page blanche pour le
       // visiteur, alors qu'il ne manquait qu'une liste à puces.
-      (plan.avantages||[]).forEach(function(av){
-        h+='      <div class="vplan-feat">'+_esc(av).replace(/^[✅✓☑️\s]+/,'')+'</div>';
+      var av=(Array.isArray(plan.avantages)?plan.avantages:[]).map(function(x){return String(x).replace(/^[✅✓☑️\s]+/,'');}).filter(Boolean);
+      if(nbRessources>0) av.push(nbRessources+' ressources incluses');
+      h+=_panneauAbo({
+        teinte:_VPA_ROTATION[idx%_VPA_ROTATION.length], pop:isReco||isPopular, ruban:isReco?'Pour vous':(isPopular?'Populaire':''),
+        nom:plan.nom||'', pour:plan.cible||'', prix:_surDevis?0:Number(plan.prix), prixBarre:(!_surDevis&&plan.ancien>plan.prix)?plan.ancien:0,
+        unite:_u||'', av:av, onclick:go,
+        desc:_surDevis?'Devis gratuit, sans engagement':(_u==='par mois'?'Sans engagement, renouvelable chaque mois':(_u==='par an'?'Valable 12 mois':'Valable toute l\'année scolaire')),
+        cta:{ label:_surDevis?'Demander un devis':'S\'abonner maintenant', onclick:go }
       });
-      h+='    </div>';
-      if(_surDevis){
-        h+='    <button class="vplan-cta" onclick="(typeof mDevisAccompagnement===\'function\'?mDevisAccompagnement():window.open(\'https://wa.me/237697637739?text=\'+encodeURIComponent(\'Bonjour VÉRITAS, je souhaite un devis : '+_esc(String(plan.nom||'').replace(/[\'"\\]/g,''))+'\'),\'_blank\'))">Demander un devis</button>';
-      } else {
-        h+='    <button class="vplan-cta" onclick="_ouvrirAbonnementAncre(\''+plan.id+'\')">S\'abonner maintenant</button>';
-      }
-      h+='    <div class="vplan-footer">'+(_surDevis?'Devis gratuit, sans engagement':(_u==='par mois'?'Sans engagement — renouvelable chaque mois':(_u==='par an'?'Valable 12 mois':'Valable toute l\'année scolaire')))+'</div>';
-      h+='  </div>';
-      h+='</div>';
     });
     h+='</div></div>';
 
@@ -51507,7 +51481,8 @@ function _accOffre(){
   if(!plans.length) return '';
   plans = plans.slice().sort(function(a,b){ return Number(a.prix) - Number(b.prix); }).slice(0,4);
 
-  var cartes = plans.map(function(p){
+  /* 08/12/2026 : le panneau commun (_panneauAbo), comme partout ailleurs. */
+  var cartes = plans.map(function(p, i){
     var av = p.avantages || p.features || [];
     if(!Array.isArray(av)) av = String(av).split('\n');
     av = av.map(function(s){ return String(s).replace(/^[✅✔️•\-\s]+/,'').trim(); })
@@ -51516,16 +51491,9 @@ function _accOffre(){
     var pour = /ENSEIGNANT/i.test(p.nom||'') ? 'Enseignants'
              : /FAMILLE|ÉCOLE|ECOLE/i.test(p.nom||'') ? 'Familles & écoles'
              : /EXAMEN/i.test(p.nom||'') ? 'Classes d\'examen' : 'Élèves';
-    return '<div class="acc-plan" role="link" tabindex="0" onclick="vShowSec(\'elearning\',null)">'
-      +'<div class="acc-plan-pour">'+_esc(pour)+'</div>'
-      +'<div class="acc-plan-nom">'+_esc(p.nom||'Abonnement')+'</div>'
-      +'<div class="acc-plan-prix">'+fmt(Number(p.prix))+'<small> / '+_esc(p.duree||'an')+'</small></div>'
-      +'<ul class="acc-plan-av">'+av.map(function(s){
-          return '<li>'+_ico('check',14)+'<span>'+_avQte(s)+'</span></li>'; }).join('')+'</ul>'
-      +'<div class="acc-plan-cta">Voir ce plan'
-        +'<svg class="acc-plan-fl" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-arrow-right"/></svg>'
-      +'</div>'
-    +'</div>';
+    var go = 'vShowSec(\'elearning\',null)';
+    return _panneauAbo({ teinte:_VPA_ROTATION[i % _VPA_ROTATION.length], pour:pour, nom:p.nom || 'Abonnement',
+      prix:Number(p.prix), unite:'par ' + (p.duree || 'an'), av:av, onclick:go, cta:{ label:'Voir ce plan', onclick:go } });
   }).join('');
 
   return '<div class="acc-head"><h2 class="acc-pill gold"><span class="ic">'
@@ -51533,7 +51501,7 @@ function _accOffre(){
     +' Ce que débloque l\'abonnement</h2>'
     +'<div class="acc-sub">Les corrigés, les jeux, les labos et le Professeur Ambassa restent gratuits. '
     +'L\'abonnement ouvre les cours en PDF et vidéo, les épreuves corrigées et le suivi WhatsApp.</div></div>'
-    +'<div class="acc-plans v-reveal">'+cartes+'</div>'
+    +'<div class="vpa-grille vpa-g4">'+cartes+'</div>'
     +'<div class="acc-plans-note">Paiement Mobile Money (MTN / Orange) · Sans engagement · '
     +'<button class="acc-lien-sec" onclick="vShowSec(\'tarifs\',null)">Comparer tous les plans →</button></div>';
 }
@@ -51704,7 +51672,7 @@ function _formulesGrille(opts){
       +   '<button type="button" class="vfo-ami-btn" onclick="mParrainage()">Mon code ami</button>'
       + '</div>';
   }
-  h += '<div class="vfo-grille">';
+  h += '<div class="vpa-grille' + (gs.length === 3 ? ' vpa-g3' : ' vpa-g4') + '">';
   gs.forEach(function(f){
     var m = f.mois, a = f.an, pop = !!m.populaire, g = f.groupe;
     var fi = _palierFiche(g, m), nom = noms[g];
@@ -51717,44 +51685,19 @@ function _formulesGrille(opts){
     av = av.slice(0, avMax);
     var eco = (a && a.ancien > a.prix) ? a.ancien - a.prix : 0;
     var ecoTxt = _formuleEcoTxt(m, a);
-    h += '<article class="vfo-carte vfo-pal vfo-g-' + _esc(g) + (pop ? ' vfo-pop' : '') + '" id="vfo-' + _esc(g) + '">'
-      +   (pop ? '<span class="vfo-ruban">Le plus choisi</span>' : '')
-      +   '<header class="vfo-band">'
-      +     '<div class="vfo-band-l">'
-      +       (fi.rang ? '<span class="vfo-rang">' + _esc(fi.rang) + '</span>' : '')
-      +       '<div class="vfo-nom">' + _esc(nom) + '</div>'
-      +       (fi.metrique ? '<div class="vfo-metr">' + _esc(fi.metrique) + '</div>' : '')
-      +     '</div>'
-      +     '<div class="vfo-band-r">' + _esc(fi.pour) + '</div>'
-      +   '</header>'
-      +   '<div class="vfo-corps">'
-      +     (fi.fort || fi.suite ? '<p class="vfo-acc"><b>' + _esc(fi.fort) + '</b>' + _esc(fi.suite) + '</p>' : '')
-      +     (fi.specs.length ? '<dl class="vfo-specs">' + fi.specs.map(function(s){
-              return '<div><dt>' + _esc(s[0]) + '</dt><dd>' + _esc(s[1]) + '</dd></div>'; }).join('') + '</dl>' : '')
-      +     '<div class="vfo-2prix">'
-      +       '<button type="button" class="vfo-px vfo-px-m" onclick="_ouvrirAbonnementAncre(\'' + _esc(m.id) + '\')" aria-label="' + _esc(nom) + ' au mois, ' + _esc(fmt(m.prix)) + '">'
-      +         '<span class="vfo-px-l">Au mois</span>'
-      // Espace insécable ordinaire : l'espace fine disparaît en gros et gras.
-      +         '<span class="vfo-px-v">' + fmtN(m.prix).replace(/\s/g, ' ') + '</span>'
-      +         '<span class="vfo-px-u">FCFA · sans engagement</span>'
-      +       '</button>'
-      +       (a ? '<button type="button" class="vfo-px vfo-px-a" onclick="_ouvrirAbonnementAncre(\'' + _esc(a.id) + '\')" aria-label="' + _esc(nom) + ' à l’année, ' + _esc(fmt(a.prix)) + '">'
-      +         '<span class="vfo-px-l">À l’année</span>'
-      +         '<span class="vfo-px-v">' + fmtN(a.prix).replace(/\s/g, ' ') + '</span>'
-      +         '<span class="vfo-px-u">' + (eco ? '<s>' + fmtN(a.ancien) + '</s> ' : '') + 'FCFA'
-      +           (ecoTxt ? ' · <em>' + _esc(ecoTxt) + '</em>' : '') + '</span>'
-      +       '</button>' : '')
-      +     '</div>'
-      +     '<div class="vfo-gar">' + _ico('shield', 14) + '<span>' + _PALIERS_GARANTIES.map(_esc).join(' · ') + '</span></div>'
-      +     (herite ? '<div class="vfo-herite">' + _ico('check', 15) + '<span>' + _esc(herite) + ', plus :</span></div>' : '')
-      +     '<ul class="vfo-av">' + av.map(function(s){ return '<li>' + _ico('check', 15) + '<span>' + _esc(s) + '</span></li>'; }).join('') + '</ul>'
-      +     '<div class="vfo-actions">'
-      +       '<button type="button" class="vfo-cta" onclick="_ouvrirAbonnementAncre(\'' + _esc(m.id) + '\')">Choisir ' + _esc(nom) + ' — ' + fmtN(m.prix) + ' F / mois</button>'
-      +       (a ? '<button type="button" class="vfo-cta2" onclick="_ouvrirAbonnementAncre(\'' + _esc(a.id) + '\')">Payer l’année — ' + fmtN(a.prix) + ' F</button>' : '')
-      +       '<button type="button" class="vfo-wa" onclick="_palierWhatsApp(\'' + _esc(g) + '\')">' + _ico('message', 14) + ' Une question sur ' + _esc(nom) + ' ?</button>'
-      +     '</div>'
-      +   '</div>'
-      + '</article>';
+    /* 08/12/2026 : le panneau commun (_panneauAbo). Le prix au mois dans le demi-cercle,
+       l'année juste dessous avec son économie, puis les chiffres clés et les avantages. */
+    var goM = '_ouvrirAbonnementAncre(\'' + m.id + '\')', goA = a ? '_ouvrirAbonnementAncre(\'' + a.id + '\')' : '';
+    h += _panneauAbo({
+      id:'vfo-' + g, teinte:_VPA_TEINTES[g] || 'bleu', pop:pop, ruban:pop ? 'Le plus choisi' : '',
+      rang:fi.rang, pour:fi.pour, nom:nom, metr:fi.metrique,
+      prix:m.prix, prixLib:'Au mois', unite:'sans engagement', onclick:goM,
+      descTitre:fi.fort, desc:fi.suite,
+      alt:a ? { onclick:goA, html:'ou <b>' + fmtN(a.prix) + ' F</b> l’année' + (eco ? ' <s>' + fmtN(a.ancien) + '</s>' : '') + (ecoTxt ? ' · <em>' + _esc(ecoTxt) + '</em>' : '') } : null,
+      specs:fi.specs, plus:herite ? herite + ', plus :' : '', av:av,
+      cta:{ label:'Choisir ' + nom, onclick:goM },
+      liens:[{ label:'Une question sur ' + nom + ' ?', ico:'message', onclick:'_palierWhatsApp(\'' + g + '\')' }]
+    });
   });
   h += '</div>'
     + '<div class="vfo-note">' + _ico('shield', 14) + ' MTN Mobile Money ou Orange Money · accès ouvert dès la confirmation · reçu numéroté · aucune reconduction automatique</div>'
@@ -51952,26 +51895,24 @@ function _autresOffres(){
   plans = plans.filter(function(p){ return !retires[p.id] || p.enVente === true; });
   if(!plans.length) return '';
   var PUB = { enseignant:'Enseignants', parent:'Parents', etablissement:'Établissements', eleve:'Élèves' };
-  /* 17/10/2026 — « alterne les couleurs » (Jacques) : chaque ligne prend une
-     teinte de la vitrine, dans l'ordre des pages statiques, et le médaillon
-     de son public. Neuf boutons bleus identiques empilés ne se lisaient
-     plus comme des offres différentes. */
-  var TEINTES = [['#DBE8FE','#1E499B'],['#E3F1EE','#0E7C86'],['#E7F7EC','#007E11'],
-                 ['#EEE9F8','#5B4FA8'],['#FBE9F1','#B03A6E'],['#FFF3E4','#A84200']];
-  var ICO = { enseignant:'lc-presentation', parent:'lc-users', etablissement:'lc-building', eleve:'lc-graduation' };
-  return '<div class="vfo-autres">' + plans.map(function(p, i){
+  /* 17/10/2026 — « alterne les couleurs » (Jacques) ; 08/12/2026 : les mêmes panneaux que
+     les formules (_panneauAbo), chacun dans la teinte suivante. */
+  return '<div class="vpa-grille vpa-g3">' + plans.map(function(p, i){
     var devis = !!p.surDevis || !(Number(p.prix) > 0);
     var nom = String(p.nom || '').replace(/[\'"\\]/g, '');
-    var t = TEINTES[i % TEINTES.length];
-    return '<div class="vfo-ligne vfo-ligne-t" style="--vt:' + t[1] + ';--vf:' + t[0] + '">'
-      + '<span class="vfo-ligne-med" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#' + (ICO[p.public] || 'lc-star') + '"/></svg></span>'
-      + '<div class="vfo-ligne-tx"><span class="vfo-ligne-pub">' + _esc(PUB[p.public] || p.cible || '') + '</span>'
-      +   '<span class="vfo-ligne-nom">' + _esc(p.nom || '') + '</span></div>'
-      + '<div class="vfo-ligne-prix">' + (devis ? 'Sur devis' : fmt(Number(p.prix)) + ' <small>' + _esc(_planUnite(p)) + '</small>') + '</div>'
-      + (devis
-          ? '<button type="button" class="vfo-cta2" onclick="(typeof mDevisAccompagnement===\'function\'?mDevisAccompagnement():window.open(\'https://wa.me/237697637739?text=\'+encodeURIComponent(\'Bonjour VÉRITAS, je souhaite un devis : ' + _esc(nom) + '\'),\'_blank\'))">Demander un devis</button>'
-          : '<button type="button" class="vfo-cta2" onclick="_ouvrirAbonnementAncre(\'' + _esc(p.id) + '\')">Choisir</button>')
-      + '</div>';
+    var t = _VPA_ROTATION[i % _VPA_ROTATION.length];
+    var av = (Array.isArray(p.avantages) ? p.avantages : String(p.avantages || p.features || '').split('\n'))
+      .map(function(x){ return String(x).replace(/^[✅✔️•\-\s]+/, '').trim(); })
+      .filter(function(x){ return x && x.indexOf('🔒') !== 0; }).slice(0, 4);
+    var go = devis
+      ? '(typeof mDevisAccompagnement===\'function\'?mDevisAccompagnement():window.open(\'https://wa.me/237697637739?text=\'+encodeURIComponent(\'Bonjour VÉRITAS, je souhaite un devis : ' + nom + '\'),\'_blank\'))'
+      : '_ouvrirAbonnementAncre(\'' + String(p.id || '').replace(/[\'"\\]/g, '') + '\')';
+    return _panneauAbo({
+      teinte:t, mini:true, pour:PUB[p.public] || p.cible || '', nom:p.nom || '',
+      metr:(PUB[p.public] && p.cible && p.cible !== PUB[p.public]) ? p.cible : '',
+      prix:devis ? 0 : Number(p.prix), prixLib:devis ? 'Tarif' : 'Prix', unite:_planUnite(p),
+      av:av, onclick:go, cta:{ label:devis ? 'Demander un devis' : 'Choisir', onclick:go }
+    });
   }).join('') + '</div>';
 }
 window._autresOffres = _autresOffres;
@@ -52062,27 +52003,9 @@ function pgTarifs(){
     // ── Objections ────────────────────────────────────────────────────────
     +'<div class="vfaq-wrap"><div class="vfaq-t">Les questions qu\'on nous pose</div>'+faq+'</div>'
 
+    /* 08/12/2026 : un bloc de _formulesGrille avait été collé ici, au milieu du return —
+       l'ASI coupait la page sur un <div> ouvert et cet encart n'apparaissait jamais. */
     +'<div class="vabo-fin">'
-  /* 17/10/2026 — LES PANNEAUX DE LA VITRINE (« mets les mêmes panneaux que
-     sur la vitrine », Jacques). tools/habiller_pages.py recopie la grille des
-     formules de vitrine.html dans <template id="vrtFormulesVitrine"> ; on
-     l'affiche telle quelle (.vrt-hab : les feuilles de l'application ne la
-     touchent pas), on y pose les prix du serveur et on garde le Code ami.
-     Sans gabarit (coquille non habillée), l'ancien dessin ci-dessous sert
-     de repli. */
-  var tplF = document.getElementById('vrtFormulesVitrine');
-  if(tplF){
-    var ami = (opts.codeAmi !== false)
-      ? '<div class="vfo"><div class="vfo-ami">'
-        +   '<span class="vfo-ami-ic" aria-hidden="true">🎁</span>'
-        +   '<span class="vfo-ami-tx"><b>Code ami</b> — le code d’un ami vous fait payer <b>' + remise + ' % de moins</b> sur vos abonnements et achats, sans limite de durée. '
-        +   'Partagez le vôtre : <b>' + comm + ' %</b> de ce que paient vos amis vous revient, sur votre Mobile Money.</span>'
-        +   '<button type="button" class="vfo-ami-btn" onclick="mParrainage()">Mon code ami</button>'
-        + '</div></div>'
-      : '';
-    setTimeout(_vrtFormulesPrix, 0);
-    return ami + '<div class="vrt-hab vrt-formules">' + tplF.innerHTML + '</div>';
-  }
       +'<div class="vabo-fin-t">Une question avant de vous décider ?</div>'
       +'<div class="vabo-fin-d">Un enseignant du centre répond sur WhatsApp, jours ouvrés. Poser la question ne vous engage à rien.</div>'
       +'<button class="btn bi" onclick="(typeof _vtWaOpen===\'function\')?_vtWaOpen(\'tarifs\'):vShowSec(\'contact\',null)">'+_ico('message',15)+' Écrire au centre</button>'
@@ -58949,38 +58872,81 @@ function _packsCss(){
   return '';
 }
 
+/* ════════ PANNEAU D'ABONNEMENT — UN SEUL DESSIN POUR TOUTE L'APPLICATION (08/12/2026) ════════
+   « Harmonise la mise en forme, dispose et embellis bien les panneaux d'abonnement ;
+   harmonise cette mise en forme partout dans l'app » (Jacques). En-tête en dégradé,
+   prix dans un demi-cercle blanc, liseré, phrase, avantages sur lignes alternées,
+   bouton-pilule. Styles : assets/panneaux-abo.css (partagée avec apprendre/commun.js).
+   Packs, formules élèves et enseignants, autres offres, e-learning et accueil passent
+   tous par ici : une retouche du dessin se fait à UN endroit. */
+var _VPA_TEINTES = { starter:'bleu', pro:'nuit', elite:'or', famille:'corail', prof3:'turquoise', prof6:'ocean', proftout:'violet' };
+var _VPA_ROTATION = ['bleu','turquoise','corail','violet','vert','ocean','nuit'];
+function _vpaCss(){
+  try{
+    if(document.querySelector('link[href*="panneaux-abo.css"]')) return;
+    var l = document.createElement('link'); l.rel = 'stylesheet';
+    l.href = '/assets/panneaux-abo.css?v=' + (window._VRT_ASSET_VER || '1');
+    document.head.appendChild(l);
+  }catch(e){}
+}
+function _panneauAbo(o){
+  _vpaCss();
+  var cl = function(js){ return js ? ' onclick="' + _esc(js) + '"' : ''; };
+  /* Sobre (08/12/2026, « en-tête trop surchargé ») : le public seul, en petites capitales. */
+  var haut = [o.pour].filter(Boolean);
+  var devis = !(Number(o.prix) > 0);
+  var prixV = devis ? '<span class="vpa-px-v vpa-devis">Sur devis</span>'
+    : '<span class="vpa-px-v">' + (o.prixHtml || fmtN(o.prix).replace(/\s/g, ' ')) + '<small>F</small></span>';
+  var av = (o.av || []).map(function(x){ return '<li><i aria-hidden="true"></i><span>' + _esc(x) + '</span></li>'; }).join('')
+         + (o.non || []).map(function(x){ return '<li class="vpa-non"><i aria-hidden="true"></i><span>' + _esc(x) + '</span></li>'; }).join('');
+  if(o.plus) av = '<li class="vpa-plus"><i aria-hidden="true"></i><span>' + _esc(o.plus) + '</span></li>' + av;
+  return '<article class="vpa vpa-' + _esc(o.teinte || 'bleu') + (o.pop ? ' vpa-pop' : '') + (o.mini ? ' vpa-mini' : '') + '"' + (o.id ? ' id="' + _esc(o.id) + '"' : '') + '>'
+    + (o.ruban ? '<span class="vpa-ruban">' + _esc(o.ruban) + '</span>' : '')
+    + '<header class="vpa-tete">'
+    +   (haut.length ? '<div class="vpa-haut">' + haut.map(function(x){ return '<span>' + _esc(x) + '</span>'; }).join('') + '</div>' : '')
+    +   '<h3 class="vpa-nom">' + _esc(o.nom || '') + '</h3>'
+    +   (o.metr ? '<p class="vpa-metr">' + _esc(o.metr) + '</p>' : '')
+    + '</header>'
+    + '<button type="button" class="vpa-prix"' + cl(o.onclick) + ' aria-label="' + _esc((o.nom || '') + ', ' + (devis ? 'sur devis' : fmt(o.prix))) + '">'
+    +   '<span class="vpa-px-l">' + _esc(o.prixLib || (devis ? 'Tarif' : 'Prix')) + '</span>' + prixV
+    +   '<span class="vpa-px-u">' + (o.prixBarre ? '<s>' + fmtN(o.prixBarre) + ' F</s>' : '') + _esc(devis ? 'selon vos besoins' : (o.unite || '')) + '</span>'
+    + '</button>'
+    + '<div class="vpa-bande"></div>'
+    + '<div class="vpa-corps">'
+    +   (o.desc || o.descTitre ? '<p class="vpa-desc">' + (o.descTitre ? '<b>' + _esc(o.descTitre) + '</b>' : '') + _esc(o.desc || '') + '</p>' : '')
+    +   (o.promo ? '<p class="vpa-promo">' + _esc(o.promo) + '</p>' : '')
+    +   (o.alt ? '<button type="button" class="vpa-alt"' + cl(o.alt.onclick) + '>' + o.alt.html + '</button>' : '')
+    +   (o.specs && o.specs.length ? '<dl class="vpa-specs">' + o.specs.map(function(x){ return '<div><dt>' + _esc(x[0]) + '</dt><dd>' + _esc(x[1]) + '</dd></div>'; }).join('') + '</dl>' : '')
+    +   (av ? '<ul class="vpa-av">' + av + '</ul>' : '')
+    +   '<div class="vpa-pied">'
+    +     (o.cta ? '<button type="button" class="vpa-cta"' + cl(o.cta.onclick) + '>' + _esc(o.cta.label) + '</button>' : '')
+    +     (o.liens || []).map(function(x){ return '<button type="button" class="vpa-lien"' + cl(x.onclick) + '>' + (x.ico ? _ico(x.ico, 13) + ' ' : '') + _esc(x.label) + '</button>'; }).join('')
+    +   '</div>'
+    + '</div>'
+    + '</article>';
+}
+window._panneauAbo = _panneauAbo;
+
 var _PACKS_PALIER = { examen:'elite', trim:'pro', seq:'starter' };
 
 function _packsCarte(p, opts){
   opts = opts || {};
-  var px = _planPrix(p), g = _PACKS_PALIER[p.packType] || 'starter', now = !!opts.now, promo = px.prix < px.base;
+  var px = _planPrix(p), now = !!opts.now, promo = px.prix < px.base;
   var rang = p.packType === 'examen' ? 'EX' : (p.packType === 'trim' ? 'T' + p.packN : 'S' + p.packN);
   var nom = p.packType === 'examen' ? 'Pack examen' : (p.packType === 'trim' ? (p.packN === 1 ? '1ᵉʳ' : p.packN + 'ᵉ') + ' trimestre' : 'Séquence ' + p.packN);
-  var metr = p.packType === 'examen' ? 'Toute l’année' : (p.packType === 'trim' ? 'Séquences ' + (2 * p.packN - 1) + ' et ' + (2 * p.packN) : (p.packN <= 2 ? '1ᵉʳ' : (p.packN <= 4 ? '2ᵉ' : '3ᵉ')) + ' trimestre');
-  var pour = p.packType === 'examen' ? '3ᵉ · 1ʳᵉ · Tˡᵉ' : '1 classe';
-  var av = (p.avantages || []).slice(0, opts.avMax || (p.packType === 'seq' ? 3 : 5));
-  var ruban = promo ? (px.libelle || 'Promotion') : (now ? 'En cours' : (p.packType === 'examen' ? 'Classes d’examen' : ''));
-  return '<article class="vfo-carte vfo-pal vfo-g-' + g + (ruban ? ' vfo-pop' : '') + '" id="vpk-' + _esc(p.id) + '">'
-    + (ruban ? '<span class="vfo-ruban">' + _esc(ruban) + '</span>' : '')
-    + '<header class="vfo-band">'
-    +   '<div class="vfo-band-l"><span class="vfo-rang">' + _esc(rang) + '</span><div class="vfo-nom">' + _esc(nom) + '</div><div class="vfo-metr">' + _esc(metr) + '</div></div>'
-    +   '<div class="vfo-band-r">' + _esc(pour) + '</div>'
-    + '</header>'
-    + '<div class="vfo-corps">'
-    +   '<div class="vfo-2prix vpk-1">'
-    +     '<button type="button" class="vfo-px vfo-px-m" onclick="_ouvrirAbonnementAncre(\'' + _esc(p.id) + '\')" aria-label="' + _esc(p.nom) + ', ' + _esc(fmt(px.prix)) + '">'
-    +       '<span class="vfo-px-l">' + (promo ? _esc(px.libelle || 'Promotion') : 'Le pack') + '</span>'
-    +       '<span class="vfo-px-v">' + fmtN(px.prix).replace(/\s/g, ' ') + '</span>'
-    +       '<span class="vfo-px-u">' + (promo ? '<s>' + fmtN(px.base) + '</s> ' : '') + 'FCFA · jusqu’au 31 juillet'
-    +         (promo && px.fin ? ' · <em>offre jusqu’au ' + _esc(String(px.fin).split('-').reverse().join('/')) + '</em>' : '') + '</span>'
-    +     '</button>'
-    +   '</div>'
-    +   '<ul class="vfo-av">' + av.map(function(s){ return '<li>' + _ico('check', 15) + '<span>' + _esc(s) + '</span></li>'; }).join('') + '</ul>'
-    +   '<div class="vfo-actions">'
-    +     '<button type="button" class="vfo-cta" onclick="_ouvrirAbonnementAncre(\'' + _esc(p.id) + '\')">Choisir ' + _esc(nom) + ' — ' + fmtN(px.prix) + ' F</button>'
-    +   '</div>'
-    + '</div>'
-    + '</article>';
+  var metr = p.packType === 'examen' ? 'Toute l’année, en révision' : (p.packType === 'trim' ? 'Séquences ' + (2 * p.packN - 1) + ' et ' + (2 * p.packN) : (p.packN <= 2 ? '1ᵉʳ' : (p.packN <= 4 ? '2ᵉ' : '3ᵉ')) + ' trimestre');
+  /* 08/12/2026 : la teinte dit la PÉRIODE — un trimestre et ses deux séquences partagent la leur ; l'examen est en or. */
+  var tri = p.packType === 'trim' ? p.packN : Math.ceil(p.packN / 2);
+  var teinte = p.packType === 'examen' ? 'or' : ['bleu', 'turquoise', 'corail'][(tri - 1) % 3];
+  var ruban = promo ? (px.libelle || 'Promotion') : (now ? 'En cours' : (p.packType === 'examen' ? 'Examen' : ''));
+  var go = '_ouvrirAbonnementAncre(\'' + p.id + '\')';
+  return _panneauAbo({
+    id:'vpk-' + p.id, teinte:teinte, pop:!!ruban, ruban:ruban, rang:rang, nom:nom, metr:metr,
+    prix:px.prix, prixBarre:promo ? px.base : 0, prixLib:promo ? (px.libelle || 'Promotion') : 'Le pack', unite:'jusqu’au 31 juillet',
+    promo:promo && px.fin ? 'Offre valable jusqu’au ' + String(px.fin).split('-').reverse().join('/') : '',
+    av:(p.avantages || []).slice(0, opts.avMax || (p.packType === 'seq' ? 3 : 5)),
+    onclick:go, cta:{ label:'Acheter', onclick:go }
+  });
 }
 
 /* LA GRILLE DES PACKS — remplace la grille des formules élève partout où elle
@@ -59001,9 +58967,9 @@ function _packsGrille(opts){
       + 'Partagez le vôtre : <b>' + comm + ' %</b> de ce que paient vos amis vous revient, sur votre Mobile Money.</span>'
       + '<button type="button" class="vfo-ami-btn" onclick="mParrainage()">Mon code ami</button></div>';
   }
-  if(haut.length) h += '<div class="vfo-grille">' + haut.map(function(p){ return _packsCarte(p, { now:p.packType === 'trim' && p.packN === tc }); }).join('') + '</div>';
+  if(haut.length) h += '<div class="vpa-grille vpa-g4">' + haut.map(function(p){ return _packsCarte(p, { now:p.packType === 'trim' && p.packN === tc }); }).join('') + '</div>';
   if(seqs.length) h += '<p class="vpk-titre">Ou une seule séquence</p><p class="vpk-sous">La séquence ' + sc + ' est en cours. Chaque pack ouvre les leçons de sa séquence dans ta classe, avec leurs exercices, quiz et fiches de révision.</p>'
-    + '<div class="vfo-grille vpk-seqs">' + seqs.map(function(p){ return _packsCarte(p, { now:p.packN === sc }); }).join('') + '</div>';
+    + '<div class="vpa-grille vpa-g3">' + seqs.map(function(p){ return _packsCarte(p, { now:p.packN === sc }); }).join('') + '</div>';
   h += '<div class="vfo-note">' + _ico('shield', 14) + ' MTN Mobile Money ou Orange Money · accès ouvert dès la confirmation · reçu numéroté · valable jusqu’au 31 juillet, sans reconduction</div>'
     + '</div>';
   return h;
