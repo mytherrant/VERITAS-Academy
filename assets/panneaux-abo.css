@@ -11,7 +11,7 @@
 
    Une carte = carte blanche en feuille, le nom en gras dans sa teinte, le prix
    dans un onglet plein qui déborde à gauche (pli sombre dessous), les avantages
-   précédés d'une pastille de la teinte (coche blanche ; croix rouge pour ce qui manque), l'action en texte coloré.
+   précédés d'une pastille de la teinte (coche blanche ; croix rouge pour ce qui manque), l'action dans un onglet de la même couleur que le prix.
 
    Utilisé par : app.js (_panneauAbo : packs, formules élèves et enseignants,
    autres offres, e-learning, accueil) et apprendre/commun.js (offre()).
@@ -142,14 +142,16 @@
 
 /* Le pied : l'action, en gros caractères de la teinte, centrée */
 :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-pied{ margin-top:auto !important; display:flex !important; flex-direction:column !important; align-items:center !important; gap:6px !important; }
+/* L'action dans la même forme et la même couleur que l'onglet du prix (08/12/2026) */
 :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-cta{
-  display:inline-flex !important; align-items:center !important; justify-content:center !important; min-height:44px !important; max-width:100% !important;
-  margin:0 !important; padding:6px 12px !important; border:0 !important; border-radius:10px !important; cursor:pointer !important;
-  background:none !important; background-image:none !important; color:var(--ac) !important; box-shadow:none !important;
-  font:800 19px/1.2 Montserrat, Poppins, sans-serif !important; text-decoration:none !important; text-align:center !important; transition:background-color .15s ease !important;
+  display:inline-flex !important; align-items:center !important; justify-content:center !important; min-height:46px !important; min-width:60% !important; max-width:100% !important;
+  margin:0 !important; padding:11px 30px !important; border:0 !important; border-radius:6px 28px 6px 28px !important; cursor:pointer !important;
+  background:var(--ac) !important; background-image:none !important; color:#fff !important; box-shadow:0 6px 14px rgba(0,0,0,.14) !important;
+  font:800 17px/1.2 Montserrat, Poppins, sans-serif !important; letter-spacing:.01em !important; text-decoration:none !important; text-align:center !important;
+  transition:background-color .15s ease, transform .15s ease !important;
 }
-:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-cta:hover{ background:#F1F2F5 !important; }
-:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-cta:focus-visible{ outline:3px solid var(--ac) !important; outline-offset:2px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-cta:hover{ background:var(--fonce) !important; transform:translateY(-1px) !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-cta:focus-visible{ outline:3px solid var(--fonce) !important; outline-offset:3px !important; }
 :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-lien{
   display:inline-flex !important; align-items:center !important; gap:5px !important; padding:2px 0 !important; border:0 !important; background:none !important; cursor:pointer !important;
   font:600 12.5px/1.4 Poppins, sans-serif !important; color:#5B6275 !important; text-decoration:none !important;
