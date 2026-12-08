@@ -58874,9 +58874,9 @@ function _packsCss(){
 
 /* ════════ PANNEAU D'ABONNEMENT — UN SEUL DESSIN POUR TOUTE L'APPLICATION (08/12/2026) ════════
    « Harmonise la mise en forme, dispose et embellis bien les panneaux d'abonnement ;
-   harmonise cette mise en forme partout dans l'app » (Jacques). En-tête en dégradé,
-   prix dans un demi-cercle blanc, liseré, phrase, avantages sur lignes alternées,
-   bouton-pilule. Styles : assets/panneaux-abo.css (partagée avec apprendre/commun.js).
+   harmonise cette mise en forme partout dans l'app » (Jacques), puis « fais plutôt
+   ceci » : carte en feuille, nom en gras dans sa teinte, prix dans un onglet plein
+   qui déborde à gauche, avantages sur lignes alternées, action en texte coloré. Styles : assets/panneaux-abo.css (partagée avec apprendre/commun.js).
    Packs, formules élèves et enseignants, autres offres, e-learning et accueil passent
    tous par ici : une retouche du dessin se fait à UN endroit. */
 var _VPA_TEINTES = { starter:'bleu', pro:'nuit', elite:'or', famille:'corail', prof3:'turquoise', prof6:'ocean', proftout:'violet' };
@@ -58889,8 +58889,18 @@ function _vpaCss(){
     document.head.appendChild(l);
   }catch(e){}
 }
+/* Noms saisis tout en capitales (« ORIENTATION SCOLAIRE ») : remis en minuscules à l'affichage,
+   sigles conservés. Les données (DB.elearning.plans) restent telles que l'admin les a saisies. */
+var _VPA_SIGLES = /^(VÉRITAS|VERITAS|BEPC|BAC|GCE|CEP|IA|MINESEC|PDF|APC|TP|TD|CM|QCM|SMS)$/;
+function _vpaNom(n){
+  n = String(n || '');
+  if(!/[A-ZÀ-Ý]{4}/.test(n) || n !== n.toUpperCase()) return n;
+  var t = n.split(/(\s+|-|—)/).map(function(w){ return _VPA_SIGLES.test(w) ? w : w.toLowerCase(); }).join('');
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
 function _panneauAbo(o){
   _vpaCss();
+  o.nom = _vpaNom(o.nom);
   var cl = function(js){ return js ? ' onclick="' + _esc(js) + '"' : ''; };
   /* Sobre (08/12/2026, « en-tête trop surchargé ») : le public seul, en petites capitales. */
   var haut = [o.pour].filter(Boolean);

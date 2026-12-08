@@ -467,14 +467,14 @@
   }
   /* 08/12/2026 — « Harmonise les panneaux d'abonnement partout » (Jacques) : le même
      panneau que l'application (app.js, _panneauAbo ; styles /assets/panneaux-abo.css) :
-     en-tête en dégradé, prix dans un demi-cercle, avantages sur lignes alternées,
-     bouton-pilule. La teinte dit la période : trimestre et séquences d'un même
+     carte en feuille, prix dans un onglet de couleur, avantages sur lignes alternées,
+     action en texte coloré. La teinte dit la période : trimestre et séquences d'un même
      trimestre partagent la leur, l'examen est en or. */
   var TEINTE_TRI = ["bleu", "turquoise", "corail"];
   var TEINTE_G = { examen: "or", trim: TEINTE_TRI[(TRI_N - 1) % 3], seq: TEINTE_TRI[(TRI_N - 1) % 3], starter: "bleu", pro: "nuit", elite: "or", famille: "corail" };
   function cssPanneaux() {
     if (document.querySelector('link[href*="panneaux-abo.css"]')) return;
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/panneaux-abo.css?v=20261208e"; document.head.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/panneaux-abo.css?v=20261208f"; document.head.appendChild(l);
   }
   function panneau(o) {
     cssPanneaux();
