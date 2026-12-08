@@ -1,0 +1,159 @@
+/* VÉRITAS — Évaluation par lien : page de l'élève (e.php) et espace enseignant
+   (enseignant/evaluations.html). Charte VÉRITAS/LWS (03/12/2026, demande de
+   Jacques) : fond blanc, Poppins ≤ 600, titres #001136, texte #4D5163,
+   bleu #1E499B, OR RÉSERVÉ À L'ACTION PRINCIPALE, aucun aplat bleu nuit,
+   aucun trait décoratif (ni en haut ni à gauche), aucun émoji. Léger : pensé
+   pour un téléphone d'entrée de gamme. */
+:root{--ev-bleu:#1E499B;--ev-bleu-f:#0C2A6A;--ev-titre:#001136;--ev-texte:#4D5163;--ev-doux:#6E7385;--ev-or:#FFC93C;--ev-or-f:#F0B71E;
+  --ev-fond:#FFFFFF;--ev-gris:#F4F5F8;--ev-ciel:#DBE8FE;--ev-nuage:#F0F4F7;--ev-ligne:#E4E7EF;--ev-ligne2:#D3D9E6;
+  --ev-ok:#007E11;--ev-ok-f:#E5F5E8;--ev-ko:#C0392B;--ev-ko-f:#FDECEA;--ev-beige:#F5F2E9;--ev-r:10px;
+  --ev-police:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ev-fond);color:var(--ev-texte);font:400 15.5px/1.65 var(--ev-police)}
+h1,h2,h3,b,strong,dt,th{font-weight:600}
+a{color:var(--ev-bleu)}
+.ev-barre{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--ev-ligne)}
+.ev-marque{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ev-titre);font-weight:600;letter-spacing:.02em}
+.ev-barre-titre{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ev-doux);font-size:14px}
+.ev-chrono{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ev-bleu);background:var(--ev-ciel);border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.ev-chrono.ev-urgent{background:var(--ev-ko-f);color:var(--ev-ko)}
+.ev-page{max-width:820px;margin:0 auto;padding:18px 14px 80px}
+.ev-chargement{text-align:center;color:var(--ev-doux);padding:40px 0}
+.ev-carte{background:#fff;border:1px solid var(--ev-ligne);border-radius:var(--ev-r);padding:18px;margin:0 0 14px}
+.ev-carte h1{font-size:22px;line-height:1.3;margin:2px 0 6px;color:var(--ev-titre)}
+.ev-carte h2{font-size:18px;line-height:1.35;margin:0 0 10px;color:var(--ev-titre)}
+.ev-carte h3{font-size:16px;margin:16px 0 6px;color:var(--ev-titre)}
+.ev-entete{background:var(--ev-nuage);border-color:var(--ev-nuage)}
+.ev-sur{margin:0;color:var(--ev-doux);font-size:14px}
+.ev-sous{margin:0 0 8px;color:var(--ev-doux)}
+.ev-pastille{display:inline-block;background:var(--ev-ciel);color:var(--ev-bleu);border-radius:999px;padding:4px 12px;font-size:13.5px;margin:4px 0}
+.ev-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 10px}
+.ev-dl dt{color:var(--ev-titre)}.ev-dl dd{margin:0}
+.ev-consignes{background:var(--ev-gris);border-radius:8px;padding:10px 12px}
+.ev-note{color:var(--ev-doux);font-size:14px}
+.ev-alerte{border-radius:var(--ev-r);padding:11px 14px;margin:0 0 14px;font-size:14.5px}
+.ev-alerte ul{margin:6px 0 0;padding-left:20px}
+.ev-attention{background:var(--ev-beige);color:var(--ev-titre)}
+.ev-erreur{background:var(--ev-ko-f);color:#7A1A12}
+.ev-info{background:var(--ev-ciel);color:var(--ev-titre)}
+.ev-grille{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin:10px 0 14px}
+@media (max-width:520px){.ev-grille{grid-template-columns:1fr}.ev-carte p:not(.ev-pastille):not(.ev-lien-bas):not(.ev-etat),.ev-alerte{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
+label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:500;color:var(--ev-titre)}
+input,select,textarea{font:inherit;font-weight:400;border:1px solid var(--ev-ligne2);border-radius:8px;padding:10px 12px;background:#fff;width:100%;color:var(--ev-titre)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ev-bleu);outline-offset:1px;border-color:var(--ev-bleu)}
+textarea{min-height:140px;resize:vertical;line-height:1.55}
+.ev-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;min-height:46px;transition:background-color .15s}
+/* L'or = l'action principale de l'écran, et elle seule. */
+.ev-principal{background:var(--ev-or);color:var(--ev-titre);width:100%}
+.ev-principal:hover{background:var(--ev-or-f)}
+.ev-principal:disabled{opacity:.55;cursor:not-allowed}
+.ev-second{background:#fff;color:var(--ev-bleu);box-shadow:inset 0 0 0 1px var(--ev-ligne2)}
+.ev-second:hover{background:var(--ev-nuage)}
+.ev-petit{min-height:36px;padding:7px 14px;font-size:14px}
+.ev-danger{background:#fff;color:var(--ev-ko);box-shadow:inset 0 0 0 1px #F1C0BA}
+.ev-wa{background:#fff;color:#0A7A4B;box-shadow:inset 0 0 0 1px #A9DCC4}
+.ev-lien-bas{text-align:center;font-size:14px;margin:12px 0 0}
+/* Code de reprise : clair et lisible, pas d'aplat sombre. */
+.ev-code{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--ev-ciel);color:var(--ev-titre);border-color:var(--ev-ciel)}
+.ev-code span{font-size:13px;color:var(--ev-doux)}.ev-code b{font-size:30px;letter-spacing:.18em;color:var(--ev-bleu);font-variant-numeric:tabular-nums}
+.ev-code small{color:var(--ev-texte);max-width:44ch}
+.ev-sujet,.ev-zone-sujet{margin:0 0 14px;background:#fff}
+.ev-zone{background:#fff;border:1px solid var(--ev-ligne);border-radius:var(--ev-r);padding:16px;margin:0 0 14px}
+.ev-zone .ax-sujet{overflow-x:auto}
+.ev-reponse{border-top:1px solid var(--ev-ligne);margin-top:12px;padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.ev-photos{display:flex;flex-wrap:wrap;gap:6px}
+.ev-photos span{font-size:13px;border-radius:999px;padding:3px 10px}
+.ev-photo-ok{background:var(--ev-ok-f);color:var(--ev-ok)}.ev-photo-ko{background:var(--ev-ko-f);color:var(--ev-ko)}.ev-photo-encours{background:var(--ev-ciel)}
+.ev-photo-btn{flex-direction:row;font-size:15px;width:max-content}
+.ev-ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ev-etat{text-align:center;color:var(--ev-doux);font-size:14px;margin:10px 0 0}
+.ev-recue{text-align:center}.ev-recue .ev-code{border-radius:var(--ev-r);padding:14px;margin:14px 0}
+.ev-note20{color:var(--ev-bleu)}
+.ev-detail{padding-left:20px}.ev-detail li{margin:4px 0}
+.ev-lecons{columns:2;column-gap:24px;padding-left:20px}@media (max-width:520px){.ev-lecons{columns:1}}
+details.ev-carte summary{cursor:pointer;color:var(--ev-titre)}
+/* ── Espace enseignant ───────────────────────────────────────────────── */
+.ev-ens .ev-page{max-width:1100px}
+.ev-onglets{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.ev-onglets button{border:1px solid var(--ev-ligne);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;font-weight:500;color:var(--ev-titre);cursor:pointer}
+.ev-onglets button[aria-pressed="true"]{background:var(--ev-ciel);color:var(--ev-bleu);border-color:var(--ev-ciel)}
+/* Lien vers les leçons d'Apprendre (03/12/2026) : un lien, pas un onglet. */
+.ev-onglets a.ev-onglet-lien{padding:8px 4px;font-size:14px;font-weight:600;color:var(--ev-bleu);text-decoration:none}
+.ev-onglets a.ev-onglet-lien:hover{text-decoration:underline}
+.ev-liste{display:grid;gap:12px}
+.ev-ligne{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.ev-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ev-badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.ev-b-ouverte{background:var(--ev-ok-f);color:var(--ev-ok)}.ev-b-close{background:var(--ev-gris);color:var(--ev-doux)}.ev-b-a_venir{background:var(--ev-beige);color:#7A5A00}
+.ev-chiffres{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 16px;padding:12px 16px;border:1px solid var(--ev-ligne);border-radius:var(--ev-r)}
+.ev-chiffres div{display:flex;align-items:baseline;gap:6px}
+.ev-chiffres b{font-size:20px;color:var(--ev-titre)}.ev-chiffres span{font-size:13px;color:var(--ev-doux)}
+table.ev-table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.ev-table th,.ev-table td{border-bottom:1px solid var(--ev-ligne);padding:9px 8px;text-align:left;vertical-align:top}
+.ev-table th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ev-doux)}
+.ev-table td b{color:var(--ev-titre)}
+.ev-table-wrap{overflow-x:auto;border:1px solid var(--ev-ligne);border-radius:var(--ev-r);margin:0 0 14px}
+.ev-choix{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.ev-choix button{text-align:left;border:1px solid var(--ev-ligne);background:#fff;border-radius:var(--ev-r);padding:11px 13px;font:inherit;color:var(--ev-titre);cursor:pointer}
+.ev-choix button b{font-weight:500}
+.ev-choix button[aria-pressed="true"]{border-color:var(--ev-bleu);background:var(--ev-ciel)}
+.ev-choix small{display:block;color:var(--ev-doux);font-size:13px}
+.ev-correction{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:820px){.ev-correction{grid-template-columns:1fr}}
+.ev-corr-bloc{background:var(--ev-ok-f);border-radius:8px;padding:10px 12px;font-size:15px;overflow-x:auto}
+.ev-rep-bloc{background:var(--ev-gris);border-radius:8px;padding:10px 12px;white-space:pre-wrap;min-height:60px;color:var(--ev-titre)}
+.ev-photos-ens img{max-width:100%;border-radius:8px;border:1px solid var(--ev-ligne);margin:4px 0;cursor:zoom-in}
+.ev-pts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+/* Lot 2 : proposition d'Ambassa (jamais la note tant que l'enseignant ne l'a pas reprise) */
+.ev-ia{margin-top:8px;background:var(--ev-beige);border-radius:8px;padding:10px 12px;color:var(--ev-titre)}
+.ev-ia:empty{display:none}
+.ev-ia .ev-ligne{gap:8px;flex-wrap:wrap}
+.ev-ia .ev-rep-bloc{background:#fff;min-height:0;margin-top:4px}
+.ev-pts input{width:90px}
+.ev-qr{display:flex;justify-content:center;padding:10px;background:#fff}
+.ev-qr canvas,.ev-qr img,.ev-qr svg{width:220px;height:220px;image-rendering:pixelated}
+.ev-barre-bas{position:sticky;bottom:0;box-shadow:0 -6px 18px rgba(0,17,54,.07)}
+/* ── Style Apprendre (08/12/2026, demande de Jacques) : icônes 3D, une couleur
+   par matière (--k, --cp), en-têtes à surtitre coloré et barre dégradée,
+   cartes sans cadre dur, or en relief pour la seule action principale. ── */
+:root{--ev-ombre:0 1px 2px rgba(16,32,80,.06),0 8px 24px -6px rgba(16,32,80,.14)}
+.ev-i3d{display:inline-block;flex:none;object-fit:contain;vertical-align:middle;-webkit-user-drag:none;user-select:none}
+.ev-carte,.ev-zone{border-color:#EDF0F6;border-radius:14px;box-shadow:var(--ev-ombre)}
+.ev-entete{background:#fff;border-color:#EDF0F6}
+.ev-vt{--k:#1E499B;--cp:#EDF2FB;display:flex;align-items:center;gap:14px;margin:0 0 12px}
+.ev-vt .ev-i3d{width:46px;height:46px}
+.ev-vt-x{min-width:0}
+.ev-vt small{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--k);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.4}
+.ev-vt small .ev-badge{letter-spacing:0;text-transform:none}
+.ev-vt h1,.ev-vt h2,.ev-vt h3{margin:2px 0 0;color:var(--ev-titre);line-height:1.3}
+.ev-vt h1{font-size:24px}.ev-vt h2{font-size:21px}.ev-vt h3{font-size:18px}
+.ev-vt h1::after,.ev-vt h2::after,.ev-vt h3::after{content:"";display:block;width:64px;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,#B2316E,#FFC93C)}
+.ev-ligne .ev-vt{margin:0}
+@media (max-width:520px){.ev-vt h1{font-size:21px}.ev-vt h2{font-size:19px}.ev-vt .ev-i3d{width:40px;height:40px}}
+/* Or en relief : l'action principale, et elle seule */
+.ev-principal{background:linear-gradient(180deg,#FFE07A,#FFC93C 55%,#F2A900);color:#3A2A00;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(160,100,0,.25),0 4px 12px -4px rgba(242,169,0,.55)}
+.ev-principal:hover{background:linear-gradient(180deg,#FFE78F,#FFCD4D 55%,#F5B10F)}
+/* Onglets : illustration + teinte de la rubrique */
+.ev-onglets button{--k:#1E499B;--cp:#EDF2FB;display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 8px;border-color:#EDF0F6;transition:background .15s,border-color .15s}
+.ev-onglets button .ev-i3d{width:26px;height:26px}
+.ev-onglets button:hover{background:linear-gradient(90deg,#fff,var(--cp))}
+.ev-onglets button[aria-pressed="true"]{background:var(--cp);border-color:var(--cp);color:var(--k)}
+/* Chiffres du suivi : pastilles colorées */
+.ev-chiffres{border:0;padding:0;gap:10px}
+.ev-chiffres div{--k:#1E499B;--cp:#EDF2FB;align-items:center;gap:8px;background:linear-gradient(160deg,#fff,var(--cp));border-radius:12px;padding:8px 14px 8px 8px;box-shadow:var(--ev-ombre)}
+.ev-chiffres div .ev-i3d{width:30px;height:30px}
+.ev-chiffres b{color:var(--k)}
+/* Badges d'état */
+.ev-b-ouverte{background:#E3F6E8;color:#007E11}.ev-b-a_venir{background:linear-gradient(180deg,#FFE7CF,#FFD7B0);color:#7A3300}.ev-b-close{background:#EEF3FF;color:#4D5163}
+/* Liste des évaluations : teinte de la matière */
+.ev-eval{--k:#1E499B;--cp:#EDF2FB;transition:background .15s}
+.ev-eval:hover{background:linear-gradient(90deg,#fff 40%,var(--cp))}
+.ev-eval-t{display:flex;gap:12px;align-items:flex-start}
+.ev-eval-t .ev-i3d{width:44px;height:44px;margin-top:2px}
+.ev-compte{margin:10px 0 0;color:var(--k);font-size:14px;font-weight:500}
+/* Tableau des copies : lignes sans cadre, survol teinté */
+.ev-table-wrap{border-color:#EDF0F6;border-radius:14px;box-shadow:var(--ev-ombre)}
+.ev-table th,.ev-table td{border-bottom-color:#EDF0F6}
+.ev-table tbody tr:hover{background:linear-gradient(90deg,#fff,#EDF2FB)}
+.ev-ambassa .ev-i3d{width:40px;height:40px}
+.ev-recue>.ev-i3d{width:72px;height:72px;display:block;margin:0 auto 4px}

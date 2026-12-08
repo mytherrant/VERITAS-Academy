@@ -173,15 +173,8 @@
     if (rond && cs.display !== 'none') anneau(el, cs);
   }
 
-  function passe(racines) {
-    aEcrire = [];
-    (racines || [document.body]).forEach(function (r) {
-      if (!r || !r.isConnected || r.nodeType !== 1) return;
-      examiner(r);
-      var els = r.getElementsByTagName('*');
-      for (var i = 0; i < els.length; i++) examiner(els[i]);
-    });
-    // Une seule écriture groupée : aucune lecture entre deux écritures.
+  function ecrire() {
+    // Une seule écriture groupée par tranche : aucune lecture entre deux écritures.
     for (var k = 0; k < aEcrire.length; k++) {
       var w = aEcrire[k];
       if (w[1].indexOf('data-') === 0) w[0].setAttribute(w[1], w[2]);
@@ -190,14 +183,59 @@
     aEcrire = [];
   }
 
+  /* 03/12/2026 (fluidité) : la passe se fait par TRANCHES de 12 ms. D'un seul
+     tenant, une passe complète de l'application figeait l'écran ~900 ms
+     (mesuré) : un clic pendant ce temps restait sans réponse. */
+  function passe(racines) {
+    var els = [];
+    (racines || [document.body]).forEach(function (r) {
+      if (!r || !r.isConnected || r.nodeType !== 1) return;
+      els.push(r);
+      var t = r.getElementsByTagName('*');
+      for (var i = 0; i < t.length; i++) els.push(t[i]);
+    });
+    tranche(els, 0);
+  }
+  function tranche(els, i) {
+    aEcrire = [];
+    var t0 = Date.now();
+    for (; i < els.length; i++) {
+      if (els[i].isConnected) examiner(els[i]);
+      if ((i & 7) === 7 && Date.now() - t0 > 12) { i++; break; }
+    }
+    ecrire();
+    if (i < els.length) setTimeout(function () {
+      try { tranche(els, i); } catch (e) { window.__vrtHarmonieErreur = String(e && e.message || e); }
+    }, 0);
+  }
+
   /* Seconde passe, complète, 800 ms après la DERNIÈRE modification : des
      médaillons reçoivent leur forme d'un autre script (veritas-medaillons.js,
      les .vm-med de l'application) ou d'une animation d'entrée, APRÈS leur
      insertion — mesurés trop tôt, ils restaient pleins. */
-  var tRattrapage = 0;
+  /* 03/12/2026 « que le site soit très fluide » (Jacques) : dans
+     l'application, des minuteries modifient la page en continu ; chaque
+     accalmie de 800 ms relançait cette passe COMPLÈTE (un calcul de style par
+     élément, ~1,1 s mesurée au navigateur), cinq fois pendant l'ouverture.
+     Désormais : au plus une passe complète toutes les 6 s, quand le
+     navigateur est libre. Les nœuds ajoutés restent traités aussitôt. */
+  var tRattrapage = 0, dernierComplet = 0, ECART = 6000, tDebut = Date.now(), tClic = 0;
   function rattraper() {
+    /* Page posée : une carte « preuve sociale » ou la barre latérale qui se
+       redessine toutes les quelques secondes relançaient une passe complète
+       sans fin (page des packs : 23 images longues en 8 s, mesuré en prod).
+       La passe complète ne sert qu'à l'ouverture et après un clic. */
+    var t = Date.now();
+    if (t - tDebut > 20000 && t - tClic > 5000) return;
     clearTimeout(tRattrapage);
-    tRattrapage = setTimeout(function () { try { passe(null); } catch (e) { window.__vrtHarmonieErreur = String(e && e.message || e); } }, 800);
+    var attente = Math.max(800, dernierComplet + ECART - Date.now());
+    tRattrapage = setTimeout(function () {
+      var go = function () {
+        dernierComplet = Date.now();
+        try { passe(null); } catch (e) { window.__vrtHarmonieErreur = String(e && e.message || e); }
+      };
+      if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2000 }); else go();
+    }, attente);
   }
 
   var enAttente = false, cibles = [];
@@ -225,7 +263,7 @@
       /* Ce qui apparaît sans rien ajouter au document (onglet, accordéon,
          révélation au défilement) : une passe après chaque clic, et sur
          l'élément qui finit une animation ou une transition. */
-      document.addEventListener('click', function () { setTimeout(function () { planifier(); }, 350); }, true);
+      document.addEventListener('click', function () { tClic = Date.now(); setTimeout(function () { planifier(); }, 350); }, true);
       document.addEventListener('animationend', function (e) { planifier(e.target); }, true);
       document.addEventListener('transitionend', function (e) { if (e.propertyName === 'opacity' || e.propertyName === 'transform') planifier(e.target); }, true);
       // Bascule clair/sombre : le fond des anneaux suit.

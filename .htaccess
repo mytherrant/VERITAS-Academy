@@ -60,6 +60,10 @@ RewriteRule ^(.+)$ https://%{HTTP_HOST}/$1/ [R=301,L]
 RewriteRule ^oeuvres/2nde-nkoumwam\.html$ https://%{HTTP_HOST}/oeuvres/5e-nkum-wam.html [R=301,L]
 RewriteRule ^evaluations/epreuve_2nde_lion_perle_2026\.html$ https://%{HTTP_HOST}/evaluations/epreuve_1ere_lion_perle_2026.html [R=301,L]
 RewriteRule ^evaluations/epreuve_1ere_enfant_noir_2026\.html$ https://%{HTTP_HOST}/evaluations/ [R=301,L]
+# Évaluation par lien (03/12/2026) : /e/<jeton> = page de l'élève (e.php,
+# balises og: pour l'aperçu WhatsApp) ; /e/?c=CODE = rejoindre une classe.
+RewriteRule ^e/([A-Za-z0-9_-]{16})/?$ e.php?j=$1 [L,QSA]
+RewriteRule ^e/?$ e.php [L,QSA]
 
 # ─────────────────────────────────────────────────────────
 # 1bis. Transmettre l'en-tête Authorization à PHP (CORRECTIF SYNCHRO)

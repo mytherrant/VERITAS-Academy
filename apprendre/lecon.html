@@ -8,12 +8,13 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="../VERITAS_favicon_512.png">
 <link rel="preload" href="/assets/polices/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="apprendre.css?v=s20261202a">
+<link rel="stylesheet" href="apprendre.css?v=s20261202c">
+<link rel="stylesheet" href="/assets/panneaux-abo.css?v=20261208i">
 <link rel="stylesheet" href="jeu.css?v=20261112v">
 <link rel="stylesheet" href="planches.css?v=20261116b">
 <link rel="stylesheet" href="lecon-modele.css?v=20261118u">
 <link rel="stylesheet" href="modele.css?v=20261120a">
-<link rel="stylesheet" href="lecon-epure.css?v=20261124a">
+<link rel="stylesheet" href="lecon-epure.css?v=e20261202a">
 <link rel="stylesheet" href="lecon-corpus.css?v=20261120g">
 <style>
 /* ── Vue Enseignant, français : évaluer la leçon dans l'Atelier (10/11/2026) ── */
@@ -81,13 +82,13 @@
 <script src="lecons.js?v=20261203b"></script>
 <script src="ressources.js?v=20261202pk2"></script>
 <script src="atelier.js?v=20261110a"></script>
-<script src="charge.js?v=2da33e3c"></script>
-<script src="commun.js?v=z20261202m"></script>
+<script src="charge.js?v=348edf66"></script>
+<script src="commun.js?v=z20261208o"></script>
 <script src="jeu.js?v=20261201e"></script>
 <script src="labo.js?v=20261118ch"></script>
 <script src="planche3d.js?v=20261116e"></script>
-<script src="verrou.js?v=20261202pk2"></script>
-<script src="tuteur.js?v=s20261201a"></script>
+<script src="verrou.js?v=m20261208b"></script>
+<script src="tuteur.js?v=s20261208pm"></script>
 <script>
 (function(){
   "use strict";
@@ -300,7 +301,7 @@
     droitsVue({action:"droits",id:"vue-prof",token:t}).then(function(j){
       b.disabled=false;
       if(j&&j.ok&&estProf(j)){ try{sessionStorage.setItem("vrt_vue_prof","1")}catch(e){} basculer("prof"); return; }
-      murVue(j&&j.ok?"Votre compte n'a pas de formule enseignant active. La vue Enseignant s'ouvre avec Prof 3 classes, 6 classes ou toutes classes."
+      murVue(j&&j.ok?"Votre compte n'a pas de formule enseignant active. La vue Enseignant s'ouvre avec Prof 1 matière, 2 matières ou toutes matières."
         :"La vue Enseignant est réservée aux formules enseignant. Connectez-vous avec votre compte Prof.");
     }).catch(function(){ b.disabled=false; murVue("Le serveur ne répond pas : la vue Enseignant demande une connexion pour vérifier votre formule."); });
   })});

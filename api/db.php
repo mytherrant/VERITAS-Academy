@@ -179,6 +179,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' || $_SERVER['REQUEST_METHOD'] === 'PUT
     // Seuil ultra-conservateur (un payload < 2 Ko remplaçant une base > 50 Ko est
     // forcément un bug : la base par défaut seule pèse déjà bien plus). Aucun
     // risque de faux positif sur une vraie sauvegarde.
+    /* ── 🔒 VERROU SUR LA BASE, de la relecture au remplacement ─────────────
+       Les règles ci-dessous relisent la base pour garder ce que le serveur y a
+       écrit (comptes, forum, quotas), puis la remplacent par rename(). Sans
+       verrou, un octroi de paiement, un crédit du Code ami ou un message écrit
+       ENTRE la relecture et le rename était effacé ; et qui attendait le verrou
+       sur l'ancien fichier écrivait dans un fichier détaché (perdu). Les autres
+       écrivains (_auth_lib, compte, plateforme, student_data, evaluer) suivent
+       le remplacement par vrt_db_suivre(). Verrou borné : 10 s au plus. */
+    /* Windows (poste de travail) : flock y est OBLIGATOIRE, la relecture de la
+       base par file_get_contents() échouerait ; et un fichier ouvert ne peut y
+       être remplacé. Pas de verrou ici. Linux (production) le tient. */
+    /* Pas de base encore (première installation) : rien à protéger, et
+       fopen('c+') créerait un fichier vide. */
+    $dbVerrou = (PHP_OS_FAMILY === 'Windows' || !is_file($DB_FILE)) ? false : null;
+    for ($i = 0; $i < 8 && $dbVerrou === null; $i++) {
+        $h = @fopen($DB_FILE, 'c+');
+        if (!$h) break;
+        $tenu = false;
+        for ($j = 0; $j < 100 && !$tenu; $j++) { $tenu = flock($h, LOCK_EX | LOCK_NB); if (!$tenu) usleep(100000); }
+        if (!$tenu) { fclose($h); break; }
+        clearstatcache(true, $DB_FILE);
+        $sa = @fstat($h); $sb = @stat($DB_FILE);
+        if ($sa && $sb && $sa['ino'] === $sb['ino'] && $sa['dev'] === $sb['dev']) { $dbVerrou = $h; break; }
+        flock($h, LOCK_UN); fclose($h);   // remplacée pendant l'attente : on rouvre
+    }
+    if ($dbVerrou === null) {
+        http_response_code(503); echo json_encode(['ok' => false, 'error' => 'Base occupée — réessayez']); exit;
+    }
+    /* La base du serveur, lue et décodée UNE fois pour les trois règles de
+       conservation : le verrou ne doit couvrir que le strict nécessaire (les
+       écritures de l'Atelier attendent derrière lui). */
+    $srvCourant = is_file($DB_FILE) ? json_decode((string) @file_get_contents($DB_FILE), true) : null;
+
     $existsLen = is_file($DB_FILE) ? (int) filesize($DB_FILE) : 0;
     if ($existsLen > 50000 && strlen($raw) < 2000) {
         @file_put_contents(__DIR__ . '/data/_security_log.txt',
@@ -210,7 +243,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' || $_SERVER['REQUEST_METHOD'] === 'PUT
        plus grave que garder un compte supprimé une synchro de trop). */
     $preserves = [];
     if (is_file($DB_FILE) && isset($data['visitorAccounts']) && is_array($data['visitorAccounts'])) {
-        $srvDb = json_decode((string) @file_get_contents($DB_FILE), true);
+        $srvDb = $srvCourant;
         if (is_array($srvDb) && !empty($srvDb['visitorAccounts']) && is_array($srvDb['visitorAccounts'])) {
             $connus = [];
             foreach ($data['visitorAccounts'] as $a) {
@@ -251,7 +284,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' || $_SERVER['REQUEST_METHOD'] === 'PUT
        contient pas, sauf ce que l'administrateur a explicitement supprimé
        (identifiants listés dans `forumDeleted`, écrit par le client admin). */
     if (is_file($DB_FILE) && isset($data['forumPosts']) && is_array($data['forumPosts'])) {
-        $srvDb2 = json_decode((string) @file_get_contents($DB_FILE), true);
+        $srvDb2 = $srvCourant;
         $srvPosts = (is_array($srvDb2) && isset($srvDb2['forumPosts']) && is_array($srvDb2['forumPosts'])) ? $srvDb2['forumPosts'] : [];
         if ($srvPosts) {
             $supprimes = array_flip(array_map('strval', array_merge(
@@ -309,7 +342,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' || $_SERVER['REQUEST_METHOD'] === 'PUT
        Un compteur ne recule pas : pour chaque clé, on garde le mois le plus
        récent et, à mois égal, la plus grande valeur. */
     if (is_file($DB_FILE)) {
-        $srvDb3 = json_decode((string) @file_get_contents($DB_FILE), true);
+        $srvDb3 = $srvCourant;
         $srvQ = (is_array($srvDb3) && isset($srvDb3['plateforme']['quotas']) && is_array($srvDb3['plateforme']['quotas']))
             ? $srvDb3['plateforme']['quotas'] : [];
         if ($srvQ) {
@@ -342,21 +375,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' || $_SERVER['REQUEST_METHOD'] === 'PUT
     // client est inopérant). Cette copie convertit une perte SILENCIEUSE en perte
     // RÉCUPÉRABLE : si un appareil clobber les données d'un autre, la version
     // précédente reste dans data/_backups/ (protégé par data/.htaccess).
+    // Lien physique d'abord (instantané : le rename qui suit laisse l'ancien
+    // contenu à la sauvegarde seule), copie sinon. Le tri de la rétention se
+    // fait APRÈS le relâchement du verrou.
+    $bkDir = $DATA_DIR . '/_backups';
     if (is_file($DB_FILE)) {
-        $bkDir = $DATA_DIR . '/_backups';
         if (!is_dir($bkDir)) @mkdir($bkDir, 0750, true);
-        @copy($DB_FILE, $bkDir . '/veritas_db.' . date('Ymd_His') . '.'
-            . bin2hex(random_bytes(3)) . '.json');
-        $bks = glob($bkDir . '/veritas_db.*.json');
-        if ($bks && count($bks) > 30) {
-            sort($bks);
-            foreach (array_slice($bks, 0, count($bks) - 30) as $old) { @unlink($old); }
-        }
+        $bk = $bkDir . '/veritas_db.' . date('Ymd_His') . '.' . bin2hex(random_bytes(3)) . '.json';
+        if (!@link($DB_FILE, $bk)) @copy($DB_FILE, $bk);
     }
 
     $tmp = $DB_FILE . '.tmp';
     if (file_put_contents($tmp, $raw, LOCK_EX) === false) { http_response_code(500); echo json_encode(['ok'=>false,'error'=>'Écriture impossible']); exit; }
     if (!rename($tmp, $DB_FILE)) { @unlink($tmp); http_response_code(500); echo json_encode(['ok'=>false,'error'=>'Rename échoué']); exit; }
+    if ($dbVerrou) { flock($dbVerrou, LOCK_UN); fclose($dbVerrou); }   // les écrivains en attente rouvrent la nouvelle base
+    $bks = glob($bkDir . '/veritas_db.*.json');
+    if ($bks && count($bks) > 30) {
+        sort($bks);
+        foreach (array_slice($bks, 0, count($bks) - 30) as $old) { @unlink($old); }
+    }
     // ── v1.2.3 Mettre à jour le sidecar de métadonnées (rev monotone + lastModified) ──
     $rev = 0;
     if (is_file($META_FILE)) {

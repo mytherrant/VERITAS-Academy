@@ -110,6 +110,35 @@ if (!defined('VRT_AUTH_LIB')) {
         if (defined('VRT_DB_FICHIER') && (string) VRT_DB_FICHIER !== '') return (string) VRT_DB_FICHIER;
         return dirname(__DIR__) . '/data/veritas_db.json';
     }
+
+    /**
+     * La base est-elle encore CE fichier ? db.php la remplace par rename() :
+     * qui attendait le verrou sur l'ancien fichier l'obtient sur un fichier
+     * détaché, et tout ce qu'il y écrit se perd sans un mot (octroi payé,
+     * crédit du Code ami, inscription, message du forum). Après chaque flock
+     * sur la base, on vérifie ; si elle a été remplacée, on rouvre et on
+     * reverrouille. Renvoie le handle verrouillé (peut-être un autre), ou
+     * false (handle fermé, verrou non obtenu). $nb : verrou borné à 6 s.
+     */
+    function vrt_db_suivre($fp, string $f, bool $nb = false) {
+        /* Windows (poste de travail) : identifiants de fichier peu fiables, et
+           db.php n'y verrouille pas ; rien à suivre. */
+        if (PHP_OS_FAMILY === 'Windows') return $fp;
+        for ($i = 0; $i < 8; $i++) {
+            clearstatcache(true, $f);
+            $a = @fstat($fp); $b = @stat($f);
+            if ($a && $b && $a['ino'] === $b['ino'] && $a['dev'] === $b['dev']) return $fp;
+            @flock($fp, LOCK_UN); @fclose($fp);
+            $fp = @fopen($f, 'c+');
+            if (!$fp) return false;
+            $ok = false;
+            if ($nb) { for ($j = 0; $j < 60 && !$ok; $j++) { $ok = flock($fp, LOCK_EX | LOCK_NB); if (!$ok) usleep(100000); } }
+            else $ok = flock($fp, LOCK_EX);
+            if (!$ok) { fclose($fp); return false; }
+        }
+        @flock($fp, LOCK_UN); @fclose($fp);
+        return false;
+    }
     function vrt_load_db(): ?array {
         $f = vrt_db_file();
         if (!is_file($f)) return null;
@@ -226,6 +255,7 @@ if (!defined('VRT_AUTH_LIB')) {
         $fp = @fopen($f, 'c+');
         if (!$fp) return false;
         if (!@flock($fp, LOCK_EX)) { @fclose($fp); return false; }
+        if (($fp = vrt_db_suivre($fp, $f)) === false) return false;
 
         try {
             $db = json_decode((string) stream_get_contents($fp), true);
@@ -718,17 +748,26 @@ if (!defined('VRT_AUTH_LIB')) {
                           'avantages' => ['Tout Pro', '2 classes : la sienne + celle d’avant pour revoir les bases', '100 questions par jour au tuteur IA', '40 fiches PDF par semaine', 'Classes virtuelles en direct avec un enseignant', 'Entretien d’orientation sur rendez-vous']],
             'famille' => ['nom' => 'FAMILLE', 'public' => 'parent', 'mois' => 6000, 'an' => 50000, 'cible' => 'Jusqu’à 4 enfants', 'tags' => $complet, 'enfantsMax' => 4,
                           'avantages' => ['Jusqu’à 4 enfants sur un seul paiement', 'Chaque enfant au niveau Élite, dans sa classe', 'Classes virtuelles en direct et bulletins blancs', '40 fiches PDF par semaine et par enfant', 'Suivi parent : notes, absences, progression']],
-            /* FORMULES ENSEIGNANT MULTI-CLASSES (12/11/2026). Le contenu de
-               plusieurs classes pour préparer, projeter et distribuer. Les
-               classes se fixent à la première ouverture d'une leçon (voir
-               vrt_classes_compte) : 3, 6 ou toutes. Distinctes des plans de
-               l'Atelier de français (ens_mois, ens, etab, pro). */
-            'prof3'   => ['nom' => 'PROF 3 CLASSES', 'public' => 'enseignant', 'mois' => 2500, 'an' => 21000, 'cible' => 'Enseignant · 3 classes', 'tags' => $complet,
+            /* FORMULES ENSEIGNANT PAR MATIÈRE (08/12/2026, décision de Jacques :
+               « le prof d'allemand n'a aucun intérêt pour les leçons de maths »).
+               Une formule ouvre une ou deux MATIÈRES dans TOUTES les classes,
+               de la 6ᵉ à la Tˡᵉ. La matière se fixe à la première leçon ou
+               épreuve ouverte (vrt_matieres_compte, vrt_lecon_couverte).
+               Regroupements : histoire-géographie + ECM, physique + chimie
+               (PCT), français entier ; « Sciences » s'ouvre à PCT comme à SVT.
+               Prof 3 / Prof 6 CLASSES (12/11/2026) quittent la vente
+               (enVente false) et restent valables pour leurs abonnés jusqu'à
+               échéance. Distinctes des plans de l'Atelier de français. */
+            'profmat1'=> ['nom' => 'PROF 1 MATIÈRE', 'public' => 'enseignant', 'mois' => 2000, 'an' => 15000, 'cible' => 'Enseignant · une matière', 'tags' => $complet, 'populaire' => true,
+                          'avantages' => ['Toutes les leçons de votre matière, de la 6ᵉ à la Tˡᵉ', 'Épreuves, annales et examens blancs de la matière à projeter', 'Évaluations par lien : 10 par mois', '40 fiches PDF par semaine', '40 questions par jour au tuteur IA']],
+            'profmat2'=> ['nom' => 'PROF 2 MATIÈRES', 'public' => 'enseignant', 'mois' => 2500, 'an' => 20000, 'cible' => 'Enseignant bivalent', 'tags' => $complet,
+                          'avantages' => ['Toutes les leçons de 2 matières (maths et PCT, PCT et SVT…), de la 6ᵉ à la Tˡᵉ', 'Épreuves, annales et examens blancs des deux matières', 'Évaluations par lien : 25 par mois', '60 fiches PDF par semaine', '80 questions par jour au tuteur IA']],
+            'proftout'=> ['nom' => 'PROF TOUTES MATIÈRES', 'public' => 'enseignant', 'mois' => 6000, 'an' => 50000, 'cible' => 'Direction, animateur pédagogique', 'tags' => $complet,
+                          'avantages' => ['Toutes les matières et toutes les classes, de la 6ᵉ à la Tˡᵉ', 'Évaluations par lien sans limite', '120 fiches PDF par semaine', '150 questions par jour au tuteur IA', 'Tous les labos virtuels premium']],
+            'prof3'   => ['nom' => 'PROF 3 CLASSES', 'public' => 'enseignant', 'mois' => 2500, 'an' => 21000, 'cible' => 'Enseignant · 3 classes', 'tags' => $complet, 'enVente' => false,
                           'avantages' => ['Toutes les leçons de 3 classes au choix', '40 fiches PDF par semaine', '40 questions par jour au tuteur IA', 'Tous les labos virtuels premium', 'Épreuves, annales et examens blancs à projeter']],
-            'prof6'   => ['nom' => 'PROF 6 CLASSES', 'public' => 'enseignant', 'mois' => 4000, 'an' => 33500, 'cible' => 'Enseignant · 6 classes', 'tags' => $complet, 'populaire' => true,
+            'prof6'   => ['nom' => 'PROF 6 CLASSES', 'public' => 'enseignant', 'mois' => 4000, 'an' => 33500, 'cible' => 'Enseignant · 6 classes', 'tags' => $complet, 'enVente' => false,
                           'avantages' => ['Toutes les leçons de 6 classes au choix', '60 fiches PDF par semaine', '80 questions par jour au tuteur IA', 'Tous les labos virtuels premium', 'Épreuves, annales et examens blancs à projeter']],
-            'proftout'=> ['nom' => 'PROF TOUTES CLASSES', 'public' => 'enseignant', 'mois' => 6000, 'an' => 50000, 'cible' => 'Enseignant · de la 6ᵉ à la Tˡᵉ', 'tags' => $complet,
-                          'avantages' => ['Toutes les classes, de la 6ᵉ à la Tˡᵉ', '120 fiches PDF par semaine', '150 questions par jour au tuteur IA', 'Tous les labos virtuels premium', 'Épreuves, annales et examens blancs à projeter']],
         ];
         $out = [];
         foreach ($f as $g => $d) {
@@ -752,6 +791,7 @@ if (!defined('VRT_AUTH_LIB')) {
                     'formule'   => true,
                     'grille'    => VRT_GRILLE_FORMULES,
                 ];
+                if (isset($d['enVente'])) $out[$id]['enVente'] = (bool) $d['enVente'];
             }
         }
         return $out;
@@ -979,12 +1019,23 @@ if (!defined('VRT_AUTH_LIB')) {
             'prof3'      => ['classes' => 3,  'iaJour' => 40,  'fichesJour' => 10, 'fichesSemaine' => 40,  'labos' => true,  'labosEssai' => 0, 'bulletins' => false, 'direct' => false, 'orientation' => false],
             'prof6'      => ['classes' => 6,  'iaJour' => 80,  'fichesJour' => 15, 'fichesSemaine' => 60,  'labos' => true,  'labosEssai' => 0, 'bulletins' => false, 'direct' => false, 'orientation' => false],
             'proftout'   => ['classes' => -1, 'iaJour' => 150, 'fichesJour' => 25, 'fichesSemaine' => 120, 'labos' => true,  'labosEssai' => 0, 'bulletins' => false, 'direct' => false, 'orientation' => false],
+            // Par matière (08/12/2026) : aucune classe entière, une ou deux matières dans toutes les classes.
+            'profmat1'   => ['classes' => 0,  'iaJour' => 40,  'fichesJour' => 10, 'fichesSemaine' => 40,  'labos' => true,  'labosEssai' => 0, 'bulletins' => false, 'direct' => false, 'orientation' => false],
+            'profmat2'   => ['classes' => 0,  'iaJour' => 80,  'fichesJour' => 15, 'fichesSemaine' => 60,  'labos' => true,  'labosEssai' => 0, 'bulletins' => false, 'direct' => false, 'orientation' => false],
         ];
+        /* matieres (08/12/2026) : matières ouvertes DANS TOUTES LES CLASSES. Une
+           formule ouvre soit des classes (toutes matières), soit des matières
+           (toutes classes) : les deux droits se comptent à part et ne se
+           croisent jamais (Starter + Prof 1 matière n'ouvre pas tout). */
+        $mat = ['profmat1' => 1, 'profmat2' => 2];
+        foreach ($d as $g => $v) {
+            $d[$g] = array_slice($v, 0, 1, true) + ['matieres' => $mat[$g] ?? 0] + array_slice($v, 1, null, true);
+        }
         /* fichesMois (19/11/2026) : documents DISTINCTS sur 30 jours glissants. Les seuls plafonds
            jour/semaine laissaient, en un mois payé, ~4 semaines pleines de PDF (80 en Pro, 480 en
            Prof toutes classes) : de quoi archiver le catalogue et ne plus se réabonner. Le plafond
            mensuel vaut deux semaines : lire et réviser, oui ; aspirer, non. */
-        $mois = ['decouverte' => 0, 'starter' => 20, 'pro' => 40, 'elite' => 80, 'famille' => 80, 'prof3' => 80, 'prof6' => 120, 'proftout' => 200];
+        $mois = ['decouverte' => 0, 'starter' => 20, 'pro' => 40, 'elite' => 80, 'famille' => 80, 'prof3' => 80, 'prof6' => 120, 'proftout' => 200, 'profmat1' => 80, 'profmat2' => 120];
         foreach ($d as $g => $v) {
             $pos = array_search('fichesSemaine', array_keys($v), true) + 1;
             $d[$g] = array_slice($v, 0, $pos, true) + ['fichesMois' => $mois[$g]] + array_slice($v, $pos, null, true);
@@ -1004,7 +1055,7 @@ if (!defined('VRT_AUTH_LIB')) {
 
     /** Groupe de droits d'un identifiant de plan (abo_pro_m → pro). Anciens plans payants → pro. */
     function vrt_groupe_droits(string $planId): ?string {
-        if (preg_match('/^abo_(starter|pro|elite|famille|prof3|prof6|proftout)_[ma]$/', $planId, $m)) return $m[1];
+        if (preg_match('/^abo_(starter|pro|elite|famille|prof3|prof6|proftout|profmat1|profmat2)_[ma]$/', $planId, $m)) return $m[1];
         /* Packs par période (01/12/2026) : séquence et trimestre = droits Starter,
            pack examen = droits Pro (labos, bulletins blancs). La PÉRIODE ouverte
            est à part : vrt_sequences_compte(). */
@@ -1032,7 +1083,7 @@ if (!defined('VRT_AUTH_LIB')) {
      */
     function vrt_palier_ia(array $acc, array $db): array {
         $d = vrt_droits_compte($acc, $db);
-        $rang = ['free' => 0, 'starter' => 1, 'pro' => 2, 'prof3' => 3, 'prof6' => 4, 'elite' => 5, 'famille' => 5, 'proftout' => 6];
+        $rang = ['free' => 0, 'starter' => 1, 'pro' => 2, 'prof3' => 3, 'profmat1' => 3, 'prof6' => 4, 'profmat2' => 4, 'elite' => 5, 'famille' => 5, 'proftout' => 6];
         $p = 'free';
         foreach ($d['groupes'] as $g) if (($rang[$g] ?? -1) > $rang[$p]) $p = $g;
         return ['palier' => $p, 'iaJour' => (int) $d['iaJour'], 'groupes' => $d['groupes']];
@@ -1053,10 +1104,10 @@ if (!defined('VRT_AUTH_LIB')) {
         return $role === 'enseignant' && ($acc['equipe'] ?? false) === true;
     }
 
-    /** Formule enseignant active (Prof 3, 6 ou toutes classes), ou membre de l'équipe. */
+    /** Formule enseignant active (Prof 1 ou 2 matières, toutes matières ; anciennes Prof 3 / 6 classes), ou membre de l'équipe. */
     function vrt_formule_enseignant(array $acc, array $db): bool {
         if (vrt_compte_equipe($acc)) return true;
-        return (bool) array_intersect(vrt_droits_compte($acc, $db)['groupes'] ?? [], ['prof3', 'prof6', 'proftout']);
+        return (bool) array_intersect(vrt_droits_compte($acc, $db)['groupes'] ?? [], ['prof3', 'prof6', 'proftout', 'profmat1', 'profmat2']);
     }
 
     /**
@@ -1118,7 +1169,7 @@ if (!defined('VRT_AUTH_LIB')) {
             foreach ($ligne as $k => $v) {
                 if (is_bool($v)) { $out[$k] = $out[$k] || $v; continue; }
                 if ($out[$k] === -1 || $v === -1) { $out[$k] = -1; continue; }
-                $out[$k] = ($k === 'classes') ? $out[$k] + $v : max($out[$k], $v);   // deux formules = deux lots de classes
+                $out[$k] = ($k === 'classes' || $k === 'matieres') ? $out[$k] + $v : max($out[$k], $v);   // deux formules = deux lots de classes (ou de matières)
             }
         }
         return $out;
@@ -1191,7 +1242,10 @@ if (!defined('VRT_AUTH_LIB')) {
         if (!$d) return '';
         $cl = (int) $d['classes'];
         $l = [];
-        $l[] = $g === 'famille' ? '1 classe par enfant' : ($cl === -1 ? 'toutes les classes' : $cl . ' classe' . ($cl > 1 ? 's' : ''));
+        $ma = (int) ($d['matieres'] ?? 0);
+        $l[] = $g === 'famille' ? '1 classe par enfant'
+             : ($ma > 0 ? $ma . ' matiere' . ($ma > 1 ? 's' : '') . ', toutes les classes'
+             : ($cl === -1 ? ($g === 'proftout' ? 'toutes les matieres, toutes les classes' : 'toutes les classes') : $cl . ' classe' . ($cl > 1 ? 's' : '')));
         $l[] = 'tuteur IA ' . (int) $d['iaJour'] . '/jour';
         $l[] = (int) $d['fichesSemaine'] . ' fiches/semaine';
         $l[] = !empty($d['labos']) ? 'labos premium' : ((int) $d['labosEssai'] > 0 ? (int) $d['labosEssai'] . ' labos a l essai/semaine' : '');
@@ -1247,6 +1301,176 @@ if (!defined('VRT_AUTH_LIB')) {
         unset($deja[$classe]);
         @file_put_contents(vrt_classes_fichier($acc), json_encode($deja), LOCK_EX);
         return true;
+    }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       MATIÈRES (08/12/2026) — formules enseignant Prof 1 / 2 matières.
+       Une « famille » est ce que l'abonnement compte comme UNE matière :
+       histoire, géographie et ECM = hgecm ; physique, chimie, PCT = pct ;
+       expression, étude de texte, orthographe, littérature, langue = francais.
+       « sciences » (matière intégrée du 1er cycle et des séries A) n'est pas
+       une famille qu'on retient : elle s'ouvre à qui a retenu pct OU svt.
+       '' = leçon sans matière (orientation) : jamais verrouillée par matière.
+       ══════════════════════════════════════════════════════════════════════ */
+    function vrt_matiere_famille(string $s): string {
+        static $map = null;
+        if ($map === null) {
+            $map = [];
+            $fam = [
+                'maths'    => ['maths', 'math', 'mathematiques', 'mathematics'],
+                'pct'      => ['pct', 'pc', 'physique', 'chimie', 'physique-chimie', 'physique-chimie-et-technologie', 'physics', 'chemistry'],
+                'svt'      => ['svt', 'svteehb', 'biologie', 'biology'],
+                'sciences' => ['sciences', 'sc'],
+                'francais' => ['francais', 'fr', 'expression', 'expression-ecrite', 'etudetexte', 'etude-de-texte',
+                               'orthographe', 'correction-orthographique', 'litterature', 'langue', 'langue-francaise',
+                               'dictee', 'contraction', 'dissertation', 'resume', 'commentaire'],
+                'hgecm'    => ['histoire', 'hist', 'geographie', 'geo', 'ecm', 'hg', 'citoyennete', 'history', 'geography'],
+                'anglais'  => ['anglais', 'en'], 'allemand' => ['allemand', 'de'], 'espagnol' => ['espagnol', 'es'],
+                'italien'  => ['italien', 'it'], 'chinois' => ['chinois', 'zh'], 'arabe' => ['arabe', 'ar'],
+                'latin'    => ['latin', 'la'], 'grec' => ['grec', 'gr'],
+                'info'     => ['info', 'informatique'], 'philo' => ['philo', 'philosophie'],
+                // Intitulés anglais du catalogue (séries anglophones) et matières voisines.
+                'tm'       => ['tm', 'technologie', 'travail-manuel'],
+                'cultures' => ['cult', 'cultures'],
+                ''         => ['orient', 'orientation', 'toutes', 'tous', 'general', 'generale'],
+            ];
+            foreach ($fam as $f => $l) foreach ($l as $x) $map[$x] = $f;
+        }
+        $s = strtolower(trim($s));
+        if ($s === '') return '';
+        if (array_key_exists($s, $map)) return $map[$s];
+        return preg_match('/^[a-z]{2,20}$/', $s) ? $s : '';   // esf, eps, arts, tm, ln… : matière à part entière
+    }
+
+    /** Matière d'une leçon ou d'une épreuve d'après son identifiant (« 1re-a-seq1-allemand » → allemand, « 2nde-c-physique-… » → pct). */
+    function vrt_matiere_de_lecon(string $id): string {
+        $r = preg_replace('/^(?:6e|5e|4e|3e|(?:2nde|1re|tle)(?:-[a-z](?=-))?)-/', '', $id, 1, $n);
+        if (!$n) return '';
+        $t = explode('-', (string) $r);
+        for ($i = 0; $i < count($t); $i++) {
+            if (preg_match('/^(?:seq[1-6]|blanc|t[1-3]|trim[1-3]|r\d+|s\d+)$/', $t[$i])) continue;   // séquence, blanc, trimestre, n° de sujet
+            if (isset($t[$i + 1])) {
+                $deux = vrt_matiere_famille($t[$i] . '-' . $t[$i + 1]);
+                if ($deux !== '' && $deux !== $t[$i] . '-' . $t[$i + 1]) return $deux;
+            }
+            return vrt_matiere_famille($t[$i]);
+        }
+        return '';
+    }
+
+    /** Matière d'un document du catalogue (« Mathématiques », « Physique-Chimie », « SVT ») ; '' si plusieurs ou inconnue. */
+    function vrt_matiere_normaliser(string $libelle): string {
+        $s = trim($libelle);
+        $t = function_exists('iconv') ? @iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $s) : false;
+        $s = strtolower($t !== false && $t !== '' ? $t : strtr($s, ['é' => 'e', 'è' => 'e', 'ê' => 'e', 'É' => 'e', 'à' => 'a', 'â' => 'a', 'ç' => 'c', 'ô' => 'o', 'î' => 'i', 'Ç' => 'c']));
+        $s = str_replace(["'", '`', '^', '"', '~'], '', $s);           // iconv Windows : « é » → « 'e »
+        $s = trim((string) preg_replace('/\(.*?\)/', '', $s));          // « (séries A et ABI) »
+        $s = trim((string) preg_replace('/[^a-z0-9]+/', '-', $s), '-');
+        if ($s === '') return '';
+        $f = vrt_matiere_famille($s);
+        /* Un document ne prend une place de matière que si sa matière est CONNUE :
+           un intitulé inconnu (« Musique », « Technologie du bâtiment ») reste
+           ouvert, plutôt que de consommer à tort la seule place d'un Prof 1 matière. */
+        if ($f !== '' && $f !== $s) return $f;
+        if (strpos($s, '-') === false) return in_array($s, vrt_matieres_connues(), true) ? $s : '';
+        $trouve = [];
+        foreach (explode('-', $s) as $mot) {
+            if (in_array($mot, ['et', 'de', 'la', 'le', 'a', 'l'], true)) continue;   // « la » n'est pas le latin ici
+            $g = vrt_matiere_famille($mot);
+            if ($g !== '' && $g !== $mot) $trouve[$g] = 1;
+            elseif (in_array($mot, ['maths', 'pct', 'svt', 'francais', 'anglais', 'allemand', 'espagnol', 'info', 'philo'], true)) $trouve[$mot] = 1;
+        }
+        if (count($trouve) !== 1) return '';
+        reset($trouve);
+        return (string) key($trouve);
+    }
+    /** Familles de matière connues (celles qu'un document peut retenir). */
+    function vrt_matieres_connues(): array {
+        return ['maths', 'pct', 'svt', 'francais', 'hgecm', 'anglais', 'allemand', 'espagnol', 'italien', 'chinois',
+                'arabe', 'latin', 'grec', 'info', 'philo', 'cultures', 'esf', 'eps', 'arts', 'tm', 'ln'];
+    }
+
+    function vrt_matieres_fichier(array $acc): string {
+        $dir = (defined('VRT_MATIERES_DIR') ? (string) VRT_MATIERES_DIR : __DIR__ . '/data/_matieres') . '/';
+        if (!is_dir($dir)) @mkdir($dir, 0750, true);
+        return $dir . substr(hash('sha256', 'ma|' . (string) ($acc['id'] ?? $acc['user'] ?? '')), 0, 32) . '.json';
+    }
+    /** Matières retenues par un compte : [famille => horodatage], hors de la base synchronisée. */
+    function vrt_matieres_compte(array $acc): array {
+        $f = vrt_matieres_fichier($acc);
+        $v = is_file($f) ? json_decode((string) @file_get_contents($f), true) : null;
+        return is_array($v) ? $v : [];
+    }
+    function vrt_matiere_couvre(array $retenues, string $m): bool {
+        if ($m === '' || in_array($m, $retenues, true)) return true;
+        return $m === 'sciences' && (in_array('pct', $retenues, true) || in_array('svt', $retenues, true));
+    }
+    /** Libère une matière retenue depuis plus de 30 jours. */
+    function vrt_matiere_liberer(array $acc, string $m): bool {
+        $deja = vrt_matieres_compte($acc);
+        if (!isset($deja[$m]) || (time() - (int) $deja[$m]) < 30 * 86400) return false;
+        unset($deja[$m]);
+        return @file_put_contents(vrt_matieres_fichier($acc), json_encode($deja), LOCK_EX) !== false;
+    }
+
+    /**
+     * Retient une matière SOUS VERROU : relit le fichier, recompte les places,
+     * écrit. Deux leçons ouvertes au même instant (deux onglets, double clic)
+     * ne doivent pas prendre deux matières pour une seule place.
+     */
+    function vrt_matiere_retenir(array $acc, string $m, int $max): bool {
+        $fh = @fopen(vrt_matieres_fichier($acc), 'c+');
+        if (!$fh) {
+            @file_put_contents(__DIR__ . '/data/_security_log.txt', date('c') . ' [MATIERE_ECRITURE_KO] compte='
+                . substr(hash('sha256', (string) ($acc['id'] ?? $acc['user'] ?? '')), 0, 12) . "\n", FILE_APPEND);
+            return false;
+        }
+        @flock($fh, LOCK_EX);
+        $v = json_decode((string) stream_get_contents($fh), true);
+        $deja = is_array($v) ? $v : [];
+        $pris = isset($deja[$m]) || count($deja) < $max;
+        if ($pris && !isset($deja[$m])) {
+            $deja[$m] = time();
+            ftruncate($fh, 0); rewind($fh);
+            fwrite($fh, json_encode($deja));
+            fflush($fh);
+        }
+        @flock($fh, LOCK_UN); fclose($fh);
+        return $pris;
+    }
+
+    /**
+     * Une leçon (classe, matière) est-elle couverte par les formules du compte ?
+     * Rend ['etat' => ok|a_choisir|complet, 'quoi' => classe|matiere, 'options' => [...]].
+     * Sans droit « matieres », c'est exactement vrt_classe_couverte. Avec : la
+     * leçon passe si une classe retenue la couvre (formule élève ou Prof 3/6),
+     * sinon si sa matière est retenue, sinon une place libre de matière est
+     * proposée (prise avec $retenir ; pour « sciences », $choix = pct ou svt).
+     */
+    function vrt_lecon_couverte(array $acc, array $droits, string $classe, string $matiere, bool $retenir = false, string $choix = ''): array {
+        $ok = ['etat' => 'ok', 'quoi' => '', 'options' => []];
+        $cl = (int) ($droits['classes'] ?? 0);
+        $ma = (int) ($droits['matieres'] ?? 0);
+        if ($ma === 0 || $cl === -1) {
+            return ['etat' => vrt_classe_couverte($acc, $droits, $classe, $retenir), 'quoi' => 'classe', 'options' => []];
+        }
+        if ($ma === -1) return $ok;
+        if ($cl > 0 && vrt_classe_couverte($acc, $droits, $classe, false) === 'ok') return $ok;
+        $deja = vrt_matieres_compte($acc);
+        if (vrt_matiere_couvre(array_keys($deja), $matiere)) return $ok;
+        if (count($deja) < $ma) {
+            $opts = $matiere === 'sciences' ? ['pct', 'svt'] : [$matiere];
+            $prise = in_array($choix, $opts, true) ? $choix : (count($opts) === 1 ? $opts[0] : '');
+            if (!$retenir || $prise === '') return ['etat' => 'a_choisir', 'quoi' => 'matiere', 'options' => $opts];
+            if (vrt_matiere_retenir($acc, $prise, $ma)) return $ok;
+            $deja = vrt_matieres_compte($acc);   // une requête concurrente a pris la dernière place
+            if (vrt_matiere_couvre(array_keys($deja), $matiere)) return $ok;
+        }
+        if ($cl > 0) {
+            $e = vrt_classe_couverte($acc, $droits, $classe, $retenir);
+            return $e === 'ok' ? $ok : ['etat' => $e, 'quoi' => 'classe', 'options' => []];
+        }
+        return ['etat' => 'complet', 'quoi' => 'matiere', 'options' => []];
     }
 
     /* GRILLE EN VIGUEUR. Une ligne de formule enregistrée en base AVANT cette
@@ -1454,6 +1678,12 @@ if (!defined('VRT_AUTH_LIB')) {
 
         foreach ($liste as $o) {
             if (!is_array($o) || (string) ($o['id'] ?? '') !== $targetId) continue;
+            /* Formule retirée de la vente PAR LE CODE (Prof 3 / 6 classes, 08/12/2026) :
+               ses abonnés gardent leurs droits, personne ne la rachète — sauf remise
+               en vente EXPLICITE (`venteApresRetrait: true`). Pas `enVente: true` :
+               « Prix & calculs » l'écrit sur chaque ligne qu'il enregistre. */
+            if ($intent === 'subscription' && (vrt_plans_formules()[$targetId]['enVente'] ?? true) === false
+                && empty($o['venteApresRetrait'])) return null;
             // Ligne de formule antérieure à la grille : son prix ne compte plus (repli du code plus bas).
             if ($intent === 'subscription' && !isset(vrt_formule_ligne_base($o)['prix'])
                 && isset(vrt_plans_formules()[$targetId])
@@ -1524,7 +1754,7 @@ if (!defined('VRT_AUTH_LIB')) {
             // Formules Starter / Pro / Élite / Famille : absentes de la base tant
             // qu'un administrateur ne les y a pas synchronisées (voir vrt_plans_formules).
             $formules = vrt_plans_formules();
-            if (isset($formules[$targetId])) return (int) $formules[$targetId]['prix'];
+            if (isset($formules[$targetId]) && ($formules[$targetId]['enVente'] ?? true) !== false) return (int) $formules[$targetId]['prix'];
         }
 
         return null;   // objet absent du catalogue : on ne devine pas
@@ -1977,6 +2207,7 @@ if (!defined('VRT_AUTH_LIB')) {
         // Non bloquant : cette tâche est opportuniste, elle ne doit JAMAIS
         // faire attendre une requête de visiteur derrière un verrou.
         if (!flock($fp, LOCK_EX | LOCK_NB)) { fclose($fp); return 0; }
+        if (($fp = vrt_db_suivre($fp, $f, true)) === false) return 0;
         $cur = stream_get_contents($fp);
         $db  = json_decode((string) $cur, true);
         if (!is_array($db)) { flock($fp, LOCK_UN); fclose($fp); return 0; }
@@ -1997,6 +2228,7 @@ if (!defined('VRT_AUTH_LIB')) {
         $fp = @fopen($f, 'c+');
         if (!$fp) return ['ok' => false, 'msg' => 'ouverture impossible'];
         if (!flock($fp, LOCK_EX)) { fclose($fp); return ['ok' => false, 'msg' => 'verrou indisponible']; }
+        if (($fp = vrt_db_suivre($fp, $f)) === false) return ['ok' => false, 'msg' => 'verrou indisponible'];
         $cur = stream_get_contents($fp);
         $db  = json_decode((string) $cur, true);
         if (!is_array($db)) { flock($fp, LOCK_UN); fclose($fp); return ['ok' => false, 'msg' => 'base illisible']; }
@@ -3002,6 +3234,7 @@ if (!defined('VRT_AUTH_LIB')) {
         $fp = @fopen($f, 'c+');
         if (!$fp) return ['ok' => false, 'changed' => false, 'msg' => 'ouverture impossible'];
         if (!flock($fp, LOCK_EX)) { fclose($fp); return ['ok' => false, 'changed' => false, 'msg' => 'verrou indisponible']; }
+        if (($fp = vrt_db_suivre($fp, $f)) === false) return ['ok' => false, 'changed' => false, 'msg' => 'verrou indisponible'];
         $cur = stream_get_contents($fp);
         $db = json_decode((string) $cur, true);
         if (!is_array($db)) { flock($fp, LOCK_UN); fclose($fp); return ['ok' => false, 'changed' => false, 'msg' => 'base illisible']; }

@@ -49,6 +49,16 @@ if (!is_file($DB_FILE)) { http_response_code(503); echo json_encode(['ok' => fal
 $fp = @fopen($DB_FILE, 'c+');
 if (!$fp) { http_response_code(500); echo json_encode(['ok' => false, 'error' => 'ouverture impossible']); exit; }
 if (!flock($fp, LOCK_EX)) { fclose($fp); http_response_code(503); echo json_encode(['ok' => false, 'error' => 'base occupée']); exit; }
+/* db.php remplace la base par rename() : si c'est arrivé pendant l'attente,
+   ce handle pointe un fichier détaché. On rouvre la base courante. */
+for ($i = 0; $i < 8 && PHP_OS_FAMILY !== 'Windows'; $i++) {
+    clearstatcache(true, $DB_FILE);
+    $sa = @fstat($fp); $sb = @stat($DB_FILE);
+    if ($sa && $sb && $sa['ino'] === $sb['ino'] && $sa['dev'] === $sb['dev']) break;
+    flock($fp, LOCK_UN); fclose($fp);
+    $fp = @fopen($DB_FILE, 'c+');
+    if (!$fp || !flock($fp, LOCK_EX)) { http_response_code(503); echo json_encode(['ok' => false, 'error' => 'base occupée']); exit; }
+}
 
 $cur = stream_get_contents($fp);
 $db  = json_decode((string) $cur, true);

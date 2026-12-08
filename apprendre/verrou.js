@@ -42,6 +42,7 @@
       if (j && j.token) poser(j.token);
       if (j && j.raison === "connexion") poser("");
       cb({ raison: (j && j.raison) || "reseau", classe: j && j.classe, classes: (j && j.classes) || [], max: j && j.max,
+           matiere: j && j.matiere, matieres: (j && j.matieres) || [], maxMatieres: j && j.maxMatieres, options: (j && j.options) || [],
            sequence: j && j.sequence, trimestre: j && j.trimestre, achetees: (j && j.achetees) || [] });
     }).catch(function () { cb({ raison: "reseau" }); });
   }
@@ -55,6 +56,8 @@
     reseau: "La connexion a échoué. Vérifie ta connexion internet puis recharge la page.",
     classe_a_choisir: "",
     classe_hors_formule: "",
+    matiere_a_choisir: "",
+    matiere_hors_formule: "",
     sequence: "",
     ferme: "Les leçons sont momentanément fermées. Reviens un peu plus tard."
   };
@@ -88,9 +91,33 @@
         '<p><button type="button" class="btn-l" data-mur-retenir>Ajouter la ' + A.esc(ici) + ' à ma formule</button></p>';
     }
     return '<p class="mur-m">Cette leçon est en <b>' + A.esc(ici) + '</b>, et ta formule ouvre ' + n + ' classe' + (n > 1 ? "s" : "") + '.' + liste +
-      ' Pour en ajouter, passe à une formule qui en couvre plus : Élite (2 classes), Famille (4 enfants) ou, pour un enseignant, Prof 3 classes, 6 classes ou toutes classes.</p>' +
+      ' Pour en ajouter, passe à une formule qui en couvre plus : Élite (2 classes) ou Famille (4 enfants). Pour un enseignant : Prof 1 matière, 2 matières ou toutes matières.</p>' +
       ((etat.classes || []).length ? '<p class="mur-m">Tu as changé de classe ? Une classe retenue depuis plus de 30 jours peut être remplacée : ' +
         etat.classes.map(function (c) { return '<button type="button" class="btn-l" data-mur-liberer="' + A.esc(c) + '">Libérer la ' + A.esc(libClasse(c)) + '</button>'; }).join(" ") +
+        '</p><p class="mur-m" data-mur-lib-msg hidden></p>' : '');
+  }
+
+  /* Matières de la formule enseignant (08/12/2026) : Prof 1 matière, Prof 2
+     matières. Une matière ouvre toutes ses leçons, de la 6ᵉ à la Tˡᵉ. */
+  var NOMS_MAT = { maths: "Mathématiques", pct: "PCT (physique-chimie)", svt: "SVT", sciences: "Sciences", francais: "Français",
+    hgecm: "Histoire-géographie et ECM", anglais: "Anglais", allemand: "Allemand", espagnol: "Espagnol", italien: "Italien",
+    chinois: "Chinois", arabe: "Arabe", latin: "Latin", grec: "Grec", info: "Informatique", philo: "Philosophie",
+    cultures: "Cultures nationales", esf: "ESF", eps: "EPS", arts: "Arts", tm: "Travail manuel", ln: "Langues nationales" };
+  function libMat(m) { return NOMS_MAT[m] || String(m || ""); }
+  function blocMatiere(etat, A) {
+    var pris = (etat.matieres || []).map(libMat), n = +etat.maxMatieres || 1, ici = libMat(etat.matiere);
+    var liste = pris.length ? " Déjà retenue" + (pris.length > 1 ? "s" : "") + " : " + A.esc(pris.join(", ")) + "." : "";
+    if (etat.raison === "matiere_a_choisir") {
+      var reste = n - pris.length, opts = (etat.options && etat.options.length) ? etat.options : [etat.matiere];
+      return '<p class="mur-m">Votre formule ouvre <b>' + n + ' matière' + (n > 1 ? "s" : "") + '</b>, dans toutes les classes de la 6ᵉ à la Tˡᵉ.' + liste +
+        (opts.length > 1 ? ' Cette leçon de <b>' + A.esc(ici) + '</b> s\'ouvre avec la PCT ou les SVT : laquelle est votre matière ?' : ' Ajouter <b>' + A.esc(ici) + '</b> ?') +
+        ' Il vous restera ' + (reste - 1) + ' place' + (reste - 1 > 1 ? "s" : "") + '. Une matière retenue peut être changée après 30 jours.</p>' +
+        '<p>' + opts.map(function (o) { return '<button type="button" class="btn-l" data-mur-retenir data-mur-matiere="' + A.esc(o) + '">Ajouter ' + A.esc(libMat(o)) + ' à ma formule</button>'; }).join(" ") + '</p>';
+    }
+    return '<p class="mur-m">Cette leçon est en <b>' + A.esc(ici) + '</b>, et votre formule ouvre ' + n + ' matière' + (n > 1 ? "s" : "") + '.' + liste +
+      ' Pour en ajouter, passez à Prof 2 matières ou Prof toutes matières.</p>' +
+      ((etat.matieres || []).length ? '<p class="mur-m">Vous avez changé de matière ? Une matière retenue depuis plus de 30 jours peut être remplacée : ' +
+        etat.matieres.map(function (m) { return '<button type="button" class="btn-l" data-mur-liberer-mat="' + A.esc(m) + '">Libérer ' + A.esc(libMat(m)) + '</button>'; }).join(" ") +
         '</p><p class="mur-m" data-mur-lib-msg hidden></p>' : '');
   }
 
@@ -102,8 +129,8 @@
         '<label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>' +
         '<button type="submit" class="btn-l">Lire la suite</button></form></details>'
       : "";   /* 14/11/2026 : replié sous l'offre, ouvert d'office après un identifiant refusé */
-    return '<section class="mur" aria-label="Suite réservée aux abonnés"><p class="mur-t">' + CADENAS + (/^classe_/.test(etat.raison) ? 'Cette classe n\'est pas encore dans ta formule' : (etat.raison === "sequence" ? 'Cette séquence n\'est pas dans tes packs' : 'La suite de cette leçon est réservée aux abonnés')) + '</p>' +
-      (/^classe_/.test(etat.raison) ? blocClasse(etat, A) : (etat.raison === "sequence" ? blocSequence(etat, A) : '<p class="mur-m" data-mur-msg>' + A.esc(MSG[etat.raison] || MSG.reseau) + '</p>')) +
+    return '<section class="mur" aria-label="Suite réservée aux abonnés"><p class="mur-t">' + CADENAS + (/^matiere_/.test(etat.raison) ? 'Cette matière n\'est pas encore dans votre formule' : /^classe_/.test(etat.raison) ? 'Cette classe n\'est pas encore dans ta formule' : (etat.raison === "sequence" ? 'Cette séquence n\'est pas dans tes packs' : 'La suite de cette leçon est réservée aux abonnés')) + '</p>' +
+      (/^matiere_/.test(etat.raison) ? blocMatiere(etat, A) : /^classe_/.test(etat.raison) ? blocClasse(etat, A) : (etat.raison === "sequence" ? blocSequence(etat, A) : '<p class="mur-m" data-mur-msg>' + A.esc(MSG[etat.raison] || MSG.reseau) + '</p>')) +
       fermees.filter(function (p) { return p.illus; }).map(function (p) { return '<figure class="illus mur-schema">' + ((W.VRT_CM && W.VRT_CM.depuisSvg && W.VRT_CM.depuisSvg(p.illus.svg)) || p.illus.svg) + '<figcaption><b>Schéma offert</b> · ' + A.esc(p.t) + ' — ' + A.esc(p.illus.legende || "") + '</figcaption></figure>'; }).join("") +
       (fermees.length ? '<ol class="mur-l">' + fermees.map(function (p) { return '<li>' + CADENAS + A.esc(p.t) + '</li>'; }).join("") + '</ol>' : "") +
       '<p class="mur-p">Avec ' + (L.labo ? 'un labo à manipuler, ' : '') + 'un entraînement corrigé au format de l\'examen, la fiche de révision et un quiz de ' + (L.nq || 0) + ' questions corrigées.</p>' +
@@ -112,23 +139,28 @@
 
   /* Formulaire : un seul envoi à la fois, et rechargement une fois le jeton posé. */
   function brancher(racine, L) {
-    var r = racine.querySelector("[data-mur-retenir]");
-    if (r) r.addEventListener("click", function () {
-      if (r.disabled) return;
-      r.disabled = true;
-      poste({ id: L.id, token: jeton(), retenir: true }).then(function (j) {
-        if (j && j.token) poser(j.token);
-        W.location.reload();
-      }).catch(function () { r.disabled = false; });
+    [].forEach.call(racine.querySelectorAll("[data-mur-retenir]"), function (r) {
+      r.addEventListener("click", function () {
+        if (r.disabled) return;
+        r.disabled = true;
+        var q = { id: L.id, token: jeton(), retenir: true };
+        if (r.getAttribute("data-mur-matiere")) q.matiere = r.getAttribute("data-mur-matiere");
+        poste(q).then(function (j) {
+          if (j && j.token) poser(j.token);
+          W.location.reload();
+        }).catch(function () { r.disabled = false; });
+      });
     });
-    [].forEach.call(racine.querySelectorAll("[data-mur-liberer]"), function (b) {
+    [].forEach.call(racine.querySelectorAll("[data-mur-liberer],[data-mur-liberer-mat]"), function (b) {
       b.addEventListener("click", function () {
         if (b.disabled) return;
         b.disabled = true;
-        poste({ action: "liberer", classe: b.getAttribute("data-mur-liberer"), id: L.id, token: jeton() }).then(function (j) {
+        var mat = b.getAttribute("data-mur-liberer-mat");
+        var q = mat ? { action: "liberer", matiere: mat, id: L.id, token: jeton() } : { action: "liberer", classe: b.getAttribute("data-mur-liberer"), id: L.id, token: jeton() };
+        poste(q).then(function (j) {
           if (j && j.ok) { W.location.reload(); return; }
           var m = racine.querySelector("[data-mur-lib-msg]");
-          if (m) { m.hidden = false; m.textContent = "Cette classe a été retenue il y a moins de 30 jours : elle ne peut pas encore être remplacée."; }
+          if (m) { m.hidden = false; m.textContent = (mat ? "Cette matière" : "Cette classe") + " a été retenue il y a moins de 30 jours : elle ne peut pas encore être remplacée."; }
           b.disabled = false;
         }).catch(function () { b.disabled = false; });
       });

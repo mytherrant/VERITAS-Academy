@@ -223,6 +223,16 @@
 
   /* ── Navigation entre les sept écrans ──────────────────────────────────── */
   function aller(page) {
+    /* 03/12/2026 « #tarifs n'ouvre pas les abonnements » (Jacques) : depuis
+       que les formules au mois ont été retirées (#483), l'écran « tarifs » de
+       la vitrine n'a plus d'offre à montrer. Les packs (séquence, trimestre,
+       examen) se vendent dans l'application : toute arrivée sur #tarifs —
+       liens des pages, adresse collée, bouton du menu — y est conduite
+       (pgTarifs de l'application affiche la grille des packs). */
+    if (page === 'tarifs' && !/app\.html|VERITAS_v/i.test(location.pathname)) {
+      location.replace('/app.html#tarifs');
+      return;
+    }
     /* Ce script tourne aussi sur des pages qui reprennent la barre de la
        vitrine (plan.html, constellation.html…) mais n'ont aucun écran
        [data-vp] : rien à y basculer, c'est une redirection vers l'accueil
@@ -4137,4 +4147,110 @@
   function demarrer() { try { poserStyle(); construire(); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
   else demarrer();
+})();
+
+/* ============================================================================
+ *  ICÔNES 3D DES PAGES DE COURS SUR LES PAGES HABILLÉES  (02/12/2026)
+ *
+ *  « Sur les autres pages, harmonise les icônes, numérotations, 3D » (Jacques).
+ *  Les pages de cours d'Apprendre affichent des illustrations 3D (assets/3d/,
+ *  WebP 128 px) là où les pages habillées gardaient l'icône au trait du sprite.
+ *  Même substitution qu'apprendre/commun.js (en3d, tables M3D et I3D — À GARDER
+ *  ÉGALES) : chaque <svg><use href="…#id"> dont l'id a son illustration devient
+ *  l'image 3D, à la même taille. La barre, les menus, le pied et les bulles
+ *  gardent leurs pictogrammes d'interface ; l'accueil (vitrine) et l'application
+ *  ne sont pas touchés (« conserve l'accueil », Jacques). Les coches (i-check),
+ *  flèches et pictos d'action restent au trait : ce ne sont pas des illustrations.
+ * ==========================================================================*/
+(function () {
+  'use strict';
+  if (!document.querySelector('link[href*="veritas-habillage.css"]')) return;
+  if (/app\.html|VERITAS_v/i.test(location.pathname)) return;
+  var D3 = '/assets/3d/';
+  var M3D = { 'm-francais': 'r-francais', 'm-anglais': 'r-anglais', 'm-maths': 'r-maths', 'm-pct': 'r-physique', 'm-pct-violet': 'r-physique',
+    'm-pct-orange': 'r-chimie', 'm-svt': 'r-svt', 'm-histoire': 'r-histoire', 'm-geo': 'r-globe', 'm-ecm': 'r-ecm', 'm-philo': 'r-parchemin',
+    'm-info': 'r-info', 'm-langues-bleu': 'r-allemand', 'm-langues-orange': 'r-espagnol', 'm-langues-vert': 'r-italien',
+    'm-langues': 'r-chinois', 'm-langues-teal': 'r-arabe', 'm-lcn': 'r-tambour', 'm-lcn-violet': 'r-tambour',
+    'm-antique': 'r-antique', 'm-antique-teal': 'r-antique', 'm-eps': 'r-ballon', 'm-arts': 'r-palette', 'm-tm': 'r-outils',
+    'm-esf': 'r-marmite', 'm-orient': 'r-boussole', 'p-eleve': 'r-profil', 'p-parent': 'r-maison', 'p-enseignant': 'r-ecole' };
+  var I3D = { 'i-megaphone': 'r-megaphone', 'i-calendar': 'r-calendrier', 'i-clipboard-check': 'r-presse-papier', 'i-pen': 'r-crayon',
+    'i-award': 'r-trophee', 'i-badge': 'r-trophee', 'i-message': 'r-bulle', 'i-clock': 'r-horloge', 'i-book-open': 'r-livre-ouvert',
+    'i-book': 'r-livre', 'i-target': 'r-cible', 'i-globe': 'r-globe', 'i-map': 'r-globe', 'i-flask': 'r-chimie', 'i-feather': 'r-stylo',
+    'i-calculator': 'r-calculatrice', 'i-compass': 'r-boussole', 'i-home': 'r-maison', 'i-annales': 'r-copies', 'i-gauge': 'r-progres',
+    'i-key': 'r-couronne', 'i-lock': 'r-cadenas', 'i-lightbulb': 'r-ampoule', 'i-star': 'r-etoile', 'i-school': 'r-ecole',
+    'i-graduation': 'r-diplome', 'i-users': 'r-groupe', 'i-search': 'r-loupe', 'i-play': 'r-lecture', 'i-gamepad': 'r-manette',
+    'i-file-text': 'r-livre', 'i-puzzle': 'r-manette',
+    'i-notebook': 'r-livres', 'i-backpack': 'r-diplome', 'i-scan': 'r-qr', 'i-type': 'r-lecture', 'i-teacher': 'r-tableau',
+    'i-bot': 'r-mascotte', 'i-volume': 'r-smartphone', 'i-chart': 'r-progres',
+    /* pictogrammes « lc- » de l'habillage, quand ils illustrent un contenu */
+    'lc-graduation': 'r-diplome', 'lc-bookopen': 'r-livre-ouvert', 'lc-book': 'r-livre', 'lc-target': 'r-cible', 'lc-compass': 'r-boussole',
+    'lc-brain': 'r-ampoule', 'lc-trophy': 'r-trophee', 'lc-award': 'r-trophee', 'lc-calendar': 'r-calendrier', 'lc-gift': 'r-cadeau',
+    'lc-megaphone': 'r-megaphone', 'lc-users': 'r-groupe', 'lc-qr': 'r-qr', 'lc-shop': 'r-livres', 'lc-wallet': 'r-portefeuille',
+    'lc-calculator': 'r-calculatrice', 'lc-sparkles': 'r-etincelles',
+    'lc-checkcircle': 'r-coche', 'lc-coins': 'r-portefeuille', 'lc-trending': 'r-progres', 'lc-game': 'r-manette',
+    'lc-globe': 'r-globe', 'lc-monitor': 'r-smartphone', 'lc-doc': 'r-copies', 'lc-map': 'r-globe', 'lc-university': 'r-ecole',
+    'lc-swords': 'r-bouclier', 'lc-clock': 'r-horloge', 'lc-users': 'r-groupe', 'lc-clipboard': 'r-presse-papier',
+    'lc-handshake': 'r-groupe', 'lc-presentation': 'r-tableau',
+    /* 03/12/2026 : pictogrammes restés au trait, relevés page par page sur la prod */
+    'i-grid': 'r-tableau', 'i-steps': 'r-progres', 'i-eye': 'r-loupe', 'i-scale': 'r-ecm', 'i-tool': 'r-outils',
+    'i-refresh': 'r-sablier', 'i-warning': 'r-ampoule', 'i-credit-card': 'r-portefeuille', 'i-shield': 'r-bouclier',
+    'i-briefcase': 'r-outils', 'i-box': 'r-cadeau', 'lc-chart': 'r-progres', 'lc-flask': 'r-chimie', 'lc-play': 'r-lecture' };
+  /* 03/12/2026 « mets les icônes plus réalistes » (Jacques) : là où l'icône
+     représente des PERSONNES, l'illustration photographique (ph-*) remplace le
+     personnage 3D, recadrée en rond. */
+  var PHOTOS = { 'i-users': 'ph-equipe', 'lc-users': 'ph-equipe', 'lc-handshake': 'ph-partenaires', 'i-teacher': 'ph-enseignant',
+    'lc-presentation': 'ph-enseignant', 'i-backpack': 'ph-eleve', 'p-eleve': 'ph-eleve', 'p-parent': 'ph-parents', 'p-enseignant': 'ph-enseignant' };
+  /* Dans un TITRE de profil (plan du site), l'icône devient l'illustration du profil. */
+  var PROFILS = { 'lc-graduation': 'ph-eleve', 'lc-users': 'ph-parents', 'lc-presentation': 'ph-enseignant', 'lc-handshake': 'ph-partenaires', 'lc-globe': 'ph-centre' };
+  var HORS = 'nav, footer, header.vrt-barre, #vrtPlus, #vrtBurger, .vmn, .vmd, [id^="vrtIA"], [id^="vrtTrad"], .no3d, button[aria-label], .vrt-bulle';
+  function poser(racine) {
+    (racine || document).querySelectorAll('svg > use').forEach(function (u) {
+      var h = u.getAttribute('href') || u.getAttribute('xlink:href') || '', id = h.split('#')[1], s = u.parentNode,
+          impose = s && s.getAttribute && s.getAttribute('data-3d'), f = impose || M3D[id] || I3D[id];
+      /* La coche n'est une illustration que dans un médaillon (« Les corrigés en ligne ») ; dans une liste, elle reste un pictogramme. */
+      if (!f && (id === 'i-check' || id === 'lc-checkcircle') && s && s.parentNode && s.parentNode.matches && s.parentNode.matches('.ic,.ico,.disc,.med,.medaillon')) f = 'r-coche';
+      if (!f || !s || !s.parentNode || u.id || (s.closest && s.closest(HORS))) return;
+      var titre = s.closest && s.closest('h2') && PROFILS[id];
+      if (titre) f = PROFILS[id];
+      var photo = !titre && !impose && PHOTOS[id];
+      if (photo) f = photo;
+      var t = parseInt(s.getAttribute('width'), 10) || Math.round(s.getBoundingClientRect().width) || 24;
+      t = Math.max(18, Math.round(t * 1.15));     /* le dessin 3D a de l'air autour : un cran plus grand */
+      var im = document.createElement('img');
+      im.className = 'i3d ' + (titre ? 'i3d-profil ' : '') + (photo ? 'i3d-photo ' : '') + (s.getAttribute('class') || '');
+      /* 08/12/2026 : variante 64 px (/assets/3d/p/) quand elle suffit — la taille est fixée en ligne ci-dessous */
+      im.srcset = D3 + 'p/' + f + '.webp 64w, ' + D3 + f + '.webp 128w'; im.sizes = t + 'px';
+      im.src = D3 + f + '.webp'; im.width = t; im.height = t; im.alt = ''; im.setAttribute('aria-hidden', 'true');
+      im.decoding = 'async'; im.loading = 'eager'; im.draggable = false;
+      im.style.cssText = 'width:' + t + 'px;height:' + t + 'px;object-fit:contain;vertical-align:middle';
+      s.parentNode.replaceChild(im, s);
+    });
+  }
+  function demarrer() { try { poser(); setTimeout(function () { poser(); }, 1500); } catch (e) {} }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
+  else demarrer();
+})();
+
+/* ============================================================================
+ *  AVATAR DU PROF. AMBASSA DANS LA BULLE IA  (02/12/2026)
+ *  « Change l'avatar IA » (Jacques) : la bulle flottante portait un cerveau
+ *  violet ; elle prend la photo du Prof. Ambassa, comme dans Apprendre (point
+ *  doré, liseré or). Le bouton et son comportement ne changent pas.
+ * ==========================================================================*/
+(function () {
+  'use strict';
+  function poser() {
+    var b = document.querySelector('button[aria-label="Professeur Ambassa"]');
+    if (!b || b.getAttribute('data-avatar')) return;
+    b.setAttribute('data-avatar', '1');
+    b.innerHTML = '<img src="/assets/ambassa-avatar.webp" alt="" width="56" height="56" loading="eager" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block">'
+      + '<span aria-hidden="true" style="position:absolute;right:2px;bottom:2px;width:13px;height:13px;border-radius:50%;background:#FFC93C;border:2px solid #fff"></span>';
+    b.style.background = '#fff';
+    b.style.padding = '0';
+    b.style.boxShadow = '0 10px 26px rgba(0,17,54,.22),0 0 0 2px #FFC93C';
+    b.style.position = b.style.position || 'relative';
+    b.style.overflow = 'visible';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', poser); else poser();
+  setTimeout(poser, 1200);
 })();

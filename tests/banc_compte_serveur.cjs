@@ -59,7 +59,7 @@ const BAC = fs.mkdtempSync(path.join(os.tmpdir(), 'vrt-banc-compte-'));
    s'est arrêtée sur ce banc, ce qui était le bon comportement. */
 const FICHIERS = ['compte.php', 'db.php', '_json_boot.php', 'config_sync.php',
   '_auth_lib.php', '_livret_lib.php', '_notify_lib.php', '_skysms_lib.php', '_parrainage_lib.php', '_recettes_lib.php', '_sentinel.php',
-  '_bot_log.php', 'student_data.php'];
+  '_bot_log.php', 'student_data.php', '_evaluer_lib.php'];
 
 function monterBac() {
   fs.mkdirSync(path.join(BAC, 'api'), { recursive: true });

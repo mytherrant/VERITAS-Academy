@@ -858,6 +858,7 @@ if (!defined('VRT_PARR_LIB')) {
         $fp = @fopen($f, 'c+');
         if (!$fp) return ['ok' => false, 'msg' => 'base inaccessible'];
         if (!flock($fp, LOCK_EX)) { fclose($fp); return ['ok' => false, 'msg' => 'base verrouillée']; }
+        if (($fp = vrt_db_suivre($fp, $f)) === false) return ['ok' => false, 'msg' => 'base verrouillée'];
         try {
             $db = json_decode((string) stream_get_contents($fp), true);
             if (!is_array($db)) return ['ok' => false, 'msg' => 'base illisible'];
