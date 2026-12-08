@@ -159,13 +159,29 @@ if (!$__flux && empty($contenu['gratuit']) && empty($contenu['free']) && !vrt_co
        depuis le verrou d'une leçon). Document multi-classes ou sans classe :
        seul le quota de fiches s'applique. */
     $__cl = vrt_classe_normaliser((string) ($contenu['classe'] ?? ''));
-    if ($__cl !== '' && vrt_classe_couverte($acc, $__dr, $__cl, true) === 'complet') {
-        $__msg = 'Ce document est en ' . (string) ($contenu['classe'] ?? '') . ', une classe que ta formule ne couvre pas (déjà retenue'
+    /* MATIÈRE DU DOCUMENT (08/12/2026) : Prof 1 / 2 matières ouvrent leurs
+       matières dans toutes les classes. Sans droit « matieres », la règle est
+       exactement celle des classes ci-dessus. */
+    $__ma = vrt_matiere_normaliser((string) (($contenu['matiere'] ?? '') ?: ($contenu['mat'] ?? '')));
+    $__cv = vrt_lecon_couverte($acc, $__dr, $__cl, $__ma, true);
+    if ($__cv['etat'] !== 'ok') {
+        $__mr = array_keys(vrt_matieres_compte($acc));
+        $__msg = $__cv['quoi'] === 'matiere'
+            ? ($__cv['etat'] === 'a_choisir'
+                ? 'Ce document de sciences s’ouvre avec la PCT ou les SVT : choisissez d’abord votre matière en ouvrant une leçon de PCT ou de SVT dans Apprendre.'
+                : 'Ce document est en ' . (string) ($contenu['matiere'] ?? $__ma) . ', une matière que votre formule ne couvre pas (déjà retenue'
+                  . (count($__mr) > 1 ? 's' : '') . ' : ' . implode(', ', $__mr)
+                  . '). Passez à une formule qui couvre plus de matières, ou libérez une matière retenue depuis plus de 30 jours.')
+            : 'Ce document est en ' . (string) ($contenu['classe'] ?? '') . ', une classe que ta formule ne couvre pas (déjà retenue'
                . (count(vrt_classes_compte($acc)) > 1 ? 's' : '') . ' : ' . implode(', ', array_keys(vrt_classes_compte($acc)))
                . '). Passe à une formule qui couvre plus de classes, ou libère une classe retenue depuis plus de 30 jours.';
+        /* Refus de MATIÈRE en 200 : un prof qui feuillette le catalogue ouvre vite
+           plusieurs documents hors de sa matière, et LWS bannit l'IP à 6 réponses
+           401/403/429 par minute. Le refus de classe garde son 403 d'origine. */
+        $__code = $__cv['quoi'] === 'matiere' ? 200 : 403;
         if (stripos((string) ($_SERVER['HTTP_ACCEPT'] ?? ''), 'text/html') !== false) {
             while (ob_get_level() > 0) { ob_end_clean(); }
-            http_response_code(403);
+            http_response_code($__code);
             header('Content-Type: text/html; charset=utf-8');
             echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Classe hors formule</title>'
                . '<body style="font-family:system-ui,sans-serif;max-width:520px;margin:15vh auto;padding:0 16px;color:#142554">'
@@ -173,7 +189,7 @@ if (!$__flux && empty($contenu['gratuit']) && empty($contenu['free']) && !vrt_co
                . '<p><a href="/app.html#tarifs" style="color:#142554;font-weight:600">Voir les formules</a></p></body>';
             exit;
         }
-        content_err(403, $__msg);
+        content_err($__code, $__msg);
     }
     $__refus = vrt_quota_fiches('a:' . (string) ($acc['id'] ?? $acc['user'] ?? ''), $id,
         (int) $__dr['fichesJour'], (int) $__dr['fichesSemaine'], (int) ($__dr['fichesMois'] ?? -1));

@@ -49,13 +49,13 @@ ok('Séquence 1 500 F, trimestre 3 000 F, examen 5 000 F',
    $P['pack_seq3']['prix'] === 1500 && $P['pack_trim2']['prix'] === 3000 && $P['pack_examen']['prix'] === 5000);
 ok('Trimestre 2 = séquences 3 et 4', $P['pack_trim2']['sequences'] === [3, 4]);
 ok('Durée : fin de l’année scolaire', $P['pack_seq1']['duree'] === 'fin_annee_scolaire');
-ok('Les packs sont connus du catalogue du code', isset(vrt_plans_catalogue_code()['pack_examen']) && isset(vrt_plans_catalogue_code()['abo_prof3_m']));
+ok('Les packs sont connus du catalogue du code', isset(vrt_plans_catalogue_code()['pack_examen']) && isset(vrt_plans_catalogue_code()['abo_profmat1_m']));
 
 titre('② Formules élève retirées de la vente');
 $db = ['elearning' => ['plans' => []]];
 ok('abo_starter_m : plus de prix (refus)', vrt_prix_catalogue($db, 'subscription', 'abo_starter_m') === null);
 ok('abo_famille_a : plus de prix (refus)', vrt_prix_catalogue($db, 'subscription', 'abo_famille_a') === null);
-ok('abo_prof6_m (enseignant) : toujours en vente', vrt_prix_catalogue($db, 'subscription', 'abo_prof6_m') === 4000);
+ok('abo_profmat2_m (enseignant) : toujours en vente', vrt_prix_catalogue($db, 'subscription', 'abo_profmat2_m') === 2500);
 $dbR = ['elearning' => ['plans' => [['id' => 'abo_pro_m', 'formule' => true, 'prix' => 1600, 'grille' => '20261112', 'venteApresPacks' => true]]]];
 ok('Remise en vente explicite par l’administration (venteApresPacks)', vrt_prix_catalogue($dbR, 'subscription', 'abo_pro_m') === 1600);
 $dbV = ['elearning' => ['plans' => [['id' => 'abo_pro_m', 'formule' => true, 'prix' => 1600, 'grille' => '20261112', 'enVente' => true]]]];
@@ -81,7 +81,7 @@ $dbBas = ['elearning' => ['plans' => [['id' => 'pack_examen', 'promoPrix' => 100
 ok('Plancher : jamais sous 50 % (faute de frappe à 100 F → 2 500 F)', vrt_prix_catalogue($dbBas, 'subscription', 'pack_examen') === 2500);
 $dbS = ['tarifs' => ['soldesPacks' => ['actif' => true, 'pct' => 30, 'debut' => jour(0), 'fin' => jour(5), 'libelle' => 'Soldes de Noël']], 'elearning' => ['plans' => []]];
 ok('Soldes −30 % sur tous les packs : séquence 1 050 F', vrt_prix_catalogue($dbS, 'subscription', 'pack_seq1') === 1050);
-ok('Les soldes ne touchent pas les formules enseignant', vrt_prix_catalogue($dbS, 'subscription', 'abo_prof3_m') === 2500);
+ok('Les soldes ne touchent pas les formules enseignant', vrt_prix_catalogue($dbS, 'subscription', 'abo_profmat1_m') === 2000);
 $dbS2 = $dbS; $dbS2['tarifs']['soldesPacks']['actif'] = false;
 ok('Soldes désactivées : prix plein', vrt_prix_catalogue($dbS2, 'subscription', 'pack_seq1') === 1500);
 $dbSP = $dbS; $dbSP['elearning']['plans'] = [['id' => 'pack_seq1', 'promoPrix' => 1200]];

@@ -74,6 +74,9 @@ EN_PLUS = [re.compile(x) for x in (
     r'^plateforme/index\.html$',
     r'^livrets/mode-emploi\.html$',
     r'^seo/.+\.html$',
+    # 03/12/2026 « toutes les pages avec l'ancien style » : l'accueil des
+    # Scènes vivantes (les scènes elles-mêmes gardent leur théâtre).
+    r'^scenes/index\.html$',
 )]
 
 # OUTILS DE TRAVAIL : l'écran appartient à la planche. Barre de la vitrine
@@ -853,7 +856,24 @@ html body #mx .mx-puces :is(span,a,button){background:none!important;border:0!im
 :is(:is(.card,.tile) > a.dl:only-of-type,:is(.card,.tile,.loupe) a.go,.pl-go,#vrt-lien) *{color:var(--vt,var(--trait,#1E499B))!important}
 :is(:is(.card,.tile) > a.dl:only-of-type,:is(.card,.tile,.loupe) a.go,a.pl-c,#vrt-lien):hover :is(.pl-go,#vrt-lien),:is(:is(.card,.tile,.loupe) a.go,#vrt-lien):hover{filter:none;text-decoration:underline}
 /* Illustration de profil (titres du plan : Élèves, Parents, Enseignants…). */
-a.pl-c .pl-go{align-self:center!important}  /* cartes du plan : contenu centré */
+a.pl-c .pl-go{align-self:center!important}
+/* 03/12/2026 « trop sombre, corrige » (Jacques) : les blocs bleu nuit (.upsell
+   « VÉRITAS promeut l'excellence », bandeau .vabo-sticky) et les encadrés en
+   dégradé plein (.p.cc, .p.ex « 100 % ») passent en clair : fond pâle teinté,
+   texte bleu nuit, chiffre de la teinte. Cartes intérieures blanches, sans cadre. */
+:root:not([data-vrt-theme="sombre"]) :is(.upsell,.vabo-sticky,#vrt-clair){background:#F3F6FC!important;background-image:none!important;color:#001136!important;box-shadow:none!important;border-color:transparent!important}
+:root:not([data-vrt-theme="sombre"]) :is(.upsell,.vabo-sticky,#vrt-clair) :is(h2,h3,h4,p,li,span,strong,b,div){color:#001136!important}
+:root:not([data-vrt-theme="sombre"]) :is(.upsell,.vabo-sticky,#vrt-clair) p{color:#4D5163!important}
+:root:not([data-vrt-theme="sombre"]) :is(.upsell,#vrt-clair)::before,:root:not([data-vrt-theme="sombre"]) :is(.upsell,#vrt-clair)::after{display:none!important}
+:root:not([data-vrt-theme="sombre"]) .upsell :is(div,article):not(:has(div)){background:#fff!important;border-color:transparent!important;box-shadow:none!important}
+:root:not([data-vrt-theme="sombre"]) :is(.vabo-sticky,#vrt-clair) a:not([class*="vrtc"]){color:#1E499B!important}
+:root:not([data-vrt-theme="sombre"]) :is(.p.cc,.p.ex,#vrt-clair){background-image:none!important;color:#001136!important;box-shadow:none!important}
+:root:not([data-vrt-theme="sombre"]) .p.cc{background:#E7F6F1!important}
+:root:not([data-vrt-theme="sombre"]) .p.ex{background:#EAF0FB!important}
+:root:not([data-vrt-theme="sombre"]) :is(.p.cc,.p.ex) *{color:#33384A!important}
+:root:not([data-vrt-theme="sombre"]) .p.cc :is(b,strong,.big,big,span:first-child){color:#0B6B55!important}
+:root:not([data-vrt-theme="sombre"]) .p.ex :is(b,strong,.big,big,span:first-child){color:#1E499B!important}
+  /* cartes du plan : contenu centré */
 img.i3d.i3d-photo{border-radius:50%!important;object-fit:cover!important;box-shadow:0 4px 12px rgba(0,17,54,.18)}
 img.i3d.i3d-profil{border-radius:50%!important;object-fit:cover!important;box-shadow:0 6px 16px rgba(0,17,54,.18)}
 img.i3d.i3d-profil{width:72px!important;height:72px!important;display:block;margin:0 auto 6px}
@@ -917,7 +937,7 @@ def retirer_blocs(s):
     return re.sub(r'<!--vrt-habillage:([a-z]+)-->[\s\S]*?<!--/vrt-habillage:\1-->\n', '', s)
 
 
-REV_HABILLAGE = '.41'   # 03/12/2026 : illustrations photographiques des personnes ;   # 03/12/2026 : liens au lieu des boutons pleins, icônes du plan ;   # 03/12/2026 : sans cadres sur toutes les familles ;   # 02/12/2026 : sans cadres, puces de cours, interligne ;   # 02/12/2026 : icônes 3D à nu, en-tête de cours, avatar Ambassa ;   # 02/12/2026 : icônes 3D et numérotation des pages de cours ;   # 02/12/2026 : polices des pages de cours (Roboto) ;   # 30/10/2026 (sombre par inversion, traducteur, jeton IA) — à changer quand veritas-habillage.css, veritas-harmonie.js ou vitrine.js changent
+REV_HABILLAGE = '.43'   # 03/12/2026 : accueil des scènes, icônes restantes ;   # 03/12/2026 : blocs sombres en clair ;   # 03/12/2026 : illustrations photographiques des personnes ;   # 03/12/2026 : liens au lieu des boutons pleins, icônes du plan ;   # 03/12/2026 : sans cadres sur toutes les familles ;   # 02/12/2026 : sans cadres, puces de cours, interligne ;   # 02/12/2026 : icônes 3D à nu, en-tête de cours, avatar Ambassa ;   # 02/12/2026 : icônes 3D et numérotation des pages de cours ;   # 02/12/2026 : polices des pages de cours (Roboto) ;   # 30/10/2026 (sombre par inversion, traducteur, jeton IA) — à changer quand veritas-habillage.css, veritas-harmonie.js ou vitrine.js changent
 
 
 def _empreinte(chemin):

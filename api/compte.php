@@ -133,6 +133,7 @@ if ($action === 'profil' && $method === 'POST') {
     $fpp = @fopen($DB_FILE, 'c+');
     if (!$fpp) cpt_out(['ok' => false, 'error' => 'Base indisponible'], 503);
     if (!flock($fpp, LOCK_EX)) { fclose($fpp); cpt_out(['ok' => false, 'error' => 'Base occupée — réessayez'], 503); }
+    if (($fpp = vrt_db_suivre($fpp, $DB_FILE)) === false) cpt_out(['ok' => false, 'error' => 'Base occupée — réessayez'], 503);
     $curp = stream_get_contents($fpp);
     $cdbp = json_decode((string) $curp, true);
     if (!is_array($cdbp)) { flock($fpp, LOCK_UN); fclose($fpp); cpt_out(['ok' => false, 'error' => 'Base illisible'], 503); }
@@ -341,6 +342,7 @@ if ($codeParrainSaisi !== '' && function_exists('vrt_parr_resoudre')) {
 $fp = @fopen($DB_FILE, 'c+');
 if (!$fp) cpt_out(['ok' => false, 'error' => 'Base indisponible'], 503);
 if (!flock($fp, LOCK_EX)) { fclose($fp); cpt_out(['ok' => false, 'error' => 'Base occupée — réessayez'], 503); }
+if (($fp = vrt_db_suivre($fp, $DB_FILE)) === false) cpt_out(['ok' => false, 'error' => 'Base occupée — réessayez'], 503);
 
 $cur = stream_get_contents($fp);
 $cdb = json_decode((string) $cur, true);

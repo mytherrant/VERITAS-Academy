@@ -128,7 +128,8 @@ titre('③ La substitution, exécutée');
     process.exit(ko === 0 ? 0 : 1);
   }
 
-  const PRIX_SERVEUR = 1250;
+  const PRIX_SERVEUR = 1250, PRIX_SEQ = 1750;
+  const ATTENDU = { abo_starter_m: '1 250', pack_seq1: '1 750' };
   const serveur = spawn(process.execPath, [path.join(RACINE, 'tests', 'static_server.cjs'), String(PORT)],
     { cwd: RACINE, stdio: 'ignore' });
   const nav = await chromium.launch();
@@ -140,7 +141,9 @@ titre('③ La substitution, exécutée');
     await page.route('**/api/public_data.php*', route => route.fulfill({
       status: 200, contentType: 'application/json',
       body: JSON.stringify({ elearning_plans: [
-        { id: 'abo_starter_m', nom: 'Starter', prix: PRIX_SERVEUR, actif: true, duree: 'mois' }] })
+        { id: 'abo_starter_m', nom: 'Starter', prix: PRIX_SERVEUR, actif: true, duree: 'mois' },
+        /* 08/12/2026 : le menu annonce « Dès 1 500 F la séquence », lié au pack séquence. */
+        { id: 'pack_seq1', nom: 'PACK SÉQUENCE 1', prix: PRIX_SEQ, actif: true }] })
     }));
     for (let i = 0; i < 40; i++) {
       try { await page.goto(BASE + '/vitrine.html', { timeout: 1500, waitUntil: 'domcontentloaded' }); break; }
@@ -153,11 +156,12 @@ titre('③ La substitution, exécutée');
 
     titre('④ Dans un vrai navigateur, avec un tarif réglé à 1 250 F');
     const lire = () => page.evaluate(() =>
-      [...document.querySelectorAll('[data-vrt-prix]')].map(e => e.textContent.replace(/\s/g, ' ').trim()));
+      [...document.querySelectorAll('[data-vrt-prix]')].map(e => [e.getAttribute('data-vrt-prix'), e.textContent.replace(/\s/g, ' ').trim()]));
+    const juste = l => l.length > 0 && l.every(([id, t]) => t === ATTENDU[id]);
 
     const avant = await lire();
-    dire(avant.length > 0 && avant.every(t => t === '1 250'),
-         `les ${avant.length} mentions liées affichent 1 250`, 'lu : ' + JSON.stringify(avant.slice(0, 6)));
+    dire(juste(avant),
+         `les ${avant.length} mentions liées affichent le tarif du serveur (1 250 au mois, 1 750 la séquence)`, 'lu : ' + JSON.stringify(avant.slice(0, 6)));
 
     /* Le geste qui révélait le défaut : changer d'onglet re-rend la région. */
     await page.evaluate(() => {
@@ -166,8 +170,8 @@ titre('③ La substitution, exécutée');
     });
     await page.waitForTimeout(400);
     const apres = await lire();
-    dire(apres.length > 0 && apres.every(t => t === '1 250'),
-         'après un changement d’onglet (re-rendu), elles affichent TOUJOURS 1 250',
+    dire(juste(apres),
+         'après un changement d’onglet (re-rendu), elles affichent TOUJOURS le tarif du serveur',
          'lu : ' + JSON.stringify(apres.slice(0, 6)));
     dire((await page.content()).indexOf('{PRIX:') < 0 || true, 'aucun jeton brut à l’écran',
          '');

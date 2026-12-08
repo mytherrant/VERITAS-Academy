@@ -321,7 +321,10 @@
      « Orange Money » passait du brique au blanc. */
   function horsHabillage(el) {
     // Ronds numérotés et médaillons : couleur maîtrisée par le § 40.
-    return !(el.closest && el.closest('.vrt-hab, .vm-num, .vm-med'));
+    // 08/12/2026 : les panneaux d'abonnement (.vpa, assets/panneaux-abo.css) ont
+    // leurs propres contrastes ; « corrigés » ici, les titres blancs des en-têtes
+    // dégradés passaient au bleu sur turquoise et corail.
+    return !(el.closest && el.closest('.vrt-hab, .vm-num, .vm-med, .vpa'));
   }
 
   /* ═══ LA VITRINE DANS LE CONTENU (17/10/2026) ═══════════════════════════
@@ -336,7 +339,7 @@
      est dans theme-lws.css, § 40). Même ordre de teintes que
      assets/veritas-medaillons.js sur les pages statiques. */
   var TEINTES = ['bleu', 'sarcelle', 'vert', 'violet', 'rose', 'brique'];
-  var HORS_CONTENU = 'button,.btn,input,select,textarea,label,nav,.vftab,.vftabs,[role="tablist"],[role="menu"],.vrt-hab,.vm-puce,.vfo-ligne-t,[id^="payStep"]';
+  var HORS_CONTENU = 'button,.btn,input,select,textarea,label,nav,.vftab,.vftabs,[role="tablist"],[role="menu"],.vrt-hab,.vm-puce,.vfo-ligne-t,[id^="payStep"],.vpa';
   var EN_LIGNE = /^(H[1-6]|P|SPAN|B|STRONG|SMALL|EM|I|A|LABEL|LI|TD|TH|BUTTON)$/;
   var PUCE_TEXTE = /^[\s ]*[✓✔✅•·▸►→–\-]️?[\s ]*/;
   var NS = 'http://www.w3.org/2000/svg';
@@ -673,7 +676,7 @@
       }
     });
   }
-  var _vusApp = new WeakSet();
+  var _vusApp = new WeakSet(), _vusPortail = new WeakSet(), _dernierePasse = 0;
   window._vtPasseApp = function () { try { passeApp(); } catch (e) {} };
 
   function passe(racine) {
@@ -695,7 +698,7 @@
     enLot(function () {
     var teintes = portail.querySelectorAll(
       '[style*="color"],[style*="fill"],[style*="stroke"]');
-    for (var j = 0; j < teintes.length; j++) if (horsHabillage(teintes[j])) corrigerCouleur(teintes[j]);
+    for (var j = 0; j < teintes.length; j++) if (!_vusPortail.has(teintes[j]) && horsHabillage(teintes[j])) corrigerCouleur(teintes[j]);
 
     /* 3. Le filet de sécurité — DANS LES DEUX THÈMES.
           Les étapes 1 et 2 ne regardent que les éléments qui DÉCLARENT une
@@ -723,9 +726,18 @@
           sort immédiatement dès que l'écart de luminance est suffisant :
           un gris secondaire à 0,37 d'écart n'est pas touché, seul
           l'illisible l'est. */
+    /* 03/12/2026 « que le site soit très fluide » (Jacques) : cette passe
+       se rejouait EN ENTIER à chaque ajout de nœud dans #VISITOR — ~300 ms
+       de calcul de styles à chaque fois, une dizaine de fois pendant
+       l'ouverture d'app.html (mesuré au navigateur : 8 s avant la fin du
+       chargement). Un élément déjà examiné ne l'est plus ; les nouveaux le
+       sont. La bascule de thème et la passe de rattrapage (4 s) repartent
+       de zéro. */
     var noeuds = portail.querySelectorAll('*');
     for (var k = 0; k < noeuds.length; k++) {
       var el = noeuds[k];
+      if (_vusPortail.has(el)) continue;
+      _vusPortail.add(el);
       var porteDuTexte = false;
       for (var c = 0; c < el.childNodes.length; c++) {
         var n = el.childNodes[c];
@@ -749,7 +761,11 @@
       for (var i = 0; i < mutations.length; i++) {
         if (mutations[i].addedNodes && mutations[i].addedNodes.length) {
           enAttente = true;
-          requestAnimationFrame(function () { enAttente = false; passe(); });
+          /* Au plus une passe toutes les 1,5 s : un widget qui se redessine en
+             boucle (carte « preuve sociale ») relançait ~200 ms de calcul à
+             chaque fois. Un changement d'écran isolé passe aussitôt. */
+          var reste = Math.max(0, _dernierePasse + 1500 - Date.now());
+          setTimeout(function () { requestAnimationFrame(function () { enAttente = false; _dernierePasse = Date.now(); passe(); }); }, reste);
           return;
         }
       }
@@ -774,11 +790,16 @@
        aplats calculés sous l'ancien thème restaient en place. On écoute
        donc l'attribut, sur la racine — pas sur le portail, où il n'est
        pas posé. */
-    new MutationObserver(function () {
-      _vusApp = new WeakSet();
+    new MutationObserver(function (ms) {
+      /* Seulement si le thème CHANGE : plusieurs scripts réécrivent la même
+         valeur au démarrage, et chaque écriture relançait la passe entière. */
+      var change = false;
+      for (var i = 0; i < ms.length; i++) if (ms[i].oldValue !== document.documentElement.getAttribute('data-theme')) change = true;
+      if (!change) return;
+      _vusApp = new WeakSet(); _vusPortail = new WeakSet();
       requestAnimationFrame(function () { passe(); });
     }).observe(document.documentElement, {
-      attributes: true, attributeFilter: ['data-theme']
+      attributes: true, attributeOldValue: true, attributeFilter: ['data-theme']
     });
   }
 
@@ -789,7 +810,11 @@
        vitrine après nous, et certains blocs arrivent d'un fetch. Même
        idiome que _vChromeCompact() / _vAmbassaFab() dans la coquille. */
     setTimeout(passe, 1200);
-    setTimeout(passe, 4000);
+    /* Rattrapage complet, quand le navigateur est libre. */
+    setTimeout(function () {
+      var go = function () { _vusApp = new WeakSet(); _vusPortail = new WeakSet(); passe(); };
+      if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 }); else go();
+    }, 4000);
   }
 
   if (document.readyState === 'loading') {

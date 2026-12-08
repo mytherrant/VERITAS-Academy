@@ -1,0 +1,116 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   L'APPLICATION HABILLÉE COMME APPRENDRE (08/12/2026)
+   « Harmonise la mise en page de la page abonnement comme Apprendre, les icônes
+   en 3D, ainsi que toutes les pages de app » (Jacques).
+
+   · En-têtes de section (.acc-head, 31 pages de l'application) : alignés à
+     gauche comme les titres d'Apprendre, l'illustration 3D à côté du titre,
+     le chapeau en texte simple (plus d'italique à empattements ni de pastille
+     cerclée, plus de soulignement doré).
+   · Pastilles décoratives dont assets/icones3d-app.js a posé l'illustration 3D
+     (.i3d-ok) : le cercle, la bordure et le fond disparaissent, l'image suffit.
+   · Encart « code ami » : texte à gauche, cadeau 3D, bouton à droite.
+   Le préfixe :is(#VISITOR×5, html) passe devant theme-lws.css sur toute page.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── En-têtes de section ── */
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .acc-head{
+  display:block !important; width:auto !important; max-width:1176px !important; margin:34px auto 18px !important; padding:0 !important; text-align:left !important;
+  background:none !important; border:0 !important; box-shadow:none !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .acc-head::before,
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .acc-head::after,
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .acc-head .acc-pill::after,
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .acc-head .acc-pill::before{ content:none !important; display:none !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .acc-head .acc-pill{
+  display:flex !important; align-items:center !important; justify-content:flex-start !important; gap:12px !important;
+  margin:0 !important; padding:0 !important; background:none !important; border:0 !important; box-shadow:none !important;
+  color:#001136 !important; font:600 clamp(22px, 2.4vw, 28px)/1.25 Poppins, sans-serif !important; letter-spacing:-.01em !important; text-align:left !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .acc-head .acc-sub{
+  max-width:82ch !important; margin:8px 0 0 !important; padding:0 !important; text-align:left !important;
+  font:400 15.5px/1.6 Poppins, sans-serif !important; font-style:normal !important; color:#4D5163 !important;
+}
+
+/* ── Pastilles devenues illustrations 3D ── */
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .i3d-ok{
+  background:none !important; border:0 !important; box-shadow:none !important; outline:0 !important; border-radius:0 !important; padding:0 !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .i3d-ok::before,
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .i3d-ok::after{ content:none !important; display:none !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .i3d-ok > img.i3d{
+  display:block !important; width:100% !important; height:100% !important; max-width:none !important; object-fit:contain !important;
+  filter:drop-shadow(0 4px 6px rgba(0,17,54,.12)) !important; user-select:none !important; pointer-events:none !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .acc-pill .ic.i3d-ok{ width:46px !important; height:46px !important; flex:0 0 46px !important; transform:none !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vgain-ic.i3d-ok{ width:64px !important; height:64px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vfo-ami-ic.i3d-ok{ width:52px !important; height:52px !important; flex:0 0 52px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .ct-ico.i3d-ok{ width:30px !important; height:30px !important; flex:0 0 30px !important; }
+
+/* Icône 3D posée dans un en-tête qui porte aussi du texte (carte de catégorie e-learning) */
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) img.i3d-txt{
+  flex:0 0 auto !important; object-fit:contain !important; filter:drop-shadow(0 3px 4px rgba(0,17,54,.12)) !important; vertical-align:middle !important;
+}
+/* Les médaillons gardent leur taille d'origine : l'illustration la remplit. */
+
+/* ── Encart code ami : à gauche, comme les encarts d'Apprendre ── */
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vfo-ami{ text-align:left !important; align-items:center !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vfo-ami-tx{ text-align:left !important; }
+@media (max-width:620px){
+  :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vfo-ami{ display:grid !important; grid-template-columns:52px minmax(0, 1fr) !important; gap:12px 14px !important; }
+  :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vfo-ami-btn{ grid-column:1 / -1 !important; justify-self:start !important; }
+  :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .acc-head{ margin:26px auto 14px !important; }
+}
+
+/* ── Bandeaux d'ouverture des écrans publics (.vh-hero.vh-app) ──────────────
+   08/12/2026 — « des pages non converties (Nos partenaires, Partenariat…) :
+   identifie les cas pareils et corrige tout » (Jacques). assets/vitrine.js place
+   le premier titre de chaque écran public de l'application (partenaires,
+   partenariat, trophées, classement, épreuves, labos, orientation, jeux,
+   contact, actualités, photos…) dans un bandeau bleu maillé. Il prend ici le
+   dessin d'Apprendre : fond clair, titre marine à gauche avec son illustration
+   3D, chapeau gris en texte simple. Un seul endroit pour tous ces écrans. */
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vh-hero.vh-app{
+  background:none !important; background-color:transparent !important; background-image:none !important; color:#001136 !important;
+  max-width:1176px !important; margin:28px auto 22px !important; padding:0 !important; border-radius:0 !important; border:0 !important;
+  box-shadow:none !important; text-align:left !important; overflow:visible !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vh-hero.vh-app::before,
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vh-hero.vh-app::after{ content:none !important; display:none !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vh-hero.vh-app > *{ max-width:none !important; margin-left:0 !important; margin-right:0 !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vh-hero.vh-app :is(.pgt, .vsec-title){
+  display:flex !important; flex-direction:row !important; align-items:center !important; justify-content:flex-start !important; gap:14px !important;
+  margin:0 !important; padding:0 !important; background:none !important; border:0 !important; text-align:left !important;
+  font:700 clamp(24px, 2.6vw, 32px)/1.2 Poppins, system-ui, sans-serif !important; letter-spacing:-.01em !important;
+  color:#001136 !important; -webkit-text-fill-color:#001136 !important; fill:#001136 !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vh-hero.vh-app :is(.pgt, .vsec-title) .vm-flux{ display:inline-flex !important; align-items:center !important; gap:14px !important; font:inherit !important; color:inherit !important; -webkit-text-fill-color:inherit !important;
+  border:0 !important; outline:0 !important; border-radius:0 !important; background:none !important; box-shadow:none !important; padding:0 !important; margin:0 !important; width:auto !important; justify-content:flex-start !important; flex:0 1 auto !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vh-hero.vh-app :is(.pgt, .vsec-title, .vm-flux)::before,
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vh-hero.vh-app :is(.pgt, .vsec-title, .vm-flux)::after{ content:none !important; display:none !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vh-hero.vh-app :is(.pgt, .vsec-title) :is(.vm-med, .vt-ico-pre, .vsec-ico, .pgt-ico, .i3d-ok, > svg:first-child){
+  width:52px !important; height:52px !important; flex:0 0 52px !important; margin:0 !important; border-radius:0 !important;
+  background:none !important; border:0 !important; box-shadow:none !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vh-hero.vh-app > :not(:first-child){
+  max-width:82ch !important; margin:8px 0 0 !important; padding:0 !important; background:none !important; border:0 !important; text-align:left !important;
+  font:400 15.5px/1.6 Poppins, sans-serif !important; font-style:normal !important; color:#4D5163 !important; -webkit-text-fill-color:#4D5163 !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vh-hero.vh-app :is(strong, b){ color:#001136 !important; -webkit-text-fill-color:#001136 !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vh-hero.vh-app .badge{ background:#0E7C86 !important; color:#fff !important; -webkit-text-fill-color:#fff !important; }
+@media (max-width:620px){
+  :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vh-hero.vh-app{ margin:18px auto 16px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vh-hero.vh-app :is(.pgt, .vsec-title) :is(.vm-med, .vt-ico-pre, .vsec-ico, .pgt-ico, .i3d-ok, > svg:first-child){ width:42px !important; height:42px !important; flex-basis:42px !important; }
+}
+
+/* ── En-tête de la Librairie (boutique) : même titre que les bandeaux ci-dessus ── */
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vbq-tete h1{
+  display:flex !important; align-items:center !important; justify-content:flex-start !important; gap:14px !important; text-align:left !important;
+  margin:0 0 8px !important; padding:0 !important; background:none !important; border:0 !important;
+  font:700 clamp(24px, 2.6vw, 32px)/1.2 Poppins, system-ui, sans-serif !important; letter-spacing:-.01em !important;
+  color:#001136 !important; -webkit-text-fill-color:#001136 !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vbq-tete h1 .vsec-ico{ width:52px !important; height:52px !important; flex:0 0 52px !important; }
+@media (max-width:620px){
+  :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vbq-tete h1 .vsec-ico{ width:42px !important; height:42px !important; flex-basis:42px !important; }
+}

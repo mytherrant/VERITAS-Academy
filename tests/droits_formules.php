@@ -20,6 +20,7 @@ $TMP = sys_get_temp_dir() . '/vrt_droits_banc_' . getmypid() . '_' . bin2hex(ran
 @mkdir("$TMP/classes", 0700, true);
 @mkdir("$TMP/rate", 0700, true);
 define('VRT_CLASSES_DIR', "$TMP/classes");
+define('VRT_MATIERES_DIR', "$TMP/matieres");
 define('VRT_RATE_DIR', "$TMP/rate");
 define('VRT_DB_FICHIER', "$TMP/veritas_db.json");
 register_shutdown_function(function () use ($TMP) {
@@ -144,14 +145,18 @@ ok('formule toutes classes : tout passe sans rien retenir', vrt_classe_couverte(
 
 titre('5. Formules enseignant au catalogue');
 $cat = vrt_plans_formules();
-$prix = ['abo_prof3_m' => 2500, 'abo_prof3_a' => 21000, 'abo_prof6_m' => 4000, 'abo_prof6_a' => 33500,
+$prix = ['abo_profmat1_m' => 2000, 'abo_profmat1_a' => 15000, 'abo_profmat2_m' => 2500, 'abo_profmat2_a' => 20000,
          'abo_proftout_m' => 6000, 'abo_proftout_a' => 50000];
 $mal = [];
 foreach ($prix as $id => $p) if ((int) ($cat[$id]['prix'] ?? 0) !== $p) $mal[] = "$id=" . ($cat[$id]['prix'] ?? 'absent');
 ok('prix au mois et à l’année', !$mal, implode(', ', $mal));
 ok('durée mensuelle / annuelle', ($cat['abo_prof6_m']['duree'] ?? '') === 'mensuel' && ($cat['abo_prof6_a']['duree'] ?? '') === 'annuel');
 ok('public enseignant', ($cat['abo_prof3_m']['public'] ?? '') === 'enseignant');
-ok('prix de catalogue exigé au paiement', vrt_prix_catalogue([], 'subscription', 'abo_prof3_m') === 2500);
+ok('prix de catalogue exigé au paiement', vrt_prix_catalogue([], 'subscription', 'abo_profmat1_a') === 15000);
+ok('Prof 3 / 6 classes hors vente (08/12/2026) : plus aucun prix, donc aucun paiement accepté',
+   vrt_prix_catalogue([], 'subscription', 'abo_prof3_m') === null && vrt_prix_catalogue([], 'subscription', 'abo_prof6_a') === null);
+ok('… même si la base garde leur ancienne ligne', vrt_prix_catalogue(['elearning' => ['plans' => [['id' => 'abo_prof3_m', 'prix' => 2500, 'formule' => true, 'grille' => '20261112']]]], 'subscription', 'abo_prof3_m') === null);
+ok('… sauf remise en vente explicite par l’administration', vrt_prix_catalogue(['elearning' => ['plans' => [['id' => 'abo_prof3_m', 'prix' => 2500, 'formule' => true, 'grille' => '20261112', 'enVente' => true]]]], 'subscription', 'abo_prof3_m') === 2500);
 
 titre('5 bis. Grille du 12/11/2026 face aux prix déjà en base');
 /* 01/12/2026 : les formules élève au mois/à l'année sont retirées de la vente par
@@ -169,6 +174,63 @@ ok('… et ses avantages sont ceux du code', !in_array('Tuteur IA sans limite', 
 ok('prix réglé par l’administration APRÈS la grille : il l’emporte (1 100 F)', vrt_prix_catalogue($dbAncien, 'subscription', 'abo_starter_m') === 1100);
 $dbRetire = ['elearning' => ['plans' => [['id' => 'abo_elite_m', 'prix' => 3000, 'formule' => true, 'actif' => false]]]];
 ok('une formule retirée de la vente le reste, même ancienne', vrt_prix_catalogue($dbRetire, 'subscription', 'abo_elite_m') === null);
+
+titre('5 ter. Formules enseignant PAR MATIÈRE (08/12/2026)');
+$attM = ['1re-a-seq1-allemand' => 'allemand', '3e-blanc-allemand' => 'allemand', '3e-maths-thales' => 'maths',
+         '2nde-c-physique-ondes' => 'pct', 'tle-d-chimie-esters' => 'pct', '4e-de-r02' => 'allemand', '1re-zh-budan' => 'chinois',
+         '2nde-a-histoire-disciplines' => 'hgecm', '3e-ecm-r01' => 'hgecm', '2nde-a-geo-cartes' => 'hgecm',
+         '2nde-a-francais-enonciation' => 'francais', '3e-seq2-etudetexte' => 'francais', '1re-c-seq1-mathematiques' => 'maths',
+         '6e-sciences-cellule' => 'sciences', 'tle-orient-bac' => '', '1re-esf-alarme' => 'esf', '3e-blanc-t1-svt' => 'svt'];
+$mal = [];
+foreach ($attM as $id => $m) if (vrt_matiere_de_lecon($id) !== $m) $mal[] = "$id→" . vrt_matiere_de_lecon($id);
+ok('matière lue dans l’identifiant (regroupements HG+ECM, PCT, français)', !$mal, implode(', ', $mal));
+$attL = ['Mathématiques (séries C et E)' => 'maths', 'Physique, chimie et technologie' => 'pct', 'SVTEEHB' => 'svt',
+         'Éducation à la citoyenneté et à la morale' => 'hgecm', 'Français : étude de texte' => 'francais', 'Allemand' => 'allemand',
+         'Langue française (séries A et ABI)' => 'francais', 'Histoire-Géographie' => 'hgecm', 'Maths et PCT' => ''];
+$mal = [];
+foreach ($attL as $l => $m) if (vrt_matiere_normaliser($l) !== $m) $mal[] = $l . "→" . vrt_matiere_normaliser($l);
+ok('matière d’un document du catalogue (libellé)', !$mal, implode(', ', $mal));
+$dbM = ['elearning' => ['abonnements' => [abo('p1', 'abo_profmat1_a', $futur), abo('p2', 'abo_profmat2_m', $futur),
+        abo('mix', 'abo_starter_m', $futur), abo('mix', 'abo_profmat1_m', $futur), abo('vieux', 'abo_prof3_a', $futur)]]];
+$d1 = vrt_droits_compte(compte('p1', ['abo_profmat1_a']), $dbM);
+ok('Prof 1 matière : 0 classe entière, 1 matière, 40 questions/jour', $d1['classes'] === 0 && $d1['matieres'] === 1 && $d1['iaJour'] === 40, json_encode($d1));
+$a1 = compte('p1', []);
+$r = vrt_lecon_couverte($a1, $d1, '3e', 'allemand');
+ok('première leçon d’allemand : il faut confirmer', $r['etat'] === 'a_choisir' && $r['quoi'] === 'matiere' && $r['options'] === ['allemand'], json_encode($r));
+ok('rien n’est retenu sans confirmation', vrt_matieres_compte($a1) === []);
+ok('confirmée : l’allemand est retenu', vrt_lecon_couverte($a1, $d1, '3e', 'allemand', true)['etat'] === 'ok' && isset(vrt_matieres_compte($a1)['allemand']));
+ok('… et l’allemand de TOUTES les classes s’ouvre, de la 4ᵉ à la Tˡᵉ', vrt_lecon_couverte($a1, $d1, '4e', 'allemand')['etat'] === 'ok' && vrt_lecon_couverte($a1, $d1, 'tle-a', 'allemand')['etat'] === 'ok');
+$r = vrt_lecon_couverte($a1, $d1, '3e', 'maths', true);
+ok('le prof d’allemand ne prend pas les maths, même avec « retenir »', $r['etat'] === 'complet' && $r['quoi'] === 'matiere' && !isset(vrt_matieres_compte($a1)['maths']), json_encode($r));
+ok('aucune classe retenue par une formule par matière', vrt_classes_compte($a1) === []);
+ok('leçon sans matière (orientation) : ouverte', vrt_lecon_couverte($a1, $d1, 'tle', '')['etat'] === 'ok');
+$d2 = vrt_droits_compte(compte('p2', ['abo_profmat2_m']), $dbM);
+$a2 = compte('p2', []);
+ok('Prof 2 matières : 2 matières', $d2['matieres'] === 2 && $d2['classes'] === 0);
+$r = vrt_lecon_couverte($a2, $d2, '6e', 'sciences', true);
+ok('« Sciences » : choisir PCT ou SVT, rien de retenu sans choix', $r['etat'] === 'a_choisir' && $r['options'] === ['pct', 'svt'] && vrt_matieres_compte($a2) === [], json_encode($r));
+ok('choix PCT : retenue, et la leçon de Sciences s’ouvre', vrt_lecon_couverte($a2, $d2, '6e', 'sciences', true, 'pct')['etat'] === 'ok' && isset(vrt_matieres_compte($a2)['pct']));
+ok('PCT retenue ouvre physique ET chimie (même famille)', vrt_lecon_couverte($a2, $d2, '1re-c', vrt_matiere_de_lecon('1re-c-chimie-x'))['etat'] === 'ok');
+ok('un choix hors des options est ignoré', vrt_lecon_couverte($a2, $d2, '5e', 'maths', true, 'svt')['etat'] === 'ok' && isset(vrt_matieres_compte($a2)['maths']) && !isset(vrt_matieres_compte($a2)['svt']));
+ok('2 places prises : la 3ᵉ matière est refusée', vrt_lecon_couverte($a2, $d2, '3e', 'svt', true)['etat'] === 'complet');
+ok('une matière retenue il y a moins de 30 jours ne se libère pas', vrt_matiere_liberer($a2, 'maths') === false);
+$ac = compte('course', []);
+ok('retenue sous verrou : la 1re matière passe', vrt_matiere_retenir($ac, 'allemand', 1) === true);
+ok('… une 2e matière demandée « en même temps » pour 1 place est refusée', vrt_matiere_retenir($ac, 'maths', 1) === false && array_keys(vrt_matieres_compte($ac)) === ['allemand']);
+ok('… redemander la même matière ne coûte rien', vrt_matiere_retenir($ac, 'allemand', 1) === true && count(vrt_matieres_compte($ac)) === 1);
+$dm = vrt_droits_compte(compte('mix', ['abo_starter_m', 'abo_profmat1_m']), $dbM);
+ok('Starter + Prof 1 matière : 1 classe ET 1 matière, jamais « tout »', $dm['classes'] === 1 && $dm['matieres'] === 1, json_encode($dm));
+$am = compte('mix', []);
+vrt_lecon_couverte($am, $dm, '3e', 'maths', true);                 // la matière d'abord
+ok('… maths retenue, la 3ᵉ ne l’est pas encore', isset(vrt_matieres_compte($am)['maths']) && vrt_classes_compte($am) === []);
+ok('… une leçon d’anglais de 3ᵉ prend alors la place de CLASSE', vrt_lecon_couverte($am, $dm, '3e', 'anglais', true)['etat'] === 'ok' && isset(vrt_classes_compte($am)['3e']));
+ok('… mais l’anglais de 1ʳᵉ reste fermé', vrt_lecon_couverte($am, $dm, '1re-c', 'anglais', true)['etat'] === 'complet');
+$dv = vrt_droits_compte(compte('vieux', ['abo_prof3_a']), $dbM);
+ok('ancien abonné Prof 3 classes : ses 3 classes jusqu’à échéance', $dv['classes'] === 3 && $dv['matieres'] === 0 && vrt_formule_enseignant(compte('vieux', ['abo_prof3_a']), $dbM));
+$dt = vrt_droits_formules()['proftout'];
+ok('Prof toutes matières : tout passe sans rien retenir', vrt_lecon_couverte(compte('t', []), $dt, '1re-d', 'philo', true)['etat'] === 'ok' && vrt_matieres_compte(compte('t', [])) === []);
+ok('Prof 1 matière = formule enseignant (évaluation par lien)', vrt_formule_enseignant(compte('p1', ['abo_profmat1_a']), $dbM));
+ok('résumé SMS : « 1 matiere, toutes les classes »', strpos(vrt_droits_resume('abo_profmat1_a'), '1 matiere, toutes les classes') === 0, vrt_droits_resume('abo_profmat1_a'));
 
 titre('6. Réglage par la base');
 $dbR = $db; $dbR['elearning']['droitsFormules'] = ['starter' => ['fichesSemaine' => 15, 'labos' => true]];

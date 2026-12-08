@@ -9,6 +9,7 @@
 <link rel="icon" href="../VERITAS_favicon_512.png">
 <link rel="preload" href="/assets/polices/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="apprendre.css?v=s20261202c">
+<link rel="stylesheet" href="/assets/panneaux-abo.css?v=20261208i">
 <link rel="stylesheet" href="jeu.css?v=20261112v">
 <link rel="stylesheet" href="modele.css?v=20261120a">
 <style>
@@ -52,7 +53,20 @@
 .profils-z{text-align:center;margin:10px 0 0}
 /* ── Mon année scolaire (10/11/2026) : calendrier, actualités MINESEC, classe virtuelle ── */
 .annee{margin-bottom:34px}
-.annee-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.annee-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.annee .mon-cal{margin-bottom:16px}
+.aujourdhui{margin-bottom:30px}
+.aujourdhui .blocs{margin-bottom:0}
+.aujourdhui .blocs:has(>:only-child){grid-template-columns:1fr}
+.bloc .seances{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.bloc .seances li{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;background:#F2F5FC;color:#1D2A4D}
+.bloc .seances li.fait{background:#E3F4E6;color:#0B6B1C;text-decoration:line-through}
+/* Ma semaine : une section, deux vues */
+.sem-vues{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#EDF2FB;margin:0 0 14px}
+.sem-vues button{border:0;background:none;border-radius:999px;padding:7px 16px;font:600 14px var(--sans);color:#1E499B;cursor:pointer}
+.sem-vues button[aria-selected="true"]{background:#1E499B;color:#fff}
+.sem-aide{margin:0 0 12px;font-size:14px;color:var(--gris)}
+@media print{body .ma-semaine[data-vue] .ms-t,body .ma-semaine .ms-mot,body .sem-vues,body #semP-mat,body .ma-semaine [data-s="pied"]{display:none!important}body .ma-semaine,body #semP-jour{display:block!important}}
 .carte-a{background:#fff;border-radius:20px;padding:20px;box-shadow:0 4px 0 var(--sable)}
 .carte-a h3{font:700 17px var(--serif);color:var(--titre);margin:0 0 12px;display:flex;align-items:center;gap:8px}
 .carte-a h3 .si{color:#1E499B}
@@ -106,6 +120,17 @@
 .act-l a:hover{background:#F7F9FE}
 .act-l b{display:block;font-size:14px;line-height:1.35;color:var(--titre);font-weight:600}
 .act-l small{font-size:12px;color:var(--gris)}
+/* 03/12/2026 : « mets un peu de couleur à infos MINESEC pour qu’on la remarque vite » (Jacques). */
+.carte-a.act-min{background:#EAF6EE;box-shadow:0 4px 0 #BCE0C8}
+.act-min h3{color:#0B5E33}
+.act-ico{flex:0 0 34px;object-fit:contain}
+.act-off{margin-left:auto;font:700 11px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:#fff;background:#0E7A43;border-radius:999px;padding:3px 9px}
+.act-min .act-l a{background:#fff;margin-bottom:6px}
+.act-min .act-l a:hover{background:#F4FBF6;box-shadow:0 0 0 2px #BCE0C8}
+.act-min .act-l b{color:#0B3D24}
+.act-min .act-src a{color:#0B5E33}
+.cv-img{width:44px;height:44px;object-fit:contain}
+.cv-i:has(.cv-img){background:none}
 .act-tag{display:inline-block;font:700 11px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:#C24E00;background:#FDF1E8;border-radius:999px;padding:2px 8px;margin-bottom:4px}
 .act-att,.act-vide{color:var(--gris);font-size:14px;margin:0}
 .cv{margin-top:16px}
@@ -163,6 +188,22 @@
 #classes button:hover{border-bottom-color:var(--k,#1E499B);background:none;transform:none}
 #classes button[aria-pressed="true"]{background:none;color:var(--k,#1E499B);border-bottom-color:var(--k,#1E499B);font-weight:700}
 #classes button.sep{margin-left:14px}
+/* 03/12/2026 — « Apprendre, pour qui ? » : les trois publics qu'on y envoie
+   (menu « Plus », Espace enseignant, Campus, Atelier). Sobre, comme la
+   consigne du 20/11 : une info = une ligne + un lien coloré. Fond blanc,
+   aucun aplat, l'or pour la seule action principale de chaque public. */
+.pourqui{margin:34px 0 8px}
+.pq-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pq{scroll-margin-top:90px;background:#fff;border:1px solid #D3D9E6;border-radius:14px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px}
+.pq:target{border-color:#1E499B;box-shadow:0 0 0 3px #DBE8FE}
+.pq-p{font:600 12px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:#1E499B;margin:0}
+.pq h3{font:600 18px/1.3 var(--sans);color:#001136;margin:0}
+.pq p.pq-t{font-size:14.5px;line-height:1.6;color:#4D5163;margin:0 0 6px}
+.pq-a{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.pq-or{display:inline-flex;align-items:center;gap:6px;background:#FFC93C;color:#001136;border-radius:999px;padding:9px 16px;font:600 13.5px var(--sans);text-decoration:none}
+.pq-l{display:inline-flex;align-items:center;gap:6px;color:#1E499B;font:600 13.5px var(--sans);text-decoration:none}
+.pq-l:hover,.pq-or:hover{text-decoration:underline}
+@media (max-width:900px){.pq-g{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="relief3d.css?v=s20261202a">
 </head>
@@ -187,33 +228,31 @@
     <div class="mosaique" aria-hidden="true" id="mosaique"></div>
   </section>
 
-  <div class="objectif-z"><div class="objectif" id="objectifJour"></div><div class="kalao-accueil" id="kalaoAccueil"></div></div>
-  <!-- 26/11/2026 : ce que la progression prévoit cette semaine, matière par matière (calendrier.js, maSemaine). -->
-  <section class="ma-semaine" id="maSemaine" aria-label="Ma semaine" hidden></section>
-  <!-- 02/12/2026 « le calendrier apparaît deux fois, mets tout au même endroit » (Jacques) : le compte à rebours
-       et les échéances vivent ici, sous Ma semaine ; Ma semaine ne répète plus le « J-… avant l'examen ». -->
-  <section class="mon-cal" aria-label="Calendrier scolaire">
-    <div class="carte-a"><h3><svg class="si" width="20" height="20" aria-hidden="true"><use href="/assets/veritas-icons.svg#i-calendar"/></svg>Calendrier scolaire</h3><div id="anCal"></div></div>
+  <!-- 08/12/2026 « Cette semaine, calendrier scolaire, ma semaine par heure, leçons du jour, reprendre,
+       mon année… trop de redondance, restructure tout » (Jacques). Trois horizons, chacun à UN endroit :
+         1. Aujourd'hui : objectif du jour, la leçon du jour (tirée du planning de la semaine) et « Reprendre » ;
+         2. Ma semaine : une seule section, deux vues (par matière / heure par heure) — avant, deux blocs
+            montraient les mêmes leçons avec chacun son en-tête ;
+         3. Mon année : calendrier et compte à rebours, actualités MINESEC, classe virtuelle — avant, le
+            calendrier était coincé entre les deux blocs de la semaine, loin du reste de l'année. -->
+  <section class="aujourdhui" aria-labelledby="aujT">
+    <div class="sec-t"><h2 id="aujT">Aujourd'hui</h2><span class="lu" id="aujD"></span></div>
+    <div class="objectif-z"><div class="objectif" id="objectifJour"></div><div class="kalao-accueil" id="kalaoAccueil"></div></div>
+    <div class="blocs" id="blocs"></div>
   </section>
-  <section class="ma-semaine edt" id="edtRev" aria-label="Mon emploi du temps de révision" hidden></section>
-  <div class="blocs" id="blocs"></div>
-  <!-- 13/11/2026 « trop touffu » : les matières d'abord, juste sous la classe choisie. -->
+
+  <section class="ma-semaine" id="maSemaine" aria-label="Ma semaine" hidden></section>
+
+  <!-- 13/11/2026 « trop touffu » : les matières juste après le travail du jour et de la semaine. -->
   <div class="sec-t"><h2 id="matsT">Mes matières</h2><a href="#defi">Défi express ›</a></div>
   <div class="mats" id="mats"></div>
-  <section class="gout" id="goutA" aria-labelledby="goutAT" hidden></section>
 
   <section class="annee" aria-labelledby="anneeT">
     <div class="sec-t"><h2 id="anneeT">Mon année</h2><span class="lu">Calendrier officiel 2026-2027</span></div>
+    <div class="carte-a mon-cal"><h3><svg class="si" width="20" height="20" aria-hidden="true"><use href="/assets/veritas-icons.svg#i-calendar"/></svg>Calendrier scolaire</h3><div id="anCal"></div></div>
     <div class="annee-g">
-      <div>
-        <!-- 11/11/2026 : la classe virtuelle vit sous le calendrier ; à droite,
-             les actualités seules. Avant, la carte du calendrier était étirée
-             à la hauteur des deux cartes de droite : ~740 px de vide. -->
-        <div class="carte-a cv" id="anCv"></div>
-      </div>
-      <div>
-        <div class="carte-a"><h3><svg class="si" width="20" height="20" aria-hidden="true"><use href="/assets/veritas-icons.svg#i-megaphone"/></svg>Actualités MINESEC</h3><div id="anAct" aria-live="polite"></div></div>
-      </div>
+      <div class="carte-a act-min"><h3><img class="act-ico" src="/assets/3d/r-parchemin.webp" width="34" height="34" alt="" aria-hidden="true" decoding="async" draggable="false">Actualités MINESEC<span class="act-off">Officiel</span></h3><div id="anAct" aria-live="polite"></div></div>
+      <div class="carte-a cv" id="anCv"></div>
     </div>
   </section>
 
@@ -240,6 +279,30 @@
 
   <div id="offreAccueil"></div>
 
+  <section class="pourqui" aria-labelledby="pqT">
+    <div class="sec-t"><h2 id="pqT">Apprendre, pour qui&nbsp;?</h2><a href="/app.html#tarifs">Tous les abonnements ›</a></div>
+    <div class="pq-g">
+      <article class="pq" id="pour-eleves">
+        <p class="pq-p">Élèves</p>
+        <h3>Toute ta classe, leçon par leçon</h3>
+        <p class="pq-t">Cours illustré, fiche de révision et quiz pour chaque leçon de la progression MINESEC. Tu paies la période que tu étudies : une séquence, un trimestre ou le pack examen.</p>
+        <div class="pq-a"><a class="pq-or" href="/app.html#tarifs">Choisir mon pack<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="pq-l" href="#classes">Essayer une leçon</a></div>
+      </article>
+      <article class="pq" id="pour-enseignants">
+        <p class="pq-p">Enseignants</p>
+        <h3>Vos leçons prêtes à projeter</h3>
+        <p class="pq-t">Ajoutez une partie de leçon au manuel de votre classe, imprimez-la ou partagez son lien avec vos élèves. Composez vos épreuves dans l'Atelier, envoyez une évaluation par lien et corrigez en ligne.</p>
+        <div class="pq-a"><a class="pq-or" href="/app.html#tarifs">Formules enseignant<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="pq-l" href="/enseignant/evaluations.html">Évaluation par lien</a><a class="pq-l" href="/plateforme/">Atelier de Français</a></div>
+      </article>
+      <article class="pq" id="pour-etablissements">
+        <p class="pq-p">Établissements</p>
+        <h3>Apprendre ouvert à toutes vos classes</h3>
+        <p class="pq-t">De la 6ᵉ à la Terminale, les mêmes leçons pour vos élèves et vos enseignants, avec VÉRITAS Campus pour gérer l'établissement : frais, bulletins bilingues, SMS aux parents.</p>
+        <div class="pq-a"><a class="pq-or" href="/decouvrir/devis.html">Demander un devis<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="pq-l" href="/campus/">Découvrir Campus</a><a class="pq-l" href="/adopter/">Adopter les cahiers</a></div>
+      </article>
+    </div>
+  </section>
+
   <p class="profils-z" style="color:var(--gris)">Déjà un compte ? <a href="/app.html#connexion">Je me connecte</a></p>
 </div></main>
 
@@ -248,12 +311,12 @@
 <script src="progressions.js?v=20261110g"></script>
 <script src="lecons.js?v=20261203b"></script>
 <script src="ressources.js?v=20261202pk2"></script>
-<script src="charge.js?v=eaf7d7af"></script>
-<script src="commun.js?v=z20261202m"></script>
+<script src="charge.js?v=c1f61d78"></script>
+<script src="commun.js?v=z20261208o"></script>
 <script src="jeu.js?v=20261201e"></script>
-<script src="tuteur.js?v=s20261201a"></script>
+<script src="tuteur.js?v=s20261208pm"></script>
 <script src="atelier.js?v=20261110a"></script>
-<script src="calendrier.js?v=s20261202s"></script>
+<script src="calendrier.js?v=s20261208a"></script>
 <script>
 (function(){
   "use strict";
@@ -288,13 +351,21 @@
     /* 26/11/2026 : la leçon du jour est prise dans la semaine de la progression (non lue d'abord), au hasard sinon. */
     var semIds=[]; if(VRT.annee&&VRT.annee.plan){var kS=VRT.annee.kCourant(); A.MATIERES.forEach(function(m){(VRT.annee.plan(classe,m.id)[kS]||[]).forEach(function(L){if(L.id&&LE[L.id]&&!lus[L.id])semIds.push(L.id)})})}
     var jourId=semIds.length?semIds[hJ%semIds.length]:ids.length?ids[hJ%ids.length]:null;
+    /* 08/12/2026 : d'abord la première séance non faite du planning d'AUJOURD'HUI (Ma semaine › Heure par heure),
+       pour que la leçon du jour et l'emploi du temps disent la même chose. */
+    var seances=(VRT.annee&&VRT.annee.aujourdhui)?VRT.annee.aujourdhui(classe):[], aFaire=seances.filter(function(x){return !x.fait&&x.id&&LE[x.id]})[0];
+    if(aFaire) jourId=aFaire.id;
+    if(jourId===der&&semIds.length>1&&!aFaire) jourId=semIds[(hJ+1)%semIds.length];
+    var nfS=seances.filter(function(x){return x.fait}).length;
+    var listeS=seances.length?'<ul class="seances" aria-label="Mes séances du jour">'+seances.map(function(x){return '<li'+(x.fait?' class="fait"':'')+'>'+esc(x.m.nom)+' · '+x.min+' min</li>'}).join("")+'</ul>':'';
     if(jourId){var L=LE[jourId],M=A.PAR_ID[L.m];
-      b.push('<a class="bloc" href="lecon.html?id='+jourId+'"><small>Leçon du jour</small><div class="jour"><span class="med" style="--c:'+M.t[0]+';--cp:'+M.t[1]+';background:'+M.t[1]+'">'+A.ico(M.ico,38)+'</span><div><h2>'+esc(L.titre)+'</h2><p>'+esc(M.nom)+' · '+esc(L.c)+' · '+(L.duree||15)+' min. '+esc((L.accroche||"").slice(0,120))+'</p></div></div><span class="go">Commencer ›</span></a>');}
-    if(der&&LE[der]){var D=LE[der];b.push('<a class="bloc" href="lecon.html?id='+der+'"><small>Reprendre</small><h2>'+esc(D.titre)+'</h2><p>'+esc(A.PAR_ID[D.m].nom)+' · '+esc(D.c)+(qz[der]?' · quiz : '+qz[der][0]+'/'+qz[der][1]:' · quiz pas encore fait')+'</p><span class="go">'+(qz[der]?'Revoir':'Faire le quiz')+' ›</span></a>')}
+      b.push('<a class="bloc" href="'+(aFaire?aFaire.h:'lecon.html?id='+jourId)+'"><small>'+(aFaire?'Leçon du jour · séance '+(nfS+1)+' sur '+seances.length:'Leçon du jour')+'</small><div class="jour"><span class="med" style="--c:'+M.t[0]+';--cp:'+M.t[1]+';background:'+M.t[1]+'">'+A.ico(M.ico,38)+'</span><div><h2>'+esc(L.titre)+'</h2><p>'+esc(M.nom)+' · '+esc(L.c)+' · '+(L.duree||15)+' min. '+esc((L.accroche||"").slice(0,120))+'</p>'+listeS+'</div></div><span class="go">'+(aFaire&&aFaire.type==="quiz"?'Faire le quiz ›':'Commencer ›')+'</span></a>');}
+    else if(seances.length&&nfS===seances.length) b.push('<div class="bloc"><small>Leçon du jour</small><h2>Séances du jour terminées</h2><p>Bravo ! Pour prendre de l\'avance, ouvre la vue « Heure par heure » de ta semaine.</p>'+listeS+'</div>');
+    if(der&&LE[der]&&der!==jourId){var D=LE[der];b.push('<a class="bloc" href="lecon.html?id='+der+'"><small>Reprendre</small><h2>'+esc(D.titre)+'</h2><p>'+esc(A.PAR_ID[D.m].nom)+' · '+esc(D.c)+(qz[der]?' · quiz : '+qz[der][0]+'/'+qz[der][1]:' · quiz pas encore fait')+'</p><span class="go">'+(qz[der]?'Revoir':'Faire le quiz')+' ›</span></a>')}
     /* (13/11/2026) plus de carte « Les scènes vivantes » ici : doublon de la section « Scènes vivantes de ta classe ». */
     $("#blocs").innerHTML=b.join("");
-    if(VRT.annee&&VRT.annee.maSemaine) VRT.annee.maSemaine($("#maSemaine"),classe);
-    if(VRT.annee&&VRT.annee.edtRevision) VRT.annee.edtRevision($("#edtRev"),classe);
+    $("#aujD").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+    if(VRT.annee&&VRT.annee.semaine) VRT.annee.semaine($("#maSemaine"),classe);
 
     /* mon année : compte à rebours, actualités et classe virtuelle de la classe choisie */
     $("#anneeT").textContent="Mon année en "+classe;
@@ -317,15 +388,8 @@
 
     /* tout ce que le site offre à cette classe, par usage */
     var tous=A.gratuitDabord(A.resClasse(classe)), parT={};
-    /* « Gratuit pour commencer » (11/11/2026) : une ressource gratuite par famille,
-       avant tout le reste — il goûte, l'envie vient, l'abonnement suit. */
-    (function(){var g=$("#goutA"),gr=tous.filter(function(i){return !VRT_RES.items[i].ab}),sel=A.selectionGratuite(tous,6),nr=lecs(classe).length;
-      if(!g)return; if(!sel.length){g.hidden=true;return;}
-      g.innerHTML='<div class="gout-t"><span class="gout-eb">'+A.pic("cadeau",16)+'Gratuit · sans abonnement</span><h2 id="goutAT">Gratuit pour commencer en '+esc(classe)+'</h2>'+
-        '<p><b>'+gr.length+' ressource'+(gr.length>1?'s':'')+' gratuite'+(gr.length>1?'s':'')+'</b> pour ta classe'+(function(){var lib=lecs(classe).filter(function(k){return !LE[k].verrou}).length, ver=nr-lib; return (lib?', <b>'+lib+' leçon'+(lib>1?'s':'')+' entière'+(lib>1?'s':'')+'</b>':'')+(ver?', et le début de <b>'+ver+' autres leçons</b>':'');})()+'. Essaie, et passe à la formule quand tu en veux plus.</p></div>'+
-        '<div class="res-g">'+sel.map(A.carteRes).join("")+'</div>'+
-        '<a class="gout-l" href="ressources.html?c='+encodeURIComponent(classe)+'">Voir les '+gr.length+' ressources gratuites ›</a>';
-      g.hidden=false; A.replier(g.querySelector(".res-g"),2,"ressources");})(); tous.forEach(function(i){var t=VRT_RES.items[i].t;parT[t]=(parT[t]||0)+1});
+    /* « Gratuit pour commencer » retiré le 03/12/2026 (demande de Jacques). */
+    tous.forEach(function(i){var t=VRT_RES.items[i].t;parT[t]=(parT[t]||0)+1});
     $("#tpT").textContent="Tout pour progresser en "+classe; $("#tpL").href="ressources.html?c="+encodeURIComponent(classe);
     /* 11/11/2026 — « Structure et dispose bien les icônes » (Jacques) : les
        familles sont rangées sous leurs quatre rubriques (A.GROUPES), et chaque
@@ -377,6 +441,7 @@
     J.bulle($("#kalaoAccueil"), msg, o.fait?"bravo":"salut");
     J.majChips();
   }
+  if(VRT.annee) VRT.annee.apres=function(){tout()};
   tout();
 })();
 </script>

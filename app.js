@@ -1205,21 +1205,28 @@ function _formulesDefaut(){
      av:['Tout Pro','2 classes : la sienne + celle d’avant pour revoir les bases','100 questions par jour au tuteur IA','40 fiches PDF par semaine','Classes virtuelles en direct avec un enseignant','Entretien d’orientation sur rendez-vous']},
     {g:'famille', nom:'FAMILLE', pub:'parent', mois:6000, an:50000, cible:'Jusqu’à 4 enfants', tags:complet, enfants:4,
      av:['Jusqu’à 4 enfants sur un seul paiement','Chaque enfant au niveau Élite, dans sa classe','Classes virtuelles en direct et bulletins blancs','40 fiches PDF par semaine et par enfant','Suivi parent : notes, absences, progression']},
-    // Formules ENSEIGNANT multi-classes (12/11/2026) — miroir de vrt_plans_formules().
-    {g:'prof3',   nom:'PROF 3 CLASSES', pub:'enseignant', mois:2500, an:21000, cible:'Enseignant · 3 classes', tags:complet,
+    // Formules ENSEIGNANT PAR MATIÈRE (08/12/2026) — miroir de vrt_plans_formules().
+    // Prof 3 / 6 classes : hors vente (enVente:false), valables pour leurs abonnés jusqu'à échéance.
+    {g:'profmat1',nom:'PROF 1 MATIÈRE', pub:'enseignant', mois:2000, an:15000, cible:'Enseignant · une matière', tags:complet, pop:true,
+     av:['Toutes les leçons de votre matière, de la 6ᵉ à la Tˡᵉ','Épreuves, annales et examens blancs de la matière à projeter','Évaluations par lien : 10 par mois','40 fiches PDF par semaine','40 questions par jour au tuteur IA']},
+    {g:'profmat2',nom:'PROF 2 MATIÈRES', pub:'enseignant', mois:2500, an:20000, cible:'Enseignant bivalent', tags:complet,
+     av:['Toutes les leçons de 2 matières (maths et PCT, PCT et SVT…), de la 6ᵉ à la Tˡᵉ','Épreuves, annales et examens blancs des deux matières','Évaluations par lien : 25 par mois','60 fiches PDF par semaine','80 questions par jour au tuteur IA']},
+    {g:'proftout',nom:'PROF TOUTES MATIÈRES', pub:'enseignant', mois:6000, an:50000, cible:'Direction, animateur pédagogique', tags:complet,
+     av:['Toutes les matières et toutes les classes, de la 6ᵉ à la Tˡᵉ','Évaluations par lien sans limite','120 fiches PDF par semaine','150 questions par jour au tuteur IA','Tous les labos virtuels premium']},
+    {g:'prof3',   nom:'PROF 3 CLASSES', pub:'enseignant', mois:2500, an:21000, cible:'Enseignant · 3 classes', tags:complet, horsVente:true,
      av:['Toutes les leçons de 3 classes au choix','40 fiches PDF par semaine','40 questions par jour au tuteur IA','Tous les labos virtuels premium','Épreuves, annales et examens blancs à projeter']},
-    {g:'prof6',   nom:'PROF 6 CLASSES', pub:'enseignant', mois:4000, an:33500, cible:'Enseignant · 6 classes', tags:complet, pop:true,
-     av:['Toutes les leçons de 6 classes au choix','60 fiches PDF par semaine','80 questions par jour au tuteur IA','Tous les labos virtuels premium','Épreuves, annales et examens blancs à projeter']},
-    {g:'proftout',nom:'PROF TOUTES CLASSES', pub:'enseignant', mois:6000, an:50000, cible:'Enseignant · de la 6ᵉ à la Tˡᵉ', tags:complet,
-     av:['Toutes les classes, de la 6ᵉ à la Tˡᵉ','120 fiches PDF par semaine','150 questions par jour au tuteur IA','Tous les labos virtuels premium','Épreuves, annales et examens blancs à projeter']}
+    {g:'prof6',   nom:'PROF 6 CLASSES', pub:'enseignant', mois:4000, an:33500, cible:'Enseignant · 6 classes', tags:complet, horsVente:true,
+     av:['Toutes les leçons de 6 classes au choix','60 fiches PDF par semaine','80 questions par jour au tuteur IA','Tous les labos virtuels premium','Épreuves, annales et examens blancs à projeter']}
   ];
   var out = [];
   F.forEach(function(d){
     [['m','mensuel'],['a','annuel']].forEach(function(v){
       var an = v[0] === 'a';
-      out.push({ id:'abo_'+d.g+'_'+v[0], groupe:d.g, variante: an?'an':'mois', nom: d.nom + (an?' — ANNÉE':''),
+      var o = { id:'abo_'+d.g+'_'+v[0], groupe:d.g, variante: an?'an':'mois', nom: d.nom + (an?' — ANNÉE':''),
         public:d.pub, cible:d.cible, prix: an ? (d.an || d.mois*10) : d.mois, ancien: an ? d.mois*12 : 0, duree:v[1],
-        planTags:d.tags.slice(), avantages:d.av.slice(), populaire:!!d.pop, enfantsMax:d.enfants||0, formule:true, grille:'20261112' });
+        planTags:d.tags.slice(), avantages:d.av.slice(), populaire:!!d.pop, enfantsMax:d.enfants||0, formule:true, grille:'20261112' };
+      if (d.horsVente) o.enVente = false;
+      out.push(o);
     });
   });
   return out;
@@ -1559,6 +1566,20 @@ function _migrateDB(){
         ex.prix = f.prix; ex.ancien = f.ancien; ex.avantages = f.avantages.slice(); ex.cible = f.cible; ex.grille = f.grille;
       });
       DB._grille20261112 = 1;
+    }
+    /* FORMULES ENSEIGNANT PAR MATIÈRE (08/12/2026), appliquées UNE fois :
+       Prof 1 matière (15 000 F/an) et Prof 2 matières (20 000 F/an) ajoutées,
+       « Prof toutes classes » devient « Prof toutes matières », Prof 3 / 6
+       classes quittent la vente (leurs abonnés gardent leurs droits). */
+    if(!DB._grille20261208){
+      _formulesDefaut().forEach(function(f){
+        if(['profmat1','profmat2','proftout','prof3','prof6'].indexOf(f.groupe) < 0) return;
+        var ex = _pl.find(function(p){ return p && p.id === f.id; });
+        if(!ex){ _pl.push(f); return; }
+        if(f.groupe === 'proftout'){ ex.nom = f.nom; ex.cible = f.cible; ex.avantages = f.avantages.slice(); }
+        if(f.enVente === false) ex.enVente = false;
+      });
+      DB._grille20261208 = 1;
     }
   }catch(e){ console.warn('[migration grille tarifaire]', e); }
   /* PRODUIT DE TEST À 100 FCFA — pour éprouver l'encaissement en conditions
@@ -5504,7 +5525,8 @@ var _VITRINE_COUVRE = {
      L'accueil de l'application n'est plus RENDU du tout (voir initVisitor) :
      il n'y a donc plus rien à intercepter. Rediriger un rendu qui n'existe pas
      ne servirait qu'à rouvrir la course qui éjectait les visiteurs. */
-  tarifs:       '#tarifs',
+  /* « tarifs » retiré le 03/12/2026 : la page /#tarifs de la vitrine montre encore les
+     formules au mois retirées par #483 (cartes vides). pgTarifs, ici, affiche les packs. */
   boutique:     '#boutique',
   elearning:    '#elearning',
   parents:      '#parents'
@@ -6013,7 +6035,7 @@ function vShowSec(sec,btn,_boot){
     </div>`;
   } else if(sec==="photos"){
     c.innerHTML=`<div class="vsec">
-    <div class="vsec-title v-reveal">📸 Galerie Photos</div>
+    <div class="vsec-title v-reveal"><span class="vsec-ico"><svg class="vico" aria-hidden="true"><use href="#lc-camera"/></svg></span>Galerie Photos</div>
     <div class="vsec-sub v-reveal">Découvrez la vie au Centre VÉRITAS</div>
     <div class="gallery-grid v-stagger">
       ${DB.photos.map(p=>`<div class="gallery-card" style="background:var(--bg2)">
@@ -6490,14 +6512,6 @@ function vShowSec(sec,btn,_boot){
     }
 
     // ── Les AUTRES offres (enseignants, prestations parents, établissements) ──
-    var _picBaseP='https://em-content.zobj.net/source/microsoft-3D-fluent/406/';
-    var planPictos={
-      plan1:_picBaseP+'graduation-cap_1f393.png',           // Examen
-      plan2:_picBaseP+'open-book_1f4d6.png',                // Intermédiaire
-      plan3:_picBaseP+'briefcase_1f4bc.png',                // Enseignant
-      plan4:_picBaseP+'family_1f46a.png'                    // Famille
-    };
-    var planCssMap={plan1:'p1',plan2:'p2',plan3:'p3',plan4:'p4'};
     // Les formules ont leur grille ; les anciens forfaits élève qu'elles
     // remplacent ne se proposent plus (api/public_data.php ne les sert plus).
     var _retiresVente={plan1:1,plan2:1,plan4:1,plan5:1,plan6:1};
@@ -6509,49 +6523,31 @@ function vShowSec(sec,btn,_boot){
     if(_plansSorted.length){
       h+='<div style="text-align:center;margin:30px 0 16px"><div style="font-family:Montserrat,sans-serif;font-size:20px;font-weight:800;color:#142554">Enseignants, parents et établissements</div></div>';
     }
-    h+='<div class="vplan-grid v-reveal">';
+    /* 08/12/2026 : le panneau commun (_panneauAbo), comme les packs et les formules juste au-dessus. */
+    h+='<div class="vpa-grille vpa-g3">';
     _plansSorted.forEach(function(plan,idx){
-      var pct=(plan.ancien&&plan.prix>0)?Math.round((1-plan.prix/plan.ancien)*100):0;
       var isPopular=plan.populaire||(idx===1);
       var isReco=(typeof _planProfileScore==='function')&&_planProfileScore(plan)>0;
-      var cssClass=planCssMap[plan.id]||'p1';
-      var picto=plan.pictoUrl||planPictos[plan.id]||_picBaseP+'memo_1f4dd.png';
       var nbRessources=(el.contenus||[]).filter(function(c){return c.plans&&c.plans.indexOf(plan.id)>-1;}).length;
       // Une prestation chiffrée au cas par cas ne s'affiche pas « 0 XAF ».
       var _surDevis=!!plan.surDevis||!(plan.prix>0);
       var _u=_planUnite(plan);
-
-      h+='<div class="vplan-card '+cssClass+(isPopular?' is-popular':'')+'">';
-      h+='  <div class="vplan-top"></div>';
-      h+=  (isReco?'<div class="vplan-badge-pop" style="background:linear-gradient(135deg,#059669,#3A8F73)">🎯 Recommandé pour vous</div>':(isPopular?'<div class="vplan-badge-pop">Populaire</div>':''));
-      h+='  <div class="vplan-body">';
-      h+='    <div class="vplan-ico"><img src="'+_esc(picto)+'" alt="" loading="lazy" data-ef="🎓"></div>';
-      h+=    (pct&&!_surDevis?'<div class="vplan-promo">'+ICO("lc-flame")+'-'+pct+'% ÉCONOMIE</div>':'');
-      h+='    <div class="vplan-name">'+_esc(plan.nom)+'</div>';
-      h+='    <div class="vplan-cible">'+_esc(plan.cible)+'</div>';
-      h+='    <div class="vplan-divider"></div>';
-      h+=    (plan.ancien&&!_surDevis?'<div class="vplan-old-price">'+fmtN(plan.ancien)+' XAF</div>':'');
-      h+=    (_surDevis
-               ? '<div class="vplan-price" style="font-size:26px">Sur devis</div>'
-               : '<div class="vplan-price">'+fmtN(plan.prix)+'<span style="font-size:14px;font-weight:600;color:#94A3B8;margin-left:4px">XAF</span></div>');
-      h+='    <div class="vplan-price-unit">'+_esc(_surDevis?'selon vos besoins':(_u||''))+'</div>';
-      h+=    (nbRessources>0?'<div class="vplan-resources">📚 '+nbRessources+' ressources incluses</div>':'');
-      h+='    <div class="vplan-feats">';
+      var _nomJs=String(plan.nom||'').replace(/[\'"\\]/g,'');
+      var go=_surDevis
+        ? '(typeof mDevisAccompagnement===\'function\'?mDevisAccompagnement():window.open(\'https://wa.me/237697637739?text=\'+encodeURIComponent(\'Bonjour VÉRITAS, je souhaite un devis : '+_nomJs+'\'),\'_blank\'))'
+        : '_ouvrirAbonnementAncre(\''+String(plan.id||'').replace(/[\'"\\]/g,'')+'\')';
       // Un plan créé sans avantages faisait tomber TOUTE la section e-learning
       // (plans, catalogue et quiz) sur un TypeError — page blanche pour le
       // visiteur, alors qu'il ne manquait qu'une liste à puces.
-      (plan.avantages||[]).forEach(function(av){
-        h+='      <div class="vplan-feat">'+_esc(av).replace(/^[✅✓☑️\s]+/,'')+'</div>';
+      var av=(Array.isArray(plan.avantages)?plan.avantages:[]).map(function(x){return String(x).replace(/^[✅✓☑️\s]+/,'');}).filter(Boolean);
+      if(nbRessources>0) av.push(nbRessources+' ressources incluses');
+      h+=_panneauAbo({
+        teinte:_VPA_ROTATION[idx%_VPA_ROTATION.length], pop:isReco||isPopular, ruban:isReco?'Pour vous':(isPopular?'Populaire':''),
+        nom:plan.nom||'', pour:plan.cible||'', prix:_surDevis?0:Number(plan.prix), prixBarre:(!_surDevis&&plan.ancien>plan.prix)?plan.ancien:0,
+        unite:_u||'', av:av, onclick:go,
+        desc:_surDevis?'Devis gratuit, sans engagement':(_u==='par mois'?'Sans engagement, renouvelable chaque mois':(_u==='par an'?'Valable 12 mois':'Valable toute l\'année scolaire')),
+        cta:{ label:_surDevis?'Demander un devis':'S\'abonner maintenant', onclick:go }
       });
-      h+='    </div>';
-      if(_surDevis){
-        h+='    <button class="vplan-cta" onclick="(typeof mDevisAccompagnement===\'function\'?mDevisAccompagnement():window.open(\'https://wa.me/237697637739?text=\'+encodeURIComponent(\'Bonjour VÉRITAS, je souhaite un devis : '+_esc(String(plan.nom||'').replace(/[\'"\\]/g,''))+'\'),\'_blank\'))">Demander un devis</button>';
-      } else {
-        h+='    <button class="vplan-cta" onclick="_ouvrirAbonnementAncre(\''+plan.id+'\')">S\'abonner maintenant</button>';
-      }
-      h+='    <div class="vplan-footer">'+(_surDevis?'Devis gratuit, sans engagement':(_u==='par mois'?'Sans engagement — renouvelable chaque mois':(_u==='par an'?'Valable 12 mois':'Valable toute l\'année scolaire')))+'</div>';
-      h+='  </div>';
-      h+='</div>';
     });
     h+='</div></div>';
 
@@ -6589,15 +6585,16 @@ function vShowSec(sec,btn,_boot){
     c.innerHTML=`<div class="vsec">
 
     <!-- HERO BOUTIQUE — proposition de valeur + preuve sociale -->
-    <div class="v-hero-gradient" style="border-radius:22px;padding:30px 28px;margin-bottom:20px;color:#fff;position:relative;overflow:hidden">
-      <div style="position:relative;z-index:1">
-        <div style="font-size:11px;font-weight:800;color:#FFC93C;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px">${ICO('i-book')}Librairie VÉRITAS</div>
-        <div style="font-family:Libre Baskerville,Georgia,serif;font-size:clamp(22px,3.4vw,32px);font-weight:700;line-height:1.18;margin-bottom:8px">Le manuel qui fera<br>la <span style="color:#FFC93C">différence</span> à l'examen.</div>
-        <div style="font-family:Crimson Pro,Georgia,serif;font-size:14.5px;font-style:italic;color:rgba(255,255,255,.78);line-height:1.7;max-width:520px">Rédigés par nos enseignants, conformes aux programmes MINESEC. Feuilletez un extrait gratuit avant d'acheter — livraison à Douala et en province.</div>
-        <div style="display:flex;gap:22px;margin-top:16px;flex-wrap:wrap;align-items:center">
-          <div><span style="font-family:Libre Baskerville,serif;font-size:24px;font-weight:700;color:#FFC93C">${_bks.length}</span> <span style="font-size:11px;color:rgba(255,255,255,.6)">manuels</span></div>
-          ${_totVendu>0?`<div><span style="font-family:Libre Baskerville,serif;font-size:24px;font-weight:700;color:#A5F3FC">${fmtN(_totVendu)}</span> <span style="font-size:11px;color:rgba(255,255,255,.6)">exemplaires adoptés</span></div>`:''}
-          ${_avgNote>0?`<div><span style="font-family:Libre Baskerville,serif;font-size:24px;font-weight:700;color:#FDE68A">${_avgNote.toFixed(1)}<span style="font-size:13px">/5</span></span> <span style="font-size:11px;color:rgba(255,255,255,.6)">note moyenne</span></div>`:''}
+    <!-- 08/12/2026 : même dessin que les en-têtes d'Apprendre (fond clair, titre marine à gauche, chapeau gris) -->
+    <div class="vbq-tete" style="max-width:1176px;margin:10px auto 22px;padding:0;text-align:left">
+      <div>
+        <div style="font:700 12px/1.4 Poppins,sans-serif;color:#0E7C86;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px">Librairie VÉRITAS</div>
+        <h1 style="display:flex;align-items:center;gap:14px;margin:0 0 8px;font:700 clamp(24px,2.6vw,32px)/1.2 Poppins,system-ui,sans-serif;color:#001136;letter-spacing:-.01em"><span class="vsec-ico" style="width:52px;height:52px;flex:0 0 52px">${ICO('i-book')}</span><span>Le manuel qui fera la différence à l'examen</span></h1>
+        <div style="font:400 15.5px/1.6 Poppins,sans-serif;color:#4D5163;max-width:82ch">Rédigés par nos enseignants, conformes aux programmes MINESEC. Feuilletez un extrait gratuit avant d'acheter — livraison à Douala et en province.</div>
+        <div style="display:flex;gap:22px;margin-top:16px;flex-wrap:wrap;align-items:center;font-family:Poppins,sans-serif">
+          <div><span style="font-size:22px;font-weight:700;color:#001136">${_bks.length}</span> <span style="font-size:13px;color:#4D5163">${_bks.length>1?'manuels':'manuel'}</span></div>
+          ${_totVendu>0?`<div><span style="font-size:22px;font-weight:700;color:#001136">${fmtN(_totVendu)}</span> <span style="font-size:13px;color:#4D5163">exemplaires adoptés</span></div>`:''}
+          ${_avgNote>0?`<div><span style="font-size:22px;font-weight:700;color:#001136">${_avgNote.toFixed(1)}<span style="font-size:13px">/5</span></span> <span style="font-size:13px;color:#4D5163">note moyenne</span></div>`:''}
           ${_firstExtrait?`<button onclick="_showExtrait('${_firstExtrait}')" style="background:#FFC93C;color:#142554;border:none;border-radius:24px;padding:10px 22px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:Montserrat,sans-serif;box-shadow:0 4px 14px rgba(255,201,60,.35)">${ICO('i-eye')}Feuilleter un extrait gratuit</button>`:''}
         </div>
       </div>
@@ -13094,6 +13091,8 @@ function pgMesDevoirs(){
 function submitDevoir(dvid){
   const s=SES;const txt=($(`subText_${dvid}`)?.value||'').trim();
   if(DB.submissions.find(sb=>sb.dvid===dvid&&sb.eid===s.id)){toast('Devoir déjà soumis','warn');return;}
+  const dvx=(DB.devoirs||[]).find(d=>d.id===dvid);
+  if(dvx&&/^\d{4}-\d{2}-\d{2}$/.test(dvx.dateLimit||'')&&Date.now()/1000>_cvDlaTs(dvx.dateLimit+'T23:59')+59){toast('Date limite dépassée : la remise n\'est plus possible.','warn');return;}
   DB.submissions.push({id:gid(),dvid,eid:s.id,date:today(),contenu:txt,note:null,commentaire:''});
   save();re();toast('✓ Devoir soumis avec succès');
   // S3 v1.3.x : pousser AUSSI au serveur — sinon le prof ne voit jamais la soumission
@@ -13109,8 +13108,14 @@ function _studentSubmitToServer(payload){
     if(!url||!tok||(typeof navigator!=='undefined'&&navigator.onLine===false)) return;
     fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({action:'submit',token:tok,payload:payload})})
-      .then(function(r){return r.ok?r.json():null;})
-      .then(function(j){ if(j&&j.ok&&!j.duplicate&&typeof toast==='function') toast('☁️ Transmis au professeur','ok'); })
+      .then(function(r){return r.json().catch(function(){return null;}).then(function(j){return {st:r.status,j:j};});})
+      .then(function(x){
+        var j=x&&x.j;
+        if(j&&j.ok){ if(!j.duplicate&&typeof toast==='function') toast('Transmis au professeur','ok'); return; }
+        // Refus du serveur (date limite passée, devoir d'une autre classe ou supprimé) :
+        // on le DIT à l'élève, la copie locale n'est pas parvenue au professeur.
+        if(x&&x.st>=400&&x.st<500&&j&&j.error&&typeof toast==='function') toast(j.error+' Votre travail n\'a pas été transmis.','err');
+      })
       .catch(function(){});
   }catch(e){}
 }
@@ -18765,20 +18770,20 @@ function _vheroToggleSound(ev){
 // - Visiteur anonyme : 2 / jour
 // - Compte gratuit (« découverte ») et Starter : 5 / jour
 // - Pro : 30 / jour · Élite et Famille : 100 / jour
-// - Prof 3 / 6 / toutes classes : 40 / 80 / 150 par jour
+// - Prof 1 / 2 / toutes matières : 40 / 80 / 150 par jour (anciennes Prof 3 / 6 classes : 40 / 80)
 // - Enseignant de l'établissement : 120 / jour · Admin : illimité
 
 /* Quotas alignés sur la table des droits (vrt_droits_formules, api/_auth_lib.php)
    le 12/11/2026 : Élite = 100 / jour (plus « illimité » : le serveur bornait à 100),
    et les formules Famille et enseignant ont leur colonne. */
 window.AI_QUOTAS = {
-  // [type d'action] : { anonyme_j, gratuit_j, starter_j, pro_j, élite_j, famille_j, prof3_j, prof6_j, proftout_j, enseignant_j, admin }
-  default:  { anon:2, free:5, starter:5, pro:30, elite:100, famille:100, prof3:40, prof6:80, proftout:150, teach:120, admin:-1 },
-  ambassa:  { anon:2, free:5, starter:5, pro:30, elite:100, famille:100, prof3:40, prof6:80, proftout:150, teach:120, admin:-1 },
-  devoir:   { anon:2, free:5, starter:5, pro:30, elite:100, famille:100, prof3:40, prof6:80, proftout:150, teach:120, admin:-1 },
-  photo_ia: { anon:1, free:2, starter:3, pro:15, elite:50,  famille:50,  prof3:20, prof6:40, proftout:75,  teach:20, admin:-1 },
-  orient:   { anon:1, free:2, starter:3, pro:10, elite:30,  famille:30,  prof3:10, prof6:20, proftout:30,  teach:20, admin:-1 },
-  correct:  { anon:2, free:5, starter:5, pro:30, elite:100, famille:100, prof3:40, prof6:80, proftout:150, teach:120, admin:-1 }
+  // [type d'action] : { anonyme_j, gratuit_j, starter_j, pro_j, élite_j, famille_j, prof3_j, prof6_j, proftout_j, profmat1_j, profmat2_j, enseignant_j, admin }
+  default:  { anon:2, free:5, starter:5, pro:30, elite:100, famille:100, prof3:40, prof6:80, proftout:150, profmat1:40, profmat2:80, teach:120, admin:-1 },
+  ambassa:  { anon:2, free:5, starter:5, pro:30, elite:100, famille:100, prof3:40, prof6:80, proftout:150, profmat1:40, profmat2:80, teach:120, admin:-1 },
+  devoir:   { anon:2, free:5, starter:5, pro:30, elite:100, famille:100, prof3:40, prof6:80, proftout:150, profmat1:40, profmat2:80, teach:120, admin:-1 },
+  photo_ia: { anon:1, free:2, starter:3, pro:15, elite:50,  famille:50,  prof3:20, prof6:40, proftout:75, profmat1:20, profmat2:40,  teach:20, admin:-1 },
+  orient:   { anon:1, free:2, starter:3, pro:10, elite:30,  famille:30,  prof3:10, prof6:20, proftout:30, profmat1:10, profmat2:20,  teach:20, admin:-1 },
+  correct:  { anon:2, free:5, starter:5, pro:30, elite:100, famille:100, prof3:40, prof6:80, proftout:150, profmat1:40, profmat2:80, teach:120, admin:-1 }
 };
 
 // Helper : déterminer le tier de l'utilisateur courant
@@ -18801,7 +18806,7 @@ window._aiTier = function(){
   // retombait en 'free'. Désormais : tout abonnement actif vaut au moins 'pro',
   // et on retient le tier le plus élevé si l'utilisateur cumule plusieurs plans.
   var abos = (DB.elearning && DB.elearning.abonnements) || [];
-  var _rank = {free:0, starter:1, pro:2, prof3:3, prof6:4, elite:5, famille:5, proftout:6};
+  var _rank = {free:0, starter:1, pro:2, prof3:3, profmat1:3, prof6:4, profmat2:4, elite:5, famille:5, proftout:6};
   var _best = 'free', _bestR = -1;
   abos.forEach(function(x){
     if(!_statutActif(x.statut)) return;
@@ -18813,7 +18818,7 @@ window._aiTier = function(){
     if(!match) return;
     var p = (x.plan||x.planId||'').toLowerCase();
     var t;
-    var mg = /^abo_(starter|pro|elite|famille|prof3|prof6|proftout)_[ma]$/.exec(p);   // groupe de droits (même règle que vrt_groupe_droits)
+    var mg = /^abo_(starter|pro|elite|famille|prof3|prof6|proftout|profmat1|profmat2)_[ma]$/.exec(p);   // groupe de droits (même règle que vrt_groupe_droits)
     if(mg) t=mg[1];
     else if(/^pack_(seq[1-6]|trim[1-3])$/.test(p)) t='starter';   // packs par période (même règle que vrt_groupe_droits)
     else if(p==='pack_examen') t='pro';
@@ -18845,6 +18850,8 @@ window.PLAN_FEATURES = {
   prof3:    { labos:true,  bulletins:false, direct:false, classes:false },
   prof6:    { labos:true,  bulletins:false, direct:false, classes:false },
   proftout: { labos:true,  bulletins:false, direct:false, classes:false },
+  profmat1: { labos:true,  bulletins:false, direct:false, classes:false },
+  profmat2: { labos:true,  bulletins:false, direct:false, classes:false },
   teach:    { labos:true,  bulletins:true,  direct:true,  classes:true  },
   admin:    { labos:true,  bulletins:true,  direct:true,  classes:true  }
 };
@@ -19098,7 +19105,7 @@ window._showQuotaExceeded = function(action, tier, used, limit){
       +'</div>';
   } else {
     // Plans payants : message simple + upgrade vers plan supérieur
-    var upgradeMap = { starter: 'Pro', pro: 'Élite', prof3: 'Prof 6 classes', prof6: 'Prof toutes classes', teach: 'illimité' };
+    var upgradeMap = { starter: 'Pro', pro: 'Élite', prof3: 'Prof 2 matières', prof6: 'Prof toutes matières', profmat1: 'Prof 2 matières', profmat2: 'Prof toutes matières', teach: 'illimité' };
     var upgrade = upgradeMap[tier] || 'supérieur';
     body = '<div style="text-align:center;padding:10px">'
       +'<div style="font-size:56px;margin-bottom:14px">📊</div>'
@@ -25501,7 +25508,7 @@ function _cvRenderChannel(){
   _CV.channelId=ch.id;
   var nPosts=_cvPostsCanal(ch.id).length;
   var isMob=window.innerWidth<660;
-  var estProf=iA()||(SES&&SES.type==='enseignant');
+  var estProf=iA()||(SES&&SES.type==='enseignant')||(window._cvProfDe||[]).indexOf(cls.id)>-1;
   var canPost=!!SES&&!(ch.teacherOnly&&!estProf);
 
   var h="<div style='display:flex;min-height:78vh;background:var(--bg);border-radius:var(--r3);overflow:hidden;border:var(--br)'>";
@@ -25547,11 +25554,12 @@ function _cvRenderChannel(){
     h+="<div style='display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap'>";
     var types=[{v:'discussion',l:'💬 Discussion'},{v:'question',l:'❓ Question'},{v:'ressource',l:'📎 Ressource'}];
     if(estProf){types.push({v:'devoir',l:'📝 Devoir'});types.push({v:'annonce',l:'📢 Annonce'});}
-    h+="<select id='cvPostType' aria-label='Type de message' style='font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid var(--bg3);background:var(--sur);color:var(--ink2);cursor:pointer'>";
+    h+="<select id='cvPostType' aria-label='Type de message' onchange='_cvTypeChange()' style='font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid var(--bg3);background:var(--sur);color:var(--ink2);cursor:pointer'>";
     types.forEach(function(t){h+="<option value='"+t.v+"'>"+t.l+"</option>";});
     h+="</select>";
     if(estProf){h+="<input id='cvPostTitre' maxlength='150' placeholder='Titre (optionnel)' style='flex:1;font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid var(--bg3);background:var(--sur);min-width:120px'>";}
     h+="</div>";
+    if(estProf){h+=_cvChampsDevoir('cvDv','none');}
     h+="<div style='display:flex;gap:8px;align-items:flex-end'>";
     h+="<textarea id='cvMsgInput' maxlength='4000' placeholder='Écrire un message…  (Ctrl + Entrée pour envoyer)' rows='2' onkeydown=\"if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){event.preventDefault();_cvSubmitPost('"+_esc(cls.id)+"','"+_esc(ch.id)+"');}\" style='flex:1;resize:vertical;padding:10px;border-radius:12px;border:1px solid var(--bg3);background:var(--bg);font-size:14px;font-family:inherit;line-height:1.5'></textarea>";
     h+="<button id='cvSendBtn' onclick=\"_cvSubmitPost('"+_esc(cls.id)+"','"+_esc(ch.id)+"')\" class='btn bi' aria-label='Envoyer' style='padding:10px 16px;border-radius:12px;flex-shrink:0;font-size:14px'>➤</button>";
@@ -25588,11 +25596,15 @@ function _cvPostCard(p,cls,ch){
   if(iA()||isMe){html+="<button onclick=\"_cvDeletePost('"+pid+"')\" style='background:none;border:none;cursor:pointer;font-size:14px;line-height:1;padding:4px' title='Supprimer' aria-label='Supprimer'>🗑️</button>";}
   html+="</div></div>";
   if(p.titre){html+="<div style='font-size:14.5px;font-weight:700;color:var(--bl);margin-bottom:6px'>"+_esc(p.titre)+"</div>";}
+  var dvEtat=p.type==='devoir'?_cvEtatDevoir(p):null;
+  var profIci=iA()||(SES&&SES.type==='enseignant')||(window._cvProfDe||[]).indexOf(cls&&cls.id)>-1;
+  if(dvEtat){html+=_cvBandeauDevoir(p,dvEtat,profIci);}
   html+="<div style='font-size:14px;color:var(--ink2);line-height:1.7;white-space:pre-wrap;word-break:break-word'>"+_esc(p.contenu||'')+"</div>";
   if(p.fichierUrl&&/^(https?:|\/)/i.test(String(p.fichierUrl))){html+="<div style='margin-top:8px'><a href='"+_esc(p.fichierUrl)+"' target='_blank' rel='noopener' style='display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--bl);background:var(--blb);border:1px solid var(--bld);border-radius:8px;padding:5px 10px;text-decoration:none'>📎 "+_esc(p.fichierNom||'Ressource')+"</a></div>";}
   html+="<div style='display:flex;align-items:center;gap:16px;margin-top:10px;padding-top:10px;border-top:1px solid var(--bg3);flex-wrap:wrap'>";
   html+="<button onclick=\"_cvLike('"+pid+"')\" aria-pressed='"+(iLiked?'true':'false')+"' style='background:none;border:none;cursor:pointer;font-size:12.5px;color:"+(iLiked?"#B42318":"var(--ink4)")+";font-weight:"+(iLiked?"700":"400")+";padding:4px 0'>"+(iLiked?"❤️":"🤍")+" "+(p.likes||[]).length+"</button>";
-  if(SES){html+="<button onclick=\"_cvStartReply('"+pid+"')\" style='background:none;border:none;cursor:pointer;font-size:12.5px;color:var(--ink3);padding:4px 0'>💬 Répondre ("+(p.replies||[]).length+")</button>";}
+  if(SES&&dvEtat&&!profIci&&(dvEtat.code==='avant'||dvEtat.code==='close')){html+="<span style='font-size:12.5px;color:#4D5163;padding:4px 0'>"+(dvEtat.code==='avant'?'Remise pas encore ouverte':'Remise close')+"</span>";}
+  else if(SES){html+="<button onclick=\"_cvStartReply('"+pid+"')\" style='background:none;border:none;cursor:pointer;font-size:12.5px;color:var(--ink3);padding:4px 0'>"+(dvEtat&&!profIci?'Rendre mon devoir':'💬 Répondre ('+(p.replies||[]).length+')')+"</button>";}
   html+="</div>";
   var reps=(p.replies||[]).slice().sort(function(a,b){return (a.dateISO||'').localeCompare(b.dateISO||'');});
   if(reps.length){
@@ -25606,6 +25618,7 @@ function _cvPostCard(p,cls,ch){
       html+="<span style='font-size:12.5px;font-weight:700;color:var(--bl)'>"+_cvNom(r.auteurNom||'')+"</span>";
       if(r.auteurType==='enseignant'||r.auteurType==='admin')html+="<span style='font-size:10px;background:#FFF7ED;color:#9A5B00;border-radius:6px;padding:1px 5px'>Enseignant</span>";
       html+="<span style='font-size:11px;color:var(--ink4)'>"+_cvRelTime(r.dateISO)+"</span>";
+      if(r.retard)html+="<span style='font-size:10.5px;background:#FDECEC;color:#B42318;border-radius:6px;padding:1px 6px;font-weight:600'>En retard"+(r.retardMin?' de '+_cvDuree(r.retardMin):'')+"</span>";
       if(iA()||rMe){html+="<button onclick=\"_cvDeleteReply('"+pid+"','"+rid+"')\" aria-label='Supprimer la réponse' style='background:none;border:none;cursor:pointer;font-size:12px;color:var(--ink4);margin-left:auto'>🗑️</button>";}
       html+="</div>";
       html+="<div style='font-size:13.5px;color:var(--ink2);line-height:1.65;white-space:pre-wrap;word-break:break-word'>"+_esc(r.contenu||'')+"</div>";
@@ -25616,6 +25629,93 @@ function _cvPostCard(p,cls,ch){
   }
   html+="</div>";
   return html;
+}
+
+// ─ Devoirs : heure limite (heure de Douala, UTC+1, sans heure d'été) ───
+// Le SERVEUR fait foi (api/student_data.php) ; ces fonctions n'affichent que l'état.
+function _cvDlaTs(s){
+  var m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(String(s||''));
+  if(!m)return 0;
+  return Math.floor(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-1,+m[5])/1000);
+}
+function _cvDlaChamps(ts){ // ts (s) -> {d:'YYYY-MM-DD',h:'HH:MM'} à Douala
+  var d=new Date((ts+3600)*1000),z=function(n){return (n<10?'0':'')+n;};
+  return {d:d.getUTCFullYear()+'-'+z(d.getUTCMonth()+1)+'-'+z(d.getUTCDate()),h:z(d.getUTCHours())+':'+z(d.getUTCMinutes())};
+}
+function _cvDlaLisible(ts){ var c=_cvDlaChamps(ts),d=c.d.split('-'); return d[2]+'/'+d[1]+'/'+d[0]+' à '+c.h.replace(':',' h '); }
+function _cvDuree(min){
+  min=Math.max(1,Math.round(min));
+  if(min<60)return min+' min';
+  if(min<1440)return Math.floor(min/60)+' h'+(min%60?' '+(min%60<10?'0':'')+(min%60):'');
+  var j=Math.floor(min/1440);return j+' jour'+(j>1?'s':'');
+}
+function _cvChampsDevoir(pre,affiche,valeurs){
+  var v=valeurs||{};
+  var defaut=_cvDlaChamps(Math.floor(Date.now()/1000)+7*86400);
+  var e=v.echeance?_cvDlaChamps(v.echeance):{d:defaut.d,h:'18:00'};
+  var o=v.ouverture?_cvDlaChamps(v.ouverture):{d:'',h:''};
+  var st="font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #D3D9E6;background:#fff;color:#001136;font-family:inherit";
+  var h="<div id='"+pre+"Opts' style='display:"+affiche+";flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:8px;padding:10px;border:1px solid #D3D9E6;border-radius:10px;background:#fff;font-size:12.5px;color:#4D5163'>";
+  h+="<label style='display:flex;gap:6px;align-items:center'><b style='color:#001136;font-weight:600'>À rendre avant le</b><input type='date' id='"+pre+"Date' value='"+e.d+"' style='"+st+"'><input type='time' id='"+pre+"Heure' value='"+e.h+"' style='"+st+"'></label>";
+  if(!v.sansOuverture)h+="<label style='display:flex;gap:6px;align-items:center'>Ouvre le (facultatif)<input type='date' id='"+pre+"OuvD' value='"+o.d+"' style='"+st+"'><input type='time' id='"+pre+"OuvH' value='"+o.h+"' style='"+st+"'></label>";
+  h+="<label style='display:flex;gap:6px;align-items:center'><input type='checkbox' id='"+pre+"Retard'"+(v.retardAccepte?' checked':'')+"> Accepter les remises en retard (marquées)</label>";
+  h+="<span style='flex-basis:100%;font-size:11.5px'>Heure de Douala. Après l'heure limite, la plateforme refuse les remises (sauf retard accepté). Chaque élève ne voit que sa propre remise.</span>";
+  return h+"</div>";
+}
+function _cvLireChampsDevoir(pre){
+  var g=function(id){var el=document.getElementById(pre+id);return el?el.value:'';};
+  var d=g('Date'),hh=g('Heure')||'18:00';
+  if(!d)return {erreur:'Indiquez la date limite de remise du devoir.'};
+  var ech=d+'T'+hh;
+  if(_cvDlaTs(ech)<=Date.now()/1000)return {erreur:'L\'heure limite est déjà passée.'};
+  var r={echeance:ech,retardAccepte:!!(document.getElementById(pre+'Retard')||{}).checked};
+  var od=g('OuvD');
+  if(od){r.ouverture=od+'T'+(g('OuvH')||'00:00');if(_cvDlaTs(r.ouverture)>=_cvDlaTs(ech))return {erreur:'L\'ouverture doit précéder l\'heure limite.'};}
+  return r;
+}
+function _cvTypeChange(){
+  var t=document.getElementById('cvPostType'),o=document.getElementById('cvDvOpts');
+  if(o)o.style.display=(t&&t.value==='devoir')?'flex':'none';
+}
+function _cvEtatDevoir(p){
+  var t=Date.now()/1000,ech=+p.echeance||0,ouv=+p.ouverture||0;
+  if(ouv&&t<ouv)return {code:'avant'};
+  if(!ech)return {code:'ouvert'};
+  if(t<=ech)return {code:'ouvert',reste:(ech-t)/60};
+  return {code:p.retardAccepte?'retard':'close'};
+}
+function _cvBandeauDevoir(p,e,profIci){
+  var ech=+p.echeance||0,ouv=+p.ouverture||0;
+  var txt=ech?'À rendre avant le <b style="color:#001136;font-weight:600">'+_cvDlaLisible(ech)+'</b>':'Sans heure limite';
+  var etat=e.code==='avant'?'Ouvre le '+_cvDlaLisible(ouv)
+    :e.code==='ouvert'?(e.reste!=null?'Remise ouverte, il reste '+_cvDuree(e.reste):'Remise ouverte')
+    :e.code==='retard'?'Heure limite passée : remises acceptées, marquées en retard'
+    :'Remise close';
+  var coul=e.code==='close'?'#B42318':'#1E499B';
+  var h="<div style='margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid #D3D9E6;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12.5px;color:#4D5163'>";
+  h+="<span>"+txt+"</span><span style='color:"+coul+";font-weight:600'>"+etat+"</span>";
+  if(profIci&&p.nbRemises!=null)h+="<span>"+p.nbRemises+" remise"+(p.nbRemises>1?'s':'')+"</span>";
+  if(profIci)h+="<button onclick=\"_cvProlonger('"+_esc(p.id)+"')\" style='margin-left:auto;background:#fff;color:#1E499B;border:1px solid #D3D9E6;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit'>Modifier l'heure limite</button>";
+  return h+"</div>";
+}
+function _cvProlonger(pid){
+  var p=(DB.forumPosts||[]).find(function(x){return x.id===pid;});if(!p)return;
+  M('Heure limite du devoir',_esc(p.titre||'Devoir'),_cvChampsDevoir('cvPr','flex',{echeance:+p.echeance||0,retardAccepte:!!p.retardAccepte,sansOuverture:true}),
+    "<button class='btn bo' onclick='cm()'>Annuler</button><button class='btn bi' onclick=\"_cvEnregistrerEcheance('"+_esc(pid)+"')\">Enregistrer</button>");
+}
+function _cvEnregistrerEcheance(pid){
+  var dv=_cvLireChampsDevoir('cvPr');
+  if(dv.erreur){toast(dv.erreur,'warn');return;}
+  if(_cvServeur()){
+    _cvApi('forum_echeance',{postId:pid,echeance:dv.echeance,retardAccepte:dv.retardAccepte})
+      .then(function(j){_cvMergePost(j.post);save();cm();_cvRafraichirVue();toast('Heure limite enregistrée','ok');})
+      .catch(function(e){toast(e.message,'warn');});
+    return;
+  }
+  var p=(DB.forumPosts||[]).find(function(x){return x.id===pid;});if(!p)return;
+  p.echeance=_cvDlaTs(dv.echeance);p.retardAccepte=dv.retardAccepte;
+  save();cm();_cvRafraichirVue();toast('Heure limite enregistrée','ok');
+  if(typeof _triggerAutoSync==='function')_triggerAutoSync();
 }
 
 // ─ Helpers ──────────────────────────────────────────────────────
@@ -25644,10 +25744,17 @@ function _cvSubmitPost(clsId,chId){
   if(!msg){toast('Message vide','warn');return;}
   if(!SES){toast('Connectez-vous d\'abord','warn');return;}
   var btn=document.getElementById('cvSendBtn');
+  var dv=null;
+  if(!_CV.replyTo&&typeEl&&typeEl.value==='devoir'){
+    dv=_cvLireChampsDevoir('cvDv');
+    if(dv.erreur){toast(dv.erreur,'warn');return;}
+  }
   var fini=function(txt){ input.value='';_CV.replyTo=null;_cvCancelReply();save();_cvRafraichirVue();var f=document.getElementById('cvFeed');if(f)f.scrollTop=f.scrollHeight;toast(txt,'ok'); };
   if(_cvServeur()){
     if(btn)btn.disabled=true;
-    _cvApi('forum_post',{classroomId:clsId,channelId:chId,type:typeEl?typeEl.value:'discussion',titre:titreEl?titreEl.value.trim():'',contenu:msg,replyTo:_CV.replyTo||''})
+    var charge={classroomId:clsId,channelId:chId,type:typeEl?typeEl.value:'discussion',titre:titreEl?titreEl.value.trim():'',contenu:msg,replyTo:_CV.replyTo||''};
+    if(dv){charge.echeance=dv.echeance;if(dv.ouverture)charge.ouverture=dv.ouverture;charge.retardAccepte=dv.retardAccepte;}
+    _cvApi('forum_post',charge)
       .then(function(j){ _cvMergePost(j.post); fini(_CV.replyTo?'✓ Réponse envoyée':'✓ Message envoyé'); })
       .catch(function(e){ toast(e.message,'warn'); })
       .then(function(){ if(btn)btn.disabled=false; });
@@ -25665,7 +25772,9 @@ function _cvSubmitPost(clsId,chId){
     }
   } else {
     DB.forumPosts=DB.forumPosts||[];
-    DB.forumPosts.push({id:gid(),classroomId:clsId,channelId:chId,auteurId:_cvUid(),auteurNom:auteurNom,auteurType:auteurType,type:(typeEl?typeEl.value:'discussion'),titre:(titreEl?titreEl.value.trim():''),contenu:msg,date:today(),dateISO:new Date().toISOString(),likes:[],pinned:false,replies:[]});
+    var np={id:gid(),classroomId:clsId,channelId:chId,auteurId:_cvUid(),auteurNom:auteurNom,auteurType:auteurType,type:(typeEl?typeEl.value:'discussion'),titre:(titreEl?titreEl.value.trim():''),contenu:msg,date:today(),dateISO:new Date().toISOString(),likes:[],pinned:false,replies:[]};
+    if(dv){np.echeance=_cvDlaTs(dv.echeance);if(dv.ouverture)np.ouverture=_cvDlaTs(dv.ouverture);np.retardAccepte=dv.retardAccepte;}
+    DB.forumPosts.push(np);
   }
   if(typeof _triggerAutoSync==='function')setTimeout(_triggerAutoSync,400);
   fini(iA()?'✓ Message envoyé':'✓ Enregistré sur cet appareil — reconnectez-vous pour le partager avec la classe');
@@ -25954,7 +26063,7 @@ function showLabosVirtuels(){
   var _sv=function(id,cl){return "<svg class='"+(cl||"")+"' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><use href='#"+id+"'/></svg>";};
   var _lvIco={physique:"lc-zap",chimie:"lc-flask",svt:"lc-sprout",maths:"lc-ruler",english:"lc-globe",technique:"lc-tool",geo:"lc-map",histoire:"lc-university",info:"lc-laptop",langues:"lc-pencil"};
   var h="<div class='vsec lvx'>";
-  h+="<div class='vsec-title vsec-title-hero'>Laboratoires virtuels</div>";
+  h+="<div class='vsec-title vsec-title-hero'><span class='vsec-ico'><svg class='vico' aria-hidden='true'><use href='#lc-flask'/></svg></span>Laboratoires virtuels</div>";
   h+="<div class='vsec-sub'>"+_visibleLabo.length+" expériences interactives basées sur le programme MINESEC — sans risque, sans matériel</div>";
 
   // Chiffres
@@ -45191,7 +45300,9 @@ setTimeout(function(){initTickerFixed();},3000);
       // v1.2.2 : scan périodique BORNÉ (10 passes max) au lieu d'un setInterval
       // permanent → évite le coût batterie/CPU continu sur mobile.
       var passes=0;
-      var iv=setInterval(function(){ runEmojiReplace(); if(++passes>=10) clearInterval(iv); }, 3000);
+      // 03/12/2026 (fluidité) : l'observateur ci-dessus couvre déjà les rendus ;
+      // deux filets suffisent (chaque passe balaie tout le body, ~85 ms).
+      var iv=setInterval(function(){ runEmojiReplace(); if(++passes>=2) clearInterval(iv); }, 4000);
     }
     if(document.fonts && document.fonts.ready && document.fonts.ready.then){
       document.fonts.ready.then(start);
@@ -47775,9 +47886,15 @@ window._vtProofFeed = function(){
     // « Live » : un message surgit, vit quelques secondes, puis s'efface ; ils
     // s'empilent (max MAX). GAP < LIFE => on en voit souvent 2 à l'écran.
     var LIFE = 5200; // durée d'affichage d'un message (ms)
-    var GAP  = 3400; // délai entre deux apparitions (ms)
+    // 03/12/2026 (fluidité) : chaque carte ajoutée relance les passes de mise en
+    // forme de toute la page (icônes, couleurs) — sans fin, toutes les 3,4 s, la
+    // page des packs ne se posait jamais. Plus espacé, et 8 messages au plus.
+    var GAP  = 6000; // délai entre deux apparitions (ms)
+    var NB_MAX = 8, nb = 0;
     var MAX  = (window.innerWidth < 1000) ? 2 : 3; // moins de cartes empilées sur mobile
     var pop = function(){
+      if(document.hidden) return;                       // onglet caché : rien à montrer
+      if(++nb > NB_MAX){ clearInterval(window._vtProofTimer); return; }  // timer gardé : pas de relance
       var e = evs[i % evs.length]; i++;
       var when = _vtProofWhen(e.d);
       var card = document.createElement('div');
@@ -48413,8 +48530,8 @@ window.pgCagnotte = function(){
   if(!tk){
     // Sans jeton : page d'explication (elle sert aussi de vitrine).
     return '<div style="max-width:640px;margin:26px auto;padding:20px">'
-      + '<h1 class="pgt" style="text-align:center">🎓 Cagnotte de scolarité</h1>'
-      + '<div style="text-align:center;color:var(--ink3);font-size:14px;line-height:1.6;margin-bottom:20px">'
+      + '<h1 class="pgt">🎓 Cagnotte de scolarité</h1>'
+      + '<div style="text-align:left;color:#4D5163;font-size:15px;line-height:1.6;margin-bottom:20px">'
       +   'Une scolarité se paie rarement seul. Avec la cagnotte VÉRITAS, l\'élève reçoit un lien '
       +   'à envoyer à sa famille : chacun contribue de ce qu\'il peut, depuis le Cameroun ou depuis '
       +   'l\'étranger, <strong>sans créer de compte</strong>. La progression est visible par tous, '
@@ -49314,10 +49431,9 @@ window.pgTrophees = function(){
   var closes = _trEd().editions.filter(function(e){ return e.statut==='close'; });
 
   var h = '<div style="max-width:720px;margin:26px auto;padding:20px">';
-  h += '<div style="text-align:center;margin-bottom:22px">'
-    + '<div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink4);font-weight:800">Centre VÉRITAS</div>'
+  h += '<div style="text-align:left;margin-bottom:22px">'
     + '<h1 class="pgt" style="margin:6px 0 4px">🏆 Trophées VÉRITAS</h1>'
-    + '<div style="color:var(--ink3);font-size:14px;line-height:1.6;max-width:520px;margin:0 auto">'
+    + '<div style="color:#4D5163;font-size:15px;line-height:1.6;max-width:560px">'
     +   'Le tableau d\'honneur du centre. <strong>Le vote est gratuit</strong> — une voix par personne '
     +   'et par catégorie, et chaque distinction remise porte un certificat que n\'importe qui peut vérifier.'
     + '</div></div>';
@@ -50782,6 +50898,11 @@ window._mesMatieresSave = async function(){
    `n` est le nombre de pages : il n'est pas écrit ici mais lu à l'affichage
    quand l'information existe, pour ne jamais annoncer un compte périmé. */
 window.VERITAS_ACCES = [
+  /* 03/12/2026 — Apprendre manquait à l'espace de TOUS les profils connectés,
+     alors que c'est la porte payante principale (packs élève, formules Prof). */
+  {u:'/apprendre/',          t:'Apprendre',               i:'lc-graduation',
+   d:'Toutes les matières, leçon par leçon, selon la progression MINESEC.',
+   p:['eleve','enseignant','parent']},
   {u:'/corriges/',           t:'Corrigés des cahiers',    i:'lc-check',
    d:'Chaque exercice corrigé et expliqué, en accès libre.',
    p:['eleve','enseignant','parent']},
@@ -51388,7 +51509,8 @@ function _accOffre(){
   if(!plans.length) return '';
   plans = plans.slice().sort(function(a,b){ return Number(a.prix) - Number(b.prix); }).slice(0,4);
 
-  var cartes = plans.map(function(p){
+  /* 08/12/2026 : le panneau commun (_panneauAbo), comme partout ailleurs. */
+  var cartes = plans.map(function(p, i){
     var av = p.avantages || p.features || [];
     if(!Array.isArray(av)) av = String(av).split('\n');
     av = av.map(function(s){ return String(s).replace(/^[✅✔️•\-\s]+/,'').trim(); })
@@ -51397,16 +51519,9 @@ function _accOffre(){
     var pour = /ENSEIGNANT/i.test(p.nom||'') ? 'Enseignants'
              : /FAMILLE|ÉCOLE|ECOLE/i.test(p.nom||'') ? 'Familles & écoles'
              : /EXAMEN/i.test(p.nom||'') ? 'Classes d\'examen' : 'Élèves';
-    return '<div class="acc-plan" role="link" tabindex="0" onclick="vShowSec(\'elearning\',null)">'
-      +'<div class="acc-plan-pour">'+_esc(pour)+'</div>'
-      +'<div class="acc-plan-nom">'+_esc(p.nom||'Abonnement')+'</div>'
-      +'<div class="acc-plan-prix">'+fmt(Number(p.prix))+'<small> / '+_esc(p.duree||'an')+'</small></div>'
-      +'<ul class="acc-plan-av">'+av.map(function(s){
-          return '<li>'+_ico('check',14)+'<span>'+_avQte(s)+'</span></li>'; }).join('')+'</ul>'
-      +'<div class="acc-plan-cta">Voir ce plan'
-        +'<svg class="acc-plan-fl" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-arrow-right"/></svg>'
-      +'</div>'
-    +'</div>';
+    var go = 'vShowSec(\'elearning\',null)';
+    return _panneauAbo({ teinte:_VPA_ROTATION[i % _VPA_ROTATION.length], pour:pour, nom:p.nom || 'Abonnement',
+      prix:Number(p.prix), unite:'par ' + (p.duree || 'an'), av:av, onclick:go, cta:{ label:'Voir ce plan', onclick:go } });
   }).join('');
 
   return '<div class="acc-head"><h2 class="acc-pill gold"><span class="ic">'
@@ -51414,7 +51529,7 @@ function _accOffre(){
     +' Ce que débloque l\'abonnement</h2>'
     +'<div class="acc-sub">Les corrigés, les jeux, les labos et le Professeur Ambassa restent gratuits. '
     +'L\'abonnement ouvre les cours en PDF et vidéo, les épreuves corrigées et le suivi WhatsApp.</div></div>'
-    +'<div class="acc-plans v-reveal">'+cartes+'</div>'
+    +'<div class="vpa-grille vpa-g4">'+cartes+'</div>'
     +'<div class="acc-plans-note">Paiement Mobile Money (MTN / Orange) · Sans engagement · '
     +'<button class="acc-lien-sec" onclick="vShowSec(\'tarifs\',null)">Comparer tous les plans →</button></div>';
 }
@@ -51438,7 +51553,7 @@ window._accOffre = _accOffre;
    Chaque carte dit le prix au mois ET l'offre à l'année avec son ancien prix
    barré (demande de Jacques, 13/09/2026) — pas de bascule à manipuler pour
    découvrir la remise. */
-var _GROUPES_ELEVE = ['starter','pro','elite','famille'], _GROUPES_PROF = ['prof3','prof6','proftout'];
+var _GROUPES_ELEVE = ['starter','pro','elite','famille'], _GROUPES_PROF = ['profmat1','profmat2','proftout'];   // par matière (08/12/2026) ; prof3 / prof6 hors vente
 function _formulesPlans(groupes){
   var plans = (typeof DB!=='undefined' && DB.elearning && DB.elearning.plans) || [];
   var g = {};
@@ -51530,9 +51645,18 @@ var _PALIERS = {
     fort:'Du premier au second cycle', suite:' — six classes, deux fois plus de fiches et de questions au tuteur pour préparer vos séquences.',
     specs:[['Classes','6'],['Tuteur IA','80 / jour'],['Fiches PDF','60 / semaine'],['Labos premium','Tous']],
     cmp:{} },
-  proftout:{ rang:'E3', pour:'Toutes les classes', metrique:'De la 6ᵉ à la Tˡᵉ',
-    fort:'Tout le programme, sans compter les classes', suite:' — toutes les classes et séries, pour le professeur principal ou le répétiteur polyvalent.',
-    specs:[['Classes','Toutes'],['Tuteur IA','150 / jour'],['Fiches PDF','120 / semaine'],['Labos premium','Tous']],
+  /* Par matière (08/12/2026) : le professeur d'allemand n'a que faire des leçons de maths. */
+  profmat1:{ rang:'E1', pour:'Un enseignant, sa matière', metrique:'1 matière · de la 6ᵉ à la Tˡᵉ',
+    fort:'Votre matière, dans toutes vos classes', suite:' — leçons complètes, fiches à distribuer, épreuves et examens blancs corrigés, évaluations par lien.',
+    specs:[['Matières','1'],['Classes','6ᵉ → Tˡᵉ'],['Tuteur IA','40 / jour'],['Fiches PDF','40 / semaine']],
+    cmp:{} },
+  profmat2:{ rang:'E2', pour:'Enseignant bivalent', metrique:'2 matières · de la 6ᵉ à la Tˡᵉ',
+    fort:'Vos deux matières, du premier au second cycle', suite:' — maths et PCT, PCT et SVT, français et latin : deux matières, deux fois plus de fiches et de questions au tuteur.',
+    specs:[['Matières','2'],['Classes','6ᵉ → Tˡᵉ'],['Tuteur IA','80 / jour'],['Fiches PDF','60 / semaine']],
+    cmp:{} },
+  proftout:{ rang:'E3', pour:'Toutes les matières', metrique:'Toutes matières · 6ᵉ → Tˡᵉ',
+    fort:'Tout le programme, sans compter', suite:' — toutes les matières, classes et séries, pour la direction, l’animateur pédagogique ou le répétiteur polyvalent.',
+    specs:[['Matières','Toutes'],['Classes','6ᵉ → Tˡᵉ'],['Tuteur IA','150 / jour'],['Fiches PDF','120 / semaine']],
     cmp:{} }
 };
 var _PALIERS_ORDRE = ['starter','pro','elite','famille'];
@@ -51585,7 +51709,7 @@ function _formulesGrille(opts){
       +   '<button type="button" class="vfo-ami-btn" onclick="mParrainage()">Mon code ami</button>'
       + '</div>';
   }
-  h += '<div class="vfo-grille">';
+  h += '<div class="vpa-grille' + (gs.length === 3 ? ' vpa-g3' : ' vpa-g4') + '">';
   gs.forEach(function(f){
     var m = f.mois, a = f.an, pop = !!m.populaire, g = f.groupe;
     var fi = _palierFiche(g, m), nom = noms[g];
@@ -51598,44 +51722,19 @@ function _formulesGrille(opts){
     av = av.slice(0, avMax);
     var eco = (a && a.ancien > a.prix) ? a.ancien - a.prix : 0;
     var ecoTxt = _formuleEcoTxt(m, a);
-    h += '<article class="vfo-carte vfo-pal vfo-g-' + _esc(g) + (pop ? ' vfo-pop' : '') + '" id="vfo-' + _esc(g) + '">'
-      +   (pop ? '<span class="vfo-ruban">Le plus choisi</span>' : '')
-      +   '<header class="vfo-band">'
-      +     '<div class="vfo-band-l">'
-      +       (fi.rang ? '<span class="vfo-rang">' + _esc(fi.rang) + '</span>' : '')
-      +       '<div class="vfo-nom">' + _esc(nom) + '</div>'
-      +       (fi.metrique ? '<div class="vfo-metr">' + _esc(fi.metrique) + '</div>' : '')
-      +     '</div>'
-      +     '<div class="vfo-band-r">' + _esc(fi.pour) + '</div>'
-      +   '</header>'
-      +   '<div class="vfo-corps">'
-      +     (fi.fort || fi.suite ? '<p class="vfo-acc"><b>' + _esc(fi.fort) + '</b>' + _esc(fi.suite) + '</p>' : '')
-      +     (fi.specs.length ? '<dl class="vfo-specs">' + fi.specs.map(function(s){
-              return '<div><dt>' + _esc(s[0]) + '</dt><dd>' + _esc(s[1]) + '</dd></div>'; }).join('') + '</dl>' : '')
-      +     '<div class="vfo-2prix">'
-      +       '<button type="button" class="vfo-px vfo-px-m" onclick="_ouvrirAbonnementAncre(\'' + _esc(m.id) + '\')" aria-label="' + _esc(nom) + ' au mois, ' + _esc(fmt(m.prix)) + '">'
-      +         '<span class="vfo-px-l">Au mois</span>'
-      // Espace insécable ordinaire : l'espace fine disparaît en gros et gras.
-      +         '<span class="vfo-px-v">' + fmtN(m.prix).replace(/\s/g, ' ') + '</span>'
-      +         '<span class="vfo-px-u">FCFA · sans engagement</span>'
-      +       '</button>'
-      +       (a ? '<button type="button" class="vfo-px vfo-px-a" onclick="_ouvrirAbonnementAncre(\'' + _esc(a.id) + '\')" aria-label="' + _esc(nom) + ' à l’année, ' + _esc(fmt(a.prix)) + '">'
-      +         '<span class="vfo-px-l">À l’année</span>'
-      +         '<span class="vfo-px-v">' + fmtN(a.prix).replace(/\s/g, ' ') + '</span>'
-      +         '<span class="vfo-px-u">' + (eco ? '<s>' + fmtN(a.ancien) + '</s> ' : '') + 'FCFA'
-      +           (ecoTxt ? ' · <em>' + _esc(ecoTxt) + '</em>' : '') + '</span>'
-      +       '</button>' : '')
-      +     '</div>'
-      +     '<div class="vfo-gar">' + _ico('shield', 14) + '<span>' + _PALIERS_GARANTIES.map(_esc).join(' · ') + '</span></div>'
-      +     (herite ? '<div class="vfo-herite">' + _ico('check', 15) + '<span>' + _esc(herite) + ', plus :</span></div>' : '')
-      +     '<ul class="vfo-av">' + av.map(function(s){ return '<li>' + _ico('check', 15) + '<span>' + _esc(s) + '</span></li>'; }).join('') + '</ul>'
-      +     '<div class="vfo-actions">'
-      +       '<button type="button" class="vfo-cta" onclick="_ouvrirAbonnementAncre(\'' + _esc(m.id) + '\')">Choisir ' + _esc(nom) + ' — ' + fmtN(m.prix) + ' F / mois</button>'
-      +       (a ? '<button type="button" class="vfo-cta2" onclick="_ouvrirAbonnementAncre(\'' + _esc(a.id) + '\')">Payer l’année — ' + fmtN(a.prix) + ' F</button>' : '')
-      +       '<button type="button" class="vfo-wa" onclick="_palierWhatsApp(\'' + _esc(g) + '\')">' + _ico('message', 14) + ' Une question sur ' + _esc(nom) + ' ?</button>'
-      +     '</div>'
-      +   '</div>'
-      + '</article>';
+    /* 08/12/2026 : le panneau commun (_panneauAbo). Le prix au mois dans le demi-cercle,
+       l'année juste dessous avec son économie, puis les chiffres clés et les avantages. */
+    var goM = '_ouvrirAbonnementAncre(\'' + m.id + '\')', goA = a ? '_ouvrirAbonnementAncre(\'' + a.id + '\')' : '';
+    h += _panneauAbo({
+      id:'vfo-' + g, teinte:_VPA_TEINTES[g] || 'bleu', pop:pop, ruban:pop ? 'Le plus choisi' : '',
+      rang:fi.rang, pour:fi.pour, nom:nom, metr:fi.metrique,
+      prix:m.prix, prixLib:'Au mois', unite:'sans engagement', onclick:goM,
+      descTitre:fi.fort, desc:fi.suite,
+      alt:a ? { onclick:goA, html:'ou <b>' + fmtN(a.prix) + ' F</b> l’année' + (eco ? ' <s>' + fmtN(a.ancien) + '</s>' : '') + (ecoTxt ? ' · <em>' + _esc(ecoTxt) + '</em>' : '') } : null,
+      specs:fi.specs, plus:herite ? herite + ', plus :' : '', av:av,
+      cta:{ label:'Choisir ' + nom, onclick:goM },
+      liens:[{ label:'Une question sur ' + nom + ' ?', ico:'message', onclick:'_palierWhatsApp(\'' + g + '\')' }]
+    });
   });
   h += '</div>'
     + '<div class="vfo-note">' + _ico('shield', 14) + ' MTN Mobile Money ou Orange Money · accès ouvert dès la confirmation · reçu numéroté · aucune reconduction automatique</div>'
@@ -51782,12 +51881,13 @@ function _formulesOnglets(){
 }
 window._formulesOnglets = _formulesOnglets;
 
-/* Formules ENSEIGNANT multi-classes (12/11/2026) : même grille, même comparatif. */
+/* Formules ENSEIGNANT par matière (08/12/2026) : même grille, même comparatif. */
 function _formulesProfs(){
   var grille = _formulesGrille({ groupes:_GROUPES_PROF, codeAmi:false });
   if(!grille) return '';
-  return '<p class="vfo-profs-int">Le contenu de plusieurs classes pour préparer, projeter et distribuer. '
-    + 'Vos classes se fixent à la première leçon que vous ouvrez dans chacune ; une classe peut être changée après 30 jours.</p>'
+  return '<p class="vfo-profs-int">Votre matière, de la 6ᵉ à la Tˡᵉ : leçons, épreuves, examens blancs et évaluations par lien pour préparer, projeter et distribuer. '
+    + 'Histoire-géographie et ECM comptent pour une matière, comme physique et chimie. '
+    + 'Votre matière se fixe à la première leçon ou épreuve que vous ouvrez ; elle peut être changée après 30 jours.</p>'
     + grille + _formulesComparatif(_GROUPES_PROF);
 }
 window._formulesProfs = _formulesProfs;
@@ -51833,26 +51933,24 @@ function _autresOffres(){
   plans = plans.filter(function(p){ return !retires[p.id] || p.enVente === true; });
   if(!plans.length) return '';
   var PUB = { enseignant:'Enseignants', parent:'Parents', etablissement:'Établissements', eleve:'Élèves' };
-  /* 17/10/2026 — « alterne les couleurs » (Jacques) : chaque ligne prend une
-     teinte de la vitrine, dans l'ordre des pages statiques, et le médaillon
-     de son public. Neuf boutons bleus identiques empilés ne se lisaient
-     plus comme des offres différentes. */
-  var TEINTES = [['#DBE8FE','#1E499B'],['#E3F1EE','#0E7C86'],['#E7F7EC','#007E11'],
-                 ['#EEE9F8','#5B4FA8'],['#FBE9F1','#B03A6E'],['#FFF3E4','#A84200']];
-  var ICO = { enseignant:'lc-presentation', parent:'lc-users', etablissement:'lc-building', eleve:'lc-graduation' };
-  return '<div class="vfo-autres">' + plans.map(function(p, i){
+  /* 17/10/2026 — « alterne les couleurs » (Jacques) ; 08/12/2026 : les mêmes panneaux que
+     les formules (_panneauAbo), chacun dans la teinte suivante. */
+  return '<div class="vpa-grille vpa-g3">' + plans.map(function(p, i){
     var devis = !!p.surDevis || !(Number(p.prix) > 0);
     var nom = String(p.nom || '').replace(/[\'"\\]/g, '');
-    var t = TEINTES[i % TEINTES.length];
-    return '<div class="vfo-ligne vfo-ligne-t" style="--vt:' + t[1] + ';--vf:' + t[0] + '">'
-      + '<span class="vfo-ligne-med" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#' + (ICO[p.public] || 'lc-star') + '"/></svg></span>'
-      + '<div class="vfo-ligne-tx"><span class="vfo-ligne-pub">' + _esc(PUB[p.public] || p.cible || '') + '</span>'
-      +   '<span class="vfo-ligne-nom">' + _esc(p.nom || '') + '</span></div>'
-      + '<div class="vfo-ligne-prix">' + (devis ? 'Sur devis' : fmt(Number(p.prix)) + ' <small>' + _esc(_planUnite(p)) + '</small>') + '</div>'
-      + (devis
-          ? '<button type="button" class="vfo-cta2" onclick="(typeof mDevisAccompagnement===\'function\'?mDevisAccompagnement():window.open(\'https://wa.me/237697637739?text=\'+encodeURIComponent(\'Bonjour VÉRITAS, je souhaite un devis : ' + _esc(nom) + '\'),\'_blank\'))">Demander un devis</button>'
-          : '<button type="button" class="vfo-cta2" onclick="_ouvrirAbonnementAncre(\'' + _esc(p.id) + '\')">Choisir</button>')
-      + '</div>';
+    var t = _VPA_ROTATION[i % _VPA_ROTATION.length];
+    var av = (Array.isArray(p.avantages) ? p.avantages : String(p.avantages || p.features || '').split('\n'))
+      .map(function(x){ return String(x).replace(/^[✅✔️•\-\s]+/, '').trim(); })
+      .filter(function(x){ return x && x.indexOf('🔒') !== 0; }).slice(0, 4);
+    var go = devis
+      ? '(typeof mDevisAccompagnement===\'function\'?mDevisAccompagnement():window.open(\'https://wa.me/237697637739?text=\'+encodeURIComponent(\'Bonjour VÉRITAS, je souhaite un devis : ' + nom + '\'),\'_blank\'))'
+      : '_ouvrirAbonnementAncre(\'' + String(p.id || '').replace(/[\'"\\]/g, '') + '\')';
+    return _panneauAbo({
+      teinte:t, mini:true, pour:PUB[p.public] || p.cible || '', nom:p.nom || '',
+      metr:(PUB[p.public] && p.cible && p.cible !== PUB[p.public]) ? p.cible : '',
+      prix:devis ? 0 : Number(p.prix), prixLib:devis ? 'Tarif' : 'Prix', unite:_planUnite(p),
+      av:av, onclick:go, cta:{ label:devis ? 'Demander un devis' : 'Choisir', onclick:go }
+    });
   }).join('') + '</div>';
 }
 window._autresOffres = _autresOffres;
@@ -51867,7 +51965,7 @@ function pgTarifs(){
   var gratuit = ['Corrigés des cahiers, 6ᵉ à Terminale','Professeur Ambassa (quiz, explications, fiches)',
                  'Jeux éducatifs, œuvres et cartes mentales','Laboratoires virtuels',
                  'Outils de calcul (moyenne, note à viser)','Calendrier scolaire et orientation']
-    .map(function(s){ return '<li>'+_ico('check',14)+'<span>'+_esc(s)+'</span></li>'; }).join('');
+    .map(function(s){ return '<li><i aria-hidden="true"></i><span>'+_esc(s)+'</span></li>'; }).join('');
 
   // Les formules en grille, les autres offres en lignes (voir _formulesGrille).
   // Présentation en paliers (modèle SmartSana) : onglets Détails / Trouver /
@@ -51919,11 +52017,14 @@ function pgTarifs(){
     +'<div class="vgains v-reveal">'+gains+'</div>'
 
     // ── Le gratuit, assumé et mis en avant : c'est lui qui donne confiance ─
-    +'<div class="vcard vcard-libre" style="max-width:720px;margin:22px auto 18px">'
-      +'<div class="ct"><span class="ct-ico">'+_ico('check',17)+'</span>Gratuit, sans compte, pour toujours</div>'
-      +'<ul class="acc-plan-av vcols2">'+gratuit+'</ul>'
-      +'<div class="vlibre-note">Commencez par là. Vraiment. Si rien de tout cela ne vous sert, un abonnement ne vous servira pas davantage.</div>'
-    +'</div>'
+    /* 08/12/2026 « harmonisation » : le gratuit prend le dessin des panneaux d'abonnement
+       (onglet « 0 F », mêmes pastilles), en vert, avantages sur deux colonnes. */
+    +(_vpaCss(),'<div class="vpa-grille vpa-solo"><article class="vpa vpa-vert vpa-libre">'
+      +'<header class="vpa-tete"><div class="vpa-haut"><span>Pour tous</span></div><h3 class="vpa-nom">Gratuit, sans compte</h3><p class="vpa-metr">Pour toujours, de la 6ᵉ à la Terminale</p></header>'
+      +'<div class="vpa-prix" role="img" aria-label="Gratuit"><span class="vpa-px-v">0<small>F</small></span><span class="vpa-px-u">pour toujours</span></div>'
+      +'<div class="vpa-corps"><ul class="vpa-av vpa-col2">'+gratuit+'</ul>'
+      +'<p class="vpa-desc vpa-note">Commencez par là. Vraiment. Si rien de tout cela ne vous sert, un abonnement ne vous servira pas davantage.</p></div>'
+    +'</article></div>')
 
     +(cartes
         ? '<div class="acc-head" style="margin-top:26px"><h2 class="acc-pill"><span class="ic">'
@@ -51943,27 +52044,9 @@ function pgTarifs(){
     // ── Objections ────────────────────────────────────────────────────────
     +'<div class="vfaq-wrap"><div class="vfaq-t">Les questions qu\'on nous pose</div>'+faq+'</div>'
 
+    /* 08/12/2026 : un bloc de _formulesGrille avait été collé ici, au milieu du return —
+       l'ASI coupait la page sur un <div> ouvert et cet encart n'apparaissait jamais. */
     +'<div class="vabo-fin">'
-  /* 17/10/2026 — LES PANNEAUX DE LA VITRINE (« mets les mêmes panneaux que
-     sur la vitrine », Jacques). tools/habiller_pages.py recopie la grille des
-     formules de vitrine.html dans <template id="vrtFormulesVitrine"> ; on
-     l'affiche telle quelle (.vrt-hab : les feuilles de l'application ne la
-     touchent pas), on y pose les prix du serveur et on garde le Code ami.
-     Sans gabarit (coquille non habillée), l'ancien dessin ci-dessous sert
-     de repli. */
-  var tplF = document.getElementById('vrtFormulesVitrine');
-  if(tplF){
-    var ami = (opts.codeAmi !== false)
-      ? '<div class="vfo"><div class="vfo-ami">'
-        +   '<span class="vfo-ami-ic" aria-hidden="true">🎁</span>'
-        +   '<span class="vfo-ami-tx"><b>Code ami</b> — le code d’un ami vous fait payer <b>' + remise + ' % de moins</b> sur vos abonnements et achats, sans limite de durée. '
-        +   'Partagez le vôtre : <b>' + comm + ' %</b> de ce que paient vos amis vous revient, sur votre Mobile Money.</span>'
-        +   '<button type="button" class="vfo-ami-btn" onclick="mParrainage()">Mon code ami</button>'
-        + '</div></div>'
-      : '';
-    setTimeout(_vrtFormulesPrix, 0);
-    return ami + '<div class="vrt-hab vrt-formules">' + tplF.innerHTML + '</div>';
-  }
       +'<div class="vabo-fin-t">Une question avant de vous décider ?</div>'
       +'<div class="vabo-fin-d">Un enseignant du centre répond sur WhatsApp, jours ouvrés. Poser la question ne vous engage à rien.</div>'
       +'<button class="btn bi" onclick="(typeof _vtWaOpen===\'function\')?_vtWaOpen(\'tarifs\'):vShowSec(\'contact\',null)">'+_ico('message',15)+' Écrire au centre</button>'
@@ -58387,7 +58470,7 @@ window._platSonder      = _platSonder;
 function pgPrixCalculs(){
   if(!iA()) return na();
   var T = DB.tarifs || {};
-  var nomsG = { starter:'Starter', pro:'Pro', elite:'Élite', famille:'Famille', prof3:'Prof 3 classes', prof6:'Prof 6 classes', proftout:'Prof toutes classes' };
+  var nomsG = { starter:'Starter', pro:'Pro', elite:'Élite', famille:'Famille', prof3:'Prof 3 classes', prof6:'Prof 6 classes', proftout:'Prof toutes matières', profmat1:'Prof 1 matière', profmat2:'Prof 2 matières' };
   var moisOff = (T.formules && T.formules.moisOfferts != null) ? T.formules.moisOfferts : 2;
   var defs = (typeof _formulesDefaut === 'function') ? _formulesDefaut() : [];
   var ligne = function(id){
@@ -58830,38 +58913,91 @@ function _packsCss(){
   return '';
 }
 
+/* ════════ PANNEAU D'ABONNEMENT — UN SEUL DESSIN POUR TOUTE L'APPLICATION (08/12/2026) ════════
+   « Harmonise la mise en forme, dispose et embellis bien les panneaux d'abonnement ;
+   harmonise cette mise en forme partout dans l'app » (Jacques), puis « fais plutôt
+   ceci » : carte en feuille, nom en gras dans sa teinte, prix dans un onglet plein
+   qui déborde à gauche, avantages sur lignes alternées, action en texte coloré. Styles : assets/panneaux-abo.css (partagée avec apprendre/commun.js).
+   Packs, formules élèves et enseignants, autres offres, e-learning et accueil passent
+   tous par ici : une retouche du dessin se fait à UN endroit. */
+var _VPA_TEINTES = { starter:'bleu', pro:'nuit', elite:'or', famille:'corail', prof3:'turquoise', prof6:'ocean', proftout:'violet' };
+var _VPA_ROTATION = ['bleu','turquoise','corail','violet','vert','ocean','nuit'];
+function _vpaCss(){
+  try{
+    if(document.querySelector('link[href*="panneaux-abo.css"]')) return;
+    var l = document.createElement('link'); l.rel = 'stylesheet';
+    l.href = '/assets/panneaux-abo.css?v=' + (window._VRT_ASSET_VER || '1');
+    document.head.appendChild(l);
+  }catch(e){}
+}
+/* Noms saisis tout en capitales (« ORIENTATION SCOLAIRE ») : remis en minuscules à l'affichage,
+   sigles conservés. Les données (DB.elearning.plans) restent telles que l'admin les a saisies. */
+var _VPA_SIGLES = /^(VÉRITAS|VERITAS|BEPC|BAC|GCE|CEP|IA|MINESEC|PDF|APC|TP|TD|CM|QCM|SMS)$/;
+function _vpaNom(n){
+  n = String(n || '');
+  if(!/[A-ZÀ-Ý]{4}/.test(n) || n !== n.toUpperCase()) return n;
+  var t = n.split(/(\s+|-|—)/).map(function(w){ return _VPA_SIGLES.test(w) ? w : w.toLowerCase(); }).join('');
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+function _panneauAbo(o){
+  _vpaCss();
+  o.nom = _vpaNom(o.nom);
+  var cl = function(js){ return js ? ' onclick="' + _esc(js) + '"' : ''; };
+  /* Sobre (08/12/2026, « en-tête trop surchargé ») : le public seul, en petites capitales. */
+  var haut = [o.pour].filter(Boolean);
+  var devis = !(Number(o.prix) > 0);
+  var prixV = devis ? '<span class="vpa-px-v vpa-devis">Sur devis</span>'
+    : '<span class="vpa-px-v">' + (o.prixHtml || fmtN(o.prix).replace(/\s/g, ' ')) + '<small>F</small></span>';
+  var av = (o.av || []).map(function(x){ return '<li><i aria-hidden="true"></i><span>' + _esc(x) + '</span></li>'; }).join('')
+         + (o.non || []).map(function(x){ return '<li class="vpa-non"><i aria-hidden="true"></i><span>' + _esc(x) + '</span></li>'; }).join('');
+  if(o.plus) av = '<li class="vpa-plus"><i aria-hidden="true"></i><span>' + _esc(o.plus) + '</span></li>' + av;
+  return '<article class="vpa vpa-' + _esc(o.teinte || 'bleu') + (o.pop ? ' vpa-pop' : '') + (o.mini ? ' vpa-mini' : '') + '"' + (o.id ? ' id="' + _esc(o.id) + '"' : '') + '>'
+    + (o.ruban ? '<span class="vpa-ruban">' + _esc(o.ruban) + '</span>' : '')
+    + '<header class="vpa-tete">'
+    +   (haut.length ? '<div class="vpa-haut">' + haut.map(function(x){ return '<span>' + _esc(x) + '</span>'; }).join('') + '</div>' : '')
+    +   '<h3 class="vpa-nom">' + _esc(o.nom || '') + '</h3>'
+    +   (o.metr ? '<p class="vpa-metr">' + _esc(o.metr) + '</p>' : '')
+    + '</header>'
+    + '<button type="button" class="vpa-prix"' + cl(o.onclick) + ' aria-label="' + _esc((o.nom || '') + ', ' + (devis ? 'sur devis' : fmt(o.prix))) + '">'
+    +   '<span class="vpa-px-l">' + _esc(o.prixLib || (devis ? 'Tarif' : 'Prix')) + '</span>' + prixV
+    +   '<span class="vpa-px-u">' + (o.prixBarre ? '<s>' + fmtN(o.prixBarre) + ' F</s>' : '') + _esc(devis ? 'selon vos besoins' : (o.unite || '')) + '</span>'
+    + '</button>'
+    + '<div class="vpa-bande"></div>'
+    + '<div class="vpa-corps">'
+    +   (o.desc || o.descTitre ? '<p class="vpa-desc">' + (o.descTitre ? '<b>' + _esc(o.descTitre) + '</b>' : '') + _esc(o.desc || '') + '</p>' : '')
+    +   (o.promo ? '<p class="vpa-promo">' + _esc(o.promo) + '</p>' : '')
+    +   (o.alt ? '<button type="button" class="vpa-alt"' + cl(o.alt.onclick) + '>' + o.alt.html + '</button>' : '')
+    +   (o.specs && o.specs.length ? '<dl class="vpa-specs">' + o.specs.map(function(x){ return '<div><dt>' + _esc(x[0]) + '</dt><dd>' + _esc(x[1]) + '</dd></div>'; }).join('') + '</dl>' : '')
+    +   (av ? '<ul class="vpa-av">' + av + '</ul>' : '')
+    +   '<div class="vpa-pied">'
+    +     (o.cta ? '<button type="button" class="vpa-cta"' + cl(o.cta.onclick) + '>' + _esc(o.cta.label) + '</button>' : '')
+    +     (o.liens || []).map(function(x){ return '<button type="button" class="vpa-lien"' + cl(x.onclick) + '>' + (x.ico ? _ico(x.ico, 13) + ' ' : '') + _esc(x.label) + '</button>'; }).join('')
+    +   '</div>'
+    + '</div>'
+    + '</article>';
+}
+window._panneauAbo = _panneauAbo;
+
 var _PACKS_PALIER = { examen:'elite', trim:'pro', seq:'starter' };
 
 function _packsCarte(p, opts){
   opts = opts || {};
-  var px = _planPrix(p), g = _PACKS_PALIER[p.packType] || 'starter', now = !!opts.now, promo = px.prix < px.base;
+  var px = _planPrix(p), now = !!opts.now, promo = px.prix < px.base;
   var rang = p.packType === 'examen' ? 'EX' : (p.packType === 'trim' ? 'T' + p.packN : 'S' + p.packN);
   var nom = p.packType === 'examen' ? 'Pack examen' : (p.packType === 'trim' ? (p.packN === 1 ? '1ᵉʳ' : p.packN + 'ᵉ') + ' trimestre' : 'Séquence ' + p.packN);
-  var metr = p.packType === 'examen' ? 'Toute l’année' : (p.packType === 'trim' ? 'Séquences ' + (2 * p.packN - 1) + ' et ' + (2 * p.packN) : (p.packN <= 2 ? '1ᵉʳ' : (p.packN <= 4 ? '2ᵉ' : '3ᵉ')) + ' trimestre');
-  var pour = p.packType === 'examen' ? '3ᵉ · 1ʳᵉ · Tˡᵉ' : '1 classe';
-  var av = (p.avantages || []).slice(0, opts.avMax || (p.packType === 'seq' ? 3 : 5));
-  var ruban = promo ? (px.libelle || 'Promotion') : (now ? 'En cours' : (p.packType === 'examen' ? 'Classes d’examen' : ''));
-  return '<article class="vfo-carte vfo-pal vfo-g-' + g + (ruban ? ' vfo-pop' : '') + '" id="vpk-' + _esc(p.id) + '">'
-    + (ruban ? '<span class="vfo-ruban">' + _esc(ruban) + '</span>' : '')
-    + '<header class="vfo-band">'
-    +   '<div class="vfo-band-l"><span class="vfo-rang">' + _esc(rang) + '</span><div class="vfo-nom">' + _esc(nom) + '</div><div class="vfo-metr">' + _esc(metr) + '</div></div>'
-    +   '<div class="vfo-band-r">' + _esc(pour) + '</div>'
-    + '</header>'
-    + '<div class="vfo-corps">'
-    +   '<div class="vfo-2prix vpk-1">'
-    +     '<button type="button" class="vfo-px vfo-px-m" onclick="_ouvrirAbonnementAncre(\'' + _esc(p.id) + '\')" aria-label="' + _esc(p.nom) + ', ' + _esc(fmt(px.prix)) + '">'
-    +       '<span class="vfo-px-l">' + (promo ? _esc(px.libelle || 'Promotion') : 'Le pack') + '</span>'
-    +       '<span class="vfo-px-v">' + fmtN(px.prix).replace(/\s/g, ' ') + '</span>'
-    +       '<span class="vfo-px-u">' + (promo ? '<s>' + fmtN(px.base) + '</s> ' : '') + 'FCFA · jusqu’au 31 juillet'
-    +         (promo && px.fin ? ' · <em>offre jusqu’au ' + _esc(String(px.fin).split('-').reverse().join('/')) + '</em>' : '') + '</span>'
-    +     '</button>'
-    +   '</div>'
-    +   '<ul class="vfo-av">' + av.map(function(s){ return '<li>' + _ico('check', 15) + '<span>' + _esc(s) + '</span></li>'; }).join('') + '</ul>'
-    +   '<div class="vfo-actions">'
-    +     '<button type="button" class="vfo-cta" onclick="_ouvrirAbonnementAncre(\'' + _esc(p.id) + '\')">Choisir ' + _esc(nom) + ' — ' + fmtN(px.prix) + ' F</button>'
-    +   '</div>'
-    + '</div>'
-    + '</article>';
+  var metr = p.packType === 'examen' ? 'Toute l’année, en révision' : (p.packType === 'trim' ? 'Séquences ' + (2 * p.packN - 1) + ' et ' + (2 * p.packN) : (p.packN <= 2 ? '1ᵉʳ' : (p.packN <= 4 ? '2ᵉ' : '3ᵉ')) + ' trimestre');
+  /* 08/12/2026 : la teinte dit la PÉRIODE — un trimestre et ses deux séquences partagent la leur ; l'examen est en or. */
+  var tri = p.packType === 'trim' ? p.packN : Math.ceil(p.packN / 2);
+  var teinte = p.packType === 'examen' ? 'or' : ['bleu', 'turquoise', 'corail'][(tri - 1) % 3];
+  var ruban = promo ? (px.libelle || 'Promotion') : (now ? 'En cours' : (p.packType === 'examen' ? 'Examen' : ''));
+  var go = '_ouvrirAbonnementAncre(\'' + p.id + '\')';
+  return _panneauAbo({
+    id:'vpk-' + p.id, teinte:teinte, pop:!!ruban, ruban:ruban, rang:rang, nom:nom, metr:metr,
+    prix:px.prix, prixBarre:promo ? px.base : 0, prixLib:promo ? (px.libelle || 'Promotion') : 'Le pack', unite:'jusqu’au 31 juillet',
+    promo:promo && px.fin ? 'Offre valable jusqu’au ' + String(px.fin).split('-').reverse().join('/') : '',
+    av:(p.avantages || []).slice(0, opts.avMax || (p.packType === 'seq' ? 3 : 5)),
+    onclick:go, cta:{ label:'Acheter', onclick:go }
+  });
 }
 
 /* LA GRILLE DES PACKS — remplace la grille des formules élève partout où elle
@@ -58882,9 +59018,9 @@ function _packsGrille(opts){
       + 'Partagez le vôtre : <b>' + comm + ' %</b> de ce que paient vos amis vous revient, sur votre Mobile Money.</span>'
       + '<button type="button" class="vfo-ami-btn" onclick="mParrainage()">Mon code ami</button></div>';
   }
-  if(haut.length) h += '<div class="vfo-grille">' + haut.map(function(p){ return _packsCarte(p, { now:p.packType === 'trim' && p.packN === tc }); }).join('') + '</div>';
+  if(haut.length) h += '<div class="vpa-grille vpa-g4">' + haut.map(function(p){ return _packsCarte(p, { now:p.packType === 'trim' && p.packN === tc }); }).join('') + '</div>';
   if(seqs.length) h += '<p class="vpk-titre">Ou une seule séquence</p><p class="vpk-sous">La séquence ' + sc + ' est en cours. Chaque pack ouvre les leçons de sa séquence dans ta classe, avec leurs exercices, quiz et fiches de révision.</p>'
-    + '<div class="vfo-grille vpk-seqs">' + seqs.map(function(p){ return _packsCarte(p, { now:p.packN === sc }); }).join('') + '</div>';
+    + '<div class="vpa-grille vpa-g3">' + seqs.map(function(p){ return _packsCarte(p, { now:p.packN === sc }); }).join('') + '</div>';
   h += '<div class="vfo-note">' + _ico('shield', 14) + ' MTN Mobile Money ou Orange Money · accès ouvert dès la confirmation · reçu numéroté · valable jusqu’au 31 juillet, sans reconduction</div>'
     + '</div>';
   return h;
@@ -59088,3 +59224,67 @@ function _pwAccesSave(){
   re();
 }
 window._pwAccesSave = _pwAccesSave;
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ÉVALUATION PAR LIEN dans les classes virtuelles (03/12/2026).
+   - Le serveur (api/student_data.php, forum_fetch) renvoie en plus les CLASSES
+     PRIVÉES des enseignants (créées dans /enseignant/evaluations.html, rejointes
+     par un code) : on les range dans DB.classrooms, marquées prive:true.
+   - La carte d'une évaluation (type 'evaluation', posée par api/evaluer.php)
+     porte un bouton « Composer » vers /e/<jeton>, page qui marche AVEC OU SANS
+     compte : le jeton du compte y est transmis pour rattacher la copie.
+   - Un enseignant trouve l'entrée « Mes évaluations par lien » dans l'accueil
+     des classes.
+   Raccord posé ici, en fin de fichier, par enveloppes : aucun corps de fonction
+   du forum n'est modifié.
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function(){
+  function passerJeton(){ try{ var t=_cvToken(); if(t&&!localStorage.getItem('vrt_app_jeton')) localStorage.setItem('vrt_app_jeton',t); }catch(e){} }
+  window._evPasserJeton=passerJeton;
+  var api0=_cvApi;
+  _cvApi=function(action,payload){
+    var p=api0(action,payload);
+    if(action!=='forum_fetch') return p;
+    return p.then(function(j){
+      var privees=Array.isArray(j.classesPrivees)?j.classesPrivees:[];
+      var ids={}; privees.forEach(function(c){ if(c&&c.id) ids[c.id]=1; });
+      DB.classrooms=(DB.classrooms||[]).filter(function(c){ return !(c&&c.prive&&!ids[c.id]); });
+      privees.forEach(function(c){
+        if(!c||!c.id) return;
+        c.prive=true; c.ico=c.ico||'🏫'; c.couleur=c.couleur||'#0E7C86';
+        var i=DB.classrooms.findIndex(function(x){ return x.id===c.id; });
+        if(i>=0) DB.classrooms[i]=c; else DB.classrooms.push(c);
+      });
+      window._cvProfDe=j.profDe||[];
+      return j;
+    });
+  };
+  var carte0=_cvPostCard;
+  _cvPostCard=function(p,cls,ch){
+    if(!p||p.type!=='evaluation'||!p.evalJeton) return carte0(p,cls,ch);
+    var q={}; for(var k in p){ if(Object.prototype.hasOwnProperty.call(p,k)) q[k]=p[k]; }
+    delete q.fichierUrl; delete q.fichierNom;
+    var h=carte0(q,cls,ch);
+    var j=String(p.evalJeton).replace(/[^A-Za-z0-9_-]/g,'');
+    var prof=(window._cvProfDe||[]).indexOf(cls&&cls.id)>-1;
+    var bloc="<div style='margin:4px 0 10px;padding:12px;border-radius:12px;background:#DBE8FE;display:flex;gap:8px;flex-wrap:wrap;align-items:center'>"
+      +"<span style='flex:1;min-width:180px;font-size:13px;color:var(--ink2)'>Avec ou sans compte : le chronomètre part au clic sur « Commencer ». Les réponses sous cette carte rouvrent après l'échéance.</span>"
+      +"<a href='/e/"+j+"' target='_blank' rel='noopener' onclick='_evPasserJeton()' style='background:#FFC93C;color:#001136;border-radius:999px;padding:9px 18px;font-weight:600;text-decoration:none;font-size:13.5px'>"+(prof?"Voir la page élève":"Composer")+"</a>"
+      +(prof?"<a href='/enseignant/evaluations.html' target='_blank' rel='noopener' onclick='_evPasserJeton()' style='background:#fff;color:#1E499B;border:1px solid #D3D9E6;border-radius:999px;padding:9px 18px;font-weight:600;text-decoration:none;font-size:13.5px'>Suivre et corriger</a>":"")
+      +"</div>";
+    h=h.replace("💬 evaluation","📝 évaluation");
+    var ancre="<div style='font-size:14px;color:var(--ink2);line-height:1.7;white-space:pre-wrap;word-break:break-word'>";
+    var i=h.indexOf(ancre);
+    return i<0?h+bloc:h.slice(0,i)+bloc+h.slice(i);
+  };
+  var accueil0=_cvRenderHome;
+  _cvRenderHome=function(){
+    accueil0.apply(this,arguments);
+    if(!SES||SES.type!=='enseignant') return;
+    var a=document.querySelector('#cvHome .cvx-actions'); if(!a||a.querySelector('[data-ev-ens]')) return;
+    var l=document.createElement('a');
+    l.className='cvx-b2'; l.href='/enseignant/evaluations.html'; l.setAttribute('data-ev-ens','1');
+    l.textContent='Mes évaluations par lien'; l.onclick=passerJeton;
+    a.insertBefore(l,a.firstChild);
+  };
+})();

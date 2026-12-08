@@ -14,7 +14,7 @@
   "use strict";
   var API = "/api/ia_proxy.php", MAXQ = 600, MAXCTX = 7000;
   var PALIERS = { anon: "sans compte", free: "compte gratuit", starter: "Starter", pro: "Pro", elite: "Élite", famille: "Famille",
-    prof3: "Prof 3 classes", prof6: "Prof 6 classes", proftout: "Prof toutes classes", teach: "Enseignant", admin: "Administration" };
+    prof3: "Prof 3 classes", prof6: "Prof 6 classes", proftout: "Prof toutes matières", profmat1: "Prof 1 matière", profmat2: "Prof 2 matières", teach: "Enseignant", admin: "Administration" };
   var IDEES = ["Explique-moi cette leçon autrement", "Donne-moi un exemple tiré de la vie au Cameroun", "Pose-moi un petit exercice et corrige-le"];
 
   function jeton() { try { return W.localStorage.getItem("vrt_app_jeton") || W.sessionStorage.getItem("_vrtCT") || ""; } catch (e) { return ""; } }
@@ -171,12 +171,12 @@
     var esc = A0.esc;
     var b = document.createElement("button");
     b.type = "button"; b.className = "amb-bulle"; b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-controls", "ambPanneau");
-    b.innerHTML = '<img src="/ambassa-avatar.png" alt="" width="52" height="52" loading="eager"><span class="amb-pt' + (jeton() ? ' ok' : '') + '" aria-hidden="true"></span>' +
+    b.innerHTML = '<img src="/assets/ambassa-avatar.webp" alt="" width="52" height="52" loading="eager"><span class="amb-pt' + (jeton() ? ' ok' : '') + '" aria-hidden="true"></span>' +
       '<span class="amb-lib"><b>Prof. Ambassa</b><small>Une question ?</small></span>';
     b.setAttribute("aria-label", "Poser une question au Prof. Ambassa, ton tuteur IA");
     var p = document.createElement("div");
     p.id = "ambPanneau"; p.className = "amb-p"; p.hidden = true; p.setAttribute("role", "dialog"); p.setAttribute("aria-labelledby", "ambT");
-    p.innerHTML = '<div class="amb-h"><img src="/ambassa-avatar.png" alt="" width="44" height="44"><div><b id="ambT">Prof. Ambassa</b><small>Ton tuteur IA · <span class="amb-sur"></span></small></div>' +
+    p.innerHTML = '<div class="amb-h"><img src="/assets/ambassa-avatar.webp" alt="" width="44" height="44"><div><b id="ambT">Prof. Ambassa</b><small>Ton tuteur IA · <span class="amb-sur"></span></small></div>' +
       '<button type="button" class="amb-x" aria-label="Fermer">' + '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
       '<div class="amb-etat"></div>' +
       '<div class="amb-fil" aria-live="polite"><div class="amb-m amb-ia"><p>Bonjour ! Pose-moi ta question : je t\'explique autrement, avec un exemple ou un exercice corrigé.</p></div></div>' +
@@ -236,7 +236,7 @@
           BLOQUE = /quota|essais/i.test(j.error || "");
           att.className = "amb-m amb-ia amb-ko";
           att.innerHTML = '<p>' + esc(j.error || "Trop de questions d'un coup. Attends une minute avant de recommencer.") + '</p>' +
-            (BLOQUE ? '<p><a class="amb-ab" href="/app.html#abonnement">' + (jeton() ? "Passer à une formule supérieure" : "Créer mon compte gratuit") + '</a></p>' : '');
+            (BLOQUE ? '<p><a class="amb-ab" href="/app.html#tarifs">' + (jeton() ? "Passer à une formule supérieure" : "Créer mon compte gratuit") + '</a></p>' : '');
           if (BLOQUE) { q.disabled = true; q.placeholder = "Ton quota de questions est épuisé pour aujourd'hui."; }
           return;
         }
@@ -256,7 +256,7 @@
     sec.className = "tuteur";
     sec.setAttribute("aria-labelledby", "tuteurT");
     sec.innerHTML =
-      '<div class="tuteur-t"><img src="../ambassa-avatar.png" alt="" width="44" height="44" loading="lazy">' +
+      '<div class="tuteur-t"><img src="../assets/ambassa-avatar.webp" alt="" width="44" height="44" loading="lazy">' +
       '<div><h2 id="tuteurT">Une question sur la leçon ?</h2><p>Le Prof. Ambassa, ton tuteur IA, t\'explique autrement, avec un exemple ou un exercice corrigé.</p>' +
       '<button type="button" class="oi-a tuteur-ouvrir" aria-controls="ambPanneau">Poser ma question au Prof. Ambassa <span aria-hidden="true">›</span></button></div></div>';
     racine.appendChild(sec);
