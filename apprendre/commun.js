@@ -577,7 +577,8 @@
   /* ---------- ressources du site reliées à la progression (ressources.js) ---------- */
   /* 13/11/2026 « Mets les annales au début (anciens sujets) » : M'entraîner d'abord, les annales en tête. */
   var GROUPES = [["entrainer", "M'entraîner", "i-target", "Annales, épreuves, labos, compositions, jeux"], ["apprendre", "Comprendre et apprendre", "i-book-open", "Cours, œuvres, méthodes, corrigés"],
-                 ["suivi", "Où j'en suis", "i-gauge", "Notes, coefficients, orientation"], ["aide", "Besoin d'aide", "i-message", "Questions, repères, calendrier"]];
+                 /* 08/12/2026 : « Mes résultats » et non plus « Où j'en suis », nom déjà pris par l'avancement de chaque matière. */
+                 ["suivi", "Mes résultats", "i-gauge", "Notes, coefficients, orientation"], ["aide", "Besoin d'aide", "i-message", "Questions, repères, calendrier"]];
   var FAMILLES = [
     ["epreuve", "Annales et épreuves", "i-annales", "Les anciens sujets de l'examen, corrigés, puis des sujets complets pour t'entraîner.", "entrainer"],
     ["notes", "Notes et orientation", "i-calculator", "Où tu en es, ce qui compte vraiment, la série qui t'attend.", "suivi"],
