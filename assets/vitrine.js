@@ -4185,7 +4185,7 @@
     /* pictogrammes « lc- » de l'habillage, quand ils illustrent un contenu */
     'lc-graduation': 'r-diplome', 'lc-bookopen': 'r-livre-ouvert', 'lc-book': 'r-livre', 'lc-target': 'r-cible', 'lc-compass': 'r-boussole',
     'lc-brain': 'r-ampoule', 'lc-trophy': 'r-trophee', 'lc-award': 'r-trophee', 'lc-calendar': 'r-calendrier', 'lc-gift': 'r-cadeau',
-    'lc-megaphone': 'r-megaphone', 'lc-users': 'r-groupe', 'lc-qr': 'r-qr', 'lc-shop': 'r-portefeuille', 'lc-wallet': 'r-portefeuille',
+    'lc-megaphone': 'r-megaphone', 'lc-users': 'r-groupe', 'lc-qr': 'r-qr', 'lc-shop': 'r-livres', 'lc-wallet': 'r-portefeuille',
     'lc-calculator': 'r-calculatrice', 'lc-sparkles': 'r-etincelles',
     'lc-checkcircle': 'r-coche', 'lc-coins': 'r-portefeuille', 'lc-trending': 'r-progres', 'lc-game': 'r-manette',
     'lc-globe': 'r-globe', 'lc-monitor': 'r-smartphone', 'lc-doc': 'r-copies', 'lc-map': 'r-globe', 'lc-university': 'r-ecole',
@@ -4205,13 +4205,14 @@
   var HORS = 'nav, footer, header.vrt-barre, #vrtPlus, #vrtBurger, .vmn, .vmd, [id^="vrtIA"], [id^="vrtTrad"], .no3d, button[aria-label], .vrt-bulle';
   function poser(racine) {
     (racine || document).querySelectorAll('svg > use').forEach(function (u) {
-      var h = u.getAttribute('href') || u.getAttribute('xlink:href') || '', id = h.split('#')[1], f = M3D[id] || I3D[id], s = u.parentNode;
+      var h = u.getAttribute('href') || u.getAttribute('xlink:href') || '', id = h.split('#')[1], s = u.parentNode,
+          impose = s && s.getAttribute && s.getAttribute('data-3d'), f = impose || M3D[id] || I3D[id];
       /* La coche n'est une illustration que dans un médaillon (« Les corrigés en ligne ») ; dans une liste, elle reste un pictogramme. */
       if (!f && (id === 'i-check' || id === 'lc-checkcircle') && s && s.parentNode && s.parentNode.matches && s.parentNode.matches('.ic,.ico,.disc,.med,.medaillon')) f = 'r-coche';
       if (!f || !s || !s.parentNode || u.id || (s.closest && s.closest(HORS))) return;
       var titre = s.closest && s.closest('h2') && PROFILS[id];
       if (titre) f = PROFILS[id];
-      var photo = !titre && PHOTOS[id];
+      var photo = !titre && !impose && PHOTOS[id];
       if (photo) f = photo;
       var t = parseInt(s.getAttribute('width'), 10) || Math.round(s.getBoundingClientRect().width) || 24;
       t = Math.max(18, Math.round(t * 1.15));     /* le dessin 3D a de l'air autour : un cran plus grand */

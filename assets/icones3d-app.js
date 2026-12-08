@@ -155,14 +155,76 @@
     }
   }
 
+  /* 08/12/2026 — « même icônes, varie » (Jacques). Dans une même grille, deux cartes
+     ne doivent pas porter la même illustration : là où une image se répète, on la
+     choisit d'après le SUJET de la carte (son texte). Une carte seule, ou dont le
+     texte ne dit rien de reconnaissable, garde la sienne. L'ordre compte : la
+     première règle qui s'applique l'emporte. */
+  var SUJETS = [
+    [/\bdiamant/i, 'r-etincelles'], [/\bbronze\b/i, 'r-etoile'], [/\bargent\b/i, 'r-trophee'], [/^\s*or\b/i, 'r-couronne'],
+    [/universit|grande[s]? [ée]cole/i, 'r-loupe'], [/librairie|point de vente/i, 'r-livres'],
+    [/chef d'[ée]tablissement/i, 'r-ecole'], [/parent|famille/i, 'r-maison'], [/enseignant|professeur/i, 'r-tableau'],
+    [/vrai\s*\/?\s*faux/i, 'r-question'], [/pendu|devinette|[ée]nigme/i, 'r-question'],
+    [/anglais|english|irr[ée]gulier|gce/i, 'r-anglais'], [/chimi|p[ée]riodique/i, 'r-chimie'],
+    [/svt|anatomie|g[ée]n[ée]tique|biolog/i, 'r-svt'], [/physique|formules? de/i, 'r-physique'],
+    [/g[ée]ograph|capitale|r[ée]gions?\b/i, 'r-globe'], [/histoire|frise|dates-cl/i, 'r-histoire'],
+    [/math|[ée]quation|multiplication|d[ée]riv[ée]|calcul|nombre/i, 'r-maths'],
+    [/orthograph|conjugaison|participe|vocabulaire|rh[ée]torique|grammaire|mots/i, 'r-stylo'],
+    [/m[ée]moire|associations?/i, 'r-ampoule'], [/strat[ée]gie|bataille|morpion|puissance/i, 'r-manette'],
+    [/r[ée]flexe|[ée]clair|rapidit/i, 'r-horloge'], [/logique|taquin|grille/i, 'r-outils'],
+    [/po[èe]me|po[ée]sie|stances|chant/i, 'r-parchemin'], [/th[ée][âa]tre|tartuffe|antigone|huis clos|sc[èe]ne/i, 'r-palette'],
+    [/roman|[œo]euvre|litt[ée]ra|auteur/i, 'r-francais'],
+    [/g[ée]nie|m[ée]cani|[ée]lectri|civil|travaux pratiques|\bTP\b/i, 'r-outils'], [/\barts\b|mode|esth[ée]ti/i, 'r-palette'],
+    [/tertiaire|gestion|commerce|compta/i, 'r-portefeuille'], [/\bcours\b/i, 'r-livre-ouvert'],
+    [/\bbac\b|probatoire|bepc|\bcap\b|examen|[ée]preuve/i, 'r-copies'], [/quiz/i, 'r-question']
+  ];
+  function nomImage(img) { var m = (img.getAttribute('src') || '').match(/\/(r-[a-z-]+|ph-[a-z-]+)\.webp/); return m ? m[1] : ''; }
+  function varier(base) {
+    var imgs = base.querySelectorAll('.i3d-ok > img.i3d:not([data-varie]), img.i3d-txt:not([data-varie])');
+    var vus = [];
+    for (var i = 0; i < imgs.length; i++) {
+      var img = imgs[i];
+      if (img.closest && img.closest('.vh-app')) { img.setAttribute('data-varie', '='); continue; }
+      /* la grille : premier ancêtre qui contient une autre illustration */
+      var a = img.parentNode;
+      while (a && a !== document.body && a.querySelectorAll('img.i3d').length < 2) a = a.parentNode;
+      if (!a || a === document.body || vus.indexOf(a) >= 0) continue;
+      vus.push(a);
+      var liste = a.querySelectorAll('.i3d-ok > img.i3d, img.i3d-txt'), parNom = {};
+      for (var k = 0; k < liste.length; k++) { var nm = nomImage(liste[k]); (parNom[nm] = parNom[nm] || []).push(liste[k]); }
+      Object.keys(parNom).forEach(function (nm) {
+        var groupe = parNom[nm];
+        groupe.forEach(function (im) {
+          if (im.getAttribute('data-varie')) return;
+          im.setAttribute('data-varie', '=');
+          if (groupe.length < 2) return;
+          /* la carte : l'enfant de la grille qui contient l'image */
+          var c = im; while (c.parentNode && c.parentNode !== a) c = c.parentNode;
+          var txt = (c.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 160);
+          for (var r = 0; r < SUJETS.length; r++) {
+            if (SUJETS[r][0].test(txt)) {
+              var f = SUJETS[r][1];
+              if (f !== nm) {
+                im.src = D3 + f + '.webp';
+                im.setAttribute('srcset', D3 + 'p/' + f + '.webp 64w, ' + D3 + f + '.webp 128w');
+                im.setAttribute('data-varie', f);
+              }
+              break;
+            }
+          }
+        });
+      });
+    }
+  }
+
   var attente = false;
   function planifier() {
     if (attente) return;
     attente = true;
-    (window.requestAnimationFrame || setTimeout)(function () { attente = false; ligaturesBandeaux(document); poser(document); eclaircirBandeaux(document); });
+    (window.requestAnimationFrame || setTimeout)(function () { attente = false; ligaturesBandeaux(document); poser(document); varier(document); eclaircirBandeaux(document); });
   }
   function demarrer() {
-    ligaturesBandeaux(document); poser(document); eclaircirBandeaux(document);
+    ligaturesBandeaux(document); poser(document); varier(document); eclaircirBandeaux(document);
     try { new MutationObserver(planifier).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
