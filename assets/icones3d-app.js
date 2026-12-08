@@ -31,11 +31,12 @@
     'lc-book': 'r-livre', 'lc-smartphone': 'r-smartphone', 'lc-phone': 'r-smartphone', 'lc-monitor': 'r-smartphone',
     'lc-message': 'r-bulle', 'lc-mail': 'r-enveloppe', 'lc-megaphone': 'r-megaphone', 'lc-compass': 'r-boussole',
     'lc-map': 'r-globe', 'lc-globe': 'r-globe', 'lc-building': 'r-ecole', 'lc-university': 'r-ecole', 'lc-home': 'r-maison',
-    'lc-brain': 'r-ampoule', 'lc-lightbulb': 'r-ampoule', 'lc-camera': 'r-lecture', 'lc-play': 'r-lecture',
+    'lc-brain': 'r-ampoule', 'lc-lightbulb': 'r-ampoule', 'lc-camera': 'r-palette', 'lc-play': 'r-lecture',
     'lc-tool': 'r-outils', 'lc-settings': 'r-outils', 'lc-sliders': 'r-outils', 'lc-refresh': 'r-sablier',
     'lc-clock': 'r-horloge', 'lc-calendar': 'r-calendrier', 'lc-calculator': 'r-calculatrice', 'lc-flask': 'r-chimie',
     'lc-game': 'r-manette', 'lc-qr': 'r-qr', 'lc-checkcircle': 'r-coche', 'lc-user': 'r-profil', 'lc-search': 'r-loupe',
-    'lc-bulb': 'r-ampoule', 'lc-edit': 'r-crayon', 'lc-flame': 'r-flamme', 'lc-eye': 'r-loupe', 'lc-check': 'r-coche',
+    'lc-bulb': 'r-ampoule', 'lc-edit': 'r-crayon', 'lc-flame': 'r-flamme', 'lc-eye': 'r-loupe', 'lc-check': 'r-coche', 'lc-news': 'r-megaphone', 'lc-rocket': 'r-etincelles', 'lc-forum': 'r-bulle', 'lc-backpack': 'r-livres', 'lc-help': 'r-question',
+    'lc-sprout': 'r-etincelles', 'lc-laptop': 'r-smartphone', 'i-sparkle': 'r-etincelles',
     /* sprite « i- » du site (mêmes correspondances que la vitrine et Apprendre) */
     'i-megaphone': 'r-megaphone', 'i-calendar': 'r-calendrier', 'i-clipboard-check': 'r-presse-papier', 'i-pen': 'r-crayon',
     'i-award': 'r-trophee', 'i-badge': 'r-trophee', 'i-message': 'r-bulle', 'i-clock': 'r-horloge', 'i-book-open': 'r-livre-ouvert',
@@ -46,11 +47,53 @@
     'i-notebook': 'r-livres', 'i-teacher': 'r-tableau', 'i-bot': 'r-mascotte', 'i-chart': 'r-progres', 'i-tool': 'r-outils',
     'i-credit-card': 'r-portefeuille', 'i-coins': 'r-portefeuille', 'i-shield': 'r-bouclier', 'i-box': 'r-cadeau'
   };
+  /* Ligatures Material Symbols : app.js (_emojiToMs) remplace parfois l'émoji d'un titre par
+     l'une d'elles. Dans un bandeau d'écran public, elles prennent aussi l'illustration 3D. */
+  var LIGATURES = {
+    sports_esports: 'r-manette', extension: 'r-manette', edit_note: 'r-crayon', edit: 'r-crayon', photo_camera: 'r-palette',
+    photo_library: 'r-palette', palette: 'r-palette', explore: 'r-boussole', school: 'r-ecole', menu_book: 'r-livre-ouvert',
+    book: 'r-livre', emoji_events: 'r-trophee', military_tech: 'r-trophee', workspace_premium: 'r-trophee', handshake: 'r-groupe',
+    groups: 'r-groupe', newspaper: 'r-megaphone', campaign: 'r-megaphone', science: 'r-chimie', biotech: 'r-chimie',
+    call: 'r-smartphone', phone_iphone: 'r-smartphone', mail: 'r-enveloppe', lightbulb: 'r-ampoule', psychology: 'r-ampoule',
+    gps_fixed: 'r-cible', event: 'r-calendrier', schedule: 'r-horloge', redeem: 'r-cadeau', auto_awesome: 'r-etincelles',
+    rocket_launch: 'r-etincelles', laptop: 'r-smartphone', public: 'r-globe', language: 'r-globe', map: 'r-globe',
+    home: 'r-maison', search: 'r-loupe', star: 'r-etoile', lock: 'r-cadenas', account_balance_wallet: 'r-portefeuille',
+    local_fire_department: 'r-flamme', calculate: 'r-calculatrice', quiz: 'r-question', help: 'r-question'
+  };
+  function image3d(f, px) {
+    var img = document.createElement('img');
+    img.className = 'i3d';
+    img.src = D3 + f + '.webp';
+    img.setAttribute('srcset', D3 + 'p/' + f + '.webp 64w, ' + D3 + f + '.webp 128w');
+    img.setAttribute('sizes', px + 'px');
+    img.width = img.height = 64;
+    img.alt = ''; img.setAttribute('aria-hidden', 'true');
+    img.decoding = 'async'; img.draggable = false;
+    return img;
+  }
+  function ligaturesBandeaux(base) {
+    var ms = base.querySelectorAll('.vh-app :is(.pgt, .vsec-title) :is(.material-symbols-rounded, .material-symbols-outlined, .material-icons)');
+    for (var i = 0; i < ms.length; i++) {
+      var g = ms[i], f = LIGATURES[(g.textContent || '').trim()];
+      if (!f) continue;
+      var pastille = document.createElement('span');
+      pastille.className = 'vsec-ico i3d-ok';
+      pastille.setAttribute('aria-hidden', 'true');
+      pastille.appendChild(image3d(f, 52));
+      /* le glyphe est parfois enveloppé dans un span vide : on remplace l'enveloppe */
+      var cible = (g.parentNode && g.parentNode.children.length === 1 && !g.parentNode.classList.contains('vm-flux')
+        && !(g.parentNode.matches && g.parentNode.matches('.pgt, .vsec-title'))) ? g.parentNode : g;
+      cible.parentNode.replaceChild(pastille, cible);
+    }
+  }
+
   /* Les pastilles décoratives de l'application, et elles seules. Une pastille qui ne
      contient QUE l'icône perd son cercle (.i3d-ok) ; un en-tête qui porte aussi du texte
      (carte de catégorie) garde son habillage, seule l'icône change. */
   var PASTILLES = '.acc-pill .ic, .vgain-ic, .vfo-ami-ic, .ct-ico, .vinfo-ic, .lws-chip, .acc-ess-ic, .vmed, .med, '
-    + '.vm-med, .vori-ico, .bq-pic, .vsec-ico, .lx-catcard-head';
+    + '.vm-med, .vori-ico, .bq-pic, .vsec-ico, .lx-catcard-head, '
+    /* pictogramme posé nu (sans pastille) en tête d'un titre de bandeau d'écran public */
+    + '.vh-app :is(.pgt, .vsec-title, .vm-flux) > svg.vico:first-child';
   /* Les pastilles sont choisies une à une ci-dessus : une carte cliquable garde donc son illustration ;
      restent exclus la barre de navigation, les panneaux d'abonnement et les puces. */
   var HORS = 'nav, header.vrt-barre, .vpa, .vm-puce, .no3d';
@@ -67,6 +110,14 @@
       var f = CARTE[id];
       if (!f) continue;
       var svg = u.parentNode, seule = !(p.textContent || '').trim();
+      if (p === svg) {           /* svg nu : on lui donne une pastille, que la feuille dimensionne */
+        var enveloppe = document.createElement('span');
+        enveloppe.className = 'vsec-ico';
+        enveloppe.setAttribute('aria-hidden', 'true');
+        svg.parentNode.replaceChild(enveloppe, svg);
+        enveloppe.appendChild(svg);
+        p = enveloppe; seule = true;
+      }
       var t = seule ? 64 : Math.max(26, parseInt(svg.getAttribute('width'), 10) || 26);
       var img = document.createElement('img');
       img.className = seule ? 'i3d' : 'i3d i3d-txt';
@@ -81,14 +132,37 @@
     }
   }
 
+  /* Les bandeaux d'ouverture (.vh-hero.vh-app) étaient bleus : les correcteurs de
+     contraste (theme-lws.js, veritas-medaillons.js) y ont pu écrire du blanc EN LIGNE.
+     Sur le fond clair d'Apprendre, ce blanc deviendrait invisible : on le retire. */
+  function eclaircirBandeaux(base) {
+    var tetes = base.querySelectorAll('.vh-hero.vh-app');
+    for (var i = 0; i < tetes.length; i++) {
+      var els = tetes[i].querySelectorAll('*');
+      for (var k = -1; k < els.length; k++) {
+        var e = k < 0 ? tetes[i] : els[k], st = e.style;
+        if (!st) continue;
+        ['color', 'fill', '-webkit-text-fill-color'].forEach(function (p) {
+          var v = (st.getPropertyValue(p) || '').replace(/\s/g, '').toLowerCase();
+          if (v === '#fff' || v === '#ffffff' || v === 'white' || v === 'rgb(255,255,255)') st.removeProperty(p);
+        });
+        /* Médaillon devenu illustration : veritas-medaillons.js y écrit en ligne un anneau
+           et un fond blancs (!important) que la feuille ne peut pas battre. */
+        if (e.classList && e.classList.contains('i3d-ok')) {
+          ['background', 'background-color', 'border', 'box-shadow'].forEach(function (p) { st.removeProperty(p); });
+        }
+      }
+    }
+  }
+
   var attente = false;
   function planifier() {
     if (attente) return;
     attente = true;
-    (window.requestAnimationFrame || setTimeout)(function () { attente = false; poser(document); });
+    (window.requestAnimationFrame || setTimeout)(function () { attente = false; ligaturesBandeaux(document); poser(document); eclaircirBandeaux(document); });
   }
   function demarrer() {
-    poser(document);
+    ligaturesBandeaux(document); poser(document); eclaircirBandeaux(document);
     try { new MutationObserver(planifier).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);

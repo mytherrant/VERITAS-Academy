@@ -6014,7 +6014,7 @@ function vShowSec(sec,btn,_boot){
     </div>`;
   } else if(sec==="photos"){
     c.innerHTML=`<div class="vsec">
-    <div class="vsec-title v-reveal">📸 Galerie Photos</div>
+    <div class="vsec-title v-reveal"><span class="vsec-ico"><svg class="vico" aria-hidden="true"><use href="#lc-camera"/></svg></span>Galerie Photos</div>
     <div class="vsec-sub v-reveal">Découvrez la vie au Centre VÉRITAS</div>
     <div class="gallery-grid v-stagger">
       ${DB.photos.map(p=>`<div class="gallery-card" style="background:var(--bg2)">
@@ -26039,7 +26039,7 @@ function showLabosVirtuels(){
   var _sv=function(id,cl){return "<svg class='"+(cl||"")+"' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><use href='#"+id+"'/></svg>";};
   var _lvIco={physique:"lc-zap",chimie:"lc-flask",svt:"lc-sprout",maths:"lc-ruler",english:"lc-globe",technique:"lc-tool",geo:"lc-map",histoire:"lc-university",info:"lc-laptop",langues:"lc-pencil"};
   var h="<div class='vsec lvx'>";
-  h+="<div class='vsec-title vsec-title-hero'>Laboratoires virtuels</div>";
+  h+="<div class='vsec-title vsec-title-hero'><span class='vsec-ico'><svg class='vico' aria-hidden='true'><use href='#lc-flask'/></svg></span>Laboratoires virtuels</div>";
   h+="<div class='vsec-sub'>"+_visibleLabo.length+" expériences interactives basées sur le programme MINESEC — sans risque, sans matériel</div>";
 
   // Chiffres
