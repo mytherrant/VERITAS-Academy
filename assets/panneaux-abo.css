@@ -11,7 +11,7 @@
 
    Une carte = carte blanche en feuille, le nom en gras dans sa teinte, le prix
    dans un onglet plein qui déborde à gauche (pli sombre dessous), les avantages
-   sur lignes alternées (coche verte, croix rouge), l'action en texte coloré.
+   précédés d'une pastille de la teinte (coche blanche ; croix rouge pour ce qui manque), l'action en texte coloré.
 
    Utilisé par : app.js (_panneauAbo : packs, formules élèves et enseignants,
    autres offres, e-learning, accueil) et apprendre/commun.js (offre()).
@@ -111,23 +111,29 @@
 :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-specs dt{ margin:0 !important; font:600 10px/1.3 Poppins, sans-serif !important; letter-spacing:.06em !important; text-transform:uppercase !important; color:#7A8194 !important; }
 :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-specs dd{ margin:2px 0 0 !important; font:700 13.5px/1.3 Poppins, sans-serif !important; color:#142554 !important; }
 
-/* Les puces : lignes alternées sur gris clair, coche verte, croix rouge */
+/* Les puces (08/12/2026, « améliore les puces, enlève l'arrière-fond ») : plus de lignes
+   grisées ; une pastille ronde pleine de la teinte avec une coche blanche, un trait fin
+   entre les lignes. Ce qui n'est pas inclus : pastille rose pâle, croix rouge. */
 :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av{ list-style:none !important; margin:0 0 18px !important; padding:0 !important; text-align:left !important; }
 :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li{
-  display:grid !important; grid-template-columns:16px minmax(0, 1fr) !important; align-items:start !important; column-gap:10px !important;
-  margin:0 !important; padding:8px 10px !important; background:none !important; border:0 !important; border-radius:4px !important;
-  font:400 13px/1.45 Poppins, sans-serif !important; color:#2E3445 !important; text-align:left !important;
+  display:grid !important; grid-template-columns:20px minmax(0, 1fr) !important; align-items:start !important; column-gap:11px !important;
+  margin:0 !important; padding:9px 2px !important; background:none !important; border:0 !important; border-top:1px solid #EEF0F4 !important; border-radius:0 !important;
+  font:400 13.5px/1.5 Poppins, sans-serif !important; color:#2E3445 !important; text-align:left !important;
 }
-:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li:nth-child(odd){ background:#F1F2F5 !important; }
-:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li > i{ width:16px !important; height:18px !important; display:block !important; position:relative !important; background:none !important; box-shadow:none !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li:first-child{ border-top:0 !important; padding-top:2px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li > i{
+  width:20px !important; height:20px !important; margin-top:0 !important; display:block !important; position:relative !important;
+  border-radius:50% !important; background:var(--ac) !important; box-shadow:0 2px 5px color-mix(in srgb, var(--ac) 30%, transparent) !important;
+}
 :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li > i::after{
-  content:"" !important; position:absolute !important; left:4px !important; top:1px !important; width:6px !important; height:11px !important;
-  border:solid #12934A !important; border-width:0 3px 3px 0 !important; border-radius:1px !important; transform:rotate(45deg) !important;
+  content:"" !important; position:absolute !important; left:7px !important; top:4px !important; width:4.5px !important; height:9px !important;
+  border:solid #fff !important; border-width:0 2.4px 2.4px 0 !important; border-radius:0 0 1px 0 !important; transform:rotate(45deg) !important; background:none !important;
 }
 :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li.vpa-non{ color:#8B93A6 !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li.vpa-non > i{ background:#FDECEC !important; box-shadow:none !important; }
 :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li.vpa-non > i::before,
 :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li.vpa-non > i::after{
-  content:"" !important; position:absolute !important; left:1px !important; top:8px !important; width:14px !important; height:3px !important;
+  content:"" !important; position:absolute !important; left:5px !important; top:9px !important; width:10px !important; height:2.2px !important;
   border:0 !important; border-radius:2px !important; background:#E5383B !important; transform:rotate(45deg) !important;
 }
 :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li.vpa-non > i::before{ transform:rotate(-45deg) !important; }
