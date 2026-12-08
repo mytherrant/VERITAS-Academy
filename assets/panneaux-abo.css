@@ -188,3 +188,9 @@
   :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa{ transition:none !important; }
   :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa:hover{ transform:none !important; }
 }
+/* 08/12/2026 — « corrige le débordement » (Jacques) : sur le panneau Gratuit, la
+   dernière ligne (« Commencez par là… ») finissait dans l'arrondi de 86 px du coin
+   bas-gauche et en sortait. Le corps garde assez d'air au pied pour que le texte
+   reste dans la courbe, et la note se décale un peu vers l'intérieur. */
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-libre .vpa-corps{ padding-bottom:44px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-libre .vpa-note{ padding-left:14px !important; padding-right:14px !important; }

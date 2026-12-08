@@ -122,11 +122,11 @@ ZONES = [
     ('livrets',     'Livrets interactifs',       'Le cahier qu\'on remplit à l\'écran, avec correction immédiate.',                            ['eleve', 'parent'],                      'lc-monitor',      'sarcelle'),
     ('cours',       'Cours rédigés',             'La leçon écrite, pour reprendre ce qui n\'a pas été compris en classe.',                     ['eleve', 'enseignant'],                  'lc-doc',          'bleu'),
     ('outils',      'Outils',                    'Calculs, conversions et aides de travail.',                                                  ['eleve', 'enseignant'],                  'lc-calculator',   'sarcelle'),
-    ('parcours',    'Parcours',                  'Un chemin de révision ordonné, plutôt qu\'une pile de documents.',                           ['eleve', 'parent'],                      'lc-map',          'violet'),
+    ('parcours',    'Parcours',                  'Un chemin de révision ordonné, plutôt qu\'une pile de documents.',                           ['eleve', 'parent'],                      'lc-map|r-pin',          'violet'),
     ('decouvrir',   'Découvrir VÉRITAS',         'Ce que fait le centre, comment il travaille, ce qu\'il propose.',                            ['visiteur', 'parent', 'partenaire'],     'lc-sparkles',     'brique'),
     ('flash',       'Flash — accès par QR',      'Le code imprimé dans un cahier ouvre directement sa correction.',                             ['eleve', 'enseignant'],                  'lc-qr',           'rose'),
     ('adopter',     'Adopter les cahiers',       'Pour un établissement qui veut équiper ses classes.',                                        ['enseignant', 'partenaire'],             'lc-university',   'bleu'),
-    ('scenes',      'Scènes vivantes',           "Les œuvres, l’histoire et les langues mises en scène : personnages, ateliers, laboratoire et quiz.",     ['eleve', 'enseignant'],                  'lc-game',         'rose'),
+    ('scenes',      'Scènes vivantes',           "Les œuvres, l’histoire et les langues mises en scène : personnages, ateliers, laboratoire et quiz.",     ['eleve', 'enseignant'],                  'lc-game|r-lecture',         'rose'),
     ('apprendre',   'Apprendre',                 "Toutes les matières de la 6ᵉ à la Terminale, leçon par leçon selon la progression MINESEC : cours illustrés, quiz, badges, et manuels de classe à composer entre collègues.", ['eleve', 'enseignant', 'parent'], 'lc-graduation', 'bleu'),
 ]
 
@@ -137,17 +137,17 @@ FIXES = [
     ('/manuels.html',       'Les manuels',                'Les ouvrages du centre, leur sommaire et leur usage en classe.',                      ['enseignant', 'parent', 'partenaire'],          'lc-book',       'brique'),
     ('/#tarifs',            'Abonnements et tarifs',      'Ce qui est gratuit, ce qui est payant, et ce que chaque formule ouvre.',              ['visiteur', 'parent', 'eleve', 'enseignant'],   'lc-coins',      'vert'),
     ('/app.html#boutique',  'Boutique',                   'Commander les cahiers et les manuels imprimés.',                                      ['parent', 'enseignant', 'partenaire'],          'lc-shop',       'brique'),
-    ('/app.html#cagnotte',  'Cagnotte de scolarité',      'Réunir la scolarité à plusieurs, et suivre ce qui a été réglé.',                     ['parent', 'eleve'],                             'lc-wallet',     'vert'),
+    ('/app.html#cagnotte',  'Cagnotte de scolarité',      'Réunir la scolarité à plusieurs, et suivre ce qui a été réglé.',                     ['parent', 'eleve'],                             'lc-wallet|r-cadeau',     'vert'),
     # 25/10/2026 — des modules de l'application qui EXISTAIENT sans aucune porte
     # publique (« les usagers ne savent pas qu'ils existent », Jacques). Le test
     # de positionnement n'était même plus atteignable depuis l'application.
-    ('/app.html#positionnement', 'Tester son niveau',     '10 questions adaptées à la classe : ses forces, ses points à travailler, et les erreurs à revoir.', ['eleve', 'parent'], 'lc-target', 'rose'),
+    ('/app.html#positionnement', 'Tester son niveau',     '10 questions adaptées à la classe : ses forces, ses points à travailler, et les erreurs à revoir.', ['eleve', 'parent'], 'lc-target|r-question', 'rose'),
     ('/app.html#orientation', 'Orientation scolaire',     'Choisir sa série et sa filière, avec un conseiller du centre ou l\'orientation par IA.',   ['eleve', 'parent'],                             'lc-compass',    'sarcelle'),
     ('/app.html#progression', 'Ma progression et mes badges', 'Points d\'expérience, série de révision, niveau, et plus de 30 badges à débloquer.', ['eleve', 'parent'],                          'lc-award',      'vert'),
     ('/app.html#jeux',      'Jeux éducatifs',             'Quiz, calcul mental, cartes mentales, verbes, capitales, formules : réviser en jouant.',  ['eleve'],                                       'lc-game',       'violet'),
     ('/app.html#battles',   'Battles de la semaine',      '10 QCM chaque semaine contre les élèves du général, du technique et de l\'anglophone.', ['eleve'],                                      'lc-swords',     'brique'),
     ('/app.html#simulateur', 'Examen blanc chronométré', 'Une épreuve officielle, son sujet et un chronomètre à la durée de l\'examen, pour s\'y croire.', ['eleve'],      'lc-clock',      'rose'),
-    ('/app.html#oeuvres-interactives', 'Œuvres en interactif', 'Fiche, carte mentale, QCM, citations et contrôle, œuvre par œuvre.', ['eleve'],                              'lc-bookopen',   'bleu'),
+    ('/app.html#oeuvres-interactives', 'Œuvres en interactif', 'Fiche, carte mentale, QCM, citations et contrôle, œuvre par œuvre.', ['eleve'],                              'lc-bookopen|r-francais',   'bleu'),
     ('/app.html#groupe',    'Étude en groupe',            'Réviser à plusieurs en temps réel, dans une salle ouverte par un code à 6 chiffres.',     ['eleve'],                                       'lc-users',      'bleu'),
     ('/app.html#ambassa',   'Prof. Ambassa, le tuteur IA','Poser ses questions, faire expliquer une notion ou un sujet, à toute heure.',             ['eleve', 'parent', 'enseignant'],               'lc-brain',      'violet'),
     ('/app.html#partenariat', 'Devenir partenaire',       'Libraires, inspecteurs, établissements : les façons de travailler avec le centre.',   ['partenaire'],                                  'lc-handshake',  'rose'),
@@ -246,12 +246,17 @@ def ico(nom, taille=20, trait=2, cls=None):
     les symboles `lc-*` n'en portent aucun. Référence locale `#lc-…` : le
     symbole est recopié dans la page par sprite().
     """
+    # « lc-xxx|r-yyy » : pictogramme au trait lc-xxx, illustration 3D r-yyy imposée
+    # (08/12/2026, « même icônes, varie » : deux cartes voisines ne partagent plus
+    # la même illustration quand leurs pictogrammes se ressemblent).
+    nom, _, d3 = nom.partition('|')
     if nom not in _UTILISEES:
         _UTILISEES.append(nom)
-    return ('<svg%s width="%d" height="%d" viewBox="0 0 24 24" fill="none" '
+    return ('<svg%s%s width="%d" height="%d" viewBox="0 0 24 24" fill="none" '
             'stroke="currentColor" stroke-width="%s" stroke-linecap="round" '
             'stroke-linejoin="round" aria-hidden="true"><use href="#%s"/></svg>'
-            % ((' class="%s"' % cls) if cls else '', taille, taille, trait, nom))
+            % ((' class="%s"' % cls) if cls else '', (' data-3d="%s"' % d3) if d3 else '',
+               taille, taille, trait, nom))
 
 
 def sprite(vitrine):
