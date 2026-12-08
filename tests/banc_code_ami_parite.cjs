@@ -46,8 +46,8 @@ function php(code) {
   if (srcF) {
     const js = new Function(srcF + '\nreturn _formulesDefaut();')();
     const serveur = JSON.parse(php('require "api/_auth_lib.php"; echo json_encode(array_values(vrt_plans_formules()), JSON_UNESCAPED_UNICODE);'));
-    // 7 formules (Starter, Pro, Élite, Famille, Prof 3 / 6 / toutes classes) × mois et année.
-    ok('14 formules de chaque côté', js.length === 14 && serveur.length === 14, 'js=' + js.length + ' serveur=' + serveur.length);
+    // 9 formules (Starter, Pro, Élite, Famille, Prof 1 / 2 / toutes matières, Prof 3 / 6 classes hors vente) × mois et année.
+    ok('18 formules de chaque côté', js.length === 18 && serveur.length === 18 && js.length === serveur.length, 'js=' + js.length + ' serveur=' + serveur.length);
     const champs = ['id', 'groupe', 'variante', 'nom', 'public', 'cible', 'prix', 'ancien', 'duree', 'planTags', 'avantages', 'populaire', 'enfantsMax'];
     const ecarts = [];
     serveur.forEach(s => {
