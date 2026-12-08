@@ -171,6 +171,17 @@
 @media (max-width:620px){
   :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-grille{ grid-template-columns:1fr !important; gap:18px !important; }
 }
+
+/* Panneau seul (le gratuit, en tête des Tarifs) : centré, liste sur deux colonnes */
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-grille.vpa-solo{ grid-template-columns:minmax(0, 760px) !important; justify-content:center !important; margin:22px auto 18px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-libre .vpa-prix{ cursor:default !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av.vpa-col2{ display:grid !important; grid-template-columns:repeat(2, minmax(0, 1fr)) !important; column-gap:28px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av.vpa-col2 li:nth-child(2){ border-top:0 !important; padding-top:2px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-note{ margin:4px 0 0 !important; font-style:italic !important; }
+@media (max-width:620px){
+  :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av.vpa-col2{ grid-template-columns:1fr !important; }
+  :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av.vpa-col2 li:nth-child(2){ border-top:1px solid #EEF0F4 !important; padding-top:9px !important; }
+}
 @media (prefers-reduced-motion:reduce){
   :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa{ transition:none !important; }
   :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa:hover{ transform:none !important; }

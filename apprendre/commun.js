@@ -474,7 +474,7 @@
   var TEINTE_G = { examen: "or", trim: TEINTE_TRI[(TRI_N - 1) % 3], seq: TEINTE_TRI[(TRI_N - 1) % 3], starter: "bleu", pro: "nuit", elite: "or", famille: "corail" };
   function cssPanneaux() {
     if (document.querySelector('link[href*="panneaux-abo.css"]')) return;
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/panneaux-abo.css?v=20261208g"; document.head.appendChild(l);
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/panneaux-abo.css?v=20261208h"; document.head.appendChild(l);
   }
   function panneau(o) {
     cssPanneaux();

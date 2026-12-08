@@ -51927,7 +51927,7 @@ function pgTarifs(){
   var gratuit = ['Corrigés des cahiers, 6ᵉ à Terminale','Professeur Ambassa (quiz, explications, fiches)',
                  'Jeux éducatifs, œuvres et cartes mentales','Laboratoires virtuels',
                  'Outils de calcul (moyenne, note à viser)','Calendrier scolaire et orientation']
-    .map(function(s){ return '<li>'+_ico('check',14)+'<span>'+_esc(s)+'</span></li>'; }).join('');
+    .map(function(s){ return '<li><i aria-hidden="true"></i><span>'+_esc(s)+'</span></li>'; }).join('');
 
   // Les formules en grille, les autres offres en lignes (voir _formulesGrille).
   // Présentation en paliers (modèle SmartSana) : onglets Détails / Trouver /
@@ -51979,11 +51979,14 @@ function pgTarifs(){
     +'<div class="vgains v-reveal">'+gains+'</div>'
 
     // ── Le gratuit, assumé et mis en avant : c'est lui qui donne confiance ─
-    +'<div class="vcard vcard-libre" style="max-width:720px;margin:22px auto 18px">'
-      +'<div class="ct"><span class="ct-ico">'+_ico('check',17)+'</span>Gratuit, sans compte, pour toujours</div>'
-      +'<ul class="acc-plan-av vcols2">'+gratuit+'</ul>'
-      +'<div class="vlibre-note">Commencez par là. Vraiment. Si rien de tout cela ne vous sert, un abonnement ne vous servira pas davantage.</div>'
-    +'</div>'
+    /* 08/12/2026 « harmonisation » : le gratuit prend le dessin des panneaux d'abonnement
+       (onglet « 0 F », mêmes pastilles), en vert, avantages sur deux colonnes. */
+    +(_vpaCss(),'<div class="vpa-grille vpa-solo"><article class="vpa vpa-vert vpa-libre">'
+      +'<header class="vpa-tete"><div class="vpa-haut"><span>Pour tous</span></div><h3 class="vpa-nom">Gratuit, sans compte</h3><p class="vpa-metr">Pour toujours, de la 6ᵉ à la Terminale</p></header>'
+      +'<div class="vpa-prix" role="img" aria-label="Gratuit"><span class="vpa-px-v">0<small>F</small></span><span class="vpa-px-u">pour toujours</span></div>'
+      +'<div class="vpa-corps"><ul class="vpa-av vpa-col2">'+gratuit+'</ul>'
+      +'<p class="vpa-desc vpa-note">Commencez par là. Vraiment. Si rien de tout cela ne vous sert, un abonnement ne vous servira pas davantage.</p></div>'
+    +'</article></div>')
 
     +(cartes
         ? '<div class="acc-head" style="margin-top:26px"><h2 class="acc-pill"><span class="ic">'
