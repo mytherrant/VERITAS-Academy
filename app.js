@@ -6469,11 +6469,11 @@ function vShowSec(sec,btn,_boot){
       h+='<div class="ct mb14"><span class="ct-ico"><svg class="vico" aria-hidden="true"><use href="#lc-brain"/></svg></span>Quiz Interactifs — Entraînez-vous par matière</div>';
       h+='<div class="ib ibt mb14"><span>💡</span><span>Testez vos connaissances avec nos quiz corrigés. Chaque question est expliquée.</span></div>';
       var quizList=[
-        {key:'maths_bepc',titre:'Quiz Maths BEPC',cls:'3ème',ico:'🔢',color:'#1E3A8A',n:QUIZ_DB.maths_bepc.length},
-        {key:'physchim_bepc',titre:'Quiz Physique-Chimie BEPC',cls:'3ème',ico:'⚗️',color:'#059669',n:QUIZ_DB.physchim_bepc.length},
-        {key:'francais_bepc',titre:'Quiz Français BEPC',cls:'3ème',ico:'📝',color:'#6C56A6',n:QUIZ_DB.francais_bepc.length},
-        {key:'svt_bepc',titre:'Quiz SVT BEPC',cls:'3ème',ico:'🧬',color:'#AE5353',n:QUIZ_DB.svt_bepc.length},
-        {key:'histgeo_bepc',titre:'Quiz Histoire-Géo',cls:'3ème',ico:'🌍',color:'#D97706',n:QUIZ_DB.histgeo_bepc.length},
+        {key:'maths_bepc',titre:'Quiz Maths BEPC',i3d:'r-maths',cls:'3ème',ico:'🔢',color:'#1E3A8A',n:QUIZ_DB.maths_bepc.length},
+        {key:'physchim_bepc',titre:'Quiz Physique-Chimie BEPC',i3d:'r-chimie',cls:'3ème',ico:'⚗️',color:'#059669',n:QUIZ_DB.physchim_bepc.length},
+        {key:'francais_bepc',titre:'Quiz Français BEPC',i3d:'r-francais',cls:'3ème',ico:'📝',color:'#6C56A6',n:QUIZ_DB.francais_bepc.length},
+        {key:'svt_bepc',titre:'Quiz SVT BEPC',i3d:'r-svt',cls:'3ème',ico:'🧬',color:'#AE5353',n:QUIZ_DB.svt_bepc.length},
+        {key:'histgeo_bepc',titre:'Quiz Histoire-Géo',i3d:'r-histoire',cls:'3ème',ico:'🌍',color:'#D97706',n:QUIZ_DB.histgeo_bepc.length},
       ];
       h+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px">';
       quizList.forEach(function(qz){
@@ -6485,7 +6485,9 @@ function vShowSec(sec,btn,_boot){
           'onclick="(function(){_quizState.topicKey=\''+qz.key+'\';startQuiz(\''+qz.key+'\',\''+qz.cls+'\',\''+qz.titre+'\');})()" '+
           'onmouseover="this.style.transform=\'translateY(-4px)\';this.style.boxShadow=\'0 16px 32px rgba(20,37,84,.12)\'" '+
           'onmouseout="this.style.transform=\'\';this.style.boxShadow=\'0 8px 20px rgba(20,37,84,.06)\'">'+
-          '<div style="width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;background:'+qz.color+'14;margin-bottom:10px">'+qz.ico+'</div>'+
+          /* 08/12/2026 : illustration 3D de la matière posée ici même (l'émoji 🧬 de la SVT
+             devenait une fiole, donc l'image de la chimie) — .no3d : aucun autre module n'y touche */
+          '<div class="no3d" aria-hidden="true" style="width:46px;height:46px;margin-bottom:10px"><img src="/assets/3d/'+qz.i3d+'.webp" srcset="/assets/3d/p/'+qz.i3d+'.webp 64w, /assets/3d/'+qz.i3d+'.webp 128w" sizes="46px" width="46" height="46" alt="" decoding="async" style="width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,17,54,.12))"></div>'+
           '<div style="font-family:Montserrat,sans-serif;font-size:13.5px;font-weight:800;line-height:1.3;margin-bottom:4px;color:#142554">'+qz.titre+'</div>'+
           '<div style="font-size:11px;color:#8895AA">'+qz.cls+' · '+qz.n+' questions</div>'+
           (lastScore?'<div style="background:'+qz.color+'14;color:'+qz.color+';border-radius:8px;padding:3px 9px;font-size:10px;font-weight:800;margin-top:8px;display:inline-block">Dernier score : '+lastScore.score+'/'+lastScore.total+' ('+lastScore.pct+'%)</div>':'<div style="font-size:10px;color:#B0B8C6;margin-top:8px">Pas encore tenté</div>')+
