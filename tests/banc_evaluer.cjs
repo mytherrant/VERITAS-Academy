@@ -49,7 +49,10 @@ fs.copyFileSync(path.join(RACINE, 'e.php'), path.join(WWW, 'e.php'));
 fs.writeFileSync(path.join(WWW, 'api', 'payment_config.php'), `<?php
 define('VRT_HMAC_KEY', 'cle-hmac-de-banc-0123456789-suffisamment-longue');
 define('API_SECRET', ${JSON.stringify(SECRET)});
+define('IA_BANC_EVAL_FICHIER', ${JSON.stringify(path.join(dir, 'ia_reponse.txt'))});
 `);
+const IA_REP = path.join(dir, 'ia_reponse.txt');
+const IA_DUMP = path.join(WWW, 'api', 'data', '_rate', 'evia_banc_dernier.json');
 fs.writeFileSync(path.join(WWW, 'api', '_evaluer_catalogue.php'), `<?php return [
   'banc-seq' => ['t' => 'sequentielle', 'ti' => 'Mathématiques, 3e : épreuve de banc', 'c' => '3e', 'cs' => '3e', 'm' => 'Mathématiques', 'ms' => 'maths',
     's' => 2, 'tr' => 1, 'n' => 0, 'min' => 60, 'meta' => '', 'u' => '/ressources/sequentielles/banc-seq.html', 'pub' => false, 'suite' => true,
@@ -129,6 +132,7 @@ const lireJ = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
     r = await ev({ action: 'catalogue', token: PE });
     t(r.ok && r.epreuves.find(e => e.id === 'banc-seq').verrou === true && r.epreuves.find(e => e.id === 'banc-annale').verrou === false, 'catalogue : séquentielle marquée « formule Prof »');
     r = await ev({ action: 'creer', token: PE, epreuves: ['banc-annale'] });
+    const JE = r.jeton;   // l'annale de l'essai : sert au quota d'Ambassa (lot 2)
     const r2 = await ev({ action: 'creer', token: PE, epreuves: ['banc-annale'] });
     t(r.ok && r2.ok, 'essai : deux annales publiées');
     r = await ev({ action: 'creer', token: PE, epreuves: ['banc-annale'] });
@@ -254,6 +258,105 @@ const lireJ = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
     await ev({ action: 'copie_supprimer', token: P, jeton: J, cid: r3.cid });
     const disque = (function tot(d) { let n = 0; for (const x of fs.readdirSync(d, { withFileTypes: true })) n += x.isDirectory() ? tot(path.join(d, x.name)) : fs.statSync(path.join(d, x.name)).size; return n; })(path.join(WWW, 'uploads', 'protected', 'evaluer', J));
     t(vol1 > vol0 && lireJ(fph).octets === disque && disque > 0, 'copie retirée : le volume est recompté depuis le disque (dérive corrigée)');
+
+    console.log('\n9. Lot 2 : correction préparée par Ambassa (texte et photos), jamais la note');
+    {
+      const JIA = (await ev({ action: 'creer', token: P, epreuves: ['banc-seq'], duree: 60 })).jeton;
+      const s1 = await ev({ action: 'commencer', jeton: JIA, nom: 'MBARGA', pre: 'Sécrète', matricule: 'MAT-77' });
+      await ev({ action: 'sauver', jeton: JIA, cid: s1.cid, code: s1.code, reponses: { z1: 'AB = 4 cm car Thalès' } });
+      await ev({ action: 'photo', jeton: JIA, cid: s1.cid, code: s1.code, k: 'z2', data: JPEG });
+      fs.writeFileSync(IA_REP, JSON.stringify({ points: 99, detail: [{ critere: 'Thalès cité', points: 2 }], lu: 'AB = 4 cm', commentaire: 'Bien vu.', confiance: 'certaine', illisible: false }));
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z1' });
+      t(!r.ok && r.raison === 'copie_en_cours', 'copie encore en cours : Ambassa attend la remise');
+      await ev({ action: 'remettre', jeton: JIA, cid: s1.cid, code: s1.code });
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z1' });
+      t(r.ok && r.proposition.points === 8 && r.proposition.max === 8, 'note proposée bornée au barème de la partie (99 → 8/8)');
+      t(r.ok && r.proposition.confiance === 'faible' && r.proposition.commentaire === 'Bien vu.', 'confiance inconnue ramenée à « faible » ; commentaire gardé');
+      let d = lireJ(IA_DUMP);
+      const envoye = d.systeme + d.textes.join('\n');
+      t(/CORRIGE_TOP_SECRET un/.test(envoye) && /AB = 4 cm car Thalès/.test(envoye) && /Exercice 1/.test(envoye), 'envoyé au modèle : partie, corrigé de la partie, réponse tapée');
+      t(!/MBARGA|Sécrète|MAT-77/.test(envoye), 'aucune identité envoyée (ni nom, ni prénom, ni matricule)');
+      t(/<<<(COPIE_[0-9a-f]{12})\n[\s\S]*AB = 4 cm car Thalès[\s\S]*\n\1>>>/.test(envoye), 'la copie de l\'élève est bornée par un délimiteur tiré au hasard (donnée, pas consigne)');
+      t(d.images === 0, 'partie sans photo : aucune image envoyée');
+      let cIA = lireJ(path.join(EVDIR, 'ev_' + JIA, 'c_' + s1.cid + '.json'));
+      t(cIA.ia && cIA.ia.z1 && cIA.ia.z1.points === 8 && Object.keys(cIA.points || {}).length === 0 && !cIA.valide, 'la proposition est rangée à part : aucun point posé, rien de validé');
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z2' });
+      d = lireJ(IA_DUMP);
+      t(r.ok && d.images === 1 && d.octets > 600, 'partie photographiée : la photo de la copie part au modèle (vision)');
+      r = await ev({ action: 'copie', token: P, jeton: JIA, cid: s1.cid });
+      t(r.ok && r.copie.ia.z1 && r.copie.ia.z2 && r.note === null, 'l\'enseignant voit les propositions ; la note reste vide');
+      r = await ev({ action: 'bilan', jeton: JIA, cid: s1.cid, code: s1.code });
+      t(r.ok && !JSON.stringify(r).includes('Bien vu') && r.note === undefined, 'l\'élève ne voit rien d\'une proposition non validée');
+      fs.writeFileSync(IA_REP, 'ECHEC');
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z1' });
+      t(!r.ok && r.raison === 'ia_indisponible' && lireJ(path.join(EVDIR, 'ev_' + JIA, 'c_' + s1.cid + '.json')).ia.z1.points === 8, 'moteur en panne : refus en 200, proposition précédente intacte');
+      fs.writeFileSync(IA_REP, 'Je pense que cela vaut 5 points.');
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z1' });
+      t(!r.ok && r.raison === 'ia_illisible', 'réponse du modèle sans JSON : refusée, rien d\'écrit');
+      fs.writeFileSync(IA_REP, '```json\n{"points": 2.6, "lu": "x", "commentaire": "", "confiance": "haute"}\n```');
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z1' });
+      t(r.ok && r.proposition.points === 2.5 && r.proposition.confiance === 'haute', 'JSON entouré de ``` accepté ; note arrondie au quart de point (2,6 → 2,5)');
+      fs.writeFileSync(IA_REP, '{"points": 3, "detail": [{"critere": "x", "points": 1e999}, {"critere": "y", "points": -4}], "lu": ["tableau"], "commentaire": {"a": 1}, "confiance": "haute"}');
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z1' });
+      t(r.ok && r.proposition.detail[0].points === null && r.proposition.detail[1].points === 0 && r.proposition.lu === '' && r.proposition.commentaire === '',
+        'sortie piégée (nombre infini, points négatifs, tableaux au lieu de textes) : neutralisée, la copie s\'écrit');
+      const s2 = await ev({ action: 'commencer', jeton: JIA, nom: 'VIDE', pre: 'Copie' });
+      await ev({ action: 'remettre', jeton: JIA, cid: s2.cid, code: s2.code });
+      fs.rmSync(IA_DUMP, { force: true });
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s2.cid, k: 'z1' });
+      t(r.ok && r.proposition.vide && r.proposition.points === 0 && !fs.existsSync(IA_DUMP), 'partie sans réponse : 0 proposé sans appeler le modèle');
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z9' });
+      t(!r.ok && r.raison === 'zone', 'partie inconnue refusée');
+      r = await ev({ action: 'connexion', login: 'prof.autre', password: 'motdepasse' });
+      r = await ev({ action: 'corriger_ia', token: r.token, jeton: JIA, cid: s1.cid, k: 'z1' });
+      t(!r.ok && r.raison === 'introuvable', 'un autre enseignant ne fait pas corriger les copies d\'un collègue');
+      r = await ev({ action: 'suivi', token: P, jeton: JIA });
+      t(r.ok && r.copies.find(x => x.cid === s1.cid).ia === 2 && r.copies.find(x => x.cid === s1.cid).nbZones === 2, 'suivi : parties proposées par copie');
+      const fIdxP = path.join(EVDIR, 'ens_' + crypto.createHash('sha256').update('va_prof').digest('hex').slice(0, 24) + '.json');
+      const nAvant = Object.values(Object.values(lireJ(fIdxP).ia)[0]).reduce((a, b) => a + b, 0);
+      fs.writeFileSync(IA_REP, 'ECHEC');
+      await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z1' });
+      t(Object.values(Object.values(lireJ(fIdxP).ia)[0]).reduce((a, b) => a + b, 0) === nAvant, 'appel en échec : l\'appel réservé est rendu au compteur');
+      for (const ph of fs.readdirSync(path.join(WWW, 'uploads', 'protected', 'evaluer', JIA, s1.cid))) fs.unlinkSync(path.join(WWW, 'uploads', 'protected', 'evaluer', JIA, s1.cid, ph));
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z2' });
+      t(!r.ok && r.raison === 'photos_absentes', 'photos inscrites mais disparues du disque : signalé, pas un « 0, aucune réponse »');
+
+      // Quota de l'essai : 10 copies par mois, comptées par COPIE.
+      fs.writeFileSync(IA_REP, JSON.stringify({ points: 12, lu: 'réponse', commentaire: 'Correct.', confiance: 'moyenne' }));
+      r = await ev({ action: 'droits', token: PE });
+      t(r.ok && r.iaRestant === 10, 'essai : 10 copies préparées par Ambassa par mois');
+      const q1 = await ev({ action: 'commencer', jeton: JE, nom: 'QUOTA', pre: 'Un' });
+      await ev({ action: 'remettre', jeton: JE, cid: q1.cid, code: q1.code, reponses: { z1: 'ma réponse' } });
+      r = await ev({ action: 'corriger_ia', token: PE, jeton: JE, cid: q1.cid, k: 'z1' });
+      t(r.ok && r.iaRestant === 9 && r.proposition.points === 12, 'une copie préparée : il en reste 9');
+      r = await ev({ action: 'corriger_ia', token: PE, jeton: JE, cid: q1.cid, k: 'z1' });
+      t(r.ok && r.iaRestant === 9, 'second avis sur la même copie : non décompté');
+      const fEns = path.join(EVDIR, 'ens_' + crypto.createHash('sha256').update('va_essai').digest('hex').slice(0, 24) + '.json');
+      const idxE = lireJ(fEns), mois = Object.keys(idxE.ia)[0];
+      for (let i = 0; i < 9; i++) idxE.ia[mois]['autre:' + i] = 1;
+      fs.writeFileSync(fEns, JSON.stringify(idxE));
+      const q2 = await ev({ action: 'commencer', jeton: JE, nom: 'QUOTA', pre: 'Deux' });
+      await ev({ action: 'remettre', jeton: JE, cid: q2.cid, code: q2.code, reponses: { z1: 'autre réponse' } });
+      r = await ev({ action: 'corriger_ia', token: PE, jeton: JE, cid: q2.cid, k: 'z1' });
+      t(!r.ok && r.raison === 'quota_ia', 'quota du mois épuisé : nouvelle copie refusée (quota_ia, en 200)');
+      r = await ev({ action: 'corriger_ia', token: PE, jeton: JE, cid: q1.cid, k: 'z1' });
+      t(r.ok, '… une copie déjà préparée ce mois-ci reste libre');
+      r = await ev({ action: 'corriger_ia', token: PE, jeton: JE, cid: q1.cid, k: 'z1' });
+      const r4 = await ev({ action: 'corriger_ia', token: PE, jeton: JE, cid: q1.cid, k: 'z1' });
+      t(r.ok && !r4.ok && r4.raison === 'quota_copie', '… mais plafonnée : 2 avis par partie + 2 par copie et par mois (4 pour une partie), pas de dépense sans fin');
+      // Course : il reste UNE copie au quota, trois demandes partent en même temps.
+      const idx2 = lireJ(fEns), m2 = Object.keys(idx2.ia)[0];
+      delete idx2.ia[m2]['autre:0']; fs.writeFileSync(fEns, JSON.stringify(idx2));
+      const qs = [];
+      for (const n of ['A', 'B', 'C']) { const q = await ev({ action: 'commencer', jeton: JE, nom: 'COURSE', pre: n }); await ev({ action: 'remettre', jeton: JE, cid: q.cid, code: q.code, reponses: { z1: 'réponse ' + n } }); qs.push(q); }
+      const rs = await Promise.all(qs.map(q => ev({ action: 'corriger_ia', token: PE, jeton: JE, cid: q.cid, k: 'z1' })));
+      const rs2 = [];
+      for (const [i, q] of qs.entries()) if (!rs[i].ok) rs2.push(await ev({ action: 'corriger_ia', token: PE, jeton: JE, cid: q.cid, k: 'z1' }));
+      t(rs.filter(x => x.ok).length === 1 && rs.every(x => x.ok || ['occupe', 'quota_ia'].includes(x.raison)) && rs2.every(x => !x.ok && x.raison === 'quota_ia'),
+        'trois demandes simultanées pour la dernière copie du quota : une seule passe (réservation sous verrou)');
+      t(Object.keys(lireJ(fEns).ia[m2]).length === 10, 'compteur du mois : 10 copies, pas une de plus');
+      t((lireJ(fEns).evals || []).length === 2, 'le compteur d\'Ambassa n\'a pas touché aux évaluations publiées de l\'index');
+    }
 
     console.log('\n8. Forum de la classe');
     r = await ev({ action: 'connexion', login: 'eleve.compte', password: 'motdepasse' });

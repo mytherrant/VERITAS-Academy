@@ -101,6 +101,11 @@ table.ev-table{width:100%;border-collapse:collapse;font-size:14px;background:#ff
 .ev-rep-bloc{background:var(--ev-gris);border-radius:8px;padding:10px 12px;white-space:pre-wrap;min-height:60px;color:var(--ev-titre)}
 .ev-photos-ens img{max-width:100%;border-radius:8px;border:1px solid var(--ev-ligne);margin:4px 0;cursor:zoom-in}
 .ev-pts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+/* Lot 2 : proposition d'Ambassa (jamais la note tant que l'enseignant ne l'a pas reprise) */
+.ev-ia{margin-top:8px;background:var(--ev-beige);border-radius:8px;padding:10px 12px;color:var(--ev-titre)}
+.ev-ia:empty{display:none}
+.ev-ia .ev-ligne{gap:8px;flex-wrap:wrap}
+.ev-ia .ev-rep-bloc{background:#fff;min-height:0;margin-top:4px}
 .ev-pts input{width:90px}
 .ev-qr{display:flex;justify-content:center;padding:10px;background:#fff}
 .ev-qr canvas,.ev-qr img,.ev-qr svg{width:220px;height:220px;image-rendering:pixelated}
