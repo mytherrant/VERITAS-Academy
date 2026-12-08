@@ -4217,6 +4217,8 @@
       t = Math.max(18, Math.round(t * 1.15));     /* le dessin 3D a de l'air autour : un cran plus grand */
       var im = document.createElement('img');
       im.className = 'i3d ' + (titre ? 'i3d-profil ' : '') + (photo ? 'i3d-photo ' : '') + (s.getAttribute('class') || '');
+      /* 08/12/2026 : variante 64 px (/assets/3d/p/) quand elle suffit — la taille est fixée en ligne ci-dessous */
+      im.srcset = D3 + 'p/' + f + '.webp 64w, ' + D3 + f + '.webp 128w'; im.sizes = t + 'px';
       im.src = D3 + f + '.webp'; im.width = t; im.height = t; im.alt = ''; im.setAttribute('aria-hidden', 'true');
       im.decoding = 'async'; im.loading = 'eager'; im.draggable = false;
       im.style.cssText = 'width:' + t + 'px;height:' + t + 'px;object-fit:contain;vertical-align:middle';
@@ -4240,7 +4242,7 @@
     var b = document.querySelector('button[aria-label="Professeur Ambassa"]');
     if (!b || b.getAttribute('data-avatar')) return;
     b.setAttribute('data-avatar', '1');
-    b.innerHTML = '<img src="/ambassa-avatar.png" alt="" width="56" height="56" loading="eager" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block">'
+    b.innerHTML = '<img src="/assets/ambassa-avatar.webp" alt="" width="56" height="56" loading="eager" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block">'
       + '<span aria-hidden="true" style="position:absolute;right:2px;bottom:2px;width:13px;height:13px;border-radius:50%;background:#FFC93C;border:2px solid #fff"></span>';
     b.style.background = '#fff';
     b.style.padding = '0';

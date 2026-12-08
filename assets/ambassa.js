@@ -36,7 +36,7 @@
   if (window.__ambassaPose) return;            // idempotent : une seule instance
   window.__ambassaPose = true;
 
-  var AVATAR = '/ambassa-avatar.png';
+  var AVATAR = '/assets/ambassa-avatar.webp';   /* 08/12/2026 : WebP 128 px, 3 Ko (le PNG 320 px pesait 113 Ko) */
   var MAX_SEM = 3;
   var enCours = false;
   var outilActif = '';
