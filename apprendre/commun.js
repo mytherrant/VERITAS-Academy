@@ -169,8 +169,8 @@
     "m-francais": "r-francais", "m-anglais": "r-anglais", "m-maths": "r-maths", "m-pct": "r-physique", "m-pct-violet": "r-physique",
     "m-pct-orange": "r-chimie", "m-svt": "r-svt", "m-histoire": "r-histoire", "m-geo": "r-globe", "m-ecm": "r-ecm", "m-philo": "r-parchemin",
     "m-info": "r-info", "m-langues-bleu": "r-allemand", "m-langues-orange": "r-espagnol", "m-langues-vert": "r-italien",
-    "m-langues": "r-chinois", "m-langues-teal": "r-arabe", "m-lcn": "r-tambour", "m-lcn-violet": "r-tambour",
-    "m-antique": "r-antique", "m-antique-teal": "r-antique", "m-eps": "r-ballon", "m-arts": "r-palette", "m-tm": "r-outils",
+    "m-langues": "r-chinois", "m-langues-teal": "r-arabe", "m-lcn": "r-tambour", "m-lcn-violet": "r-couronne",
+    "m-antique": "r-antique", "m-antique-teal": "r-bouclier", "m-eps": "r-ballon", "m-arts": "r-palette", "m-tm": "r-outils",
     "m-esf": "r-marmite", "m-orient": "r-boussole", "p-eleve": "r-profil", "p-parent": "r-maison", "p-enseignant": "r-ecole"
   };
   var I3D = { /* sprite du site (si) → illustration */
@@ -472,6 +472,17 @@
      trimestre partagent la leur, l'examen est en or. */
   var TEINTE_TRI = ["bleu", "turquoise", "corail"];
   var TEINTE_G = { examen: "or", trim: TEINTE_TRI[(TRI_N - 1) % 3], seq: TEINTE_TRI[(TRI_N - 1) % 3], starter: "bleu", pro: "nuit", elite: "or", famille: "corail" };
+  /* 08/12/2026 — « même icônes, varie » (Jacques) : module partagé qui varie les
+     illustrations 3D répétées dans une même grille (assets/varier3d.js). Sa version
+     suit celle de ce fichier : MODIFIER varier3d.js ⇒ relever la clé ?v= de commun.js
+     dans les pages d'Apprendre. */
+  (function () {
+    if (window.vrtVarier3d || document.querySelector('script[src*="/assets/varier3d.js"]')) return;
+    var moi = document.querySelector('script[src*="commun.js"]');
+    var v = ((moi && moi.getAttribute('src')) || '').split('?v=')[1] || '1';
+    var s = document.createElement('script'); s.src = '/assets/varier3d.js?v=' + v; s.defer = true;
+    (document.head || document.documentElement).appendChild(s);
+  })();
   function cssPanneaux() {
     if (document.querySelector('link[href*="panneaux-abo.css"]')) return;
     var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/panneaux-abo.css?v=20261208j"; document.head.appendChild(l);
