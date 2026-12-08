@@ -35,7 +35,7 @@
     'lc-tool': 'r-outils', 'lc-settings': 'r-outils', 'lc-sliders': 'r-outils', 'lc-refresh': 'r-sablier',
     'lc-clock': 'r-horloge', 'lc-calendar': 'r-calendrier', 'lc-calculator': 'r-calculatrice', 'lc-flask': 'r-chimie',
     'lc-game': 'r-manette', 'lc-qr': 'r-qr', 'lc-checkcircle': 'r-coche', 'lc-user': 'r-profil', 'lc-search': 'r-loupe',
-    'lc-bulb': 'r-ampoule', 'lc-edit': 'r-crayon', 'lc-flame': 'r-flamme', 'lc-eye': 'r-loupe', 'lc-check': 'r-coche', 'lc-news': 'r-megaphone', 'lc-rocket': 'r-etincelles', 'lc-forum': 'r-bulle', 'lc-backpack': 'r-livres', 'lc-help': 'r-question',
+    'lc-bulb': 'r-ampoule', 'lc-edit': 'r-crayon', 'lc-flame': 'r-flamme', 'lc-eye': 'r-loupe', 'lc-check': 'r-coche', 'lc-baby': 'r-profil', 'lc-list': 'r-presse-papier', 'lc-sun': 'r-etoile', 'lc-snowflake': 'r-etincelles', 'lc-flag': 'r-pin', 'lc-droplet': 'r-globe', 'lc-moon': 'r-horloge', 'lc-cloud': 'r-globe', 'lc-swords': 'r-bouclier', 'lc-mappin': 'r-pin', 'lc-package': 'r-cadeau', 'lc-activity': 'r-progres', 'lc-news': 'r-megaphone', 'lc-rocket': 'r-etincelles', 'lc-forum': 'r-bulle', 'lc-backpack': 'r-livres', 'lc-help': 'r-question',
     'lc-sprout': 'r-etincelles', 'lc-laptop': 'r-smartphone', 'i-sparkle': 'r-etincelles',
     /* sprite « i- » du site (mêmes correspondances que la vitrine et Apprendre) */
     'i-megaphone': 'r-megaphone', 'i-calendar': 'r-calendrier', 'i-clipboard-check': 'r-presse-papier', 'i-pen': 'r-crayon',
@@ -161,7 +161,18 @@
      texte ne dit rien de reconnaissable, garde la sienne. L'ordre compte : la
      première règle qui s'applique l'emporte. */
   var SUJETS = [
-    [/\bdiamant/i, 'r-etincelles'], [/\bbronze\b/i, 'r-etoile'], [/\bargent\b/i, 'r-trophee'], [/^\s*or\b/i, 'r-couronne'],
+    /* d'abord les cartes précises (accueil connecté, e-learning), puis les sujets généraux */
+    [/constellation/i, 'r-etoile'], [/orientation|fili[èe]res/i, 'r-boussole'], [/mati[èe]res, coefficients|coefficient|moyenne/i, 'r-calculatrice'],
+    [/passage du jour|extrait d/i, 'r-livre-ouvert'], [/progression|communaut/i, 'r-progres'],
+    [/[ée]tude en groupe|room/i, 'r-groupe'], [/partenariat/i, 'r-megaphone'],
+    [/s[ée]quentielles?/i, 'r-calendrier'], [/ressources bac\b|baccalaur/i, 'r-diplome'], [/ressources probatoire|probatoire \(/i, 'r-sablier'], [/ressources bepc|\bbepc \(/i, 'r-cible'], [/informations pratiques/i, 'r-calendrier'],
+    [/ressources cap|cycle court/i, 'r-livres'], [/[ée]lectri|[ée]lectroni/i, 'r-info'], [/civil|agricult/i, 'r-maison'],
+    [/travaux pratiques|fiches de tp/i, 'r-chimie'], [/m[ée]cani/i, 'r-outils'],
+    [/^\s*diamant/i, 'r-etincelles'], [/^\s*bronze/i, 'r-etoile'], [/^\s*argent/i, 'r-trophee'], [/^\s*or(\b|\d)/i, 'r-couronne'],
+    /* calendrier, photos, espace enseignant */
+    [/bilinguisme/i, 'r-bulle'], [/commonwealth/i, 'r-anglais'], [/francophonie/i, 'r-francais'],
+    [/personnels? administratif/i, 'r-presse-papier'], [/anciens sujets/i, 'r-sablier'],
+    [/installations/i, 'r-ecole'], [/administrateurs connect/i, 'r-cadenas'], [/p[âa]ques/i, 'r-cadeau'], [/langue maternelle/i, 'r-tambour'], [/lavage des mains|hygi[èe]ne/i, 'r-svt'],
     [/universit|grande[s]? [ée]cole/i, 'r-loupe'], [/librairie|point de vente/i, 'r-livres'],
     [/chef d'[ée]tablissement/i, 'r-ecole'], [/parent|famille/i, 'r-maison'], [/enseignant|professeur/i, 'r-tableau'],
     [/vrai\s*\/?\s*faux/i, 'r-question'], [/pendu|devinette|[ée]nigme/i, 'r-question'],
@@ -179,32 +190,63 @@
     [/\bbac\b|probatoire|bepc|\bcap\b|examen|[ée]preuve/i, 'r-copies'], [/quiz/i, 'r-question']
   ];
   function nomImage(img) { var m = (img.getAttribute('src') || '').match(/\/(r-[a-z-]+|ph-[a-z-]+)\.webp/); return m ? m[1] : ''; }
+  var MARQUES = PASTILLES + ', .i3d-ok, .i3d-fait';
+  /* Plusieurs cartes d'une même matière dans une grille (15 jeux de littérature) :
+     on fait tourner des illustrations voisines plutôt que de répéter la même. */
+  var FAMILLES = {
+    'r-francais': ['r-francais', 'r-livre-ouvert', 'r-livre', 'r-livres'], 'r-maths': ['r-maths', 'r-calculatrice'],
+    'r-stylo': ['r-stylo', 'r-crayon'], 'r-question': ['r-question', 'r-loupe'], 'r-globe': ['r-globe', 'r-pin'],
+    'r-manette': ['r-manette', 'r-cible'], 'r-chimie': ['r-chimie', 'r-physique'], 'r-palette': ['r-palette', 'r-tambour'],
+    'r-outils': ['r-outils', 'r-sablier'], 'r-svt': ['r-svt', 'r-loupe'], 'r-parchemin': ['r-parchemin', 'r-stylo'],
+    'r-histoire': ['r-histoire', 'r-parchemin'], 'r-ampoule': ['r-ampoule', 'r-etincelles'], 'r-horloge': ['r-horloge', 'r-flamme'],
+    'r-anglais': ['r-anglais', 'r-bulle']
+  };
+  function grilleDe(img) {
+    /* la grille : premier ancêtre qui contient un AUTRE emplacement d'icône */
+    var a = img.parentNode;
+    while (a && a !== document.body && a.querySelectorAll(MARQUES).length < 2) a = a.parentNode;
+    return (a && a !== document.body) ? a : null;
+  }
   function varier(base) {
-    var imgs = base.querySelectorAll('.i3d-ok > img.i3d:not([data-varie]), img.i3d-txt:not([data-varie])');
-    var vus = [];
+    var imgs = base.querySelectorAll('.i3d-ok > img.i3d, img.i3d-txt');
+    var grilles = [], membres = [];
     for (var i = 0; i < imgs.length; i++) {
       var img = imgs[i];
-      if (img.closest && img.closest('.vh-app')) { img.setAttribute('data-varie', '='); continue; }
-      /* la grille : premier ancêtre qui contient une autre illustration */
-      var a = img.parentNode;
-      while (a && a !== document.body && a.querySelectorAll('img.i3d').length < 2) a = a.parentNode;
-      if (!a || a === document.body || vus.indexOf(a) >= 0) continue;
-      vus.push(a);
-      var liste = a.querySelectorAll('.i3d-ok > img.i3d, img.i3d-txt'), parNom = {};
-      for (var k = 0; k < liste.length; k++) { var nm = nomImage(liste[k]); (parNom[nm] = parNom[nm] || []).push(liste[k]); }
+      if (img.closest && img.closest('.vh-app')) continue;
+      var a = grilleDe(img);
+      if (!a) continue;
+      var x = grilles.indexOf(a);
+      if (x < 0) { grilles.push(a); membres.push([]); x = grilles.length - 1; }
+      membres[x].push(img);
+    }
+    for (var g = 0; g < grilles.length; g++) {
+      var a2 = grilles[g], liste = membres[g], parNom = {};
+      if (!liste.some(function (im) { return !im.getAttribute('data-varie'); })) continue;
+      var tours = {}, pris = {};
+      liste.forEach(function (im) { var k = nomImage(im); pris[k] = (pris[k] || 0) + 1; });
+      liste.forEach(function (im) { var nm = im.getAttribute('data-orig') || nomImage(im); (parNom[nm] = parNom[nm] || []).push(im); });
       Object.keys(parNom).forEach(function (nm) {
         var groupe = parNom[nm];
         groupe.forEach(function (im) {
           if (im.getAttribute('data-varie')) return;
           im.setAttribute('data-varie', '=');
           if (groupe.length < 2) return;
-          /* la carte : l'enfant de la grille qui contient l'image */
-          var c = im; while (c.parentNode && c.parentNode !== a) c = c.parentNode;
+          var c = im; while (c.parentNode && c.parentNode !== a2) c = c.parentNode;
           var txt = (c.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 160);
           for (var r = 0; r < SUJETS.length; r++) {
             if (SUJETS[r][0].test(txt)) {
-              var f = SUJETS[r][1];
+              var f = SUJETS[r][1], fam = FAMILLES[f];
+              if (fam) {
+                /* une illustration de la famille que la grille n'emploie pas encore, sinon la rotation */
+                tours[f] = (tours[f] || 0) + 1;
+                var libre = fam.filter(function (x) { return !pris[x]; })[0];
+                f = libre || fam[(tours[f] - 1) % fam.length];
+              } else if (f !== nm && pris[f]) {
+                f = nm;          /* déjà prise par une autre carte : mieux vaut garder la sienne */
+              }
               if (f !== nm) {
+                pris[nm] = Math.max(0, (pris[nm] || 1) - 1); pris[f] = (pris[f] || 0) + 1;
+                im.setAttribute('data-orig', nm);
                 im.src = D3 + f + '.webp';
                 im.setAttribute('srcset', D3 + 'p/' + f + '.webp 64w, ' + D3 + f + '.webp 128w');
                 im.setAttribute('data-varie', f);
@@ -216,6 +258,7 @@
       });
     }
   }
+
 
   var attente = false;
   function planifier() {
