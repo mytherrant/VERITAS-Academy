@@ -49,11 +49,16 @@ fs.copyFileSync(path.join(RACINE, 'e.php'), path.join(WWW, 'e.php'));
 fs.writeFileSync(path.join(WWW, 'api', 'payment_config.php'), `<?php
 define('VRT_HMAC_KEY', 'cle-hmac-de-banc-0123456789-suffisamment-longue');
 define('API_SECRET', ${JSON.stringify(SECRET)});
+define('IA_BANC_EVAL_FICHIER', ${JSON.stringify(path.join(dir, 'ia_reponse.txt'))});
 `);
+const IA_REP = path.join(dir, 'ia_reponse.txt');
+const IA_DUMP = path.join(WWW, 'api', 'data', '_rate', 'evia_banc_dernier.json');
 fs.writeFileSync(path.join(WWW, 'api', '_evaluer_catalogue.php'), `<?php return [
   'banc-seq' => ['t' => 'sequentielle', 'ti' => 'Mathématiques, 3e : épreuve de banc', 'c' => '3e', 'cs' => '3e', 'm' => 'Mathématiques', 'ms' => 'maths',
     's' => 2, 'tr' => 1, 'n' => 0, 'min' => 60, 'meta' => '', 'u' => '/ressources/sequentielles/banc-seq.html', 'pub' => false, 'suite' => true,
     'l' => [['id' => 'VRT_L_M3_04', 't' => 'Théorème de Thalès']]],
+  'banc-allemand' => ['t' => 'sequentielle', 'ti' => 'Allemand, 3e : épreuve de banc', 'c' => '3e', 'cs' => '3e', 'm' => 'Allemand', 'ms' => 'allemand',
+    's' => 2, 'tr' => 1, 'n' => 0, 'min' => 60, 'meta' => '', 'u' => '/ressources/sequentielles/banc-allemand.html', 'pub' => false, 'suite' => true, 'l' => []],
   'banc-annale' => ['t' => 'annale', 'ti' => 'Mathématiques, BEPC 2019', 'c' => '3e', 'cs' => '3e', 'm' => 'Mathématiques', 'ms' => 'maths',
     's' => 0, 'tr' => 0, 'n' => 0, 'min' => 120, 'meta' => '', 'u' => '/ressources/annales/banc-annale.html', 'pub' => true, 'suite' => false, 'l' => []],
 ];`);
@@ -66,6 +71,10 @@ fs.writeFileSync(path.join(WWW, 'uploads', 'protected', 'apprendre', 'banc-seq.j
   sujet: '<h3>Exercice 2 (12 points)</h3><p>Énoncé deux, protégé.</p>',
   corrige: '<h3>Exercice 1</h3><p>CORRIGE_TOP_SECRET un.</p><h3>Exercice 2</h3><p>CORRIGE_TOP_SECRET deux.</p>'
 }));
+fs.writeFileSync(path.join(WWW, 'ressources', 'sequentielles', 'banc-allemand.html'),
+  '<html><body><div class="ax-sujet"><h3>Exercice 1 (10 points)</h3><p>Lies den Text.</p></div></body></html>');
+fs.writeFileSync(path.join(WWW, 'uploads', 'protected', 'apprendre', 'banc-allemand.json'), JSON.stringify({
+  sujet: '<h3>Exercice 2 (10 points)</h3><p>Schreib.</p>', corrige: '<h3>Exercice 1</h3><p>K.</p><h3>Exercice 2</h3><p>K.</p>' }));
 fs.writeFileSync(path.join(WWW, 'ressources', 'annales', 'banc-annale.html'),
   '<html><body><div class="ax-sujet"><h3>Exercice 1 (20 points)</h3><p>Annale.</p></div><div class="ax-corrige"><h3>Exercice 1</h3><p>Corrigé public.</p></div></body></html>');
 
@@ -76,8 +85,13 @@ const DBJ = {
     { id: 'va_prof', user: 'prof.pro', nom: 'MBALLA', pre: 'Rose', pwd: s256('motdepasse', 'prof.pro'), role: 'enseignant', isTeacher: true, equipe: true },
     { id: 'va_essai', user: 'prof.essai', nom: 'ESSAI', pre: 'Jean', pwd: s256('motdepasse', 'prof.essai'), role: 'enseignant', isTeacher: true },
     { id: 'va_prof2', user: 'prof.autre', nom: 'NGO', pre: 'Paul', pwd: s256('motdepasse', 'prof.autre'), role: 'enseignant', isTeacher: true },
+    // Formules enseignant PAR MATIÈRE (08/12/2026)
+    { id: 'va_de', user: 'prof.allemand', nom: 'KAMGA', pre: 'Eva', pwd: s256('motdepasse', 'prof.allemand'), role: 'enseignant', isTeacher: true, plans: ['abo_profmat1_a'] },
+    { id: 'va_de2', user: 'prof.allemand2', nom: 'FOTSO', pre: 'Ida', pwd: s256('motdepasse', 'prof.allemand2'), role: 'enseignant', isTeacher: true, plans: ['abo_profmat1_m'] },
+    { id: 'va_mix', user: 'prof.mixte', nom: 'MIXTE', pre: 'Ada', pwd: s256('motdepasse', 'prof.mixte'), role: 'enseignant', isTeacher: true, plans: ['abo_starter_m', 'abo_profmat1_a'] },
     { id: 'va_el', user: 'eleve.compte', nom: 'ATANGANA', pre: 'Luc', pwd: s256('motdepasse', 'eleve.compte'), cls: '3ème' },
     { id: 'va_liste', user: 'eleve.liste', nom: 'ABENA', pre: 'Marie', pwd: s256('motdepasse', 'eleve.liste'), cls: '3ème' },
+    { id: 'va_sm', user: 'eleve.sm', nom: 'SANS', pre: 'Matricule', pwd: s256('motdepasse', 'eleve.sm'), cls: '3ème' },
     { id: 'va_intrus', user: 'eleve.intrus', nom: 'INTRUS', pre: 'Paul', pwd: s256('motdepasse', 'eleve.intrus'), cls: '3ème' },
     ...[1, 2, 3, 4].map(i => ({ id: 'va_c' + i, user: 'eleve.c' + i, nom: 'CONCURRENT', pre: 'N' + i, pwd: s256('motdepasse', 'eleve.c' + i), cls: '3ème' }))
   ]
@@ -128,10 +142,45 @@ const lireJ = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
     r = await ev({ action: 'catalogue', token: PE });
     t(r.ok && r.epreuves.find(e => e.id === 'banc-seq').verrou === true && r.epreuves.find(e => e.id === 'banc-annale').verrou === false, 'catalogue : séquentielle marquée « formule Prof »');
     r = await ev({ action: 'creer', token: PE, epreuves: ['banc-annale'] });
+    const JE = r.jeton;   // l'annale de l'essai : sert au quota d'Ambassa (lot 2)
     const r2 = await ev({ action: 'creer', token: PE, epreuves: ['banc-annale'] });
     t(r.ok && r2.ok, 'essai : deux annales publiées');
     r = await ev({ action: 'creer', token: PE, epreuves: ['banc-annale'] });
     t(!r.ok && r.raison === 'quota', 'quota d\'essai : la 3e évaluation est refusée');
+
+    console.log('\n7 ter. Prof 1 matière : seules les épreuves de SA matière (08/12/2026)');
+    r = await ev({ action: 'connexion', login: 'prof.allemand', password: 'motdepasse' });
+    const PD = r.token;
+    r = await ev({ action: 'droits', token: PD });
+    t(r.ok && r.droits.formule === 'profmat1' && r.droits.evals === 10 && r.maxMatieres === 1 && r.matieres.length === 0, 'droits : Prof 1 matière, 10 évaluations, aucune matière encore retenue');
+    r = await ev({ action: 'catalogue', token: PD });
+    t(r.ok && !r.epreuves.find(e => e.id === 'banc-seq').verrou, 'catalogue : rien de verrouillé tant que la matière n’est pas choisie');
+    r = await ev({ action: 'apercu', token: PD, id: 'banc-seq' });
+    const rDr = await ev({ action: 'droits', token: PD });
+    t(!r.ok && r.raison === 'matiere_a_retenir' && r.matiere === 'maths' && !r.corrige && !r.zones && rDr.matieres.length === 0,
+      'place libre : l’aperçu (sujet + corrigé) n’est pas servi sans retenir la matière, et rien n’est retenu', JSON.stringify(r));
+    r = await ev({ action: 'creer', token: PD, epreuves: ['banc-allemand'] });
+    t(r.ok, 'publication d’une épreuve d’allemand : acceptée (l’allemand est retenu)', JSON.stringify(r));
+    r = await ev({ action: 'catalogue', token: PD });
+    t(r.ok && r.epreuves.find(e => e.id === 'banc-seq').verrou && r.epreuves.find(e => e.id === 'banc-seq').horsMatiere && !r.epreuves.find(e => e.id === 'banc-allemand').verrou,
+      'catalogue : les maths passent « hors de vos matières », l’allemand reste ouvert');
+    r = await ev({ action: 'apercu', token: PD, id: 'banc-seq' });
+    t(!r.ok && r.raison === 'matiere_hors_formule' && !r.corrige, 'aperçu (et corrigé) des maths refusés au prof d’allemand');
+    r = await ev({ action: 'creer', token: PD, epreuves: ['banc-seq'] });
+    t(!r.ok && r.raison === 'matiere_hors_formule', 'publication des maths refusée');
+    r = await ev({ action: 'connexion', login: 'prof.allemand2', password: 'motdepasse' });
+    const PD2 = r.token;
+    r = await ev({ action: 'creer', token: PD2, epreuves: ['banc-allemand', 'banc-seq'] });
+    const rD2 = await ev({ action: 'droits', token: PD2 });
+    t(!r.ok && r.raison === 'matiere_hors_formule' && rD2.matieres.length === 0, 'deux matières d’un coup pour une place : refus, et AUCUNE matière consommée');
+    r = await ev({ action: 'creer', token: PD2, epreuves: ['banc-seq'] });
+    t(r.ok, '… la même enseignante peut ensuite choisir les maths', JSON.stringify(r));
+    r = await ev({ action: 'connexion', login: 'prof.mixte', password: 'motdepasse' });
+    const PX = r.token;
+    r = await ev({ action: 'creer', token: PX, epreuves: ['banc-allemand'] });
+    const rX = await ev({ action: 'creer', token: PX, epreuves: ['banc-seq'] });
+    t(r.ok && !rX.ok && rX.raison === 'matiere_hors_formule', 'Starter + Prof 1 matière : la place de classe de l’élève n’ouvre pas les évaluations d’une autre matière', JSON.stringify(rX));
+
     r = await ev({ action: 'apercu', token: P, id: 'banc-seq' });
     t(r.ok && r.zones.length === 2 && r.baremeDetecte === 20, 'aperçu : 1re partie publique + suite protégée = 2 zones, 20 points');
     r = await ev({ action: 'classe_creer', token: P, nom: '3e B', liste: 'ABENA Marie ; M001\nABSENT Total ; M999' });
@@ -174,6 +223,21 @@ const lireJ = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
     console.log('\n2. Une copie par élève, reprise par le code');
     r = await ev({ action: 'commencer', jeton: J, nom: 'eleve1', pre: 'PRÉNOM1' });
     t(!r.ok && r.raison === 'deja_commence', 'même nom (casse, accents) → deja_commence');
+    {
+      // Sonder une classe nom par nom : au-delà de 20 refus par minute, plus de réponse.
+      const JD = (await ev({ action: 'creer', token: P, epreuves: ['banc-annale'], duree: 60 })).jeton;
+      r = await ev({ action: 'commencer', jeton: JD, nom: 'SONDE', pre: 'Cible' });
+      let dj = 0, bloque = false;
+      for (let i = 0; i < 24; i++) {
+        r = await ev({ action: 'commencer', jeton: JD, nom: 'SONDE', pre: 'Cible' });
+        if (r.raison === 'deja_commence') dj++; else if (r.raison === 'debit') { bloque = true; break; }
+      }
+      t(dj === 20 && bloque, '20 « déjà commencé » par minute depuis une adresse, puis plus rien');
+      r = await ev({ action: 'commencer', jeton: JD, nom: 'NOUVEAU', pre: 'Nom' });
+      t(!r.ok && r.raison === 'debit', 'bloqué : même un nom neuf n\'ouvre plus de copie (la réponse ne trahit rien)');
+      const sv = await ev({ action: 'suivi', token: P, jeton: JD });
+      t(sv.ok && sv.copies.length === 1 && sv.copies[0].refus === 20, 'l\'enseignant voit 20 ouvertures refusées sur la copie visée');
+    }
     const e35 = eleves[34];
     r = await ev({ action: 'reprendre', jeton: J, nom: e35.nom, pre: e35.pre, code: 'XXXXXX' });
     t(!r.ok && r.raison === 'copie_inconnue', 'reprise avec un mauvais code → refusée, même réponse qu\'un nom inconnu (rien ne dit qui a composé)');
@@ -239,6 +303,105 @@ const lireJ = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
     const disque = (function tot(d) { let n = 0; for (const x of fs.readdirSync(d, { withFileTypes: true })) n += x.isDirectory() ? tot(path.join(d, x.name)) : fs.statSync(path.join(d, x.name)).size; return n; })(path.join(WWW, 'uploads', 'protected', 'evaluer', J));
     t(vol1 > vol0 && lireJ(fph).octets === disque && disque > 0, 'copie retirée : le volume est recompté depuis le disque (dérive corrigée)');
 
+    console.log('\n9. Lot 2 : correction préparée par Ambassa (texte et photos), jamais la note');
+    {
+      const JIA = (await ev({ action: 'creer', token: P, epreuves: ['banc-seq'], duree: 60 })).jeton;
+      const s1 = await ev({ action: 'commencer', jeton: JIA, nom: 'MBARGA', pre: 'Sécrète', matricule: 'MAT-77' });
+      await ev({ action: 'sauver', jeton: JIA, cid: s1.cid, code: s1.code, reponses: { z1: 'AB = 4 cm car Thalès' } });
+      await ev({ action: 'photo', jeton: JIA, cid: s1.cid, code: s1.code, k: 'z2', data: JPEG });
+      fs.writeFileSync(IA_REP, JSON.stringify({ points: 99, detail: [{ critere: 'Thalès cité', points: 2 }], lu: 'AB = 4 cm', commentaire: 'Bien vu.', confiance: 'certaine', illisible: false }));
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z1' });
+      t(!r.ok && r.raison === 'copie_en_cours', 'copie encore en cours : Ambassa attend la remise');
+      await ev({ action: 'remettre', jeton: JIA, cid: s1.cid, code: s1.code });
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z1' });
+      t(r.ok && r.proposition.points === 8 && r.proposition.max === 8, 'note proposée bornée au barème de la partie (99 → 8/8)');
+      t(r.ok && r.proposition.confiance === 'faible' && r.proposition.commentaire === 'Bien vu.', 'confiance inconnue ramenée à « faible » ; commentaire gardé');
+      let d = lireJ(IA_DUMP);
+      const envoye = d.systeme + d.textes.join('\n');
+      t(/CORRIGE_TOP_SECRET un/.test(envoye) && /AB = 4 cm car Thalès/.test(envoye) && /Exercice 1/.test(envoye), 'envoyé au modèle : partie, corrigé de la partie, réponse tapée');
+      t(!/MBARGA|Sécrète|MAT-77/.test(envoye), 'aucune identité envoyée (ni nom, ni prénom, ni matricule)');
+      t(/<<<(COPIE_[0-9a-f]{12})\n[\s\S]*AB = 4 cm car Thalès[\s\S]*\n\1>>>/.test(envoye), 'la copie de l\'élève est bornée par un délimiteur tiré au hasard (donnée, pas consigne)');
+      t(d.images === 0, 'partie sans photo : aucune image envoyée');
+      let cIA = lireJ(path.join(EVDIR, 'ev_' + JIA, 'c_' + s1.cid + '.json'));
+      t(cIA.ia && cIA.ia.z1 && cIA.ia.z1.points === 8 && Object.keys(cIA.points || {}).length === 0 && !cIA.valide, 'la proposition est rangée à part : aucun point posé, rien de validé');
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z2' });
+      d = lireJ(IA_DUMP);
+      t(r.ok && d.images === 1 && d.octets > 600, 'partie photographiée : la photo de la copie part au modèle (vision)');
+      r = await ev({ action: 'copie', token: P, jeton: JIA, cid: s1.cid });
+      t(r.ok && r.copie.ia.z1 && r.copie.ia.z2 && r.note === null, 'l\'enseignant voit les propositions ; la note reste vide');
+      r = await ev({ action: 'bilan', jeton: JIA, cid: s1.cid, code: s1.code });
+      t(r.ok && !JSON.stringify(r).includes('Bien vu') && r.note === undefined, 'l\'élève ne voit rien d\'une proposition non validée');
+      fs.writeFileSync(IA_REP, 'ECHEC');
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z1' });
+      t(!r.ok && r.raison === 'ia_indisponible' && lireJ(path.join(EVDIR, 'ev_' + JIA, 'c_' + s1.cid + '.json')).ia.z1.points === 8, 'moteur en panne : refus en 200, proposition précédente intacte');
+      fs.writeFileSync(IA_REP, 'Je pense que cela vaut 5 points.');
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z1' });
+      t(!r.ok && r.raison === 'ia_illisible', 'réponse du modèle sans JSON : refusée, rien d\'écrit');
+      fs.writeFileSync(IA_REP, '```json\n{"points": 2.6, "lu": "x", "commentaire": "", "confiance": "haute"}\n```');
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z1' });
+      t(r.ok && r.proposition.points === 2.5 && r.proposition.confiance === 'haute', 'JSON entouré de ``` accepté ; note arrondie au quart de point (2,6 → 2,5)');
+      fs.writeFileSync(IA_REP, '{"points": 3, "detail": [{"critere": "x", "points": 1e999}, {"critere": "y", "points": -4}], "lu": ["tableau"], "commentaire": {"a": 1}, "confiance": "haute"}');
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z1' });
+      t(r.ok && r.proposition.detail[0].points === null && r.proposition.detail[1].points === 0 && r.proposition.lu === '' && r.proposition.commentaire === '',
+        'sortie piégée (nombre infini, points négatifs, tableaux au lieu de textes) : neutralisée, la copie s\'écrit');
+      const s2 = await ev({ action: 'commencer', jeton: JIA, nom: 'VIDE', pre: 'Copie' });
+      await ev({ action: 'remettre', jeton: JIA, cid: s2.cid, code: s2.code });
+      fs.rmSync(IA_DUMP, { force: true });
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s2.cid, k: 'z1' });
+      t(r.ok && r.proposition.vide && r.proposition.points === 0 && !fs.existsSync(IA_DUMP), 'partie sans réponse : 0 proposé sans appeler le modèle');
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z9' });
+      t(!r.ok && r.raison === 'zone', 'partie inconnue refusée');
+      r = await ev({ action: 'connexion', login: 'prof.autre', password: 'motdepasse' });
+      r = await ev({ action: 'corriger_ia', token: r.token, jeton: JIA, cid: s1.cid, k: 'z1' });
+      t(!r.ok && r.raison === 'introuvable', 'un autre enseignant ne fait pas corriger les copies d\'un collègue');
+      r = await ev({ action: 'suivi', token: P, jeton: JIA });
+      t(r.ok && r.copies.find(x => x.cid === s1.cid).ia === 2 && r.copies.find(x => x.cid === s1.cid).nbZones === 2, 'suivi : parties proposées par copie');
+      const fIdxP = path.join(EVDIR, 'ens_' + crypto.createHash('sha256').update('va_prof').digest('hex').slice(0, 24) + '.json');
+      const nAvant = Object.values(Object.values(lireJ(fIdxP).ia)[0]).reduce((a, b) => a + b, 0);
+      fs.writeFileSync(IA_REP, 'ECHEC');
+      await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z1' });
+      t(Object.values(Object.values(lireJ(fIdxP).ia)[0]).reduce((a, b) => a + b, 0) === nAvant, 'appel en échec : l\'appel réservé est rendu au compteur');
+      for (const ph of fs.readdirSync(path.join(WWW, 'uploads', 'protected', 'evaluer', JIA, s1.cid))) fs.unlinkSync(path.join(WWW, 'uploads', 'protected', 'evaluer', JIA, s1.cid, ph));
+      r = await ev({ action: 'corriger_ia', token: P, jeton: JIA, cid: s1.cid, k: 'z2' });
+      t(!r.ok && r.raison === 'photos_absentes', 'photos inscrites mais disparues du disque : signalé, pas un « 0, aucune réponse »');
+
+      // Quota de l'essai : 10 copies par mois, comptées par COPIE.
+      fs.writeFileSync(IA_REP, JSON.stringify({ points: 12, lu: 'réponse', commentaire: 'Correct.', confiance: 'moyenne' }));
+      r = await ev({ action: 'droits', token: PE });
+      t(r.ok && r.iaRestant === 10, 'essai : 10 copies préparées par Ambassa par mois');
+      const q1 = await ev({ action: 'commencer', jeton: JE, nom: 'QUOTA', pre: 'Un' });
+      await ev({ action: 'remettre', jeton: JE, cid: q1.cid, code: q1.code, reponses: { z1: 'ma réponse' } });
+      r = await ev({ action: 'corriger_ia', token: PE, jeton: JE, cid: q1.cid, k: 'z1' });
+      t(r.ok && r.iaRestant === 9 && r.proposition.points === 12, 'une copie préparée : il en reste 9');
+      r = await ev({ action: 'corriger_ia', token: PE, jeton: JE, cid: q1.cid, k: 'z1' });
+      t(r.ok && r.iaRestant === 9, 'second avis sur la même copie : non décompté');
+      const fEns = path.join(EVDIR, 'ens_' + crypto.createHash('sha256').update('va_essai').digest('hex').slice(0, 24) + '.json');
+      const idxE = lireJ(fEns), mois = Object.keys(idxE.ia)[0];
+      for (let i = 0; i < 9; i++) idxE.ia[mois]['autre:' + i] = 1;
+      fs.writeFileSync(fEns, JSON.stringify(idxE));
+      const q2 = await ev({ action: 'commencer', jeton: JE, nom: 'QUOTA', pre: 'Deux' });
+      await ev({ action: 'remettre', jeton: JE, cid: q2.cid, code: q2.code, reponses: { z1: 'autre réponse' } });
+      r = await ev({ action: 'corriger_ia', token: PE, jeton: JE, cid: q2.cid, k: 'z1' });
+      t(!r.ok && r.raison === 'quota_ia', 'quota du mois épuisé : nouvelle copie refusée (quota_ia, en 200)');
+      r = await ev({ action: 'corriger_ia', token: PE, jeton: JE, cid: q1.cid, k: 'z1' });
+      t(r.ok, '… une copie déjà préparée ce mois-ci reste libre');
+      r = await ev({ action: 'corriger_ia', token: PE, jeton: JE, cid: q1.cid, k: 'z1' });
+      const r4 = await ev({ action: 'corriger_ia', token: PE, jeton: JE, cid: q1.cid, k: 'z1' });
+      t(r.ok && !r4.ok && r4.raison === 'quota_copie', '… mais plafonnée : 2 avis par partie + 2 par copie et par mois (4 pour une partie), pas de dépense sans fin');
+      // Course : il reste UNE copie au quota, trois demandes partent en même temps.
+      const idx2 = lireJ(fEns), m2 = Object.keys(idx2.ia)[0];
+      delete idx2.ia[m2]['autre:0']; fs.writeFileSync(fEns, JSON.stringify(idx2));
+      const qs = [];
+      for (const n of ['A', 'B', 'C']) { const q = await ev({ action: 'commencer', jeton: JE, nom: 'COURSE', pre: n }); await ev({ action: 'remettre', jeton: JE, cid: q.cid, code: q.code, reponses: { z1: 'réponse ' + n } }); qs.push(q); }
+      const rs = await Promise.all(qs.map(q => ev({ action: 'corriger_ia', token: PE, jeton: JE, cid: q.cid, k: 'z1' })));
+      const rs2 = [];
+      for (const [i, q] of qs.entries()) if (!rs[i].ok) rs2.push(await ev({ action: 'corriger_ia', token: PE, jeton: JE, cid: q.cid, k: 'z1' }));
+      t(rs.filter(x => x.ok).length === 1 && rs.every(x => x.ok || ['occupe', 'quota_ia'].includes(x.raison)) && rs2.every(x => !x.ok && x.raison === 'quota_ia'),
+        'trois demandes simultanées pour la dernière copie du quota : une seule passe (réservation sous verrou)');
+      t(Object.keys(lireJ(fEns).ia[m2]).length === 10, 'compteur du mois : 10 copies, pas une de plus');
+      t((lireJ(fEns).evals || []).length === 2, 'le compteur d\'Ambassa n\'a pas touché aux évaluations publiées de l\'index');
+    }
+
     console.log('\n8. Forum de la classe');
     r = await ev({ action: 'connexion', login: 'eleve.compte', password: 'motdepasse' });
     const E = r.token; t(r.ok && !!E, 'l\'élève à compte se connecte');
@@ -274,6 +437,7 @@ const lireJ = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
     r = await ev({ action: 'suivi', token: P, jeton: J });
     t(r.ok && r.copies.length === 41 && r.copies.filter(x => x.etat !== 'en_cours').length === 31, 'suivi : 41 copies, 31 remises');
     t(r.ok && r.absents.length === 2 && r.absents.some(a => a.m === 'M999'), 'liste d\'appel : les 2 élèves sans copie sont signalés');
+    t(r.ok && (r.copies.find(x => x.nom === 'ELEVE1') || {}).refus === 1, 'suivi : la nouvelle tentative au nom d\'ELEVE1 est signalée sur sa copie');
 
     console.log('\n8 bis. Le lien n\'ouvre la classe qu\'aux élèves de la liste d\'appel');
     const JM = (await ev({ action: 'creer', token: P, epreuves: ['banc-annale'], duree: 60, classeId: CL.id })).jeton;
@@ -299,6 +463,11 @@ const lireJ = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
     r = await ev({ action: 'commencer', jeton: JM2, token: EL, matricule: 'M001' });
     cls = (await ev({ action: 'classe_liste', token: P })).classes.find(x => x.id === CL.id);
     t(r.ok && !cls.membres.includes('va_liste') && cls.demandesNoms.some(d => d.id === 'va_liste'), 'élève retiré par l\'enseignante : un autre lien ne le fait pas rentrer seul');
+    await ev({ action: 'classe_modifier', token: P, id: CL.id, liste: 'ABENA Marie ; M001\nABSENT Total ; M999\nSANS Matricule' });
+    const ESM = (await ev({ action: 'connexion', login: 'eleve.sm', password: 'motdepasse' })).token;
+    r = await ev({ action: 'commencer', jeton: JM2, token: ESM });
+    cls = (await ev({ action: 'classe_liste', token: P })).classes.find(x => x.id === CL.id);
+    t(r.ok && !cls.membres.includes('va_sm') && cls.demandesNoms.some(d => d.id === 'va_sm'), 'ligne de liste SANS matricule : l\'élève compose mais fait une demande (le nom d\'un compte se déclare)');
     const jetons = [];
     for (const i of [1, 2, 3, 4]) jetons.push((await ev({ action: 'connexion', login: 'eleve.c' + i, password: 'motdepasse' })).token);
     // L'enregistrement part d'abord ; les élèves rejoignent PENDANT, sur les autres serveurs.

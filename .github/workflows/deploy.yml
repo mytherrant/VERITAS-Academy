@@ -293,6 +293,10 @@ jobs:
       - name: 🎟️ Formules — chaque abonnement ouvre-t-il ce qu'il annonce, et pas plus ?
         run: php tests/droits_formules.php
 
+      # Formules enseignant par matière (08/12/2026) : le prix affiché (app.js) est-il celui que le serveur exige ?
+      - name: 🎟️ Formules — le catalogue affiché (app.js) est-il celui du serveur ?
+        run: node tests/banc_formules_parite.cjs
+
       # Packs par période (01/12/2026) : prix, promotions et soldes exigés par le
       # serveur, formules élève retirées de la vente, séquences ouvertes par pack.
       - name: 📅 Packs séquence / trimestre / examen — la bonne période, au bon prix ?
@@ -1725,7 +1729,7 @@ jobs:
             api/manuels.php \
             api/apprendre.php \
             api/apprendre_config.php \
-            api/_lecons_sequences.php             api/evaluer.php             api/_evaluer_lib.php             api/_evaluer_catalogue.php \
+            api/_lecons_sequences.php             api/evaluer.php             api/_evaluer_lib.php             api/_evaluer_ia.php             api/_evaluer_catalogue.php \
             api/_labos_premium.php \
             api/examens.php \
             api/direct.php \

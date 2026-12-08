@@ -101,10 +101,20 @@ if (!function_exists('ev_dir')) {
      * élèves qui commencent ensemble ne doivent rien déclencher. On borne donc
      * chaque évaluation et chaque copie, et on refuse en 200 {ok:false}.
      */
-    function ev_debit(string $cle, int $maxParMinute): bool {
+    /**
+     * Compteur de débit : vrai si la limite est dépassée. $fenetre en secondes
+     * (60 par défaut). $compter = false lit sans compter : vrai si le compteur
+     * a déjà atteint $max (pour refuser AVANT de répondre quoi que ce soit).
+     */
+    function ev_debit(string $cle, int $maxParMinute, bool $compter = true, int $fenetre = 60): bool {
         $dir = (defined('VRT_RATE_DIR') ? (string) VRT_RATE_DIR : __DIR__ . '/data/_rate') . '/';
         if (!is_dir($dir)) @mkdir($dir, 0750, true);
-        $f = $dir . 'ev_' . substr(hash('sha256', $cle), 0, 20) . '_' . intdiv(time(), 60) . '.txt';
+        $fenetre = max(1, $fenetre);
+        $f = $dir . 'ev_' . substr(hash('sha256', $cle . '|' . $fenetre), 0, 20) . '_' . intdiv(time(), $fenetre) . '.txt';
+        if (!$compter) {
+            if (!is_file($f)) return false;
+            return (int) @file_get_contents($f) >= $maxParMinute;
+        }
         $h = @fopen($f, 'c+');
         if (!$h) return true;   // compteur illisible : on refuse (sinon toutes les limites tombent)
         flock($h, LOCK_EX);
@@ -112,7 +122,7 @@ if (!function_exists('ev_dir')) {
         ftruncate($h, 0); rewind($h); fwrite($h, (string) $n);
         flock($h, LOCK_UN); fclose($h);
         if (random_int(1, 200) === 1) {   // ménage des compteurs des minutes passées
-            foreach ((array) glob($dir . 'ev_*_*.txt') as $v) { if (is_file($v) && filemtime($v) < time() - 300) @unlink($v); }
+            foreach ((array) glob($dir . 'ev_*_*.txt') as $v) { if (is_file($v) && filemtime($v) < time() - 7200) @unlink($v); }
         }
         return $n > $maxParMinute;
     }
@@ -130,17 +140,48 @@ if (!function_exists('ev_dir')) {
     /**
      * Droits d'un enseignant (décision de Jacques, 03/12/2026 : inclus dans les
      * formules Prof). evals = évaluations publiées par mois (-1 = sans limite),
-     * copies = réponses par évaluation. Un compte « enseignant » sans formule a
+     * copies = réponses par évaluation, ia = copies corrigées par Ambassa par mois
+     * (lot 2, -1 = sans limite). Un compte « enseignant » sans formule a
      * un essai de 2 évaluations, une fois.
      */
     function ev_droits_enseignant(array $acc, array $db): ?array {
-        if (function_exists('vrt_compte_equipe') && vrt_compte_equipe($acc)) return ['formule' => 'equipe', 'evals' => -1, 'copies' => 300, 'essai' => false];
+        if (function_exists('vrt_compte_equipe') && vrt_compte_equipe($acc)) return ['formule' => 'equipe', 'evals' => -1, 'copies' => 300, 'ia' => -1, 'essai' => false];
         $groupes = function_exists('vrt_droits_compte') ? (array) (vrt_droits_compte($acc, $db)['groupes'] ?? []) : [];
-        if (in_array('proftout', $groupes, true)) return ['formule' => 'proftout', 'evals' => -1, 'copies' => 250, 'essai' => false];
-        if (in_array('prof6', $groupes, true)) return ['formule' => 'prof6', 'evals' => 25, 'copies' => 200, 'essai' => false];
-        if (in_array('prof3', $groupes, true)) return ['formule' => 'prof3', 'evals' => 10, 'copies' => 120, 'essai' => false];
-        if (strtolower((string) ($acc['role'] ?? '')) === 'enseignant') return ['formule' => 'essai', 'evals' => 2, 'copies' => 120, 'essai' => true];
+        if (in_array('proftout', $groupes, true)) return ['formule' => 'proftout', 'evals' => -1, 'copies' => 250, 'ia' => 600, 'essai' => false];
+        if (in_array('prof6', $groupes, true)) return ['formule' => 'prof6', 'evals' => 25, 'copies' => 200, 'ia' => 300, 'essai' => false];
+        // Par matière (08/12/2026) : mêmes quotas que Prof 6 / Prof 3, épreuves limitées aux matières retenues (ev_matiere_ouverte).
+        if (in_array('profmat2', $groupes, true)) return ['formule' => 'profmat2', 'evals' => 25, 'copies' => 200, 'ia' => 300, 'essai' => false];
+        if (in_array('profmat1', $groupes, true)) return ['formule' => 'profmat1', 'evals' => 10, 'copies' => 120, 'ia' => 100, 'essai' => false];
+        if (in_array('prof3', $groupes, true)) return ['formule' => 'prof3', 'evals' => 10, 'copies' => 120, 'ia' => 100, 'essai' => false];
+        if (strtolower((string) ($acc['role'] ?? '')) === 'enseignant') return ['formule' => 'essai', 'evals' => 2, 'copies' => 120, 'ia' => 10, 'essai' => true];
         return null;
+    }
+
+    /**
+     * L'épreuve est-elle dans les matières de l'enseignant ? (08/12/2026)
+     * Seules les formules Prof 1 / 2 matières limitent : la matière se retient
+     * à la PUBLICATION ($retenir), pas au simple aperçu. Rend l'état de
+     * vrt_lecon_couverte : ok | a_choisir | complet.
+     */
+    function ev_matiere_ouverte(array $acc, array $db, array $fiche, bool $retenir = false, string $choix = ''): array {
+        $ok = ['etat' => 'ok', 'quoi' => '', 'options' => []];
+        if (!function_exists('vrt_lecon_couverte')) return $ok;
+        $m = vrt_matiere_famille((string) ($fiche['ms'] ?? ''));
+        return vrt_lecon_couverte($acc, ev_droits_matieres($acc, $db), '', $m, $retenir, $choix);
+    }
+    /**
+     * Ce que l'enseignant peut publier, matière par matière. Seules les formules
+     * ENSEIGNANT comptent : une formule élève (Starter…) prise à côté ouvre une
+     * classe d'Apprendre, pas toutes les évaluations. Équipe, Prof toutes
+     * matières et anciennes Prof 3 / 6 classes : aucune limite de matière.
+     * Rend ['classes' => -1|0, 'matieres' => n] pour vrt_lecon_couverte.
+     */
+    function ev_droits_matieres(array $acc, array $db): array {
+        if (function_exists('vrt_compte_equipe') && vrt_compte_equipe($acc)) return ['classes' => -1, 'matieres' => 0];
+        $d = vrt_droits_compte($acc, $db);
+        if (array_intersect((array) ($d['groupes'] ?? []), ['proftout', 'prof3', 'prof6'])) return ['classes' => -1, 'matieres' => 0];
+        $ma = (int) ($d['matieres'] ?? 0);
+        return $ma > 0 ? ['classes' => 0, 'matieres' => $ma] : ['classes' => -1, 'matieres' => 0];
     }
 
     /* ── Catalogue et sujets ───────────────────────────────────────────── */

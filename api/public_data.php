@@ -817,12 +817,16 @@ function vrt_pd_plans_en_vente(array $db): array {
         if (isset($p['enVente']) && $p['enVente'] === false) continue;
         if (isset($formules[$id]) && isset($p['actif']) && $p['actif'] === false) continue;
         if (isset($formules[$id])) $p = array_merge($formules[$id], function_exists('vrt_formule_ligne_base') ? vrt_formule_ligne_base($p) : $p);
+        // Formule retirée de la vente par le code (Prof 3 / 6 classes, 08/12/2026), sauf remise en vente explicite
+        // (`venteApresRetrait`) : « Prix & calculs » écrit enVente=true sur chaque ligne, ce n'est pas un choix.
+        if (isset($formules[$id]) && ($formules[$id]['enVente'] ?? true) === false && empty($p['venteApresRetrait'])) continue;
         // Formules élève au mois/à l'année : retirées par les packs (01/12/2026), sauf remise en vente explicite.
         if (function_exists('vrt_formule_eleve_retiree') && vrt_formule_eleve_retiree($id) && empty($p['venteApresPacks'])) continue;
         $out[] = vrt_pd_promo($p, $db); $vus[$id] = true;
     }
     foreach ($formules as $id => $f) {
         if (isset($vus[$id])) continue;
+        if (($f['enVente'] ?? true) === false) continue;
         if (function_exists('vrt_formule_eleve_retiree') && vrt_formule_eleve_retiree($id)) continue;
         $out[] = vrt_pd_promo($f, $db);
     }

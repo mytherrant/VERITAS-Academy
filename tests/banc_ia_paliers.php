@@ -49,6 +49,8 @@ $comptes = [
     'elite'    => ['abo_elite_a'],
     'famille'  => ['abo_famille_m'],
     'prof6'    => ['abo_prof6_m'],
+    'profmat1' => ['abo_profmat1_a'],
+    'profmat2' => ['abo_profmat2_m'],
     'plan7'    => ['plan7'],
     'presta'   => ['plan8'],
     'expire'   => ['abo_elite_m'],
@@ -110,7 +112,9 @@ palier('gratuit', 'free',     5,   'compte sans formule (découverte)');
 palier('starter', 'starter',  5,   'Starter');
 palier('elite',   'elite',    100, 'Élite');
 palier('famille', 'famille',  100, 'Famille');
-palier('prof6',   'prof6',    80,  'Prof 6 classes');
+palier('prof6',   'prof6',    80,  'Prof 6 classes (ancien abonné)');
+palier('profmat1','profmat1', 40,  'Prof 1 matière');
+palier('profmat2','profmat2', 80,  'Prof 2 matières');
 
 echo "\n\033[1m② Les cas qui tombaient à côté avant le 13/11/2026\033[0m\n";
 palier('admin',   'pro',  33, 'Pro accordé par l’administration (acc.plans seul), surcharge en base appliquée');

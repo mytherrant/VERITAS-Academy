@@ -1,0 +1,188 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   PANNEAUX D'ABONNEMENT — UN SEUL DESSIN POUR TOUTE L'APPLICATION (08/12/2026)
+   « Harmonise et embellis les panneaux d'abonnement, partout dans l'app »,
+   puis, le même jour : « en-tête trop surchargé et couleurs trop vives : plus
+   sobre, dans le style d'Apprendre » et « améliore les puces » (Jacques).
+
+   Puis : « encore trop pâle, enlève le trait foncé en haut, redondance de
+   trimestre » et « fais plutôt ceci » (modèle : cartes en feuille, prix dans
+   un onglet de couleur qui déborde, lignes alternées, coche / croix, action en
+   texte coloré).
+
+   Une carte = carte blanche en feuille, le nom en gras dans sa teinte, le prix
+   dans un onglet plein qui déborde à gauche (pli sombre dessous), les avantages
+   précédés d'une pastille de la teinte (coche blanche ; croix rouge pour ce qui manque), l'action en texte coloré.
+
+   Utilisé par : app.js (_panneauAbo : packs, formules élèves et enseignants,
+   autres offres, e-learning, accueil) et apprendre/commun.js (offre()).
+   Classes NEUVES (vpa-*) : elles n'héritent d'aucune couche de theme-lws.css
+   (et theme-lws.js ne les « corrige » pas). Le préfixe :is(#VISITOR×5, html)
+   donne à chaque règle le poids de cinq identifiants, sur toute page.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Colonnes selon la place réelle (une leçon, une page pleine) : 3 par rangée au plus
+   pour .vpa-g3 (six séquences = deux rangées pleines), 4 pour .vpa-g4. */
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-grille{
+  display:grid !important; grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr)) !important;
+  gap:26px 24px !important; align-items:stretch !important; margin:16px 0 8px !important; padding:14px 4px 6px 14px !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-grille.vpa-g3{ grid-template-columns:repeat(auto-fit, minmax(min(100%, 290px), 1fr)) !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-grille.vpa-g4{ grid-template-columns:repeat(auto-fit, minmax(min(100%, 235px), 1fr)) !important; }
+
+/* ── Teintes franches (08/12/2026, « encore trop pâle, augmente l'intensité ») ── */
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa{ --ac:#1D4FA3; --fonce:#123574; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-bleu     { --ac:#1D4FA3; --fonce:#123574; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-nuit     { --ac:#142554; --fonce:#0A1533; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-turquoise{ --ac:#0A8F7A; --fonce:#06604F; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-ocean    { --ac:#0E6BA8; --fonce:#084A76; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-corail   { --ac:#E0245E; --fonce:#9E1340; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-violet   { --ac:#6A3FB5; --fonce:#47297D; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-vert     { --ac:#12934A; --fonce:#0A6331; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-or       { --ac:#D98C00; --fonce:#975F00; }
+
+/* ── La carte : blanche, en feuille (deux coins très arrondis), ombre douce ── */
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa{
+  position:relative !important; display:flex !important; flex-direction:column !important; min-width:0 !important;
+  background:#fff !important; border:0 !important; border-radius:22px 86px 22px 86px !important; padding:0 !important; margin:0 !important;
+  box-shadow:0 10px 30px rgba(20,37,84,.10), 0 1px 3px rgba(20,37,84,.06) !important; overflow:visible !important; text-align:left !important;
+  font-family:Poppins, Roboto, system-ui, sans-serif !important; transition:transform .2s ease, box-shadow .2s ease !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa:hover{ transform:translateY(-4px) !important; box-shadow:0 16px 38px rgba(20,37,84,.14), 0 1px 3px rgba(20,37,84,.06) !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-pop{ box-shadow:0 0 0 2px var(--ac), 0 12px 32px rgba(20,37,84,.13) !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-ruban{
+  position:absolute !important; z-index:3 !important; top:-11px !important; right:46px !important;
+  padding:3px 12px !important; border-radius:999px !important; background:var(--ac) !important; color:#fff !important;
+  font:600 11.5px/1.35 Poppins, sans-serif !important; letter-spacing:.02em !important; white-space:nowrap !important;
+  box-shadow:0 3px 8px rgba(0,0,0,.15) !important;
+}
+
+/* En-tête : le nom, en gras et dans la teinte ; une ligne grise dessous. Plus de fond ni de filet. */
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-tete{ position:relative !important; padding:28px 24px 14px !important; margin:0 !important; background:none !important; border:0 !important; border-radius:0 !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-haut{ margin:0 0 3px !important; padding:0 !important; line-height:1.4 !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-haut span{ font:600 11.5px/1.4 Poppins, sans-serif !important; letter-spacing:.06em !important; text-transform:uppercase !important; color:#7A8194 !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-haut span + span::before{ content:" · " !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-nom{
+  margin:0 !important; padding:0 !important; background:none !important; border:0 !important; color:var(--ac) !important;
+  font:800 clamp(20px, 1.8vw, 23px)/1.2 Montserrat, Poppins, sans-serif !important; letter-spacing:-.01em !important; text-transform:none !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-metr{ margin:4px 0 0 !important; color:#6B7286 !important; font:400 13px/1.4 Poppins, sans-serif !important; }
+
+/* Le prix : un onglet plein de la teinte qui déborde à gauche de la carte, pli sombre dessous */
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-prix{
+  position:relative !important; z-index:2 !important; align-self:flex-start !important; display:flex !important; flex-direction:column !important; align-items:flex-start !important;
+  width:auto !important; max-width:calc(100% - 10px) !important; height:auto !important; margin:0 0 0 -12px !important; padding:10px 34px 10px 24px !important;
+  background:var(--ac) !important; border:0 !important; border-radius:6px 40px 6px 40px !important;
+  color:#fff !important; box-shadow:0 6px 14px rgba(0,0,0,.14) !important; cursor:pointer !important; font:inherit !important; text-decoration:none !important; text-align:left !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-prix::before{
+  content:"" !important; position:absolute !important; left:0 !important; bottom:-10px !important; width:0 !important; height:0 !important;
+  border-top:10px solid var(--fonce) !important; border-left:12px solid transparent !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-prix:focus-visible{ outline:3px solid var(--fonce) !important; outline-offset:3px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-px-l{ display:none !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-px-v{
+  display:flex !important; align-items:baseline !important; gap:2px !important; margin:0 !important; white-space:nowrap !important; color:#fff !important;
+  font:800 clamp(30px, 2.7vw, 36px)/1 Montserrat, Poppins, sans-serif !important; font-variant-numeric:tabular-nums !important; letter-spacing:-.02em !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-px-v :is(b, span){ font:inherit !important; color:inherit !important; letter-spacing:inherit !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) :is(.vpa-tete, .vpa-haut, .vpa-nom, .vpa-metr){ text-align:left !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-px-v small{ font:800 .62em/1 Montserrat, Poppins, sans-serif !important; color:#fff !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-px-v.vpa-devis{ font-size:25px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-px-u{ margin-top:4px !important; font:500 11.5px/1.3 Poppins, sans-serif !important; color:rgba(255,255,255,.88) !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-px-u:empty{ display:none !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-px-u s{ color:rgba(255,255,255,.7) !important; margin-right:5px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-bande{ display:none !important; }
+
+/* Le corps */
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-corps{ display:flex !important; flex-direction:column !important; flex:1 1 auto !important; padding:22px 20px 22px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-desc{ margin:0 0 12px !important; font:400 13.5px/1.5 Poppins, sans-serif !important; color:#5B6275 !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-desc b{ display:block !important; margin-bottom:2px !important; font:600 14px/1.4 Poppins, sans-serif !important; color:#2B3550 !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-promo{ margin:0 0 10px !important; font:600 12.5px/1.4 Poppins, sans-serif !important; color:#12934A !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-alt{
+  display:inline-flex !important; align-self:flex-start !important; align-items:center !important; gap:5px !important; margin:0 0 12px !important; padding:5px 12px !important;
+  border:1px solid #E3E6EE !important; border-radius:999px !important; background:#fff !important; color:#5B6275 !important;
+  font:500 12.5px/1.3 Poppins, sans-serif !important; cursor:pointer !important; text-decoration:none !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-alt:hover{ border-color:var(--ac) !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-alt b{ color:var(--ac) !important; font-weight:700 !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-alt em{ font-style:normal !important; color:#12934A !important; font-weight:600 !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-specs{ display:grid !important; grid-template-columns:repeat(2, 1fr) !important; gap:0 !important; margin:0 0 12px !important; border-radius:10px !important; overflow:hidden !important; background:#F4F5F8 !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-specs > div{ padding:7px 10px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-specs dt{ margin:0 !important; font:600 10px/1.3 Poppins, sans-serif !important; letter-spacing:.06em !important; text-transform:uppercase !important; color:#7A8194 !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-specs dd{ margin:2px 0 0 !important; font:700 13.5px/1.3 Poppins, sans-serif !important; color:#142554 !important; }
+
+/* Les puces (08/12/2026, « améliore les puces, enlève l'arrière-fond ») : plus de lignes
+   grisées ; une pastille ronde pleine de la teinte avec une coche blanche, un trait fin
+   entre les lignes. Ce qui n'est pas inclus : pastille rose pâle, croix rouge. */
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av{ list-style:none !important; margin:0 0 18px !important; padding:0 !important; text-align:left !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li{
+  display:grid !important; grid-template-columns:20px minmax(0, 1fr) !important; align-items:start !important; column-gap:11px !important;
+  margin:0 !important; padding:9px 2px !important; background:none !important; border:0 !important; border-top:1px solid #EEF0F4 !important; border-radius:0 !important;
+  font:400 13.5px/1.5 Poppins, sans-serif !important; color:#2E3445 !important; text-align:left !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li:first-child{ border-top:0 !important; padding-top:2px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li > i{
+  width:20px !important; height:20px !important; margin-top:0 !important; display:block !important; position:relative !important;
+  border-radius:50% !important; background:var(--ac) !important; box-shadow:0 2px 5px color-mix(in srgb, var(--ac) 30%, transparent) !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li > i::after{
+  content:"" !important; position:absolute !important; left:7px !important; top:4px !important; width:4.5px !important; height:9px !important;
+  border:solid #fff !important; border-width:0 2.4px 2.4px 0 !important; border-radius:0 0 1px 0 !important; transform:rotate(45deg) !important; background:none !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li.vpa-non{ color:#8B93A6 !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li.vpa-non > i{ background:#FDECEC !important; box-shadow:none !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li.vpa-non > i::before,
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li.vpa-non > i::after{
+  content:"" !important; position:absolute !important; left:5px !important; top:9px !important; width:10px !important; height:2.2px !important;
+  border:0 !important; border-radius:2px !important; background:#E5383B !important; transform:rotate(45deg) !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li.vpa-non > i::before{ transform:rotate(-45deg) !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li.vpa-plus{ font-weight:600 !important; color:var(--ac) !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av li b{ font-weight:600 !important; color:#142554 !important; }
+
+/* Le pied : l'action, en gros caractères de la teinte, centrée */
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-pied{ margin-top:auto !important; display:flex !important; flex-direction:column !important; align-items:center !important; gap:6px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-cta{
+  display:inline-flex !important; align-items:center !important; justify-content:center !important; min-height:44px !important; max-width:100% !important;
+  margin:0 !important; padding:6px 12px !important; border:0 !important; border-radius:10px !important; cursor:pointer !important;
+  background:none !important; background-image:none !important; color:var(--ac) !important; box-shadow:none !important;
+  font:800 19px/1.2 Montserrat, Poppins, sans-serif !important; text-decoration:none !important; text-align:center !important; transition:background-color .15s ease !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-cta:hover{ background:#F1F2F5 !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-cta:focus-visible{ outline:3px solid var(--ac) !important; outline-offset:2px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-lien{
+  display:inline-flex !important; align-items:center !important; gap:5px !important; padding:2px 0 !important; border:0 !important; background:none !important; cursor:pointer !important;
+  font:600 12.5px/1.4 Poppins, sans-serif !important; color:#5B6275 !important; text-decoration:none !important;
+}
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-lien:hover{ color:var(--ac) !important; text-decoration:underline !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-lien svg{ width:13px !important; height:13px !important; stroke:currentColor !important; fill:none !important; }
+
+/* Ce que les feuilles d'Apprendre et de l'application posent sur les titres et les listes */
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) :is(.vpa-nom, .vpa-desc, .vpa-av li)::before,
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-nom::after{ content:none !important; display:none !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) :is(.vpa-desc, .vpa-av li, .vpa-metr){ hyphens:manual !important; -webkit-hyphens:manual !important; word-spacing:normal !important; }
+
+/* Variante courte (offres secondaires) */
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-mini .vpa-tete{ padding:24px 20px 12px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-mini .vpa-nom{ font-size:18px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-mini .vpa-px-v{ font-size:28px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-mini .vpa-corps{ padding-top:18px !important; }
+
+@media (max-width:620px){
+  :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-grille{ grid-template-columns:1fr !important; gap:18px !important; }
+}
+
+/* Panneau seul (le gratuit, en tête des Tarifs) : centré, liste sur deux colonnes */
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-grille.vpa-solo{ grid-template-columns:minmax(0, 760px) !important; justify-content:center !important; margin:22px auto 18px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-libre .vpa-prix{ cursor:default !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av.vpa-col2{ display:grid !important; grid-template-columns:repeat(2, minmax(0, 1fr)) !important; column-gap:28px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av.vpa-col2 li:nth-child(2){ border-top:0 !important; padding-top:2px !important; }
+:is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-note{ margin:4px 0 0 !important; font-style:italic !important; }
+@media (max-width:620px){
+  :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av.vpa-col2{ grid-template-columns:1fr !important; }
+  :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa-av.vpa-col2 li:nth-child(2){ border-top:1px solid #EEF0F4 !important; padding-top:9px !important; }
+}
+@media (prefers-reduced-motion:reduce){
+  :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa{ transition:none !important; }
+  :is(#VISITOR#VISITOR#VISITOR#VISITOR#VISITOR, html) .vpa:hover{ transform:none !important; }
+}

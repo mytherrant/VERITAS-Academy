@@ -9,6 +9,7 @@
 <link rel="icon" href="../VERITAS_favicon_512.png">
 <link rel="preload" href="/assets/polices/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="apprendre.css?v=s20261202c">
+<link rel="stylesheet" href="/assets/panneaux-abo.css?v=20261208h">
 <link rel="stylesheet" href="jeu.css?v=20261112v">
 <link rel="stylesheet" href="modele.css?v=20261120a">
 <style>
@@ -59,6 +60,7 @@ a.lg:hover{background:var(--kp)}
 .atelier-l{flex:none;display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:5px 10px;border:1px solid #DCE5F5;border-radius:999px;font-size:12px;font-weight:600;color:#1E499B;text-decoration:none;white-space:nowrap;background:#fff}
 .atelier-l:hover{border-color:#1E499B}
 .chap.cible{box-shadow:0 0 0 3px #FFC93C}
+.prog-t{display:flex;align-items:baseline;margin:30px 0 12px}.prog-t h2{font:700 22px var(--serif);color:var(--titre);margin:0}
 </style>
 <link rel="stylesheet" href="relief3d.css?v=s20261202a">
 </head>
@@ -78,11 +80,11 @@ a.lg:hover{background:var(--kp)}
 <script src="lecons.js?v=20261203b"></script>
 <script src="ressources.js?v=20261202pk2"></script>
 <script src="atelier.js?v=20261110a"></script>
-<script src="charge.js?v=45ef199d"></script>
-<script src="commun.js?v=z20261202m"></script>
+<script src="charge.js?v=d241dd6b"></script>
+<script src="commun.js?v=z20261208m"></script>
 <script src="jeu.js?v=20261201e"></script>
-<script src="tuteur.js?v=s20261203t"></script>
-<script src="calendrier.js?v=s20261203m"></script>
+<script src="tuteur.js?v=s20261208pm"></script>
+<script src="calendrier.js?v=s20261208a"></script>
 <script>
 (function(){
   "use strict";
@@ -138,6 +140,11 @@ a.lg:hover{background:var(--kp)}
       '<span style="--k:#0E7C86"><b>'+chaps.length+'</b> chapitre'+(chaps.length>1?'s':'')+'</span>'+
       (nred?'<span style="--k:#C24E00"><b>'+nred+'</b> leçon'+(nred>1?'s':'')+' rédigée'+(nred>1?'s':'')+'</span>':'')+
       '<span style="--k:#5B4FA8">MINESEC 2026-2027</span></div></div></header>'+
+    /* 08/12/2026 — « vérifie aussi dans les matières (où j'en suis…) » (Jacques) : l'ordre suit la page
+       d'accueil. D'abord où l'élève en est, puis le gratuit et les scènes, puis le programme, ses filtres
+       collés à la liste (avant, « Où j'en suis » et les scènes s'intercalaient entre les deux), et une
+       seule offre d'abonnement, en bas (« Où j'en suis » en répétait une). */
+    '<section class="ouj" id="ouJ" aria-label="Où j\'en suis" hidden></section>'+
     /* 11/11/2026 — « mettre les ressources gratuites au début ou en évidence :
        il goûte, l'envie est suscitée et l'abonnement peut suivre » (Jacques).
        Le gratuit de la matière d'abord ; l'offre payante vient après. */
@@ -147,17 +154,17 @@ a.lg:hover{background:var(--kp)}
         '<p>'+(nlib?'<b>'+nlib+' leçon'+(nlib>1?'s':'')+' entière'+(nlib>1?'s':'')+'</b> en libre accès. ':'')+(nver?'Le début des <b>'+nver+' autres</b> est offert. ':'')+(gr.length?'<b>'+gr.length+' ressource'+(gr.length>1?'s':'')+' gratuite'+(gr.length>1?'s':'')+'</b> en '+esc(M.nom)+' : corrigés, méthodes, entraînements.':'')+'</p></div>'+
         (sel.length?'<div class="res-g">'+sel.map(A.carteRes).join("")+'</div>':'')+
         (gr.length>sel.length?'<a class="gout-l" href="ressources.html?c='+encodeURIComponent(c)+'&m='+M.id+'">Voir les '+gr.length+' ressources gratuites ›</a>':'')+'</section>';})()+
+    (sc.length?'<div class="scenes-m">'+sc.map(function(s){return '<a class="scene" href="/scenes/'+s+'.html"><span class="pl">'+A.pic("masques",30)+'</span><span><small>Scène vivante</small><strong>'+esc((window.VRT_SCENES_TITRES||{})[s]||s)+'</strong></span><span class="jouer">'+A.pic("lecture",30)+'</span></a>'}).join("")+'</div>':'')+
+    '<div class="sec-t prog-t"><h2>Le programme de '+esc(M.nom)+'</h2></div>'+
     '<nav class="filtres" aria-label="Filtrer le programme">'+
       '<button type="button" aria-pressed="true" data-f="">Tout le programme<span class="cpt">'+tot+'</span></button>'+
       (nred?'<button type="button" aria-pressed="false" data-f="red" style="--k:#9A6F00;--kp:#FFF3CC">Leçons rédigées<span class="cpt">'+nred+'</span></button>':'')+
       trims.map(function(t){return '<button type="button" aria-pressed="false" data-f="'+esc(t)+'" style="'+teinte(TRIM[t]||PAL[3])+'">'+esc(t)+'</button>'}).join("")+
     '</nav>'+
-    (sc.length?'<div class="scenes-m">'+sc.map(function(s){return '<a class="scene" href="/scenes/'+s+'.html"><span class="pl">'+A.pic("masques",30)+'</span><span><small>Scène vivante</small><strong>'+esc((window.VRT_SCENES_TITRES||{})[s]||s)+'</strong></span><span class="jouer">'+A.pic("lecture",30)+'</span></a>'}).join("")+'</div>':'')+
     /* 13/11/2026 : les leçons d'abord, l'offre payante après (elle coupait la page en deux). */
-    '<section class="ouj" id="ouJ" aria-label="Où j\'en suis" hidden></section>'+
     '<div id="liste"></div>'+
     /* l'encart des professeurs passe sous les leçons (14/11/2026) */
-    (AT?'<section class="prof-fr" aria-label="Professeurs de français">'+A.pic("plume",30)+'<div><b>Vous enseignez le français en '+esc(c)+' ?</b><span>Chaque chapitre ouvre l’évaluation de sa séquence dans l’Atelier de français : texte du corpus, questions, barème et corrigé conformes au MINESEC, relecture par vos collègues.</span></div><a href="'+lienAtelier(0,'progressions')+'">Ouvrir l’Atelier</a></section>':'')+(tot&&nred<tot?A.offre(c,M.id,'matiere'):'')+'</div>';
+    (AT?'<section class="prof-fr" aria-label="Professeurs de français">'+A.pic("plume",30)+'<div><b>Vous enseignez le français en '+esc(c)+' ?</b><span>Chaque chapitre ouvre l’évaluation de sa séquence dans l’Atelier de français : texte du corpus, questions, barème et corrigé conformes au MINESEC, relecture par vos collègues.</span></div><a href="'+lienAtelier(0,'progressions')+'">Ouvrir l’Atelier</a></section>':'')+(tot&&(nred<tot||nver)?A.offre(c,M.id,'matiere'):'')+'</div>';
   /* 26/11/2026 — « Où j'en suis » : leçons rédigées des semaines passées de la
      progression, lues ou non, et ce que prévoit la semaine (calendrier.js). */
   function libSem(){var Y=VRT.annee,e=Y&&Y.semaineDe?Y.semaineDe().etat:"cours";return e==="cours"?"Cette semaine":e==="vac"?"À la reprise":e==="avant"?"À la rentrée":"Semaine prochaine"}
@@ -166,15 +173,13 @@ a.lg:hover{background:var(--kp)}
     if(!b.dues.length&&!cet.length){z.hidden=true;return}
     var r=b.retard.length,etat=r?'<b>'+r+' leçon'+(r>1?'s':'')+' à rattraper</b> sur la progression de '+esc(M.nom)+'. Un quart d\'heure par jour suffit pour revenir à jour.'
       :b.commence?'<b>Tu es à jour</b> sur les dernières semaines de la progression. Continue sur ta lancée.'
-      :b.dues.length?'<b>Commence par les leçons ci-dessous</b> : chaque leçon lue te remet au rythme de ta classe.'
+      :b.dues.length?'<b>Commence par les leçons de '+libSem().toLowerCase()+'</b> : chaque leçon lue te remet au rythme de ta classe.'
       :'<b>Prends de l\'avance</b> : la progression de '+esc(M.nom)+' commence ici.';
     var lien=function(L){return L.id?'lecon.html?id='+L.id:'#l'+L.n};
-    var ver=cet.filter(function(L){return L.id&&LEs[L.id]&&LEs[L.id].verrou}).length;
     var vt=function(ico,k,sur,t,tag,cl){return '<div class="vt'+(cl||'')+'" style="--k:'+k+';--cp:'+M.t[1]+'"><span class="vt-n">'+(ico.charAt(0)==="<"?ico:A.si(ico,24))+'</span><div class="vt-x">'+(sur?'<small>'+sur+'</small>':'')+'<'+tag+'>'+t+'</'+tag+'></div></div>'};
     z.innerHTML='<div class="ouj-t">'+vt(A.icoM(M,30),M.t[0],"Mon avancement en "+esc(M.nom),"Où j\'en suis","h2"," vt-m")+'<p>'+etat+'</p></div>'+
       (r?'<div class="ouj-l">'+vt("i-refresh","#A84200","","À rattraper","h3"," vt-s")+b.retard.slice(0,3).map(function(L){return '<a href="lecon.html?id='+L.id+'">'+esc(L.t)+'<span>Rattraper ›</span></a>'}).join("")+(r>3?'<span class="ouj-plus">et '+(r-3)+' autre'+(r-3>1?'s':'')+'</span>':'')+'</div>':'')+
       (cet.length?'<div class="ouj-s">'+vt("i-calendar",M.t[0],"Au programme",libSem(),"h3")+cet.map(function(L){return '<a href="'+lien(L)+'">'+esc(L.t)+'</a>'}).join("")+'</div>':'')+
-      (ver?'<div class="ouj-ab"><span class="vt-n vt-mini" style="--k:#5B4FA8">'+A.si("i-key",18)+'</span><p>'+ver+' leçon'+(ver>1?'s':'')+' de '+(libSem()==="Cette semaine"?'cette semaine':'la semaine à venir')+' ne montre'+(ver>1?'nt':'')+' que '+(ver>1?'leur':'son')+' début. Avec l\'abonnement, tu les lis en entier et tu restes à jour toute l\'année.</p><a href="/app.html#tarifs">Je m\'abonne</a></div>':'')+
       '<p class="ouj-n">Estimé d\'après la progression officielle et le calendrier 2026-2027.</p>';
     z.hidden=false}
   rendu("");marquer();ouJ();

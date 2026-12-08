@@ -28,9 +28,13 @@ for (const f of FICHIERS) { const s = path.join(RACINE, 'api', f); if (fs.exists
 fs.writeFileSync(path.join(BAC, 'api/payment_config.php'), "<?php define('API_SECRET', 'banc-apprendre-" + process.pid + "-0123456789');\n");
 fs.writeFileSync(path.join(BAC, 'data/veritas_db.json'), JSON.stringify({
   studentAccounts: [],
-  visitorAccounts: [compte('a1', 'gratuit', []), compte('a2', 'abonne', ['plan1']), compte('a3', 'expire', ['plan1'])],
+  visitorAccounts: [compte('a1', 'gratuit', []), compte('a2', 'abonne', ['plan1']), compte('a3', 'expire', ['plan1']),
+    // Formules enseignant par matière (08/12/2026) et ancien abonné par classes.
+    compte('a4', 'prof_allemand', ['abo_profmat1_a']), compte('a5', 'prof_ancien', ['abo_prof3_a'])],
   elearning: { plans: [], abonnements: [{ plan: 'plan1', accountId: 'a3', statut: 'Expiré' }] },
 }));
+for (const f of ['4e-allemand-test', 'tle-a-seq1-allemand', '1re-c-physique-test', '2nde-c-chimie-test'])
+  fs.writeFileSync(path.join(BAC, 'uploads/protected/apprendre/' + f + '.json'), JSON.stringify({ parties: [{ t: 'Suite', html: '<p>SECRET ' + f + '</p>' }], quiz: [] }));
 fs.writeFileSync(path.join(BAC, 'uploads/protected/apprendre/3e-maths-test.json'), JSON.stringify({ parties: [{ t: 'Suite', html: '<p>SECRET</p>' }], revision: ['r'], exo: 'e', quiz: [{ q: 'q', r: ['a', 'b'], b: 1, e: 'x' }] }));
 
 const poste = async (c) => { const r = await fetch(BASE + '/api/apprendre.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(c) }); let j = {}; try { j = await r.json(); } catch (e) { } return { h: r.status, j }; };
@@ -66,6 +70,31 @@ const poste = async (c) => { const r = await fetch(BASE + '/api/apprendre.php', 
       r = await poste({ id: m, token: tok });
       dire(r.h === 400 && !r.j.suite, 'identifiant fabriqué refusé : ' + m, JSON.stringify(r));
     }
+
+    // ── Prof 1 matière : le professeur d'allemand n'ouvre que l'allemand, dans toutes les classes.
+    r = await poste({ id: '4e-allemand-test', login: 'prof_allemand', password: 'secret123' });
+    dire(r.j.raison === 'matiere_a_choisir' && r.j.matiere === 'allemand' && r.j.maxMatieres === 1 && !r.j.suite,
+      'Prof 1 matière : la 1ʳᵉ leçon d’allemand demande de confirmer la matière, rien ne sort avant', JSON.stringify(r));
+    const tp = r.j.token;
+    r = await poste({ id: '4e-allemand-test', token: tp, retenir: true });
+    dire(r.j.ok && /SECRET 4e-allemand/.test(r.j.suite.parties[0].html), 'allemand confirmé : la suite de 4ᵉ arrive', JSON.stringify(r));
+    r = await poste({ id: 'tle-a-seq1-allemand', token: tp });
+    dire(r.j.ok && r.j.suite, '… et l’allemand de Tˡᵉ A s’ouvre sans rien demander (toutes les classes)', JSON.stringify(r));
+    r = await poste({ id: '3e-maths-test', token: tp, retenir: true });
+    dire(r.h === 200 && r.j.raison === 'matiere_hors_formule' && !r.j.suite && (r.j.matieres || []).join() === 'allemand',
+      'les maths restent fermées au prof d’allemand, même avec « retenir », refus en 200', JSON.stringify(r));
+    r = await poste({ id: '1re-c-physique-test', token: tp, retenir: true, matiere: 'allemand' });
+    dire(r.j.raison === 'matiere_hors_formule' && !r.j.suite, 'un paramètre « matiere » forgé n’ouvre pas la physique', JSON.stringify(r));
+    r = await poste({ action: 'droits', id: '4e-allemand-test', token: tp });
+    dire(r.j.ok && r.j.droits.matieres === 1 && r.j.droits.classes === 0 && (r.j.matieres || []).join() === 'allemand' && (r.j.classes || []).length === 0,
+      'droits : 1 matière retenue (allemand), aucune classe', JSON.stringify(r));
+    r = await poste({ action: 'liberer', matiere: 'allemand', id: '4e-allemand-test', token: tp });
+    dire(r.j.ok === false && (r.j.matieres || []).join() === 'allemand', 'une matière retenue aujourd’hui ne se libère pas avant 30 jours', JSON.stringify(r));
+    // ── Ancien abonné Prof 3 classes : ses droits PAR CLASSE restent jusqu'à échéance.
+    r = await poste({ id: '1re-c-physique-test', login: 'prof_ancien', password: 'secret123' });
+    dire(r.j.raison === 'classe_a_choisir' && r.j.max === 3, 'ancien Prof 3 classes : toujours 3 classes au choix', JSON.stringify(r));
+    r = await poste({ id: '1re-c-physique-test', token: r.j.token, retenir: true });
+    dire(r.j.ok && r.j.suite, '… et la classe retenue ouvre sa leçon', JSON.stringify(r));
   } finally { srv.kill(); }
 
   global.window = {}; const L = {};

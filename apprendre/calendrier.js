@@ -457,13 +457,14 @@
   var ICO_ETAT = { cours: ["i-calendar", "#1E499B"], eval: ["i-clipboard-check", "#B03A6E"], vac: ["i-sparkle", "#0E7C86"], avant: ["i-school", "#1E499B"], apres: ["i-graduation", "#5B4FA8"] };
 
   /* ---------- 5. « MA SEMAINE » (accueil d'Apprendre) ---------- */
-  function maSemaine(el, c) {
-    if (!el || !A || !NB_COURS) return;
+  function maSemaine(el, c, opts) {
+    var integre = opts && opts.integre;
+    if (!A || !NB_COURS || (!el && !integre)) return null;
     var now = new Date(), s = semaineDe(now), lus = A.lire("lus", {}), qz = A.lire("quiz", {}), LE = W.VRT_LECONS || {};
     var ex = examen(c), k = kCourant(now);
     /* Les matières de la classe qui ont une progression. */
     var mats = mesMatieres(c);
-    if (!mats.length) { el.hidden = true; return; }
+    if (!mats.length) { if (integre) return null; el.hidden = true; return; }
     var titre, sous;
     if (s.etat === "cours") { titre = "Cette semaine"; sous = "Du " + courtD(s.w.de) + " au " + courtD(s.w.a) + " · séquence " + s.w.seq + " · semaine " + s.w.rang + " sur " + s.w.sur; }
     else if (s.etat === "eval") { titre = "Semaine d'évaluation"; sous = "Du " + courtD(s.w.de) + " au " + courtD(s.w.a) + " · fin de la séquence " + s.w.seq + " : on révise"; }
@@ -516,6 +517,15 @@
       : '<div class="ms-ab doux">' + entete("i-award", "#5B4FA8", "Abonnement", "Va plus loin", "", "h3") + '<p>Envie d\'aller plus loin que la leçon ? Découvre ce que l\'abonnement ajoute pour ta classe.</p><a class="ms-go" href="/app.html#tarifs">Voir l\'abonnement</a></div>';
 
     var ie = ICO_ETAT[s.etat] || ICO_ETAT.cours;
+    /* 08/12/2026 — mode intégré : « Ma semaine » n'affiche plus qu'UNE
+       en-tête pour ses deux vues (par matière, heure par heure) ; semaine()
+       assemble les morceaux. */
+    if (integre) return {
+      tete: entete(ie[0], ie[1], "Ma semaine", titre, sous), puces: puces, motive: motive,
+      liste: lignes.length ? '<div class="ms-g">' + lignes.join("") + '</div>' : '<p class="ms-vide">Rien de prévu pour ta classe cette semaine.</p>',
+      pied: '<div class="ms-pied"><div class="ms-as"><span class="ms-as-tab">' + si("i-lightbulb", 20) + 'Astuce de la semaine</span><p>' + esc(astuce) + '</p></div>' + cta + '</div>' +
+        '<p class="ms-note">Semaine estimée d\'après la progression officielle du MINESEC et le calendrier 2026-2027 : ton professeur peut avoir un peu d\'avance ou de retard.</p>'
+    };
     el.innerHTML = '<div class="ms-t">' + entete(ie[0], ie[1], "Ma semaine", titre, sous) +
       (puces.length ? '<div class="ms-ps">' + puces.join("") + '</div>' : '') + '</div>' +
       '<p class="ms-mot">' + esc(motive) + '</p>' +
@@ -569,16 +579,16 @@
       if (s.etat === "eval") {
         var red = []; SEMAINES.forEach(function (w) { if (w.seq === s.w.seq && w.type === "cours") plan(c, m.id)[w.k].forEach(function (L) { if (L.id) red.push(L); }); });
         red.filter(function (L) { return !lus[L.id]; }).concat(red.filter(function (L) { return lus[L.id]; })).slice(0, 1).forEach(function (L) {
-          T.push({ m: m, cle: "r" + L.id, t: "Réviser : " + L.t, h: "lecon.html?id=" + L.id, min: 20, type: "rev" });
+          T.push({ m: m, id: L.id, cle: "r" + L.id, t: "Réviser : " + L.t, h: "lecon.html?id=" + L.id, min: 20, type: "rev" });
         });
         return;
       }
       if (k === undefined || k >= NB_COURS) return;
       plan(c, m.id)[k].slice(0, ["francais", "maths", "anglais"].indexOf(m.id) >= 0 ? 2 : 1).forEach(function (L) {
-        T.push({ m: m, cle: "l" + (L.id || m.id + L.n), t: (L.id ? "Lire : " : "Découvrir : ") + L.t, h: L.id ? "lecon.html?id=" + L.id : base + "#l" + L.n, min: 20, type: "lire" });
+        T.push({ m: m, id: L.id || "", cle: "l" + (L.id || m.id + L.n), t: (L.id ? "Lire : " : "Découvrir : ") + L.t, h: L.id ? "lecon.html?id=" + L.id : base + "#l" + L.n, min: 20, type: "lire" });
         if (L.id && LE[L.id] && LE[L.id].quiz && LE[L.id].quiz.length) T.push({ m: m, cle: "q" + L.id, t: "Quiz : " + L.t, h: "lecon.html?id=" + L.id + "#quiz", min: 10, type: "quiz" });
       });
-      bilan(c, m.id, now).retard.forEach(function (L) { retard.push({ m: m, cle: "t" + L.id, t: "Rattraper : " + L.t, h: "lecon.html?id=" + L.id, min: 20, type: "ratt" }); });
+      bilan(c, m.id, now).retard.forEach(function (L) { retard.push({ m: m, id: L.id, cle: "t" + L.id, t: "Rattraper : " + L.t, h: "lecon.html?id=" + L.id, min: 20, type: "ratt" }); });
     });
     return T.concat(retard.slice(0, 3));
   }
@@ -614,10 +624,11 @@
     return { jours: jours, reste: reste };
   }
 
-  function edtRevision(el, c) {
-    if (!el || !A || !NB_COURS) return;
+  function edtRevision(el, c, opts) {
+    if (!el || !A || !NB_COURS) return null;
+    var integre = opts && opts.integre;
     var now = new Date(), s = semaineDe(now), R = reglages(), T = taches(c, now);
-    if (!T.length) { el.hidden = true; return; }
+    if (!T.length) { el.hidden = true; el.innerHTML = ""; el.setAttribute("data-classe", c); return null; }
     var P = placer(T, R), cleSem = (s.w ? s.w.de.toISOString().slice(0, 10) : "x") + "|" + c, fait = A.lire("edtFait", {});
     var auj = (new Date(now.getTime() + 3600000).getUTCDay() + 6) % 7;
     var lundi = s.etat === "vac" ? (prochainCours(s.i) || s.w).de : s.w.de;
@@ -657,19 +668,29 @@
       }).join("") + '</div></div>' +
       '<button type="button" class="edt-raz" data-edt-raz>Revenir à la proposition</button></details>';
 
-    el.innerHTML = '<div class="ms-t">' + entete("i-clock", "#0E7C86", "Mon emploi du temps de révision", s.etat === "eval" ? "Ma semaine de révision" : "Ma semaine, heure par heure",
+    if (integre) el.innerHTML = '<p class="sem-aide">Une proposition faite d\'après tes leçons de la semaine, à régler selon tes cours à l\'école. Coche au fur et à mesure.</p>' +
+      '<div class="edt-g">' + cols + '</div>' +
+      (P.reste.length ? '<p class="edt-reste"><b>' + P.reste.length + ' tâche' + (P.reste.length > 1 ? 's' : '') + ' sans créneau</b> (' + P.reste.slice(0, 2).map(function (x) { return '<a href="' + x.h + '">' + esc(x.m.nom) + '</a>'; }).join(", ") + (P.reste.length > 2 ? '…' : '') + ') : allonge un créneau ou ajoute un jour.</p>' : '') +
+      reg;
+    else el.innerHTML = '<div class="ms-t">' + entete("i-clock", "#0E7C86", "Mon emploi du temps de révision", s.etat === "eval" ? "Ma semaine de révision" : "Ma semaine, heure par heure",
       "Une proposition faite d'après tes leçons de la semaine. Règle-la selon tes cours à l'école.") +
       '<div class="ms-ps"><span class="ms-p' + (nf === tot ? ' ok' : '') + '"><b>' + nf + '/' + tot + '</b> fait' + (nf > 1 ? 's' : '') + '</span></div></div>' +
       '<p class="ms-mot">' + esc(nf === tot ? "Semaine bouclée. Tu peux être fier de toi." : nf ? "Bien parti : coche au fur et à mesure, c'est motivant de voir la colonne se remplir." : "Un créneau fixe chaque jour devient vite une habitude : tu n'auras plus à te forcer.") + '</p>' +
       '<div class="edt-g">' + cols + '</div>' +
       (P.reste.length ? '<p class="edt-reste"><b>' + P.reste.length + ' tâche' + (P.reste.length > 1 ? 's' : '') + ' sans créneau</b> (' + P.reste.slice(0, 2).map(function (x) { return '<a href="' + x.h + '">' + esc(x.m.nom) + '</a>'; }).join(", ") + (P.reste.length > 2 ? '…' : '') + ') : allonge un créneau ou ajoute un jour.</p>' : '') +
       reg;
-    el.hidden = false;
+    if (!integre) el.hidden = false;
 
     /* Écouteurs : posés une fois, délégués. */
     if (!el.getAttribute("data-edt-ok")) {
       el.setAttribute("data-edt-ok", "1");
-      var refaire = function () { var o = el.querySelector(".edt-reg"), ouvert = o && o.open; edtRevision(el, el.getAttribute("data-classe")); maSemaine(document.getElementById("maSemaine"), el.getAttribute("data-classe")); var n = el.querySelector(".edt-reg"); if (n && ouvert) n.open = true; };
+      var refaire = function () {
+        var o = el.querySelector(".edt-reg"), ouvert = o && o.open, cl = el.getAttribute("data-classe"), sec = el.closest ? el.closest("[data-semaine]") : null;
+        /* L'accueil peut tout rafraîchir (la leçon du jour suit le planning) ; sinon, la section seule. */
+        var apres = W.VRT && W.VRT.annee && W.VRT.annee.apres;
+        if (sec && typeof apres === "function") apres(cl); else if (sec) semaine(sec, cl); else { edtRevision(el, cl); maSemaine(document.getElementById("maSemaine"), cl); }
+        var n = el.querySelector(".edt-reg"); if (n && ouvert) n.open = true;
+      };
       el.addEventListener("change", function (e) {
         var t = e.target, R2 = reglages();
         if (t.hasAttribute("data-edt")) { var f = A.lire("edtFait", {}); if (t.checked) f[t.getAttribute("data-edt")] = 1; else delete f[t.getAttribute("data-edt")]; A.ecrire("edtFait", f); refaire(); return; }
@@ -692,9 +713,66 @@
       });
     }
     el.setAttribute("data-classe", c);
+    return { fait: nf, tot: tot };
+  }
+
+  /* ---------- 7. « MA SEMAINE » UNIFIÉE (08/12/2026) ----------
+     « Cette semaine, calendrier scolaire puis ma semaine par heure puis leçons
+     du jour… trop de redondance » (Jacques). Les deux blocs montraient les
+     mêmes leçons, chacun avec son en-tête : une seule section désormais, une
+     seule en-tête, et deux vues au choix — par matière, heure par heure. */
+  var VUES = [["mat", "Par matière"], ["jour", "Heure par heure"]];
+  function semaine(el, c) {
+    if (!el || !A || !NB_COURS) return;
+    var D = maSemaine(null, c, { integre: true });
+    if (!D) { el.hidden = true; return; }
+    if (!el.getAttribute("data-semaine")) {
+      el.setAttribute("data-semaine", "1");
+      el.innerHTML = '<div class="ms-t" data-s="tete"></div><p class="ms-mot" data-s="mot"></p>' +
+        '<div class="sem-vues" role="tablist" aria-label="Affichage de ma semaine">' + VUES.map(function (v) { return '<button type="button" role="tab" data-vue="' + v[0] + '" id="semV-' + v[0] + '" aria-controls="semP-' + v[0] + '">' + v[1] + '</button>'; }).join("") + '</div>' +
+        '<div class="sem-p" role="tabpanel" id="semP-mat" aria-labelledby="semV-mat"></div>' +
+        '<div class="sem-p edt" role="tabpanel" id="semP-jour" aria-labelledby="semV-jour"></div>' +
+        '<div data-s="pied"></div>';
+      el.addEventListener("click", function (e) {
+        var b = e.target.closest ? e.target.closest("[data-vue]") : null; if (!b) return;
+        A.ecrire("semVue", b.getAttribute("data-vue")); vue(el);
+      });
+    }
+    var pj = el.querySelector("#semP-jour"), E = edtRevision(pj, c, { integre: true });
+    var puces = D.puces.slice();
+    if (E && E.tot) puces.push('<span class="ms-p' + (E.fait === E.tot ? ' ok' : '') + '"><b>' + E.fait + '/' + E.tot + '</b> séance' + (E.tot > 1 ? 's' : '') + ' de révision faite' + (E.fait > 1 ? 's' : '') + '</span>');
+    el.querySelector('[data-s="tete"]').innerHTML = D.tete + (puces.length ? '<div class="ms-ps">' + puces.join("") + '</div>' : '');
+    el.querySelector('[data-s="mot"]').textContent = D.motive;
+    el.querySelector("#semP-mat").innerHTML = D.liste;
+    el.querySelector('[data-s="pied"]').innerHTML = D.pied;
+    el.querySelector("#semV-jour").hidden = !E;
+    if (A.replier) A.replier(el.querySelector("#semP-mat .ms-g"), 6, "matières");
+    el.hidden = false;
+    vue(el);
+  }
+  function vue(el) {
+    var v = A.lire("semVue", "mat"), jour = el.querySelector("#semV-jour");
+    if (v === "jour" && jour.hidden) v = "mat";
+    [].forEach.call(el.querySelectorAll("[data-vue]"), function (b) { var on = b.getAttribute("data-vue") === v; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+    el.querySelector("#semP-mat").hidden = v !== "mat";
+    el.querySelector("#semP-jour").hidden = v !== "jour";
+    el.setAttribute("data-vue", v);
+  }
+
+  /* Les séances prévues AUJOURD'HUI dans l'emploi du temps de révision :
+     la « Leçon du jour » de l'accueil en est tirée, pour ne plus proposer une
+     autre leçon que celle du planning. */
+  function aujourdhui(c) {
+    if (!A || !NB_COURS) return [];
+    var now = new Date(), s = semaineDe(now);
+    if (s.etat !== "cours" && s.etat !== "eval") return [];
+    var T = taches(c, now); if (!T.length) return [];
+    var P = placer(T, reglages()), auj = (new Date(now.getTime() + 3600000).getUTCDay() + 6) % 7;
+    var cleSem = s.w.de.toISOString().slice(0, 10) + "|" + c, fait = A.lire("edtFait", {});
+    return P.jours[auj].t.map(function (x) { return { m: x.m, id: x.id, t: x.t, h: x.h, min: x.min, type: x.type, fait: !!fait[cleSem + "|" + x.cle] }; });
   }
 
   W.VRT = W.VRT || {};
   W.VRT.annee = { SESSION: SESSION, rendre: rendre, echeances: echeances, examen: examen, situation: situation,
-    SEMAINES: SEMAINES, NB_COURS: NB_COURS, sequencesDe: sequencesDe, semaineDe: semaineDe, plan: plan, bilan: bilan, kCourant: kCourant, maSemaine: maSemaine, edtRevision: edtRevision };
+    SEMAINES: SEMAINES, NB_COURS: NB_COURS, sequencesDe: sequencesDe, semaineDe: semaineDe, plan: plan, bilan: bilan, kCourant: kCourant, maSemaine: maSemaine, edtRevision: edtRevision, semaine: semaine, aujourdhui: aujourdhui };
 })(window);
