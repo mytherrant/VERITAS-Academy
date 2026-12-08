@@ -35,7 +35,7 @@
     'lc-tool': 'r-outils', 'lc-settings': 'r-outils', 'lc-sliders': 'r-outils', 'lc-refresh': 'r-sablier',
     'lc-clock': 'r-horloge', 'lc-calendar': 'r-calendrier', 'lc-calculator': 'r-calculatrice', 'lc-flask': 'r-chimie',
     'lc-game': 'r-manette', 'lc-qr': 'r-qr', 'lc-checkcircle': 'r-coche', 'lc-user': 'r-profil', 'lc-search': 'r-loupe',
-    'lc-bulb': 'r-ampoule', 'lc-edit': 'r-crayon', 'lc-flame': 'r-flamme', 'lc-eye': 'r-loupe', 'lc-check': 'r-coche', 'lc-swords': 'r-bouclier', 'lc-mappin': 'r-pin', 'lc-package': 'r-cadeau', 'lc-activity': 'r-progres', 'lc-news': 'r-megaphone', 'lc-rocket': 'r-etincelles', 'lc-forum': 'r-bulle', 'lc-backpack': 'r-livres', 'lc-help': 'r-question',
+    'lc-bulb': 'r-ampoule', 'lc-edit': 'r-crayon', 'lc-flame': 'r-flamme', 'lc-eye': 'r-loupe', 'lc-check': 'r-coche', 'lc-baby': 'r-profil', 'lc-list': 'r-presse-papier', 'lc-sun': 'r-etoile', 'lc-snowflake': 'r-etincelles', 'lc-flag': 'r-pin', 'lc-droplet': 'r-globe', 'lc-moon': 'r-horloge', 'lc-cloud': 'r-globe', 'lc-swords': 'r-bouclier', 'lc-mappin': 'r-pin', 'lc-package': 'r-cadeau', 'lc-activity': 'r-progres', 'lc-news': 'r-megaphone', 'lc-rocket': 'r-etincelles', 'lc-forum': 'r-bulle', 'lc-backpack': 'r-livres', 'lc-help': 'r-question',
     'lc-sprout': 'r-etincelles', 'lc-laptop': 'r-smartphone', 'i-sparkle': 'r-etincelles',
     /* sprite « i- » du site (mêmes correspondances que la vitrine et Apprendre) */
     'i-megaphone': 'r-megaphone', 'i-calendar': 'r-calendrier', 'i-clipboard-check': 'r-presse-papier', 'i-pen': 'r-crayon',
@@ -168,7 +168,11 @@
     [/s[ée]quentielles?/i, 'r-calendrier'], [/ressources bac\b|baccalaur/i, 'r-diplome'], [/ressources probatoire|probatoire \(/i, 'r-sablier'], [/ressources bepc|\bbepc \(/i, 'r-cible'], [/informations pratiques/i, 'r-calendrier'],
     [/ressources cap|cycle court/i, 'r-livres'], [/[ée]lectri|[ée]lectroni/i, 'r-info'], [/civil|agricult/i, 'r-maison'],
     [/travaux pratiques|fiches de tp/i, 'r-chimie'], [/m[ée]cani/i, 'r-outils'],
-    [/\bdiamant/i, 'r-etincelles'], [/\bbronze\b/i, 'r-etoile'], [/\bargent\b/i, 'r-trophee'], [/^\s*or\b/i, 'r-couronne'],
+    [/^\s*diamant/i, 'r-etincelles'], [/^\s*bronze/i, 'r-etoile'], [/^\s*argent/i, 'r-trophee'], [/^\s*or(\b|\d)/i, 'r-couronne'],
+    /* calendrier, photos, espace enseignant */
+    [/bilinguisme/i, 'r-bulle'], [/commonwealth/i, 'r-anglais'], [/francophonie/i, 'r-francais'],
+    [/personnels? administratif/i, 'r-presse-papier'], [/anciens sujets/i, 'r-sablier'],
+    [/installations/i, 'r-ecole'], [/administrateurs connect/i, 'r-cadenas'], [/p[âa]ques/i, 'r-cadeau'], [/langue maternelle/i, 'r-tambour'], [/lavage des mains|hygi[èe]ne/i, 'r-svt'],
     [/universit|grande[s]? [ée]cole/i, 'r-loupe'], [/librairie|point de vente/i, 'r-livres'],
     [/chef d'[ée]tablissement/i, 'r-ecole'], [/parent|famille/i, 'r-maison'], [/enseignant|professeur/i, 'r-tableau'],
     [/vrai\s*\/?\s*faux/i, 'r-question'], [/pendu|devinette|[ée]nigme/i, 'r-question'],
@@ -218,7 +222,8 @@
     for (var g = 0; g < grilles.length; g++) {
       var a2 = grilles[g], liste = membres[g], parNom = {};
       if (!liste.some(function (im) { return !im.getAttribute('data-varie'); })) continue;
-      var tours = {};
+      var tours = {}, pris = {};
+      liste.forEach(function (im) { var k = nomImage(im); pris[k] = (pris[k] || 0) + 1; });
       liste.forEach(function (im) { var nm = im.getAttribute('data-orig') || nomImage(im); (parNom[nm] = parNom[nm] || []).push(im); });
       Object.keys(parNom).forEach(function (nm) {
         var groupe = parNom[nm];
@@ -231,8 +236,16 @@
           for (var r = 0; r < SUJETS.length; r++) {
             if (SUJETS[r][0].test(txt)) {
               var f = SUJETS[r][1], fam = FAMILLES[f];
-              if (fam) { tours[f] = (tours[f] || 0) + 1; f = fam[(tours[f] - 1) % fam.length]; }
+              if (fam) {
+                /* une illustration de la famille que la grille n'emploie pas encore, sinon la rotation */
+                tours[f] = (tours[f] || 0) + 1;
+                var libre = fam.filter(function (x) { return !pris[x]; })[0];
+                f = libre || fam[(tours[f] - 1) % fam.length];
+              } else if (f !== nm && pris[f]) {
+                f = nm;          /* déjà prise par une autre carte : mieux vaut garder la sienne */
+              }
               if (f !== nm) {
+                pris[nm] = Math.max(0, (pris[nm] || 1) - 1); pris[f] = (pris[f] || 0) + 1;
                 im.setAttribute('data-orig', nm);
                 im.src = D3 + f + '.webp';
                 im.setAttribute('srcset', D3 + 'p/' + f + '.webp 64w, ' + D3 + f + '.webp 128w');
