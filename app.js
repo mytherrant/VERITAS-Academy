@@ -6585,15 +6585,16 @@ function vShowSec(sec,btn,_boot){
     c.innerHTML=`<div class="vsec">
 
     <!-- HERO BOUTIQUE — proposition de valeur + preuve sociale -->
-    <div class="v-hero-gradient" style="border-radius:22px;padding:30px 28px;margin-bottom:20px;color:#fff;position:relative;overflow:hidden">
-      <div style="position:relative;z-index:1">
-        <div style="font-size:11px;font-weight:800;color:#FFC93C;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px">${ICO('i-book')}Librairie VÉRITAS</div>
-        <div style="font-family:Libre Baskerville,Georgia,serif;font-size:clamp(22px,3.4vw,32px);font-weight:700;line-height:1.18;margin-bottom:8px">Le manuel qui fera<br>la <span style="color:#FFC93C">différence</span> à l'examen.</div>
-        <div style="font-family:Crimson Pro,Georgia,serif;font-size:14.5px;font-style:italic;color:rgba(255,255,255,.78);line-height:1.7;max-width:520px">Rédigés par nos enseignants, conformes aux programmes MINESEC. Feuilletez un extrait gratuit avant d'acheter — livraison à Douala et en province.</div>
-        <div style="display:flex;gap:22px;margin-top:16px;flex-wrap:wrap;align-items:center">
-          <div><span style="font-family:Libre Baskerville,serif;font-size:24px;font-weight:700;color:#FFC93C">${_bks.length}</span> <span style="font-size:11px;color:rgba(255,255,255,.6)">manuels</span></div>
-          ${_totVendu>0?`<div><span style="font-family:Libre Baskerville,serif;font-size:24px;font-weight:700;color:#A5F3FC">${fmtN(_totVendu)}</span> <span style="font-size:11px;color:rgba(255,255,255,.6)">exemplaires adoptés</span></div>`:''}
-          ${_avgNote>0?`<div><span style="font-family:Libre Baskerville,serif;font-size:24px;font-weight:700;color:#FDE68A">${_avgNote.toFixed(1)}<span style="font-size:13px">/5</span></span> <span style="font-size:11px;color:rgba(255,255,255,.6)">note moyenne</span></div>`:''}
+    <!-- 08/12/2026 : même dessin que les en-têtes d'Apprendre (fond clair, titre marine à gauche, chapeau gris) -->
+    <div class="vbq-tete" style="max-width:1176px;margin:10px auto 22px;padding:0;text-align:left">
+      <div>
+        <div style="font:700 12px/1.4 Poppins,sans-serif;color:#0E7C86;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px">Librairie VÉRITAS</div>
+        <h1 style="display:flex;align-items:center;gap:14px;margin:0 0 8px;font:700 clamp(24px,2.6vw,32px)/1.2 Poppins,system-ui,sans-serif;color:#001136;letter-spacing:-.01em"><span class="vsec-ico" style="width:52px;height:52px;flex:0 0 52px">${ICO('i-book')}</span><span>Le manuel qui fera la différence à l'examen</span></h1>
+        <div style="font:400 15.5px/1.6 Poppins,sans-serif;color:#4D5163;max-width:82ch">Rédigés par nos enseignants, conformes aux programmes MINESEC. Feuilletez un extrait gratuit avant d'acheter — livraison à Douala et en province.</div>
+        <div style="display:flex;gap:22px;margin-top:16px;flex-wrap:wrap;align-items:center;font-family:Poppins,sans-serif">
+          <div><span style="font-size:22px;font-weight:700;color:#001136">${_bks.length}</span> <span style="font-size:13px;color:#4D5163">${_bks.length>1?'manuels':'manuel'}</span></div>
+          ${_totVendu>0?`<div><span style="font-size:22px;font-weight:700;color:#001136">${fmtN(_totVendu)}</span> <span style="font-size:13px;color:#4D5163">exemplaires adoptés</span></div>`:''}
+          ${_avgNote>0?`<div><span style="font-size:22px;font-weight:700;color:#001136">${_avgNote.toFixed(1)}<span style="font-size:13px">/5</span></span> <span style="font-size:13px;color:#4D5163">note moyenne</span></div>`:''}
           ${_firstExtrait?`<button onclick="_showExtrait('${_firstExtrait}')" style="background:#FFC93C;color:#142554;border:none;border-radius:24px;padding:10px 22px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:Montserrat,sans-serif;box-shadow:0 4px 14px rgba(255,201,60,.35)">${ICO('i-eye')}Feuilleter un extrait gratuit</button>`:''}
         </div>
       </div>
@@ -48529,8 +48530,8 @@ window.pgCagnotte = function(){
   if(!tk){
     // Sans jeton : page d'explication (elle sert aussi de vitrine).
     return '<div style="max-width:640px;margin:26px auto;padding:20px">'
-      + '<h1 class="pgt" style="text-align:center">🎓 Cagnotte de scolarité</h1>'
-      + '<div style="text-align:center;color:var(--ink3);font-size:14px;line-height:1.6;margin-bottom:20px">'
+      + '<h1 class="pgt">🎓 Cagnotte de scolarité</h1>'
+      + '<div style="text-align:left;color:#4D5163;font-size:15px;line-height:1.6;margin-bottom:20px">'
       +   'Une scolarité se paie rarement seul. Avec la cagnotte VÉRITAS, l\'élève reçoit un lien '
       +   'à envoyer à sa famille : chacun contribue de ce qu\'il peut, depuis le Cameroun ou depuis '
       +   'l\'étranger, <strong>sans créer de compte</strong>. La progression est visible par tous, '
@@ -49430,10 +49431,9 @@ window.pgTrophees = function(){
   var closes = _trEd().editions.filter(function(e){ return e.statut==='close'; });
 
   var h = '<div style="max-width:720px;margin:26px auto;padding:20px">';
-  h += '<div style="text-align:center;margin-bottom:22px">'
-    + '<div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink4);font-weight:800">Centre VÉRITAS</div>'
+  h += '<div style="text-align:left;margin-bottom:22px">'
     + '<h1 class="pgt" style="margin:6px 0 4px">🏆 Trophées VÉRITAS</h1>'
-    + '<div style="color:var(--ink3);font-size:14px;line-height:1.6;max-width:520px;margin:0 auto">'
+    + '<div style="color:#4D5163;font-size:15px;line-height:1.6;max-width:560px">'
     +   'Le tableau d\'honneur du centre. <strong>Le vote est gratuit</strong> — une voix par personne '
     +   'et par catégorie, et chaque distinction remise porte un certificat que n\'importe qui peut vérifier.'
     + '</div></div>';
