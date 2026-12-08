@@ -1,3 +1,10 @@
+## Apprendre : Économie sociale et familiale (ESF) de Tle A, lot 22 à verrou (08/12/2026, branche apprendre-esf-tle-lot22)
+
+L'ESF de Tle A n'avait aucune leçon (recensement du 08/12 : 21 rangs, 0 couvert). 6 leçons NOUVELLES à verrou, Tle A seulement (6 JSON), même gabarit que les lots d'anglais : rang 2 `tle-a-esf-planification-naissances` (Mokolo, espacement ≥ 24 mois), rang 3 `tle-a-esf-methodes-contraceptives` (club santé de Ngaoundéré, 5 familles, idées fausses 60 % → 20 %), rang 10 `tle-a-esf-repas` (Douala, répartition 25/35/10/30 %, journée à 1 900 F), rang 13 `tle-a-esf-detachage` (Kumba, sang à l'eau froide, encre à l'alcool, huile de palme), rang 14 `tle-a-esf-receptions` (baptême à Bafoussam, buffet 360 000 F pour 400 000 F), rang 18 `tle-a-esf-code-entretien-linge` (Ebolowa, robe en soie, 5 familles de symboles). Modules ESF de Tle A déclarés dans la source (00-modules-essai.js).
+
+- **Sources et JSON HORS DÉPÔT** (artifact privé + zip). Aperçus seuls (bloc « AJOUT lot 22 ESF Tle A (abonnés) » dans apercus-tle-a.js).
+- Restent en ESF Tle A : rang 1 (notions, déjà traitées par 1re-esf-notions) et les TP (4–5, 6–9, 11, 12, 15–17, 19–21) ; en ESF 1re A : rangs 2, 4–21 (19 rangs).
+
 ## SVT Tle D : qui réécrit quels rangs (coordination anti-doublons, 01/12/2026)
 
 Deux sessions ont réécrit en parallèle des leçons à verrou de SVT Tle D. Elles se sont chevauchées sur 8 rangs : r33, r34, r35, r36, r41, r44, r45 et r46. La session « SVT Tle D réécrites » (lots sciences 5 et 7, PR #439 et #451) et la session des leçons approfondies (PR #442 et #455) ont chacune produit un aperçu et un JSON pour ces rangs.
