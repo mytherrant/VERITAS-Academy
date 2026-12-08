@@ -18,6 +18,25 @@
   var minuterie = null, sauveur = null, sale = false, envoiEnCours = false;
 
   /* ── Outils ─────────────────────────────────────────────────────────── */
+  /* ── Style Apprendre (08/12/2026, demande de Jacques) : icônes 3D d'Apprendre,
+     une couleur par matière, en-têtes à surtitre coloré. Aucun émoji. ─────── */
+  var TONS = [['#1E499B', '#EDF2FB'], ['#0E7C86', '#E9F5F6'], ['#5B4FA8', '#F0EDF9'], ['#B03A6E', '#FBEFF4'], ['#007E11', '#EAF6EC'], ['#C24E00', '#FDF1E8']];
+  var MATIERES = [ /* [motif, illustration, couleur, teinte] — couleurs des pages Apprendre */
+    [/math/i, 'r-maths', '#0E7C86', '#DDF2F4'], [/fran/i, 'r-francais', '#1E499B', '#EDF2FB'], [/anglais|english/i, 'r-anglais', '#B03A6E', '#FBEFF4'],
+    [/chimie/i, 'r-chimie', '#5B4FA8', '#F0EDF9'], [/physique|pct|techno/i, 'r-physique', '#5B4FA8', '#F0EDF9'], [/svt|vie et de la terre|biolog/i, 'r-svt', '#007E11', '#EAF6EC'],
+    [/histoire/i, 'r-histoire', '#C24E00', '#FDF1E8'], [/g[ée]o/i, 'r-globe', '#0E7C86', '#E9F5F6'], [/ecm|civique|citoyen/i, 'r-ecm', '#1E499B', '#EDF2FB'],
+    [/philo/i, 'r-parchemin', '#5B4FA8', '#F0EDF9'], [/info/i, 'r-info', '#1E499B', '#EDF2FB'], [/allemand/i, 'r-allemand', '#B03A6E', '#FBEFF4'],
+    [/espagnol/i, 'r-espagnol', '#C24E00', '#FDF1E8']
+  ];
+  function matiere(nom) { for (var i = 0; i < MATIERES.length; i++) if (MATIERES[i][0].test(nom || '')) return MATIERES[i]; return [null, 'r-copies', '#1E499B', '#EDF2FB']; }
+  function ton(i) { var t = TONS[i % TONS.length]; return '--k:' + t[0] + ';--cp:' + t[1]; }
+  function tonMat(nom) { var m = matiere(nom); return '--k:' + m[2] + ';--cp:' + m[3]; }
+  function i3d(nom, t) { return '<img class="ev-i3d" src="/assets/3d/' + nom + '.webp" width="' + t + '" height="' + t + '" alt="" aria-hidden="true" decoding="async" draggable="false">'; }
+  /* En-tête de section : illustration, surtitre en couleur, titre souligné du dégradé VÉRITAS. */
+  function tete(nom, sur, titre, style, h) {
+    h = h || 'h2';
+    return '<div class="ev-vt" style="' + style + '">' + i3d(nom, 46) + '<div class="ev-vt-x">' + (sur ? '<small>' + sur + '</small>' : '') + '<' + h + '>' + titre + '</' + h + '></div></div>';
+  }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function $(id) { return document.getElementById(id); }
   /* Pictogrammes au trait (charte VÉRITAS : aucun émoji). */
@@ -85,16 +104,16 @@
       : e.etat === 'close' ? '<p class="ev-alerte ev-erreur">Évaluation close.</p>' : '';
     var groupes = e.groupes && e.groupes.length ? '<label>Groupe *<select id="evGroupe"><option value="">Choisir</option>' + e.groupes.map(function (g) { return '<option>' + esc(g) + '</option>'; }).join('') + '</select></label>' : '';
     afficher(
-      '<div class="ev-carte ev-entete"><p class="ev-sur">' + esc(e.enseignant) + '</p><h1>' + esc(e.titre) + '</h1><p class="ev-sous">' + esc(e.matiere) + ' · ' + esc(e.classe) + '</p>'
+      '<div class="ev-carte ev-entete">' + tete(matiere(e.matiere)[1], esc(e.matiere) + ' · ' + esc(e.classe), esc(e.titre), tonMat(e.matiere), 'h1') + '<p class="ev-sous">' + esc(e.enseignant) + '</p>'
       + '<p class="ev-pastille">' + duree(e.duree) + ' par élève, à partir de ton clic sur « Commencer »</p></div>'
       + etat + (message ? '<p class="ev-alerte ev-erreur">' + esc(message) + '</p>' : '')
-      + '<div class="ev-carte"><h2>Avant de commencer</h2><dl class="ev-dl">'
+      + '<div class="ev-carte">' + tete('r-presse-papier', 'Consignes', 'Avant de commencer', ton(5)) + '<dl class="ev-dl">'
       + '<dt>Matière</dt><dd>' + esc(e.matiere) + '</dd><dt>Classe</dt><dd>' + esc(e.classe) + '</dd>'
       + '<dt>Durée</dt><dd>' + duree(e.duree) + '</dd><dt>À rendre avant</dt><dd>' + esc(dateLongue(e.echeance)) + '</dd></dl>'
       + (e.consignes ? '<p class="ev-consignes"><b>Consignes :</b> ' + esc(e.consignes) + '</p>' : '')
       + (e.nbSujets > 1 ? '<p class="ev-note">Il y a plusieurs sujets : tu recevras l\'un d\'eux au hasard.</p>' : '')
       + '<p class="ev-alerte ev-attention"><b>Attention :</b> dès que tu cliques sur « Commencer », ton temps démarre. Il continue même si tu quittes la page ou si ton téléphone s\'éteint. Prépare ta copie, ton stylo et ton matricule.</p></div>'
-      + '<div class="ev-carte"><h2>Qui es-tu ?</h2>'
+      + '<div class="ev-carte">' + tete('r-profil', 'Ta copie', 'Qui es-tu ?', ton(0))
       + (tok ? '<p class="ev-note">Tu es connecté à ton compte VÉRITAS : ta copie y sera rattachée. <a href="#" id="evDeco">Composer sans compte</a></p>'
              : '<p class="ev-note">Pas besoin de compte : ton nom suffit. <a href="#" id="evCx">J\'ai un compte VÉRITAS</a> (facultatif)</p>')
       + '<div class="ev-grille"><label>Nom *<input id="evNom" autocomplete="family-name" maxlength="60"></label><label>Prénom *<input id="evPre" autocomplete="given-name" maxlength="60"></label>'
@@ -125,7 +144,7 @@
   }
 
   function formConnexion(retour) {
-    afficher('<div class="ev-carte"><h2>Connexion à ton compte VÉRITAS</h2><p class="ev-note">Facultatif : sans compte, tu peux composer avec ton nom.</p>'
+    afficher('<div class="ev-carte">' + tete('r-cadenas', 'Facultatif', 'Connexion à ton compte VÉRITAS', ton(2)) + '<p class="ev-note">Facultatif : sans compte, tu peux composer avec ton nom.</p>'
       + '<label>Identifiant<input id="evLogin" autocomplete="username"></label><label>Mot de passe<input id="evPass" type="password" autocomplete="current-password"></label>'
       + '<p id="evCxMsg" class="ev-alerte ev-erreur" hidden></p><button class="ev-btn ev-principal" id="evCxGo">Me connecter</button>'
       + '<p class="ev-lien-bas"><a href="#" id="evCxRetour">← Retour</a> · <a href="/app.html#inscription" target="_blank" rel="noopener">Créer un compte gratuit</a></p></div>');
@@ -175,7 +194,7 @@
   }
   function formReprise(message, id) {
     id = id || {};
-    afficher('<div class="ev-carte"><h2>Reprendre ma composition</h2><p class="ev-note">Écris la même identité qu\'au démarrage et le code de reprise affiché pendant ta composition. Le temps n\'a pas été arrêté.</p>'
+    afficher('<div class="ev-carte">' + tete('r-horloge', 'Code de reprise', 'Reprendre ma composition', ton(1)) + '<p class="ev-note">Écris la même identité qu\'au démarrage et le code de reprise affiché pendant ta composition. Le temps n\'a pas été arrêté.</p>'
       + (message ? '<p class="ev-alerte ev-attention">' + esc(message) + '</p>' : '')
       + '<div class="ev-grille"><label>Nom<input id="evNom" value="' + esc(id.nom || '') + '"></label><label>Prénom<input id="evPre" value="' + esc(id.pre || '') + '"></label>'
       + '<label>Matricule<input id="evMat" value="' + esc(id.matricule || '') + '"></label><label>Code de reprise<input id="evCode" maxlength="8" autocapitalize="characters" placeholder="ex. K7P2QX"></label></div>'
@@ -297,7 +316,7 @@
   /* ── 4. Accusé de réception et bilan ─────────────────────────────────── */
   function accuse(s, auto) {
     $('evChrono').hidden = true;
-    afficher('<div class="ev-carte ev-recue"><h1>Copie reçue</h1><p>' + (auto ? 'Le temps est écoulé : ta copie a été remise automatiquement.' : 'Ta copie est bien arrivée chez ton enseignant.') + '</p>'
+    afficher('<div class="ev-carte ev-recue">' + i3d('r-coche', 72) + '<h1>Copie reçue</h1><p>' + (auto ? 'Le temps est écoulé : ta copie a été remise automatiquement.' : 'Ta copie est bien arrivée chez ton enseignant.') + '</p>'
       + (s.numero ? '<p class="ev-pastille">Copie n° ' + s.numero + ' · ' + new Date((s.remise || 0) * 1000).toLocaleString('fr-FR') + '</p>' : '')
       + '<div class="ev-code"><span>Ton code pour voir ta note</span><b>' + esc(s.code) + '</b><small>Reviens sur ce même lien : ta note et tes leçons à revoir s\'afficheront après la correction.</small></div>'
       + '<button class="ev-btn ev-second" id="evBilan">Voir mon bilan</button></div><div id="evBilanZone"></div>');
@@ -312,9 +331,9 @@
     api({ action: 'bilan', jeton: C.jeton, cid: S.cid, code: S.code }).then(function (r) {
       if (!r.ok) { zone.innerHTML = '<p class="ev-alerte ev-erreur">' + esc(msgRaison(r)) + '</p>'; return; }
       var h = '';
-      if (r.note == null) h += '<div class="ev-carte"><h2>Ta note</h2><p class="ev-note">Ta copie n\'est pas encore corrigée. Reviens plus tard sur ce lien.</p></div>';
+      if (r.note == null) h += '<div class="ev-carte">' + tete('r-sablier', 'Résultat', 'Ta note', ton(5)) + '<p class="ev-note">Ta copie n\'est pas encore corrigée. Reviens plus tard sur ce lien.</p></div>';
       else {
-        h += '<div class="ev-carte"><h2>Ta note : <span class="ev-note20">' + String(r.note).replace('.', ',') + '/20</span></h2>';
+        h += '<div class="ev-carte">' + tete('r-trophee', 'Résultat', 'Ta note : <span class="ev-note20">' + String(r.note).replace('.', ',') + '/20</span>', ton(4));
         if (r.commentaires && r.commentaires._general) h += '<p class="ev-consignes">' + esc(r.commentaires._general) + '</p>';
         h += '<ul class="ev-detail">' + (r.zones || []).map(function (z) {
           var p = r.points && r.points[z.k]; var com = r.commentaires && r.commentaires[z.k];
@@ -337,7 +356,7 @@
   function rejoindre() {
     $('evBarreTitre').textContent = 'Rejoindre une classe';
     if (!jetonCompte()) {
-      afficher('<div class="ev-carte"><h1>Rejoindre la classe</h1><p>Code : <b>' + esc(C.classe) + '</b></p><p class="ev-note">La classe de ton enseignant vit dans le forum VÉRITAS : connecte-toi (ou crée un compte gratuit) pour la rejoindre. Pour composer une évaluation, le lien envoyé par ton enseignant suffit, même sans compte.</p>'
+      afficher('<div class="ev-carte">' + tete('r-groupe', 'Forum de classe', 'Rejoindre la classe', ton(2), 'h1') + '<p>Code : <b>' + esc(C.classe) + '</b></p><p class="ev-note">La classe de ton enseignant vit dans le forum VÉRITAS : connecte-toi (ou crée un compte gratuit) pour la rejoindre. Pour composer une évaluation, le lien envoyé par ton enseignant suffit, même sans compte.</p>'
         + '<button class="ev-btn ev-principal" id="evRjCx">Me connecter</button> <a class="ev-btn ev-second" href="/app.html#inscription">Créer un compte</a></div>');
       $('evRjCx').onclick = function () { formConnexion(rejoindre); };
       return;

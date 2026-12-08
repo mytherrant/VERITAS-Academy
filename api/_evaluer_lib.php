@@ -140,16 +140,17 @@ if (!function_exists('ev_dir')) {
     /**
      * Droits d'un enseignant (décision de Jacques, 03/12/2026 : inclus dans les
      * formules Prof). evals = évaluations publiées par mois (-1 = sans limite),
-     * copies = réponses par évaluation. Un compte « enseignant » sans formule a
+     * copies = réponses par évaluation, ia = copies corrigées par Ambassa par mois
+     * (lot 2, -1 = sans limite). Un compte « enseignant » sans formule a
      * un essai de 2 évaluations, une fois.
      */
     function ev_droits_enseignant(array $acc, array $db): ?array {
-        if (function_exists('vrt_compte_equipe') && vrt_compte_equipe($acc)) return ['formule' => 'equipe', 'evals' => -1, 'copies' => 300, 'essai' => false];
+        if (function_exists('vrt_compte_equipe') && vrt_compte_equipe($acc)) return ['formule' => 'equipe', 'evals' => -1, 'copies' => 300, 'ia' => -1, 'essai' => false];
         $groupes = function_exists('vrt_droits_compte') ? (array) (vrt_droits_compte($acc, $db)['groupes'] ?? []) : [];
-        if (in_array('proftout', $groupes, true)) return ['formule' => 'proftout', 'evals' => -1, 'copies' => 250, 'essai' => false];
-        if (in_array('prof6', $groupes, true)) return ['formule' => 'prof6', 'evals' => 25, 'copies' => 200, 'essai' => false];
-        if (in_array('prof3', $groupes, true)) return ['formule' => 'prof3', 'evals' => 10, 'copies' => 120, 'essai' => false];
-        if (strtolower((string) ($acc['role'] ?? '')) === 'enseignant') return ['formule' => 'essai', 'evals' => 2, 'copies' => 120, 'essai' => true];
+        if (in_array('proftout', $groupes, true)) return ['formule' => 'proftout', 'evals' => -1, 'copies' => 250, 'ia' => 600, 'essai' => false];
+        if (in_array('prof6', $groupes, true)) return ['formule' => 'prof6', 'evals' => 25, 'copies' => 200, 'ia' => 300, 'essai' => false];
+        if (in_array('prof3', $groupes, true)) return ['formule' => 'prof3', 'evals' => 10, 'copies' => 120, 'ia' => 100, 'essai' => false];
+        if (strtolower((string) ($acc['role'] ?? '')) === 'enseignant') return ['formule' => 'essai', 'evals' => 2, 'copies' => 120, 'ia' => 10, 'essai' => true];
         return null;
     }
 

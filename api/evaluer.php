@@ -15,6 +15,7 @@
  *
  * ENSEIGNANT (token d'un compte à formule Prof, de l'équipe, ou « enseignant » à l'essai)
  *   droits · catalogue · apercu · creer · liste · suivi · copie · photo_voir · noter
+ *   corriger_ia (lot 2 : note PROPOSÉE par Ambassa, photos comprises — _evaluer_ia.php)
  *   erratum · clore · rouvrir · supprimer · exporter
  *   classe_creer · classe_liste · classe_modifier
  * ÉLÈVE (jeton du lien ; token facultatif — le lien sans compte reste TOUJOURS ouvert)
@@ -28,6 +29,7 @@ ob_start();
 require_once __DIR__ . '/config_sync.php';   // CORS (allowlist) + préflight OPTIONS
 require_once __DIR__ . '/_auth_lib.php';
 require_once __DIR__ . '/_evaluer_lib.php';
+require_once __DIR__ . '/_evaluer_ia.php';
 
 header('Cache-Control: private, no-store');
 header('X-Content-Type-Options: nosniff');
@@ -67,8 +69,8 @@ function ev_index_ens(string $accId): array {
     $i = ev_lire(ev_dir() . '/ens_' . substr(hash('sha256', $accId), 0, 24) . '.json');
     return is_array($i) ? $i : ['evals' => [], 'essai_utilise' => 0];
 }
-function ev_index_ens_ecrire(string $accId, array $i): void {
-    ev_ecrire(ev_dir() . '/ens_' . substr(hash('sha256', $accId), 0, 24) . '.json', $i);
+function ev_index_ens_ecrire(string $accId, array $i): bool {
+    return ev_ecrire(ev_dir() . '/ens_' . substr(hash('sha256', $accId), 0, 24) . '.json', $i);
 }
 /** L'évaluation demandée, et seulement si elle appartient à ce compte. */
 function ev_mienne(array $in, array $acc): array {
@@ -82,6 +84,13 @@ function ev_publiees_mois(array $idx): int {
     $m = date('Y-m'); $n = 0;
     foreach ((array) $idx['evals'] as $e) { if (date('Y-m', (int) ($e['cree'] ?? 0)) === $m) $n++; }
     return $n;
+}
+/** Copies préparées par Ambassa ce mois-ci (quota « ia » de la formule) : « jeton:cid » → 1. */
+function ev_ia_mois(array $idx): array {
+    return (array) ($idx['ia'][date('Y-m')] ?? []);
+}
+function ev_ia_restant(array $idx, array $droits): int {
+    return (int) $droits['ia'] < 0 ? -1 : max(0, (int) $droits['ia'] - count(ev_ia_mois($idx)));
 }
 function ev_lien(string $jeton): string {
     $h = (string) ($_SERVER['HTTP_HOST'] ?? 'veritas-school.com');
@@ -436,7 +445,7 @@ if ($action === 'droits') {
     $pub = ev_publiees_mois($idx);
     ev_rep(['ok' => true, 'nom' => ev_acc_nom($acc), 'droits' => $droits,
             'restant' => $droits['essai'] ? max(0, 2 - (int) $idx['essai_utilise']) : ($droits['evals'] < 0 ? -1 : max(0, $droits['evals'] - $pub)),
-            'publieesMois' => $pub]);
+            'publieesMois' => $pub, 'iaRestant' => ev_ia_restant($idx, $droits)]);
 }
 
 if ($action === 'catalogue') {
@@ -625,7 +634,8 @@ if ($action === 'suivi') {
                 'refus' => (int) ($c['refusN'] ?? 0),
                 'repondues' => count(array_filter((array) $c['reponses'], function ($v) { return trim((string) $v) !== ''; })),
                 'photos' => array_sum(array_map('count', array_map(function ($x) { return (array) $x; }, (array) $c['photos']))),
-                'note' => ev_note20($c, (array) ($s['zones'] ?? []), (float) $ev['bareme']), 'valide' => !empty($c['valide'])];
+                'note' => ev_note20($c, (array) ($s['zones'] ?? []), (float) $ev['bareme']), 'valide' => !empty($c['valide']),
+                'ia' => count((array) ($c['ia'] ?? [])), 'nbZones' => count((array) ($s['zones'] ?? []))];
     }
     /* Liste d'appel de la classe : qui n'a pas composé (absent ou non commencé). */
     $absents = [];
@@ -688,6 +698,99 @@ if ($action === 'noter') {
     });
     if ($c === null) ev_refus('indisponible');
     ev_rep(['ok' => true, 'note' => ev_note20($c, (array) ($s['zones'] ?? []), (float) $ev['bareme']), 'valide' => !empty($c['valide'])]);
+}
+
+if ($action === 'corriger_ia') {
+    /* LOT 2 — Ambassa PRÉPARE la correction d'une partie (texte et photos) :
+       la proposition va dans $c['ia'][k], jamais dans les points. L'enseignant
+       la reprend, la corrige, puis valide. Une partie par appel : une copie de
+       maths en photos vaut plusieurs appels de vision, chacun sous 60 s. */
+    $cid = (string) ($in['cid'] ?? ''); $k = (string) ($in['k'] ?? '');
+    if (!ev_cid_ok($cid)) ev_refus('copie_inconnue');
+    $c0 = ev_lire(ev_copie_fichier($jeton, $cid));
+    if ($c0 === null) ev_refus('copie_inconnue');
+    if (ev_etat_copie($c0) === 'en_cours') ev_refus('copie_en_cours');
+    $s = ev_sujet_fige($jeton, (string) $c0['sujet']) ?? [];
+    $zones = (array) ($s['zones'] ?? []);
+    $z = null;
+    foreach ($zones as $x) { if ((string) $x['k'] === $k) { $z = $x; break; } }
+    if ($z === null) ev_refus('zone');
+    /* Partie sans barème : seule la copie d'un seul tenant (dissertation, sujet
+       sans exercices) se note globalement, sur le barème de l'évaluation. */
+    $max = (float) $z['pts']; $cible = $k;
+    if ($max <= 0) {
+        if (count($zones) !== 1) ev_refus('bareme_zone');
+        $max = (float) $ev['bareme']; $cible = '_total';
+    }
+    $rep = (string) (((array) ($c0['reponses'] ?? []))[$k] ?? '');
+    $listees = (array) (((array) ($c0['photos'] ?? []))[$k] ?? []);
+    $fichiers = [];
+    foreach ($listees as $f) {
+        if (!preg_match('/^z\d{1,2}_[A-Za-z0-9_-]{8}\.(jpg|png)$/', (string) $f)) continue;
+        $p = ev_photos_dir() . '/' . $jeton . '/' . $cid . '/' . $f;
+        if (is_file($p)) $fichiers[] = $p;
+    }
+    /* Photos inscrites sur la copie mais absentes du disque : ce n'est pas
+       « aucune réponse » — l'enseignant doit le savoir, pas lire un 0 sûr. */
+    if ($listees && !$fichiers && trim($rep) === '') ev_refus('photos_absentes');
+    $cleQ = $jeton . ':' . $cid;
+    $rendre = null;
+    if (trim($rep) === '' && !$fichiers) {
+        /* Rien à lire : pas d'appel, pas de quota. */
+        $prop = ['points' => 0.0, 'max' => $max, 'detail' => [], 'lu' => '', 'commentaire' => 'Aucune réponse pour cette partie.',
+                 'confiance' => 'haute', 'illisible' => false, 'photos' => 0, 'modele' => '', 't' => time(), 'vide' => true];
+    } else {
+        $hE = substr(hash('sha256', $moi), 0, 24);
+        if (ev_debit('ia_' . $hE, 20)) ev_refus('debit');
+        /* UN appel à la fois par enseignant : chaque appel de vision garde un
+           processus PHP jusqu'à une minute ; vingt en parallèle satureraient
+           l'hébergement. Verrou non bloquant, libéré à la fin du script. */
+        $verrouIA = @fopen(ev_dir() . '/ia_' . $hE . '.lock', 'c');
+        if ($verrouIA && !flock($verrouIA, LOCK_EX | LOCK_NB)) ev_refus('occupe');
+        /* Quota RÉSERVÉ sous verrou AVANT l'appel (relu dans le verrou : deux
+           requêtes simultanées ne passent pas toutes deux), rendu si l'appel
+           échoue. Compté par COPIE : une partie de plus ou un second avis sur
+           une copie déjà préparée ce mois-ci ne coûte pas une copie, mais reste
+           plafonné (2 appels par partie + 2) : pas de dépense sans fin. */
+        $plafondCopie = 2 * count($zones) + 2;
+        $res = ev_verrou('ens_' . $hE, function () use ($moi, $cleQ, $droits, $plafondCopie) {
+            $i = ev_index_ens($moi);
+            $m = date('Y-m');
+            $i['ia'] = [$m => (array) ($i['ia'][$m] ?? [])];   // les mois passés ne servent plus
+            $n = (int) ($i['ia'][$m][$cleQ] ?? 0);
+            if ($n === 0 && ev_ia_restant($i, $droits) === 0) return 'quota_ia';
+            if ($n >= $plafondCopie) return 'quota_copie';
+            $i['ia'][$m][$cleQ] = $n + 1;
+            return ev_index_ens_ecrire($moi, $i) ? $i : 'indisponible';
+        });
+        if (!is_array($res)) ev_refus((string) $res, ['formule' => $droits['formule']]);
+        $idx = $res;
+        $rendre = function () use ($moi, $cleQ, $hE, &$idx) {
+            $i2 = ev_verrou('ens_' . $hE, function () use ($moi, $cleQ) {
+                $i = ev_index_ens($moi); $m = date('Y-m');
+                $n = (int) ($i['ia'][$m][$cleQ] ?? 0) - 1;
+                if ($n > 0) $i['ia'][$m][$cleQ] = $n; else unset($i['ia'][$m][$cleQ]);
+                ev_index_ens_ecrire($moi, $i);
+                return $i;
+            });
+            if (is_array($i2)) $idx = $i2;
+        };
+        $r = evia_corriger(['titre' => (string) $ev['titre'], 'matiere' => (string) $ev['matiere'], 'classe' => (string) $ev['classe'],
+                            'intro' => (string) ($s['intro'] ?? ''), 'corrigeZone' => (string) (((array) ($s['corrigeZones'] ?? []))[$k] ?? ''),
+                            'corrige' => (string) ($s['corrige'] ?? '')], $z, $max, $rep, $fichiers);
+        if (!$r['ok']) {
+            $rendre();
+            $dr = __DIR__ . '/data/_rate';
+            if (!is_dir($dr)) @mkdir($dr, 0750, true);
+            @file_put_contents($dr . '/evia_erreurs_' . date('Y-m') . '.log', date('c') . ' ' . $r['raison'] . ' ' . str_replace(["\r", "\n"], ' ', (string) ($r['detail'] ?? '')) . "\n", FILE_APPEND | LOCK_EX);
+            ev_refus((string) $r['raison']);
+        }
+        $prop = $r['proposition'];
+    }
+    $prop['cible'] = $cible;
+    $c = ev_copie_modifier($jeton, $cid, function (array &$c) use ($k, $prop) { $c['ia'][$k] = $prop; });
+    if ($c === null) { if ($rendre) $rendre(); ev_refus('indisponible'); }
+    ev_rep(['ok' => true, 'k' => $k, 'proposition' => $prop, 'iaRestant' => ev_ia_restant($idx, $droits)]);
 }
 
 if ($action === 'copie_supprimer') {
