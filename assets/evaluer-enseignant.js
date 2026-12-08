@@ -54,7 +54,10 @@
     ia_illisible: "La réponse d'Ambassa était inexploitable. Réessayez.", copie_en_cours: "L'élève compose encore : attendez la remise, ou ramassez la copie.",
     bareme_zone: "Cette partie n'a pas de barème détecté : notez-la vous-même.", zone: 'Partie introuvable.',
     occupe: 'Ambassa termine une autre copie : réessayez dans un instant.', quota_copie: "Cette copie a déjà reçu tous les avis d'Ambassa permis pour ce mois.",
-    photos_absentes: 'Les photos de cette partie sont introuvables sur le serveur : corrigez-la vous-même.'
+    photos_absentes: 'Les photos de cette partie sont introuvables sur le serveur : corrigez-la vous-même.',
+    matiere_hors_formule: "Cette épreuve est dans une matière que votre formule ne couvre pas. Passez à Prof 2 matières ou Prof toutes matières.",
+    matiere_a_retenir: "Cet aperçu montre le corrigé : il retient d'abord la matière de l'épreuve dans votre formule.",
+    matiere_a_choisir:"Les épreuves de Sciences s'ouvrent avec la PCT ou les SVT : publiez d'abord une épreuve de votre matière."
   };
   var CONFIANCE = { haute: 'lecture sûre', moyenne: 'à vérifier', faible: 'à vérifier de près' };
   /* ── Style Apprendre (08/12/2026, demande de Jacques) : icônes 3D d'Apprendre,
@@ -136,7 +139,7 @@
     afficher('<nav class="ev-onglets" aria-label="Rubriques">'
       + ['liste:Mes évaluations:r-copies:0', 'nouvelle:Nouvelle évaluation:r-crayon:5', 'classes:Mes classes:r-groupe:2'].map(function (o) {
         var p = o.split(':'); return '<button type="button" data-v="' + p[0] + '" style="' + ton(+p[3]) + '" aria-pressed="' + (p[0] === vue) + '">' + i3d(p[2], 26) + p[1] + '</button>';
-      }).join('') + '<span class="ev-pastille" style="margin-left:auto">' + esc(quota) + '</span></nav><div id="vue"></div>');
+      }).join('') + '<a class="ev-onglet-lien" href="/apprendre/#pour-enseignants" title="Les leçons de vos classes, à projeter ou à ajouter au manuel de la classe">Préparer la leçon dans Apprendre</a>' + '<span class="ev-pastille" style="margin-left:auto">' + esc(quota) + '</span></nav><div id="vue"></div>');
     Array.prototype.forEach.call(racine.querySelectorAll('.ev-onglets button'), function (b) { b.onclick = function () { onglets(b.getAttribute('data-v')); }; });
     ({ liste: liste, nouvelle: nouvelle, classes: classes, suivi: suivi })[vue](arg);
   }
@@ -149,7 +152,7 @@
     zone('<p class="ev-chargement">Chargement des évaluations…</p>');
     api({ action: 'liste' }).then(function (r) {
       if (!r.ok) return zone(alerte(esc(msg(r))));
-      if (!r.evaluations.length) { zone('<div class="ev-carte">' + tete('r-copies', 'Mes évaluations', 'Aucune évaluation pour l\'instant', ton(0)) + '<p>Choisissez une épreuve VÉRITAS de votre classe et de votre matière : vous recevez un lien à envoyer par WhatsApp.</p><button class="ev-btn ev-principal" id="bNv">Créer ma première évaluation</button></div>'); $('bNv').onclick = function () { onglets('nouvelle'); }; return; }
+      if (!r.evaluations.length) { zone('<div class="ev-carte">' + tete('r-copies', 'Mes évaluations', 'Aucune évaluation pour l\'instant', ton(0)) + '<p>Choisissez une épreuve VÉRITAS de votre classe et de votre matière : vous recevez un lien à envoyer par WhatsApp.</p><p class="ev-note">Avant l\'évaluation, les leçons de la séquence sont dans <a href="/apprendre/#pour-enseignants">Apprendre</a> : à projeter en classe ou à ajouter au manuel de la classe.</p><button class="ev-btn ev-principal" id="bNv">Créer ma première évaluation</button></div>'); $('bNv').onclick = function () { onglets('nouvelle'); }; return; }
       zone('<div class="ev-liste">' + r.evaluations.map(function (e) {
         return '<article class="ev-carte ev-eval" style="' + tonMat(e.matiere) + '"><div class="ev-ligne"><div class="ev-eval-t">' + i3d(matiere(e.matiere)[1], 44) + '<div><span class="ev-badge ev-b-' + e.etat + '">' + ({ a_venir: 'À venir', ouverte: 'Ouverte', close: 'Close' })[e.etat] + '</span>'
           + (e.classeForum ? ' <span class="ev-badge ev-b-a_venir">Forum de classe</span>' : '')
@@ -205,7 +208,9 @@
     });
     var trop = l.length > 120; l = l.slice(0, 120);
     $('choixListe').innerHTML = l.length ? l.map(function (e) {
-      if (e.verrou) return '<button type="button" disabled aria-disabled="true" title="Réservée aux formules Prof"><b>' + esc(e.ti) + '</b><small>Formule Prof · ' + esc(TYPES[e.t] || e.t) + '</small></button>';
+      if (e.verrou) return e.horsMatiere
+        ? '<button type="button" disabled aria-disabled="true" title="Hors des matières de votre formule"><b>' + esc(e.ti) + '</b><small>Hors de vos matières · ' + esc(TYPES[e.t] || e.t) + '</small></button>'
+        : '<button type="button" disabled aria-disabled="true" title="Réservée aux formules Prof"><b>' + esc(e.ti) + '</b><small>Formule Prof · ' + esc(TYPES[e.t] || e.t) + '</small></button>';
       return '<button type="button" data-id="' + esc(e.id) + '" aria-pressed="' + (choix.indexOf(e.id) >= 0) + '"><b>' + esc(e.ti) + '</b><small>' + esc(TYPES[e.t] || e.t) + ' · ' + duree(e.min) + (e.nl ? ' · ' + e.nl + ' leçon' + (e.nl > 1 ? 's' : '') + ' évaluée' + (e.nl > 1 ? 's' : '') : '') + (e.pub ? ' · corrigé public' : '') + '</small></button>';
     }).join('') + (trop ? '<p class="ev-note">Affinez la recherche : seules les 120 premières épreuves sont affichées.</p>' : '') : '<p class="ev-note">Aucune épreuve pour ce choix.</p>';
     Array.prototype.forEach.call($('choixListe').querySelectorAll('button[data-id]'), function (b) {
@@ -229,10 +234,29 @@
     Array.prototype.forEach.call(f.querySelectorAll('[data-ap]'), function (b) { b.onclick = function () { apercu(b.getAttribute('data-ap')); }; });
     reglages();
   }
-  function apercu(id) {
+  var NOMS_MAT = { maths: 'mathématiques', pct: 'PCT', svt: 'SVT', francais: 'français', hgecm: 'histoire-géographie et ECM', philo: 'philosophie', info: 'informatique' };
+  function nomMat(m) { return NOMS_MAT[m] || m; }
+  function apercu(id, plus) {
     var a = $('apercu');
     a.innerHTML = '<div class="ev-carte"><p class="ev-chargement">Assemblage du sujet…</p></div>';
-    api({ action: 'apercu', id: id }).then(function (r) {
+    var corps = { action: 'apercu', id: id };
+    if (plus) { corps.retenir = true; corps.matiere = plus; }
+    api(corps).then(function (r) {
+      if (!r.ok && r.raison === 'matiere_a_retenir' && !plus) {
+        /* Matière encore libre : l'aperçu (sujet + corrigé) la retient, après accord. */
+        var opts = r.options && r.options.length ? r.options : [r.matiere];
+        var m = opts[0];
+        if (opts.length > 1) {
+          var rep = window.prompt('Cette épreuve de Sciences s\'ouvre avec la PCT ou les SVT. Tapez la matière à retenir : ' + opts.map(nomMat).join(' ou '), nomMat(opts[0]));
+          if (rep == null) { a.innerHTML = ''; return; }
+          rep = rep.trim().toLowerCase();
+          m = opts.filter(function (o) { return o === rep || nomMat(o).toLowerCase() === rep; })[0];
+          if (!m) { a.innerHTML = alerte('Matière non reconnue : choisissez ' + esc(opts.map(nomMat).join(' ou ')) + '.'); return; }
+        }
+        var reste = (r.maxMatieres || 0) - (r.matieres || []).length;
+        if (!window.confirm('Ouvrir cet aperçu retient « ' + nomMat(m) + ' » dans votre formule (' + reste + ' place' + (reste > 1 ? 's' : '') + ' libre' + (reste > 1 ? 's' : '') + ', libérable après 30 jours). Continuer ?')) { a.innerHTML = ''; return; }
+        apercu(id, m); return;
+      }
       if (!r.ok) { a.innerHTML = alerte(esc(msg(r))); return; }
       a.innerHTML = '<div class="ev-carte"><div class="ev-ligne"><h2>' + esc(r.fiche.ti) + '</h2><button class="ev-btn ev-second ev-petit" id="bFermeAp">Fermer l\'aperçu</button></div>'
         + '<p class="ev-note">Ce que verra l\'élève, découpé en ' + r.zones.length + ' partie' + (r.zones.length > 1 ? 's' : '') + ' de réponse. Barème détecté : ' + note(r.baremeDetecte) + ' pt' + (r.baremeDetecte > 1 ? 's' : '') + '.</p>'

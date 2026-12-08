@@ -14,7 +14,7 @@
   "use strict";
   var API = "/api/ia_proxy.php", MAXQ = 600, MAXCTX = 7000;
   var PALIERS = { anon: "sans compte", free: "compte gratuit", starter: "Starter", pro: "Pro", elite: "Élite", famille: "Famille",
-    prof3: "Prof 3 classes", prof6: "Prof 6 classes", proftout: "Prof toutes classes", teach: "Enseignant", admin: "Administration" };
+    prof3: "Prof 3 classes", prof6: "Prof 6 classes", proftout: "Prof toutes matières", profmat1: "Prof 1 matière", profmat2: "Prof 2 matières", teach: "Enseignant", admin: "Administration" };
   var IDEES = ["Explique-moi cette leçon autrement", "Donne-moi un exemple tiré de la vie au Cameroun", "Pose-moi un petit exercice et corrige-le"];
 
   function jeton() { try { return W.localStorage.getItem("vrt_app_jeton") || W.sessionStorage.getItem("_vrtCT") || ""; } catch (e) { return ""; } }

@@ -17,7 +17,7 @@ require_once __DIR__ . '/_json_boot.php'; // en TOUTE première instruction : au
 //   • La lecture sans clé ne renvoie QUE les documents et blocs publiés.
 //
 // RÉSERVÉ AUX FORMULES ENSEIGNANT (19/11/2026)
-//   Le manuel collaboratif est vendu avec les formules Prof (3, 6, toutes classes).
+//   Le manuel collaboratif est vendu avec les formules Prof (1, 2 ou toutes matières ; anciennes 3 / 6 classes).
 //   Il se créait pourtant sans compte : n'importe qui composait des manuels gratuits.
 //   • CRÉER exige un jeton de compte (en-tête X-Vrt-Token) dont la formule est
 //     enseignante (vrt_formule_enseignant) ; le compte devient « proprio » du manuel.
@@ -207,7 +207,7 @@ function man_proprio_actif(array $m, ?array $db): bool {
     return $p !== null && vrt_formule_enseignant($p, $db);
 }
 
-const MAN_MSG_FORMULE = 'Les manuels collaboratifs font partie des formules enseignant (Prof 3 classes, 6 classes ou toutes classes).';
+const MAN_MSG_FORMULE = 'Les manuels collaboratifs font partie des formules enseignant (Prof 1 matière, 2 matières ou toutes matières).';
 
 function man_entete(array $m): array {
     return ['id' => $m['id'], 'titre' => $m['titre'], 'classe' => $m['classe'], 'matiere' => $m['matiere'],

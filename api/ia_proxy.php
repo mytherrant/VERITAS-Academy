@@ -467,7 +467,7 @@ if ($utilisateurVerifie === '') {
             date('c') . ' [IA_TIER_UNPROVEN] palier ' . $userTier . ' réclamé sans jeton — ramené à free. ip=' . $ip
             . ' userId=' . substr((string) $userId, 0, 40) . "\n", FILE_APPEND);
         $userTier = 'free';
-    } elseif (in_array($userTier, ['elite', 'famille', 'prof6', 'proftout'], true)) {
+    } elseif (in_array($userTier, ['elite', 'famille', 'prof6', 'profmat2', 'proftout'], true)) {
         $userTier = 'pro';   // abonné non prouvé : quota confortable, jamais le maximum
     }
 } else {
@@ -485,7 +485,7 @@ if ($utilisateurVerifie === '' && $idInvite !== '') {
     }
 }
 if ($utilisateurVerifie !== '') {
-    if ($abonneAtelier && in_array($userTier, ['anon', 'free', 'starter', 'pro', 'prof3', 'elite', 'famille', 'prof6'], true)) {
+    if ($abonneAtelier && in_array($userTier, ['anon', 'free', 'starter', 'pro', 'prof3', 'profmat1', 'elite', 'famille', 'prof6', 'profmat2'], true)) {
         $userTier = 'teach';
         if (!is_dir($rateDir)) @mkdir($rateDir, 0755, true);
         @file_put_contents($fichierAtelier, ($compteAtelier + 1) . '', LOCK_EX);
@@ -497,7 +497,7 @@ if ($utilisateurVerifie !== '') {
    40 / 80 / 150 pour l'enseignant (12/11/2026). Ils valaient 15 / 50 / 100
    quand les cartes disaient 5 / 30 / « sans limite ». */
 $tierDaily = ['anon' => 2, 'free' => 5, 'starter' => 5, 'pro' => 30, 'elite' => 100, 'famille' => 100,
-              'prof3' => 40, 'prof6' => 80, 'proftout' => 150, 'teach' => 120, 'admin' => -1];
+              'prof3' => 40, 'prof6' => 80, 'proftout' => 150, 'profmat1' => 40, 'profmat2' => 80, 'teach' => 120, 'admin' => -1];
 if (function_exists('vrt_droits_formules')) {
     try {
         foreach (vrt_droits_formules(function_exists('vrt_load_db') ? (vrt_load_db() ?: []) : []) as $gD => $vD) {
@@ -1233,7 +1233,7 @@ function server_user_tier(string $userId): string {
                 if (($acc['id'] ?? null) === $userId || ($acc['user'] ?? null) === $userId) { $known = true; break 2; }
             }
         }
-        $rank = ['free' => 0, 'starter' => 1, 'pro' => 2, 'prof3' => 3, 'prof6' => 4, 'elite' => 5, 'famille' => 5, 'proftout' => 6];
+        $rank = ['free' => 0, 'starter' => 1, 'pro' => 2, 'prof3' => 3, 'profmat1' => 3, 'prof6' => 4, 'profmat2' => 4, 'elite' => 5, 'famille' => 5, 'proftout' => 6];
         $best = -1; $bestT = 'free';
         $now = (int) round(microtime(true) * 1000);
         foreach (($db['elearning']['abonnements'] ?? []) as $abo) {
@@ -1254,7 +1254,7 @@ function server_user_tier(string $userId): string {
                 $t = vrt_groupe_droits($p);
                 if ($t === null || !isset($rank[$t])) continue;
             }
-            elseif (preg_match('/^abo_(starter|pro|elite|famille|prof3|prof6|proftout)_[ma]$/', $p, $mg)) $t = $mg[1];
+            elseif (preg_match('/^abo_(starter|pro|elite|famille|prof3|prof6|proftout|profmat1|profmat2)_[ma]$/', $p, $mg)) $t = $mg[1];
             elseif ($p === 'plan4') $t = 'famille';
             elseif ($p === 'plan2') $t = 'starter';
             else $t = 'pro';

@@ -149,9 +149,39 @@ if (!function_exists('ev_dir')) {
         $groupes = function_exists('vrt_droits_compte') ? (array) (vrt_droits_compte($acc, $db)['groupes'] ?? []) : [];
         if (in_array('proftout', $groupes, true)) return ['formule' => 'proftout', 'evals' => -1, 'copies' => 250, 'ia' => 600, 'essai' => false];
         if (in_array('prof6', $groupes, true)) return ['formule' => 'prof6', 'evals' => 25, 'copies' => 200, 'ia' => 300, 'essai' => false];
+        // Par matière (08/12/2026) : mêmes quotas que Prof 6 / Prof 3, épreuves limitées aux matières retenues (ev_matiere_ouverte).
+        if (in_array('profmat2', $groupes, true)) return ['formule' => 'profmat2', 'evals' => 25, 'copies' => 200, 'ia' => 300, 'essai' => false];
+        if (in_array('profmat1', $groupes, true)) return ['formule' => 'profmat1', 'evals' => 10, 'copies' => 120, 'ia' => 100, 'essai' => false];
         if (in_array('prof3', $groupes, true)) return ['formule' => 'prof3', 'evals' => 10, 'copies' => 120, 'ia' => 100, 'essai' => false];
         if (strtolower((string) ($acc['role'] ?? '')) === 'enseignant') return ['formule' => 'essai', 'evals' => 2, 'copies' => 120, 'ia' => 10, 'essai' => true];
         return null;
+    }
+
+    /**
+     * L'épreuve est-elle dans les matières de l'enseignant ? (08/12/2026)
+     * Seules les formules Prof 1 / 2 matières limitent : la matière se retient
+     * à la PUBLICATION ($retenir), pas au simple aperçu. Rend l'état de
+     * vrt_lecon_couverte : ok | a_choisir | complet.
+     */
+    function ev_matiere_ouverte(array $acc, array $db, array $fiche, bool $retenir = false, string $choix = ''): array {
+        $ok = ['etat' => 'ok', 'quoi' => '', 'options' => []];
+        if (!function_exists('vrt_lecon_couverte')) return $ok;
+        $m = vrt_matiere_famille((string) ($fiche['ms'] ?? ''));
+        return vrt_lecon_couverte($acc, ev_droits_matieres($acc, $db), '', $m, $retenir, $choix);
+    }
+    /**
+     * Ce que l'enseignant peut publier, matière par matière. Seules les formules
+     * ENSEIGNANT comptent : une formule élève (Starter…) prise à côté ouvre une
+     * classe d'Apprendre, pas toutes les évaluations. Équipe, Prof toutes
+     * matières et anciennes Prof 3 / 6 classes : aucune limite de matière.
+     * Rend ['classes' => -1|0, 'matieres' => n] pour vrt_lecon_couverte.
+     */
+    function ev_droits_matieres(array $acc, array $db): array {
+        if (function_exists('vrt_compte_equipe') && vrt_compte_equipe($acc)) return ['classes' => -1, 'matieres' => 0];
+        $d = vrt_droits_compte($acc, $db);
+        if (array_intersect((array) ($d['groupes'] ?? []), ['proftout', 'prof3', 'prof6'])) return ['classes' => -1, 'matieres' => 0];
+        $ma = (int) ($d['matieres'] ?? 0);
+        return $ma > 0 ? ['classes' => 0, 'matieres' => $ma] : ['classes' => -1, 'matieres' => 0];
     }
 
     /* ── Catalogue et sujets ───────────────────────────────────────────── */

@@ -87,8 +87,8 @@
 <script src="jeu.js?v=20261201e"></script>
 <script src="labo.js?v=20261118ch"></script>
 <script src="planche3d.js?v=20261116e"></script>
-<script src="verrou.js?v=20261202pk2"></script>
-<script src="tuteur.js?v=s20261208i"></script>
+<script src="verrou.js?v=m20261208b"></script>
+<script src="tuteur.js?v=s20261208pm"></script>
 <script>
 (function(){
   "use strict";
@@ -301,7 +301,7 @@
     droitsVue({action:"droits",id:"vue-prof",token:t}).then(function(j){
       b.disabled=false;
       if(j&&j.ok&&estProf(j)){ try{sessionStorage.setItem("vrt_vue_prof","1")}catch(e){} basculer("prof"); return; }
-      murVue(j&&j.ok?"Votre compte n'a pas de formule enseignant active. La vue Enseignant s'ouvre avec Prof 3 classes, 6 classes ou toutes classes."
+      murVue(j&&j.ok?"Votre compte n'a pas de formule enseignant active. La vue Enseignant s'ouvre avec Prof 1 matière, 2 matières ou toutes matières."
         :"La vue Enseignant est réservée aux formules enseignant. Connectez-vous avec votre compte Prof.");
     }).catch(function(){ b.disabled=false; murVue("Le serveur ne répond pas : la vue Enseignant demande une connexion pour vérifier votre formule."); });
   })});
