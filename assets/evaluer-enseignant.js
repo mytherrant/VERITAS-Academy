@@ -139,7 +139,7 @@
     afficher('<nav class="ev-onglets" aria-label="Rubriques">'
       + ['liste:Mes évaluations:r-copies:0', 'nouvelle:Nouvelle évaluation:r-crayon:5', 'classes:Mes classes:r-groupe:2'].map(function (o) {
         var p = o.split(':'); return '<button type="button" data-v="' + p[0] + '" style="' + ton(+p[3]) + '" aria-pressed="' + (p[0] === vue) + '">' + i3d(p[2], 26) + p[1] + '</button>';
-      }).join('') + '<span class="ev-pastille" style="margin-left:auto">' + esc(quota) + '</span></nav><div id="vue"></div>');
+      }).join('') + '<a class="ev-onglet-lien" href="/apprendre/#pour-enseignants" title="Les leçons de vos classes, à projeter ou à ajouter au manuel de la classe">Préparer la leçon dans Apprendre</a>' + '<span class="ev-pastille" style="margin-left:auto">' + esc(quota) + '</span></nav><div id="vue"></div>');
     Array.prototype.forEach.call(racine.querySelectorAll('.ev-onglets button'), function (b) { b.onclick = function () { onglets(b.getAttribute('data-v')); }; });
     ({ liste: liste, nouvelle: nouvelle, classes: classes, suivi: suivi })[vue](arg);
   }
@@ -152,7 +152,7 @@
     zone('<p class="ev-chargement">Chargement des évaluations…</p>');
     api({ action: 'liste' }).then(function (r) {
       if (!r.ok) return zone(alerte(esc(msg(r))));
-      if (!r.evaluations.length) { zone('<div class="ev-carte">' + tete('r-copies', 'Mes évaluations', 'Aucune évaluation pour l\'instant', ton(0)) + '<p>Choisissez une épreuve VÉRITAS de votre classe et de votre matière : vous recevez un lien à envoyer par WhatsApp.</p><button class="ev-btn ev-principal" id="bNv">Créer ma première évaluation</button></div>'); $('bNv').onclick = function () { onglets('nouvelle'); }; return; }
+      if (!r.evaluations.length) { zone('<div class="ev-carte">' + tete('r-copies', 'Mes évaluations', 'Aucune évaluation pour l\'instant', ton(0)) + '<p>Choisissez une épreuve VÉRITAS de votre classe et de votre matière : vous recevez un lien à envoyer par WhatsApp.</p><p class="ev-note">Avant l\'évaluation, les leçons de la séquence sont dans <a href="/apprendre/#pour-enseignants">Apprendre</a> : à projeter en classe ou à ajouter au manuel de la classe.</p><button class="ev-btn ev-principal" id="bNv">Créer ma première évaluation</button></div>'); $('bNv').onclick = function () { onglets('nouvelle'); }; return; }
       zone('<div class="ev-liste">' + r.evaluations.map(function (e) {
         return '<article class="ev-carte ev-eval" style="' + tonMat(e.matiere) + '"><div class="ev-ligne"><div class="ev-eval-t">' + i3d(matiere(e.matiere)[1], 44) + '<div><span class="ev-badge ev-b-' + e.etat + '">' + ({ a_venir: 'À venir', ouverte: 'Ouverte', close: 'Close' })[e.etat] + '</span>'
           + (e.classeForum ? ' <span class="ev-badge ev-b-a_venir">Forum de classe</span>' : '')

@@ -50898,6 +50898,11 @@ window._mesMatieresSave = async function(){
    `n` est le nombre de pages : il n'est pas écrit ici mais lu à l'affichage
    quand l'information existe, pour ne jamais annoncer un compte périmé. */
 window.VERITAS_ACCES = [
+  /* 03/12/2026 — Apprendre manquait à l'espace de TOUS les profils connectés,
+     alors que c'est la porte payante principale (packs élève, formules Prof). */
+  {u:'/apprendre/',          t:'Apprendre',               i:'lc-graduation',
+   d:'Toutes les matières, leçon par leçon, selon la progression MINESEC.',
+   p:['eleve','enseignant','parent']},
   {u:'/corriges/',           t:'Corrigés des cahiers',    i:'lc-check',
    d:'Chaque exercice corrigé et expliqué, en accès libre.',
    p:['eleve','enseignant','parent']},
