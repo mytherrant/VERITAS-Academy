@@ -171,12 +171,12 @@
     var esc = A0.esc;
     var b = document.createElement("button");
     b.type = "button"; b.className = "amb-bulle"; b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-controls", "ambPanneau");
-    b.innerHTML = '<img src="/ambassa-avatar.png" alt="" width="52" height="52" loading="eager"><span class="amb-pt' + (jeton() ? ' ok' : '') + '" aria-hidden="true"></span>' +
+    b.innerHTML = '<img src="/assets/ambassa-avatar.webp" alt="" width="52" height="52" loading="eager"><span class="amb-pt' + (jeton() ? ' ok' : '') + '" aria-hidden="true"></span>' +
       '<span class="amb-lib"><b>Prof. Ambassa</b><small>Une question ?</small></span>';
     b.setAttribute("aria-label", "Poser une question au Prof. Ambassa, ton tuteur IA");
     var p = document.createElement("div");
     p.id = "ambPanneau"; p.className = "amb-p"; p.hidden = true; p.setAttribute("role", "dialog"); p.setAttribute("aria-labelledby", "ambT");
-    p.innerHTML = '<div class="amb-h"><img src="/ambassa-avatar.png" alt="" width="44" height="44"><div><b id="ambT">Prof. Ambassa</b><small>Ton tuteur IA · <span class="amb-sur"></span></small></div>' +
+    p.innerHTML = '<div class="amb-h"><img src="/assets/ambassa-avatar.webp" alt="" width="44" height="44"><div><b id="ambT">Prof. Ambassa</b><small>Ton tuteur IA · <span class="amb-sur"></span></small></div>' +
       '<button type="button" class="amb-x" aria-label="Fermer">' + '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
       '<div class="amb-etat"></div>' +
       '<div class="amb-fil" aria-live="polite"><div class="amb-m amb-ia"><p>Bonjour ! Pose-moi ta question : je t\'explique autrement, avec un exemple ou un exercice corrigé.</p></div></div>' +
@@ -256,7 +256,7 @@
     sec.className = "tuteur";
     sec.setAttribute("aria-labelledby", "tuteurT");
     sec.innerHTML =
-      '<div class="tuteur-t"><img src="../ambassa-avatar.png" alt="" width="44" height="44" loading="lazy">' +
+      '<div class="tuteur-t"><img src="../assets/ambassa-avatar.webp" alt="" width="44" height="44" loading="lazy">' +
       '<div><h2 id="tuteurT">Une question sur la leçon ?</h2><p>Le Prof. Ambassa, ton tuteur IA, t\'explique autrement, avec un exemple ou un exercice corrigé.</p>' +
       '<button type="button" class="oi-a tuteur-ouvrir" aria-controls="ambPanneau">Poser ma question au Prof. Ambassa <span aria-hidden="true">›</span></button></div></div>';
     racine.appendChild(sec);

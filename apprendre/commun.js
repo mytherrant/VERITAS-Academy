@@ -185,8 +185,13 @@
     flamme: "r-flamme", cadeau: "r-cadeau", livre: "r-livres", plume: "r-stylo", cible: "r-cible", boussole: "r-boussole",
     horloge: "r-horloge", manette: "r-manette", chrono: "r-sablier", fiole: "r-chimie", calcul: "r-calculatrice", aide: "r-question"
   };
+  /* 08/12/2026 — « alléger les icônes » (Jacques) : chaque illustration existe aussi
+     en 64 px (/assets/3d/p/, ~2 Ko). Le navigateur choisit selon la taille AFFICHÉE
+     (sizes="auto", Chrome/Edge — la feuille agrandit souvent l'icône au-delà de
+     l'attribut width) et ne charge une icône qu'à l'approche de l'écran (lazy).
+     Repli des autres navigateurs : au moins 40 px. */
   function img3d(f, taille, cls, extra) {
-    return '<img class="i3d' + (cls ? " " + cls : "") + '" src="' + D3 + f + '.webp" width="' + taille + '" height="' + taille + '" alt="" aria-hidden="true" decoding="async" draggable="false"' + (extra || "") + '>';
+    return '<img class="i3d' + (cls ? " " + cls : "") + '" src="' + D3 + f + '.webp" srcset="' + D3 + "p/" + f + ".webp 64w, " + D3 + f + '.webp 128w" sizes="auto, ' + Math.max(40, taille) + 'px" loading="lazy" width="' + taille + '" height="' + taille + '" alt="" aria-hidden="true" decoding="async" draggable="false"' + (extra || "") + '>';
   }
   function ico(id, taille) { taille = taille || 26; if (M3D[id]) return img3d(M3D[id], taille, "i3d-m"); return '<svg width="' + taille + '" height="' + taille + '" aria-hidden="true"><use href="' + ICO + '#' + id + '"/></svg>'; }
   /* Remplace, dans un fragment déjà dans la page, les <svg><use href="…#id"> statiques par leur icône 3D. */
