@@ -1,3 +1,10 @@
+## Apprendre : Économie sociale et familiale (ESF) de 1re A, lot 23 à verrou (09/12/2026, branche apprendre-esf-1re-lot23)
+
+Suite du lot 22 (ESF de Tle A, #554). L'ESF de 1re A n'avait que 2 leçons gratuites sur 21 rangs (1 notions, 3 signes d'alarme). 6 leçons NOUVELLES à verrou, 1re A seulement (6 JSON) : rang 2 `1re-a-esf-indices-bonne-sante` (Mbalmayo, courbe 3,2 → 6,8 → 8,6 kg), rang 4 `1re-a-esf-tableau-vaccination` (Garoua, calendrier du PEV, plan de rattrapage), rang 10 `1re-a-esf-maladies-nutritionnelles` (Maroua, kwashiorkor, bracelet MUAC 11 cm), rang 12 `1re-a-esf-suralimentation-sous-alimentation` (Yaoundé, IMC ≈ 33,1, retard de croissance), rang 13 `1re-a-esf-protection-environnement` (Douala, pollution domestique, compostage 67 %), rang 19 `1re-a-esf-documents-familiaux` (Bamenda, classement en 5 catégories). Modules ESF de 1re A déclarés dans la source.
+
+- **Sources et JSON HORS DÉPÔT** (artifact privé + zip). Aperçus seuls (bloc « AJOUT lot 23 ESF 1re A (abonnés) » dans apercus-1re-a.js).
+- Restent en ESF 1re A : rangs 5 à 9 (matelassage, poignets de cuisine), 11, 14 à 18 (traitement des maladies nutritionnelles, TP de cuisine), 20-21 (repassage et pliage).
+
 ## Apprendre : ECM de 6e, lot 1 gratuit (09/12/2026, branche ecm-6e-lot1)
 
 Demande de Jacques : « continue » (après la géographie de 6e complète). L'ECM de 6e n'avait AUCUNE leçon (ni gratuite ni à verrou), aucune PR ouverte. Fichier `apprendre/_src/51-ecm-6e.js` (en-tête des fichiers de géographie 6e, `apc()` adapté : module « Éducation à la citoyenneté de 6e »), 3 leçons GRATUITES avec évaluation APC : rang 1 `6e-ecm-notion-citoyennete` (lever des couleurs à Mbalmayo, symboles de l'État, vote à 20 ans), rang 2 `6e-ecm-la-famille` (formes de famille, arbre généalogique 2-4-8-16), rang 3 `6e-ecm-le-mariage` (coutumier / civil / religieux, libre consentement, mariage forcé puni, acte de mariage et livret de famille). Suite : rangs 4 à 22 (TD dot, droits et devoirs familiaux, état civil, route, école, divorce, succession, droits de l'homme, abus sur les enfants, délinquance juvénile).
