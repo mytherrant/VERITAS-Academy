@@ -477,6 +477,8 @@
      suit celle de ce fichier : MODIFIER varier3d.js ⇒ relever la clé ?v= de commun.js
      dans les pages d'Apprendre. */
   (function () {
+    /* hors navigateur (bancs d'essai qui chargent ce fichier dans node) : rien à faire */
+    if (typeof document === 'undefined' || typeof window === 'undefined') return;
     if (window.vrtVarier3d || document.querySelector('script[src*="/assets/varier3d.js"]')) return;
     var moi = document.querySelector('script[src*="commun.js"]');
     var v = ((moi && moi.getAttribute('src')) || '').split('?v=')[1] || '1';
@@ -484,6 +486,7 @@
     (document.head || document.documentElement).appendChild(s);
   })();
   function cssPanneaux() {
+    if (typeof document === 'undefined') return;     /* bancs d'essai hors navigateur */
     if (document.querySelector('link[href*="panneaux-abo.css"]')) return;
     var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/panneaux-abo.css?v=20261208j"; document.head.appendChild(l);
   }
