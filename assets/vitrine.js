@@ -4170,8 +4170,8 @@
   var M3D = { 'm-francais': 'r-francais', 'm-anglais': 'r-anglais', 'm-maths': 'r-maths', 'm-pct': 'r-physique', 'm-pct-violet': 'r-physique',
     'm-pct-orange': 'r-chimie', 'm-svt': 'r-svt', 'm-histoire': 'r-histoire', 'm-geo': 'r-globe', 'm-ecm': 'r-ecm', 'm-philo': 'r-parchemin',
     'm-info': 'r-info', 'm-langues-bleu': 'r-allemand', 'm-langues-orange': 'r-espagnol', 'm-langues-vert': 'r-italien',
-    'm-langues': 'r-chinois', 'm-langues-teal': 'r-arabe', 'm-lcn': 'r-tambour', 'm-lcn-violet': 'r-tambour',
-    'm-antique': 'r-antique', 'm-antique-teal': 'r-antique', 'm-eps': 'r-ballon', 'm-arts': 'r-palette', 'm-tm': 'r-outils',
+    'm-langues': 'r-chinois', 'm-langues-teal': 'r-arabe', 'm-lcn': 'r-tambour', 'm-lcn-violet': 'r-couronne',
+    'm-antique': 'r-antique', 'm-antique-teal': 'r-bouclier', 'm-eps': 'r-ballon', 'm-arts': 'r-palette', 'm-tm': 'r-outils',
     'm-esf': 'r-marmite', 'm-orient': 'r-boussole', 'p-eleve': 'r-profil', 'p-parent': 'r-maison', 'p-enseignant': 'r-ecole' };
   var I3D = { 'i-megaphone': 'r-megaphone', 'i-calendar': 'r-calendrier', 'i-clipboard-check': 'r-presse-papier', 'i-pen': 'r-crayon',
     'i-award': 'r-trophee', 'i-badge': 'r-trophee', 'i-message': 'r-bulle', 'i-clock': 'r-horloge', 'i-book-open': 'r-livre-ouvert',
@@ -4253,4 +4253,21 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', poser); else poser();
   setTimeout(poser, 1200);
+})();
+
+/* ============================================================================
+ *  ILLUSTRATIONS 3D VARIÉES DANS UNE MÊME GRILLE  (08/12/2026)
+ *  « Même icônes, varie » (Jacques) : charge le module partagé
+ *  assets/varier3d.js, avec la version de ce fichier-ci — la CI la recalcule
+ *  d'après le contenu de TOUS les assets, varier3d.js compris : une
+ *  modification du module change donc l'URL, jamais de vieux cache.
+ * ==========================================================================*/
+(function () {
+  'use strict';
+  if (window.vrtVarier3d || document.querySelector('script[src*="/assets/varier3d.js"]')) return;
+  var moi = document.currentScript || document.querySelector('script[src*="/assets/vitrine.js"]');
+  var v = ((moi && moi.src) || '').split('?v=')[1] || '1';
+  var s = document.createElement('script');
+  s.src = '/assets/varier3d.js?v=' + v; s.defer = true;
+  (document.head || document.documentElement).appendChild(s);
 })();
