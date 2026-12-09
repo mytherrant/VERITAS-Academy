@@ -477,6 +477,7 @@
      suit celle de ce fichier : MODIFIER varier3d.js ⇒ relever la clé ?v= de commun.js
      dans les pages d'Apprendre. */
   (function () {
+    if (typeof document === "undefined") return; /* bancs Node sans DOM */
     if (window.vrtVarier3d || document.querySelector('script[src*="/assets/varier3d.js"]')) return;
     var moi = document.querySelector('script[src*="commun.js"]');
     var v = ((moi && moi.getAttribute('src')) || '').split('?v=')[1] || '1';
