@@ -522,11 +522,21 @@
       alt: '<a class="vpa-alt" href="/app.html#abonnement?plan=' + idA + '">ou <b><span data-vrt-prix="' + idA + '">' + prixConnu(idA, f.an) + '</span> F</b> l’année</a>',
       av: avantages(f, c).map(esc), non: f.non, href: "/app.html#abonnement?plan=" + idM, cta: "Choisir " + f.nom });
   }
-  function carteHumain(c, m) {
-    var txt = "Bonjour VÉRITAS, je souhaite un devis pour un accompagnement" + (c ? " en " + c : "") + (m ? " (" + m + ")" : "") + " : suivi particulier en ligne / répétitions à domicile. Ville et quartier : ";
-    return panneau({ teinte: "violet", haut: [HUMAIN.pour], nom: HUMAIN.nom, lib: "Tarif", unite: "réponse sous 24 h",
-      av: HUMAIN.points.map(gras), href: "https://wa.me/" + WA_VERITAS + "?text=" + encodeURIComponent(txt), ext: true, cta: HUMAIN.bouton,
-      lien: HUMAIN.lien ? [HUMAIN.lien, HUMAIN.lienT] : null });
+  /* 14/12/2026 — « Pour les packs, évite la surcharge : mets les panneaux principaux et,
+     pour les séquences, juste les liens sans panneaux » (Jacques). Les panneaux restent
+     pour l'examen et le trimestre ; les séquences du trimestre en cours deviennent des
+     liens directs (nom, prix, flèche), puis un lien vers les six séquences. */
+  function liensSequences() {
+    var fs = FORMULES.filter(function (f) { return f.g === "seq"; })[0];
+    if (!fs) return "";
+    var l = [2 * TRI_N - 1, 2 * TRI_N].map(function (n) {
+      var id = "pack_seq" + n;
+      return '<a class="vsq-l" href="/app.html#abonnement?plan=' + id + '"><b>Séquence ' + n + '</b>' +
+        (n === SEQ_N ? '<span class="vsq-now">en cours</span>' : '') +
+        '<em><span data-vrt-prix="' + id + '">' + prixConnu(id, fs.prix) + '</span> F</em><i aria-hidden="true">›</i></a>';
+    }).join("");
+    return '<nav class="vsq" aria-label="Packs séquence"><p class="vsq-t">Ou une seule séquence <small>valable jusqu’au 31 juillet</small></p>' + l +
+      '<a class="vsq-tout" href="/app.html#tarifs">Voir les six séquences <span aria-hidden="true">›</span></a></nav>';
   }
   /* Une info sans cadre : titre facultatif, une phrase, un lien coloré en dessous. */
   function infoLien(t, d, h, lien, cl) {
@@ -575,24 +585,25 @@
     var conseil = ex ? "examen" : "trim", ens = obj(oc.enseignant);
     /* Accueil : la vitrine complète. Leçon, matière, quiz : la formule conseillée en entier, les deux
        autres résumées en une ligne, le professeur en un lien (le mur d'une leçon passait 2 800 px). */
-    var compact = ctx !== "accueil", fc = FORMULES.filter(function (f) { return f.g === conseil; })[0] || FORMULES[0];
+    /* Panneaux : les packs principaux (examen, trimestre) ; les séquences en simples liens (liensSequences). */
+    var PRINC = FORMULES.filter(function (f) { return f.g !== "seq"; }), seqs = liensSequences();
+    var compact = ctx !== "accueil", fc = PRINC.filter(function (f) { return f.g === conseil; })[0] || PRINC[0];
+    var grille = function (cl, html) { return html ? '<div class="vpa-grille ' + cl + '">' + html + '</div>' : ''; };
+    var prof = oc.humainActif === false ? "" : infoLien("Besoin d'un professeur à côté de toi ?", HUMAIN.tarif + " Suivi en ligne ou répétitions à domicile.", "https://wa.me/" + WA_VERITAS + "?text=" + encodeURIComponent("Bonjour VÉRITAS, je souhaite un devis pour un accompagnement" + (c ? " en " + c : "") + (m ? " (" + m + ")" : "") + " : suivi particulier en ligne / répétitions à domicile. Ville et quartier : "), "Demander un devis", "oi-prof");
     if (compact) return '<aside class="offre offre-' + ctx + ' offre-compacte" aria-label="' + esc(titre) + '"><p class="offre-t">' + esc(titre) + '</p>' +
       '<h2 class="offre-h">' + esc(txt(oc.titre) || "Choisis ton pack") + '</h2>' +
-      '<div class="vpa-grille vpa-g3">' + [fc].concat(FORMULES.filter(function (f) { return f !== fc; })).map(function (f) { return carteFormule(f, f === fc, c, f !== fc); }).join("") + '</div>' +
+      grille("vpa-g3", (fc ? [fc] : []).concat(PRINC.filter(function (f) { return f !== fc; })).map(function (f) { return carteFormule(f, f === fc, c, f !== fc); }).join("")) + seqs +
       /* 20/11/2026 « ici c'est touffu : mets juste les infos avec lien coloré en bas pour y accéder ;
          pour les livrets, fais défiler les couvertures » : plus d'encadrés, une info = une ligne + un lien coloré. */
       '<div class="offre-infos">' +
       infoLien("", "Paiement Orange Money ou MTN MoMo. Chaque pack ouvre sa période dans ta classe et reste valable jusqu'au 31 juillet.", "/app.html#tarifs", "Voir tous les packs", "oi-pay") +
-      (oc.humainActif === false ? "" : infoLien("Besoin d'un professeur à côté de toi ?", HUMAIN.tarif + " Suivi en ligne ou répétitions à domicile.", "https://wa.me/" + WA_VERITAS + "?text=" + encodeURIComponent("Bonjour VÉRITAS, je souhaite un devis pour un accompagnement" + (c ? " en " + c : "") + " : suivi particulier en ligne / répétitions à domicile. Ville et quartier : "), "Demander un devis", "oi-prof")) +
-      (oc.cahiers === false ? "" : blocLivrets(c, cah)) +
+      prof + (oc.cahiers === false ? "" : blocLivrets(c, cah)) +
       '</div></aside>';
     return '<aside class="offre offre-' + ctx + '" aria-label="' + esc(titre) + '"><p class="offre-t">' + esc(titre) + '</p>' +
       '<h2 class="offre-h">' + esc(txt(oc.titre) || "Choisis ton pack") + '</h2>' +
-      '<div class="vpa-grille vpa-g4">' +
-      FORMULES.map(function (f) { return carteFormule(f, f.g === conseil, c); }).join("") +
-      (oc.humainActif === false ? "" : carteHumain(c, m)) + '</div>' +
-      (txt(oc.note) ? '<p class="offre-n">' + gras(txt(oc.note)) + '</p>' : '<p class="offre-n">On paie la période qu\'on étudie : une séquence, un trimestre (deux séquences) ou le pack spécial examen pour réviser toute l\'année. <a href="/app.html#tarifs">Voir les six séquences et les trois trimestres</a>. Paiement Orange Money ou MTN MoMo.</p>') +
-      (oc.cahiers === false ? "" : '<div class="offre-infos offre-livrets">' + blocLivrets(c, cah) + '</div>') +
+      grille("vpa-g3", PRINC.map(function (f) { return carteFormule(f, f.g === conseil, c); }).join("")) + seqs +
+      (txt(oc.note) ? '<p class="offre-n">' + gras(txt(oc.note)) + '</p>' : '<p class="offre-n">On paie la période qu\'on étudie : une séquence, un trimestre (deux séquences) ou le pack spécial examen pour réviser toute l\'année. Paiement Orange Money ou MTN MoMo.</p>') +
+      '<div class="offre-infos offre-livrets">' + prof + (oc.cahiers === false ? "" : blocLivrets(c, cah)) + '</div>' +
       (ens.actif === false ? "" : lienOffre(txt(ens.h) || "/app.html#tarifs", txt(ens.t) || "Enseignant ? Les formules multi-classes", txt(ens.d) || "3 classes, 6 classes ou toutes, dès 2 500 F par mois : leçons à projeter, fiches à distribuer, épreuves corrigées.", PICTO_CLE, "ol-ens")) +
       '</aside>';
   }
