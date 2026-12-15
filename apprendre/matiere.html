@@ -62,7 +62,7 @@ a.lg:hover{background:var(--kp)}
 .chap.cible{box-shadow:0 0 0 3px #FFC93C}
 .prog-t{display:flex;align-items:baseline;margin:30px 0 12px}.prog-t h2{font:700 22px var(--serif);color:var(--titre);margin:0}
 </style>
-<link rel="stylesheet" href="relief3d.css?v=s20261214a">
+<link rel="stylesheet" href="relief3d.css?v=s20261215k">
 </head>
 <body class="eleve">
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -82,9 +82,9 @@ a.lg:hover{background:var(--kp)}
 <script src="atelier.js?v=20261110a"></script>
 <script src="charge.js?v=e6c339ac"></script>
 <script src="commun.js?v=z20261214a"></script>
-<script src="jeu.js?v=20261201e"></script>
+<script src="jeu.js?v=20261215a"></script>
 <script src="tuteur.js?v=s20261208pm"></script>
-<script src="calendrier.js?v=s20261208a"></script>
+<script src="calendrier.js?v=s20261215c"></script>
 <script>
 (function(){
   "use strict";
@@ -161,6 +161,9 @@ a.lg:hover{background:var(--kp)}
       (nred?'<button type="button" aria-pressed="false" data-f="red" style="--k:#9A6F00;--kp:#FFF3CC">Leçons rédigées<span class="cpt">'+nred+'</span></button>':'')+
       trims.map(function(t){return '<button type="button" aria-pressed="false" data-f="'+esc(t)+'" style="'+teinte(TRIM[t]||PAL[3])+'">'+esc(t)+'</button>'}).join("")+
     '</nav>'+
+    /* 15/12/2026 « alléger » : « Début offert » n'est plus répété sur chaque leçon ; une ligne le dit une fois,
+       seules les leçons « Gratuit » (l'exception) gardent leur étiquette. */
+    (Object.keys(red).some(function(n){return LE[red[n]]&&LE[red[n]].verrou})?'<p class="prog-leg">Chaque leçon s\'ouvre sur son début, offert ; celles marquées <b>Gratuit</b> sont en entier. Un pack ouvre la suite.</p>':'')+
     /* 13/11/2026 : les leçons d'abord, l'offre payante après (elle coupait la page en deux). */
     '<div id="liste"></div>'+
     /* l'encart des professeurs passe sous les leçons (14/11/2026) */

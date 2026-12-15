@@ -143,16 +143,22 @@
     var note = ex
       ? "Décision n° 966/26/MINESEC du 1ᵉʳ oct. 2026, session 2027."
       : "Classe de " + c + " : pas d'examen officiel cette année, mais six séquences et des compositions qui comptent pour le passage.";
-    var proch = venir.filter(function (e) { return e !== cible; }).slice(0, 5);
+    /* 15/12/2026 « alléger » : les trois prochaines échéances suffisent (cinq avant). */
+    var panneau = !!(ex && cible && cible.cle);
+    var proch = venir.filter(function (e) { return !panneau || e !== cible; }).slice(0, 3);
     el.innerHTML =
-      '<div class="cal-g">' +
-      '<div class="cal-cpt"' + (cible ? ' data-cible="' + (enCours ? cible.a : cible.de).getTime() + '"' : "") + '>' +
+      '<div class="cal-g' + (panneau ? '' : ' cal-g1') + '">' +
+      /* 15/12/2026 « je veux juste ceci, enlève sur congés de Noël » (Jacques) : le panneau
+         n'existe que pour le compte à rebours de l'EXAMEN ; les autres classes (et l'après-examen)
+         n'en ont plus — les vacances restent dans la liste des prochaines échéances. */
+      (panneau ?
+      '<div class="cal-cpt" data-cible="' + (enCours ? cible.a : cible.de).getTime() + '">' +
         '<p class="cal-sur">' + si("i-clock", 16) + ' ' + esc(titre) + '</p>' +
-        (cible ? '<div class="cal-chiffres" role="timer" aria-live="off"><span class="cal-u-j"><b data-u="j">–</b><small>jours</small></span><span><b data-u="h">–</b><small>heures</small></span><span><b data-u="m">–</b><small>min</small></span><span><b data-u="s">–</b><small>s</small></span></div>' +
+        '<div class="cal-chiffres" role="timer" aria-live="off"><span class="cal-u-j"><b data-u="j">–</b><small>jours</small></span><span><b data-u="h">–</b><small>heures</small></span><span><b data-u="m">–</b><small>min</small></span><span><b data-u="s">–</b><small>s</small></span></div>' +
           trajet(now, enCours ? cible.de : RENTREE, enCours ? cible.a : cible.de, enCours) +
-          '<p class="cal-quand">' + si(cible.vac ? "i-star" : "i-calendar", 16) + '<span>' + esc(cible.t) + ' · ' + periode(cible) + '</span></p>' : '<p class="cal-quand">Rentrée 2027-2028 le 6 sept. 2027.</p>') +
+          '<p class="cal-quand">' + si("i-calendar", 16) + '<span>' + esc(cible.t) + ' · ' + periode(cible) + '</span></p>' +
         (note ? '<p class="cal-note">' + esc(note) + '</p>' : "") +
-      '</div>' +
+      '</div>' : '') +
       '<div class="cal-an">' +
         '<p class="cal-sit"><b>' + esc(sit.t) + '</b><span>' + sit.p + ' % de l\'année</span></p>' +
         '<div class="cal-barre" role="progressbar" aria-valuenow="' + sit.p + '" aria-valuemin="0" aria-valuemax="100" aria-label="Avancement de l\'année scolaire"><i style="width:' + sit.p + '%"></i>' +
@@ -533,7 +539,7 @@
       '<div class="ms-pied"><div class="ms-as"><span class="ms-as-tab">' + si("i-lightbulb", 20) + 'Astuce de la semaine</span><p>' + esc(astuce) + '</p></div>' + cta + '</div>' +
       '<p class="ms-note">Semaine estimée d\'après la progression officielle du MINESEC et le calendrier 2026-2027 : ton professeur peut avoir un peu d\'avance ou de retard.</p>';
     el.hidden = false;
-    if (A.replier) A.replier(el.querySelector(".ms-g"), 6, "matières");
+    if (A.replier) A.replier(el.querySelector(".ms-g"), 4, "matières");
   }
 
   /* ---------- 6. MON EMPLOI DU TEMPS DE RÉVISION (26/11/2026) ----------
@@ -746,7 +752,7 @@
     el.querySelector("#semP-mat").innerHTML = D.liste;
     el.querySelector('[data-s="pied"]').innerHTML = D.pied;
     el.querySelector("#semV-jour").hidden = !E;
-    if (A.replier) A.replier(el.querySelector("#semP-mat .ms-g"), 6, "matières");
+    if (A.replier) A.replier(el.querySelector("#semP-mat .ms-g"), 4, "matières");
     el.hidden = false;
     vue(el);
   }
