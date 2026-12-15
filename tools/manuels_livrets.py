@@ -92,6 +92,8 @@ def lire_ouvrage(dossier: Path):
             raise Bloque("%s/%s : script ou gestionnaire d'événement dans le HTML" % (slug, s["f"]))
         if re.search(r'\s(?:src|href)\s*=\s*["\']?(?:https?:)?//', h, re.I):
             raise Bloque("%s/%s : ressource externe (le livret doit se suffire)" % (slug, s["f"]))
+        # numéros cerclés des méthodes (① ② … ❶ ❷ …) : en couleur (Jacques, 15/12) → manuel.css .nc
+        h = re.sub(r'(?<!class="nc">)([①-⑳❶-❿➀-➓])', r'<span class="nc">\1</span>', h)
         if 'class="mo' not in h and "class=mo" not in h:
             h = '<article class="mo mat-%s">%s</article>' % (mat, h)
         kind = s.get("kind", "chap")
