@@ -65,6 +65,33 @@ def compacter(h: str) -> str:
     return h.strip()
 
 
+# Icônes des grands titres de rubrique et de « Dans la vie / Vie courante » (Jacques, 15/12) :
+# l'outil pose un data-i selon le libellé, manuel.css dessine l'icône.
+ICONES_RUB = [
+    (r"cours|avant-propos|mode d", "cours"), (r"exercice", "exo"),
+    (r"objectif|bilan|annales|examen|épreuve", "exam"), (r"corrig", "corr"),
+    (r"je fais le point|mémento|memento|retenir", "point"), (r"travaux pratiques|tp\b", "tp"),
+    (r"méthode|methode", "meth"), (r"je lis|lecture|comprends", "lire"),
+    (r"j.écris|orthographe|dictée", "ecrire"), (r"je rédige|rédaction|expression", "rediger"),
+    (r"exemple", "exemple"),
+]
+
+
+def _icone_rub(m):
+    lib = re.sub(r"<[^>]+>", "", m.group(2)).strip().lower()
+    for motif, cle in ICONES_RUB:
+        if re.search(motif, lib):
+            return '%s data-i="%s">%s' % (m.group(1), cle, m.group(2))
+    return m.group(0)
+
+
+def decorer(h: str) -> str:
+    h = re.sub(r'(<span class="lab")>([^<]{1,80})', _icone_rub, h)
+    h = re.sub(r'<h4>(\s*(?:Dans la vie|Vie courante)\s*)</h4>', r'<h4 class="vie">\1</h4>', h)
+    h = re.sub(r'<b>(\s*(?:Dans la vie|Vie courante|Dans la vie courante)\s*[.:]?\s*)</b>', r'<b class="vie">\1</b>', h)
+    return h
+
+
 def niveau_de(plan):
     n = str(plan.get("niveau", ""))
     if n.startswith("3"):
@@ -94,6 +121,7 @@ def lire_ouvrage(dossier: Path):
             raise Bloque("%s/%s : ressource externe (le livret doit se suffire)" % (slug, s["f"]))
         # numéros cerclés des méthodes (① ② … ❶ ❷ …) : en couleur (Jacques, 15/12) → manuel.css .nc
         h = re.sub(r'(?<!class="nc">)([①-⑳❶-❿➀-➓])', r'<span class="nc">\1</span>', h)
+        h = decorer(h)
         if 'class="mo' not in h and "class=mo" not in h:
             h = '<article class="mo mat-%s">%s</article>' % (mat, h)
         kind = s.get("kind", "chap")
