@@ -338,3 +338,28 @@ html,body{margin:0;background:#E9EBF2}
 /* « Dans la vie » sans cadre dans toutes les matières : l'étiquette reprend sa place au-dessus du texte */
 .mo-fil{position:relative}
 .mo-fil h4{position:static;display:block;background:none;box-shadow:none;padding:0;margin:0 0 6px;color:var(--m);font:700 12.5px/1.2 "VP Poppins","VP Nunito",sans-serif;letter-spacing:.12em;text-transform:uppercase;font-style:normal}
+
+/* ── TÊTES ET PIEDS DE PAGE (Jacques, 15/12 : « les têtes et pieds de page, polices éducatives variées ») :
+   deux polices conçues pour l'apprentissage, déjà servies par le site — Playpen Sans (écriture manuscrite
+   ronde) pour les titres de tête, Andika (SIL, lettres d'écolier) pour les mentions, le sommaire et le pied. */
+@font-face{font-family:"VP Playpen";font-weight:400;font-style:normal;src:url(polices-philo/playpen-400.5cd3aef7.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"VP Playpen";font-weight:700;font-style:normal;src:url(polices-philo/playpen-700.5a4d9c89.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"VP Andika";font-weight:400;font-style:normal;src:url(polices-philo/andika-400.b4eb524d.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"VP Andika";font-weight:400;font-style:italic;src:url(polices-philo/andika-400i.7a19e503.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"VP Andika";font-weight:700;font-style:normal;src:url(polices-philo/andika-700.e5ca0995.woff2) format("woff2");font-display:swap}
+/* tête : barre du lecteur */
+#ph-tit b{font:700 16px/1.25 "VP Playpen","VP Nunito",sans-serif}
+#ph-tit small{font-family:"VP Andika","VP Inter",sans-serif;font-weight:700;letter-spacing:.08em}
+.ph-b,.ph-lien,.ph-cta,#ph-offre{font-family:"VP Andika","VP Inter",sans-serif}
+/* sommaire */
+#ph-nav-t{font:700 19px/1.1 "VP Playpen","VP Nunito",sans-serif}
+#ph-nav-l a{font-family:"VP Andika","VP Inter",sans-serif;font-size:14.5px}
+#ph-nav-l a.p{font:700 15px/1.25 "VP Playpen","VP Nunito",sans-serif}
+/* tête de chapitre : sous-titre en écriture manuscrite */
+.mo-ouv .ss{font-family:"VP Playpen","VP Literata",serif;font-style:normal;font-size:14px}
+.mo-seq .ss,.mo-seq p{font-family:"VP Andika","VP Literata",serif}
+/* pied : précédent / suivant et cadenas */
+#ph-pied a{font:700 14.5px/1.3 "VP Andika","VP Inter",sans-serif}
+#ph-pied a small,#ph-pied a span{font-family:"VP Playpen","VP Andika",sans-serif;font-weight:400}
+.ph-cad{font-family:"VP Andika","VP Inter",sans-serif}
+.ph-cad h2{font:700 23px/1.25 "VP Playpen","VP Nunito",sans-serif}
