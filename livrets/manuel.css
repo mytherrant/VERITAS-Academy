@@ -1,0 +1,340 @@
+/* livrets/manuel.css — LA MAQUETTE « MANUEL » DES LIVRETS VÉRITAS, À L'ÉCRAN
+   © 2026 Les Enseignants de VÉRITAS. Tous droits réservés.
+
+   Les livrets de 3e, 1re et Tle (maths, PCT, physique, chimie, SVT, français,
+   HG-ECM, anglais, espagnol) arrivaient en PDF noir et blanc. Ils sont
+   recomposés ici comme un manuel scolaire moderne : ouverture de chapitre,
+   rubriques de couleur (Cours, Méthode, Je fais le point, Exercices, Objectif
+   examen), pastilles Définition / Propriété / Remarque, exercices numérotés
+   en pastilles, figures vectorielles colorées.
+
+   Une seule feuille pour toutes les matières : la teinte de la matière est
+   une variable (--m, --m2, --m3), posée par la classe `.mat-<matière>` sur
+   l'article. Le bleu nuit et l'or de VÉRITAS tiennent la structure ; la teinte
+   de matière habille. Lecteur : livrets/philo.js (format window.PHILO_DOC).  */
+
+@font-face{font-family:"VP Inter";font-weight:400;font-style:normal;src:url(polices-philo/inter-400.8e785bbc.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"VP Inter";font-weight:600 700;font-style:normal;src:url(polices-philo/inter-700.901ba001.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"VP Nunito";font-weight:400;font-style:normal;src:url(polices-philo/nunito-400.f48fe214.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"VP Nunito";font-weight:800;font-style:normal;src:url(polices-philo/nunito-800.a6c62d8c.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"VP Lora";font-weight:400;font-style:normal;src:url(polices-philo/lora-400.f49f3134.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"VP Lora";font-weight:400;font-style:italic;src:url(polices-philo/lora-400i.c87bb72a.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"VP Lora";font-weight:700;font-style:normal;src:url(polices-philo/lora-700.9d3354d2.woff2) format("woff2");font-display:swap}
+
+/* ── Lecteur (même coquille que les livrets de philosophie) ─────────────── */
+html,body{margin:0;background:#E9EBF2}
+#ph{min-height:100vh;font-family:"VP Inter",system-ui,sans-serif}
+#ph-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;background:#142554;color:#fff;padding:8px 12px;box-shadow:0 2px 12px rgba(20,37,84,.25)}
+#ph-tit{flex:1;min-width:0;line-height:1.2}
+#ph-tit small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#FFC93C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ph-tit b{display:block;font:800 15px/1.25 "VP Nunito",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-b{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;background:#FFC93C;color:#142554;font:700 14px/1 "VP Inter",sans-serif;padding:9px 12px;cursor:pointer}
+.ph-b.g{background:rgba(255,255,255,.14);color:#fff;font-size:22px;padding:4px 13px}
+.ph-b:disabled{opacity:.35;cursor:default}
+@media (max-width:560px){.ph-b span{display:none}}
+#ph-offre{position:sticky;top:56px;z-index:25;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;background:#FFF4D1;border-bottom:1px solid #F2D27A;padding:8px 14px;font-size:14px;color:#3A2F0B;text-align:center}
+#ph-offre[hidden],#ph-nav[hidden],#ph-voile[hidden]{display:none}
+.ph-cta{border:0;border-radius:10px;background:#FFC93C;color:#142554;font:800 15px/1.1 "VP Inter",sans-serif;padding:11px 16px;cursor:pointer;box-shadow:0 3px 10px rgba(20,37,84,.18)}
+.ph-lien{border:0;background:none;color:#142554;font:600 14px/1 "VP Inter",sans-serif;text-decoration:underline;cursor:pointer;padding:8px}
+#ph-nav{position:fixed;top:0;left:0;bottom:0;z-index:50;width:min(380px,88vw);overflow-y:auto;background:#fff;box-shadow:6px 0 30px rgba(0,0,0,.25)}
+#ph-nav-t{position:sticky;top:0;background:#142554;color:#FFC93C;font:800 18px/1 "VP Nunito",sans-serif;padding:16px}
+#ph-nav-l a{display:block;text-decoration:none;color:#1F2230;padding:7px 16px;font-size:14px;line-height:1.3;border-bottom:1px solid #F0F0F4}
+#ph-nav-l a.p{font:800 15px/1.25 "VP Nunito",sans-serif;color:#142554;background:#F3F6FC;padding-top:11px;padding-bottom:11px}
+#ph-nav-l a.s{font-weight:700}
+#ph-nav-l a.ss{padding-left:30px;color:#5F6472;font-size:13px}
+#ph-nav-l a.ferme{color:#9096A3}
+#ph-nav-l .off{display:inline-block;background:#1F7A4D;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:4px}
+#ph-voile{position:fixed;inset:0;z-index:45;background:rgba(20,37,84,.45)}
+#ph-main{max-width:980px;margin:18px auto 40px;padding:0 10px}
+#ph-page{background:#fff;padding:0 0 28px;border-radius:8px;box-shadow:0 6px 24px rgba(20,37,84,.10);overflow:hidden;-webkit-user-select:text;user-select:text}
+@media (max-width:560px){#ph-main{margin-top:8px;padding:0}#ph-page{border-radius:0}}
+#ph-pied{display:flex;justify-content:space-between;gap:12px;margin-top:14px}
+#ph-pied a{flex:0 1 48%;text-decoration:none;background:#fff;color:#142554;border-radius:10px;padding:12px 14px;font:700 14px/1.3 "VP Inter",sans-serif;box-shadow:0 3px 12px rgba(20,37,84,.08)}
+#ph-pied a.ph-ps{text-align:right}
+.ph-cad{text-align:center;max-width:520px;margin:30px auto 10px;padding:0 18px;font-family:"VP Inter",sans-serif}
+.ph-cad-i{font-size:40px}
+.ph-cad h2{font:800 24px/1.2 "VP Nunito",sans-serif;color:#142554;margin:8px 0}
+.ph-cad p{text-align:center;font-size:15px;line-height:1.5;color:#3d4250}
+.ph-cad .ph-pay{font-size:12.5px;color:#7a7f8c;margin-top:10px}
+/* bandeau de leçon sous cadenas (philo.js écrit .chapbanner) */
+.chapbanner{display:flex;align-items:stretch;gap:0;color:#fff;margin:0 0 10px}
+.chapbanner .chnum{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 18px;font-family:"VP Nunito",sans-serif}
+.chapbanner .chnum span{font-size:11px;letter-spacing:.12em}
+.chapbanner .chnum b{font-size:40px;line-height:1}
+.chapbanner .chtxt{padding:14px 18px}
+.chapbanner .chtitle{font:800 22px/1.2 "VP Nunito",sans-serif}
+.chapbanner .chsub{font-size:13px;opacity:.85;margin-top:4px}
+.pagetitle{font:800 26px/1.2 "VP Nunito",sans-serif;margin:24px 22px 8px}
+
+/* ── Teintes de matière ─────────────────────────────────────────────────── */
+.mo{--m:#C2185B;--m2:#FCE4EF;--m3:#8E1145;--navy:#142554;--or:#FFC93C;--or2:#C8962A;--ink:#1D2133;
+    --def:#1C64B8;--def2:#E8F1FC;--prop:#7B3FB8;--prop2:#F2EAFB;--ret:#1F7A4D;--ret2:#E7F5EC;
+    --pie:#C0392B;--pie2:#FDECEA;--meth:#D9730D;--meth2:#FFF3E3;--gris:#F4F5F8}
+.mat-maths{--m:#C2185B;--m2:#FCE4EF;--m3:#8E1145}
+.mat-physique,.mat-pct{--m:#0B7A8F;--m2:#E2F4F7;--m3:#075767}
+.mat-chimie{--m:#2E8540;--m2:#E5F4E8;--m3:#1D5E2B}
+.mat-svt{--m:#5A8F1A;--m2:#EEF6E2;--m3:#3E6610}
+.mat-francais{--m:#6741D9;--m2:#EFEAFE;--m3:#4A2BA6}
+.mat-hg{--m:#B4531A;--m2:#FBEDE3;--m3:#853B10}
+.mat-anglais{--m:#1864AB;--m2:#E5EFFA;--m3:#104A80}
+.mat-espagnol{--m:#D9480F;--m2:#FDEBE2;--m3:#A5340A}
+
+/* ── Corps ──────────────────────────────────────────────────────────────── */
+.mo{font:16px/1.55 "VP Inter",system-ui,sans-serif;color:var(--ink);padding:0 0 6px;counter-reset:fig}
+.mo p{margin:.45em 0;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.mo .in{padding:0 26px}
+@media (max-width:560px){.mo{font-size:15.5px}.mo .in{padding:0 15px}}
+.mo b,.mo strong{color:var(--navy)}
+.mo em{color:var(--m3);font-style:italic}
+.mo ul,.mo ol{margin:.4em 0;padding-left:1.35em}
+.mo li{margin:.2em 0}
+.mo ul li::marker{color:var(--m)}
+.mo ol li::marker{color:var(--m);font-weight:800}
+.mo sub,.mo sup{font-size:.72em;line-height:0}
+.mo .f{font-family:"VP Lora",Georgia,serif;font-style:italic;white-space:nowrap} /* formule en ligne */
+.mo .eq{display:block;text-align:center;margin:.6em 0;font-family:"VP Lora",Georgia,serif;font-size:1.05em;overflow-x:auto}
+.mo .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15;margin:0 .1em}
+.mo .fr>span:first-child{border-bottom:1.3px solid currentColor;padding:0 .2em}
+.mo .rac{border-top:1.3px solid currentColor;padding:0 .1em;margin-left:.05em}
+.mo .rac::before{content:"√";margin-left:-.65em;margin-right:.08em}
+.mo .vec{position:relative;display:inline-block}
+.mo .vec::before{content:"→";position:absolute;left:0;right:0;top:-.85em;text-align:center;font-size:.8em;font-style:normal}
+.mo .pts{float:right;font-size:.82em;font-weight:700;color:var(--m3);background:var(--m2);border-radius:999px;padding:1px 9px;margin-left:8px}
+
+/* ── Ouverture de séquence / de chapitre ────────────────────────────────── */
+.mo-seq{position:relative;background:linear-gradient(120deg,var(--navy) 0%,#1E3A7A 70%,var(--m3) 140%);color:#fff;padding:26px 26px 22px;overflow:hidden}
+.mo-seq::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,60,.35),rgba(255,201,60,0) 70%)}
+.mo-seq .sur{font:800 12px/1 "VP Nunito",sans-serif;letter-spacing:.18em;color:var(--or);text-transform:uppercase}
+.mo-seq h1{font:800 clamp(24px,4.4vw,34px)/1.15 "VP Nunito",sans-serif;margin:8px 0 6px;color:#fff}
+.mo-seq .sous{font-size:14px;opacity:.85}
+.mo-seq .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;position:relative;z-index:1}
+.mo-seq .duo>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px;font-size:14px}
+.mo-seq .duo h4{margin:0 0 4px;color:var(--or);font:800 13px/1.2 "VP Nunito",sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.mo-seq .duo ul{margin:0;padding-left:1.1em}
+.mo-seq .duo li::marker{color:var(--or)}
+@media (max-width:640px){.mo-seq .duo{grid-template-columns:1fr}}
+
+.mo-ouv{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:0 20px;align-items:center;padding:30px 26px 24px;background:linear-gradient(115deg,var(--m2) 0%,#fff 55%,var(--m2) 100%);border-bottom:5px solid var(--m)}
+/* Motif d'ouverture : hexagones et points de la teinte de matière, dessinés en CSS (aucune image). */
+.mo-ouv::before{content:"";position:absolute;right:-30px;top:-30px;width:300px;height:220px;opacity:.55;
+  background:radial-gradient(circle at 70% 40%,var(--m) 0 7px,transparent 8px),radial-gradient(circle at 40% 70%,var(--or) 0 5px,transparent 6px),
+  conic-gradient(from 30deg at 75% 45%,transparent 0 60deg,var(--m2) 60deg 120deg,transparent 120deg 360deg),
+  repeating-linear-gradient(60deg,transparent 0 22px,rgba(0,0,0,.06) 22px 23px),repeating-linear-gradient(-60deg,transparent 0 22px,rgba(0,0,0,.06) 22px 23px);
+  -webkit-mask:radial-gradient(ellipse at 70% 40%,#000 30%,transparent 72%);mask:radial-gradient(ellipse at 70% 40%,#000 30%,transparent 72%)}
+.mo-ouv>*{position:relative}
+.mo-ouv .ss{grid-column:2;font-size:14.5px;color:#4A5064;margin-top:6px}
+.mo-ouv .num{grid-row:span 2;width:84px;height:84px;border-radius:20px 20px 20px 4px;background:var(--m);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.15);transform:rotate(-3deg)}
+.mo-ouv .num small{font:800 10px/1 "VP Nunito",sans-serif;letter-spacing:.14em;opacity:.9}
+.mo-ouv .num b{font:800 44px/1 "VP Nunito",sans-serif;color:#fff}
+.mo-ouv .k{font:800 12px/1 "VP Nunito",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--m)}
+.mo-ouv h1{font:800 clamp(24px,4.2vw,34px)/1.12 "VP Nunito",sans-serif;color:var(--navy);margin:4px 0 0}
+@media (max-width:560px){.mo-ouv{padding:18px 15px 14px}.mo-ouv .num{width:64px;height:64px}.mo-ouv .num b{font-size:34px}.mo-ouv .num small{font-size:8px;letter-spacing:.04em}}
+.mo-capa{margin:26px 26px 8px;border-radius:14px;background:var(--gris);border:1.5px solid #E1E5EE;padding:24px 16px 12px;position:relative}
+/* Petit encadré-titre posé À CHEVAL sur le bord haut du grand encadré (demande de Jacques, 09/12). */
+.mo .mo-capa h3{position:absolute;top:-14px;left:14px;margin:0;font:800 14px/1 "VP Nunito",sans-serif;color:#fff;background:var(--m);display:inline-flex;padding:7px 14px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.mo .mo-capa h3::before{display:none}
+.mo-capa ol{counter-reset:c;list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.mo-capa ol li{counter-increment:c;display:flex;gap:9px;align-items:flex-start;font-size:14.5px}
+.mo-capa ol li::before{content:counter(c);flex:0 0 22px;height:22px;border-radius:50%;background:var(--navy);color:var(--or);font:800 12px/22px "VP Nunito",sans-serif;text-align:center;margin-top:1px}
+@media (max-width:640px){.mo-capa{margin:28px 15px 6px}.mo-capa ol{grid-template-columns:1fr}}
+.mo-fil{margin:10px 26px;border-left:5px solid var(--or);background:#FFFBEF;border-radius:0 12px 12px 0;padding:10px 16px;font-size:14.5px}
+.mo-fil h4{position:absolute;top:-13px;left:14px;margin:0;font:800 12.5px/1 "VP Nunito",sans-serif;color:#3A2F0B;background:var(--or);padding:7px 12px;border-radius:8px;text-transform:uppercase;letter-spacing:.08em;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+@media (max-width:560px){.mo-fil{margin:10px 15px}}
+
+/* ── Rubriques (bandeaux de page) ───────────────────────────────────────── */
+.mo-rub{display:flex;align-items:center;gap:12px;margin:26px 0 12px;padding:0 26px 0 0}
+.mo-rub .lab{background:var(--m);color:#fff;font:800 22px/1 "VP Nunito",sans-serif;padding:11px 22px 11px 26px;border-radius:0 30px 30px 0;box-shadow:0 4px 12px rgba(0,0,0,.12);white-space:nowrap}
+.mo-rub .lab::first-letter{font-size:1.25em;color:var(--or)}
+.mo-rub .niv{font:800 13px/1 "VP Nunito",sans-serif;color:var(--m3);background:var(--m2);border:1.5px solid var(--m);padding:6px 12px;border-radius:999px}
+.mo-rub::after{content:"";flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--m),rgba(0,0,0,0))}
+.mo-rub.meth .lab{background:var(--meth)}
+.mo-rub.point .lab{background:var(--navy)}
+.mo-rub.exam .lab{background:linear-gradient(90deg,var(--navy),#2B4A9A)}
+.mo-rub.exam .lab::first-letter{color:var(--or)}
+.mo-rub.corr .lab{background:var(--ret)}
+@media (max-width:560px){.mo-rub{padding-right:15px}.mo-rub .lab{font-size:19px;padding:9px 16px 9px 15px}}
+
+/* titres de cours */
+.mo h2{display:flex;align-items:baseline;gap:10px;font:800 21px/1.25 "VP Nunito",sans-serif;color:var(--navy);margin:22px 0 8px}
+.mo h2 .n{flex:0 0 auto;min-width:30px;height:30px;border-radius:8px;background:var(--navy);color:var(--or);font-size:17px;line-height:30px;text-align:center;padding:0 6px;transform:translateY(-2px)}
+.mo h3{font:800 17px/1.3 "VP Nunito",sans-serif;color:var(--m3);margin:16px 0 6px;display:flex;align-items:center;gap:8px}
+.mo h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--m);transform:rotate(45deg)}
+
+/* ── Encadrés à pastille ────────────────────────────────────────────────── */
+.bloc{position:relative;margin:14px 0;border-radius:4px 14px 14px 14px;background:var(--def2);border:1.5px solid rgba(28,100,184,.25);padding:20px 16px 10px}
+.bloc>.tag{position:absolute;top:-11px;left:12px;background:var(--def);color:#fff;font:800 12px/1 "VP Nunito",sans-serif;letter-spacing:.05em;padding:6px 11px;border-radius:6px;text-transform:uppercase;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.bloc.prop{background:var(--prop2);border-color:rgba(123,63,184,.25)}.bloc.prop>.tag{background:var(--prop)}
+.bloc.ret{background:var(--ret2);border-color:rgba(31,122,77,.28)}.bloc.ret>.tag{background:var(--ret)}
+.bloc.pie{background:var(--pie2);border-color:rgba(192,57,43,.28)}.bloc.pie>.tag{background:var(--pie)}
+.bloc.pie>.tag::before{content:"⚠ "}
+.bloc.meth{background:var(--meth2);border-color:rgba(217,115,13,.3)}.bloc.meth>.tag{background:var(--meth)}
+.bloc.mat{background:var(--m2);border-color:var(--m)}.bloc.mat>.tag{background:var(--m)}
+.bloc.ex{background:#fff;border:1.5px dashed var(--m)}.bloc.ex>.tag{background:#fff;color:var(--m3);border:1.5px solid var(--m)}
+.bloc.doc{background:#FBFAF6;border-color:#E3DCC6}.bloc.doc>.tag{background:#6B5B3A}
+.bloc.info{background:#F1F5F9;border-color:#CBD5E1}.bloc.info>.tag{background:#475569}
+.bloc.info>.tag::before{content:"i  "}
+.bloc>p:first-of-type{margin-top:0}
+.rq{border-left:4px solid var(--or);padding:4px 12px;margin:10px 0;background:#FFFCF2;font-size:.96em}
+.rq::before{content:"Remarque · ";font-weight:800;color:var(--or2)}
+
+/* ── Méthode (énoncé / solution) ────────────────────────────────────────── */
+.methode{margin:16px 0;border:2px solid var(--meth);border-radius:16px;overflow:hidden}
+.methode>.t{background:var(--meth);color:#fff;font:800 16px/1.2 "VP Nunito",sans-serif;padding:10px 16px}
+.methode>.t small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.9;margin-bottom:3px}
+.methode .enonce{background:var(--meth2);padding:12px 16px}
+.methode .solution{padding:12px 16px;border-top:2px dashed rgba(217,115,13,.4)}
+.methode .enonce::before,.methode .solution::before{display:inline-block;font:800 12px/1 "VP Nunito",sans-serif;color:#fff;padding:5px 10px;border-radius:999px;margin-bottom:6px}
+.methode .enonce::before{content:"Énoncé";background:var(--meth)}
+.methode .solution::before{content:"Solution";background:var(--ret)}
+
+/* ── Tableaux ───────────────────────────────────────────────────────────── */
+.tab{overflow-x:auto;margin:12px 0;-webkit-overflow-scrolling:touch}
+.tab table{border-collapse:separate;border-spacing:0;width:100%;font-size:14.5px;border:1.5px solid var(--m);border-radius:12px;overflow:hidden}
+.tab th{background:var(--m);color:#fff;font:700 13.5px/1.25 "VP Inter",sans-serif;padding:8px 10px;text-align:left}
+.tab td{padding:7px 10px;border-top:1px solid rgba(0,0,0,.07);vertical-align:top}
+.tab tr:nth-child(even) td{background:var(--m2)}
+.tab td.c,.tab th.c{text-align:center}
+.tab td.vide{min-width:70px;background:#fff!important;border:1px dashed #C9CEDA}
+
+/* ── Figures ────────────────────────────────────────────────────────────── */
+.fig{margin:14px auto;text-align:center;max-width:100%;background:linear-gradient(180deg,#FBFCFE,#F3F6FB);border:1px solid #E3E8F1;border-radius:16px;padding:14px 12px 10px;box-sizing:border-box}
+.fig svg,.fig img{max-width:100%;height:auto}
+.fig figcaption{counter-increment:fig;font-size:13px;color:#5B6070;margin-top:4px}
+.fig figcaption::before{content:"Fig. " counter(fig) " · ";font-weight:800;color:var(--m)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.duo.a{grid-template-columns:1.5fr 1fr}
+@media (max-width:700px){.duo,.duo.a{grid-template-columns:1fr}}
+
+/* ── Exercices ──────────────────────────────────────────────────────────── */
+.serie{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 10px;padding:9px 14px;background:var(--gris);border-radius:12px;border-left:6px solid var(--m)}
+.serie b{font:800 16px/1.2 "VP Nunito",sans-serif;color:var(--navy)}
+.serie span{font-size:13px;color:#646A7A}
+.exs{columns:2 360px;column-gap:28px}
+.exs>.ex{break-inside:avoid}
+.ex{margin:0 0 16px;position:relative;padding-left:44px}
+.ex>.n{position:absolute;left:0;top:1px;min-width:32px;height:28px;border-radius:8px 8px 8px 2px;background:var(--m);color:#fff;font:800 15px/28px "VP Nunito",sans-serif;text-align:center;padding:0 4px;box-sizing:border-box}
+.ex>.n.c{background:var(--navy);color:var(--or)}
+.ex .tt{font-weight:800;color:var(--navy)}
+.ex .ty{display:inline-block;font:800 10.5px/1 "VP Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--m3);background:var(--m2);border-radius:5px;padding:4px 7px;margin-right:6px;vertical-align:2px}
+.ex ol.q,.ex ul.q{list-style:none;padding:0;margin:.35em 0;counter-reset:q}
+.ex ol.q>li{counter-increment:q;padding-left:1.7em;position:relative}
+.ex ol.q>li::before{content:counter(q,lower-alpha) ")";position:absolute;left:0;font-weight:800;color:var(--m)}
+.ex ol.q.num>li::before{content:counter(q) ".";}
+.ex .cols{columns:2 200px;column-gap:20px}
+.ex .cols>li{break-inside:avoid}
+.ex.comp{padding:14px 16px 10px 16px;border-radius:14px;background:linear-gradient(180deg,#FFF8E1,#fff 60%);border:1.5px solid #F2D27A}
+.ex.comp>.n{position:static;display:inline-block;margin-right:8px;background:var(--navy);color:var(--or)}
+.ex.comp .ctx{font-style:italic}
+.choix{display:flex;flex-wrap:wrap;gap:6px 10px;margin:.3em 0 .5em}
+.choix span{border:1.5px solid var(--m);border-radius:999px;padding:2px 11px;font-size:14px;background:#fff}
+.choix span::first-letter{color:var(--m);font-weight:800}
+
+/* QCM « Je fais le point » */
+.qcm table{width:100%;border-collapse:separate;border-spacing:6px 4px;font-size:14.5px}
+.qcm th{font:800 15px/1 "VP Nunito",sans-serif;color:#fff;padding:7px;border-radius:8px}
+.qcm th:nth-child(2){background:#F59F00}.qcm th:nth-child(3){background:#40A361}.qcm th:nth-child(4){background:#3B8BD9}
+.qcm td{padding:7px 9px;border-radius:8px;vertical-align:middle}
+.qcm td:first-child{background:var(--gris);font-weight:600}
+.qcm td:nth-child(2){background:#FFF3D6}.qcm td:nth-child(3){background:#E3F4E8}.qcm td:nth-child(4){background:#E3EFFB}
+
+/* Objectif examen / épreuve */
+.epreuve{margin:18px 0;border-radius:16px;border:2px solid var(--navy);overflow:hidden}
+.epreuve>.t{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--navy);color:#fff;padding:10px 16px;font:800 16px/1.2 "VP Nunito",sans-serif}
+.epreuve>.t span{color:var(--or);font-size:13px}
+.epreuve>.c{padding:12px 16px}
+.partie{font:800 14px/1.2 "VP Nunito",sans-serif;color:var(--m3);text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--m2);padding:8px 0 4px;margin:12px 0 8px}
+
+/* Corrigés */
+.corr{margin:12px 0;padding:10px 14px 8px;border-left:5px solid var(--ret);background:#F6FBF8;border-radius:0 12px 12px 0}
+.corr>.t{font:800 15px/1.2 "VP Nunito",sans-serif;color:var(--ret);margin-bottom:4px}
+.rep{color:var(--ret);font-weight:700}
+
+/* Source (annales) */
+.src{font-size:12.5px;color:#646A7A;border-top:1px dashed #C9CEDA;margin-top:10px;padding-top:6px}
+.src div::before{content:"▸ ";color:var(--or2)}
+
+/* Lignes de réponse de l'élève */
+.lignes{display:block;width:100%;min-height:5.2em;border:0;border-radius:6px;background:repeating-linear-gradient(#fff 0 1.55em,#DCE2EE 1.55em calc(1.55em + 1px));font:15px/1.55em "VP Inter",sans-serif;padding:0 6px;box-sizing:border-box;resize:vertical;color:#1C3D7A}
+
+@media print{.mo-rub .lab,.ex>.n,.bloc>.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Sobriété (Jacques, 09/12) : un texte d'étude placé dans une épreuve n'a pas de second cadre,
+   et la compétence attendue du français n'est pas un encadré de plus au-dessus de « Ce que je dois savoir faire ». */
+.epreuve .bloc.doc{background:none;border:0;border-radius:0;padding:0;margin:6px 0 16px}
+.epreuve .bloc.doc>.tag{position:static;display:block;background:none;box-shadow:none;color:#6B5B3A;padding:0;margin:0 0 6px;font-size:11.5px;letter-spacing:.12em}
+.mat-francais .mo-fil{border:0;background:none;border-radius:0;padding:0;margin:22px 26px 4px;font-style:italic;color:#3F4456}
+.mat-francais .mo-fil h4{position:static;display:block;background:none;box-shadow:none;padding:0;margin:0 0 6px;color:var(--m);font-style:normal}
+@media (max-width:560px){.mat-francais .mo-fil{margin:20px 15px 4px}}
+
+/* ── SOBRIÉTÉ (Jacques, 09/12 soir : « trop d'encadrés en maths ; enlève sur les
+   figures et ne garde que sur les parties importantes »). Seuls gardent un
+   cadre : définition, propriété/théorème, à retenir, encadré de matière.
+   Figures, exemples, méthodes, pièges, documents, infos et en-têtes de série
+   deviennent du texte posé sur la page, signalé par une étiquette colorée. ── */
+.fig{background:none;border:0;border-radius:0;padding:4px 0 0}
+.bloc.ex,.bloc.meth,.bloc.pie,.bloc.info,.bloc.doc{background:none;border:0;border-radius:0;padding:0;margin:18px 0 12px}
+.bloc.ex>.tag,.bloc.meth>.tag,.bloc.pie>.tag,.bloc.info>.tag,.bloc.doc>.tag{position:static;display:inline-block;box-shadow:none;margin:0 0 8px;padding:0;background:none;font-size:12.5px;letter-spacing:.1em;border:0}
+.bloc.ex>.tag{color:var(--m3)}.bloc.meth>.tag{color:var(--meth)}.bloc.pie>.tag{color:var(--pie)}
+.bloc.info>.tag{color:#475569}.bloc.doc>.tag{color:#6B5B3A}
+.bloc.ex>.tag::after,.bloc.meth>.tag::after,.bloc.pie>.tag::after,.bloc.info>.tag::after,.bloc.doc>.tag::after{content:"";display:inline-block;width:46px;height:2px;margin-left:10px;vertical-align:middle;background:currentColor;opacity:.45}
+.methode{border:0;border-radius:0;overflow:visible}
+.methode>.t{background:none;color:var(--meth);padding:0 0 6px;border-bottom:2px solid var(--meth)}
+.methode>.t small{opacity:1}
+.methode .enonce{background:none;padding:10px 0 6px}
+.methode .solution{padding:8px 0 4px;border-top:1px dashed rgba(217,115,13,.45)}
+.serie{background:none;border:0;border-bottom:2px solid var(--m);border-radius:0;padding:4px 0 6px}
+/* Filet de séparation en pointillés entre les deux colonnes d'exercices (Jacques, 09/12). */
+.exs{column-rule:1.5px dashed #C9CEDA}
+@media (max-width:560px){.mo-ouv::before,.mo-ouv::after{display:none}}
+
+/* ── SOBRIÉTÉ, 2ᵉ passe (Jacques, 10/12 : « trop d'encadrés, mets juste aux
+   endroits stratégiques »). Restent encadrés : définition, propriété/théorème,
+   à retenir, et le sujet d'épreuve. Tout le reste est posé sur la page. ── */
+.mo-capa{background:none;border:0;border-radius:0;border-top:2px solid var(--m);padding:22px 0 6px;margin-left:26px;margin-right:26px}
+.mo-fil{background:none;border:0;border-radius:0;border-top:2px solid var(--or);padding:20px 0 4px}
+.mo-seq .duo>div{background:none;border:0;border-left:0;padding:0}
+.rq{background:none;border:0;border-radius:0;padding:0}
+.tab table{border:0;border-radius:0;border-bottom:2px solid var(--m)}
+.tab tr:nth-child(even) td{background:none}
+.tab td{border-top:1px solid #E3E6EE}
+.ex.comp{background:none;border:0;border-radius:0;border-top:2px solid var(--or);padding:12px 0 6px}
+.corr{background:none;border:0;border-radius:0;border-top:1px solid rgba(31,122,77,.35);padding:10px 0 6px}
+.bloc.mat{background:none;border:0;border-radius:0;padding:0;margin:18px 0 12px}
+.bloc.mat>.tag{position:static;display:inline-block;box-shadow:none;margin:0 0 8px;padding:0;background:none;color:var(--m3);font-size:12.5px;letter-spacing:.1em}
+@media (max-width:560px){.mo-capa{margin-left:15px;margin-right:15px}}
+
+/* ── POLICES VARIÉES (Jacques, 15/12/2026 : « varie également les polices », modèle : sujets « Partiel »
+   à bandeaux) — trois familles au lieu de deux linéales : titres et bandeaux en Poppins grasse (capitales
+   espacées pour les bandeaux), texte et consignes en Literata (à empattements), sources et légendes en
+   Literata italique ; Nunito ne reste que sur les petites pastilles (.tag, .pts, .ty). Polices servies par
+   le site lui-même (assets/polices, livrets/polices-philo), aucune requête externe. */
+@font-face{font-family:"VP Poppins";font-weight:700;font-style:normal;src:url(../assets/polices/poppins-700-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"VP Poppins";font-weight:600;font-style:normal;src:url(../assets/polices/poppins-600-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"VP Literata";font-weight:400;font-style:normal;src:url(polices-philo/literata-400.b76006ef.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"VP Literata";font-weight:400;font-style:italic;src:url(polices-philo/literata-400i.1df88618.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"VP Literata";font-weight:700;font-style:normal;src:url(polices-philo/literata-700.e1de3c65.woff2) format("woff2");font-display:swap}
+.mo{font-family:"VP Literata",Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.6}
+@media (max-width:560px){.mo{font-size:16px}}
+/* titres */
+.mo-seq h1,.mo-ouv h1{font-family:"VP Poppins","VP Nunito",sans-serif;font-weight:700;letter-spacing:-.01em}
+.mo h2{font-family:"VP Poppins","VP Nunito",sans-serif;font-weight:700;font-size:20px}
+.mo h3{font-family:"VP Poppins","VP Nunito",sans-serif;font-weight:600;font-size:16.5px}
+.mo-ouv .num b{font-family:"VP Poppins",sans-serif;font-weight:700}
+/* bandeaux : capitales espacées */
+.mo-rub .lab{font-family:"VP Poppins","VP Nunito",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:17px}
+.mo-rub .lab::first-letter{font-size:1em}
+@media (max-width:560px){.mo-rub .lab{font-size:15px;letter-spacing:.06em}}
+.mo .mo-capa h3,.partie,.epreuve>.t,.serie b,.methode .t,.tab th{font-family:"VP Poppins","VP Nunito",sans-serif;font-weight:700;letter-spacing:.05em}
+.partie,.serie b,.mo .mo-capa h3{text-transform:uppercase}
+.methode .t small{font-family:"VP Poppins",sans-serif;text-transform:uppercase;letter-spacing:.1em}
+/* numéros de questions et de consignes : chiffres gras de la linéale */
+.ex ol.q>li::before,.mo-capa ol li::before,.mo h2 .n{font-family:"VP Poppins","VP Nunito",sans-serif;font-weight:700}
+/* sources, légendes, chapeaux : italique à empattements */
+.src,.fig figcaption,.mo-ouv .ss,.mat-francais .mo-fil{font-family:"VP Literata",Georgia,serif;font-style:italic}
+.fig figcaption::before{font-family:"VP Poppins",sans-serif;font-style:normal}
+/* texte justifié en police à empattements : coupure des mots, sinon de grands blancs au téléphone */
+.mo{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.mo h1,.mo h2,.mo h3,.mo-rub .lab,.partie,.epreuve>.t{hyphens:manual;-webkit-hyphens:manual}
+/* « Dans la vie » sans cadre dans toutes les matières : l'étiquette reprend sa place au-dessus du texte */
+.mo-fil{position:relative}
+.mo-fil h4{position:static;display:block;background:none;box-shadow:none;padding:0;margin:0 0 6px;color:var(--m);font:700 12.5px/1.2 "VP Poppins","VP Nunito",sans-serif;letter-spacing:.12em;text-transform:uppercase;font-style:normal}
