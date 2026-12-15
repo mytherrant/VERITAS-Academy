@@ -259,7 +259,10 @@ req("sync/pousser", {"ops": [{"op": op(), "t": "horaires", "id": hA, "suppr": Tr
 
 # ── Appel et ponctualité (étape 3) ──
 import datetime
-auj = datetime.date.today()
+# 15/12/2026 : le serveur date en heure de Douala (_boot.php : Africa/Douala, UTC+1 sans
+# heure d'été). Le runner de la CI est en UTC : entre 0 h et 1 h à Douala, « demain » pour
+# le banc était « aujourd'hui » pour le serveur, et deux contrôles échouaient à tort.
+auj = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1))).date()
 jj = lambda d: d.strftime("%Y-%m-%d")
 sid = lambda d, cl: "sa" + d.strftime("%Y%m%d") + cl
 # Une classe neuve par passage : le banc se rejoue sans retrouver ses feuilles d'hier.
