@@ -155,7 +155,29 @@ FAMILLES["philo"] = {
 }
 
 
+# Les livrets « manuel » du collège et du lycée (09/12/2026 : 3e, 1re, Tle,
+# toutes matières) : le livret imprimé recomposé en manuel numérique, deux
+# leçons offertes. Ce qui est dit est vrai de chacun : cours illustrés,
+# exercices, épreuves de séquence, annales officielles et corrigés en fin
+# d'ouvrage (consigne de production, vérifiée livret par livret).
+FAMILLES["manuel"] = {
+    "etiquette": "Livret numérique",
+    "phrase": "Le livret de l'année recomposé comme un manuel : cours illustrés, "
+              "exercices, épreuves de séquence, annales officielles et corrigés.",
+    "resume": [
+        ("Pour l'élève",
+         "il apprend la leçon, s'entraîne sur les exercices et les épreuves, puis "
+         "vérifie ses réponses dans les corrigés en fin de livret."),
+        ("Pour l'enseignant",
+         "la progression de l'année chapitre par chapitre, avec des exercices et "
+         "des épreuves prêts pour la classe."),
+    ],
+}
+
+
 def famille(slug: str) -> dict:
+    if slug.startswith("livret-"):
+        return FAMILLES["manuel"]
     if slug.startswith("philo-"):
         return FAMILLES["philo"]
     # Avant « bord- » : `bord-2nde-ed1` commence comme un Bord mais n'en est pas un.
@@ -268,7 +290,13 @@ def page(slug: str, o: dict) -> str:
         court = court[:33].rsplit(" ", 1)[0] + "…"
     prix_lisible = format(prix, ",").replace(",", " ")
     philo = slug.startswith("philo-")
-    if philo:
+    manuel = slug.startswith("livret-")
+    if manuel:
+        titre_seo = f"{sans_accents_titre(titre)} — en ligne"
+        desc = (f"{sans_accents_titre(titre)} : cours illustrés, exercices, épreuves, "
+                f"annales officielles et corrigés. Deux leçons offertes. "
+                f"{prix_lisible} FCFA l'année.")
+    elif philo:
         serie = "Terminale A4" if niveau == "tle" else "Première A4"
         titre_seo = f"Livret de philosophie {serie} — en ligne"
         desc = (f"Livret d'activités de philosophie {serie} : méthode du commentaire "
@@ -319,13 +347,12 @@ def page(slug: str, o: dict) -> str:
     # prennent qu'un. Devant un cahier d'œuvres, elle n'a pas de sens : il n'a
     # pas de jumeau, il vient en plus. Poser la mauvaise question au bas d'une
     # page de vente, c'est envoyer comparer ailleurs quelqu'un qui était prêt.
-    if philo:
+    if philo or manuel:
         encadre_famille = f'''<div class="card" style="margin-top:1rem">
     <h3>{ico('i-eye')}Deux leçons à lire avant d'acheter</h3>
-    <p>L'avant-propos et deux leçons entières s'ouvrent sans code, dans la mise
-       en page du livret imprimé : on voit exactement ce que l'on achète. Le
-       reste du livret — tous les chapitres, les épreuves types et leurs
-       corrigés — s'ouvre avec le code d'accès.</p>
+    <p>L'avant-propos et deux leçons entières s'ouvrent sans code{"" if manuel else ", dans la mise en page du livret imprimé"} :
+       on voit exactement ce que l'on achète. Le reste du livret — tous les
+       chapitres, les épreuves et leurs corrigés — s'ouvre avec le code d'accès.</p>
     <a class="dl" href="{porte}"><span>{ico('i-eye')}Lire les deux leçons
       gratuites</span><span class="pill gris">sans code</span></a>
   </div>'''
@@ -362,7 +389,7 @@ def page(slug: str, o: dict) -> str:
 
     note_bas = ('<p class="note">Les corrigés de ce livret sont dans le livret '
                 "lui-même, en fin d'ouvrage, et s'ouvrent avec le code.</p>"
-                if philo else
+                if (philo or manuel) else
                 '<p class="note">Les corrigés des cahiers restent gratuits et sans compte sur\n'
                 '     <a href="/corriges/">la page des corrigés</a>. Ce cahier-ci est l\'ouvrage\n'
                 '     lui-même, à remplir en ligne.</p>')

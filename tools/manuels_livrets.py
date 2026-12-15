@@ -188,6 +188,60 @@ def coquille(slug, titre, prix):
 '''
 
 
+DEBUT, FIN = "<!-- manuels:debut (tools/manuels_livrets.py) -->", "<!-- manuels:fin -->"
+CLASSES = [("3e", "3ᵉ", "BEPC"), ("1ere", "1ʳᵉ", "Probatoire"), ("tle", "Tˡᵉ", "Baccalauréat")]
+
+
+def _ico(n):
+    return f'<svg class="i" aria-hidden="true" focusable="false"><use href="/assets/veritas-icons.svg#{n}"/></svg>'
+
+
+def cartes(cat):
+    """La section « Livrets numériques » de livrets/index.html, écrite entre
+    deux balises : une carte par livret « manuel » du catalogue, par classe.
+    Rien n'est écrit à la main : un livret retiré du catalogue en disparaît."""
+    o = cat["ouvrages"]
+    out = [DEBUT,
+           f'  <h2 class="sec">{_ico("i-book-open")}Livrets numériques <small class="t">3ᵉ · 1ʳᵉ · Tˡᵉ</small></h2>',
+           '  <p class="note">Le <strong>livret de l’année</strong>, matière par matière, recomposé comme un manuel :',
+           '     cours illustrés, exercices, épreuves de séquence, annales officielles et corrigés en fin de livret.',
+           '     <strong>Deux leçons offertes</strong> avant l’achat ; un code, trois appareils, toute l’année.</p>']
+    for niv, lib, exam in CLASSES:
+        slugs = sorted(k for k, v in o.items() if k.startswith("livret-") and v.get("niveau") == niv and not v.get("retire"))
+        if not slugs:
+            continue
+        out.append(f'  <h3 class="sec">{lib} <small class="t">{exam}</small></h3>')
+        out.append('  <div class="grid">')
+        for k in slugs:
+            v = o[k]
+            prix = format(int(v["prix"]), ",").replace(",", " ")
+            out.append(f'    <div class="card cardlv" data-slug="{k}"><h3>{html.escape(v["titre"])}</h3>')
+            if v.get("desc"):
+                out.append(f'      <p class="note">{html.escape(v["desc"])}</p>')
+            out.append('      <div class="duo">')
+            out.append(f'        <a class="dl" href="{k}.html"><span>{_ico("i-key")}Ouvrir le livret</span><span class="pill prix">{prix} F</span></a>')
+            out.append('      </div>')
+            out.append(f'      <a class="note" href="cahier-{k}.html" style="font-weight:600">{_ico("i-eye")}Lire 2 leçons gratuitement →</a>')
+            out.append('    </div>')
+        out.append('  </div>')
+    out.append("  " + FIN)
+    return "\n".join(out)
+
+
+def ecrire_cartes(cat):
+    f = LIVRETS / "index.html"
+    t = f.read_text(encoding="utf-8")
+    bloc = cartes(cat)
+    if DEBUT in t:
+        t = re.sub(re.escape(DEBUT) + r".*?" + re.escape(FIN), lambda m: bloc.strip(), t, flags=re.S)
+    else:
+        ancre = '<h2 class="sec"><svg class="i" aria-hidden="true" focusable="false"><use href="/assets/veritas-icons.svg#i-clipboard-check"/></svg>Obtenir son code'
+        if ancre not in t:
+            raise Bloque("livrets/index.html : ancre « Obtenir son code » introuvable")
+        t = t.replace(ancre, bloc.strip() + "\n\n  " + ancre, 1)
+    f.write_text(t, encoding="utf-8", newline="\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", required=True)
@@ -239,7 +293,10 @@ def main():
         cat["ouvrages"][slug] = {"titre": plan["titre"], "niveau": NIVEAU_CAT[niv], "mode": "autonome",
                                  "kinds": ["livret"], "prix": prix, "prixGuide": 0, "pages": 0, "pagesLibres": 0,
                                  "ajoute": ancien.get("ajoute") or datetime.date.today().isoformat()}
+        if plan.get("desc"):
+            cat["ouvrages"][slug]["desc"] = plan["desc"]
     CATALOGUE.write_text(json.dumps(cat, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+
     ecrire_cartes(cat)
     print("✓ %d livret(s) : extrait-*.js, cahier-*.html, catalogue%s"
           % (len(faits), " + charges FTP" if a.charge else " (sans charge FTP : --charge)"))
