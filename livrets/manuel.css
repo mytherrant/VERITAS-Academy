@@ -412,3 +412,12 @@ html,body{margin:0;background:#E9EBF2}
 .mo h4.vie,.mo b.vie{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19'/%3E%3C/svg%3E")}
 .mo .mo-capa h3::before{content:"";display:inline-block;width:1.15em;height:1.15em;margin:0 .45em 0 0;vertical-align:-.2em;background:var(--or);-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Ccircle cx='12' cy='12' r='1.2'/%3E%3C/svg%3E")}
 .mo .mo-capa h3::before{margin:0}
+
+/* Téléphone : un titre de rubrique long laisse passer sa pastille à la ligne, et une
+   longue formule se coupe à une espace plutôt que de sortir de la page. */
+@media (max-width:560px){
+  .mo-rub{flex-wrap:wrap;row-gap:8px}
+  .mo-rub .lab{white-space:normal;line-height:1.2;max-width:calc(100vw - 40px)}
+  .mo-rub .niv{margin-left:15px}
+  .mo .f{white-space:normal}
+}
