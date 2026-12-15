@@ -141,7 +141,7 @@ def main():
             d = "Corrigés gratuits : %s. %s, %s, programme MINESEC. Les énoncés sont dans le livret." % (nom, titre, CLASSE[niv])
             page = bc.head(t, d, url + f, 3, bc.jsonld_page(t, d, url + f, CLASSE[niv], [
                 ("Accueil", bc.SITE), ("Corrigés", bc.SITE + "/corriges/"), (titre, url), (nom, url + f)]))
-            page = page.replace("</head>", '<link rel="stylesheet" href="/livrets/manuel.css?v=%s">\n<style>.cm-corr h2{text-align:left!important}.cm-corr h2 .n{margin-right:.5em}'
+            page = page.replace("</head>", '<link rel="stylesheet" href="/livrets/manuel.css?v=%s">\n<style>#ph-page.cm-corr h2{flex-direction:row!important;justify-content:flex-start!important;align-items:baseline!important;text-align:left!important}.cm-corr h2 .n{margin-right:.5em}'
                                 '.seqnav{height:auto!important;max-height:none!important;overflow:visible!important}'
                                 '.seqnav+.intro{margin-top:0!important}'
                                 '.cm-corr [id^="corr-"]{scroll-margin-top:96px}</style>\n</head>' % css, 1)
@@ -176,7 +176,7 @@ def main():
         return
     hub = RACINE / "corriges" / "index.html"
     x = hub.read_text(encoding="utf-8")
-    bloc = ('<!--cm-hub--><h2 class="sec">' + bc.ico("i-book-open") + 'Livrets numériques — toutes les matières (3ᵉ, 1ʳᵉ, Terminale)</h2>'
+    bloc = ('<!--cm-hub--><style>.wrap>.intro{margin-top:.6rem!important}</style><h2 class="sec">' + bc.ico("i-book-open") + 'Livrets numériques — toutes les matières (3ᵉ, 1ʳᵉ, Terminale)</h2>'
             '<div class="grid">' + "".join(
                 '<div class="card"><h3>%s</h3><p class="note">%s</p><a class="dl" href="manuels/%s/"><span>Voir les corrigés</span></a></div>'
                 % (H.escape(t), CLASSE[n], c) for n in CLASSE for c, t, m in cartes if m == n) + '</div><!--/cm-hub-->')

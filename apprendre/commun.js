@@ -365,6 +365,17 @@
     if (perso) return perso.masquer || !txt(perso.h) ? null : { h: txt(perso.h), t: txt(perso.t) || "Mon cahier", d: txt(perso.d) };
     return cahierDefaut(c, m);
   }
+  /* Livrets numériques 3e, 1re, Tle (16/12/2026) : slug de vente, séries couvertes, nom. */
+  var LIVRETS_NUM = [
+    ["3e", "maths", "maths-3e", "mathématiques"], ["3e", "pct", "pct-3e", "PCT"], ["3e", "svt", "svt-3e", "SVT"], ["3e", "hg", "hgecm-3e", "histoire-géographie et ECM"],
+    ["1re [CD]", "maths", "maths-1cd", "mathématiques"], ["1re [CD]", "physique", "physique-1cd", "physique"], ["1re [CD]", "chimie", "chimie-1cd", "chimie"], ["1re D", "svt", "svt-1d", "SVT"], ["1re", "hg", "hgecm-1", "histoire-géographie et ECM"],
+    ["Tle [CD]", "maths", "maths-tlecd", "mathématiques"], ["Tle [CD]", "physique", "physique-tlecd", "physique"], ["Tle [CD]", "chimie", "chimie-tlecd", "chimie"], ["Tle D", "svt", "svt-tled", "SVT"], ["Tle", "hg", "hgecm-tle", "histoire-géographie et ECM"]
+  ];
+  function livretNum(c, m) {
+    if (m === "histoire" || m === "geo" || m === "ecm") m = "hg";
+    var l = LIVRETS_NUM.filter(function (x) { return x[1] === m && new RegExp("^" + x[0] + "(?: |$)").test(c); })[0];
+    return l ? { h: "/livrets/livret-" + l[2] + ".html", t: "Mon livret de " + l[3] + ", " + c, d: "Cours, exercices, épreuves et corrigés de l'année : " + (c === "3e" ? "1\u00a0000" : "1\u00a0500") + "\u00a0F l'année. Deux leçons s'ouvrent gratuitement.", k: "/corriges/manuels/" + l[2] + "/" } : null;
+  }
   function cahierDefaut(c, m) {
     c = c || ""; var col = { "6e": "6e", "5e": "5e", "4e": "4e", "3e": "3e" }[c];
     if (m === "francais") {
@@ -377,7 +388,7 @@
       if (/^Tle/.test(c)) return { h: "/livrets/cahier-philo-tle.html", t: "Mon livret de philosophie, Terminale", d: "Cours, textes et sujets de dissertation de l'année : 1\u00a0500\u00a0F l'année." };
       if (/^1re/.test(c)) return { h: "/livrets/cahier-philo-1ere.html", t: "Mon livret de philosophie, Première", d: "Cours, textes et sujets de l'année : 1\u00a0500\u00a0F l'année." };
     }
-    return null;
+    return livretNum(c, m);
   }
   var PICTO_LIVRE = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>';
   var PICTO_CLE = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.7 1.5 6.9L12 17.4 5.7 20.9l1.5-6.9L2 9.3l7-.8z"/></svg>';
@@ -551,7 +562,8 @@
       '<b class="oi-t">' + esc(cah ? cah.t : "Les livrets VÉRITAS") + '</b>' +
       '<p class="oi-d">' + esc(cah ? cah.d : "Cahiers interactifs, œuvres au programme, philosophie : feuillette un extrait gratuit.") + '</p>' +
       '<div class="oi-defile" hidden><div class="oi-piste"></div></div>' +
-      '<a class="oi-a" href="' + esc(cah ? cah.h : "/livrets/") + '">' + (cah ? "Feuilleter mon livret" : "Voir les livrets") + ' <span aria-hidden="true">›</span></a></div>';
+      '<a class="oi-a" href="' + esc(cah ? cah.h : "/livrets/") + '">' + (cah ? "Feuilleter mon livret" : "Voir les livrets") + ' <span aria-hidden="true">›</span></a>' +
+      (cah && cah.k ? ' <a class="oi-a" href="' + esc(cah.k) + '">Corrigés gratuits <span aria-hidden="true">›</span></a>' : '') + '</div>';
   }
   var CATALOGUE_LIVRETS = null;
   function poserLivrets() {
