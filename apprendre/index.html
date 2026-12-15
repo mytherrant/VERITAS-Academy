@@ -205,7 +205,7 @@
 .pq-l:hover,.pq-or:hover{text-decoration:underline}
 @media (max-width:900px){.pq-g{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="relief3d.css?v=s20261215a">
+<link rel="stylesheet" href="relief3d.css?v=s20261215k">
 </head>
 <body class="eleve">
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -236,7 +236,7 @@
          3. Mon année : calendrier et compte à rebours, actualités MINESEC, classe virtuelle — avant, le
             calendrier était coincé entre les deux blocs de la semaine, loin du reste de l'année. -->
   <section class="aujourdhui" aria-labelledby="aujT">
-    <div class="sec-t"><h2 id="aujT">Aujourd'hui</h2><span class="lu" id="aujD"></span></div>
+    <div class="sec-t"><h2 id="aujT"><img class="i3d si auj-i" src="/assets/3d/p/r-calendrier.webp" width="30" height="30" alt="" aria-hidden="true">Aujourd'hui</h2><span class="lu" id="aujD"></span></div>
     <div class="objectif-z"><div class="objectif" id="objectifJour"></div><div class="kalao-accueil" id="kalaoAccueil"></div></div>
     <div class="blocs" id="blocs"></div>
   </section>
@@ -313,10 +313,10 @@
 <script src="ressources.js?v=20261202pk2"></script>
 <script src="charge.js?v=e6c339ac"></script>
 <script src="commun.js?v=z20261214a"></script>
-<script src="jeu.js?v=20261201e"></script>
+<script src="jeu.js?v=20261215a"></script>
 <script src="tuteur.js?v=s20261208pm"></script>
 <script src="atelier.js?v=20261110a"></script>
-<script src="calendrier.js?v=s20261208a"></script>
+<script src="calendrier.js?v=s20261215c"></script>
 <script>
 (function(){
   "use strict";
@@ -380,11 +380,13 @@
     mats=mats.map(function(m,i){return [m,i]}).sort(function(a,b){return (nRed(b[0])?1:0)-(nRed(a[0])?1:0)||a[1]-b[1]}).map(function(x){return x[0]});
     $("#mats").innerHTML=mats.map(function(m){
       var red=lecs(classe).filter(function(k){return LE[k].m===m.id}), lu=red.filter(function(k){return lus[k]}).length, tot=nbLecons(m,classe);
-      return '<a class="mat" style="--c:'+m.t[0]+';--cp:'+m.t[1]+';--cm:'+m.t[2]+'" href="matiere.html?c='+encodeURIComponent(classe)+'&m='+m.id+'"><div class="h"><span class="pas">'+A.icoM(m,30)+'</span><div><b>'+esc(m.nom)+'</b><br><span>'+(tot?tot+' leçons au programme':'Programme à venir')+'</span></div></div>'+
-        (red.length?'<span><span class="badge">'+red.length+' rédigée'+(red.length>1?'s':'')+'</span>'+(lu?' · '+lu+' lue'+(lu>1?'s':''):'')+'</span><div class="barre-p" aria-hidden="true"><i style="width:'+Math.round(lu/red.length*100)+'%"></i></div>':'')+'</a>';
+      return '<a class="mat" style="--c:'+m.t[0]+';--cp:'+m.t[1]+';--cm:'+m.t[2]+'" href="matiere.html?c='+encodeURIComponent(classe)+'&m='+m.id+'"><div class="h"><span class="pas">'+A.icoM(m,30)+'</span><div><b>'+esc(m.nom)+'</b><span class="mt-s'+(red.length?' mt-red':'')+'">'+
+        /* 15/12/2026 « alléger » : une seule ligne de compte (rédigées / au programme, lues) au lieu de deux. */
+        (red.length?red.length+(tot&&tot!==red.length?' / '+tot:'')+' leçon'+(red.length>1?'s':'')+(lu?' · '+lu+' lue'+(lu>1?'s':''):''):(tot?tot+' au programme':'Programme à venir'))+'</span></div></div>'+
+        (red.length&&lu?'<div class="barre-p" aria-hidden="true"><i style="width:'+Math.round(lu/red.length*100)+'%"></i></div>':'')+'</a>';
     }).join("") || '<p class="vide">La progression de cette classe arrive bientôt.</p>';
     /* 14/11/2026 « plus fluide » : les matières qui ont des leçons rédigées d'abord, les autres repliées. */
-    (function(){var nr=mats.filter(function(m){return nRed(m)}).length; if(nr&&nr<mats.length) A.replier($("#mats"),nr,"matières",function(e){return !!e.querySelector(".badge")});})();
+    (function(){var nr=mats.filter(function(m){return nRed(m)}).length; if(nr&&nr<mats.length) A.replier($("#mats"),nr,"matières",function(e){return !!e.querySelector(".mt-red")});})();
 
     /* tout ce que le site offre à cette classe, par usage */
     var tous=A.gratuitDabord(A.resClasse(classe)), parT={};

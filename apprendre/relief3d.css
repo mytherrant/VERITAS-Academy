@@ -336,3 +336,124 @@ html:root body .rail .niv{font-size:10.5px!important;padding:4px 6px!important;b
   html:root body .rail a.rm[aria-current]::before{bottom:-4px!important;height:2.5px!important}
   html:root body{padding-bottom:66px!important}
 }
+
+/* ════════ BLOC « AUJOURD'HUI » (15/12/2026) ════════
+   « Change et améliore les icônes » (Jacques) : un calendrier devant le titre
+   (l'anneau décoratif s'efface, règle « un seul signe par titre ») ; dans
+   l'objectif du jour, l'illustration seule (livre ouvert, cible, coche) sans
+   pastille, sans rond coloré ni ombre. */
+html:root body #aujT{gap:10px!important}
+html:root body #aujT img.auj-i{width:30px!important;height:30px!important;margin:0!important;flex:0 0 30px}
+html:root body #aujT::after{left:40px!important}
+html:root body #objectifJour p{gap:8px!important}
+/* 15/12/2026 « enlève les contours, trop de contours » : ni bordure ni fond, l'icône et le texte seuls. */
+html:root body #objectifJour p span{gap:10px!important;padding:4px 0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;font-weight:600!important;color:#1D2A4D!important}
+html:root body #objectifJour p span.ok{background:none!important;color:#0A6B1C!important;text-decoration:none!important}
+html:root body #objectifJour img.obj-i{width:24px!important;height:24px!important;margin:0!important}
+html:root body .obj-anneau b{font-weight:700}
+
+/* ════════ ACCUEIL ALLÉGÉ (15/12/2026) ════════
+   « Continue d'auditer pour alléger et faciliter la navigation en évitant les
+   surcharges » (Jacques). L'accueil faisait ~11 000 px sur téléphone (13 écrans) :
+     · classes sur UNE ligne qui défile (3 lignes de pastilles avant) ;
+     · phrase d'introduction masquée sur téléphone ;
+     · mascotte réduite ;
+     · « Ma semaine » : plus d'encart d'abonnement (doublon de « Choisis ton pack ») ;
+     · « Mes matières » : rangées compactes (icône à gauche) au lieu de grandes cartes ;
+     · « Actualités MINESEC » masqué quand il n'y a rien à annoncer ;
+     · « Apprendre, pour qui ? » : titres et liens, sans panneaux ni paragraphes. */
+@media (max-width:640px){
+  html:root body .hero-g>p:not(.cycle-t){display:none!important}
+  html:root body .hero h1{margin-bottom:14px!important}
+  html:root body .hero,html:root body .hero-g{min-width:0!important;max-width:100%!important}
+  html:root body .hero-g{overflow:hidden}
+  html:root body .classes{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;margin:0!important;padding:2px 0 6px!important;gap:6px!important;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+  html:root body .classes::-webkit-scrollbar{display:none}
+  html:root body .classes button{flex:0 0 auto!important;padding:6px 13px!important;font-size:14px!important}
+}
+html:root body .kalao-accueil .kalao-img{flex:0 0 64px!important;width:64px!important;height:64px!important}
+html:root body .kalao-accueil .kalao-r p{font-size:14.5px!important;padding:10px 14px!important}
+html:root body .ma-semaine .ms-ab{display:none!important}
+html:root body .ma-semaine .ms-pied{grid-template-columns:1fr!important}
+
+html:root body .mats{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))!important;gap:0 16px!important}
+html:root body a.mat:not([hidden]){display:block!important;padding:10px 4px!important;text-align:left!important;min-height:0!important}
+html:root body a.mat[hidden]{display:none!important}
+html:root body a.mat .h{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;text-align:left!important;margin:0!important}
+html:root body a.mat .pas{flex:0 0 32px!important;width:32px!important;height:32px!important;margin:0!important}
+html:root body a.mat .h b{font-size:15.5px!important;line-height:1.25!important}
+html:root body a.mat .h>div{display:flex;flex-direction:column;min-width:0}
+html:root body a.mat .h b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:root body a.mat .mt-s{font-size:12.5px!important;font-weight:500;color:#5B6478!important}
+html:root body a.mat .mt-red{color:var(--c,#1E499B)!important;font-weight:600}
+html:root body a.mat .barre-p{margin:6px 0 0 42px!important;height:3px!important}
+html:root body a.mat .pas{flex-basis:30px!important;width:30px!important;height:30px!important}
+html:root body a.mat{padding:9px 2px!important}
+
+html:root body .act-min:has(.act-vide){display:none!important}
+html:root body .annee-g:has(.act-min .act-vide){grid-template-columns:1fr!important}
+
+html:root body .pq-g{gap:0!important}
+html:root body article.pq{background:none!important;border:0!important;border-top:1px solid #EDF0F6!important;border-radius:0!important;box-shadow:none!important;padding:14px 0!important}
+html:root body article.pq .pq-t{display:none!important}
+html:root body article.pq h3{font-size:17px!important;margin:2px 0 6px!important}
+
+/* « Tout pour progresser » : des rangées (icône à gauche, titre, nombre) au lieu de
+   grandes tuiles centrées pleines de blanc ; deux colonnes sur téléphone. */
+html:root body .tp-g{gap:14px!important}
+html:root body .tp-gt{margin:0 0 2px!important}
+html:root body .tp-gl{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))!important;gap:0 16px!important}
+html:root body .tp-gl a.tp-c{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:10px!important;
+  min-height:0!important;padding:10px 2px!important;background:none!important;border:0!important;border-bottom:1px solid #EDF0F6!important;border-radius:0!important;box-shadow:none!important}
+html:root body .tp-gl a.tp-c .tp-i{flex:0 0 28px!important;width:28px!important;height:28px!important;margin:0!important}
+html:root body .tp-gl a.tp-c .tp-t{display:flex!important;flex-direction:column!important;align-items:flex-start!important;min-width:0;text-align:left!important}
+html:root body .tp-gl a.tp-c .tp-t b{font:600 14.5px/1.25 var(--sans)!important;color:#0F1B3D!important}
+html:root body .tp-gl a.tp-c .tp-t small{background:none!important;padding:0!important;font:500 12.5px var(--sans)!important;color:var(--k,#5B6478)!important}
+
+/* ════════ PAGE MATIÈRE ALLÉGÉE (15/12/2026) ════════
+   « Début offert » n'est plus répété sur chaque leçon (une légende le dit une
+   fois sous les filtres) ; en-têtes de chapitre et numéros de leçon plus petits. */
+html:root body .lg .et.red{display:none!important}
+.prog-leg{margin:4px 0 6px;font:500 13.5px/1.5 var(--sans);color:#5B6478}
+.prog-leg b{color:#0B6B1C}
+html:root body .chap-n{width:40px!important;height:40px!important;flex:0 0 40px!important;border-radius:12px!important;font-size:20px!important}
+html:root body .chap-t h3{font-size:19px!important;line-height:1.25!important}
+html:root body .chap-t small{font-size:11px!important;letter-spacing:.08em!important}
+html:root body .lg{padding:11px 2px!important;gap:12px!important}
+html:root body .lg .n{flex:0 0 28px!important;width:28px!important;height:28px!important;min-width:28px;font-size:12.5px!important}
+html:root body .lg .t{font-size:15px!important}
+@media (max-width:640px){
+  html:root body nav.filtres{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;gap:6px!important;padding-bottom:4px!important;
+    -webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+  html:root body nav.filtres::-webkit-scrollbar{display:none}
+  html:root body nav.filtres button{flex:0 0 auto!important;padding:6px 12px!important;font-size:14px!important;white-space:nowrap}
+}
+
+/* ════════ COMPTE À REBOURS EN RELIEF (15/12/2026) ════════
+   « Garde le panneau comme avant, mets-le juste en 3D et harmonise les couleurs ;
+   garde la même animation » (Jacques). Même structure et même animation (calTic,
+   index.html) ; le panneau prend le bleu VÉRITAS des boutons en relief (plus de
+   teinte violette), les tuiles deviennent des blocs en relief comme les numéros de
+   chapitre, celle des jours est dorée (encre navy, comme les boutons or), et la
+   barre reprend le dégradé rose → or des titres. */
+html:root body .cal-cpt{
+  background:radial-gradient(120% 90% at 100% 0%,rgba(255,201,60,.20) 0%,rgba(255,201,60,0) 46%),linear-gradient(160deg,#2F67E0 0%,#1E499B 52%,#142E78 100%)!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset 0 -5px 0 rgba(0,16,70,.35),0 24px 40px -20px rgba(20,46,120,.8),0 6px 14px -8px rgba(20,46,120,.5)!important;
+  border-radius:22px!important}
+html:root body .cal-sur{background:linear-gradient(180deg,#FFE07A,#FFC93C 60%,#F2A900)!important;border:0!important;color:#142554!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(160,100,0,.3),0 4px 10px -4px rgba(242,169,0,.7)!important}
+html:root body .cal-sur svg{color:#142554!important}
+html:root body .cal-chiffres span{
+  background:linear-gradient(160deg,#6FA0FF 0%,#2F67E0 48%,#1D46B0 100%)!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -4px 0 rgba(0,20,90,.35),0 10px 18px -8px rgba(0,10,50,.7)!important}
+html:root body .cal-chiffres span::after{background:rgba(0,20,90,.28)!important;box-shadow:0 1px 0 rgba(255,255,255,.12)!important}
+html:root body .cal-chiffres b{color:#fff!important;text-shadow:0 2px 0 rgba(0,20,90,.35)!important}
+html:root body .cal-chiffres .cal-u-j{
+  background:linear-gradient(170deg,#FFE07A 0%,#FFC93C 50%,#F2A900 100%)!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -4px 0 rgba(150,90,0,.35),0 10px 18px -8px rgba(120,70,0,.7)!important}
+html:root body .cal-chiffres .cal-u-j::after{background:rgba(120,70,0,.25)!important}
+html:root body .cal-chiffres .cal-u-j b{background:none!important;-webkit-text-fill-color:#142554!important;color:#142554!important;text-shadow:0 1px 0 rgba(255,255,255,.45)!important}
+html:root body .cal-chiffres .cal-u-j small{color:rgba(20,37,84,.8)!important}
+html:root body .cal-trajet-b{background:rgba(0,16,70,.35)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+html:root body .cal-trajet-b i{background:linear-gradient(90deg,#E0559A,#FFC93C)!important;box-shadow:0 0 10px rgba(255,201,60,.45)!important}
+html:root body .cal-g.cal-g1{grid-template-columns:1fr!important}
