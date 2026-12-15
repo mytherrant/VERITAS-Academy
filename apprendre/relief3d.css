@@ -323,3 +323,16 @@ html:root body a.vsq-l:hover b,html:root body a.vsq-l:focus-visible b{text-decor
 .vsq-l:hover i{transform:translateX(3px)}
 html:root body a.vsq-tout{display:inline-flex;gap:6px;margin:10px 0 0;font:700 15px var(--sans);color:#B2316E;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 @media (prefers-reduced-motion:reduce){.vsq-l i{transition:none}}
+
+/* ════════ BARRE DES MATIÈRES PLUS DISCRÈTE (15/12/2026) ════════
+   « Réduis-les. Pas de surcharge » (Jacques) : icônes de 30 px → 22 px,
+   cases de 40 px → 34 px, barre du bas de 64 px → 50 px, niveau plus petit. */
+html:root body .rail a.rm{width:34px!important;height:34px!important;flex:0 0 34px!important;border-radius:10px!important}
+html:root body .rail a.rm img.i3d{width:22px!important;height:22px!important}
+html:root body .rail a.rm svg{width:20px!important;height:20px!important}
+html:root body .rail .niv{font-size:10.5px!important;padding:4px 6px!important;border-radius:9px!important;line-height:1.1!important}
+@media (max-width:860px){
+  html:root body .rail{height:50px!important;gap:2px!important;border-radius:18px!important;bottom:6px!important}
+  html:root body .rail a.rm[aria-current]::before{bottom:-4px!important;height:2.5px!important}
+  html:root body{padding-bottom:66px!important}
+}
