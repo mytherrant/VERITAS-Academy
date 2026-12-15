@@ -1127,6 +1127,8 @@ jobs:
           # la même raison que les pages ci-dessus — une leçon ajoutée par une autre
           # session doit être située avant que le serveur ne la serve.
           node tools/lecons_sequences.cjs
+          # Interro express (16/12/2026) : leçons interrogeables, APRÈS les séquences.
+          node tools/interro_lecons.cjs
           # Évaluation par lien (03/12/2026) : catalogue des épreuves publiables
           # (api/_evaluer_catalogue.php) et feuille des sujets, RÉGÉNÉRÉS pour la
           # même raison — une épreuve ajoutée ailleurs doit pouvoir être donnée.
@@ -1730,6 +1732,7 @@ jobs:
             api/apprendre.php \
             api/apprendre_config.php \
             api/_lecons_sequences.php             api/evaluer.php             api/_evaluer_lib.php             api/_evaluer_ia.php             api/_evaluer_catalogue.php \
+            api/_evaluer_interro.php api/_interro_lecons.php api/_interro_quiz.php \
             api/_labos_premium.php \
             api/examens.php \
             api/direct.php \

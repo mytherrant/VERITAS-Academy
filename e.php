@@ -37,8 +37,9 @@ $date = function (int $t) use ($jours, $mois): string {
 $duree = function (int $min): string { return $min >= 60 ? intdiv($min, 60) . ' h' . ($min % 60 ? ' ' . sprintf('%02d', $min % 60) : '') : $min . ' min'; };
 
 if ($ev !== null) {
-    $titreOg = 'Évaluation de ' . mb_strtolower((string) $ev['matiere'], 'UTF-8') . ' · ' . $ev['classe'];
-    $descOg = 'Durée ' . $duree((int) $ev['duree']) . ' dès que tu cliques sur Commencer'
+    $interro = (string) ($ev['type'] ?? '') === 'interro';
+    $titreOg = ($interro ? 'Interro express de ' : 'Évaluation de ') . mb_strtolower((string) $ev['matiere'], 'UTF-8') . ' · ' . $ev['classe'];
+    $descOg = ($interro ? (int) ($ev['nbQuestions'] ?? 0) . ' questions, note immédiate · ' : '') . 'Durée ' . $duree((int) $ev['duree']) . ' dès que tu cliques sur Commencer'
         . ((int) $ev['ouverture'] > time() + 60 ? ' · ouverte le ' . $date((int) $ev['ouverture']) : '')
         . ' · à rendre avant le ' . $date((int) $ev['echeance']) . ' · proposée par ' . $ev['proprioNom'] . '. Sans compte : ton nom suffit.';
     $titrePage = $ev['titre'] . ' — VÉRITAS';
