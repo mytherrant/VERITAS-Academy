@@ -160,6 +160,7 @@ FAMILLES["philo"] = {
 # leçons offertes. Ce qui est dit est vrai de chacun : cours illustrés,
 # exercices, épreuves de séquence, annales officielles et corrigés en fin
 # d'ouvrage (consigne de production, vérifiée livret par livret).
+RACINE_CM = Path(__file__).resolve().parent.parent / "corriges" / "manuels"
 FAMILLES["manuel"] = {
     "etiquette": "Livret numérique",
     "phrase": "Le livret de l'année recomposé comme un manuel : cours illustrés, "
@@ -393,6 +394,10 @@ def page(slug: str, o: dict) -> str:
                 '<p class="note">Les corrigés des cahiers restent gratuits et sans compte sur\n'
                 '     <a href="/corriges/">la page des corrigés</a>. Ce cahier-ci est l\'ouvrage\n'
                 '     lui-même, à remplir en ligne.</p>')
+
+    if manuel and (RACINE_CM / slug.replace("livret-", "") / "index.html").is_file():
+        note_bas = ('<p class="note"><a href="/corriges/manuels/%s/">Tous les corrigés de ce livret</a> sont aussi en ligne, '
+                    "gratuits et sans compte. Les énoncés restent dans le livret.</p>" % slug.replace("livret-", ""))
 
     resume = "".join(
         f'<p><b>{html.escape(qui)}</b> — {html.escape(quoi)}</p>'
