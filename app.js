@@ -58910,7 +58910,17 @@ function _packsCss(){
   var css = '@media (min-width:1181px){#VISITOR#VISITOR#VISITOR .vfo-grille.vpk-seqs{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}'
     + '#VISITOR#VISITOR#VISITOR .vfo-2prix.vpk-1,.vfo-2prix.vpk-1{grid-template-columns:minmax(0,1fr) !important}'
     + '#VISITOR#VISITOR#VISITOR .vpk-titre,.vpk-titre{font-family:Montserrat,sans-serif !important;font-size:18px !important;font-weight:800 !important;color:#142554 !important;margin:30px 0 4px !important}'
-    + '.vpk-sous{font-size:13.5px;color:#64748B;margin:0 0 12px;line-height:1.55}';
+    + '.vpk-sous{font-size:13.5px;color:#64748B;margin:0 0 12px;line-height:1.55}'
+    /* Séquences en liens, sans panneaux (14/12/2026) */
+    + '#VISITOR#VISITOR#VISITOR .vpk-liens,.vpk-liens{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)) !important;gap:0 28px !important;margin:0 0 18px !important}'
+    + '#VISITOR#VISITOR#VISITOR .vpk-l,.vpk-l{display:flex !important;align-items:baseline !important;gap:10px !important;width:100% !important;padding:13px 2px !important;margin:0 !important;background:none !important;border:0 !important;border-bottom:1px solid #EDF0F6 !important;border-radius:0 !important;box-shadow:none !important;cursor:pointer;text-align:left !important;font:600 15.5px/1.3 Inter,system-ui,sans-serif !important;color:#142554 !important}'
+    + '#VISITOR#VISITOR#VISITOR .vpk-l b,.vpk-l b{font-weight:800 !important;color:#1E499B !important}'
+    + '#VISITOR#VISITOR#VISITOR .vpk-l small,.vpk-l small{font-size:13px !important;font-weight:500 !important;color:#64748B !important}'
+    + '#VISITOR#VISITOR#VISITOR .vpk-l.vpk-now small,.vpk-l.vpk-now small{color:#0B6B1C !important;font-weight:700 !important}'
+    + '#VISITOR#VISITOR#VISITOR .vpk-l em,.vpk-l em{margin-left:auto !important;font-style:normal !important;font-weight:800 !important;color:#142554 !important;white-space:nowrap}'
+    + '.vpk-l em s{color:#94A3B8;font-weight:500;margin-right:2px}'
+    + '#VISITOR#VISITOR#VISITOR .vpk-l i,.vpk-l i{font-style:normal !important;font-size:20px !important;line-height:1 !important;color:#1E499B !important;transition:transform .2s}'
+    + '.vpk-l:hover b,.vpk-l:focus-visible b{text-decoration:underline;text-underline-offset:3px}.vpk-l:hover i{transform:translateX(3px)}';
   try{ var st = document.createElement('style'); st.id = 'vpkCss'; st.textContent = css; document.head.appendChild(st); }catch(e){}
   return '';
 }
@@ -59021,8 +59031,16 @@ function _packsGrille(opts){
       + '<button type="button" class="vfo-ami-btn" onclick="mParrainage()">Mon code ami</button></div>';
   }
   if(haut.length) h += '<div class="vpa-grille vpa-g4">' + haut.map(function(p){ return _packsCarte(p, { now:p.packType === 'trim' && p.packN === tc }); }).join('') + '</div>';
+  /* 14/12/2026 — « Pour les packs, évite la surcharge : les panneaux principaux, et pour les
+     séquences juste les liens sans panneaux » (Jacques). Une rangée par séquence : nom,
+     trimestre, prix, flèche ; un clic ouvre directement l'achat. */
   if(seqs.length) h += '<p class="vpk-titre">Ou une seule séquence</p><p class="vpk-sous">La séquence ' + sc + ' est en cours. Chaque pack ouvre les leçons de sa séquence dans ta classe, avec leurs exercices, quiz et fiches de révision.</p>'
-    + '<div class="vpa-grille vpa-g3">' + seqs.map(function(p){ return _packsCarte(p, { now:p.packN === sc }); }).join('') + '</div>';
+    + '<div class="vpk-liens">' + seqs.map(function(p){
+        var px = _planPrix(p), promo = px.prix < px.base, tri = Math.ceil(p.packN / 2);
+        return '<button type="button" class="vpk-l' + (p.packN === sc ? ' vpk-now' : '') + '" onclick="_ouvrirAbonnementAncre(\'' + p.id + '\')">'
+          + '<b>Séquence ' + p.packN + '</b><small>' + (tri === 1 ? '1ᵉʳ' : tri + 'ᵉ') + ' trimestre' + (p.packN === sc ? ' · en cours' : '') + '</small>'
+          + '<em>' + (promo ? '<s>' + fmtN(px.base) + '</s> ' : '') + fmtN(px.prix) + ' F</em><i aria-hidden="true">›</i></button>';
+      }).join('') + '</div>';
   h += '<div class="vfo-note">' + _ico('shield', 14) + ' MTN Mobile Money ou Orange Money · accès ouvert dès la confirmation · reçu numéroté · valable jusqu’au 31 juillet, sans reconduction</div>'
     + '</div>';
   return h;
