@@ -112,24 +112,106 @@ def zones(page):
     return [r for r in rects if r.width > 40 and r.height > 30]
 
 
-def figure(pdf, num_page, bbox, mat="maths", marge=2):
-    src = fitz.open(pdf)
-    doc = fitz.open()
-    doc.insert_pdf(src, from_page=num_page - 1, to_page=num_page - 1)
-    page = doc[0]
-    r = fitz.Rect(bbox) + (-marge, -marge, marge, marge)
-    r &= page.mediabox
-    page.set_cropbox(r)
-    svg = page.get_svg_image(text_as_path=True)
-    svg = recolorer(svg, mat)
-    # Taille naturelle en px CSS (1 pt = 1,333 px) mais fluide dans la page.
-    w, h = r.width * 4 / 3, r.height * 4 / 3
-    svg = re.sub(r'<svg ([^>]*?)width="[^"]*" height="[^"]*"',
-                 lambda m: '<svg %swidth="%d" height="%d" style="max-width:100%%;height:auto"' % (m.group(1), w, h),
-                 svg, count=1)
-    svg = re.sub(r"<\?xml[^>]*>\s*", "", svg)
-    svg = re.sub(r"\s+\n", "\n", svg)
-    return svg
+def _hex(c):
+    return "#%02x%02x%02x" % tuple(int(round(max(0, min(1, x)) * 255)) for x in c[:3])
+
+
+def _couleur(c, mat):
+    """Couleur PDF (tuple 0-1) → couleur de charte, en SVG."""
+    if c is None:
+        return "none"
+    if len(c) == 1:
+        c = (c[0], c[0], c[0])
+    h = _hex(c)
+    return recolorer('fill="%s"' % h, mat).split('"')[1]
+
+
+def _esc(t):
+    return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def figure(pdf, num_page, bbox, mat="maths", marge=3):
+    """Redessine les traits et les textes de la zone, et rien d'autre : un
+    export de page recadrée emporte TOUTE la page (≈ 1 Mo de glyphes)."""
+    page = fitz.open(pdf)[num_page - 1]
+    R = fitz.Rect(bbox) + (-marge, -marge, marge, marge)
+    ox, oy = R.x0, R.y0
+    out = []
+    f = lambda v: ("%.1f" % v).rstrip("0").rstrip(".")
+    for d in page.get_drawings():
+        r = d["rect"]
+        if not R.contains(r) and (r & R).get_area() < 0.6 * max(r.get_area(), 0.01):
+            continue
+        if r.width >= R.width * 0.97 and r.height >= R.height * 0.97 and d.get("fill"):
+            continue  # fond d'encadré qui contient la figure
+        # MuPDF rend chaque morceau avec son point de départ : on n'écrit un
+        # « M » que si le morceau ne part PAS du point courant. Sinon un chemin
+        # rempli devient une suite de sous-chemins ouverts, que le SVG ne
+        # remplit plus (le triangle plein de Cram disparaissait).
+        seg = []
+        cur = [None]
+
+        def M(p):
+            k_ = (f(p.x - ox), f(p.y - oy))
+            if cur[0] != k_:
+                seg.append("M%s %s" % k_)
+
+        for it in d["items"]:
+            k = it[0]
+            if k == "l":
+                a, b = it[1], it[2]
+                M(a)
+                seg.append("L%s %s" % (f(b.x - ox), f(b.y - oy)))
+                cur[0] = (f(b.x - ox), f(b.y - oy))
+            elif k == "c":
+                a, b, c, e = it[1:5]
+                M(a)
+                seg.append("C%s %s %s %s %s %s" % (f(b.x - ox), f(b.y - oy),
+                                                   f(c.x - ox), f(c.y - oy), f(e.x - ox), f(e.y - oy)))
+                cur[0] = (f(e.x - ox), f(e.y - oy))
+            elif k == "re":
+                q = it[1]
+                seg.append("M%s %sh%sv%sh%sz" % (f(q.x0 - ox), f(q.y0 - oy), f(q.width), f(q.height), f(-q.width)))
+            elif k == "qu":
+                q = it[1]
+                seg.append("M%s %sL%s %sL%s %sL%s %sz" % (f(q.ul.x - ox), f(q.ul.y - oy), f(q.ur.x - ox), f(q.ur.y - oy),
+                                                      f(q.lr.x - ox), f(q.lr.y - oy), f(q.ll.x - ox), f(q.ll.y - oy)))
+        if not seg:
+            continue
+        dd = "".join(seg)
+        if d.get("closePath") and not dd.endswith("z"):
+            dd += "z"
+        att = ['d="%s"' % dd]
+        typ = d.get("type", "f")
+        att.append('fill="%s"' % (_couleur(d.get("fill"), mat) if "f" in typ and d.get("fill") else "none"))
+        if "s" in typ and d.get("color") is not None:
+            att.append('stroke="%s" stroke-width="%s"' % (_couleur(d["color"], mat), f(max(0.9, (d.get("width") or 1) * 1.25))))
+            if d.get("dashes") and d["dashes"] not in ("[] 0", "[] 0.0"):
+                m = re.match(r"\[([^\]]*)\]", d["dashes"])
+                if m and m.group(1).strip():
+                    att.append('stroke-dasharray="%s"' % m.group(1).strip())
+            att.append('stroke-linecap="round" stroke-linejoin="round"')
+        if d.get("even_odd"):
+            att.append('fill-rule="evenodd"')
+        out.append("<path %s/>" % " ".join(att))
+    for b in page.get_text("dict", clip=R)["blocks"]:
+        for l in b.get("lines", []):
+            for s in l["spans"]:
+                t = s["text"]
+                if not t.strip() or not R.contains(fitz.Rect(s["bbox"])):
+                    continue
+                x, y = s["origin"]
+                gras = bool(s["flags"] & 16) or "bold" in s["font"].lower()
+                ital = bool(s["flags"] & 2) or "italic" in s["font"].lower()
+                cc = s["color"]
+                col = _couleur(((cc >> 16 & 255) / 255, (cc >> 8 & 255) / 255, (cc & 255) / 255), mat)
+                out.append('<text x="%s" y="%s" font-size="%s"%s%s fill="%s">%s</text>' % (
+                    f(x - ox), f(y - oy), f(s["size"]), ' font-weight="700"' if gras else "",
+                    ' font-style="italic"' if ital else "", col, _esc(t)))
+    w, h = R.width, R.height
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %s %s" width="%d" height="%d" '
+            'style="max-width:100%%;height:auto" font-family="VP Inter,Arial,sans-serif" role="img">%s</svg>'
+            % (f(w), f(h), w * 2.2, h * 2.2, "".join(out)))
 
 
 def main():
@@ -156,3 +238,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

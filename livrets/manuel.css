@@ -389,3 +389,7 @@ html,body{margin:0;background:#E9EBF2}
 /* numéros cerclés des méthodes (enveloppés par l'outil en <span class=nc>) */
 .mo .nc{color:var(--puce);font-weight:700;font-size:1.12em;line-height:1}
 .bloc.meth .nc,.methode .nc{color:var(--meth)}
+/* choix de QCM sans contour (Jacques, 15/12 : « enlève les contours sur les éléments de qcm ») */
+.choix{gap:4px 26px}
+.choix span{border:0;border-radius:0;padding:0;background:none;font-size:inherit}
+.choix span::first-letter{font-family:"VP Poppins","VP Nunito",sans-serif;font-weight:700}
