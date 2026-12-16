@@ -140,7 +140,10 @@
     var o = objectif(), z = document.getElementById("objectifJour");
     if (z) {
       var f = (o.lecon ? 1 : 0) + (o.quiz ? 1 : 0);
-      z.innerHTML = '<div class="obj-anneau">' + anneau(f / 2, 64, f === 2 ? "#007E11" : "#FFC93C") + '<b>' + f + '/2</b></div><div><small>Objectif du jour</small><p><span class="' + (o.lecon ? "ok" : "") + '">' + A.pic(o.lecon ? "coche" : "livre", 16) + ' Lire une leçon</span><span class="' + (o.quiz ? "ok" : "") + '">' + A.pic(o.quiz ? "coche" : "etoile", 16) + ' Réussir un quiz</span></p></div>';
+      /* 15/12/2026 « change et améliore les icônes » (Jacques) : l'illustration seule, sans pastille
+         (livre ouvert = lire, cible = réussir le quiz, coche verte une fois fait). */
+      var icO = function (f) { return A.img3d ? A.img3d(f, 26, "obj-i") : ""; };
+      z.innerHTML = '<div class="obj-anneau">' + anneau(f / 2, 64, f === 2 ? "#007E11" : "#FFC93C") + '<b>' + f + '/2</b></div><div><small>Objectif du jour</small><p><span class="' + (o.lecon ? "ok" : "") + '">' + icO(o.lecon ? "r-coche" : "r-livre-ouvert") + ' Lire une leçon</span><span class="' + (o.quiz ? "ok" : "") + '">' + icO(o.quiz ? "r-coche" : "r-cible") + ' Réussir un quiz</span></p></div>';
     }
   }
 

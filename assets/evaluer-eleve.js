@@ -15,7 +15,8 @@
   var S = null;            // état de la composition en cours
   var EV = null;           // fiche publique de l'évaluation
   var decalage = 0;        // horloge serveur − horloge du téléphone (secondes)
-  var minuterie = null, sauveur = null, sale = false, envoiEnCours = false;
+  var minuterie = null, sauveur = null, pouls = null, sale = false, envoiEnCours = false;
+  var iq = 0;              // interro express : question affichée
 
   /* ── Outils ─────────────────────────────────────────────────────────── */
   /* ── Style Apprendre (08/12/2026, demande de Jacques) : icônes 3D d'Apprendre,
@@ -73,10 +74,13 @@
     temps_ecoule: 'Le temps de composition est écoulé.', deja_remise: 'Ta copie est déjà remise.', debit: 'Trop de demandes en même temps : réessaie dans quelques secondes.',
     identifiants: 'Identifiant ou mot de passe incorrect.', indisponible: 'Le serveur est momentanément indisponible. Réessaie.',
     photo_taille: 'Photo trop lourde ou illisible.', photo_format: 'Seules les photos JPEG et PNG sont acceptées.', photo_nombre: 'Nombre maximal de photos atteint.', photo_volume: 'Ta copie a atteint la limite de photos (12 Mo) : écris la suite au clavier.', photo_stockage: 'Les photos de cette évaluation ont atteint leur limite : écris ta réponse au clavier, ou préviens ton enseignant.',
+    en_pause: 'Ton enseignant a mis la classe en pause : réessaie dès la reprise.', temps_ajoute: 'Ton enseignant t\'a donné du temps en plus : continue.',
     code_inconnu: 'Ce code de classe est inconnu.', connexion: 'Connecte-toi d\'abord à ton compte VÉRITAS.'
   };
   function msgRaison(r) { return RAISONS[r && r.raison] || (r && r.error) || 'Une erreur est survenue.'; }
   function afficher(html) { racine.innerHTML = html; window.scrollTo(0, 0); }
+  function interro() { return !!EV && EV.type === 'interro'; }
+  function pl(n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); }
 
   /* ── 1. La fiche « Avant de commencer » ──────────────────────────────── */
   function ouvrir() {
@@ -105,20 +109,21 @@
     var groupes = e.groupes && e.groupes.length ? '<label>Groupe *<select id="evGroupe"><option value="">Choisir</option>' + e.groupes.map(function (g) { return '<option>' + esc(g) + '</option>'; }).join('') + '</select></label>' : '';
     afficher(
       '<div class="ev-carte ev-entete">' + tete(matiere(e.matiere)[1], esc(e.matiere) + ' · ' + esc(e.classe), esc(e.titre), tonMat(e.matiere), 'h1') + '<p class="ev-sous">' + esc(e.enseignant) + '</p>'
-      + '<p class="ev-pastille">' + duree(e.duree) + ' par élève, à partir de ton clic sur « Commencer »</p></div>'
+      + '<p class="ev-pastille">' + (interro() ? pl(e.nbQuestions, 'question') + ' · ' : '') + duree(e.duree) + ' par élève, à partir de ton clic sur « Commencer »</p></div>'
       + etat + (message ? '<p class="ev-alerte ev-erreur">' + esc(message) + '</p>' : '')
       + '<div class="ev-carte">' + tete('r-presse-papier', 'Consignes', 'Avant de commencer', ton(5)) + '<dl class="ev-dl">'
       + '<dt>Matière</dt><dd>' + esc(e.matiere) + '</dd><dt>Classe</dt><dd>' + esc(e.classe) + '</dd>'
       + '<dt>Durée</dt><dd>' + duree(e.duree) + '</dd><dt>À rendre avant</dt><dd>' + esc(dateLongue(e.echeance)) + '</dd></dl>'
       + (e.consignes ? '<p class="ev-consignes"><b>Consignes :</b> ' + esc(e.consignes) + '</p>' : '')
       + (e.nbSujets > 1 ? '<p class="ev-note">Il y a plusieurs sujets : tu recevras l\'un d\'eux au hasard.</p>' : '')
-      + '<p class="ev-alerte ev-attention"><b>Attention :</b> dès que tu cliques sur « Commencer », ton temps démarre. Il continue même si tu quittes la page ou si ton téléphone s\'éteint. Prépare ta copie, ton stylo et ton matricule.</p></div>'
+      + (interro() ? '<p class="ev-alerte ev-attention">Ton temps démarre dès que tu cliques sur « Commencer » et continue même si tu quittes la page. Tu reçois ta note tout de suite après l\'envoi.</p></div>'
+        : '<p class="ev-alerte ev-attention"><b>Attention :</b> dès que tu cliques sur « Commencer », ton temps démarre. Il continue même si tu quittes la page ou si ton téléphone s\'éteint. Prépare ta copie, ton stylo et ton matricule.</p></div>')
       + '<div class="ev-carte">' + tete('r-profil', 'Ta copie', 'Qui es-tu ?', ton(0))
       + (tok ? '<p class="ev-note">Tu es connecté à ton compte VÉRITAS : ta copie y sera rattachée. <a href="#" id="evDeco">Composer sans compte</a></p>'
              : '<p class="ev-note">Pas besoin de compte : ton nom suffit. <a href="#" id="evCx">J\'ai un compte VÉRITAS</a> (facultatif)</p>')
       + '<div class="ev-grille"><label>Nom *<input id="evNom" autocomplete="family-name" maxlength="60"></label><label>Prénom *<input id="evPre" autocomplete="given-name" maxlength="60"></label>'
       + groupes + '<label>Matricule' + (e.matricule ? ' *' : ' (facultatif)') + '<input id="evMat" maxlength="30" autocapitalize="characters"></label></div>'
-      + '<button class="ev-btn ev-principal" id="evGo"' + (e.etat !== 'ouverte' ? ' disabled' : '') + '>' + ico('go') + 'Commencer l\'évaluation</button>'
+      + '<button class="ev-btn ev-principal" id="evGo"' + (e.etat !== 'ouverte' ? ' disabled' : '') + '>' + ico('go') + (interro() ? 'Commencer l\'interro' : 'Commencer l\'évaluation') + '</button>'
       + '<p class="ev-lien-bas"><a href="#" id="evReprise">J\'ai déjà commencé (sur ce téléphone ou un autre) : reprendre avec mon code</a></p></div>'
       + erratumsHtml(e.erratums)
     );
@@ -165,7 +170,7 @@
   function commencer() {
     var id = identite();
     if (!jetonCompte() && (!id.nom.trim() || !id.pre.trim())) return fiche(RAISONS.identite);
-    if (!confirm('Ton temps de ' + duree(EV.duree) + ' démarre maintenant. Commencer ?')) return;
+    if (!interro() && !confirm('Ton temps de ' + duree(EV.duree) + ' démarre maintenant. Commencer ?')) return;
     var b = $('evGo'); b.disabled = true; b.textContent = 'Ouverture du sujet…';
     api({ action: 'commencer', jeton: C.jeton, nom: id.nom, pre: id.pre, matricule: id.matricule, groupe: id.groupe, token: jetonCompte() }).then(function (r) {
       if (!r.ok) {
@@ -180,7 +185,8 @@
     var loc = lireLocal() || {};
     S = { cid: r.cid, code: code, fin: r.fin, ident: id, zones: r.zones, intro: r.intro, evaluation: r.evaluation || EV,
           reponses: Object.assign({}, r.reponses || {}, loc.cid === r.cid ? (loc.reponses || {}) : {}),
-          photos: r.photos || {}, sorties: loc.cid === r.cid ? (loc.sorties || 0) : 0, sujetLettre: r.sujetLettre, remise: r.remise || 0 };
+          photos: r.photos || {}, sorties: loc.cid === r.cid ? (loc.sorties || 0) : 0, sujetLettre: r.sujetLettre, remise: r.remise || 0,
+          pause: !!r.pause, reste: r.fin - r.maintenant };
     EV = S.evaluation;
     ecrireLocal();
     if (S.remise) return accuse(S);
@@ -212,6 +218,7 @@
 
   /* ── 3. Composer ─────────────────────────────────────────────────────── */
   function composer(horsLigne, nouveau) {
+    if (interro()) return composerInterro(horsLigne);
     var z = S.zones || [];
     var html = '<div class="ev-carte ev-code"><span>Ton code de reprise</span><b>' + esc(S.code) + '</b><small>Note-le sur ta copie : il te sert à reprendre sur un autre téléphone et à voir ta note.</small></div>'
       + '<div id="evErrZone">' + erratumsHtml(EV && EV.erratums) + '</div>'
@@ -238,14 +245,101 @@
     $('evRemettre').onclick = function () { if (confirm('Remettre ta copie maintenant ? Tu ne pourras plus la modifier.')) remettre(false); };
     if (nouveau) alert('Ton code de reprise : ' + S.code + '\n\nNote-le sur ta copie. Il te sert à reprendre sur un autre téléphone et à voir ta note.');
     etat(horsLigne ? 'Hors ligne : tes réponses sont gardées sur ce téléphone.' : 'Prêt. Tes réponses s\'enregistrent toutes seules.');
+    horloges();
+  }
+  /* Chronomètre, sauvegarde, et « pouls » : une lecture légère qui apporte les
+     pauses, les minutes ajoutées et les messages de l'enseignant. */
+  function horloges() {
     clearInterval(minuterie); minuterie = setInterval(tic, 1000); tic();
     clearInterval(sauveur); sauveur = setInterval(function () { if (sale) sauver(); }, 20000);
+    clearInterval(pouls); pouls = setInterval(battre, (interro() ? 14000 : 30000) + Math.floor(Math.random() * 2000));
+    voilePause();
+  }
+  function arreterHorloges() { clearInterval(minuterie); clearInterval(sauveur); clearInterval(pouls); voilePause(true); }
+  function battre() {
+    if (!S || S.remise || document.hidden) return;
+    api({ action: 'pouls', jeton: C.jeton, cid: S.cid, code: S.code }).then(function (r) {
+      if (!r.ok || !S || S.remise) return;
+      if (r.remise) { S.remise = r.remise; ecrireLocal(); arreterHorloges(); return accuse(S); }
+      majTemps(r);
+    }).catch(function () { /* hors ligne : le chronomètre local continue */ });
+  }
+  function majTemps(r) {
+    decalage = r.maintenant - Math.floor(Date.now() / 1000);
+    var avant = S.fin, etaitEnPause = S.pause;
+    S.fin = r.fin; S.pause = !!r.pause; S.reste = r.fin - r.maintenant;
+    if (!S.pause && !etaitEnPause && r.fin - avant >= 50) avis('Ton enseignant t\'a donné ' + pl(Math.round((r.fin - avant) / 60), 'minute') + ' de plus.');
+    if (r.erratums && r.erratums.length && (!EV.erratums || r.erratums.length > EV.erratums.length)) {
+      EV.erratums = r.erratums; var z = $('evErrZone'); if (z) z.innerHTML = erratumsHtml(r.erratums);
+      alert('Message de ton enseignant : ' + r.erratums[r.erratums.length - 1].texte);
+    }
+    ecrireLocal(); voilePause(); tic();
+  }
+  function avis(t) {
+    var a = document.createElement('p'); a.className = 'ev-avis'; a.setAttribute('role', 'status'); a.textContent = t;
+    document.body.appendChild(a); setTimeout(function () { a.remove(); }, 6000);
+  }
+  /* En pause : le temps s'arrête et le sujet est masqué. */
+  function voilePause(fin) {
+    var v = $('evPause'), actif = !fin && S && S.pause && !S.remise;
+    racine.style.display = actif ? 'none' : '';
+    if (!actif) { if (v) v.remove(); return; }
+    if (v) return;
+    v = document.createElement('div'); v.id = 'evPause'; v.className = 'ev-page';
+    v.innerHTML = '<div class="ev-carte ev-recue" role="status">' + i3d('r-sablier', 72) + '<h1>Pause</h1><p>Ton enseignant a arrêté le temps. Tes réponses sont gardées. La page reprend toute seule.</p></div>';
+    racine.parentNode.insertBefore(v, racine);
+  }
+
+  /* ── Interro express : une question à la fois, puis la vérification ───── */
+  function composerInterro(horsLigne) {
+    iq = 0;
+    for (var i = 0; i < S.zones.length; i++) if (!repondu(S.zones[i].k)) { iq = i; break; }
+    $('evChrono').hidden = false;
+    question();
+    if (horsLigne) etat('Hors ligne : tes réponses sont gardées sur ce téléphone.');
+    horloges();
+  }
+  function repondu(k) { return S.reponses[k] != null && S.reponses[k] !== ''; }
+  function question() {
+    var n = S.zones.length, z = S.zones[iq], faits = S.zones.filter(function (x) { return repondu(x.k); }).length;
+    racine.innerHTML = '<div id="evErrZone">' + erratumsHtml(EV && EV.erratums) + '</div>'
+      + '<div class="ev-iq-tete"><b>Question ' + (iq + 1) + ' sur ' + n + '</b><span>' + pl(faits, 'réponse') + '</span></div>'
+      + '<div class="ev-iq-barre" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + faits + '" aria-label="Questions répondues"><i style="width:' + Math.round(100 * faits / n) + '%"></i></div>'
+      + '<section class="ev-carte ev-iq" style="' + tonMat(EV.matiere) + '"><h1 id="evQ" tabindex="-1">' + z.html + '</h1><div role="radiogroup" aria-labelledby="evQ">'
+      + z.choix.map(function (c, j) { var o = S.reponses[z.k] === String(j); return '<button type="button" role="radio" class="ev-iq-c" aria-checked="' + o + '" tabindex="' + (o || (!repondu(z.k) && j === 0) ? 0 : -1) + '" data-j="' + j + '"><i aria-hidden="true">' + 'ABCDEFGH'.charAt(j) + '</i><span>' + c + '</span></button>'; }).join('') + '</div></section>'
+      + '<div class="ev-iq-nav">' + (iq ? '<button type="button" class="ev-btn ev-second" id="iqP">Précédente</button>' : '') + '<button type="button" class="ev-btn ev-principal" id="iqS">' + (iq < n - 1 ? (repondu(z.k) ? 'Suivante' : 'Passer') : 'Vérifier mes réponses') + '</button></div>'
+      + '<p class="ev-etat" id="evEtat"></p><p class="ev-lien-bas">Ton code de reprise : <b>' + esc(S.code) + '</b></p>';
+    var bs = racine.querySelectorAll('.ev-iq-c');
+    Array.prototype.forEach.call(bs, function (b) {
+      b.onclick = function () { choisir(z, b.getAttribute('data-j')); };
+      b.onkeydown = function (e) {
+        var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return;
+        e.preventDefault(); choisir(z, String((+b.getAttribute('data-j') + d + bs.length) % bs.length));
+      };
+    });
+    if ($('iqP')) $('iqP').onclick = function () { iq--; question(); viser(); };
+    $('iqS').onclick = function () { if (iq < n - 1) { iq++; question(); viser(); } else verifier(); };
+  }
+  function viser() { window.scrollTo(0, 0); var t = $('evQ'); if (t) t.focus({ preventScroll: true }); }
+  function choisir(z, j) {
+    S.reponses[z.k] = j; sale = true; ecrireLocal(); question();
+    var b = racine.querySelector('.ev-iq-c[aria-checked="true"]'); if (b) b.focus({ preventScroll: true });
+  }
+  function verifier() {
+    var vides = S.zones.filter(function (x) { return !repondu(x.k); }).length;
+    afficher('<div id="evErrZone">' + erratumsHtml(EV && EV.erratums) + '</div><div class="ev-carte">' + tete('r-coche', 'Avant d\'envoyer', vides ? 'Il reste ' + pl(vides, 'question') + ' sans réponse' : 'Tu as répondu à tout', vides ? ton(5) : ton(4), 'h1')
+      + '<p class="ev-note">Touche une question pour la revoir. Après l\'envoi, tu ne peux plus rien changer.</p><div class="ev-iq-recap">'
+      + S.zones.map(function (z, i) { var o = repondu(z.k); return '<button type="button" data-i="' + i + '" class="' + (o ? 'fait' : '') + '" aria-label="Question ' + (i + 1) + (o ? ', répondue' : ', sans réponse') + '">' + (i + 1) + '</button>'; }).join('') + '</div>'
+      + '<button class="ev-btn ev-principal" id="evRemettre">Envoyer mes réponses</button><p class="ev-etat" id="evEtat" role="status"></p></div>');
+    Array.prototype.forEach.call(racine.querySelectorAll('[data-i]'), function (b) { b.onclick = function () { iq = +b.getAttribute('data-i'); question(); viser(); }; });
+    $('evRemettre').onclick = function () { remettre(false); };
   }
   function etat(t) { var e = $('evEtat'); if (e) e.textContent = t; var c = $('evChrono'); if (c) c.title = t; }
   function tic() {
-    var reste = S.fin - maintenant();
+    var reste = S.pause ? S.reste : S.fin - maintenant();
     var c = $('evChrono');
-    if (c) { c.textContent = hms(reste); c.className = 'ev-chrono' + (reste < 300 ? ' ev-urgent' : ''); }
+    if (c) { c.textContent = S.pause ? 'En pause' : hms(reste); c.className = 'ev-chrono' + (!S.pause && reste < (interro() ? 60 : 300) ? ' ev-urgent' : ''); }
+    if (S.pause) return;
     if (reste <= 0 && !S.remise && !S.remiseEnAttente) { clearInterval(minuterie); remettre(true); }
   }
   /* Les sorties de l'onglet sont COMPTÉES et montrées à l'enseignant, jamais bloquées. */
@@ -261,26 +355,26 @@
     return api({ action: 'sauver', jeton: C.jeton, cid: S.cid, code: S.code, reponses: S.reponses, sorties: S.sorties || 0 }).then(function (r) {
       envoiEnCours = false;
       if (!r.ok) { if (r.raison === 'temps_ecoule') return remettre(true); etat(msgRaison(r)); sale = true; return; }
-      decalage = r.maintenant - Math.floor(Date.now() / 1000); S.fin = r.fin;
-      if (r.erratums && r.erratums.length && (!EV.erratums || r.erratums.length > EV.erratums.length)) {
-        EV.erratums = r.erratums; var z = $('evErrZone'); if (z) z.innerHTML = erratumsHtml(r.erratums);
-        alert('Message de ton enseignant : ' + r.erratums[r.erratums.length - 1].texte);
-      }
+      majTemps(r);
       etat('Enregistré à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }));
     }).catch(function () { envoiEnCours = false; sale = true; etat('Hors ligne : tes réponses sont gardées sur ce téléphone et partiront au retour du réseau.'); });
   }
   function remettre(auto) {
     if (!S || S.remise) return;
-    var b = $('evRemettre'); if (b) { b.disabled = true; b.textContent = 'Envoi de ta copie…'; }
+    var b = $('evRemettre'), lib = interro() ? 'Envoyer mes réponses' : 'Remettre ma copie';
+    if (b) { b.disabled = true; b.textContent = interro() ? 'Envoi…' : 'Envoi de ta copie…'; }
     if (!S.remiseLocale) S.remiseLocale = Math.floor(Date.now() / 1000);
     api({ action: 'remettre', jeton: C.jeton, cid: S.cid, code: S.code, reponses: S.reponses, sorties: S.sorties || 0, auto: !!auto, remiseLocale: S.remiseLocale }).then(function (r) {
-      if (!r.ok && r.raison !== 'deja_remise') { if (b) { b.disabled = false; b.textContent = 'Remettre ma copie'; } etat(msgRaison(r)); return; }
-      clearInterval(minuterie); clearInterval(sauveur);
+      if (!r.ok && r.raison !== 'deja_remise') { if (b) { b.disabled = false; b.textContent = lib; }
+        /* Temps fini ICI, mais arrêté ou prolongé par l'enseignant : on continue. */
+        if (r.raison === 'temps_ajoute') { S.remiseLocale = 0; S.remiseEnAttente = null; majTemps(r); if (!S.remise) horloges(); return; }
+        etat(msgRaison(r)); return; }
+      arreterHorloges();
       S.remise = r.remise || maintenant(); S.numero = r.numero || S.numero; S.remiseEnAttente = null; ecrireLocal();
       accuse(S, auto);
     }).catch(function () {
       S.remiseEnAttente = auto ? 'auto' : 'eleve'; ecrireLocal();
-      if (b) { b.disabled = false; b.textContent = 'Remettre ma copie'; }
+      if (b) { b.disabled = false; b.textContent = lib; }
       etat('Pas de réseau : ta copie est gardée sur ce téléphone et sera remise automatiquement dès le retour du réseau (heure de remise notée : ' + new Date(S.remiseLocale * 1000).toLocaleTimeString('fr-FR') + '). Ne ferme pas cette page.');
     });
   }
@@ -315,7 +409,9 @@
 
   /* ── 4. Accusé de réception et bilan ─────────────────────────────────── */
   function accuse(s, auto) {
+    S = S || s;   // lien rouvert après l'envoi : la copie vient du téléphone
     $('evChrono').hidden = true;
+    if (interro()) { afficher((auto ? '<p class="ev-alerte ev-info">Le temps est écoulé : tes réponses sont parties toutes seules.</p>' : '') + '<div id="evBilanZone"><p class="ev-chargement">Correction…</p></div>'); return bilanInterro(); }
     afficher('<div class="ev-carte ev-recue">' + i3d('r-coche', 72) + '<h1>Copie reçue</h1><p>' + (auto ? 'Le temps est écoulé : ta copie a été remise automatiquement.' : 'Ta copie est bien arrivée chez ton enseignant.') + '</p>'
       + (s.numero ? '<p class="ev-pastille">Copie n° ' + s.numero + ' · ' + new Date((s.remise || 0) * 1000).toLocaleString('fr-FR') + '</p>' : '')
       + '<div class="ev-code"><span>Ton code pour voir ta note</span><b>' + esc(s.code) + '</b><small>Reviens sur ce même lien : ta note et tes leçons à revoir s\'afficheront après la correction.</small></div>'
@@ -350,6 +446,51 @@
       if (r.corrige) h += '<details class="ev-carte"><summary><b>Le corrigé</b></summary><div class="card mx"><div class="ax-sujet">' + r.corrige + '</div></div></details>';
       zone.innerHTML = h;
     }).catch(function () { zone.innerHTML = '<p class="ev-alerte ev-erreur">Pas de réseau.</p>'; });
+  }
+
+  /* Bilan CIBLÉ : la note, la leçon à reprendre (celle-là, pas la matière), et le
+     pack de SA séquence — au moment où l'élève sait ce qui lui manque. */
+  function bilanInterro() {
+    var zone = $('evBilanZone'); if (!zone || !S) return;
+    api({ action: 'bilan', jeton: C.jeton, cid: S.cid, code: S.code }).then(function (r) {
+      if (!r.ok) { zone.innerHTML = '<p class="ev-alerte ev-erreur">' + esc(msgRaison(r)) + '</p>'; return; }
+      if (r.note == null) { zone.innerHTML = '<div class="ev-carte"><p>Tes réponses ne sont pas encore corrigées. Recharge cette page dans un instant.</p></div>'; return; }
+      var revoir = (r.leconsInterro || []).filter(function (l) { return l.ok < l.tot; }), faible = revoir[0];
+      var lien = function (l) { return '/apprendre/lecon.html?id=' + encodeURIComponent(l.id); };
+      var pack = revoir.filter(function (l) { return !l.offerte && l.seq > 0; })[0] || revoir.filter(function (l) { return l.seq > 0; })[0];
+      var h = '<div class="ev-carte ev-recue">' + i3d(faible ? 'r-progres' : 'r-trophee', 72) + '<p class="ev-sur">' + esc(EV.titre) + '</p><h1 class="ev-iq-note">' + String(r.note).replace('.', ',') + '<small>/20</small></h1>'
+        + '<p>' + pl(r.justes, 'bonne') + ' réponse' + (r.justes > 1 ? 's' : '') + ' sur ' + r.total + '.' + (faible ? '' : ' Sans faute : cette leçon est acquise.') + '</p></div>';
+      if (faible) {
+        h += '<div class="ev-carte">' + tete('r-cible', 'À revoir', revoir.length > 1 ? 'Les leçons à reprendre' : 'La leçon à reprendre', tonMat(EV.matiere))
+          + '<ul class="ev-iq-revoir">' + revoir.map(function (l, i) {
+            return '<li><div><b>' + esc(l.t) + '</b><small>' + l.ok + ' sur ' + l.tot + '</small></div><a class="ev-btn ' + (i ? 'ev-second' : 'ev-principal') + '" href="' + lien(l) + '">Revoir la leçon</a></li>';
+          }).join('') + '</ul></div>';
+        if (pack) h += '<div class="ev-carte" id="evPack">' + tete('r-livres', 'Séquence ' + pack.seq, 'Toutes les leçons de ta séquence', ton(2))
+          + '<p>' + (pack.offerte ? 'Cette leçon est gratuite. Le pack Séquence ' + pack.seq + ' ouvre aussi toutes les autres leçons de la séquence dans ta classe : cours' : 'Le pack Séquence ' + pack.seq + ' ouvre en entier cette leçon et toutes celles de la séquence dans ta classe : cours') + ', exercices, fiches de révision et quiz. Valable jusqu\'au 31 juillet.</p>'
+          + '<a class="ev-btn ev-second" href="/app.html#abonnement?plan=pack_seq' + pack.seq + '">Prendre le pack à <span id="evPrix">1 500</span> F</a></div>';
+      }
+      h += '<details class="ev-carte"' + (r.reponsesVisibles ? ' open' : '') + '><summary><b>Tes réponses</b></summary>'
+        + (r.reponsesVisibles ? '' : '<p class="ev-note">' + (EV.corrigePublic ? 'Les bonnes réponses s\'affichent ici quand l\'interro est close, le ' + esc(dateLongue(r.evaluation.echeance)) + ' au plus tard.' : 'Ton enseignant donnera les bonnes réponses en classe.') + '</p>')
+        + '<ol class="ev-iq-rep">' + r.questions.map(function (q) {
+          return '<li><p>' + q.html + '</p><p class="' + (q.juste ? 'ok' : 'ko') + '"><b>' + (q.juste ? 'Juste' : q.vide ? 'Sans réponse' : 'Faux') + '</b>' + (q.choisi == null ? '' : ' · ' + q.choisi) + '</p>'
+            + (q.bonne != null && !q.juste ? '<p><b>Réponse :</b> ' + q.bonne + '</p>' : '') + (q.expl ? '<p class="ev-note">' + q.expl + '</p>' : '') + '</li>';
+        }).join('') + '</ol></details>'
+        + '<p class="ev-lien-bas">Pour revoir ce bilan : ce même lien, avec ton code <b>' + esc(S.code) + '</b></p>';
+      zone.innerHTML = h;
+      if (pack) ajusterPack(pack.seq);
+    }).catch(function () { zone.innerHTML = '<p class="ev-alerte ev-erreur">Pas de réseau : tes réponses sont bien arrivées. <a href="" id="evRe">Afficher ma note</a></p>'; $('evRe').onclick = function (e) { e.preventDefault(); bilanInterro(); }; });
+  }
+  /* Le prix EXIGÉ aujourd'hui ; et aucun pack proposé à qui l'a déjà. */
+  function ajusterPack(seq) {
+    fetch('/api/public_data.php', { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (j) {
+      var p = ((j && j.elearning_plans) || []).filter(function (x) { return x && x.id === 'pack_seq' + seq; })[0], e = $('evPrix'), v = p && +((p.promo && p.promo.prix) || p.prix);
+      if (e && v > 0) e.textContent = String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }).catch(function () { /* prix du catalogue */ });
+    var t = jetonCompte(); if (!t) return;
+    fetch('/api/apprendre.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'droits', id: 'droits', token: t }) }).then(function (r) { return r.json(); }).then(function (j) {
+      var p = (j && j.ok && j.periode) || {}, z = $('evPack');
+      if (z && (p.toutes || p.revision || (p.seq || []).indexOf(seq) >= 0)) z.remove();
+    }).catch(function () { /* sans réponse, le pack reste proposé */ });
   }
 
   /* ── Rejoindre la classe d'un enseignant (/e/?c=CODE) ────────────────── */
