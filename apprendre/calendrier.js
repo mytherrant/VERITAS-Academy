@@ -478,7 +478,7 @@
     else if (s.etat === "avant") { titre = "La rentrée approche"; sous = "Rentrée le lundi " + courtD(SEMAINES[0].de) + " : voici les premières leçons"; }
     else { titre = "Programme de l'année bouclé"; sous = "Place aux révisions et aux sujets d'examen"; }
 
-    var lignes = [], nbSem = 0, nbLues = 0, nbRetard = 0, verrous = 0;
+    var lignes = [], nbSem = 0, nbLues = 0, nbRetard = 0, verrous = 0, debutOffert = false;
     mats.forEach(function (m) {
       var b = bilan(c, m.id, now); nbRetard += b.retard.length;
       var st = 'style="--c:' + m.t[0] + ';--cp:' + m.t[1] + '"', base = "matiere.html?c=" + encodeURIComponent(c) + "&m=" + m.id;
@@ -504,7 +504,9 @@
       var href = L.id ? "lecon.html?id=" + L.id : base + "#l" + L.n;
       var etat = !L.id ? '<span class="ms-e av">Au programme</span>'
         : lus[L.id] ? '<span class="ms-e ok">' + (qz[L.id] ? 'Quiz ' + qz[L.id][0] + '/' + qz[L.id][1] : 'Lue') + '</span>'
-        : LE[L.id].verrou ? '<span class="ms-e red">Début offert</span>' : '<span class="ms-e">À lire</span>';
+        : '<span class="ms-e">À lire</span>';
+      /* 16/12/2026 : « Début offert » n'est plus répété sur chaque ligne ; une seule ligne l'explique sous la liste. */
+      if (L.id && !lus[L.id] && LE[L.id].verrou) debutOffert = true;
       lignes.push('<a class="ms-l" ' + st + ' href="' + href + '"><span class="ms-m">' + A.icoM(m, 26) + '</span><span class="ms-x"><small>' + esc(m.nom) + '</small><b>' + esc(L.t) + '</b>' +
         (L0.length > 1 ? '<em>et ' + (L0.length - 1) + ' autre' + (L0.length > 2 ? 's' : '') + ' leçon' + (L0.length > 2 ? 's' : '') + ' cette semaine</em>' : '') + '</span>' + etat + '</a>');
     });
@@ -528,14 +530,14 @@
        assemble les morceaux. */
     if (integre) return {
       tete: entete(ie[0], ie[1], "Ma semaine", titre, sous), puces: puces, motive: motive,
-      liste: lignes.length ? '<div class="ms-g">' + lignes.join("") + '</div>' : '<p class="ms-vide">Rien de prévu pour ta classe cette semaine.</p>',
+      liste: (lignes.length ? '<div class="ms-g">' + lignes.join("") + '</div>' + (debutOffert ? '<p class="prog-leg ms-leg">Chaque leçon s\'ouvre sur son début, offert. <a href="/app.html#tarifs">Un pack ouvre la suite</a>.</p>' : '') : '<p class="ms-vide">Rien de prévu pour ta classe cette semaine.</p>'),
       pied: '<div class="ms-pied"><div class="ms-as"><span class="ms-as-tab">' + si("i-lightbulb", 20) + 'Astuce de la semaine</span><p>' + esc(astuce) + '</p></div>' + cta + '</div>' +
         '<p class="ms-note">Semaine estimée d\'après la progression officielle du MINESEC et le calendrier 2026-2027 : ton professeur peut avoir un peu d\'avance ou de retard.</p>'
     };
     el.innerHTML = '<div class="ms-t">' + entete(ie[0], ie[1], "Ma semaine", titre, sous) +
       (puces.length ? '<div class="ms-ps">' + puces.join("") + '</div>' : '') + '</div>' +
       '<p class="ms-mot">' + esc(motive) + '</p>' +
-      (lignes.length ? '<div class="ms-g">' + lignes.join("") + '</div>' : '<p class="ms-vide">Rien de prévu pour ta classe cette semaine.</p>') +
+      (lignes.length ? '<div class="ms-g">' + lignes.join("") + '</div>' + (debutOffert ? '<p class="prog-leg ms-leg">Chaque leçon s\'ouvre sur son début, offert. <a href="/app.html#tarifs">Un pack ouvre la suite</a>.</p>' : '') : '<p class="ms-vide">Rien de prévu pour ta classe cette semaine.</p>') +
       '<div class="ms-pied"><div class="ms-as"><span class="ms-as-tab">' + si("i-lightbulb", 20) + 'Astuce de la semaine</span><p>' + esc(astuce) + '</p></div>' + cta + '</div>' +
       '<p class="ms-note">Semaine estimée d\'après la progression officielle du MINESEC et le calendrier 2026-2027 : ton professeur peut avoir un peu d\'avance ou de retard.</p>';
     el.hidden = false;
