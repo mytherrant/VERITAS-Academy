@@ -1,3 +1,7 @@
+## Apprendre : ECM de 6e, lot 2 gratuit (09/12/2026, branche ecm-6e-lot2)
+
+Fichier `apprendre/_src/52-ecm-6e-2.js` (en-tête de 51 jusqu'au rang 1), 3 leçons GRATUITES avec évaluation APC : rang 4 `6e-ecm-td-dot` (Bertoua, étapes, consentement, la dot n'est pas une condition du mariage civil, 450 000 ÷ 150 000 = 3 mois), rang 5 `6e-ecm-droits-devoirs-famille` (Edéa, Brenda fait 91 % des tâches, partage équitable 11,5 h), rang 6 `6e-ecm-dossier-etat-civil` (Moïse sans acte, déclaration sous 30 jours, jugement supplétif, BUNEC). Suite : rangs 7 à 22.
+
 ## Apprendre : ECM de 6e, lot 1 gratuit (09/12/2026, branche ecm-6e-lot1)
 
 Demande de Jacques : « continue » (après la géographie de 6e complète). L'ECM de 6e n'avait AUCUNE leçon (ni gratuite ni à verrou), aucune PR ouverte. Fichier `apprendre/_src/51-ecm-6e.js` (en-tête des fichiers de géographie 6e, `apc()` adapté : module « Éducation à la citoyenneté de 6e »), 3 leçons GRATUITES avec évaluation APC : rang 1 `6e-ecm-notion-citoyennete` (lever des couleurs à Mbalmayo, symboles de l'État, vote à 20 ans), rang 2 `6e-ecm-la-famille` (formes de famille, arbre généalogique 2-4-8-16), rang 3 `6e-ecm-le-mariage` (coutumier / civil / religieux, libre consentement, mariage forcé puni, acte de mariage et livret de famille). Suite : rangs 4 à 22 (TD dot, droits et devoirs familiaux, état civil, route, école, divorce, succession, droits de l'homme, abus sur les enfants, délinquance juvénile).
