@@ -463,11 +463,11 @@
       if (faible) {
         h += '<div class="ev-carte">' + tete('r-cible', 'À revoir', revoir.length > 1 ? 'Les leçons à reprendre' : 'La leçon à reprendre', tonMat(EV.matiere))
           + '<ul class="ev-iq-revoir">' + revoir.map(function (l, i) {
-            return '<li><div><b>' + esc(l.t) + '</b><small>' + l.ok + ' sur ' + l.tot + '</small></div><a class="ev-btn ' + (i ? 'ev-second' : 'ev-principal') + '" href="' + lien(l) + '">Revoir la leçon</a></li>';
+            return '<li><div><b>' + esc(l.t) + '</b><small>' + l.ok + ' sur ' + l.tot + '</small></div><a class="ev-btn ' + (i ? 'ev-second' : 'ev-principal') + '" data-clic="lecon" href="' + lien(l) + '">Revoir la leçon</a></li>';
           }).join('') + '</ul></div>';
         if (pack) h += '<div class="ev-carte" id="evPack">' + tete('r-livres', 'Séquence ' + pack.seq, 'Toutes les leçons de ta séquence', ton(2))
           + '<p>' + (pack.offerte ? 'Cette leçon est gratuite. Le pack Séquence ' + pack.seq + ' ouvre aussi toutes les autres leçons de la séquence dans ta classe : cours' : 'Le pack Séquence ' + pack.seq + ' ouvre en entier cette leçon et toutes celles de la séquence dans ta classe : cours') + ', exercices, fiches de révision et quiz. Valable jusqu\'au 31 juillet.</p>'
-          + '<a class="ev-btn ev-second" href="/app.html#abonnement?plan=pack_seq' + pack.seq + '">Prendre le pack à <span id="evPrix">1 500</span> F</a></div>';
+          + '<a class="ev-btn ev-second" data-clic="pack" href="/app.html#abonnement?plan=pack_seq' + pack.seq + '">Prendre le pack à <span id="evPrix">1 500</span> F</a></div>';
       }
       h += '<details class="ev-carte"' + (r.reponsesVisibles ? ' open' : '') + '><summary><b>Tes réponses</b></summary>'
         + (r.reponsesVisibles ? '' : '<p class="ev-note">' + (EV.corrigePublic ? 'Les bonnes réponses s\'affichent ici quand l\'interro est close, le ' + esc(dateLongue(r.evaluation.echeance)) + ' au plus tard.' : 'Ton enseignant donnera les bonnes réponses en classe.') + '</p>')
@@ -478,6 +478,11 @@
         + '<p class="ev-lien-bas">Pour revoir ce bilan : ce même lien, avec ton code <b>' + esc(S.code) + '</b></p>';
       zone.innerHTML = h;
       if (pack) ajusterPack(pack.seq);
+      Array.prototype.forEach.call(zone.querySelectorAll('[data-clic]'), function (a) {
+        a.addEventListener('click', function () {   // keepalive : la page change aussitôt
+          fetch('/api/evaluer.php', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'clic', jeton: C.jeton, cid: S.cid, code: S.code, quoi: a.getAttribute('data-clic') }) }).catch(function () { /* simple mesure */ });
+        });
+      });
     }).catch(function () { zone.innerHTML = '<p class="ev-alerte ev-erreur">Pas de réseau : tes réponses sont bien arrivées. <a href="" id="evRe">Afficher ma note</a></p>'; $('evRe').onclick = function (e) { e.preventDefault(); bilanInterro(); }; });
   }
   /* Le prix EXIGÉ aujourd'hui ; et aucun pack proposé à qui l'a déjà. */

@@ -257,3 +257,39 @@ function evi_pause_copie(array &$c, bool $pause, int $t): bool {
     unset($c['pauseDepuis']);
     return true;
 }
+
+/**
+ * Usage des interros par enseignant (écran « Enseignants-partenaires »). Une
+ * interro ne compte que si un élève au moins l'a finie : un essai à vide n'est
+ * pas un usage. « retour » : une deuxième interro dans les 14 jours.
+ */
+function evi_pilote(): array {
+    $l = [];
+    foreach ((array) glob(ev_dir() . '/ens_*.json') as $f) {
+        $x = ['id' => '', 'nom' => '', 'interros' => 0, 'relances' => 0, 'eleves' => 0, 'lecon' => 0, 'pack' => 0, 'premiere' => 0, 'derniere' => 0, 'retour' => false];
+        $dates = []; $eleves = []; $vLecon = []; $vPack = [];
+        foreach ((array) ((ev_lire((string) $f) ?? [])['evals'] ?? []) as $e) {
+            if (($e['type'] ?? '') !== 'interro') continue;
+            $ev = ev_charger((string) ($e['jeton'] ?? ''));
+            if ($ev === null || !empty($ev['supprimee'])) continue;
+            $finies = array_filter(ev_copies((string) $ev['jeton']), function ($c) { return ev_etat_copie($c) !== 'en_cours'; });
+            if (!$finies) continue;
+            $x['id'] = (string) $ev['proprio']; $x['nom'] = (string) $ev['proprioNom'];
+            $x['interros']++; $dates[] = (int) $ev['cree'];
+            if ((int) ($ev['passage'] ?? 1) > 1) $x['relances']++;
+            foreach ($finies as $c) {   // un élève présent à trois interros compte une fois
+                $k = evi_ident($c); $eleves[$k] = 1;
+                if (!empty($c['clics']['lecon'])) $vLecon[$k] = 1;
+                if (!empty($c['clics']['pack'])) $vPack[$k] = 1;
+            }
+        }
+        if (!$x['interros']) continue;
+        sort($dates);
+        $x['eleves'] = count($eleves); $x['lecon'] = count($vLecon); $x['pack'] = count($vPack);
+        $x['premiere'] = $dates[0]; $x['derniere'] = $dates[count($dates) - 1];
+        $x['retour'] = isset($dates[1]) && $dates[1] - $dates[0] <= 14 * 86400;
+        $l[] = $x;
+    }
+    usort($l, function ($a, $b) { return $b['eleves'] <=> $a['eleves']; });
+    return $l;
+}

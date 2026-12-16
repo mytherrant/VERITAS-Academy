@@ -153,7 +153,8 @@ if (!function_exists('ev_dir')) {
         if (in_array('profmat2', $groupes, true)) return ['formule' => 'profmat2', 'evals' => 25, 'copies' => 200, 'ia' => 300, 'essai' => false];
         if (in_array('profmat1', $groupes, true)) return ['formule' => 'profmat1', 'evals' => 10, 'copies' => 120, 'ia' => 100, 'essai' => false];
         if (in_array('prof3', $groupes, true)) return ['formule' => 'prof3', 'evals' => 10, 'copies' => 120, 'ia' => 100, 'essai' => false];
-        if (strtolower((string) ($acc['role'] ?? '')) === 'enseignant') return ['formule' => 'essai', 'evals' => 2, 'copies' => 120, 'ia' => 10, 'essai' => true];
+        // Enseignant-partenaire (16/10/2026) : son compte a pu naître « visiteur » avant le partenariat.
+        if (strtolower((string) ($acc['role'] ?? '')) === 'enseignant' || !empty($acc['partenaireEnseignant'])) return ['formule' => 'essai', 'evals' => 2, 'copies' => 120, 'ia' => 10, 'essai' => true];
         return null;
     }
 

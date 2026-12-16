@@ -134,6 +134,12 @@ if ($action === 'connexion') {
             'enseignant' => ev_droits_enseignant($acc, $db) !== null]);
 }
 
+/* Administration (clé serveur) : qui se sert des interros, et qu'en font les élèves. */
+if ($action === 'interro_pilote') {
+    requireAuth();
+    ev_rep(['ok' => true, 'enseignants' => evi_pilote()]);
+}
+
 if ($action === 'classe_rejoindre') {
     if (ev_debit('rj_' . vrt_client_ip(), 60)) ev_refus('debit');
     $db = vrt_load_db();
@@ -156,7 +162,7 @@ if ($action === 'classe_rejoindre') {
 /* ══════════════════════════════════════════════════════════════════════════
    ÉLÈVE — le lien suffit ; le compte, s'il y en a un, fixe l'identité.
    ══════════════════════════════════════════════════════════════════════════ */
-$actionsEleve = ['ouvrir', 'commencer', 'reprendre', 'sauver', 'pouls', 'photo', 'remettre', 'bilan'];
+$actionsEleve = ['ouvrir', 'commencer', 'reprendre', 'sauver', 'pouls', 'clic', 'photo', 'remettre', 'bilan'];
 if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset($in['code']))) {
     $jeton = (string) ($in['jeton'] ?? '');
     if (!ev_jeton_ok($jeton)) ev_refus('lien_invalide');
@@ -338,6 +344,16 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
     if ($action === 'pouls') {
         $c = $copieAuth();
         ev_rep(['ok' => true, 'remise' => (int) ($c['remise'] ?? 0)] + $temps($c, $ev, time()));
+    }
+
+    /* L'élève suit son bilan : vers la leçon, vers le pack. Compté une fois par
+       copie ; sert à savoir si l'interro mène au travail, et à la vente. */
+    if ($action === 'clic') {
+        $c = $copieAuth(); $q = $in['quoi'] ?? '';
+        if (in_array($q, ['lecon', 'pack'], true) && !empty($c['remise']) && empty($c['clics'][$q])) {
+            ev_copie_modifier($jeton, (string) $c['cid'], function (array &$c) use ($q) { $c['clics'][$q] = time(); });
+        }
+        ev_rep(['ok' => true]);
     }
 
     if ($action === 'sauver' || $action === 'remettre') {

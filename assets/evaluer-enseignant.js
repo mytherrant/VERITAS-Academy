@@ -100,6 +100,14 @@
   }
 
   /* ── 0. Connexion ───────────────────────────────────────────────────── */
+  /* Enseignant-partenaire : pas de mot de passe, le code de reprise de l'Atelier. */
+  function parCode(code) {
+    afficher('<p class="ev-chargement">Ouverture de votre espace…</p>');
+    fetch('/api/plateforme.php?action=reprise', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code.trim().toUpperCase() }) }).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r.ok || !r.token) return connexion(r.error || 'Ce code n\'a pas pu être vérifié.');
+      poserJeton(r.token); demarrer();
+    }).catch(function () { connexion('Réseau indisponible.'); });
+  }
   function demarrer() {
     if (!jeton()) return connexion();
     api({ action: 'droits' }).then(function (r) {
@@ -122,7 +130,10 @@
       + '<label>Identifiant, e-mail ou téléphone<input id="cxL" autocomplete="username" required></label>'
       + '<label>Mot de passe<input id="cxP" type="password" autocomplete="current-password" required></label>'
       + '<button class="ev-btn ev-principal" type="submit">Se connecter</button></form>'
-      + '<p class="ev-note">Pas encore de compte enseignant ? <a href="/app.html#inscription">Créez-le</a>, puis choisissez une <a href="/app.html#tarifs">formule Prof</a>. Deux évaluations d\'essai sont offertes.</p></div>');
+      + '<p class="ev-note">Pas encore de compte enseignant ? <a href="/app.html#inscription">Créez-le</a>, puis choisissez une <a href="/app.html#tarifs">formule Prof</a>. Deux évaluations d\'essai sont offertes.</p>'
+      + '<form id="fCode" class="ev-grille" style="grid-template-columns:1fr"><label>Enseignant-partenaire : votre code de reprise<input id="cxC" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="XXXX-XXXX-XXXX" required></label>'
+      + '<button class="ev-btn ev-second" type="submit">Entrer avec mon code</button></form></div>');
+    $('fCode').onsubmit = function (e) { e.preventDefault(); parCode($('cxC').value); };
     $('fCx').onsubmit = function (e) {
       e.preventDefault();
       api({ action: 'connexion', login: $('cxL').value.trim(), password: $('cxP').value }).then(function (r) {
@@ -134,7 +145,7 @@
   }
   function sansFormule() {
     afficher('<div class="ev-carte ev-entete">' + tete('r-diplome', 'Formules Prof', 'Évaluations par lien', ton(2), 'h1') + alerte(RAISONS.formule, 'info')
-      + '<p>Les formules Prof incluent les évaluations par lien : 10 par mois (Prof 3 matières), 25 (Prof 6), illimitées (Prof toutes matières). Un compte enseignant a droit à 2 évaluations d\'essai.</p>'
+      + '<p>Les formules Prof incluent les évaluations par lien : 10 par mois (Prof 1 matière), 25 (Prof 2 matières), illimitées (Prof toutes matières). Un compte enseignant a droit à 2 évaluations d\'essai.</p>'
       + '<p><a class="ev-btn ev-principal" href="/app.html#tarifs">Voir les formules</a></p>'
       + '<p class="ev-lien-bas"><button class="ev-btn ev-second ev-petit" id="bDecx">Changer de compte</button></p></div>');
     $('bDecx').onclick = function () { poserJeton(''); connexion(); };
@@ -773,5 +784,7 @@
     });
   }
 
-  demarrer();
+  var codeLien = (/[#&]reprise=([A-Za-z0-9-]{8,20})/.exec(location.hash || '') || [])[1];
+  if (codeLien) { history.replaceState(null, '', location.pathname + location.search); parCode(codeLien); }   // le code ne reste pas dans l'adresse
+  else demarrer();
 })();
