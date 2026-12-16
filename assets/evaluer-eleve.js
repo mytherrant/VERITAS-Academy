@@ -475,8 +475,14 @@
           return '<li><p>' + q.html + '</p><p class="' + (q.juste ? 'ok' : 'ko') + '"><b>' + (q.juste ? 'Juste' : q.vide ? 'Sans réponse' : 'Faux') + '</b>' + (q.choisi == null ? '' : ' · ' + q.choisi) + '</p>'
             + (q.bonne != null && !q.juste ? '<p><b>Réponse :</b> ' + q.bonne + '</p>' : '') + (q.expl ? '<p class="ev-note">' + q.expl + '</p>' : '') + '</li>';
         }).join('') + '</ol></details>'
-        + '<p class="ev-lien-bas">Pour revoir ce bilan : ce même lien, avec ton code <b>' + esc(S.code) + '</b></p>';
+        + '<p class="ev-lien-bas">Pour revoir ce bilan : ce même lien, avec ton code <b>' + esc(S.code) + '</b></p>'
+        + (r.evaluation.etat === 'ouverte' ? '<p class="ev-lien-bas"><button type="button" class="ev-btn ev-second ev-petit" id="evAutre">Un autre élève répond sur ce téléphone</button></p>' : '');
       zone.innerHTML = h;
+      if ($('evAutre')) $('evAutre').onclick = function () {
+        if (!confirm('As-tu noté ton code ' + S.code + ' ? Il te servira à revoir ton bilan.')) return;
+        try { localStorage.removeItem(cleLocale); } catch (x) { /* navigation privée */ }
+        S = null; fiche();
+      };
       if (pack) ajusterPack(pack.seq);
       Array.prototype.forEach.call(zone.querySelectorAll('[data-clic]'), function (a) {
         a.addEventListener('click', function () {   // keepalive : la page change aussitôt
