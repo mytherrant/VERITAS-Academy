@@ -604,7 +604,7 @@
       grille("vpa-g3", PRINC.map(function (f) { return carteFormule(f, f.g === conseil, c); }).join("")) + seqs +
       (txt(oc.note) ? '<p class="offre-n">' + gras(txt(oc.note)) + '</p>' : '<p class="offre-n">On paie la période qu\'on étudie : une séquence, un trimestre (deux séquences) ou le pack spécial examen pour réviser toute l\'année. Paiement Orange Money ou MTN MoMo.</p>') +
       '<div class="offre-infos offre-livrets">' + prof + (oc.cahiers === false ? "" : blocLivrets(c, cah)) + '</div>' +
-      (ens.actif === false ? "" : lienOffre(txt(ens.h) || "/app.html#tarifs", txt(ens.t) || "Enseignant ? Les formules multi-classes", txt(ens.d) || "3 classes, 6 classes ou toutes, dès 2 500 F par mois : leçons à projeter, fiches à distribuer, épreuves corrigées.", PICTO_CLE, "ol-ens")) +
+      (ens.actif === false ? "" : lienOffre(txt(ens.h) || "/app.html#tarifs", txt(ens.t) || "Enseignant ? Les formules par matière", txt(ens.d) || "1 matière, 2 matières ou toutes, dès 2 000 F par mois ou 15 000 F par an : leçons à projeter, fiches à distribuer, épreuves corrigées.", PICTO_CLE, "ol-ens")) +
       '</aside>';
   }
   /* Les bonnes réponses étaient rangées en 1ʳᵉ ou 2ᵉ position (3ᵉ : 5 fois sur 177) :
