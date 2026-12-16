@@ -95,7 +95,7 @@ html,body{margin:0;background:#E9EBF2}
 .mo .eq{display:block;text-align:center;margin:.6em 0;font-family:"VP Lora",Georgia,serif;font-size:1.05em;overflow-x:auto}
 .mo .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15;margin:0 .1em}
 .mo .fr>span:first-child{border-bottom:1.3px solid currentColor;padding:0 .2em}
-.mo .rac{border-top:1.3px solid currentColor;padding:0 .1em;margin-left:.05em}
+.mo .rac{border-top:1.3px solid currentColor;padding:0 .1em;margin-left:.62em} /* la place du signe √, tiré à gauche par ::before */
 .mo .rac::before{content:"√";margin-left:-.65em;margin-right:.08em}
 .mo .vec{position:relative;display:inline-block}
 .mo .vec::before{content:"→";position:absolute;left:0;right:0;top:-.85em;text-align:center;font-size:.8em;font-style:normal}
