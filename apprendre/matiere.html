@@ -62,7 +62,7 @@ a.lg:hover{background:var(--kp)}
 .chap.cible{box-shadow:0 0 0 3px #FFC93C}
 .prog-t{display:flex;align-items:baseline;margin:30px 0 12px}.prog-t h2{font:700 22px var(--serif);color:var(--titre);margin:0}
 </style>
-<link rel="stylesheet" href="relief3d.css?v=s20261216a">
+<link rel="stylesheet" href="relief3d.css?v=s20261216b">
 </head>
 <body class="eleve">
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -81,7 +81,7 @@ a.lg:hover{background:var(--kp)}
 <script src="ressources.js?v=20261202pk2"></script>
 <script src="atelier.js?v=20261110a"></script>
 <script src="charge.js?v=1fb6b181"></script>
-<script src="commun.js?v=z20261216a"></script>
+<script src="commun.js?v=z20261216b"></script>
 <script src="jeu.js?v=20261215a"></script>
 <script src="tuteur.js?v=s20261208pm"></script>
 <script src="calendrier.js?v=s20261216a"></script>
@@ -154,8 +154,8 @@ a.lg:hover{background:var(--kp)}
         '<p>'+(nlib?'<b>'+nlib+' leçon'+(nlib>1?'s':'')+' entière'+(nlib>1?'s':'')+'</b> en libre accès. ':'')+(nver?'Le début des <b>'+nver+' autres</b> est offert. ':'')+(gr.length?'<b>'+gr.length+' ressource'+(gr.length>1?'s':'')+' gratuite'+(gr.length>1?'s':'')+'</b> en '+esc(M.nom)+' : corrigés, méthodes, entraînements.':'')+'</p></div>'+
         (sel.length?'<div class="res-g">'+sel.map(A.carteRes).join("")+'</div>':'')+
         (gr.length>sel.length?'<a class="gout-l" href="ressources.html?c='+encodeURIComponent(c)+'&m='+M.id+'">Voir les '+gr.length+' ressources gratuites ›</a>':'')+'</section>';})()+
-    (sc.length?'<div class="scenes-m">'+sc.map(function(s){return '<a class="scene" href="/scenes/'+s+'.html"><span class="pl">'+A.pic("masques",30)+'</span><span><small>Scène vivante</small><strong>'+esc((window.VRT_SCENES_TITRES||{})[s]||s)+'</strong></span><span class="jouer">'+A.pic("lecture",30)+'</span></a>'}).join("")+'</div>':'')+
-    '<div class="sec-t prog-t"><h2>Le programme de '+esc(M.nom)+'</h2></div>'+
+    (sc.length?'<div class="scenes-m">'+sc.map(function(s){return '<a class="scene" href="/scenes/'+s+'.html"><span class="pl no3d">'+A.pic("masques",46)+'</span><span><small>Scène vivante</small><strong>'+esc((window.VRT_SCENES_TITRES||{})[s]||s)+'</strong></span><span class="jouer">'+A.pic("lecture",30)+'</span></a>'}).join("")+'</div>':'')+
+    '<div class="sec-t prog-t"><h2>'+A.img3d("r-livre-ouvert",46)+'<span>Le programme '+(/^[aeiouhéèêîô]/i.test(M.nom)?"d\'":"de ")+esc(M.nom)+'</span></h2></div>'+
     '<nav class="filtres" aria-label="Filtrer le programme">'+
       '<button type="button" aria-pressed="true" data-f="">Tout le programme<span class="cpt">'+tot+'</span></button>'+
       (nred?'<button type="button" aria-pressed="false" data-f="red" style="--k:#9A6F00;--kp:#FFF3CC">Leçons rédigées<span class="cpt">'+nred+'</span></button>':'')+
