@@ -57687,8 +57687,8 @@ function _apaOffre(){
       + '<div>' + _apaLab('Lien « en savoir plus »') + _apaIn('offre/humain/lien', H.lien) + '</div><div>' + _apaLab('Texte du lien') + _apaIn('offre/humain/lienT', H.lienT) + '</div></div>')
     + _apaCarte('🔑 Lien « Enseignant »',
       _apaCk('offre/enseignant/actif', 'Afficher le lien vers les formules enseignants', true)
-      + '<div style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px">' + _apaIn('offre/enseignant/t', 'Enseignant ? Les formules multi-classes')
-      + _apaIn('offre/enseignant/d', '3 classes, 6 classes ou toutes, dès 2 500 F par mois…') + _apaIn('offre/enseignant/h', '/app.html#tarifs') + '</div>')
+      + '<div style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px">' + _apaIn('offre/enseignant/t', 'Enseignant ? Les formules par matière')
+      + _apaIn('offre/enseignant/d', '1 matière, 2 matières ou toutes, dès 2 000 F par mois…') + _apaIn('offre/enseignant/h', '/app.html#tarifs') + '</div>')
     + _apaCarte('📗 Cahiers proposés sous l\'offre', _apaCahiers(), 'Par défaut : cahier de français de chaque classe et livret de philosophie en 1re et Tle. Personnalisez une ligne pour la changer ou la masquer.');
 }
 function _apaCahiers(){
