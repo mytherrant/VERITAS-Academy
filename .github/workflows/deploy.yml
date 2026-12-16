@@ -514,6 +514,9 @@ jobs:
       - name: 📝 L'évaluation par lien tient-elle une vraie classe ?
         run: node tests/banc_evaluer.cjs
 
+      - name: ⏱️ Interro express — réponses tenues secrètes, notes justes, pause et relance ?
+        run: node tests/banc_interro.cjs
+
       # ── 🔒 UNE ÉCRITURE SUR LA BASE survit-elle au rename de db.php ?
       #    db.php remplace la base par rename() : qui attendait le verrou sur
       #    l'ancien fichier écrivait dans un fichier détaché (octroi payé,
