@@ -425,3 +425,6 @@ html,body{margin:0;background:#E9EBF2}
 /* h3 en flex : chaque <i> ou <b> devenait une colonne et le titre débordait au téléphone */
 .mo h3:not(.mo-capa h3){display:block;position:relative;padding-left:19px}
 .mo h3:not(.mo-capa h3)::before{position:absolute;left:1px;top:.36em}
+/* même piège pour les h2 numérotés : pastille en ligne, texte d’un seul bloc */
+.mo h2:has(> .n){display:block}
+.mo h2:has(> .n)>.n{display:inline-block;margin-right:10px}
