@@ -209,6 +209,25 @@ const passer = async (J, nom, n) => {
     t(r.evaluation.passage === 2, 'la relance porte le numéro de son passage');
     t(r.progres && r.progres.eleves === 2 && r.progres.mieux === 1 && r.progres.avant === 10 && r.progres.apres === 16, 'progrès : 10 puis 16, sur les deux élèves présents aux deux', r.progres);
 
+    console.log('\n8. Enseignant-partenaire et mesure du pilote');
+    const http = async (u, b, h) => { const x = await fetch(`http://127.0.0.1:${PORT}/api/${u}`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...h }, body: JSON.stringify(b) }); return { code: x.status, ...(await x.json().catch(() => ({}))) }; };
+    const cle = { Authorization: 'Bearer secret-banc' };
+    const np = await http('plateforme.php?action=partenaires', { op: 'creer', nom: 'M. Banc', tel: '690000001', code: 'PROF-BANC' }, cle);
+    const ent = await http('plateforme.php?action=reprise', { code: np.reprise });
+    r = await ev({ action: 'droits', token: ent.token });
+    t(np.ok && ent.ok && r.ok && r.interrosRestant === 20, 'le code de reprise d\'un partenaire (sans mot de passe) ouvre les interros', [np, ent.ok, r]);
+    const va = await passer(J1, 'CLIC', 2);
+    const avantClic = lireJ(fC(J1, va.cid)).clics;
+    for (const quoi of ['lecon', 'pack', 'pack', 'autre', ['x']]) await ev({ action: 'clic', jeton: J1, cid: va.cid, code: va.code, quoi });
+    t(!avantClic && Object.keys(lireJ(fC(J1, va.cid)).clics).join() === 'lecon,pack', 'clics du bilan comptés une fois, valeurs inconnues ignorées');
+    r = await ev({ action: 'clic', jeton: J1, cid: va.cid, code: 'FAUX99', quoi: 'pack' });
+    t(!r.ok && r.raison === 'copie_inconnue', 'pas de clic sans le code de la copie');
+    await ev({ action: 'interro_creer', token: ent.token, lecons: ['3e-maths-thales'] });
+    const pil = await http('evaluer.php', { action: 'interro_pilote' }, cle), sans = await http('evaluer.php', { action: 'interro_pilote' });
+    const mb = (pil.enseignants || [])[0] || {};
+    t(pil.ok && pil.enseignants.length === 1 && mb.interros === 3 && mb.relances === 1 && mb.retour === true && mb.lecon === 1 && mb.pack === 1, 'usage par enseignant ; une interro sans élève ne compte pas', pil);
+    t(!sans.ok && sans.code === 401, 'ces chiffres exigent la clé du centre', sans);
+
     console.log('\n7. Garde-fous');
     const fi = path.join(EV, 'ens_' + crypto.createHash('sha256').update('va_p').digest('hex').slice(0, 24) + '.json');
     j = lireJ(fi); while (j.evals.filter((x) => x.type === 'interro').length < 19) j.evals.push({ jeton: 'x', cree: now, type: 'interro' }); ecrJ(fi, j);
