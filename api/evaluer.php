@@ -239,7 +239,7 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
                   'groupe' => $groupe, 'compte' => $acc !== null ? ev_acc_id($acc) : '', 'sujet' => $eps[$s],
                   'sujetLettre' => count($eps) > 1 ? chr(65 + $s) : '', 'debut' => $t,
                   /* Durée individuelle, jamais au-delà de l'échéance de l'évaluation. */
-                  'fin' => min($t + 60 * (int) $ev['duree'], (int) $ev['echeance'] > 0 ? (int) $ev['echeance'] : PHP_INT_MAX),
+                  'fin' => min($t + 60 * (int) $ev['duree'], ev_echeance($ev, $t) > 0 ? ev_echeance($ev, $t) : PHP_INT_MAX),
                   'reponses' => [], 'photos' => [], 'sorties' => 0, 'remise' => 0, 'remiseMode' => '', 'points' => [],
                   'commentaires' => [], 'valide' => false, 'appareils' => 1];
             if (evi_est_interro($ev)) {
@@ -345,8 +345,8 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
         $t = time();
         $refus = null;
         $s = ev_sujet_fige($jeton, (string) $c0['sujet']);
-        if ($s === null) ev_refus('indisponible');   // sujet illisible : ne rien accepter plutôt que de perdre les réponses en silence
         $interro = evi_est_interro($ev);
+        if ($s === null && $interro) ev_refus('indisponible');   // sans sujet, pas de correction : l'élève garde ses réponses et réessaie
         $zonesOk = [];
         foreach ((array) ($s['zones'] ?? []) as $z) $zonesOk[$z['k']] = true;
         /* Le corrigé est-il déjà lisible (clôture + corrigé public) ? Alors une
@@ -358,7 +358,7 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
             $retard = $t - $fin;
             /* Le téléphone croit le temps fini, mais l'enseignant l'a arrêté ou prolongé
                entre-temps : la remise AUTOMATIQUE est refusée, l'élève continue. */
-            if ($action === 'remettre' && !empty($in['auto']) && $retard < -10) { $refus = ['temps_ajoute', ['fin' => $fin, 'maintenant' => $t, 'pause' => ev_en_pause($c, $t)]]; return false; }
+            if ($action === 'remettre' && !empty($in['auto']) && $retard < -10 && (!empty($c['tempsTouche']) || !empty($c['ajout']))) { $refus = ['temps_ajoute', ['fin' => $fin, 'maintenant' => $t, 'pause' => ev_en_pause($c, $t)]]; return false; }
             /* Après la fin + 2 min, plus de sauvegarde ; une remise reste reçue, marquée
                « différée » (réseau coupé) — l'enseignant décide. 24 h après l'échéance, tout est clos. */
             $limite = max($fin, ev_echeance($ev, $t)) + 86400;
@@ -451,13 +451,32 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
         $c = $copieAuth();
         $s = ev_sujet_fige($jeton, (string) $c['sujet']);
         $r = ['ok' => true, 'etat' => ev_etat_copie($c), 'remise' => (int) ($c['remise'] ?? 0), 'evaluation' => ev_public($ev)];
+        /* L'échéance est passée, mais un élève mis en pause SEUL compose encore : le
+           corrigé attend. (Clôture à la main : l'enseignant a décidé.) */
+        $composeEncore = function () use ($ev, $jeton) {
+            if (!empty($ev['close']) || time() > ev_echeance($ev) + 10800) return false;
+            foreach (ev_copies($jeton) as $x) if (ev_etat_copie($x) === 'en_cours') return true;
+            return false;
+        };
         if (evi_est_interro($ev)) {
             /* Note et leçons à revoir TOUT DE SUITE. Les bonnes réponses attendent la
                clôture : le premier sorti les donnerait à ceux qui composent. */
             if ($s === null) ev_refus('indisponible');
+            /* Temps fini sans envoi : consulter son bilan REMET la copie telle que
+               sauvegardée. Sinon l'élève lirait ce qui est faux, puis renverrait mieux. */
+            if (ev_etat_copie($c) === 'temps_ecoule') {
+                $c = ev_copie_modifier($jeton, (string) $c['cid'], function (array &$c) use ($s) {
+                    if (!empty($c['remise']) || ev_etat_copie($c) !== 'temps_ecoule') return false;
+                    $c['fin'] = ev_fin($c); unset($c['pauseDepuis']);
+                    $c['remise'] = $c['fin']; $c['remiseMode'] = 'auto';
+                    $c = evi_noter($c, $s);
+                }) ?? ev_lire(ev_copie_fichier($jeton, (string) $c['cid']));
+                if ($c === null || empty($c['remise'])) ev_refus('indisponible');
+                $r['etat'] = ev_etat_copie($c); $r['remise'] = (int) $c['remise'];
+            }
             $c = evi_noter($c, $s);
             if (!empty($c['valide'])) {
-                $montrer = !empty($ev['corrigePublic']) && $etat === 'close';
+                $montrer = !empty($ev['corrigePublic']) && $etat === 'close' && !$composeEncore();
                 $r += ['note' => ev_note20($c, (array) $s['zones'], (float) $ev['bareme']), 'justes' => (int) array_sum($c['points']), 'total' => count((array) $s['zones']),
                        'leconsInterro' => evi_bilan_lecons($c, $s), 'questions' => evi_bilan_questions($c, $s, $montrer), 'reponsesVisibles' => $montrer];
             }
@@ -473,7 +492,7 @@ if (in_array($action, $actionsEleve, true) || ($action === 'photo_voir' && isset
         }
         /* Corrigé : seulement si l'enseignant l'a permis, et seulement l'évaluation close. */
         /* …et jamais à une copie encore en cours (clôture manuelle avant la fin de son temps). */
-        if (!empty($ev['corrigePublic']) && $etat === 'close' && ev_etat_copie($c) !== 'en_cours') $r['corrige'] = (string) ($s['corrige'] ?? '');
+        if (!empty($ev['corrigePublic']) && $etat === 'close' && ev_etat_copie($c) !== 'en_cours' && !$composeEncore()) $r['corrige'] = (string) ($s['corrige'] ?? '');
         ev_rep($r);
     }
 }
@@ -698,7 +717,7 @@ if ($action === 'creer') {
 if (strpos($action, 'interro_') === 0 && vrt_acces_ressource($db, 'lecons') === 'ferme') ev_refus('lecons_fermees');
 
 if ($action === 'interro_lecons') {
-    $c = (string) ($in['c'] ?? ''); $seul = (string) ($in['id'] ?? '');
+    $c = is_string($in['c'] ?? null) ? $in['c'] : ''; $seul = is_string($in['id'] ?? null) ? $in['id'] : '';
     /* Arrivée depuis une leçon d'Apprendre : sa classe se déduit d'elle. */
     if ($seul !== '' && ($f = evi_lecon($seul)) !== null) $c = (string) $f['c'];
     $classes = []; $l = [];
@@ -716,7 +735,7 @@ if ($action === 'interro_apercu') {
     $id = (string) ($in['id'] ?? '');
     $f = evi_lecon($id);
     if ($f === null) ev_refus('lecon_inconnue');
-    if (ev_debit('iap_' . $moi, $droits['essai'] ? 30 : 200, true, 86400)) ev_refus('apercus_jour');
+    if (ev_debit('iap_' . $moi, $droits['essai'] ? 15 : 200, true, 86400)) ev_refus('apercus_jour');
     $q = evi_quiz($id);
     if ($q === null) ev_refus('non_depose');
     ev_rep(['ok' => true, 'id' => $id, 't' => $f['t'], 'questions' => $q]);
@@ -726,7 +745,7 @@ if ($action === 'interro_creer' || $action === 'interro_relancer') {
     $deja = []; $av = null;
     if ($action === 'interro_relancer') {
         $av = ev_mienne($in, $acc);
-        $sa = evi_est_interro($av) ? ev_sujet_fige((string) $av['jeton'], 'interro') : null;
+        $sa = evi_est_interro($av) && empty($av['supprimee']) ? ev_sujet_fige((string) $av['jeton'], 'interro') : null;
         if ($sa === null) ev_refus('introuvable');
         $lecons = array_map('strval', array_keys((array) $sa['lecons']));
         $deja = (array) ($sa['posees'] ?? []);

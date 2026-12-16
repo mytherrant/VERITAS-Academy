@@ -113,14 +113,14 @@ const passer = async (J, nom, n) => {
     t(r.ok, 'envoi');
     r = await ev({ action: 'bilan', jeton: J, cid: c1.cid, code: c1.code });
     t(r.note === 14 && r.justes === 7 && r.total === 10, '7 justes sur 10 : 14/20, tout de suite', r);
-    t(r.reponsesVisibles === false && !/EXPL_|"bonne"/.test(JSON.stringify(r)) && r.questions.filter((q) => !q.juste).every((q) => !/JUSTE/.test(q.choisi)), 'avant la clôture : ni bonne réponse, ni explication');
+    t(r.reponsesVisibles === false && !/EXPL_|"bonne"/.test(JSON.stringify(r)) && !/JUSTE/.test(JSON.stringify(r)) && r.questions.filter((q) => q.juste).length === 7, 'avant la clôture : ni bonne réponse (même la sienne), ni explication');
     r = await ev({ action: 'remettre', jeton: J, cid: c1.cid, code: c1.code, reponses: repondre(c1.zones, 10) });
     t(!r.ok && r.raison === 'deja_remise', 'pas de second envoi');
     const faux = await ev({ action: 'commencer', jeton: J, nom: 'FORGE', pre: 'Test' });
     const rf = {}; faux.zones.forEach((z) => { rf[z.k] = '99'; }); rf.z1 = '-1'; rf.z2 = 'JUSTE'; rf.z3 = '1e0';
     await ev({ action: 'remettre', jeton: J, cid: faux.cid, code: faux.code, reponses: rf });
     r = await ev({ action: 'bilan', jeton: J, cid: faux.cid, code: faux.code });
-    t(r.note === 0 && r.questions.every((q) => q.choisi === null), 'réponses forgées : 0, sans erreur', r);
+    t(r.note === 0 && r.questions.every((q) => q.vide), 'réponses forgées : 0, sans erreur', r);
 
     console.log('\n5. Bilan ciblé');
     const c5 = await ev({ action: 'commencer', jeton: J, nom: 'CIBLE', pre: 'Test' }), r5 = repondre(c5.zones, 10);
@@ -137,6 +137,9 @@ const passer = async (J, nom, n) => {
     let f = fC(J, c3.cid), j = lireJ(f); j.fin = Math.floor(Date.now() / 1000) - 200; ecrJ(f, j);
     r = await ev({ action: 'bilan', jeton: J, cid: c3.cid, code: c3.code });
     t(r.note === 8, 'temps écoulé : la dernière sauvegarde est notée (4 sur 10)', r);
+
+    r = await ev({ action: 'remettre', jeton: J, cid: c3.cid, code: c3.code, reponses: repondre(c3.zones, 10) });
+    t(!r.ok && r.raison === 'deja_remise' && (await ev({ action: 'bilan', jeton: J, cid: c3.cid, code: c3.code })).note === 8, 'bilan lu = copie remise : pas de réponses corrigées après coup', r);
 
     console.log('\n4. Pause et minutes ajoutées');
     const a = lot[1], b = lot[2];
@@ -166,6 +169,11 @@ const passer = async (J, nom, n) => {
     const fe = path.join(EV, 'ev_' + J + '.json'); j = lireJ(fe); j.echeance = now + 60; ecrJ(fe, j);
     r = await ev({ action: 'temps', token: P, jeton: J, cid: a.cid, minutes: 5 });
     t(r.evaluation.echeance >= finA + 600, 'l\'échéance recule avec le temps ajouté (les réponses ne sortent pas trop tôt)', r.evaluation);
+    /* Échéance passée, un élève encore en pause : les sortis n'ont pas les réponses. */
+    const garde = fs.readFileSync(fe, 'utf8'); j = JSON.parse(garde); j.echeance = now - 5; ecrJ(fe, j);
+    r = await ev({ action: 'bilan', jeton: J, cid: c1.cid, code: c1.code });
+    t(r.ok && r.evaluation.etat === 'close' && r.reponsesVisibles === false && !/JUSTE|EXPL_/.test(JSON.stringify(r)), 'échéance passée mais un élève compose encore : réponses retenues', r);
+    fs.writeFileSync(fe, garde);
     r = await ev({ action: 'temps', token: P, jeton: J, minutes: 500 });
     t(!r.ok && r.raison === 'minutes', 'pas plus de 30 minutes à la fois');
     r = await ev({ action: 'noter', token: P, jeton: J, cid: c1.cid, points: { _total: 10 }, valider: true });
@@ -208,8 +216,8 @@ const passer = async (J, nom, n) => {
     t(deux.filter((x) => x.ok).length === 1 && deux.filter((x) => x.raison === 'quota_interro').length === 2, 'quota : trois créations simultanées pour une place, une seule passe', deux.map((x) => x.raison || 'ok'));
     r = await ev({ action: 'droits', token: P });
     t(r.restant === 2 && r.interrosRestant === 0, 'les interros n\'entament pas les évaluations', r);
-    let refus = 0; for (let i = 0; i < 30; i++) { r = await ev({ action: 'interro_apercu', token: P, id: '3e-maths-thales' }); if (r.raison === 'apercus_jour') refus++; }
-    t(refus === 1, 'aperçus bornés à 30 par jour sans formule', refus);
+    let refus = 0; for (let i = 0; i < 15; i++) { r = await ev({ action: 'interro_apercu', token: P, id: '3e-maths-thales' }); if (r.raison === 'apercus_jour') refus++; }
+    t(refus === 1, 'aperçus bornés à 15 par jour sans formule', refus);
     t(![401, 403, 429, 500].some((c) => codes.has(c)), 'aucune réponse 401/403/429/500 — vues : ' + [...codes].join(','));
   } catch (e) { t(false, 'exception : ' + (e && e.stack || e)); } finally { srvs.forEach((x) => x.kill()); try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) { /* Windows garde un fichier ouvert */ } }
   console.log(`\n${ok} contrôle(s) au vert, ${ko} au rouge.`);

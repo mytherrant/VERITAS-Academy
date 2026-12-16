@@ -168,8 +168,9 @@ function evi_bilan_questions(array $c, array $s, bool $montrer): array {
     foreach ((array) ($c['ordre'] ?? []) as [$k, $perm]) {
         if (!isset($par[$k])) continue;
         $i = evi_choisi($c, $k);
-        $q = ['k' => $k, 'html' => $par[$k]['html'], 'juste' => $pts[$k] > 0, 'choisi' => $i >= 0 ? $par[$k]['choix'][$i] : null, 'lecon' => $par[$k]['lecon']];
-        if ($montrer) { $q['bonne'] = $par[$k]['choix'][(int) $par[$k]['bonne']]; $q['expl'] = $par[$k]['expl']; }
+        $q = ['k' => $k, 'html' => $par[$k]['html'], 'juste' => $pts[$k] > 0, 'vide' => $i < 0, 'lecon' => $par[$k]['lecon']];
+        /* Le texte choisi attend aussi : « juste » + le texte = la bonne réponse. */
+        if ($montrer) { $q['choisi'] = $i >= 0 ? $par[$k]['choix'][$i] : null; $q['bonne'] = $par[$k]['choix'][(int) $par[$k]['bonne']]; $q['expl'] = $par[$k]['expl']; }
         $l[] = $q;
     }
     return $l;
@@ -250,7 +251,7 @@ function evi_pause_soldee(array &$c, int $t): void {
 function evi_pause_copie(array &$c, bool $pause, int $t): bool {
     evi_pause_soldee($c, $t);
     $dep = (int) ($c['pauseDepuis'] ?? 0);
-    if ($pause) { if ($dep > 0) return false; $c['pauseDepuis'] = $t; return true; }
+    if ($pause) { if ($dep > 0) return false; $c['pauseDepuis'] = $t; $c['tempsTouche'] = true; return true; }
     if ($dep <= 0) return false;
     $c['fin'] = ev_fin($c, $t);
     unset($c['pauseDepuis']);

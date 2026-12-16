@@ -472,7 +472,7 @@
       h += '<details class="ev-carte"' + (r.reponsesVisibles ? ' open' : '') + '><summary><b>Tes réponses</b></summary>'
         + (r.reponsesVisibles ? '' : '<p class="ev-note">' + (EV.corrigePublic ? 'Les bonnes réponses s\'affichent ici quand l\'interro est close, le ' + esc(dateLongue(r.evaluation.echeance)) + ' au plus tard.' : 'Ton enseignant donnera les bonnes réponses en classe.') + '</p>')
         + '<ol class="ev-iq-rep">' + r.questions.map(function (q) {
-          return '<li><p>' + q.html + '</p><p class="' + (q.juste ? 'ok' : 'ko') + '"><b>' + (q.juste ? 'Juste' : q.choisi == null ? 'Sans réponse' : 'Faux') + '</b>' + (q.choisi == null ? '' : ' · ' + q.choisi) + '</p>'
+          return '<li><p>' + q.html + '</p><p class="' + (q.juste ? 'ok' : 'ko') + '"><b>' + (q.juste ? 'Juste' : q.vide ? 'Sans réponse' : 'Faux') + '</b>' + (q.choisi == null ? '' : ' · ' + q.choisi) + '</p>'
             + (q.bonne != null && !q.juste ? '<p><b>Réponse :</b> ' + q.bonne + '</p>' : '') + (q.expl ? '<p class="ev-note">' + q.expl + '</p>' : '') + '</li>';
         }).join('') + '</ol></details>'
         + '<p class="ev-lien-bas">Pour revoir ce bilan : ce même lien, avec ton code <b>' + esc(S.code) + '</b></p>';
