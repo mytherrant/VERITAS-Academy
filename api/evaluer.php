@@ -110,7 +110,7 @@ function ev_public(array $ev): array {
         'etat' => ev_etat($ev), 'nbSujets' => count((array) $ev['epreuves']),
         'corrigePublic' => !empty($ev['corrigePublic']), 'erratums' => array_values((array) ($ev['erratums'] ?? [])),
         'classeForum' => (string) ($ev['classeId'] ?? '') !== '', 'maintenant' => time(),
-        'type' => evi_est_interro($ev) ? 'interro' : 'epreuve', 'pause' => ev_en_pause($ev),
+        'type' => evi_est_interro($ev) ? 'interro' : 'epreuve', 'passage' => (int) ($ev['passage'] ?? 1), 'pause' => ev_en_pause($ev),
         'nbQuestions' => (int) ($ev['nbQuestions'] ?? 0),
     ];
 }
@@ -762,7 +762,7 @@ if ($action === 'interro_creer' || $action === 'interro_relancer') {
     if ($titre === '') $titre = ev_coupe(implode(' · ', array_map(function ($id) { return (string) evi_lecon($id)['t']; }, $lecons)), 150);
     $ms = array_values(array_unique(array_map(function ($id) { return evi_nom_matiere((string) evi_lecon($id)['m']); }, $lecons)));
     do { $jeton = ev_rand(12); } while (is_file(ev_fichier($jeton)));
-    $ev = ['jeton' => $jeton, 'type' => 'interro', 'nbQuestions' => $n, 'lecons' => $lecons, 'precedente' => $av !== null ? (string) $av['jeton'] : '',
+    $ev = ['jeton' => $jeton, 'type' => 'interro', 'nbQuestions' => $n, 'lecons' => $lecons, 'precedente' => $av !== null ? (string) $av['jeton'] : '', 'passage' => $av !== null ? (int) ($av['passage'] ?? 1) + 1 : 1,
            'proprio' => $moi, 'proprioNom' => ev_coupe((string) ($in['signature'] ?? '') ?: ev_acc_nom($acc), 80),
            'epreuves' => ['interro'], 'titre' => $titre, 'matiere' => implode(' et ', $ms),
            'classe' => ev_coupe((string) ($in['classe'] ?? '') ?: ($cl['nom'] ?? (string) $f0['c']), 60),

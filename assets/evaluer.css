@@ -38,7 +38,7 @@ a{color:var(--ev-bleu)}
 .ev-erreur{background:var(--ev-ko-f);color:#7A1A12}
 .ev-info{background:var(--ev-ciel);color:var(--ev-titre)}
 .ev-grille{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin:10px 0 14px}
-@media (max-width:520px){.ev-grille{grid-template-columns:1fr}.ev-carte p:not(.ev-pastille):not(.ev-lien-bas):not(.ev-etat),.ev-alerte{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
+@media (max-width:520px){.ev-grille{grid-template-columns:1fr}.ev-carte p:not(.ev-pastille):not(.ev-lien-bas):not(.ev-etat):not(.ev-recue *),.ev-alerte{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
 label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:500;color:var(--ev-titre)}
 input,select,textarea{font:inherit;font-weight:400;border:1px solid var(--ev-ligne2);border-radius:8px;padding:10px 12px;background:#fff;width:100%;color:var(--ev-titre)}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--ev-bleu);outline-offset:1px;border-color:var(--ev-bleu)}
@@ -197,3 +197,14 @@ table.ev-table{width:100%;border-collapse:collapse;font-size:14px;background:#ff
 .ev-iq-progres b{font-size:30px;font-variant-numeric:tabular-nums;color:var(--ev-bleu)}
 .ev-iq-lecons{max-height:420px;overflow:auto;padding:2px}
 @media (prefers-reduced-motion:reduce){.ev-iq-barre i,.ev-iq-c{transition:none}}
+/* Au téléphone, une copie = un bloc : la note et les boutons restent à l'écran. */
+@media (max-width:640px){
+.ev-copies{border:0;box-shadow:none;overflow:visible}
+.ev-copies .ev-table,.ev-copies tbody{display:block;background:none}
+.ev-copies thead{display:none}
+.ev-copies tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;background:#fff;border:1px solid #EDF0F6;border-radius:14px;box-shadow:var(--ev-ombre);padding:14px;margin:0 0 12px}
+.ev-copies .ev-table td{border:0;padding:0}
+.ev-copies td:first-child,.ev-copies td:last-child{grid-column:1/-1}
+.ev-copies td[data-th]::before{content:attr(data-th);display:block;font-size:12px;color:var(--ev-doux)}
+}
+@media (max-width:520px){.ev-carte .ev-iq-rep p:not(#x),.ev-carte .ev-iq-taux p{text-align:left;hyphens:manual}}

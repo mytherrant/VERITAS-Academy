@@ -409,6 +409,7 @@
 
   /* ── 4. Accusé de réception et bilan ─────────────────────────────────── */
   function accuse(s, auto) {
+    S = S || s;   // lien rouvert après l'envoi : la copie vient du téléphone
     $('evChrono').hidden = true;
     if (interro()) { afficher((auto ? '<p class="ev-alerte ev-info">Le temps est écoulé : tes réponses sont parties toutes seules.</p>' : '') + '<div id="evBilanZone"><p class="ev-chargement">Correction…</p></div>'); return bilanInterro(); }
     afficher('<div class="ev-carte ev-recue">' + i3d('r-coche', 72) + '<h1>Copie reçue</h1><p>' + (auto ? 'Le temps est écoulé : ta copie a été remise automatiquement.' : 'Ta copie est bien arrivée chez ton enseignant.') + '</p>'
@@ -456,7 +457,7 @@
       if (r.note == null) { zone.innerHTML = '<div class="ev-carte"><p>Tes réponses ne sont pas encore corrigées. Recharge cette page dans un instant.</p></div>'; return; }
       var revoir = (r.leconsInterro || []).filter(function (l) { return l.ok < l.tot; }), faible = revoir[0];
       var lien = function (l) { return '/apprendre/lecon.html?id=' + encodeURIComponent(l.id); };
-      var pack = revoir.filter(function (l) { return !l.offerte && l.seq > 0; })[0];
+      var pack = revoir.filter(function (l) { return !l.offerte && l.seq > 0; })[0] || revoir.filter(function (l) { return l.seq > 0; })[0];
       var h = '<div class="ev-carte ev-recue">' + i3d(faible ? 'r-progres' : 'r-trophee', 72) + '<p class="ev-sur">' + esc(EV.titre) + '</p><h1 class="ev-iq-note">' + String(r.note).replace('.', ',') + '<small>/20</small></h1>'
         + '<p>' + pl(r.justes, 'bonne') + ' réponse' + (r.justes > 1 ? 's' : '') + ' sur ' + r.total + '.' + (faible ? '' : ' Sans faute : cette leçon est acquise.') + '</p></div>';
       if (faible) {
@@ -465,7 +466,7 @@
             return '<li><div><b>' + esc(l.t) + '</b><small>' + l.ok + ' sur ' + l.tot + '</small></div><a class="ev-btn ' + (i ? 'ev-second' : 'ev-principal') + '" href="' + lien(l) + '">Revoir la leçon</a></li>';
           }).join('') + '</ul></div>';
         if (pack) h += '<div class="ev-carte" id="evPack">' + tete('r-livres', 'Séquence ' + pack.seq, 'Toutes les leçons de ta séquence', ton(2))
-          + '<p>Le pack Séquence ' + pack.seq + ' ouvre en entier cette leçon et toutes celles de la séquence dans ta classe : cours, exercices, fiches de révision et quiz. Valable jusqu\'au 31 juillet.</p>'
+          + '<p>' + (pack.offerte ? 'Cette leçon est gratuite. Le pack Séquence ' + pack.seq + ' ouvre aussi toutes les autres leçons de la séquence dans ta classe : cours' : 'Le pack Séquence ' + pack.seq + ' ouvre en entier cette leçon et toutes celles de la séquence dans ta classe : cours') + ', exercices, fiches de révision et quiz. Valable jusqu\'au 31 juillet.</p>'
           + '<a class="ev-btn ev-second" href="/app.html#abonnement?plan=pack_seq' + pack.seq + '">Prendre le pack à <span id="evPrix">1 500</span> F</a></div>';
       }
       h += '<details class="ev-carte"' + (r.reponsesVisibles ? ' open' : '') + '><summary><b>Tes réponses</b></summary>'

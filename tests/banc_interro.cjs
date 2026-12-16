@@ -198,6 +198,7 @@ const passer = async (J, nom, n) => {
     t(r.ok && !q2.zones.some((z) => q1.zones.some((y) => y.html === z.html)), 'cinq questions neuves, aucune déjà posée');
     await passer(J2, 'Alpha', 4); await passer(J2, 'BETA', 4); await passer(J2, 'NOUVEAU', 5);
     r = await ev({ action: 'suivi', token: P, jeton: J2 });
+    t(r.evaluation.passage === 2, 'la relance porte le numéro de son passage');
     t(r.progres && r.progres.eleves === 2 && r.progres.mieux === 1 && r.progres.avant === 10 && r.progres.apres === 16, 'progrès : 10 puis 16, sur les deux élèves présents aux deux', r.progres);
 
     console.log('\n7. Garde-fous');

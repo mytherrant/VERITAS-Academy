@@ -144,6 +144,7 @@
   function onglets(vue, arg) {
     arreterSuivi();
     var quota = DROITS.restant < 0 ? 'Évaluations illimitées' : DROITS.restant + ' évaluation' + (DROITS.restant > 1 ? 's' : '') + ' restante' + (DROITS.restant > 1 ? 's' : '') + (DROITS.droits.essai ? ' (essai)' : ' ce mois');
+    if (vue === 'interro' && DROITS.interrosRestant != null) quota = pl(DROITS.interrosRestant, 'interro') + ' restante' + (DROITS.interrosRestant > 1 ? 's' : '') + ' ce mois';
     afficher('<nav class="ev-onglets" aria-label="Rubriques">'
       + ['liste:Mes évaluations:r-copies:0', 'interro:Interro express:r-sablier:4', 'nouvelle:Nouvelle évaluation:r-crayon:5', 'classes:Mes classes:r-groupe:2'].map(function (o) {
         var p = o.split(':'); return '<button type="button" data-v="' + p[0] + '" style="' + ton(+p[3]) + '" aria-pressed="' + (p[0] === vue) + '">' + i3d(p[2], 26) + p[1] + '</button>';
@@ -164,7 +165,7 @@
       zone('<div class="ev-liste">' + r.evaluations.map(function (e) {
         return '<article class="ev-carte ev-eval" style="' + tonMat(e.matiere) + '"><div class="ev-ligne"><div class="ev-eval-t">' + i3d(matiere(e.matiere)[1], 44) + '<div><span class="ev-badge ev-b-' + e.etat + '">' + ({ a_venir: 'À venir', ouverte: 'Ouverte', close: 'Close' })[e.etat] + '</span>'
           + (e.classeForum ? ' <span class="ev-badge ev-b-a_venir">Forum de classe</span>' : '')
-          + '<h3 style="margin:6px 0 2px">' + esc(e.titre) + '</h3><p class="ev-note" style="margin:0">' + (e.type === 'interro' ? 'Interro express · ' + pl(e.nbQuestions, 'question') + ' · ' : '') + esc(e.classe) + ' · ' + duree(e.duree) + (e.nbSujets > 1 ? ' · ' + e.nbSujets + ' sujets' : '') + ' · jusqu\'au ' + esc(date(e.echeance)) + '</p></div></div>'
+          + '<h3 style="margin:6px 0 2px">' + esc(e.titre) + '</h3><p class="ev-note" style="margin:0">' + (e.type === 'interro' ? 'Interro express' + (e.passage > 1 ? ', ' + e.passage + 'e passage' : '') + ' · ' + pl(e.nbQuestions, 'question') + ' · ' : '') + esc(e.classe) + ' · ' + duree(e.duree) + (e.nbSujets > 1 ? ' · ' + e.nbSujets + ' sujets' : '') + ' · jusqu\'au ' + esc(date(e.echeance)) + '</p></div></div>'
           + '<div class="ev-actions"><button class="ev-btn ev-principal ev-petit" style="width:auto" data-suivi="' + e.jeton + '">' + (e.type === 'interro' ? 'Voir les résultats' : 'Suivre et corriger') + '</button><button class="ev-btn ev-second ev-petit" data-partage="' + e.jeton + '">Partager</button></div></div>'
           + '<p class="ev-compte">' + e.copies + ' copie' + (e.copies > 1 ? 's' : '') + ' · ' + e.remises + ' remise' + (e.remises > 1 ? 's' : '') + ' · ' + e.enCours + ' en cours · ' + e.notees + ' corrigée' + (e.notees > 1 ? 's' : '') + '</p></article>';
       }).join('') + '</div>');
@@ -332,6 +333,8 @@
     }).catch(function () { zone(alerte('Réseau indisponible.')); });
   }
   function dessinerInterro() {
+    var ordre = ['6e', '5e', '4e', '3e', '2nde', '1re', 'Tle'], rg = function (c) { return ordre.indexOf(c.split(' ')[0]); };
+    IL.classes.sort(function (a, b) { return rg(a) - rg(b) || a.localeCompare(b, 'fr'); });
     zone('<div class="ev-carte">' + tete('r-sablier', 'Interro express', 'Quelle leçon voulez-vous vérifier ?', ton(4)) + '<p class="ev-sous">Les questions viennent du quiz de la leçon, mélangées pour chaque élève. Les notes tombent dès l\'envoi : rien à écrire, rien à corriger.</p>'
       + '<div class="ev-grille"><label>Classe<select id="iCl"><option value="">Choisir…</option>' + IL.classes.map(function (c) { return '<option' + (c === IL.classe ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></label>'
       + '<label>Matière<select id="iMa"></select></label><label>Séquence<select id="iSe"><option value="">Toutes</option>' + [1, 2, 3, 4, 5, 6].map(function (n) { return '<option value="' + n + '">Séquence ' + n + '</option>'; }).join('') + '</select></label>'
@@ -411,7 +414,7 @@
     var fini = function (h) { b.disabled = false; b.textContent = 'Créer l\'interro et obtenir le lien'; $('iErr').innerHTML = alerte(h); $('iErr').scrollIntoView({ block: 'center' }); };
     api({ action: 'interro_creer', lecons: choixI, questions: +$('iNb').value, duree: +$('iDu').value, echeance: ec, classeId: cl, classe: cl ? $('iFo').selectedOptions[0].textContent : '', matricule: $('iMt').checked }).then(function (r) {
       if (!r.ok) return fini(esc(msg(r)) + (r.raison === 'quota_interro' ? ' <a href="/app.html#tarifs">Voir les formules Prof</a>' : ''));
-      aPartager = { e: Object.assign({ lien: r.lien }, r.evaluation), forum: r.forum }; onglets('liste');
+      aPartager = { e: Object.assign({ lien: r.lien }, r.evaluation), forum: r.forum }; rafraichirDroits().then(function () { onglets('liste'); }, function () { onglets('liste'); });
     }).catch(function () { fini('Réseau indisponible. Regardez « Mes évaluations » avant de recommencer.'); });
   }
 
@@ -515,7 +518,7 @@
     var moy = notes.length ? notes.reduce(function (a, b) { return a + b; }, 0) / notes.length : null;
     var ouvert = document.activeElement && document.activeElement.id === 'errTx' ? $('errTx').value : null;
     var haut = window.scrollY, memeVue = !!$('bPart');
-    zone('<div class="ev-carte ev-entete"><div class="ev-ligne"><div>' + tete(matiere(e.matiere)[1], '<span class="ev-badge ev-b-' + e.etat + '">' + ({ a_venir: 'À venir', ouverte: 'Ouverte', close: 'Close' })[e.etat] + '</span> ' + esc(e.matiere || ''), esc(e.titre), tonMat(e.matiere))
+    zone('<div class="ev-carte ev-entete"><div class="ev-ligne"><div>' + tete(matiere(e.matiere)[1], '<span class="ev-badge ev-b-' + e.etat + '">' + ({ a_venir: 'À venir', ouverte: 'Ouverte', close: 'Close' })[e.etat] + '</span> ' + esc(e.matiere || '') + (e.passage > 1 ? ' · ' + e.passage + 'e passage' : ''), esc(e.titre), tonMat(e.matiere))
       + '<p class="ev-note" style="margin:0">' + esc(e.classe) + ' · ' + duree(e.duree) + ' · ouverte le ' + esc(date(e.ouverture)) + ' · jusqu\'au ' + esc(date(e.echeance)) + (I ? ' · ' + pl(e.nbQuestions, 'question') : ' · noté sur ' + note(e.bareme) + ' (ramené sur 20)') + '</p></div>'
       + '<div class="ev-actions"><button class="ev-btn ev-second ev-petit" id="bPart">Partager</button><button class="ev-btn ev-second ev-petit" id="bCsv">Exporter (Excel)</button></div></div>'
       + (e.annale ? alerte('Annale : le corrigé est public en ligne.', 'attention') : '') + '</div>'
@@ -524,14 +527,14 @@
       + chiffre('r-progres', note(moy), 'moyenne /20', 1) + (r.absents.length ? chiffre('r-groupe', r.absents.length, 'absents de la liste', 3) : '') + '</div>'
       + (enCours || e.pause ? '<div class="ev-carte"><div class="ev-ligne" style="align-items:center"><p style="margin:0"><b>' + (e.pause ? 'La classe est en pause' : pl(enCours, 'élève') + (enCours > 1 ? ' composent' : ' compose')) + '</b><br><span class="ev-note">' + (e.pause ? 'Le temps est arrêté et le sujet masqué, deux heures au plus.' : 'Chaque téléphone suit en moins d\'une minute.') + '</span></p><div class="ev-actions"><button class="ev-btn ev-second ev-petit" id="bPause">' + (e.pause ? 'Reprendre' : 'Mettre en pause') + '</button>' + (enCours ? '<button class="ev-btn ev-second ev-petit" id="bPlus">+5 min pour tous</button>' : '') + '</div></div></div>' : '')
       + (I ? blocResultats(e, r) : '')
-      + (c.length ? '<div class="ev-table-wrap"><table class="ev-table"><thead><tr><th>Élève</th><th>État</th><th>Début</th><th>Remise</th><th>Réponses</th><th>Sorties</th><th>Note /20</th><th></th></tr></thead><tbody>'
+      + (c.length ? '<div class="ev-table-wrap ev-copies"><table class="ev-table"><thead><tr><th>Élève</th><th>État</th><th>Début</th><th>Remise</th><th>Réponses</th><th>Sorties</th><th>Note /20</th><th></th></tr></thead><tbody>'
         + c.map(function (x) {
           return '<tr><td><b>' + esc(x.nom) + '</b> ' + esc(x.pre) + (x.matricule ? '<br><small>' + esc(x.matricule) + '</small>' : '') + (x.groupe ? '<br><small>' + esc(x.groupe) + '</small>' : '') + (e.nbSujets > 1 ? '<br><small>Sujet ' + esc(x.sujet) + '</small>' : '') + '</td>'
-            + '<td>' + (x.pause && x.etat === 'en_cours' ? 'En pause' : ETATS[x.etat]) + (x.ajout ? '<br><small>+' + x.ajout + ' min</small>' : '') + (x.mode === 'differee' ? '<br><small>envoi différé (réseau)</small>' : x.mode === 'auto' ? '<br><small>fin du temps</small>' : '') + '</td>'
-            + '<td>' + heure(x.debut) + '</td><td>' + (x.remise ? heure(x.remise) : '—') + '</td>'
-            + '<td>' + x.repondues + (x.photos ? ' · ' + x.photos + ' photo' + (x.photos > 1 ? 's' : '') : '') + '</td>'
-            + '<td>' + (x.sorties ? '<span title="Nombre de fois où l\'élève a quitté la page">' + x.sorties + '</span>' : '0') + (x.appareils > 1 ? '<br><small>' + x.appareils + ' appareils</small>' : '') + (x.refus ? '<br><small title="Quelqu\'un a tenté d\'ouvrir une nouvelle copie à ce nom : l\'élève sur un autre appareil, ou un autre élève">' + x.refus + ' ouverture' + (x.refus > 1 ? 's' : '') + ' refusée' + (x.refus > 1 ? 's' : '') + ' à ce nom</small>' : '') + '</td>'
-            + '<td>' + note(x.note) + (x.valide && !I ? ' · validée' : '') + (x.ia && !x.valide ? '<br><small>Ambassa : ' + x.ia + '/' + x.nbZones + ' partie' + (x.nbZones > 1 ? 's' : '') + ' proposée' + (x.ia > 1 ? 's' : '') + '</small>' : '') + '</td><td><div class="ev-actions"><button class="ev-btn ev-second ev-petit" data-cid="' + esc(x.cid) + '">' + (I ? 'Voir' : 'Corriger') + '</button>' + (x.etat === 'en_cours' ? '<button class="ev-btn ev-second ev-petit" data-plus="' + esc(x.cid) + '">+5 min</button>' + (e.pause ? '' : '<button class="ev-btn ev-second ev-petit" data-pause="' + esc(x.cid) + '" data-v="' + (x.pause ? 0 : 1) + '">' + (x.pause ? 'Reprendre' : 'Pause') + '</button>') : '') + '<button class="ev-btn ev-danger ev-petit" data-sup="' + esc(x.cid) + '" title="Copie ouverte au nom d\'un autre, ou copie de test">Retirer</button></div></td></tr>';
+            + '<td data-th="État">' + (x.pause && x.etat === 'en_cours' ? 'En pause' : ETATS[x.etat]) + (x.ajout ? '<br><small>+' + x.ajout + ' min</small>' : '') + (x.mode === 'differee' ? '<br><small>envoi différé (réseau)</small>' : x.mode === 'auto' ? '<br><small>fin du temps</small>' : '') + '</td>'
+            + '<td data-th="Début">' + heure(x.debut) + '</td><td data-th="Remise">' + (x.remise ? heure(x.remise) : '—') + '</td>'
+            + '<td data-th="Réponses">' + x.repondues + (x.photos ? ' · ' + x.photos + ' photo' + (x.photos > 1 ? 's' : '') : '') + '</td>'
+            + '<td data-th="Sorties">' + (x.sorties ? '<span title="Nombre de fois où l\'élève a quitté la page">' + x.sorties + '</span>' : '0') + (x.appareils > 1 ? '<br><small>' + x.appareils + ' appareils</small>' : '') + (x.refus ? '<br><small title="Quelqu\'un a tenté d\'ouvrir une nouvelle copie à ce nom : l\'élève sur un autre appareil, ou un autre élève">' + x.refus + ' ouverture' + (x.refus > 1 ? 's' : '') + ' refusée' + (x.refus > 1 ? 's' : '') + ' à ce nom</small>' : '') + '</td>'
+            + '<td data-th="Note /20">' + note(x.note) + (x.valide && !I ? ' · validée' : '') + (x.ia && !x.valide ? '<br><small>Ambassa : ' + x.ia + '/' + x.nbZones + ' partie' + (x.nbZones > 1 ? 's' : '') + ' proposée' + (x.ia > 1 ? 's' : '') + '</small>' : '') + '</td><td><div class="ev-actions"><button class="ev-btn ev-second ev-petit" data-cid="' + esc(x.cid) + '">' + (I ? 'Voir' : 'Corriger') + '</button>' + (x.etat === 'en_cours' ? '<button class="ev-btn ev-second ev-petit" data-plus="' + esc(x.cid) + '">+5 min</button>' + (e.pause ? '' : '<button class="ev-btn ev-second ev-petit" data-pause="' + esc(x.cid) + '" data-v="' + (x.pause ? 0 : 1) + '">' + (x.pause ? 'Reprendre' : 'Pause') + '</button>') : '') + '<button class="ev-btn ev-danger ev-petit" data-sup="' + esc(x.cid) + '" title="Copie ouverte au nom d\'un autre, ou copie de test">Retirer</button></div></td></tr>';
         }).join('') + '</tbody></table></div>' : '<div class="ev-carte"><p>Aucune copie pour l\'instant. La page se met à jour toute seule toutes les 15 secondes.</p></div>')
       + (I && c.length > enCours ? blocRelance() : '')
       + (!I && (aPreparer(c).length || (PREP && PREP.j === j)) ? '<div class="ev-carte">' + tete('r-mascotte', 'Prof. Ambassa', 'Correction préparée par Ambassa', ton(2), 'h3')
