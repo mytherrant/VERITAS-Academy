@@ -334,12 +334,36 @@ if (!function_exists('ev_dir')) {
     /* ── Évaluations ───────────────────────────────────────────────────── */
     function ev_fichier(string $jeton): string { return ev_dir() . '/ev_' . $jeton . '.json'; }
     function ev_charger(string $jeton): ?array { return ev_jeton_ok($jeton) ? ev_lire(ev_fichier($jeton)) : null; }
+    /**
+     * PAUSE (16/12/2026). « pauseDepuis » = l'instant où le temps s'est arrêté ;
+     * l'heure de fin recule d'autant, deux heures au plus : une pause oubliée
+     * ne laisse pas une copie ouverte pour toujours. TOUTE lecture de la fin
+     * d'une copie (ou de l'échéance) passe par ces deux fonctions.
+     */
+    function ev_pause_ecoulee(array $x, int $t): int {
+        $d = (int) ($x['pauseDepuis'] ?? 0);
+        return $d > 0 ? max(0, min(7200, $t - $d)) : 0;
+    }
+    function ev_fin(array $c, ?int $t = null): int { return (int) ($c['fin'] ?? 0) + ev_pause_ecoulee($c, $t ?? time()); }
+    function ev_echeance(array $ev, ?int $t = null): int { return (int) ($ev['echeance'] ?? 0) + ev_pause_ecoulee($ev, $t ?? time()); }
+    /** Le temps est-il arrêté en ce moment ? */
+    function ev_en_pause(array $x, ?int $t = null): bool { return (int) ($x['pauseDepuis'] ?? 0) > 0 && ev_pause_ecoulee($x, $t ?? time()) < 7200; }
+    /** Lecture-modification-écriture de la fiche d'une évaluation, sous verrou. */
+    function ev_modifier(string $jeton, callable $fn): ?array {
+        if (!ev_jeton_ok($jeton)) return null;
+        return ev_verrou('fiche_' . $jeton, function () use ($jeton, $fn) {
+            $ev = ev_charger($jeton);
+            if ($ev === null) return null;
+            if ($fn($ev) === false) return $ev;
+            return ev_ecrire(ev_fichier($jeton), $ev) ? $ev : null;
+        });
+    }
     /** a_venir | ouverte | close — l'échéance et la clôture manuelle font foi. */
     function ev_etat(array $ev, ?int $t = null): string {
         $t = $t ?? time();
         if (!empty($ev['close'])) return 'close';
         if ((int) ($ev['ouverture'] ?? 0) > $t) return 'a_venir';
-        if ((int) ($ev['echeance'] ?? 0) > 0 && $t >= (int) $ev['echeance']) return 'close';
+        if ((int) ($ev['echeance'] ?? 0) > 0 && $t >= ev_echeance($ev, $t)) return 'close';
         return 'ouverte';
     }
     /** Plafond du volume de photos d'une évaluation : 10 Mo par copie permise, entre 500 Mo et 3 Go. */
@@ -393,7 +417,7 @@ if (!function_exists('ev_dir')) {
     function ev_etat_copie(array $c, ?int $t = null): string {
         $t = $t ?? time();
         if (!empty($c['remise'])) return 'remise';
-        if ($t > (int) ($c['fin'] ?? 0) + 120) return 'temps_ecoule';
+        if ($t > ev_fin($c, $t) + 120) return 'temps_ecoule';
         return 'en_cours';
     }
     /**
@@ -534,7 +558,7 @@ if (!function_exists('ev_dir')) {
                 /* Lien aussi en pièce jointe : un app.js ancien (cache) l'affiche déjà. */
                 'fichierUrl' => '/e/' . $ev['jeton'], 'fichierNom' => "Ouvrir l'évaluation et composer",
                 'titre' => ev_coupe((string) $ev['titre'], 150),
-                'contenu' => 'Évaluation : ' . $ev['titre'] . ' · ' . $ev['matiere'] . ' · durée ' . $ev['duree'] . ' min. Ouvre la carte pour composer.',
+                'contenu' => ((string) ($ev['type'] ?? '') === 'interro' ? 'Interro express : ' : 'Évaluation : ') . $ev['titre'] . ' · ' . $ev['matiere'] . ' · durée ' . $ev['duree'] . ' min. Ouvre la carte pour composer.',
                 'date' => date('d/m/Y', $now), 'dateISO' => gmdate('Y-m-d\TH:i:s\Z', $now),
                 'likes' => [], 'pinned' => true, 'replies' => [], 'srv' => true, 'srvAt' => $now * 1000,
             ];

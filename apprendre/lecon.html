@@ -48,7 +48,7 @@
 @media (max-width:560px){.mur-vue{padding:16px 14px 14px 48px}.mur-vue::before{left:14px;top:16px;width:22px;height:22px}}
 .atelier-prof a{flex:none;padding:8px 14px;border-radius:10px;background:#FFC93C;color:#001136;font-weight:600;font-size:13.5px;text-decoration:none}
 </style>
-<link rel="stylesheet" href="relief3d.css?v=s20261202a">
+<link rel="stylesheet" href="relief3d.css?v=s20261216a">
 </head>
 <body class="eleve">
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -79,12 +79,12 @@
 <script src="/api/apprendre_config.php"></script>
 <script src="scenes.js?v=20261112a"></script>
 <script src="progressions.js?v=20261110g"></script>
-<script src="lecons.js?v=20261209b"></script>
+<script src="lecons.js?v=20261216a"></script>
 <script src="ressources.js?v=20261202pk2"></script>
 <script src="atelier.js?v=20261110a"></script>
-<script src="charge.js?v=774be4f1"></script>
-<script src="commun.js?v=z20261209a"></script>
-<script src="jeu.js?v=20261201e"></script>
+<script src="charge.js?v=641055d9"></script>
+<script src="commun.js?v=z20261214a"></script>
+<script src="jeu.js?v=20261215a"></script>
 <script src="labo.js?v=20261118ch"></script>
 <script src="planche3d.js?v=20261116e"></script>
 <script src="verrou.js?v=m20261208b"></script>
@@ -305,6 +305,13 @@
         :"La vue Enseignant est réservée aux formules enseignant. Connectez-vous avec votre compte Prof.");
     }).catch(function(){ b.disabled=false; murVue("Le serveur ne répond pas : la vue Enseignant demande une connexion pour vérifier votre formule."); });
   })});
+
+  /* Vue Enseignant, toutes matières : interroger la classe sur CETTE leçon (Interro express). */
+  if((L.quiz||[]).length>=4||L.nq>=4)(function(){
+    var d=document.createElement("div"); d.className="atelier-prof";
+    d.innerHTML=A.pic("horloge",26)+'<div><b>Interro express</b>Les questions de cette leçon, un lien à envoyer à la classe, les notes sans rien corriger.</div><a href="/enseignant/evaluations.html?interro='+encodeURIComponent(id)+'">Interroger ma classe</a>';
+    var pan=$('[data-panneau=cours]'); if(pan) pan.parentNode.insertBefore(d,pan); else boite.insertBefore(d,boite.firstChild);
+  })();
 
   /* Français, vue Enseignant : évaluer la leçon dans l'Atelier — la séquence
      vient du chapitre qui contient la leçon (table générée, cf. matiere.html). */
