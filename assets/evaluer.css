@@ -157,3 +157,43 @@ table.ev-table{width:100%;border-collapse:collapse;font-size:14px;background:#ff
 .ev-table tbody tr:hover{background:linear-gradient(90deg,#fff,#EDF2FB)}
 .ev-ambassa .ev-i3d{width:40px;height:40px}
 .ev-recue>.ev-i3d{width:72px;height:72px;display:block;margin:0 auto 4px}
+/* ── Interro express (16/12/2026) ─────────────────────────────────────── */
+.ev-iq-tete{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:2px 2px 8px;color:var(--ev-doux);font-size:14px}
+.ev-iq-tete b{color:var(--ev-titre);font-size:15.5px}
+.ev-iq-barre{height:8px;border-radius:8px;background:var(--ev-nuage);overflow:hidden;margin:0 0 14px}
+.ev-iq-barre i{display:block;height:100%;border-radius:8px;background:var(--ev-bleu);transition:width .25s ease-out}
+.ev-iq{--k:#1E499B;--cp:#EDF2FB;padding:20px 18px}
+.ev-carte.ev-iq h1{font-size:19px;line-height:1.45;margin:0 0 16px;outline:none;overflow-wrap:anywhere}
+.ev-iq-c{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;margin:0 0 10px;padding:10px 14px;text-align:left;background:#fff;border:1px solid var(--ev-ligne2);border-radius:12px;font:inherit;color:var(--ev-titre);cursor:pointer;transition:background-color .15s,border-color .15s}
+.ev-iq-c:last-child{margin-bottom:0}
+.ev-iq-c span{min-width:0;overflow-wrap:anywhere}
+.ev-iq-c i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--cp);color:var(--k);font-style:normal;font-weight:600;font-size:14px}
+.ev-iq-c:hover{background:var(--cp)}
+.ev-iq-c[aria-checked="true"]{background:var(--cp);border-color:var(--k)}
+.ev-iq-c[aria-checked="true"] i{background:var(--k);color:#fff}
+.ev-iq-c:focus-visible,.ev-btn:focus-visible,.ev-iq-recap button:focus-visible{outline:2px solid var(--ev-bleu);outline-offset:2px}
+.ev-iq-nav{display:flex;gap:10px}.ev-iq-nav .ev-principal{flex:1}
+.ev-iq-recap{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:0 0 18px}
+.ev-iq-recap button{min-height:48px;border-radius:12px;border:1px dashed #C24E00;background:#FDF1E8;color:#9A3C00;font:inherit;font-weight:600;cursor:pointer}
+.ev-iq-recap button.fait{border:1px solid #CFE8D4;background:#EAF6EC;color:#00660E}
+.ev-carte .ev-iq-note{font-size:52px;line-height:1.1;margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.ev-iq-note small{font-size:22px;color:var(--ev-doux);font-weight:500}
+.ev-recue p{text-align:center}
+.ev-iq-revoir{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.ev-iq-revoir li{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ev-iq-revoir li>div{flex:1 1 240px;min-width:0}.ev-iq-revoir b{display:block;color:var(--ev-titre)}.ev-iq-revoir small{color:var(--ev-doux);font-size:14px}
+.ev-iq-revoir .ev-btn{width:auto}
+@media (max-width:520px){.ev-iq-revoir .ev-btn,#evPack .ev-btn{width:100%}}
+.ev-iq-rep{padding-left:22px;margin:10px 0 0}.ev-iq-rep li{margin:0 0 14px}.ev-iq-rep p{margin:0 0 3px;overflow-wrap:anywhere}.ev-iq-rep li>p:first-child{color:var(--ev-titre)}
+.ev-iq-rep .ok b{color:var(--ev-ok)}.ev-iq-rep .ko b{color:var(--ev-ko)}
+.ev-avis{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;width:max-content;max-width:calc(100vw - 32px);margin:0;padding:12px 18px;border-radius:12px;background:var(--ev-titre);color:#fff;box-shadow:var(--ev-ombre)}
+/* Côté enseignant : réussite par question, la barre porte la valeur */
+.ev-iq-quest{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.ev-iq-quest p{margin:0 0 4px;overflow-wrap:anywhere}.ev-iq-quest li>p:first-child{color:var(--ev-titre)}
+.ev-iq-taux{display:flex;align-items:center;gap:10px}
+.ev-iq-taux .ev-iq-barre{flex:1;margin:0}.ev-iq-taux b{min-width:48px;text-align:right;color:var(--ev-titre);font-variant-numeric:tabular-nums}
+.ev-iq-taux .bas i{background:#C24E00}
+.ev-iq-progres{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:17px;color:var(--ev-titre)}
+.ev-iq-progres b{font-size:30px;font-variant-numeric:tabular-nums;color:var(--ev-bleu)}
+.ev-iq-lecons{max-height:420px;overflow:auto;padding:2px}
+@media (prefers-reduced-motion:reduce){.ev-iq-barre i,.ev-iq-c{transition:none}}

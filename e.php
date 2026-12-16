@@ -74,7 +74,7 @@ $conf = ['jeton' => $ev !== null ? $jeton : '', 'classe' => $codeClasse, 'api' =
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/assets/evaluer-sujet.css?v=2">
-<link rel="stylesheet" href="/assets/evaluer.css?v=4">
+<link rel="stylesheet" href="/assets/evaluer.css?v=m20261216a">
 </head>
 <body class="ev-eleve">
 <header class="ev-barre"><a class="ev-marque" href="/" aria-label="VÉRITAS, accueil"><img src="/assets/veritas-logo-96.webp" alt="" width="28" height="28"><span>VÉRITAS</span></a><span class="ev-barre-titre" id="evBarreTitre">Évaluation</span><span class="ev-chrono" id="evChrono" hidden></span></header>
@@ -83,6 +83,6 @@ $conf = ['jeton' => $ev !== null ? $jeton : '', 'classe' => $codeClasse, 'api' =
 <p class="ev-chargement">Chargement de l'évaluation…</p>
 </main>
 <script>window.VRT_EVAL = <?= json_encode($conf, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
-<script src="/assets/evaluer-eleve.js?v=4" defer></script>
+<script src="/assets/evaluer-eleve.js?v=m20261216a" defer></script>
 </body>
 </html>
