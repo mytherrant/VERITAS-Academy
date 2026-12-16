@@ -421,3 +421,7 @@ html,body{margin:0;background:#E9EBF2}
   .mo-rub .niv{margin-left:15px}
   .mo .f{white-space:normal}
 }
+.mo .tab th b,.mo .tab th i{color:inherit} /* sinon le gras des encadrés l’assombrit sur fond coloré */
+/* h3 en flex : chaque <i> ou <b> devenait une colonne et le titre débordait au téléphone */
+.mo h3:not(.mo-capa h3){display:block;position:relative;padding-left:19px}
+.mo h3:not(.mo-capa h3)::before{position:absolute;left:1px;top:.36em}
