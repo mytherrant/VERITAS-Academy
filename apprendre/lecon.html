@@ -306,6 +306,13 @@
     }).catch(function(){ b.disabled=false; murVue("Le serveur ne répond pas : la vue Enseignant demande une connexion pour vérifier votre formule."); });
   })});
 
+  /* Vue Enseignant, toutes matières : interroger la classe sur CETTE leçon (Interro express). */
+  if((L.quiz||[]).length>=4||L.nq>=4)(function(){
+    var d=document.createElement("div"); d.className="atelier-prof";
+    d.innerHTML=A.pic("horloge",26)+'<div><b>Interro express</b>Les questions de cette leçon, un lien à envoyer à la classe, les notes sans rien corriger.</div><a href="/enseignant/evaluations.html?interro='+encodeURIComponent(id)+'">Interroger ma classe</a>';
+    var pan=$('[data-panneau=cours]'); if(pan) pan.parentNode.insertBefore(d,pan); else boite.insertBefore(d,boite.firstChild);
+  })();
+
   /* Français, vue Enseignant : évaluer la leçon dans l'Atelier — la séquence
      vient du chapitre qui contient la leçon (table générée, cf. matiere.html). */
   (function(){var AT=(L.m==="francais"&&window.VRT_ATELIER)?VRT_ATELIER[L.c]:null; if(!AT) return;

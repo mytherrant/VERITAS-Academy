@@ -57,6 +57,10 @@
     photos_absentes: 'Les photos de cette partie sont introuvables sur le serveur : corrigez-la vous-même.',
     matiere_hors_formule: "Cette épreuve est dans une matière que votre formule ne couvre pas. Passez à Prof 2 matières ou Prof toutes matières.",
     matiere_a_retenir: "Cet aperçu montre le corrigé : il retient d'abord la matière de l'épreuve dans votre formule.",
+    quota_interro: "Vous avez créé toutes vos interros de ce mois. Les formules Prof en donnent davantage.",
+    lecons: 'Choisissez de 1 à 3 leçons.', lecon_inconnue: 'Leçon introuvable.', lecons_fermees: 'Les leçons sont momentanément fermées par le centre.',
+    apercus_jour: "Vous avez ouvert beaucoup d'aperçus aujourd'hui : reprenez demain. Vous pouvez toujours créer une interro.",
+    minutes: 'Ajoutez de 1 à 30 minutes.', interro_auto: 'Une interro express se corrige toute seule.',
     matiere_a_choisir:"Les épreuves de Sciences s'ouvrent avec la PCT ou les SVT : publiez d'abord une épreuve de votre matière."
   };
   var CONFIANCE = { haute: 'lecture sûre', moyenne: 'à vérifier', faible: 'à vérifier de près' };
@@ -79,6 +83,7 @@
     h = h || 'h2';
     return '<div class="ev-vt" style="' + style + '">' + i3d(nom, 46) + '<div class="ev-vt-x">' + (sur ? '<small>' + sur + '</small>' : '') + '<' + h + '>' + titre + '</' + h + '></div></div>';
   }
+  function pl(n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); }
   function msg(r) { return RAISONS[r && r.raison] || (r && r.error) || 'Une erreur est survenue.'; }
   function alerte(texte, type) { return '<div class="ev-alerte ev-' + (type || 'erreur') + '" role="alert">' + texte + '</div>'; }
   function afficher(html) { racine.innerHTML = html; }
@@ -103,6 +108,9 @@
       if (!r.ok) return afficher(alerte(esc(msg(r))));
       DROITS = r;
       var qui = $('evQui'); qui.hidden = false; qui.textContent = r.nom;
+      /* Arrivée depuis une leçon d'Apprendre : « Interroger ma classe ». */
+      var dem = (location.search.match(/[?&]interro=([a-z0-9-]{0,80})/) || [])[1];
+      if (dem != null) return onglets('interro', dem);
       onglets('liste');
     }).catch(function () { afficher(alerte('Réseau indisponible. Rechargez la page.')); });
   }
@@ -136,12 +144,13 @@
   function onglets(vue, arg) {
     arreterSuivi();
     var quota = DROITS.restant < 0 ? 'Évaluations illimitées' : DROITS.restant + ' évaluation' + (DROITS.restant > 1 ? 's' : '') + ' restante' + (DROITS.restant > 1 ? 's' : '') + (DROITS.droits.essai ? ' (essai)' : ' ce mois');
+    if (vue === 'interro' && DROITS.interrosRestant != null) quota = pl(DROITS.interrosRestant, 'interro') + ' restante' + (DROITS.interrosRestant > 1 ? 's' : '') + ' ce mois';
     afficher('<nav class="ev-onglets" aria-label="Rubriques">'
-      + ['liste:Mes évaluations:r-copies:0', 'nouvelle:Nouvelle évaluation:r-crayon:5', 'classes:Mes classes:r-groupe:2'].map(function (o) {
+      + ['liste:Mes évaluations:r-copies:0', 'interro:Interro express:r-sablier:4', 'nouvelle:Nouvelle évaluation:r-crayon:5', 'classes:Mes classes:r-groupe:2'].map(function (o) {
         var p = o.split(':'); return '<button type="button" data-v="' + p[0] + '" style="' + ton(+p[3]) + '" aria-pressed="' + (p[0] === vue) + '">' + i3d(p[2], 26) + p[1] + '</button>';
       }).join('') + '<a class="ev-onglet-lien" href="/apprendre/#pour-enseignants" title="Les leçons de vos classes, à projeter ou à ajouter au manuel de la classe">Préparer la leçon dans Apprendre</a>' + '<span class="ev-pastille" style="margin-left:auto">' + esc(quota) + '</span></nav><div id="vue"></div>');
     Array.prototype.forEach.call(racine.querySelectorAll('.ev-onglets button'), function (b) { b.onclick = function () { onglets(b.getAttribute('data-v')); }; });
-    ({ liste: liste, nouvelle: nouvelle, classes: classes, suivi: suivi })[vue](arg);
+    ({ liste: liste, interro: interroExpress, nouvelle: nouvelle, classes: classes, suivi: suivi })[vue](arg);
   }
   function pts(z) { return z.pts && !/point|pts?\b|marks?/i.test(z.label) ? ' · ' + note(z.pts) + ' pts' : ''; }
   function zone(html) { $('vue').innerHTML = html; window.scrollTo(0, 0); }
@@ -152,12 +161,12 @@
     zone('<p class="ev-chargement">Chargement des évaluations…</p>');
     api({ action: 'liste' }).then(function (r) {
       if (!r.ok) return zone(alerte(esc(msg(r))));
-      if (!r.evaluations.length) { zone('<div class="ev-carte">' + tete('r-copies', 'Mes évaluations', 'Aucune évaluation pour l\'instant', ton(0)) + '<p>Choisissez une épreuve VÉRITAS de votre classe et de votre matière : vous recevez un lien à envoyer par WhatsApp.</p><p class="ev-note">Avant l\'évaluation, les leçons de la séquence sont dans <a href="/apprendre/#pour-enseignants">Apprendre</a> : à projeter en classe ou à ajouter au manuel de la classe.</p><button class="ev-btn ev-principal" id="bNv">Créer ma première évaluation</button></div>'); $('bNv').onclick = function () { onglets('nouvelle'); }; return; }
+      if (!r.evaluations.length) { zone('<div class="ev-carte">' + tete('r-copies', 'Mes évaluations', 'Aucune évaluation pour l\'instant', ton(0)) + '<p>Commencez par une interro express : vous choisissez une leçon, vos élèves répondent sur leur téléphone, les notes arrivent toutes seules.</p><p class="ev-note">Avant l\'évaluation, les leçons de la séquence sont dans <a href="/apprendre/#pour-enseignants">Apprendre</a> : à projeter en classe ou à ajouter au manuel de la classe.</p><button class="ev-btn ev-principal" id="bNv">Créer une interro express</button></div>'); $('bNv').onclick = function () { onglets('interro'); }; return; }
       zone('<div class="ev-liste">' + r.evaluations.map(function (e) {
         return '<article class="ev-carte ev-eval" style="' + tonMat(e.matiere) + '"><div class="ev-ligne"><div class="ev-eval-t">' + i3d(matiere(e.matiere)[1], 44) + '<div><span class="ev-badge ev-b-' + e.etat + '">' + ({ a_venir: 'À venir', ouverte: 'Ouverte', close: 'Close' })[e.etat] + '</span>'
           + (e.classeForum ? ' <span class="ev-badge ev-b-a_venir">Forum de classe</span>' : '')
-          + '<h3 style="margin:6px 0 2px">' + esc(e.titre) + '</h3><p class="ev-note" style="margin:0">' + esc(e.classe) + ' · ' + duree(e.duree) + (e.nbSujets > 1 ? ' · ' + e.nbSujets + ' sujets' : '') + ' · jusqu\'au ' + esc(date(e.echeance)) + '</p></div></div>'
-          + '<div class="ev-actions"><button class="ev-btn ev-principal ev-petit" style="width:auto" data-suivi="' + e.jeton + '">Suivre et corriger</button><button class="ev-btn ev-second ev-petit" data-partage="' + e.jeton + '">Partager</button></div></div>'
+          + '<h3 style="margin:6px 0 2px">' + esc(e.titre) + '</h3><p class="ev-note" style="margin:0">' + (e.type === 'interro' ? 'Interro express' + (e.passage > 1 ? ', ' + e.passage + 'e passage' : '') + ' · ' + pl(e.nbQuestions, 'question') + ' · ' : '') + esc(e.classe) + ' · ' + duree(e.duree) + (e.nbSujets > 1 ? ' · ' + e.nbSujets + ' sujets' : '') + ' · jusqu\'au ' + esc(date(e.echeance)) + '</p></div></div>'
+          + '<div class="ev-actions"><button class="ev-btn ev-principal ev-petit" style="width:auto" data-suivi="' + e.jeton + '">' + (e.type === 'interro' ? 'Voir les résultats' : 'Suivre et corriger') + '</button><button class="ev-btn ev-second ev-petit" data-partage="' + e.jeton + '">Partager</button></div></div>'
           + '<p class="ev-compte">' + e.copies + ' copie' + (e.copies > 1 ? 's' : '') + ' · ' + e.remises + ' remise' + (e.remises > 1 ? 's' : '') + ' · ' + e.enCours + ' en cours · ' + e.notees + ' corrigée' + (e.notees > 1 ? 's' : '') + '</p></article>';
       }).join('') + '</div>');
       var parJeton = {}; r.evaluations.forEach(function (e) { parJeton[e.jeton] = e; });
@@ -308,8 +317,148 @@
     }).catch(function () { b.disabled = false; b.textContent = 'Publier et obtenir le lien'; $('rErr').innerHTML = alerte('Réseau indisponible.'); });
   }
 
+  /* ── Interro express (16/12/2026) ───────────────────────────────────────
+     Une leçon, un clic, un lien. Tout le reste a une valeur par défaut. */
+  var IL = null, choixI = [];
+  function interroExpress(id) {
+    choixI = [];
+    zone('<p class="ev-chargement">Chargement des leçons…</p>');
+    var memo = ''; try { memo = localStorage.getItem('vrt_interro_classe') || ''; } catch (e) { /* navigation privée */ }
+    Promise.all([api(id ? { action: 'interro_lecons', id: id } : { action: 'interro_lecons', c: memo }), chargerClasses()]).then(function (x) {
+      var r = x[0]; if (!r.ok) return zone(alerte(esc(msg(r))));
+      IL = r;
+      if (id && r.lecons.some(function (l) { return l.id === id; })) choixI = [id];
+      dessinerInterro();
+      if (id && !choixI.length) $('iErr').innerHTML = alerte('Le quiz de cette leçon n\'est pas encore sur le serveur : choisissez-en une autre.', 'attention');
+    }).catch(function () { zone(alerte('Réseau indisponible.')); });
+  }
+  function dessinerInterro() {
+    var ordre = ['6e', '5e', '4e', '3e', '2nde', '1re', 'Tle'], rg = function (c) { return ordre.indexOf(c.split(' ')[0]); };
+    IL.classes.sort(function (a, b) { return rg(a) - rg(b) || a.localeCompare(b, 'fr'); });
+    zone('<div class="ev-carte">' + tete('r-sablier', 'Interro express', 'Quelle leçon voulez-vous vérifier ?', ton(4)) + '<p class="ev-sous">Les questions viennent du quiz de la leçon, mélangées pour chaque élève. Les notes tombent dès l\'envoi : rien à écrire, rien à corriger.</p>'
+      + '<div class="ev-grille"><label>Classe<select id="iCl"><option value="">Choisir…</option>' + IL.classes.map(function (c) { return '<option' + (c === IL.classe ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></label>'
+      + '<label>Matière<select id="iMa"></select></label><label>Séquence<select id="iSe"><option value="">Toutes</option>' + [1, 2, 3, 4, 5, 6].map(function (n) { return '<option value="' + n + '">Séquence ' + n + '</option>'; }).join('') + '</select></label>'
+      + '<label>Rechercher<input id="iRe" placeholder="Thalès, la relative…"></label></div><div id="iListe" class="ev-choix ev-iq-lecons"></div></div><div id="iErr"></div><div id="iSuite"></div>');
+    $('iCl').onchange = function () {
+      var c = this.value; try { localStorage.setItem('vrt_interro_classe', c); } catch (e) { /* navigation privée */ }
+      $('iListe').innerHTML = '<p class="ev-note">Chargement…</p>';
+      api({ action: 'interro_lecons', c: c }).then(function (r) { if (!r.ok) { $('iErr').innerHTML = alerte(esc(msg(r))); return; } IL = r; choixI = []; dessinerInterro(); }).catch(function () { $('iErr').innerHTML = alerte('Réseau indisponible.'); });
+    };
+    var ms = []; IL.lecons.forEach(function (l) { if (ms.indexOf(l.m) < 0) ms.push(l.m); });
+    var nom = function (m) { return IL.matieres[m] || m; };
+    ms.sort(function (a, b) { return nom(a).localeCompare(nom(b), 'fr'); });
+    var memoM = ''; try { memoM = localStorage.getItem('vrt_interro_matiere') || ''; } catch (e) { /* navigation privée */ }
+    var pre = choixI[0] && IL.lecons.filter(function (l) { return l.id === choixI[0]; })[0];
+    if (pre) memoM = pre.m;
+    $('iMa').disabled = !ms.length;
+    $('iMa').innerHTML = '<option value="">' + (ms.length ? 'Choisir…' : 'Choisir la classe d\'abord') + '</option>' + ms.map(function (m) { return '<option value="' + esc(m) + '"' + (m === memoM ? ' selected' : '') + '>' + esc(nom(m)) + '</option>'; }).join('');
+    $('iMa').onchange = function () { try { localStorage.setItem('vrt_interro_matiere', this.value); } catch (e) { /* navigation privée */ } listerLecons(); };
+    $('iSe').onchange = listerLecons; $('iRe').oninput = listerLecons;
+    listerLecons(); suiteInterro();
+  }
+  function listerLecons() {
+    var b = $('iListe'), m = $('iMa').value, q = $('iRe').value.trim().toLowerCase(), se = +$('iSe').value;
+    if (!IL.classe) { b.innerHTML = '<p class="ev-note">Choisissez une classe, puis une matière.</p>'; return; }
+    if (!IL.lecons.length) { b.innerHTML = '<p class="ev-note">Aucune leçon disponible pour cette classe.</p>'; return; }
+    if (!m && !q) { b.innerHTML = '<p class="ev-note">Choisissez une matière.</p>'; return; }
+    var l = IL.lecons.filter(function (x) { return (!m || x.m === m) && (!se || x.s === se) && (!q || x.t.toLowerCase().indexOf(q) >= 0); }), tot = l.length;
+    l = l.slice(0, 90);
+    b.innerHTML = l.length ? l.map(function (x) {
+      return '<button type="button" data-id="' + esc(x.id) + '" aria-pressed="' + (choixI.indexOf(x.id) >= 0) + '"><b>' + esc(x.t) + '</b><small>' + (m ? '' : esc(IL.matieres[x.m] || x.m) + ' · ') + (x.s ? 'Séquence ' + x.s + ' · ' : '') + x.n + ' questions</small></button>';
+    }).join('') + (tot > l.length ? '<p class="ev-note">Affinez : ' + tot + ' leçons trouvées.</p>' : '') : '<p class="ev-note">Aucune leçon pour ce choix.</p>';
+    Array.prototype.forEach.call(b.querySelectorAll('[data-id]'), function (x) {
+      x.onclick = function () {
+        var id = x.getAttribute('data-id'), i = choixI.indexOf(id);
+        if (i >= 0) choixI.splice(i, 1);
+        else if (choixI.length < 3) choixI.push(id);
+        else { $('iErr').innerHTML = alerte('Trois leçons au plus par interro.', 'attention'); return; }
+        $('iErr').innerHTML = ''; x.setAttribute('aria-pressed', String(i < 0)); suiteInterro();
+      };
+    });
+  }
+  function leconI(id) { return IL.lecons.filter(function (l) { return l.id === id; })[0]; }
+  function suiteInterro() {
+    var z = $('iSuite');
+    if (!choixI.length) { z.innerHTML = ''; return; }
+    var garde = {}; ['iNb', 'iDu', 'iEc', 'iFo'].forEach(function (k) { if ($(k)) garde[k] = $(k).value; }); if ($('iMt')) garde.iMt = $('iMt').checked;
+    var dispo = choixI.reduce(function (a, id) { return a + leconI(id).n; }, 0);
+    z.innerHTML = '<div class="ev-carte">' + tete('r-megaphone', choixI.length > 1 ? choixI.length + ' leçons' : 'Leçon choisie', 'Prête à envoyer', ton(0))
+      + '<ul class="ev-iq-revoir">' + choixI.map(function (id) { return '<li><div><b>' + esc(leconI(id).t) + '</b></div><button type="button" class="ev-btn ev-second ev-petit" data-ap="' + esc(id) + '">Voir les questions</button></li>'; }).join('') + '</ul><div id="iAp"></div>'
+      + '<div class="ev-grille"><label>Questions<select id="iNb">' + [5, 10, 15, 20].filter(function (n) { return n <= dispo || n === 5; }).map(function (n) { return '<option value="' + n + '"' + (n === Math.min(10, dispo) ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>'
+      + '<label>Durée<select id="iDu">' + [3, 5, 8, 10, 15, 20, 30].map(function (n) { return '<option value="' + n + '"' + (n === 10 ? ' selected' : '') + '>' + n + ' min</option>'; }).join('') + '</select></label>'
+      + '<label>Lien ouvert jusqu\'au<input id="iEc" type="datetime-local" value="' + versChamp(Date.now() + 3 * 86400000) + '"></label>'
+      + '<label>Classe du forum (facultatif)<select id="iFo"><option value="">Aucune : le lien suffit</option>' + (CLASSES || []).filter(function (c) { return !c.archivee; }).map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.nom) + '</option>'; }).join('') + '</select></label></div>'
+      + '<label style="flex-direction:row;align-items:center;gap:8px;margin-bottom:14px"><input type="checkbox" id="iMt" style="width:auto"> Exiger le matricule</label>'
+      + '<button class="ev-btn ev-principal" id="iGo">Créer l\'interro et obtenir le lien</button>'
+      + '<p class="ev-note" style="margin-bottom:0">Vos élèves répondent sans compte : leur nom suffit. Chacun reçoit sa note et la leçon à revoir. Les bonnes réponses s\'affichent quand l\'interro est close.</p></div>';
+    Object.keys(garde).forEach(function (k) { if (k === 'iMt') $(k).checked = garde[k]; else if (k !== 'iNb' || [].some.call($(k).options, function (o) { return o.value === garde[k]; })) $(k).value = garde[k]; });
+    $('iNb').onchange = function () { if (!$('iDu').dataset.touche) $('iDu').value = { 5: 5, 10: 10, 15: 15, 20: 20 }[this.value]; };
+    $('iDu').onchange = function () { this.dataset.touche = '1'; };
+    Array.prototype.forEach.call(z.querySelectorAll('[data-ap]'), function (b) { b.onclick = function () { apercuInterro(b.getAttribute('data-ap')); }; });
+    $('iGo').onclick = creerInterro;
+  }
+  function apercuInterro(id) {
+    var a = $('iAp');
+    if (a.dataset.id === id) { a.innerHTML = ''; a.dataset.id = ''; return; }
+    a.innerHTML = '<p class="ev-note">Chargement…</p>';
+    api({ action: 'interro_apercu', id: id }).then(function (r) {
+      if (!r.ok) { a.innerHTML = alerte(esc(msg(r))); return; }
+      a.dataset.id = id;
+      a.innerHTML = '<ol class="ev-iq-rep">' + r.questions.map(function (q) { return '<li><p>' + q.q + '</p><p class="ok"><b>' + q.r[q.b] + '</b></p><p class="ev-note">' + q.r.filter(function (_, i) { return i !== q.b; }).join(' · ') + '</p></li>'; }).join('') + '</ol>';
+    }).catch(function () { a.innerHTML = alerte('Réseau indisponible.'); });
+  }
+  function creerInterro() {
+    var b = $('iGo'), ec = new Date($('iEc').value).getTime(), cl = $('iFo').value;
+    if (!(ec > Date.now())) { $('iErr').innerHTML = alerte('La date de fermeture est déjà passée.'); $('iErr').scrollIntoView({ block: 'center' }); return; }
+    b.disabled = true; b.textContent = 'Création…';
+    var fini = function (h) { b.disabled = false; b.textContent = 'Créer l\'interro et obtenir le lien'; $('iErr').innerHTML = alerte(h); $('iErr').scrollIntoView({ block: 'center' }); };
+    api({ action: 'interro_creer', lecons: choixI, questions: +$('iNb').value, duree: +$('iDu').value, echeance: ec, classeId: cl, classe: cl ? $('iFo').selectedOptions[0].textContent : '', matricule: $('iMt').checked }).then(function (r) {
+      if (!r.ok) return fini(esc(msg(r)) + (r.raison === 'quota_interro' ? ' <a href="/app.html#tarifs">Voir les formules Prof</a>' : ''));
+      aPartager = { e: Object.assign({ lien: r.lien }, r.evaluation), forum: r.forum }; rafraichirDroits().then(function () { onglets('liste'); }, function () { onglets('liste'); });
+    }).catch(function () { fini('Réseau indisponible. Regardez « Mes évaluations » avant de recommencer.'); });
+  }
+
+  /* Résultats : où la classe bute, qui a progressé, et l'interro suivante. */
+  function blocResultats(e, r) {
+    var R = r.resultats; if (!R || !R.questions.length) return '';
+    var n = R.questions[0].tot, P = r.progres, h = '';
+    if (P) h += '<div class="ev-carte">' + tete('r-progres', 'Progrès', 'Depuis l\'interro du ' + esc(date(P.date)), ton(1))
+      + (P.eleves ? '<p class="ev-iq-progres"><b>' + note(P.avant) + '</b> puis <b>' + note(P.apres) + '</b> sur 20</p><p class="ev-note">' + pl(P.eleves, 'élève') + (P.eleves > 1 ? ' ont' : ' a') + ' fait les deux interros ; ' + P.mieux + (P.mieux > 1 ? ' ont' : ' a') + ' une meilleure note.</p>' : '<p class="ev-note">Aucun élève n\'a encore fait les deux interros.</p>') + '</div>';
+    if (!n) return h;
+    var tri = R.questions.slice().sort(function (a, b) { return a.ok / a.tot - b.ok / b.tot; });
+    var barre = function (ok, tot) { var t = Math.round(100 * ok / tot); return '<div class="ev-iq-taux"><div class="ev-iq-barre' + (t < 50 ? ' bas' : '') + '"><i style="width:' + t + '%"></i></div><b>' + t + ' %</b></div>'; };
+    h += '<div class="ev-carte">' + tete('r-cible', 'Résultats', 'Où la classe bute', ton(5))
+      + (R.lecons.length > 1 ? '<ul class="ev-iq-quest" style="margin-bottom:20px">' + R.lecons.map(function (l) { return l.tot ? '<li><p><b>' + esc(l.t) + '</b></p>' + barre(l.ok, l.tot) + '</li>' : ''; }).join('') + '</ul>' : '')
+      + '<p class="ev-note">Réponses justes, question par question, les plus ratées d\'abord.</p><ol class="ev-iq-quest">' + tri.map(function (q) {
+        return '<li><p>' + q.html + '</p>' + barre(q.ok, q.tot) + '<p class="ev-note">Réponse : ' + q.bonne + (q.erreurN ? ' · Erreur la plus fréquente : ' + q.erreur + ' (' + q.erreurN + ')' : '') + (q.sans ? ' · ' + q.sans + ' sans réponse' : '') + '</p></li>';
+      }).join('') + '</ol></div>';
+    return h;
+  }
+  function blocRelance() {
+    return '<div class="ev-carte">' + tete('r-calendrier', 'Dans quelques jours', 'Vérifier que c\'est acquis', ton(4)) + '<p>Reprenez la leçon en classe, puis relancez une interro sur la même leçon, avec d\'autres questions quand il en reste. Vous verrez la moyenne avant et après.</p><button class="ev-btn ev-second" id="bRel">Relancer une interro</button></div>';
+  }
+  function agirTemps(j, corps) {
+    corps.action = 'temps'; corps.jeton = j;
+    return api(corps).then(function (x) { if (!x.ok) window.alert(msg(x)); else if (!x.copies && corps.pause == null) window.alert('Aucun élève ne compose en ce moment.'); suiviRafraichir(j); }).catch(function () { window.alert('Réseau indisponible.'); });
+  }
+  function voirCopieInterro(j, cid) {
+    arreterSuivi(); zone('<p class="ev-chargement">Chargement de la copie…</p>');
+    api({ action: 'copie', jeton: j, cid: cid }).then(function (r) {
+      if (!r.ok) return zone(alerte(esc(msg(r))));
+      zone('<div class="ev-carte"><div class="ev-ligne">' + tete('r-profil', 'Copie', esc(r.copie.nom) + ' ' + esc(r.copie.pre), ton(0)) + '<button class="ev-btn ev-second ev-petit" id="bRet">← Tous les résultats</button></div>'
+        + '<p class="ev-iq-progres">' + (r.note == null ? ETATS[r.etat] : '<b>' + note(r.note) + '</b> sur 20') + '</p><ol class="ev-iq-rep">' + r.questions.map(function (q) {
+          return '<li><p>' + q.html + '</p><p class="' + (q.juste ? 'ok' : 'ko') + '"><b>' + (q.juste ? 'Juste' : q.choisi == null ? 'Sans réponse' : 'Faux') + '</b>' + (q.choisi == null ? '' : ' · ' + q.choisi) + '</p>' + (q.juste ? '' : '<p class="ev-note">Réponse : ' + q.bonne + '</p>') + '</li>';
+        }).join('') + '</ol></div>');
+      $('bRet').onclick = function () { onglets('suivi', j); };
+    }).catch(function () { zone(alerte('Réseau indisponible.')); });
+  }
+
   /* ── Partage : WhatsApp, lien, QR code ──────────────────────────────── */
   function messageWhatsApp(e) {
+    if (e.type === 'interro') return 'Bonjour à tous. Interro express (' + e.classe + ') : ' + e.titre + '.\n'
+      + pl(e.nbQuestions, 'question') + ', ' + duree(e.duree) + ' dès que vous cliquez sur « Commencer ».\n'
+      + 'À faire avant le ' + date(e.echeance) + '. Vous recevez votre note tout de suite.\n'
+      + 'Pas besoin de compte : votre nom et votre prénom suffisent' + (e.matricule ? ', avec votre matricule' : '') + '.\n' + e.lien;
     return 'Bonjour à tous. Évaluation de ' + e.matiere.toLowerCase() + ' (' + e.classe + ').\n'
       + 'Durée : ' + duree(e.duree) + ' dès que vous cliquez sur « Commencer ».\n'
       + (e.ouverture > Date.now() / 1000 + 60 ? 'Ouverture : ' + date(e.ouverture) + '.\n' : '')
@@ -363,28 +512,32 @@
   function chiffre(nom, n, libelle, i) { return '<div style="' + ton(i) + '">' + i3d(nom, 30) + '<b>' + n + '</b><span>' + libelle + '</span></div>'; }
   function dessinerSuivi(j, r) {
     if (!r.ok) return zone(alerte(esc(msg(r))));
-    var e = r.evaluation, c = r.copies;
+    var e = r.evaluation, c = r.copies, I = e.type === 'interro';
     var enCours = c.filter(function (x) { return x.etat === 'en_cours'; }).length, valides = c.filter(function (x) { return x.valide; });
     var notes = valides.map(function (x) { return x.note; }).filter(function (n) { return n != null; });
     var moy = notes.length ? notes.reduce(function (a, b) { return a + b; }, 0) / notes.length : null;
     var ouvert = document.activeElement && document.activeElement.id === 'errTx' ? $('errTx').value : null;
-    zone('<div class="ev-carte ev-entete"><div class="ev-ligne"><div>' + tete(matiere(e.matiere)[1], '<span class="ev-badge ev-b-' + e.etat + '">' + ({ a_venir: 'À venir', ouverte: 'Ouverte', close: 'Close' })[e.etat] + '</span> ' + esc(e.matiere || ''), esc(e.titre), tonMat(e.matiere))
-      + '<p class="ev-note" style="margin:0">' + esc(e.classe) + ' · ' + duree(e.duree) + ' · ouverte le ' + esc(date(e.ouverture)) + ' · jusqu\'au ' + esc(date(e.echeance)) + ' · noté sur ' + note(e.bareme) + ' (ramené sur 20)</p></div>'
+    var haut = window.scrollY, memeVue = !!$('bPart');
+    zone('<div class="ev-carte ev-entete"><div class="ev-ligne"><div>' + tete(matiere(e.matiere)[1], '<span class="ev-badge ev-b-' + e.etat + '">' + ({ a_venir: 'À venir', ouverte: 'Ouverte', close: 'Close' })[e.etat] + '</span> ' + esc(e.matiere || '') + (e.passage > 1 ? ' · ' + e.passage + 'e passage' : ''), esc(e.titre), tonMat(e.matiere))
+      + '<p class="ev-note" style="margin:0">' + esc(e.classe) + ' · ' + duree(e.duree) + ' · ouverte le ' + esc(date(e.ouverture)) + ' · jusqu\'au ' + esc(date(e.echeance)) + (I ? ' · ' + pl(e.nbQuestions, 'question') : ' · noté sur ' + note(e.bareme) + ' (ramené sur 20)') + '</p></div>'
       + '<div class="ev-actions"><button class="ev-btn ev-second ev-petit" id="bPart">Partager</button><button class="ev-btn ev-second ev-petit" id="bCsv">Exporter (Excel)</button></div></div>'
       + (e.annale ? alerte('Annale : le corrigé est public en ligne.', 'attention') : '') + '</div>'
       + '<div class="ev-chiffres">' + chiffre('r-copies', c.length, 'copies (max. ' + e.maxCopies + ')', 0) + chiffre('r-sablier', enCours, 'en cours', 5)
-      + chiffre('r-coche', c.length - enCours, 'remises', 4) + chiffre('r-trophee', valides.length, 'corrigées', 2)
+      + chiffre('r-coche', c.length - enCours, 'remises', 4) + (I ? '' : chiffre('r-trophee', valides.length, 'corrigées', 2))
       + chiffre('r-progres', note(moy), 'moyenne /20', 1) + (r.absents.length ? chiffre('r-groupe', r.absents.length, 'absents de la liste', 3) : '') + '</div>'
-      + (c.length ? '<div class="ev-table-wrap"><table class="ev-table"><thead><tr><th>Élève</th><th>État</th><th>Début</th><th>Remise</th><th>Réponses</th><th>Sorties</th><th>Note /20</th><th></th></tr></thead><tbody>'
+      + (enCours || e.pause ? '<div class="ev-carte"><div class="ev-ligne" style="align-items:center"><p style="margin:0"><b>' + (e.pause ? 'La classe est en pause' : pl(enCours, 'élève') + (enCours > 1 ? ' composent' : ' compose')) + '</b><br><span class="ev-note">' + (e.pause ? 'Le temps est arrêté et le sujet masqué, deux heures au plus.' : 'Chaque téléphone suit en moins d\'une minute.') + '</span></p><div class="ev-actions"><button class="ev-btn ev-second ev-petit" id="bPause">' + (e.pause ? 'Reprendre' : 'Mettre en pause') + '</button>' + (enCours ? '<button class="ev-btn ev-second ev-petit" id="bPlus">+5 min pour tous</button>' : '') + '</div></div></div>' : '')
+      + (I ? blocResultats(e, r) : '')
+      + (c.length ? '<div class="ev-table-wrap ev-copies"><table class="ev-table"><thead><tr><th>Élève</th><th>État</th><th>Début</th><th>Remise</th><th>Réponses</th><th>Sorties</th><th>Note /20</th><th></th></tr></thead><tbody>'
         + c.map(function (x) {
           return '<tr><td><b>' + esc(x.nom) + '</b> ' + esc(x.pre) + (x.matricule ? '<br><small>' + esc(x.matricule) + '</small>' : '') + (x.groupe ? '<br><small>' + esc(x.groupe) + '</small>' : '') + (e.nbSujets > 1 ? '<br><small>Sujet ' + esc(x.sujet) + '</small>' : '') + '</td>'
-            + '<td>' + ETATS[x.etat] + (x.mode === 'differee' ? '<br><small>envoi différé (réseau)</small>' : x.mode === 'auto' ? '<br><small>fin du temps</small>' : '') + '</td>'
-            + '<td>' + heure(x.debut) + '</td><td>' + (x.remise ? heure(x.remise) : '—') + '</td>'
-            + '<td>' + x.repondues + (x.photos ? ' · ' + x.photos + ' photo' + (x.photos > 1 ? 's' : '') : '') + '</td>'
-            + '<td>' + (x.sorties ? '<span title="Nombre de fois où l\'élève a quitté la page">' + x.sorties + '</span>' : '0') + (x.appareils > 1 ? '<br><small>' + x.appareils + ' appareils</small>' : '') + (x.refus ? '<br><small title="Quelqu\'un a tenté d\'ouvrir une nouvelle copie à ce nom : l\'élève sur un autre appareil, ou un autre élève">' + x.refus + ' ouverture' + (x.refus > 1 ? 's' : '') + ' refusée' + (x.refus > 1 ? 's' : '') + ' à ce nom</small>' : '') + '</td>'
-            + '<td>' + note(x.note) + (x.valide ? ' · validée' : '') + (x.ia && !x.valide ? '<br><small>Ambassa : ' + x.ia + '/' + x.nbZones + ' partie' + (x.nbZones > 1 ? 's' : '') + ' proposée' + (x.ia > 1 ? 's' : '') + '</small>' : '') + '</td><td><div class="ev-actions"><button class="ev-btn ev-second ev-petit" data-cid="' + esc(x.cid) + '">Corriger</button><button class="ev-btn ev-danger ev-petit" data-sup="' + esc(x.cid) + '" title="Copie ouverte au nom d\'un autre, ou copie de test">Retirer</button></div></td></tr>';
+            + '<td data-th="État">' + (x.pause && x.etat === 'en_cours' ? 'En pause' : ETATS[x.etat]) + (x.ajout ? '<br><small>+' + x.ajout + ' min</small>' : '') + (x.mode === 'differee' ? '<br><small>envoi différé (réseau)</small>' : x.mode === 'auto' ? '<br><small>fin du temps</small>' : '') + '</td>'
+            + '<td data-th="Début">' + heure(x.debut) + '</td><td data-th="Remise">' + (x.remise ? heure(x.remise) : '—') + '</td>'
+            + '<td data-th="Réponses">' + x.repondues + (x.photos ? ' · ' + x.photos + ' photo' + (x.photos > 1 ? 's' : '') : '') + '</td>'
+            + '<td data-th="Sorties">' + (x.sorties ? '<span title="Nombre de fois où l\'élève a quitté la page">' + x.sorties + '</span>' : '0') + (x.appareils > 1 ? '<br><small>' + x.appareils + ' appareils</small>' : '') + (x.refus ? '<br><small title="Quelqu\'un a tenté d\'ouvrir une nouvelle copie à ce nom : l\'élève sur un autre appareil, ou un autre élève">' + x.refus + ' ouverture' + (x.refus > 1 ? 's' : '') + ' refusée' + (x.refus > 1 ? 's' : '') + ' à ce nom</small>' : '') + '</td>'
+            + '<td data-th="Note /20">' + note(x.note) + (x.valide && !I ? ' · validée' : '') + (x.ia && !x.valide ? '<br><small>Ambassa : ' + x.ia + '/' + x.nbZones + ' partie' + (x.nbZones > 1 ? 's' : '') + ' proposée' + (x.ia > 1 ? 's' : '') + '</small>' : '') + '</td><td><div class="ev-actions"><button class="ev-btn ev-second ev-petit" data-cid="' + esc(x.cid) + '">' + (I ? 'Voir' : 'Corriger') + '</button>' + (x.etat === 'en_cours' ? '<button class="ev-btn ev-second ev-petit" data-plus="' + esc(x.cid) + '">+5 min</button>' + (e.pause ? '' : '<button class="ev-btn ev-second ev-petit" data-pause="' + esc(x.cid) + '" data-v="' + (x.pause ? 0 : 1) + '">' + (x.pause ? 'Reprendre' : 'Pause') + '</button>') : '') + '<button class="ev-btn ev-danger ev-petit" data-sup="' + esc(x.cid) + '" title="Copie ouverte au nom d\'un autre, ou copie de test">Retirer</button></div></td></tr>';
         }).join('') + '</tbody></table></div>' : '<div class="ev-carte"><p>Aucune copie pour l\'instant. La page se met à jour toute seule toutes les 15 secondes.</p></div>')
-      + (aPreparer(c).length || (PREP && PREP.j === j) ? '<div class="ev-carte">' + tete('r-mascotte', 'Prof. Ambassa', 'Correction préparée par Ambassa', ton(2), 'h3')
+      + (I && c.length > enCours ? blocRelance() : '')
+      + (!I && (aPreparer(c).length || (PREP && PREP.j === j)) ? '<div class="ev-carte">' + tete('r-mascotte', 'Prof. Ambassa', 'Correction préparée par Ambassa', ton(2), 'h3')
         + '<p class="ev-note" style="margin-top:0">Ambassa lit chaque copie remise, texte et photos, la compare au corrigé VÉRITAS et propose une note par partie. Rien n\'est validé sans vous : vous reprenez ou modifiez chaque proposition dans la copie.'
         + (DROITS && DROITS.iaRestant >= 0 ? ' Il vous reste <b>' + DROITS.iaRestant + '</b> copie' + (DROITS.iaRestant > 1 ? 's' : '') + ' à préparer ce mois-ci.' : '') + '</p>'
         + '<div class="ev-actions">' + (PREP && PREP.j === j && PREP.actif ? '<button class="ev-btn ev-second ev-petit" id="bIaStop">Arrêter</button>'
@@ -397,7 +550,8 @@
       + '<button class="ev-btn ev-second ev-petit" id="bRes"' + (valides.length ? '' : ' disabled') + '>Publier les résultats</button>'
       + '<button class="ev-btn ev-danger ev-petit" id="bSup">Supprimer</button></div>'
       + (e.erratums.length ? '<ul class="ev-note">' + e.erratums.map(function (x) { return '<li>' + heure(x.t) + ' · ' + esc(x.texte) + '</li>'; }).join('') + '</ul>' : '')
-      + '<p class="ev-note">« Publier les résultats » écrit la moyenne de la classe' + (e.classeForum ? ' dans le forum' : '') + ' ; chaque élève retrouve sa note et ses leçons à revoir avec le même lien et son code de reprise.</p></div>');
+      + (I ? '<p class="ev-note">Clore l\'interro montre les bonnes réponses aux élèves qui ont fini.</p></div>' : '<p class="ev-note">« Publier les résultats » écrit la moyenne de la classe' + (e.classeForum ? ' dans le forum' : '') + ' ; chaque élève retrouve sa note et ses leçons à revoir avec le même lien et son code de reprise.</p></div>'));
+    if (memeVue) window.scrollTo(0, haut);   // la mise à jour automatique ne ramène pas en haut
     if (ouvert !== null) { $('errTx').value = ouvert; $('errTx').focus(); }
     $('bPart').onclick = function () { partage(e); };
     $('bCsv').onclick = function () { api({ action: 'exporter', jeton: j }).then(function (x) { if (x.ok) telecharger(x.fichier, x.csv, 'text/csv;charset=utf-8'); else window.alert(msg(x)); }); };
@@ -408,8 +562,17 @@
     $('bSup').onclick = function () { if (window.confirm('Supprimer cette évaluation ? Le lien ne fonctionnera plus.')) api({ action: 'supprimer', jeton: j }).then(function () { onglets('liste'); }); };
     if ($('bIaLot')) $('bIaLot').onclick = function () { preparerLot(j, aPreparer(c)); };
     if ($('bIaStop')) $('bIaStop').onclick = function () { if (PREP) { PREP.arret = true; this.disabled = true; this.textContent = 'Arrêt après la partie en cours…'; } };
+    if ($('bPause')) $('bPause').onclick = function () { this.disabled = true; agirTemps(j, { pause: !e.pause }); };
+    if ($('bPlus')) $('bPlus').onclick = function () { this.disabled = true; agirTemps(j, { minutes: 5 }); };
+    Array.prototype.forEach.call($('vue').querySelectorAll('[data-plus]'), function (b) { b.onclick = function () { b.disabled = true; agirTemps(j, { cid: b.getAttribute('data-plus'), minutes: 5 }); }; });
+    Array.prototype.forEach.call($('vue').querySelectorAll('[data-pause]'), function (b) { b.onclick = function () { b.disabled = true; agirTemps(j, { cid: b.getAttribute('data-pause'), pause: b.getAttribute('data-v') === '1' }); }; });
+    if ($('bRel')) $('bRel').onclick = function () {
+      var b = this; if (!window.confirm('Créer une nouvelle interro sur la même leçon ? Vous recevrez un nouveau lien à envoyer.')) return;
+      b.disabled = true;
+      api({ action: 'interro_relancer', jeton: j }).then(function (x) { if (!x.ok) { b.disabled = false; return window.alert(msg(x)); } aPartager = { e: Object.assign({ lien: x.lien }, x.evaluation), forum: x.forum }; onglets('liste'); }).catch(function () { b.disabled = false; window.alert('Réseau indisponible. Regardez « Mes évaluations » avant de recommencer.'); });
+    };
     var cids = c.map(function (x) { return x.cid; });
-    Array.prototype.forEach.call($('vue').querySelectorAll('[data-cid]'), function (b) { b.onclick = function () { corriger(j, b.getAttribute('data-cid'), cids); }; });
+    Array.prototype.forEach.call($('vue').querySelectorAll('[data-cid]'), function (b) { b.onclick = function () { if (I) voirCopieInterro(j, b.getAttribute('data-cid')); else corriger(j, b.getAttribute('data-cid'), cids); }; });
     Array.prototype.forEach.call($('vue').querySelectorAll('[data-sup]'), function (b) {
       b.onclick = function () { if (window.confirm('Retirer cette copie ? Ses réponses et ses photos sont effacées ; l\'élève pourra recommencer sous son nom.')) api({ action: 'copie_supprimer', jeton: j, cid: b.getAttribute('data-sup') }).then(function (x) { if (!x.ok) window.alert(msg(x)); suiviRafraichir(j); }); };
     });
