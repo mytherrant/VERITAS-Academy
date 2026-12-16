@@ -83,7 +83,7 @@
 <script src="ressources.js?v=20261202pk2"></script>
 <script src="atelier.js?v=20261110a"></script>
 <script src="charge.js?v=641055d9"></script>
-<script src="commun.js?v=z20261214a"></script>
+<script src="commun.js?v=z20261216a"></script>
 <script src="jeu.js?v=20261215a"></script>
 <script src="labo.js?v=20261118ch"></script>
 <script src="planche3d.js?v=20261116e"></script>
@@ -296,7 +296,7 @@
     if(v!=="prof"){ basculer(v); return; }
     try{ if(sessionStorage.getItem("vrt_vue_prof")==="1"){ basculer("prof"); return; } }catch(e){}
     var t=jetonVue();
-    if(!t){ murVue("La vue Enseignant (ajouter une partie au manuel de votre classe, imprimer une partie, évaluer la leçon dans l'Atelier) est réservée aux formules enseignant : Prof 3 classes, 6 classes ou toutes classes."); return; }
+    if(!t){ murVue("La vue Enseignant (ajouter une partie au manuel de votre classe, imprimer une partie, évaluer la leçon dans l'Atelier) est réservée aux formules enseignant : Prof 1 matière, 2 matières ou toutes matières."); return; }
     b.disabled=true;
     droitsVue({action:"droits",id:"vue-prof",token:t}).then(function(j){
       b.disabled=false;
