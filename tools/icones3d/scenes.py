@@ -1013,6 +1013,34 @@ _compo('r-ballon', ballon, M_BALLON, sifflet, M_SIFFLET, (-0.25, 0.15, 0), 0.85,
 for code, nom in (('gb', 'r-anglais'), ('de', 'r-allemand'), ('es', 'r-espagnol'), ('it', 'r-italien'), ('cn', 'r-chinois'), ('sa', 'r-arabe')):
     fn, m = drapeau_hampe(code); SC[nom] = (fn, (0, 0.75, 7.0), 0.27); MATS[nom] = m
 
+# ───────── masques de théâtre (16/12/2026) : comédie en or, tragédie en bleu ─────────
+_MASQ = {1: ((-0.52, 0.26, 0.42), rot('z', 0.16) @ rot('y', 0.16)), 2: ((0.66, -0.20, -0.22), rot('z', -0.16) @ rot('y', -0.16))}
+def _masque_2d(x, y):                # visage : front large et plat, menton rond
+    l = 0.80 - 0.20 * np.clip(-y, 0, 1.2) ** 1.6
+    d = np.sqrt((x / l) ** 2 + (np.where(y > 0, y / 0.78, y / 1.05)) ** 2) - 1.0
+    return np.maximum(d * 0.62, y - 0.66)
+def _traits(x, y, joie):             # yeux et bouche
+    ax = np.abs(x); s = 1 if joie else -1
+    oeil = np.sqrt((ax - 0.33) ** 2 + (y - 0.20 + s * 0.06) ** 2) - 0.25          # croissant : disque…
+    oeil = np.maximum(oeil, -s * (y - 0.16) - 0.04)     # …coupé
+    if joie:
+        b = np.maximum(np.sqrt(x ** 2 + (y + 0.18) ** 2) - 0.46, y + 0.18)
+    else:
+        b = np.maximum(np.sqrt(x ** 2 + (y + 0.70) ** 2) - 0.42, -(y + 0.64))
+    return np.minimum(oeil, b)
+def masques(p):
+    out = []
+    for k, (t, R) in _MASQ.items():
+        q = tr(p, t, R); x, y = q[:, 0], q[:, 1]
+        z = q[:, 2] + 0.34 * (x ** 2 + 0.55 * y ** 2)                               # bombé
+        d2 = np.maximum(_masque_2d(x, y), -_traits(x, y, k == 1))
+        out.append((extrusion(np.stack([x, y, z], -1), d2, 0.09, 0.05) * 0.75, k))
+        fond = extrusion(np.stack([x, y, z + 0.10], -1), _masque_2d(x, y) + 0.06, 0.02, 0.01) * 0.75
+        out.append((fond, 3))
+    return union(*out)
+SC['r-masques'] = (masques, (0, 0.35, 7.0), 0.25)
+MATS['r-masques'] = {1: laque((1.0, 0.72, 0.12), 0.22), 2: laque((0.16, 0.38, 0.86), 0.22), 3: mat_((0.05, 0.08, 0.20), 0.5)}
+
 def produire(noms=None, dossier=SORTIE, apercu=None):
     from PIL import Image
     noms = noms or list(SC)

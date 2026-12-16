@@ -183,7 +183,7 @@
   };
   var P3D = { /* pictogrammes décoratifs (pic) → illustration ; les pictos d'action restent au trait */
     flamme: "r-flamme", cadeau: "r-cadeau", livre: "r-livres", plume: "r-stylo", cible: "r-cible", boussole: "r-boussole",
-    horloge: "r-horloge", manette: "r-manette", chrono: "r-sablier", fiole: "r-chimie", calcul: "r-calculatrice", aide: "r-question"
+    horloge: "r-horloge", manette: "r-manette", chrono: "r-sablier", fiole: "r-chimie", calcul: "r-calculatrice", aide: "r-question", masques: "r-masques"
   };
   /* 08/12/2026 — « alléger les icônes » (Jacques) : chaque illustration existe aussi
      en 64 px (/assets/3d/p/, ~2 Ko). Le navigateur choisit selon la taille AFFICHÉE
@@ -256,6 +256,10 @@
   function chiffreSerie(el) { var n = serie(); if (!el) return; el.hidden = n < 1; el.innerHTML = pic("flamme", 18) + n + ' jour' + (n > 1 ? 's' : '') + '<span class="vsr"> de suite</span>'; el.title = n + " jour" + (n > 1 ? "s" : "") + " d'apprentissage de suite"; }
 
   /* scènes vivantes liées : explicites, sinon par classe + matière */
+  /* 16/12/2026 — une carte de scène porte l'icône de SA matière (« tle-allemand-… » →
+     l'allemand) ; .no3d : varier3d.js ne la remplace pas par un objet sans rapport. */
+  function matiereScene(s) { var t = String(s).replace(/^(3e|1re|tle)-/, ""); return MATIERES.filter(function (m) { return (m.scenes || []).some(function (p) { return t === p || t.indexOf(p + "-") === 0; }); })[0] || null; }
+  function icoScene(s) { var m = matiereScene(s); return '<span class="pl no3d">' + (m && M3D[m.ico] ? img3d(M3D[m.ico], 46) : pic("masques", 46)) + '</span>'; }
   function scenesPour(L) {
     if (L.scenes && L.scenes.length) return L.scenes;
     var m = PAR_ID[L.m], pre = CLASSE_SCENE[L.c];
@@ -867,6 +871,6 @@
   })();
 
   W.VRT.app = { cfg: CFG, FORMULES: FORMULES, HUMAIN: HUMAIN, WA: WA_VERITAS, cahierDefaut: cahierDefaut, replier: replier, titreL: titreL, si: si, net: net, ton: ton, GROUPES: GROUPES, chargerCatalogue: chargerCatalogue, FAMILLES: FAMILLES, famDe: famDe, resLecon: resLecon, resDeMatiere: resDeMatiere, resClasse: resClasse, gratuitDabord: gratuitDabord, selectionGratuite: selectionGratuite, leconsDeRes: leconsDeRes, carteRes: carteRes, pastilles: pastilles, MATIERES: MATIERES, PAR_ID: PAR_ID, CLASSES: CLASSES, lire: lire, ecrire: ecrire, noterJour: noterJour, serie: serie,
-    marquerLu: marquerLu, noterQuiz: noterQuiz, teinter: teinter, ico: ico, en3d: en3d, img3d: img3d, icoM: icoM, pic: pic, etoiles: etoiles, esc: esc, slug: slug, rail: rail, chiffreSerie: chiffreSerie, scenesPour: scenesPour, jour: jour,
+    marquerLu: marquerLu, noterQuiz: noterQuiz, teinter: teinter, ico: ico, en3d: en3d, img3d: img3d, icoM: icoM, pic: pic, etoiles: etoiles, esc: esc, slug: slug, rail: rail, chiffreSerie: chiffreSerie, scenesPour: scenesPour, matiereScene: matiereScene, icoScene: icoScene, jour: jour,
     exporterImage: exporterImage, offre: offre, cahierPour: cahierPour, melanger: melanger, boutonsImage: boutonsImage, filigraneCanvas: filigraneCanvas };
 })(window);

@@ -48,7 +48,7 @@
 @media (max-width:560px){.mur-vue{padding:16px 14px 14px 48px}.mur-vue::before{left:14px;top:16px;width:22px;height:22px}}
 .atelier-prof a{flex:none;padding:8px 14px;border-radius:10px;background:#FFC93C;color:#001136;font-weight:600;font-size:13.5px;text-decoration:none}
 </style>
-<link rel="stylesheet" href="relief3d.css?v=s20261216a">
+<link rel="stylesheet" href="relief3d.css?v=s20261216b">
 </head>
 <body class="eleve">
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -83,7 +83,7 @@
 <script src="ressources.js?v=20261202pk2"></script>
 <script src="atelier.js?v=20261110a"></script>
 <script src="charge.js?v=1fb6b181"></script>
-<script src="commun.js?v=z20261216a"></script>
+<script src="commun.js?v=z20261216b"></script>
 <script src="jeu.js?v=20261215a"></script>
 <script src="labo.js?v=20261118ch"></script>
 <script src="planche3d.js?v=20261116e"></script>
@@ -143,8 +143,8 @@
       (p.labo?'<div class="anim"><div class="anim-t"><span class="anim-p" aria-hidden="true">'+A.pic("lecture",14)+'</span>Activité d\'apprentissage : à toi de manipuler</div><div class="anim-c" data-labo="'+k+'"></div></div>':'')+(p.anim?'<div class="anim"><div class="anim-t"><span class="anim-p" aria-hidden="true">'+A.pic("lecture",14)+'</span>'+esc(p.animT||"À toi de manipuler")+'</div><div class="anim-c" data-anim="'+k+'"></div></div>':'')+
       (p.retenir?'<p class="retenir">'+p.retenir+'</p>':'')+'</div>';
   }).join("");
-  var scenesHtml=sc.map(function(s){return '<a class="scene" href="/scenes/'+s+'.html"><span class="pl">'+A.pic("masques",30)+'</span><span><small>Scène vivante</small><strong>'+esc(nomScene(s))+'</strong></span><span class="jouer">'+A.pic("lecture",30)+'</span></a>'}).join("");
-  var resL=A.resLecon(L.c,L.m,L.n), plus=resL.length?'<section class="res-fam res-lecon"><h2>'+A.pic("fleche",20)+'Pour aller plus loin</h2><div class="res-g">'+resL.map(A.carteRes).join("")+'</div></section>':'';
+  var scenesHtml=sc.map(function(s){return '<a class="scene" href="/scenes/'+s+'.html"><span class="pl no3d">'+A.pic("masques",46)+'</span><span><small>Scène vivante</small><strong>'+esc(nomScene(s))+'</strong></span><span class="jouer">'+A.pic("lecture",30)+'</span></a>'}).join("");
+  var resL=A.resLecon(L.c,L.m,L.n), plus=resL.length?'<section class="res-fam res-lecon"><h2>'+A.img3d("r-boussole",46)+'Pour aller plus loin</h2><div class="res-g">'+resL.map(A.carteRes).join("")+'</div></section>':'';
   var appel=L.examen?'<a class="appel" href="'+esc(L.examen.href)+'">'+A.ico("p-parent",40)+'<div><strong>'+esc(L.examen.t)+'</strong><span>'+esc(L.examen.d||"Des sujets réels, corrigés pas à pas.")+'</span></div><span class="chev" aria-hidden="true">›</span></a>':'';
   var nav='<nav class="suite" aria-label="Leçons voisines">'+(prec?'<a class="su-prec" href="lecon.html?id='+prec+'"><span class="su-fl" aria-hidden="true">‹</span><span><small>Leçon précédente</small>'+esc(VRT_LECONS[prec].titre)+'</span></a>':'<span></span>')+(suiv?'<a class="su-suiv" href="lecon.html?id='+suiv+'"><span><small>Leçon suivante</small>'+esc(VRT_LECONS[suiv].titre)+'</span><span class="su-fl" aria-hidden="true">›</span></a>':'<a class="su-suiv" href="matiere.html?c='+encodeURIComponent(L.c)+'&m='+L.m+'"><span><small>Tout le programme</small>'+esc(M.nom)+' · '+esc(L.c)+'</span><span class="su-fl" aria-hidden="true">›</span></a>')+'</nav>';
 
