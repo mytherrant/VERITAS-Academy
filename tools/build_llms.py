@@ -72,7 +72,9 @@ SECTIONS = [
     ('apprendre/sitemap-apprendre.xml#programme', 'Apprendre : le programme de chaque classe et matière', 120),
     ('scenes/sitemap-scenes.xml', 'Scènes vivantes (simulations animées, gratuites)', 120),
     ('outils/sitemap-outils.xml', 'Outils gratuits', 40),
+    ('livrets/sitemap-livrets.xml#manuels', 'Livrets numériques par matière (cours, exercices, épreuves, corrigés)', 40),
     ('livrets/sitemap-livrets.xml', 'Cahiers en ligne', 15),
+    ('corriges/sitemap-corriges.xml#manuels', 'Corrigés gratuits des livrets numériques', 40),
     ('corriges/sitemap-corriges.xml', 'Corrigés', 15),
 ]
 
@@ -117,6 +119,11 @@ def urls(sitemap):
     # propre rubrique au lieu de noyer les services.
     sitemap, _, filtre = sitemap.partition('#')
     tout = _urls(sitemap)
+    # Livrets numériques par matière (17/12/2026) : leur rubrique à eux, sinon
+    # le plafond de 15 cahiers les laissait tous dehors.
+    if sitemap.startswith(('livrets/', 'corriges/')):
+        motif = '/livrets/livret-' if sitemap.startswith('livrets/') else '/corriges/manuels/'
+        return [u for u in tout if (motif in u) == (filtre == 'manuels')]
     if filtre:
         return [u for u in tout if '/%s/' % filtre in u]
     if sitemap.startswith('decouvrir/'):

@@ -140,6 +140,7 @@ def main():
             nav = "".join('<a href="%s"%s>%s</a>' % (g, ' aria-current="page"' if g == f else "", H.escape(m)) for _, g, m in noms)
             t = "%s — %s : corrigés | VÉRITAS" % (nom, titre)
             d = "Corrigés gratuits : %s. %s, %s, programme MINESEC. Les énoncés sont dans le livret." % (nom, titre, CLASSE[niv])
+            t, d = (x.replace("SVTEEHB", "SVT (SVTEEHB)") for x in (t, d))
             page = bc.head(t, d, url + f, 3, bc.jsonld_page(t, d, url + f, CLASSE[niv], [
                 ("Accueil", bc.SITE), ("Corrigés", bc.SITE + "/corriges/"), (titre, url), (nom, url + f)]))
             page = page.replace("</head>", '<link rel="stylesheet" href="/livrets/manuel.css?v=%s">\n<style>#ph-page.cm-corr h2{flex-direction:row!important;justify-content:flex-start!important;align-items:baseline!important;text-align:left!important}.cm-corr h2 .n{margin-right:.5em}'
@@ -157,6 +158,7 @@ def main():
             tout.append((url + f, "0.7"))
         t = "Corrigés : %s | VÉRITAS" % titre
         d = "Tous les corrigés du livret « %s », gratuits et sans compte. %s, programme MINESEC du Cameroun." % (titre, CLASSE[niv])
+        t, d = (x.replace("SVTEEHB", "SVT (SVTEEHB)") for x in (t, d))
         page = bc.head(t, d, url, 3, bc.jsonld_page(t, d, url, CLASSE[niv], [
             ("Accueil", bc.SITE), ("Corrigés", bc.SITE + "/corriges/"), (titre, url)]))
         page += ('<header class="top"><div class="wrap"><span class="badge">Corrigés · %s</span><h1>%s</h1>'

@@ -293,8 +293,10 @@ def page(slug: str, o: dict) -> str:
     philo = slug.startswith("philo-")
     manuel = slug.startswith("livret-")
     if manuel:
-        titre_seo = f"{sans_accents_titre(titre)} — en ligne"
-        desc = (f"{sans_accents_titre(titre)} : cours illustrés, exercices, épreuves, "
+        # On cherche « SVT », pas le sigle officiel : les deux figurent.
+        nom_seo = sans_accents_titre(titre).replace("SVTEEHB", "SVT (SVTEEHB)")
+        titre_seo = f"{nom_seo} — en ligne"
+        desc = (f"{nom_seo} : cours illustrés, exercices, épreuves, "
                 f"annales officielles et corrigés. Deux leçons offertes. "
                 f"{prix_lisible} FCFA l'année.")
     elif philo:
