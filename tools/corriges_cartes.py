@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cartes épurées des pages de corrigés (17/12/2026) : le titre en grand sur une teinte douce.
+"""Cartes épurées des pages de corrigés (17/12/2026) : le titre en grand, sans fond, dans une couleur douce.
 
     python tools/corriges_cartes.py
 
@@ -12,16 +12,16 @@ import re
 from pathlib import Path
 
 R = Path(__file__).resolve().parent.parent / "corriges"
-TEINTES = ["#F2F6FD", "#F0F8F6", "#FCF7EC", "#F6F3FB", "#FCF3F5", "#F0F7FA"]
+TEINTES = ["#1E499B", "#0E6B64", "#85590F", "#5B4796", "#973F60", "#1F6584"]  # texte, contraste > 4,5 sur blanc
 STYLE = ("<!--ct--><style>.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:18px 0 30px}"
-         "a.ct{display:flex;flex-direction:column;min-height:124px;padding:22px 24px;border-radius:16px;"
-         "box-sizing:border-box;text-decoration:none!important;color:#001136;background:#F2F6FD;transition:filter .18s}"
-         "a.ct:hover{filter:brightness(.965)}a.ct:focus-visible{outline:3px solid #1E499B;outline-offset:2px}"
+         "a.ct{display:flex;flex-direction:column;padding:20px 22px;border:1px solid #E3E8F1;border-radius:14px;"
+         "box-sizing:border-box;text-decoration:none!important;background:none;transition:border-color .18s}"
+         "a.ct:hover{border-color:#8FA6D0}a.ct:focus-visible{outline:3px solid #1E499B;outline-offset:2px}"
          "a.ct small{font-size:15px;font-weight:500;color:#535D6E;margin-bottom:5px}"
-         "a.ct h3{margin:0!important;font-size:22px!important;line-height:1.28!important;font-weight:700;color:#001136!important;text-align:left!important}"
+         "a.ct h3{margin:0!important;font-size:22px!important;line-height:1.28!important;font-weight:700;color:#1E499B!important;text-align:left!important}"
          "a.ct p{margin:7px 0 0!important;font-size:15px;line-height:1.45;color:#40495A}"
-         + "".join(".cg a.ct:nth-child(6n+%d){background:%s}" % (k + 1, t) for k, t in enumerate(TEINTES))
-         + "@media(max-width:600px){.cg{grid-template-columns:1fr;gap:12px}a.ct{min-height:96px;padding:18px 20px}a.ct h3{font-size:20px!important}}"
+         + "".join(".cg a.ct:nth-child(6n+%d) h3{color:%s!important}" % (k + 1, t) for k, t in enumerate(TEINTES))
+         + "@media(max-width:600px){.cg{grid-template-columns:1fr;gap:12px}a.ct{padding:16px 18px}a.ct h3{font-size:20px!important}}"
          "</style><!--/ct-->")
 CARTE = re.compile(r'<div class="card"><h3>(?P<t>.*?)</h3>(?:\s*<p class="note">(?P<n>.*?)</p>)?\s*<a class="dl" href="(?P<h>[^"]+)">.*?</a>\s*</div>', re.S)
 
