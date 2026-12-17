@@ -167,6 +167,37 @@
     return '';
   }
 
+  /* CORRIGÉS (17/12/2026) : « les icônes n'ont aucun rapport avec la matière ». Un chapitre,
+     une séquence ou un module porte son NUMÉRO ; les autres cartes d'un livret numérique
+     (épreuves blanches, annales…) portent l'image de LEUR matière, jamais une image tirée
+     au hasard (.no3d : varier3d.js n'y touche pas). */
+  var MATIERES = { maths: 'maths', chimie: 'chimie', physique: 'physique', pct: 'physique', svt: 'svt',
+    francais: 'francais', anglais: 'anglais', espagnol: 'espagnol', hgecm: 'histoire' };
+  function medaillonCorriges(libelle) {
+    if (!/^\/corriges\//.test(location.pathname)) return null;
+    var n = libelle.match(/^(?:chapitre|s[ée]quence|module)s?\s+(\d+)(?:\s+à\s+(\d+))?/i), m = null;
+    var d = location.pathname.match(/^\/corriges\/manuels\/([a-z]+)-/);
+    if (!n && !d) return null;
+    m = document.createElement('span');
+    m.setAttribute('aria-hidden', 'true');
+    if (n) {
+      m.className = 'ico no3d vm-num';
+      m.textContent = n[1] + (n[2] ? '–' + n[2] : '');
+      m.style.cssText = 'white-space:nowrap;color:#1E499B;font-weight:700!important;font-size:' + (n[2] ? 18 : 24) + 'px!important';
+      return m;
+    }
+    var f = MATIERES[d[1]];
+    if (!f) return null;
+    if (f === 'histoire') f = /g[ée]ographie/i.test(libelle) ? 'globe' : /ecm|citoyen/i.test(libelle) ? 'ecm' : 'parchemin';
+    m.className = 'no3d vm-mat';
+    m.style.cssText = 'width:64px;height:64px;display:block;margin:0 0 10px';
+    var im = document.createElement('img');
+    im.src = '/assets/3d/r-' + f + '.webp'; im.alt = ''; im.width = 64; im.height = 64;
+    im.style.cssText = 'width:64px;height:64px;object-fit:contain;display:block';
+    m.appendChild(im);
+    return m;
+  }
+
   function poser() {
     var cartes = document.querySelectorAll('.card, .tile');
     /* Deux temps. D'abord on décide de chaque carte ; ensuite on pose, dans
@@ -184,6 +215,9 @@
       if (!t) continue;
       var libelle = (t.textContent || '').trim();
       if (!libelle) continue;
+      if (c.querySelector('.vm-mat,.vm-num')) continue;
+      var propre = medaillonCorriges(libelle);
+      if (propre) { c.insertBefore(propre, t); continue; }
       plan.push({ c: c, t: t, nom: nomPour(libelle) || nomParAdresse(c) });
     }
 

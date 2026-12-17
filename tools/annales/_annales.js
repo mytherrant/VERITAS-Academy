@@ -254,7 +254,7 @@
      servis par api/apprendre.php sous le même verrou que la suite, et lus dans le
      lecteur du site (onglets, pages, zoom, téléchargement). Tant qu'un PDF n'est pas
      déposé sur le serveur, on retombe sur l'impression de la page. ── */
-  var LECTEUR = "/assets/lecteur-pdf.js?v=z20261217";   // changer v= à chaque modification du lecteur
+  var LECTEUR = "/assets/lecteur-pdf.js?v=zoom2";   // changer v= à chaque modification du lecteur
   function pdfServeur(nature) {
     var a = achatLu(), corps = a ? { action: "achat", id: ID, ref: a.ref, cle: a.cle, pdf: nature } : { id: ID, token: jeton(), pdf: nature };
     return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(corps) })

@@ -94,6 +94,23 @@ def equilibre(h, ou):
         raise SystemExit("%s : %+d <div> non refermé(s)" % (ou, d))
 
 
+def themes_de(nom, plan):
+    """Ce que couvre « Chapitre 3 », « Séquence 2 », « Module 1 » : les titres du plan du livret."""
+    m = re.match(r"(Chapitre|Séquence|Module) (\d+)$", nom)
+    if not m:
+        return ""
+    genre, n = m.groups()
+    L = []
+    for s in plan["sections"]:
+        if s.get("kind") != "chap" or est_corrige(s):
+            continue
+        dans = (s.get("genre"), s.get("num")) == (genre, n) or (genre == "Séquence" and re.match(r"Séquence %s\b" % n, s.get("sous") or ""))
+        t = re.sub(r"^Séquence \d+ · (?:Leçon \d+ : )?", "", s["titre"]).strip()
+        if dans and not re.match(r"Épreuves|Leçons? \d", t) and t not in L:
+            L.append(t)
+    return " · ".join(L)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", required=True)
@@ -127,7 +144,7 @@ def main():
         noms = [(s, "%s.html" % s["id"], re.sub(r"^Corrigés\s*(?:·|des|de)?\s*", "", s["titre"]).strip() or s["titre"]) for s in secs]
         noms = [(s, f, re.sub(r"^\((.*)\)$", r"\1", n)) for s, f, n in noms]  # « (séquences 1 à 3) »
         noms = [(s, f, n[0].upper() + n[1:]) for s, f, n in noms]
-        liens = []
+        liens, themes = [], {}
         for s, f, nom in noms:
             h = (dos / "sections" / s["f"]).read_text(encoding="utf-8")
             h = sans_texte_orthographe(h)
@@ -137,6 +154,7 @@ def main():
             equilibre(h, "%s/%s" % (pid, s["f"]))
             n = len(re.findall(r'\bid="corr-', h))
             liens.append((f, nom, n))
+            themes[f] = themes_de(nom, plan)
             nav = "".join('<a href="%s"%s>%s</a>' % (g, ' aria-current="page"' if g == f else "", H.escape(m)) for _, g, m in noms)
             t = "%s — %s : corrigés | VÉRITAS" % (nom, titre)
             d = "Corrigés gratuits : %s. %s, %s, programme MINESEC. Les énoncés sont dans le livret." % (nom, titre, CLASSE[niv])
@@ -166,7 +184,8 @@ def main():
                  '<div class="wrap">\n<p class="crumb"><a href="%s/">Accueil</a> › <a href="/corriges/">Corrigés</a> › %s</p>\n'
                  '<div class="grid">%s</div>\n<p><a class="dl" href="%s"><span>Voir le livret</span></a></p>\n</div>\n'
                  % (CLASSE[niv], H.escape(titre), bc.SITE, H.escape(titre),
-                    "".join('<div class="card"><h3>%s</h3><a class="dl" href="%s"><span>Voir les corrigés</span></a></div>' % (H.escape(m), f)
+                    "".join('<div class="card"><h3>%s</h3>%s<a class="dl" href="%s"><span>Voir les corrigés</span></a></div>'
+                            % (H.escape(m), '<p class="note">%s</p>' % H.escape(themes[f]) if themes[f] else "", f)
                             for f, m, _ in liens), achat))
         (out / "index.html").write_text(page + bc.foot(), encoding="utf-8", newline="\n")
         tout.append((url, "0.8"))
