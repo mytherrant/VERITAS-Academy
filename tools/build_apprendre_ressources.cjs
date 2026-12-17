@@ -8,7 +8,7 @@ const R = path.join(__dirname, ".."), lire = f => fs.readFileSync(path.join(R, f
 const CARTE = require("./apprendre_carte.cjs");
 let erreurs = 0; const err = m => { erreurs++; console.error("ERREUR : " + m); };
 
-function charger(f, init) { const w = Object.assign({}, init); const ctx = { window: w, document: { getElementById: () => true, addEventListener() {} }, console, location: { search: "" } }; vm.createContext(ctx); vm.runInContext(lire(f), ctx); return w; }
+function charger(f, init) { const w = Object.assign({}, init); const ctx = { window: w, document: { getElementById: () => true, addEventListener() {}, querySelector: () => null, createElement: () => ({}), documentElement: { appendChild() {} } }, console, location: { search: "" } }; vm.createContext(ctx); vm.runInContext(lire(f), ctx); return w; }
 const PROG = charger("apprendre/progressions.js").VRT_PROG;
 const VRT = charger("apprendre/commun.js", { localStorage: null }).VRT.app;
 const LABOS = charger("chunks/labo.js").LABO_DB;
