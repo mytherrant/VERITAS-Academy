@@ -137,6 +137,7 @@ def main():
             n = len(re.findall(r'\bid="corr-', h))
             liens.append((f, nom, n))
             nav = "".join('<a href="%s"%s>%s</a>' % (g, ' aria-current="page"' if g == f else "", H.escape(m)) for _, g, m in noms)
+            nom = re.sub(r"^\((.)(.*)\)$", lambda x: x[1].upper() + x[2], nom)  # « (séquences 1 à 3) »
             t = "%s — %s : corrigés | VÉRITAS" % (nom, titre)
             d = "Corrigés gratuits : %s. %s, %s, programme MINESEC. Les énoncés sont dans le livret." % (nom, titre, CLASSE[niv])
             page = bc.head(t, d, url + f, 3, bc.jsonld_page(t, d, url + f, CLASSE[niv], [

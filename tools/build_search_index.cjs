@@ -107,6 +107,15 @@ if (fs.existsSync(dossierCorriges)) {
       continue;
     }
     for (const f of fs.readdirSync(sousDossier)) {
+      // Un cran plus bas : corriges/manuels/<livret>/*.html (17/12/2026).
+      const bas = path.join(sousDossier, f);
+      if (fs.statSync(bas).isDirectory()) {
+        for (const g of fs.readdirSync(bas)) {
+          if (g.endsWith('.html')) ajouter('corrige', 'corriges/' + niveau + '/' + f + '/' + g,
+            titreDe(path.join(bas, g), f + ' — ' + g), 'Corrigés');
+        }
+        continue;
+      }
       if (!f.endsWith('.html')) continue;
       ajouter('corrige', 'corriges/' + niveau + '/' + f,
         titreDe(path.join(sousDossier, f), niveau + ' — ' + f), 'Corrigés');
