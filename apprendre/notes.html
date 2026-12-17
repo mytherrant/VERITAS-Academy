@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/assets/panneaux-abo.css?v=20261208i">
 <link rel="stylesheet" href="jeu.css?v=20261112v">
 <link rel="stylesheet" href="modele.css?v=20261120a">
-<link rel="stylesheet" href="relief3d.css?v=s20261215k">
+<link rel="stylesheet" href="relief3d.css?v=s20261216b">
 </head>
 <body class="eleve">
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -25,9 +25,9 @@
 
 <script src="/api/apprendre_config.php"></script>
 <script src="progressions.js?v=20261110g"></script>
-<script src="lecons.js?v=20261209a"></script>
+<script src="lecons.js?v=20261216a"></script>
 <script src="ressources.js?v=20261202pk2"></script>
-<script src="commun.js?v=z20261216a"></script>
+<script src="commun.js?v=z20261217a"></script>
 <script src="jeu.js?v=20261215a"></script>
 <script src="tuteur.js?v=s20261208pm"></script>
 <script>
@@ -63,8 +63,8 @@
     '<div class="nt-grille"><div class="nt-table" role="table" aria-label="Notes par matière"><div class="nt-l nt-e" role="row"><span>Matière</span><span id="s1">Séq. 1</span><span id="s2">Séq. 2</span><span>Coef.</span><span>Moy.</span></div><div id="lignes"></div></div>'+
     '<aside class="nt-bilan"><p class="nt-k">Moyenne du trimestre</p><p class="nt-g" id="mg">—</p><p class="nt-k">Moyenne annuelle</p><p class="nt-g2" id="ma">—</p><p class="nt-k">Total des coefficients : <b id="tc"></b></p></aside></div>'+
     '<section class="res-fam"><h2>'+A.pic("cible",22)+'Ce qui pèse le plus sur ta moyenne</h2><p class="res-int">Écart à 10, multiplié par le coefficient : ce qu\'une matière ajoute ou retire à ton total.</p><div id="poids"></div></section>'+
-    '<section class="res-fam" id="series"><h2>'+A.pic("boussole",22)+'Et selon la série ?</h2><div id="cmp"></div></section>'+
-    '<section class="res-fam"><h2>'+A.pic("fleche",22)+'Pour aller plus loin</h2><div class="res-g">'+["o_cible","o_planning","o_parcours","o_orient"].map(A.carteRes).join("")+'</div></section>';
+    '<section class="res-fam" id="series"><h2>'+A.img3d("r-diplome",46)+'Et selon la série ?</h2><div id="cmp"></div></section>'+
+    '<section class="res-fam"><h2>'+A.img3d("r-boussole",46)+'Pour aller plus loin</h2><div class="res-g">'+["o_cible","o_planning","o_parcours","o_orient"].map(A.carteRes).join("")+'</div></section>';
 
   var sel=document.getElementById("choixCl"); if(sel) sel.onchange=function(){location.search="?c="+encodeURIComponent(sel.value)};
   function ligne(m){var d=D[m[0]],s=d.s;return '<div class="nt-l" role="row" data-m="'+esc(m[0])+'"><span class="nt-m">'+esc(m[0])+'</span><input inputmode="decimal" data-i="'+(tri*2)+'" value="'+esc(s[tri*2])+'" aria-label="'+esc(m[0])+', séquence '+(tri*2+1)+'"><input inputmode="decimal" data-i="'+(tri*2+1)+'" value="'+esc(s[tri*2+1])+'" aria-label="'+esc(m[0])+', séquence '+(tri*2+2)+'"><input class="nt-c" inputmode="numeric" data-c="1" value="'+esc(d.c)+'" aria-label="Coefficient de '+esc(m[0])+'"><b class="nt-mo">—</b></div>'}

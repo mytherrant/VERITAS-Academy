@@ -37,8 +37,9 @@ $date = function (int $t) use ($jours, $mois): string {
 $duree = function (int $min): string { return $min >= 60 ? intdiv($min, 60) . ' h' . ($min % 60 ? ' ' . sprintf('%02d', $min % 60) : '') : $min . ' min'; };
 
 if ($ev !== null) {
-    $titreOg = 'Évaluation de ' . mb_strtolower((string) $ev['matiere'], 'UTF-8') . ' · ' . $ev['classe'];
-    $descOg = 'Durée ' . $duree((int) $ev['duree']) . ' dès que tu cliques sur Commencer'
+    $interro = (string) ($ev['type'] ?? '') === 'interro';
+    $titreOg = ($interro ? 'Interro express de ' : 'Évaluation de ') . mb_strtolower((string) $ev['matiere'], 'UTF-8') . ' · ' . $ev['classe'];
+    $descOg = ($interro ? (int) ($ev['nbQuestions'] ?? 0) . ' questions, note immédiate · ' : '') . 'Durée ' . $duree((int) $ev['duree']) . ' dès que tu cliques sur Commencer'
         . ((int) $ev['ouverture'] > time() + 60 ? ' · ouverte le ' . $date((int) $ev['ouverture']) : '')
         . ' · à rendre avant le ' . $date((int) $ev['echeance']) . ' · proposée par ' . $ev['proprioNom'] . '. Sans compte : ton nom suffit.';
     $titrePage = $ev['titre'] . ' — VÉRITAS';
@@ -73,7 +74,7 @@ $conf = ['jeton' => $ev !== null ? $jeton : '', 'classe' => $codeClasse, 'api' =
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/assets/evaluer-sujet.css?v=2">
-<link rel="stylesheet" href="/assets/evaluer.css?v=4">
+<link rel="stylesheet" href="/assets/evaluer.css?v=m20261216b">
 </head>
 <body class="ev-eleve">
 <header class="ev-barre"><a class="ev-marque" href="/" aria-label="VÉRITAS, accueil"><img src="/assets/veritas-logo-96.webp" alt="" width="28" height="28"><span>VÉRITAS</span></a><span class="ev-barre-titre" id="evBarreTitre">Évaluation</span><span class="ev-chrono" id="evChrono" hidden></span></header>
@@ -82,6 +83,6 @@ $conf = ['jeton' => $ev !== null ? $jeton : '', 'classe' => $codeClasse, 'api' =
 <p class="ev-chargement">Chargement de l'évaluation…</p>
 </main>
 <script>window.VRT_EVAL = <?= json_encode($conf, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
-<script src="/assets/evaluer-eleve.js?v=4" defer></script>
+<script src="/assets/evaluer-eleve.js?v=m20261216b" defer></script>
 </body>
 </html>

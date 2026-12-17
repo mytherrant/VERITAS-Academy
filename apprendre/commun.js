@@ -183,7 +183,7 @@
   };
   var P3D = { /* pictogrammes décoratifs (pic) → illustration ; les pictos d'action restent au trait */
     flamme: "r-flamme", cadeau: "r-cadeau", livre: "r-livres", plume: "r-stylo", cible: "r-cible", boussole: "r-boussole",
-    horloge: "r-horloge", manette: "r-manette", chrono: "r-sablier", fiole: "r-chimie", calcul: "r-calculatrice", aide: "r-question"
+    horloge: "r-horloge", manette: "r-manette", chrono: "r-sablier", fiole: "r-chimie", calcul: "r-calculatrice", aide: "r-question", masques: "r-masques"
   };
   /* 08/12/2026 — « alléger les icônes » (Jacques) : chaque illustration existe aussi
      en 64 px (/assets/3d/p/, ~2 Ko). Le navigateur choisit selon la taille AFFICHÉE
@@ -256,6 +256,10 @@
   function chiffreSerie(el) { var n = serie(); if (!el) return; el.hidden = n < 1; el.innerHTML = pic("flamme", 18) + n + ' jour' + (n > 1 ? 's' : '') + '<span class="vsr"> de suite</span>'; el.title = n + " jour" + (n > 1 ? "s" : "") + " d'apprentissage de suite"; }
 
   /* scènes vivantes liées : explicites, sinon par classe + matière */
+  /* 16/12/2026 — une carte de scène porte l'icône de SA matière (« tle-allemand-… » →
+     l'allemand) ; .no3d : varier3d.js ne la remplace pas par un objet sans rapport. */
+  function matiereScene(s) { var t = String(s).replace(/^(3e|1re|tle)-/, ""); return MATIERES.filter(function (m) { return (m.scenes || []).some(function (p) { return t === p || t.indexOf(p + "-") === 0; }); })[0] || null; }
+  function icoScene(s) { var m = matiereScene(s); return '<span class="pl no3d">' + (m && M3D[m.ico] ? img3d(M3D[m.ico], 46) : pic("masques", 46)) + '</span>'; }
   function scenesPour(L) {
     if (L.scenes && L.scenes.length) return L.scenes;
     var m = PAR_ID[L.m], pre = CLASSE_SCENE[L.c];
@@ -368,7 +372,7 @@
   /* Livrets numériques 3e, 1re, Tle (16/12/2026) : slug de vente, séries couvertes, nom. */
   var LIVRETS_NUM = [
     ["3e", "maths", "maths-3e", "mathématiques"], ["3e", "pct", "pct-3e", "PCT"], ["3e", "svt", "svt-3e", "SVT"], ["3e", "hg", "hgecm-3e", "histoire-géographie et ECM"],
-    ["1re [CD]", "maths", "maths-1cd", "mathématiques"], ["1re [CD]", "physique", "physique-1cd", "physique"], ["1re [CD]", "chimie", "chimie-1cd", "chimie"], ["1re D", "svt", "svt-1d", "SVT"], ["1re", "hg", "hgecm-1", "histoire-géographie et ECM"],
+    /* 1re : lot 2 */
     ["Tle [CD]", "maths", "maths-tlecd", "mathématiques"], ["Tle [CD]", "physique", "physique-tlecd", "physique"], ["Tle [CD]", "chimie", "chimie-tlecd", "chimie"], ["Tle D", "svt", "svt-tled", "SVT"], ["Tle", "hg", "hgecm-tle", "histoire-géographie et ECM"]
   ];
   function livretNum(c, m) {
@@ -616,7 +620,7 @@
       grille("vpa-g3", PRINC.map(function (f) { return carteFormule(f, f.g === conseil, c); }).join("")) + seqs +
       (txt(oc.note) ? '<p class="offre-n">' + gras(txt(oc.note)) + '</p>' : '<p class="offre-n">On paie la période qu\'on étudie : une séquence, un trimestre (deux séquences) ou le pack spécial examen pour réviser toute l\'année. Paiement Orange Money ou MTN MoMo.</p>') +
       '<div class="offre-infos offre-livrets">' + prof + (oc.cahiers === false ? "" : blocLivrets(c, cah)) + '</div>' +
-      (ens.actif === false ? "" : lienOffre(txt(ens.h) || "/app.html#tarifs", txt(ens.t) || "Enseignant ? Les formules multi-classes", txt(ens.d) || "3 classes, 6 classes ou toutes, dès 2 500 F par mois : leçons à projeter, fiches à distribuer, épreuves corrigées.", PICTO_CLE, "ol-ens")) +
+      (ens.actif === false ? "" : lienOffre(txt(ens.h) || "/app.html#tarifs", txt(ens.t) || "Enseignant ? Les formules par matière", txt(ens.d) || "1 matière, 2 matières ou toutes, dès 2 000 F par mois ou 15 000 F par an : leçons à projeter, fiches à distribuer, épreuves corrigées.", PICTO_CLE, "ol-ens")) +
       '</aside>';
   }
   /* Les bonnes réponses étaient rangées en 1ʳᵉ ou 2ᵉ position (3ᵉ : 5 fois sur 177) :
@@ -879,6 +883,6 @@
   })();
 
   W.VRT.app = { cfg: CFG, FORMULES: FORMULES, HUMAIN: HUMAIN, WA: WA_VERITAS, cahierDefaut: cahierDefaut, replier: replier, titreL: titreL, si: si, net: net, ton: ton, GROUPES: GROUPES, chargerCatalogue: chargerCatalogue, FAMILLES: FAMILLES, famDe: famDe, resLecon: resLecon, resDeMatiere: resDeMatiere, resClasse: resClasse, gratuitDabord: gratuitDabord, selectionGratuite: selectionGratuite, leconsDeRes: leconsDeRes, carteRes: carteRes, pastilles: pastilles, MATIERES: MATIERES, PAR_ID: PAR_ID, CLASSES: CLASSES, lire: lire, ecrire: ecrire, noterJour: noterJour, serie: serie,
-    marquerLu: marquerLu, noterQuiz: noterQuiz, teinter: teinter, ico: ico, en3d: en3d, img3d: img3d, icoM: icoM, pic: pic, etoiles: etoiles, esc: esc, slug: slug, rail: rail, chiffreSerie: chiffreSerie, scenesPour: scenesPour, jour: jour,
+    marquerLu: marquerLu, noterQuiz: noterQuiz, teinter: teinter, ico: ico, en3d: en3d, img3d: img3d, icoM: icoM, pic: pic, etoiles: etoiles, esc: esc, slug: slug, rail: rail, chiffreSerie: chiffreSerie, scenesPour: scenesPour, matiereScene: matiereScene, icoScene: icoScene, jour: jour,
     exporterImage: exporterImage, offre: offre, cahierPour: cahierPour, melanger: melanger, boutonsImage: boutonsImage, filigraneCanvas: filigraneCanvas };
 })(window);

@@ -457,3 +457,28 @@ html:root body .cal-chiffres .cal-u-j small{color:rgba(20,37,84,.8)!important}
 html:root body .cal-trajet-b{background:rgba(0,16,70,.35)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
 html:root body .cal-trajet-b i{background:linear-gradient(90deg,#E0559A,#FFC93C)!important;box-shadow:0 0 10px rgba(255,201,60,.45)!important}
 html:root body .cal-g.cal-g1{grid-template-columns:1fr!important}
+/* 16/12/2026 — « Ma semaine » : « Début offert » expliqué une seule fois sous la liste */
+html:root body .ma-semaine .ms-leg{margin:10px 2px 4px}
+html:root body .ma-semaine .ms-leg a{color:#1E499B;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+
+/* 16/12/2026 — chaque rubrique porte SON icône 3D, à la même taille partout.
+   Plus d'anneau de remplacement : un titre sans icône reste nu. */
+html:root body :is(.sec-t h2,.res-fam>h2)::before{display:none!important}
+html:root body :is(.sec-t h2,.res-fam>h2){gap:12px!important}
+html:root body :is(.sec-t h2,.res-fam>h2)>img.i3d:not(.auj-i){flex:0 0 46px;width:46px!important;height:46px!important;margin:0!important}
+html:root body .res-fam>h2>.res-p{margin-right:0!important}
+html:root body :is(.sec-t h2,.res-fam>h2):not(:has(img.i3d))::after{left:0!important}
+html:root body #aujT{gap:12px!important}
+html:root body #aujT img.auj-i{width:46px!important;height:46px!important;flex:0 0 46px}
+html:root body #aujT::after{left:58px!important}
+html:root body .scene .pl:has(img.i3d){background:none!important;box-shadow:none!important;border:0!important}
+html:root body .scene .pl>img.i3d{width:46px!important;height:46px!important}
+@media (max-width:640px){
+  html:root body :is(.sec-t h2,.res-fam>h2)>img.i3d:not(.auj-i),html:root body #aujT img.auj-i{flex-basis:40px!important;width:40px!important;height:40px!important}
+  html:root body :is(.sec-t h2,.res-fam>h2):has(img.i3d)::after,html:root body #aujT::after{left:52px!important}
+}
+/* même trait dégradé et même taille dans « Tout pour progresser », « Mes notes », leçon et labo */
+html:root body .res-fam>h2::after{content:"";position:absolute;bottom:0;width:72px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--vm-mag),var(--vm-gold))}
+html:root body .res-fam>h2>.res-p>img.i3d{width:100%!important;height:100%!important;transform:none!important}
+html:root body :is(.res-fam,#epreuve)>h2>.res-p{flex:0 0 46px!important;width:46px!important;height:46px!important}
+@media (max-width:640px){html:root body :is(.res-fam,#epreuve)>h2>.res-p{flex-basis:40px!important;width:40px!important;height:40px!important}}

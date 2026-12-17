@@ -38857,6 +38857,23 @@ window._partApi = function(body){
   }).catch(function(){ return { ok:false, error:'Serveur injoignable' }; });
 };
 
+/* Interro express : l'usage réel, professeur par professeur (évaluation par lien). */
+window._partInterros = function(){
+  var hote = _ge('partInterros'); if(!hote) return;
+  fetch(_VRT_API + '/evaluer.php', { method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + ((DB.cloudConfig && DB.cloudConfig.secret) || '') },
+    body: JSON.stringify({ action:'interro_pilote' }) }).then(function(r){ return r.json(); }).then(function(j){
+    if(!j || !j.ok){ hote.innerHTML = '<div class="s mut">Chiffres indisponibles.</div>'; return; }
+    var l = j.enseignants || [], d = function(t){ return new Date(t * 1000).toLocaleDateString('fr-FR'); };
+    if(!l.length){ hote.innerHTML = '<div class="s mut">Aucune interro terminée par un élève pour l’instant.</div>'; return; }
+    var s = function(k){ return l.reduce(function(a, x){ return a + (+x[k] || 0); }, 0); }, retours = l.filter(function(x){ return x.retour; }).length;
+    hote.innerHTML = '<div class="s mb8"><b>' + retours + ' professeur(s) sur ' + l.length + '</b> ont refait une interro dans les 14 jours. '
+      + '<b>' + s('eleves') + '</b> élève(s), <b>' + s('lecon') + '</b> ont ouvert la leçon à revoir, <b>' + s('pack') + '</b> ont ouvert le pack de la séquence.</div>'
+      + '<div class="tw"><table><thead><tr><th>Professeur</th><th>Interros</th><th>Relances</th><th>Élèves</th><th>Vers la leçon</th><th>Vers le pack</th><th>Dernière</th></tr></thead><tbody>'
+      + l.map(function(x){ return '<tr><td>' + _esc(x.nom) + '</td><td>' + (+x.interros) + '</td><td>' + (+x.relances) + '</td><td>' + (+x.eleves) + '</td><td>' + (+x.lecon) + '</td><td>' + (+x.pack) + '</td><td>' + d(x.derniere) + '</td></tr>'; }).join('')
+      + '</tbody></table></div>';
+  }).catch(function(){ hote.innerHTML = '<div class="s mut">Serveur injoignable.</div>'; });
+};
+
 window._partAdminHtml = function(d){
   var F = function(n){ return fmt(n || 0); };
   var rg = d.regle || {}, rp = (d.repartition || {});
@@ -38901,7 +38918,11 @@ window._partAdminHtml = function(d){
     + '<textarea class="fi" id="partLot" rows="6" placeholder="M. Exemple ; 6XXXXXXXX ; PROF-EXEMPLE"></textarea>'
     + '<div style="margin-top:8px"><button class="btn bi" onclick="_partCreerLot()">Créer et préparer les messages</button></div>'
     + '<div id="partMessages" class="mt12"></div></div>'
-    + '</div>';
+    + '</div>'
+    + '<div class="card mt12"><div class="ct">Interro express : usage</div>'
+    + '<div class="s mut mb8">Seules comptent les interros terminées par au moins un élève.</div>'
+    + '<div id="partInterros"><div class="s mut">Lecture…</div></div></div>';
+  setTimeout(_partInterros, 0);
   return h;
 };
 
@@ -38989,7 +39010,10 @@ window._partMessage = function(f){
     + 'Exemple : un abonnement de 12 000 F → l’apprenant paie ' + fmtN(exPaye) + ' F → vous recevez ' + fmtN(exGain) + ' F.\n'
     + 'Vos gains s’accumulent sur votre compte VÉRITAS et vous sont versés par le Centre sur votre Mobile Money (' + f.tel + ') à la fin de chaque mois, à partir de ' + fmtN(rg.seuilVersement || 2000) + ' F cumulés.\n'
     + 'Suivez vos gains, vos filleuls et vos versements ici : ' + site + '/plateforme/gains.html#reprise=' + f.reprise + '\n\n'
-    + '4) RECONDUCTION DE VOTRE ACCÈS\n'
+    + '4) INTERRO EXPRESS : VOTRE CLASSE CORRIGÉE TOUTE SEULE\n'
+    + 'Choisissez une leçon, envoyez le lien à vos élèves : ils répondent en 10 minutes, sans compte, et vous voyez aussitôt ce que la classe n’a pas compris.\n'
+    + site + '/enseignant/evaluations.html?interro=#reprise=' + f.reprise + '\n\n'
+    + '5) RECONDUCTION DE VOTRE ACCÈS\n'
     + 'Chaque fois que ' + seuil + ' nouvelles personnes paient avec votre code, votre accès à l’Atelier est prolongé de ' + mois + ' mois, automatiquement. '
     + 'À défaut, je peux aussi le reconduire moi-même.\n\n'
     + 'Je reste à votre disposition pour toute question.\n'
@@ -57663,8 +57687,8 @@ function _apaOffre(){
       + '<div>' + _apaLab('Lien « en savoir plus »') + _apaIn('offre/humain/lien', H.lien) + '</div><div>' + _apaLab('Texte du lien') + _apaIn('offre/humain/lienT', H.lienT) + '</div></div>')
     + _apaCarte('🔑 Lien « Enseignant »',
       _apaCk('offre/enseignant/actif', 'Afficher le lien vers les formules enseignants', true)
-      + '<div style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px">' + _apaIn('offre/enseignant/t', 'Enseignant ? Les formules multi-classes')
-      + _apaIn('offre/enseignant/d', '3 classes, 6 classes ou toutes, dès 2 500 F par mois…') + _apaIn('offre/enseignant/h', '/app.html#tarifs') + '</div>')
+      + '<div style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px">' + _apaIn('offre/enseignant/t', 'Enseignant ? Les formules par matière')
+      + _apaIn('offre/enseignant/d', '1 matière, 2 matières ou toutes, dès 2 000 F par mois…') + _apaIn('offre/enseignant/h', '/app.html#tarifs') + '</div>')
     + _apaCarte('📗 Cahiers proposés sous l\'offre', _apaCahiers(), 'Par défaut : cahier de français de chaque classe et livret de philosophie en 1re et Tle. Personnalisez une ligne pour la changer ou la masquer.');
 }
 function _apaCahiers(){
