@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image
 
 R = Path(__file__).resolve().parent.parent
-STYLE = ("<!--oc--><style>body:not(#_):not(#_) h2:has(+.og){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;text-align:left!important;justify-content:flex-start!important;margin-left:0!important;font-size:26px!important;color:#001136!important}"
+STYLE = ("<!--oc--><style>body:not(#_):not(#_) h2:has(+.og){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;text-align:left!important;display:block!important;margin-left:0!important;font-size:26px!important;color:#001136!important}"
          ".og{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 36px;margin:20px 0 46px}"
          "a.oc{display:block;text-decoration:none!important;color:#001136}"
          "a.oc img{display:block;width:auto;max-width:100%;height:300px;object-fit:contain;object-position:left bottom;margin:0 0 12px;border-radius:4px}"
