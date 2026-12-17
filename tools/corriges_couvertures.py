@@ -18,13 +18,14 @@ CV.update({n + ".html": [(n, "Cahier de français")] for n in ("est-2nde", "est-
 STYLE = ("<!--cv--><style>.card.cv{display:flex!important;flex-direction:column!important;gap:12px}"
          ".cv-i{display:flex;gap:10px}.cv-i img{width:113px;height:160px;object-fit:contain;border-radius:4px;"
          "box-shadow:0 1px 6px rgba(0,17,54,.22);background:#fff;display:block}.cv-2 img{width:92px;height:130px}"
-         ".cv-t{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start}.cv-t h3{margin-top:0!important}"
+         ".cv-t{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start}.cv-t h3{margin-top:0!important;text-align:left!important}"
          ".cv-t .dl{white-space:nowrap;margin-top:auto!important}.cv-t .pill{display:none}"
          "@media(max-width:600px){.card.cv{flex-direction:row!important}.cv-i img{width:92px;height:130px}"
          ".cv-2{flex-direction:column}.cv-2 img{width:78px;height:110px}}</style><!--/cv-->")
 
 
 def couvertures(href):
+    href = re.sub(r"^corriges/", "", href)  # liens de manuels.html
     m = re.match(r"manuels/([^/]+)/$", href)
     return [("livret-" + m[1], "")] if m else CV.get(href, [])
 
@@ -42,12 +43,15 @@ def carte(m):
             % (" cv-2" if len(L) > 1 else "", h[1], img, dedans))
 
 
-def main():
-    s = HUB.read_text(encoding="utf-8")
+def habiller(s):
     s = re.sub(r"<!--cv-->.*?<!--/cv-->", "", s, flags=re.S)
     s = re.sub(r'<div class="card cv"><a class="cv-i[^>]*>.*?</a><div class="cv-t">(.*?)</div></div>', r'<div class="card">\1</div>', s, flags=re.S)
     s, n = re.subn(r'<div class="card">((?:(?!<div|</div>).)*)</div>', carte, s, flags=re.S)
-    s = s.replace("</head>", STYLE + "</head>", 1)
+    return s.replace("</head>", STYLE + "</head>", 1), n
+
+
+def main():
+    s, n = habiller(HUB.read_text(encoding="utf-8"))
     HUB.write_text(s, encoding="utf-8", newline="\n")
     print("corriges/index.html : %d carte(s) avec couverture sur %d" % (s.count('class="card cv"'), n))
 
