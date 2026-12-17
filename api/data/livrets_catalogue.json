@@ -467,6 +467,216 @@
       "pages": 0,
       "pagesLibres": 0,
       "ajoute": "2026-10-28"
+    },
+    "livret-anglais-3e": {
+      "titre": "Livret d’anglais — Troisième",
+      "niveau": "3e",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1000,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-17",
+      "desc": "Dix-sept notions de grammaire expliquées en français puis en anglais, cinq modules de vocabulaire, 25 textes de lecture, cinq modèles de rédaction et douze sujets d’examen dont les épreuves officielles du BEPC 2026, 2025, 2023, 2021 et 2020. Corrigés des exercices 1 à 3 de chaque notion, des 25 textes de lecture, des cinq rédactions et des douze sujets S1 à S12 ; annales officielles BEPC 2025 et 2023 corrigées."
+    },
+    "livret-chimie-tlecd": {
+      "titre": "Livret de chimie — Terminale C et D",
+      "niveau": "tle",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1500,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-17",
+      "desc": "Neuf chapitres de chimie de Terminale C et D (alcools, acides carboxyliques et dérivés, amines, acides α-aminés, stéréochimie, cinétique, acides et bases, pH, dosages et solutions tampons), répartis en cinq séquences. Chaque chapitre : synthèse de cours et exercices en quatre séries, dont des situations de compétences ; après chaque séquence, cinq épreuves de 40 points et deux épreuves pratiques ; dix épreuves blanches et cinq épreuves pratiques de préparation au baccalauréat, des épreuves officielles du BAC corrigées, et les corrigés détaillés de tous les exercices et épreuves."
+    },
+    "livret-francais-3e": {
+      "titre": "Livret de français — Troisième",
+      "niveau": "3e",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1000,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-17",
+      "desc": "Six modules de la progression de 3e, chacun avec 4 études de texte, 4 corrections orthographiques, 2 dictées préparées et 3 sujets d’expression écrite, puis 8 études de texte, 8 corrections orthographiques et 6 sujets d’expression écrite pour préparer le BEPC. Les modules 1, 5 et 6 ajoutent une leçon courte de langue (subjonctif ; métaphore et hyperbole ; proposition infinitive et adjectifs de couleur) avec trois à cinq exercices corrigés. Toutes les épreuves suivent le format officiel, avec des épreuves officielles du BEPC et des corrigés complets."
+    },
+    "livret-francais-tlelit": {
+      "titre": "Livret de français — Terminale littéraire",
+      "niveau": "tle",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1500,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-17",
+      "desc": "Six séquences de la progression de Terminale littéraire : pour chacune, quatre épreuves de langue française de type Baccalauréat sur des textes d’auteurs, puis la méthode d’un exercice de l’épreuve de littérature (dissertation, commentaire composé, contraction de texte, discussion) avec vingt et un sujets modèles de dissertation et des devoirs rédigés. Avec des épreuves officielles du Baccalauréat 2025 et des corrigés."
+    },
+    "livret-hgecm-3e": {
+      "titre": "Livret d’Histoire-Géographie-ECM — Troisième",
+      "niveau": "3e",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1000,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-17",
+      "desc": "Dix-huit séquences de 3e ESG / 4e A EST (six d’histoire, six de géographie, six d’ECM) : synthèses de cours, trois travaux dirigés au format de l’examen et une fiche de révision par séquence. Neuf épreuves blanches, trois annales officielles du BEPC corrigées et les corrigés."
+    },
+    "livret-hgecm-tle": {
+      "titre": "Livret d’Histoire-Géographie-ECM — Terminale",
+      "niveau": "tle",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1500,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-17",
+      "desc": "Dix-huit séquences de Terminale ESG/EST conformes à la progression harmonisée 2026-2027 (six d’histoire, six de géographie, six d’ECM) : synthèses de cours, trois travaux dirigés au format du BAC et une fiche de révision par séquence. Douze épreuves blanches, trois annales officielles du BAC corrigées et tous les corrigés."
+    },
+    "livret-maths-3e": {
+      "titre": "Livret de mathématiques — Troisième",
+      "niveau": "3e",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1000,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-17",
+      "desc": "Seize chapitres de mathématiques de 3e en six séquences, chacun avec l’essentiel du cours, 10 exercices d’application, 10 exercices de compétences et 3 épreuves au format du BEPC. Douze épreuves de séquence, douze épreuves blanches de préparation au BEPC, des annales officielles et tous les corrigés."
+    },
+    "livret-maths-tlecd": {
+      "titre": "Livret de mathématiques — Terminale C et D",
+      "niveau": "tle",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1500,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-17",
+      "desc": "Dix-huit chapitres de mathématiques de Terminale C et D en six séquences, chacun avec l’essentiel du cours, un exemple résolu, 10 exercices d’application (13 aux chapitres 5 et 16, 12 au chapitre 14, avec leurs compléments de programme), 5 exercices de compétences et 2 épreuves au format du baccalauréat. Quarante-huit épreuves de séquence dont douze avec corrigé modèle, dix épreuves de type bac et quatre sujets officiels du bac (C-E et D-TI, 2025-2026) corrigés."
+    },
+    "livret-pct-3e": {
+      "titre": "Livret de PCT — Troisième",
+      "niveau": "3e",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1000,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-17",
+      "desc": "Les 23 leçons de la progression officielle de 3e en six séquences : résumés de cours, définitions à retenir, exercices d'entraînement et situations de compétence, travaux pratiques et 36 épreuves de séquence. Dix épreuves type BEPC, des annales officielles du BEPC corrigées et les corrigés de tous les exercices et épreuves."
+    },
+    "livret-physique-tlecd": {
+      "titre": "Livret de physique — Terminale C et D",
+      "niveau": "tle",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1500,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-17",
+      "desc": "Vingt et un chapitres de physique de Terminale C et D (mesures et incertitudes, gravitation, interactions électrique et magnétique, lois de Newton, mouvements, oscillateurs, condensateur et circuits RC, RL, LC, RLC, ondes et interférences, effet Doppler, effet photoélectrique, niveaux d'énergie, radioactivité et réactions nucléaires), répartis en six séquences. Chaque chapitre : synthèse de cours, méthodes et exemples résolus, exercices ; après chaque séquence, des épreuves et des travaux pratiques ; des épreuves de type baccalauréat, trois annales officielles du BAC corrigées, et les corrigés détaillés."
+    },
+    "livret-svt-3e": {
+      "titre": "Livret de SVTEEHB — Troisième",
+      "niveau": "3e",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1000,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-17",
+      "desc": "Onze chapitres de SVTEEHB de 3e en six séquences, chacun avec l’essentiel du cours, six exercices d’application (sept à neuf aux chapitres 2, 3, 4, 9 et 10, qui reçoivent des compléments de programme) et deux sujets au format du BEPC. Douze épreuves de séquence, dix épreuves blanches, trois annales officielles du BEPC corrigées et les corrigés de tous les exercices et épreuves."
+    },
+    "livret-svt-tled": {
+      "titre": "Livret de SVTEEHB — Terminale D",
+      "niveau": "tle",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1500,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-17",
+      "desc": "Livret de SVTEEHB de Terminale D en six séquences : 20 fiches de synthèse avec planches illustrées, quatre épreuves de type baccalauréat par séquence, 15 épreuves pratiques et 12 épreuves blanches théoriques, l’annale officielle du BAC D 2025, et tous les corrigés en fin de livret."
+    },
+    "livret-espagnol-3e": {
+      "titre": "Livret d’espagnol (LV II) — Troisième",
+      "niveau": "3e",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1000,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-17",
+      "desc": "Livret d’espagnol (LV II) de Troisième en cinq séquences et 20 leçons : règles expliquées en français, exercices, activités d’intégration, fiches de rédaction et de traduction, 10 épreuves d’entraînement au format du BEPC (/40, 2 h), trois épreuves blanches, une annexe 2026-2027 avec la progression harmonisée et cinq épreuves supplémentaires, quatre annales officielles du BEPC et tous les corrigés."
+    },
+    "livret-espagnol-tle": {
+      "titre": "Livret d’espagnol (LV II) — Terminale A4",
+      "niveau": "tle",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1500,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-17",
+      "desc": "Livret d’espagnol (LV II) de Terminale A4 en cinq séquences et 25 leçons : lexique, notions de grammaire et exercices, activités d’intégration guidées (jeu de rôles, débat, rédaction, traduction), 15 épreuves d’entraînement au format du Baccalauréat (/60, 3 h) et du probatoire, cinq épreuves blanches de fin d’année, une annexe 2026-2027 avec la révision des 15 points de traduction et quatre épreuves supplémentaires, et tous les corrigés."
+    },
+    "livret-anglais-tle": {
+      "titre": "Livret d’anglais — Terminale",
+      "niveau": "tle",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1500,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-17",
+      "desc": "Dix-huit notions de grammaire expliquées en français puis en anglais, cinq modules de vocabulaire de 40 mots, vingt textes de lecture de plus de 350 mots, quatre types de rédaction avec modèles, et neuf sujets d’examen corrigés dont six sujets officiels du Baccalauréat. Les exercices suivent le format de l’épreuve (grammar, vocabulary, reading, essay) et les corrigés sont à la fin du livret."
     }
   }
 }

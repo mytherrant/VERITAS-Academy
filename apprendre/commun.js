@@ -371,9 +371,9 @@
   }
   /* Livrets numériques 3e, 1re, Tle (16/12/2026) : slug de vente, séries couvertes, nom. */
   var LIVRETS_NUM = [
-    ["3e", "maths", "maths-3e", "mathématiques"], ["3e", "pct", "pct-3e", "PCT"], ["3e", "svt", "svt-3e", "SVT"], ["3e", "hg", "hgecm-3e", "histoire-géographie et ECM"],
+    ["3e", "maths", "maths-3e", "mathématiques"], ["3e", "pct", "pct-3e", "PCT"], ["3e", "svt", "svt-3e", "SVT"], ["3e", "hg", "hgecm-3e", "histoire-géographie et ECM"], ["3e", "anglais", "anglais-3e", "anglais"], ["3e", "espagnol", "espagnol-3e", "espagnol"],
     /* 1re : lot 2 */
-    ["Tle [CD]", "maths", "maths-tlecd", "mathématiques"], ["Tle [CD]", "physique", "physique-tlecd", "physique"], ["Tle [CD]", "chimie", "chimie-tlecd", "chimie"], ["Tle D", "svt", "svt-tled", "SVT"], ["Tle", "hg", "hgecm-tle", "histoire-géographie et ECM"]
+    ["Tle [CD]", "maths", "maths-tlecd", "mathématiques"], ["Tle [CD]", "physique", "physique-tlecd", "physique"], ["Tle [CD]", "chimie", "chimie-tlecd", "chimie"], ["Tle D", "svt", "svt-tled", "SVT"], ["Tle", "hg", "hgecm-tle", "histoire-géographie et ECM"], ["Tle", "anglais", "anglais-tle", "anglais"], ["Tle A", "espagnol", "espagnol-tle", "espagnol"]
   ];
   function livretNum(c, m) {
     if (m === "histoire" || m === "geo" || m === "ecm") m = "hg";

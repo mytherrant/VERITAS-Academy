@@ -428,3 +428,4 @@ html,body{margin:0;background:#E9EBF2}
 /* même piège pour les h2 numérotés : pastille en ligne, texte d’un seul bloc */
 .mo h2:has(> .n){display:block}
 .mo h2:has(> .n)>.n{display:inline-block;margin-right:10px}
+.mo h2:has(> .n)>small,.mo h2:has(> .n)>.niv{margin-left:.5em}

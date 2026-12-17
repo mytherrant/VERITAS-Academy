@@ -176,7 +176,7 @@ def main():
         return
     hub = RACINE / "corriges" / "index.html"
     x = hub.read_text(encoding="utf-8")
-    bloc = ('<!--cm-hub--><style>.wrap>.intro{margin-top:.6rem!important}</style><h2 class="sec">' + bc.ico("i-book-open") + 'Livrets numériques — toutes les matières (3ᵉ, 1ʳᵉ, Terminale)</h2>'
+    bloc = ('<!--cm-hub--><style>.wrap>.intro{margin-top:.6rem!important}</style><h2 class="sec">' + bc.ico("i-book-open") + 'Livrets numériques (%s)</h2>' % ", ".join(CLASSE[n].replace("Classe de ", "") for n in CLASSE if any(m == n for _, _, m in cartes)) +
             '<div class="grid">' + "".join(
                 '<div class="card"><h3>%s</h3><p class="note">%s</p><a class="dl" href="manuels/%s/"><span>Voir les corrigés</span></a></div>'
                 % (H.escape(t), CLASSE[n], c) for n in CLASSE for c, t, m in cartes if m == n) + '</div><!--/cm-hub-->')

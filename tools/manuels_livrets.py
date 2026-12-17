@@ -202,7 +202,8 @@ def cartes(cat):
     Rien n'est écrit à la main : un livret retiré du catalogue en disparaît."""
     o = cat["ouvrages"]
     out = [DEBUT,
-           f'  <h2 class="sec">{_ico("i-book-open")}Livrets numériques <small class="t">3ᵉ · 1ʳᵉ · Tˡᵉ</small></h2>',
+           f'  <h2 class="sec">{_ico("i-book-open")}Livrets numériques <small class="t">%s</small></h2>' % " · ".join(
+               b for a, b, _ in CLASSES if any(k.startswith("livret-") and v.get("niveau") == a for k, v in cat["ouvrages"].items())),
            '  <p class="note">Le <strong>livret de l’année</strong>, matière par matière, recomposé comme un manuel :',
            '     cours illustrés, exercices, épreuves de séquence, annales officielles et corrigés en fin de livret.',
            '     <strong>Deux leçons offertes</strong> avant l’achat ; un code, trois appareils, toute l’année.</p>']
