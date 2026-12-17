@@ -48,8 +48,8 @@
     '.vlp-bt:hover,.vlp-bt:focus-visible{background:rgba(255,255,255,.12);outline:none}' +
     '.vlp-bt[disabled]{opacity:.35;cursor:default;background:none}' +
     '.vlp-bt svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
-    '.vlp-pages{position:relative;overflow:auto;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:12px;overscroll-behavior:contain}' +
-    '.vlp-feuille{position:relative;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);flex:0 0 auto}' +
+    '.vlp-pages{position:relative;overflow:auto;padding:12px 8px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;overscroll-behavior:contain}' +
+    '.vlp-feuille{position:relative;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);flex:0 0 auto;margin:0 auto}' +
     '.vlp-feuille canvas{display:block;width:100%;height:100%}' +
     '.vlp-msg{color:#fff;padding:40px 16px;text-align:center;font-size:14px}' +
     '@media (max-width:600px){.vlp-barre{padding:6px 6px 6px 10px;gap:2px}.vlp-bt{width:32px;height:32px}.vlp-pages{padding:8px 4px}}';

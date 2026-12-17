@@ -25,7 +25,7 @@
       .then(function (j) {
         if (j && j.token) lsSet(CLE, j.token);
         if (j && j.raison === "connexion") lsSet(CLE, null);
-        if (j && j.ok) { var ok = abonne(j.droits); ssSet(CACHE, JSON.stringify({ ok: ok, t: Date.now() })); cb(ok ? null : "abonnement"); return; }
+        if (j && j.ok) { var ok = abonne(j.droits); ssSet(CACHE, JSON.stringify({ ok: ok, t: Date.now() })); verrouiller(!ok); cb(ok ? null : "abonnement"); return; }
         cb((j && j.raison) || "reseau");
       })
       .catch(function () { cb("reseau"); });
@@ -40,6 +40,7 @@
     if (V) V.parentNode.removeChild(V);
     if (Z && s && s.corrige) Z.innerHTML = '<details class="ax-cache"><summary>Afficher le corrigé (après avoir traité le sujet)</summary><div class="ax-corrige">' + s.corrige + "</div></details>";
     CHARGEE = true;
+    verrouiller(false);
   }
   function charger(corps, suite) {
     occupe(true);
@@ -253,7 +254,7 @@
      servis par api/apprendre.php sous le même verrou que la suite, et lus dans le
      lecteur du site (onglets, pages, zoom, téléchargement). Tant qu'un PDF n'est pas
      déposé sur le serveur, on retombe sur l'impression de la page. ── */
-  var LECTEUR = "/assets/lecteur-pdf.js?v=20261116";   // changer v= à chaque modification du lecteur
+  var LECTEUR = "/assets/lecteur-pdf.js?v=z20261217";   // changer v= à chaque modification du lecteur
   function pdfServeur(nature) {
     var a = achatLu(), corps = a ? { action: "achat", id: ID, ref: a.ref, cle: a.cle, pdf: nature } : { id: ID, token: jeton(), pdf: nature };
     return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(corps) })
@@ -394,7 +395,36 @@
     z.querySelector("#axFin").addEventListener("click", quitter);
   }
 
-  /* ── Barre d'outils ── */
+  /* ── Barre d'outils ──
+     Tant que rien n'est ouvert, les boutons sont gris avec un cadenas ; un clic y mène à
+     l'achat ou à la connexion. Après achat ou abonnement, ils reprennent leur icône. */
+  var CADENAS = '<svg class="ax-cad" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  function verrouiller(oui) {
+    [].forEach.call(OUT.querySelectorAll("[data-a=pdf],[data-a=direct]"), function (b) {
+      if (b.classList.contains("ax-ferme") === oui) return;
+      b.classList.toggle("ax-ferme", oui);
+      if (oui) {
+        b.insertAdjacentHTML("afterbegin", CADENAS);
+        b.title = SUITE ? "S'ouvre après l'achat de l'épreuve (" + PRIX + " F) ou avec un abonnement" : "S'ouvre avec un abonnement";
+      } else { var c = b.querySelector(".ax-cad"); if (c) b.removeChild(c); b.removeAttribute("title"); }
+    });
+    var t = OUT.querySelector(".ax-abo");
+    if (t) { if (!t.hasAttribute("data-t")) t.setAttribute("data-t", t.textContent); t.textContent = oui ? t.getAttribute("data-t") : "Ouvert : sujet, corrigé et PDF"; }
+  }
+  /* Abonné déjà connecté : l'épreuve s'ouvre d'elle-même, sans fenêtre. Le serveur ne retient
+     jamais une classe ou une matière sans confirmation : dans ce cas le cadenas reste. */
+  function ouvrirSansBruit() {
+    if (!jeton()) return;
+    if (!SUITE) {
+      var c = null; try { c = JSON.parse(ssGet(CACHE) || "null"); } catch (e) { }
+      if (c && c.ok && Date.now() - c.t < 30 * 60 * 1000) { verrouiller(false); return; }
+      verifier({ action: "droits", id: "annales", token: jeton() }, function () { }); return;
+    }
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ id: ID, token: jeton() }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.ok && j.suite && !CHARGEE) injecter(j.suite); })
+      .catch(function () { });
+  }
   function maj() {
     var e = etatCopie(), b = OUT.querySelector("[data-a=direct]");
     if (b) b.lastChild.textContent = e && e.debut && !e.fin ? "Reprendre ma composition" : "Composer en direct";
@@ -408,7 +438,8 @@
   if (ACH) ACH.addEventListener("click", function () { if (CHARGEE) { voir(); return; } if (!reprendre(voir, false)) mur("connexion", voir); });
   D.addEventListener("keydown", function (e) { if (e.key === "Escape") { fermer(); fermerPdf(); } });
   maj();
+  verrouiller(true);
   /* Épreuve déjà achetée sur cet appareil (ou paiement qui vient d'aboutir, retour de la
      page de paiement) : elle se rouvre sans rien demander. */
-  if (SUITE && achatLu()) reprendre(null, true);
+  if (SUITE && achatLu()) reprendre(null, true); else ouvrirSansBruit();
 })(window, document);
