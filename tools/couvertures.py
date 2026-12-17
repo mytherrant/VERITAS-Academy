@@ -114,6 +114,47 @@ COUVERTURES: dict[str, dict] = {
     "philo-1ere":  {"src": "Couverture_Philo_1ere.png"},
 }
 
+# LIVRETS « MANUEL » (3e, 1re, Tle — reçus le 09/12/2026). Les couvertures sont des
+# JAQUETTES d'impression : 4e de couverture | dos | 1re de couverture, en 4869×3369.
+# Sur le site, seule la 1re de couverture (format A4, à droite) a un sens : `face`
+# la découpe — largeur = hauteur / √2, calée sur le bord droit.
+# Jaquettes actualisées par Jacques le 16/12/2026 (1re de couverture agrandie, pastilles en couleur),
+# archive « Couvertures Collection VERITAS 2026-2027-png.zip » extraite telle quelle.
+_JAQ = Path.home() / "Downloads" / "Couvertures VERITAS 2026-12-16"
+for _slug, _f in {
+    "livret-francais-3e": "Français · 3e.png",
+    "livret-francais-1lit": "Français · 1re · Séries A.png",
+    "livret-francais-tlelit": "Français · Tle · Séries A.png",
+    "livret-hgecm-3e": "Histoire-géo-ecm · 3e · ESG.png",
+    "livret-hgecm-1": "Histoire-géo-ecm · 1re · ESG.png",
+    "livret-hgecm-tle": "Histoire-géo-ecm · Tle · ESG · EST.png",
+    "livret-anglais-3e": "Anglais · 3e · My English Booklet.png",
+    "livret-anglais-1": "Anglais · 1re · My English Booklet.png",
+    "livret-anglais-tle": "Anglais · Tle · My English Booklet.png",
+    "livret-espagnol-3e": "Espagnol · 3e · LV II.png",
+    "livret-espagnol-1": "Espagnol · 1re · Série A4 · LV II.png",
+    "livret-espagnol-tle": "Espagnol · Tle · Série A4 · LV II.png",
+    "livret-maths-3e": "Mathématiques · 3e.png",
+    "livret-maths-1cd": "Mathématiques · 1re · Séries C et D.png",
+    "livret-maths-tlecd": "Mathématiques · Tle · Séries C et D.png",
+    "livret-pct-3e": "PCT · 3e · Physique · Chimie · Technologie.png",
+    "livret-svt-3e": "SVTEEHB · 3e.png",
+    "livret-svt-1d": "SVTEEHB · 1re · Série D.png",
+    "livret-svt-tled": "SVTEEHB · Tle · Série D.png",
+}.items():
+    # Plus légères que les cahiers (demande de Jacques, 09/12) : 990×1400, JPEG 82 en
+    # 4:2:0 = ~185 Ko au lieu de ~405 Ko ; mesuré : les noms d'auteurs (le plus petit
+    # texte de la jaquette) restent nets. La vignette de boutique ne change pas (~60 Ko).
+    COUVERTURES[_slug] = {"src": _f, "dossier": _JAQ, "face": True, "max": (990, 1400), "qualite": 82, "chroma": 2}
+# Physique et chimie : jaquettes « C et D » dessinées par Jacques le 16/12/2026.
+for _slug, _f in {
+    "livret-chimie-1cd": "Chimie · 1re · C et D.png",
+    "livret-chimie-tlecd": "Chimie · Tle · C et D.png",
+    "livret-physique-1cd": "Physique · 1re · C et D.png",
+    "livret-physique-tlecd": "Physique · Tle · C et D.png",
+}.items():
+    COUVERTURES[_slug] = {"src": _f, "dossier": _JAQ, "face": True, "max": (990, 1400), "qualite": 82, "chroma": 2}
+
 
 def gouttieres(im: Image.Image) -> list[tuple[int, int]]:
     """Colonnes claires ET uniformes qui séparent deux couvertures d'une planche."""
@@ -193,7 +234,7 @@ def rogner(im: Image.Image, tol: int = 12) -> Image.Image:
 
 
 def traiter(slug: str, spec: dict, controle: bool) -> tuple[bool, str]:
-    src = SOURCE / spec["src"]
+    src = Path(spec.get("dossier", SOURCE)) / spec["src"]
     if not src.is_file():
         return False, f"source absente : {spec['src']}"
 
@@ -202,6 +243,9 @@ def traiter(slug: str, spec: dict, controle: bool) -> tuple[bool, str]:
 
     if "part" in spec:
         im = decouper(im, spec["part"], spec["parts"])
+    if spec.get("face"):
+        w, h = im.size
+        im = im.crop((w - round(h / 2 ** 0.5), 0, w, h))
 
     # Aplatir la transparence AVANT tout : sans fond, un RGBA vire au noir en JPEG.
     if im.mode in ("RGBA", "LA", "P"):
@@ -218,8 +262,9 @@ def traiter(slug: str, spec: dict, controle: bool) -> tuple[bool, str]:
     # On ne rétrécit que ce qui dépasse. Agrandir une source plus petite que la
     # cible n'ajoute aucun détail : cela ne ferait que peser plus lourd en
     # affichant les mêmes pixels, flous.
-    if im.width > LARGEUR_MAX or im.height > HAUTEUR_MAX:
-        im.thumbnail((LARGEUR_MAX, HAUTEUR_MAX), Image.LANCZOS)
+    lmax, hmax = spec.get("max", (LARGEUR_MAX, HAUTEUR_MAX))
+    if im.width > lmax or im.height > hmax:
+        im.thumbnail((lmax, hmax), Image.LANCZOS)
         im = im.filter(ImageFilter.UnsharpMask(**RENFORT))
 
     cible = SORTIE / f"livret_{slug}.jpg"
@@ -229,8 +274,8 @@ def traiter(slug: str, spec: dict, controle: bool) -> tuple[bool, str]:
                       f"({poids_avant // 1024} Ko → estimé)")
 
     SORTIE.mkdir(parents=True, exist_ok=True)
-    im.save(cible, "JPEG", quality=QUALITE, optimize=True, progressive=True,
-            subsampling=SUBSAMPLING)
+    im.save(cible, "JPEG", quality=spec.get("qualite", QUALITE), optimize=True, progressive=True,
+            subsampling=spec.get("chroma", SUBSAMPLING))
     poids_apres = cible.stat().st_size
 
     # ── VIGNETTE ────────────────────────────────────────────────────────────

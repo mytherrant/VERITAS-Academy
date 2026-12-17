@@ -4177,7 +4177,7 @@
     'i-award': 'r-trophee', 'i-badge': 'r-trophee', 'i-message': 'r-bulle', 'i-clock': 'r-horloge', 'i-book-open': 'r-livre-ouvert',
     'i-book': 'r-livre', 'i-target': 'r-cible', 'i-globe': 'r-globe', 'i-map': 'r-globe', 'i-flask': 'r-chimie', 'i-feather': 'r-stylo',
     'i-calculator': 'r-calculatrice', 'i-compass': 'r-boussole', 'i-home': 'r-maison', 'i-annales': 'r-copies', 'i-gauge': 'r-progres',
-    'i-key': 'r-couronne', 'i-lock': 'r-cadenas', 'i-lightbulb': 'r-ampoule', 'i-star': 'r-etoile', 'i-school': 'r-ecole',
+    'i-key': 'r-cadenas', 'i-lock': 'r-cadenas', 'i-lightbulb': 'r-ampoule', 'i-star': 'r-etoile', 'i-school': 'r-ecole',
     'i-graduation': 'r-diplome', 'i-users': 'r-groupe', 'i-search': 'r-loupe', 'i-play': 'r-lecture', 'i-gamepad': 'r-manette',
     'i-file-text': 'r-livre', 'i-puzzle': 'r-manette',
     'i-notebook': 'r-livres', 'i-backpack': 'r-diplome', 'i-scan': 'r-qr', 'i-type': 'r-lecture', 'i-teacher': 'r-tableau',
@@ -4193,7 +4193,7 @@
     'lc-handshake': 'r-groupe', 'lc-presentation': 'r-tableau',
     /* 03/12/2026 : pictogrammes restés au trait, relevés page par page sur la prod */
     'i-grid': 'r-tableau', 'i-steps': 'r-progres', 'i-eye': 'r-loupe', 'i-scale': 'r-ecm', 'i-tool': 'r-outils',
-    'i-refresh': 'r-sablier', 'i-warning': 'r-ampoule', 'i-credit-card': 'r-portefeuille', 'i-shield': 'r-bouclier',
+    'i-refresh': 'r-sablier', 'i-warning': 'r-ampoule', 'i-credit-card': 'r-smartphone', 'i-shield': 'r-bouclier',
     'i-briefcase': 'r-outils', 'i-box': 'r-cadeau', 'lc-chart': 'r-progres', 'lc-flask': 'r-chimie', 'lc-play': 'r-lecture' };
   /* 03/12/2026 « mets les icônes plus réalistes » (Jacques) : là où l'icône
      représente des PERSONNES, l'illustration photographique (ph-*) remplace le

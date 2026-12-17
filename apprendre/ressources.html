@@ -29,7 +29,7 @@
 <script src="progressions.js?v=20261110g"></script>
 <script src="lecons.js?v=20261216a"></script>
 <script src="ressources.js?v=20261202pk2"></script>
-<script src="commun.js?v=z20261216b"></script>
+<script src="commun.js?v=z20261217a"></script>
 <script src="jeu.js?v=20261215a"></script>
 <script src="tuteur.js?v=s20261208pm"></script>
 <script>
@@ -44,7 +44,7 @@
 
   /* scènes vivantes et cahier : déjà connus du socle commun */
   A.MATIERES.forEach(function(m){if(mat&&m.id!==mat)return;A.scenesPour({m:m.id,c:c}).forEach(function(s){var id="sc_"+s;VRT_RES.items[id]={t:"scene",ti:(window.VRT_SCENES_TITRES||{})[s]||s.replace(/-/g," "),d:m.nom,u:"/scenes/"+s+".html",ab:0};(VRT_RES.mat[c+"|"+m.id]=VRT_RES.mat[c+"|"+m.id]||[]).push(id)})});
-  ["francais","philo"].forEach(function(m){var o=A.cahierPour(c,m);if(!o)return;var id="ca_"+m;VRT_RES.items[id]={t:"corrige",ti:o.t,d:o.d,u:o.h,ab:0};(VRT_RES.mat[c+"|"+m]=VRT_RES.mat[c+"|"+m]||[]).unshift(id)});
+  ["francais","philo","maths","physique","chimie","pct","svt","histoire"].forEach(function(m){var o=A.cahierPour(c,m);if(!o)return;var id="ca_"+m;VRT_RES.items[id]={t:"corrige",ti:o.t,d:o.d,u:o.h,ab:0};(VRT_RES.mat[c+"|"+m]=VRT_RES.mat[c+"|"+m]||[]).unshift(id)});
   var IDX={}; A.MATIERES.forEach(function(m,i){IDX[m.id]=i});
   function rangM(m){return m===""?-1:IDX[m]==null?999:IDX[m]}   // « Toutes matières » (annales corrigées) en tête
   function matiereDe(id){

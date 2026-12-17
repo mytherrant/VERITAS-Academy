@@ -2456,3 +2456,15 @@ article ol:not([class]) > li::marker{
   border-color:rgba(255,255,255,.55) !important;
   color:#fff !important;
 }
+
+/* Fiches de vente des cahiers et livrets (17/12/2026) : hors d'une .card, « a.dl » n'avait aucun style,
+   le bouton d'achat se lisait comme un simple lien et l'icône collait au texte. */
+.duo .bloc>a.dl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0 0;padding:12px 16px;
+  border:1px solid #d5dcea;border-radius:12px;background:#fff;font-weight:600;text-decoration:none}
+.duo .bloc>a.dl>span:first-child{display:flex;align-items:center;gap:10px}
+.duo .bloc>a.dl>.pill{flex:none;box-shadow:none!important}
+.duo .bloc>a.dl .i{flex:none;margin:0!important}
+.duo .bloc>a.dl#vrt-acheter{background:#F58220;border-color:#F58220}
+.duo .bloc>a.dl#vrt-acheter,.duo .bloc>a.dl#vrt-acheter *{color:#1b1b1b!important}
+.duo .bloc>a.dl#vrt-acheter>.pill{background:rgba(255,255,255,.55)!important}
+:root[data-vrt-theme="sombre"] .duo .bloc>a.dl:not(#vrt-acheter){background:transparent;border-color:#24345F}
