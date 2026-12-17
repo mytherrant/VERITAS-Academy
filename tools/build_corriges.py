@@ -1003,9 +1003,9 @@ def render_hub(levels, est):
     # anciens cahiers (9 709) alors qu'elle présente aussi ceux de 2026-2027.
     # `total` reste celui des anciens cahiers : c'est ce que tous-les-corriges.html réunit.
     total_publie = total + sum(n for _, n, _ in neufs)
-    title = "Corrigés de français 6ᵉ à Terminale — %s exercices | VÉRITAS" % num(total_publie)
-    desc = ("%s exercices de français corrigés, de la 6ᵉ à la Terminale : cahiers et livrets "
-            "du Centre VÉRITAS, programme MINESEC du Cameroun. Séries A, C, D et techniques." % num(total_publie))
+    title = "Corrigés 6ᵉ à Terminale : français, maths, sciences, langues | VÉRITAS"
+    desc = ("%s exercices de français corrigés, de la 6ᵉ à la Terminale, et les corrigés gratuits "
+            "des livrets de 3ᵉ et de Terminale : maths, physique, chimie, SVT, histoire-géographie, anglais, espagnol." % num(total_publie))
     url = SITE + "/corriges/"
     crumbs = [("Accueil", SITE), ("Corrigés des manuels", url)]
     h = head(title, desc, url, depth=1, jsonld=jsonld_page(title, desc, url, "Secondaire", crumbs))
@@ -1044,8 +1044,8 @@ def render_hub(levels, est):
                  '<a class="dl" href="%s"><span>Voir les corrigés</span><span class="pill">EN LIGNE</span></a></div>'
                  % (esc(t), esc(s), f) for f, t, s in est)
     body = ['<header class="top"><span class="badge">Centre VÉRITAS · Espace Manuels</span>'
-            "<h1>Corrigés des cahiers de français — 6ᵉ à Terminale</h1>"
-            "<p>%s exercices corrigés, séquence par séquence, pour les cahiers du Centre VÉRITAS. "
+            "<h1>Corrigés des cahiers et livrets — 6ᵉ à Terminale</h1>"
+            "<p>%s exercices de français corrigés, séquence par séquence, et les corrigés des livrets de 3ᵉ et de Terminale dans toutes les matières. "
             "Programme MINESEC · Cameroun.</p></header>" % num(total_publie),
             '<div class="wrap">',
             '<div class="intro">' + ico("i-book-open", "i lg") + ' <strong>C\'est la page annoncée dans ton cahier</strong> (encadré '
