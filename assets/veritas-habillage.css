@@ -949,3 +949,33 @@ img.i3d.i3d-profil{width:72px!important;height:72px!important;display:block;marg
 :root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) :nth-child(3n+2) > ul:not([class]) > li::before{border-radius:2px!important}
 :root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.wrap,.card,article) :nth-child(3n+3) > ul:not([class]) > li::before{border-radius:1px!important;transform:rotate(45deg)!important;width:7px!important;height:7px!important}
 :root:has(link[href*="veritas-pages.css"],link[href*="veritas-refonte.css"]) body:not(:has(nav.vrt-outil)) :is(.retenir-box,.obj-box,.corpus-box,.upsell,.vabo-inline) ul:not([class]) > li::before{background:var(--vl)!important}
+
+/* ══ LARGEUR SUR ORDINATEUR (17/12/2026) ══ Jacques : « sur pc, le titre est décalé et toute la
+   page n'est pas occupée ». Le titre partait à 16 px du bord, le contenu restait en colonne de
+   820 à 1 100 px. Titre et contenu suivent maintenant les bords de la barre du site (1170, 1330,
+   1440) ; une page de lecture, sans grille, garde 1040 px : au-delà, les lignes se lisent mal. */
+:root:has(link[href*="veritas-habillage.css"]) body:not(#vl-a):not(#vl-b) .eh{overflow:clip!important}
+@media (min-width:1000px){
+  :root{--vl:1170px}
+  /* Corrigés : le texte occupait une demi-page */
+  :root:has(link[href*="veritas-habillage.css"]) body:not(#vl-a):not(#vl-b) :is(section.lec,.ex,.sol) :is(p,li,.obj,.body){max-width:980px!important}
+  :root:has(link[href*="veritas-habillage.css"]) body:not(#vl-a):not(#vl-b):has(.vh-hero):not(:has(.grid,.og)){--vl:1040px}
+  :root:has(link[href*="veritas-habillage.css"]) body:not(#vl-a):not(#vl-b) :is(header.top,.vh-hero){max-width:none!important;margin-left:0!important;margin-right:0!important;
+    padding-left:max(24px,calc(50% - var(--vl)/2 + 24px))!important;padding-right:max(24px,calc(50% - var(--vl)/2 + 24px))!important}
+  :root:has(link[href*="veritas-habillage.css"]) body:not(#vl-a):not(#vl-b) :is(header.top,.vh-hero) :is(h1,p){margin-left:0!important;margin-right:0!important}
+  :root:has(link[href*="veritas-habillage.css"]) body:not(#vl-a):not(#vl-b):has(header.top,.vh-hero,.eh,.cr-ent,.cg,article.mx) .wrap:not(.wrap .wrap,header .wrap){box-sizing:border-box!important;max-width:var(--vl)!important;padding-left:24px!important;padding-right:24px!important}
+  :root:has(link[href*="veritas-habillage.css"]) body:not(#vl-a):not(#vl-b) header.top>.wrap{max-width:none!important;padding:0!important}
+  /* Espace élève : le bandeau et ses onglets suivent le même bord ; les halos ne débordent plus */
+  :root:has(link[href*="veritas-habillage.css"]) body:not(#vl-a):not(#vl-b) .eh .inner,:root:has(link[href*="veritas-habillage.css"]) body:not(#vl-a):not(#vl-b) .tabs .in{box-sizing:border-box!important;max-width:var(--vl)!important;padding-left:24px!important;padding-right:24px!important}
+  :root:has(link[href*="veritas-habillage.css"]) body:not(#vl-a):not(#vl-b) .eh .inner :is(h1,p){margin-left:0!important}
+  :root:has(link[href*="veritas-habillage.css"]) body:not(#vl-a):not(#vl-b) .eh .chips{justify-content:flex-start!important}
+  :root:has(link[href*="veritas-habillage.css"]) body:not(#vl-a):not(#vl-b) .eh .kicker{display:flex!important;width:max-content!important;margin-left:0!important;margin-right:auto!important;justify-content:flex-start!important}
+  :root:has(link[href*="veritas-habillage.css"]) body:not(#vl-a):not(#vl-b) .classes:has(.cvc){grid-template-columns:repeat(5,1fr)!important}
+  /* Annales, méthodes, épreuves : le sommaire au bord, la colonne de lecture plus large */
+  :root:has(link[href*="veritas-habillage.css"]) body:not(#vl-a):not(#vl-b) .mx-grille{grid-template-columns:220px minmax(0,1fr)!important}
+  /* Espace Manuels : titres de section et mode d'emploi sur le même bord que les rayons */
+  :root:has(link[href*="veritas-habillage.css"]) body:not(#vl-a):not(#vl-b):has(.ry) .wrap>h2.sec{display:block!important;text-align:left!important}
+  :root:has(link[href*="veritas-habillage.css"]) body:not(#vl-a):not(#vl-b):has(.ry) .wrap>.intro{max-width:none!important;margin-left:0!important;padding-left:0!important;text-align:left!important}
+}
+@media (min-width:1440px){:root{--vl:1330px}}
+@media (min-width:1760px){:root{--vl:1440px}}

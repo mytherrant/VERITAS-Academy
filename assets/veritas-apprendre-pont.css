@@ -114,3 +114,22 @@
 
 /* l’en-tête blanc colle à la suite : pas de grand vide sous le titre */
 :root:has(link[href*="veritas-apprendre-pont.css"]) body:not(#ap-pont) header.top+.wrap{padding-top:10px!important;margin-top:0!important}
+
+/* 8. 17/12/2026, Jacques : « enlève les encadrés, centre les icônes, il faut que ça fonde dans le
+   décor ». Ni cadre, ni fond, ni bouton : image centrée, titre, précision, lien. */
+:root:has(link[href*="veritas-apprendre-pont.css"]) body:not(#ap-pont):not(#ap-nu) :is(.card,.cta>a,.card a.dl){background:none!important;border:0!important;box-shadow:none!important}
+:root:has(link[href*="veritas-apprendre-pont.css"]) body:not(#ap-pont):not(#ap-nu) .grid{gap:34px 26px!important;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))!important}
+:root:has(link[href*="veritas-apprendre-pont.css"]) body:not(#ap-pont):not(#ap-nu) .card{padding:6px 4px!important;align-items:center!important;text-align:center!important}
+:root:has(link[href*="veritas-apprendre-pont.css"]) body:not(#ap-pont):not(#ap-nu) .card :is(h3,.note){text-align:center!important}
+@media (max-width:600px){:root:has(link[href*="veritas-apprendre-pont.css"]) body:not(#ap-pont):not(#ap-nu) .card.cv{align-items:flex-start!important}:root:has(link[href*="veritas-apprendre-pont.css"]) body:not(#ap-pont):not(#ap-nu) .card.cv :is(h3,.note){text-align:left!important}}
+@media (min-width:601px){:root:has(link[href*="veritas-apprendre-pont.css"]) body:not(#ap-pont):not(#ap-nu) .grid:has(.cv) .card:not(.cv)>.ico{height:176px!important;display:flex!important;align-items:center!important;justify-content:center!important}}
+:root:has(link[href*="veritas-apprendre-pont.css"]) body:not(#ap-pont):not(#ap-nu) .card>.ico{align-self:center!important;margin:0 auto 10px!important}
+:root:has(link[href*="veritas-apprendre-pont.css"]) body:not(#ap-pont):not(#ap-nu) .card a.dl{align-self:center!important;padding:6px 0!important;width:auto!important;min-height:0!important;justify-content:center!important;flex:none!important}
+:root:has(link[href*="veritas-apprendre-pont.css"]) body:not(#ap-pont):not(#ap-nu) .card a.dl:hover{background:none!important;text-decoration:underline!important;text-underline-offset:4px}
+:root:has(link[href*="veritas-apprendre-pont.css"]) body:not(#ap-pont):not(#ap-nu) .card a.dl .pill{display:none!important}
+/* l'icône à gauche, centrée sur la hauteur du texte */
+:root:has(link[href*="veritas-apprendre-pont.css"]) body:not(#ap-pont):not(#ap-nu) .intro{background:none!important;border:0!important;border-radius:0!important;padding:6px 0!important;position:relative!important}
+:root:has(link[href*="veritas-apprendre-pont.css"]) body:not(#ap-pont):not(#ap-nu) .intro:has(>.i:first-child){padding-left:52px!important}
+:root:has(link[href*="veritas-apprendre-pont.css"]) body:not(#ap-pont):not(#ap-nu) .intro>.i:first-child{position:absolute!important;left:0!important;top:50%!important;transform:translateY(-50%)!important;
+  width:36px!important;height:36px!important;margin:0!important}
+@media (max-width:600px){:root:has(link[href*="veritas-apprendre-pont.css"]) body:not(#ap-pont):not(#ap-nu) .card.cv a.dl{align-self:flex-start!important}}
