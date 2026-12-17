@@ -161,7 +161,13 @@
      plus court que `style="color:#8A3C22"`, et l'aperçu gratuit doit tenir
      sous 120 Ko. On rend ici la forme que le navigateur comprend. */
   function deplier(h) {
-    return h.replace(/ kb=([0-9A-F]{6})/g, ' style="background:#$1"')
+    /* `stroke-linejoin=round/>` : sans guillemets, le « / » entre dans la valeur
+       et la balise ne se ferme plus — tout le dessin qui suit disparaissait
+       (Thalès sans (MN), 17/12/2026). On remet les guillemets dans les figures. */
+    return h.replace(/<svg[\s\S]*?<\/svg>/g, function (f) {
+              return f.replace(/=([^\s"'=<>`]+)\/>/g, '="$1"/>');
+            })
+            .replace(/ kb=([0-9A-F]{6})/g, ' style="background:#$1"')
             .replace(/ k=([0-9A-F]{6})/g, ' style="color:#$1"')
             .replace(/<textarea /g, '<textarea aria-label="Ta réponse" ')
             .replace(/<input type=checkbox /g, '<input type=checkbox aria-label="Case à cocher" ');

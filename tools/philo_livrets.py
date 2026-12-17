@@ -132,7 +132,7 @@ def compacter(h: str) -> str:
     h = h.replace(' aria-label="Ta réponse" spellcheck="true"', "")
     h = h.replace(' aria-label="case à cocher"', "")
     h = re.sub(r' data-k="[^"]*"', "", h)
-    h = re.sub(r'="([^\s"\'=<>`]+)"', r"=\1", h)
+    h = re.sub(r'="([^\s"\'=<>`]+)"(?!/>)', r"=\1", h)
     return h
 
 

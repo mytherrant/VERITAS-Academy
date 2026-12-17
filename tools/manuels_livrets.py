@@ -61,7 +61,7 @@ def compacter(h: str) -> str:
     """Le HTML voyage dans une chaîne JSON : on ôte les guillemets d'attribut
     inutiles et les blancs entre balises (jamais dans <pre>)."""
     h = re.sub(r">\s*\n\s*<", "><", h)
-    h = re.sub(r'="([^\s"\'=<>`]+)"', r"=\1", h)
+    h = re.sub(r'="([^\s"\'=<>`]+)"(?!/>)', r"=\1", h)
     return h.strip()
 
 
