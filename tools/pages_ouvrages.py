@@ -176,13 +176,6 @@ FAMILLES["manuel"] = {
 }
 
 
-# Boutons de la fiche d'un livret : hors d'une .card, « a.dl » n'a aucun style.
-STYLE_MANUEL = (
-    '<style>.duo .bloc>a.dl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0 0;'
-    'padding:12px 16px;border:1px solid #d5dcea;border-radius:12px;background:#fff;font-weight:600;text-decoration:none}'
-    '.duo .bloc>a.dl#vrt-acheter{background:#F58220;border-color:#F58220}'
-    '.duo .bloc>a.dl#vrt-acheter,.duo .bloc>a.dl#vrt-acheter *{color:#1b1b1b!important}</style>')
-
 def famille(slug: str) -> dict:
     if slug.startswith("livret-"):
         return FAMILLES["manuel"]
@@ -478,7 +471,6 @@ def page(slug: str, o: dict) -> str:
   <p class="note"><a href="/livrets/">Tous les cahiers</a> ›
      {html.escape(simple)}</p>
 
-  {STYLE_MANUEL if manuel else ''}
   <div class="duo">
     <div class="bloc">
       {couverture}
