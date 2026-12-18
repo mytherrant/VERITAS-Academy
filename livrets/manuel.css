@@ -434,33 +434,37 @@ html,body{margin:0;background:#E9EBF2}
 .mo h2:has(> .n)>.n{display:inline-block;margin-right:10px}
 .mo h2:has(> .n)>small,.mo h2:has(> .n)>.niv{margin-left:.5em}
 
-/* ── OUVERTURES ÉPURÉES (Jacques, 17/12/2026 : « trop surchargé visuellement ») ──
-   Fond blanc, une seule couleur d'accent, ni dégradé, ni halo, ni trame, ni ombre. */
-.mo-seq{background:#fff;color:#2A3247;padding:26px 26px 20px;border-bottom:1px solid #E3E7F0}
-.mo-seq::after,.mo-ouv::before,.mo-ouv::after{display:none!important}
-.mo-seq .sur{color:var(--m);letter-spacing:.08em}
-.mo-seq h1{color:var(--navy);font-size:clamp(21px,3.4vw,27px);line-height:1.25;margin:8px 0 0}
-.mo-seq .sous{display:none} /* redit la liste des chapitres, juste dessous */
-.mo-seq .duo{gap:8px 32px;margin-top:14px}
-.mo-seq .duo>div{font-size:14.5px;color:#4A5064}
-.mo-seq .duo h4{color:var(--navy);text-transform:none;letter-spacing:0;font-size:14px}
-.mo-seq .duo li::marker{color:#A9B2C6}.mo-seq .duo ul>li::before{background:#A9B2C6!important}
-.mo-ouv{background:#fff;border-bottom:2px solid var(--m);padding:26px 26px 18px;gap:0 18px}
-.mo-ouv .num{width:auto;min-width:52px;height:auto;background:none;color:var(--m);box-shadow:none;transform:none;border-radius:0}
-.mo-ouv .num small{display:none}
-.mo-ouv .num b{color:var(--m);font-size:46px}
-.mo-ouv .k{letter-spacing:.08em}
-.mo-ouv h1{font-size:clamp(22px,3.6vw,29px);line-height:1.2}
-.mo-rub .lab{background:none!important;color:var(--m);box-shadow:none;border-radius:0;padding:0 0 0 26px;letter-spacing:.04em}
-.mo-rub .lab::first-letter,.mo-rub.exam .lab::first-letter{color:inherit}
-.mo-rub .lab[data-i]::before{background:currentColor}
-.mo-rub.meth .lab{color:var(--meth)}.mo-rub.point .lab,.mo-rub.exam .lab{color:var(--navy)}.mo-rub.corr .lab{color:var(--ret)}
-.mo-rub .niv{background:none;border:0;padding:0;color:#5A6377;font-weight:600}
-.mo-rub::after{height:1px;background:#DDE2EC}
-@media (max-width:560px){.mo-seq,.mo-ouv{padding:18px 15px 14px}.mo-ouv .num{min-width:38px;height:auto;width:auto}.mo-ouv .num b{font-size:34px}.mo-rub .lab{padding:0 0 0 15px}}
-.mo h2>.n{background:none!important;color:var(--m)!important;box-shadow:none!important;border-radius:0;min-width:0;width:auto;height:auto;padding:0;font-size:1em;margin-right:.1em}
+/* ── OUVERTURES (Jacques, 17/12/2026 au soir) : la mise en forme d'origine revient (bandeau de séquence,
+   pastille de chapitre, étiquettes pleines) ; la version épurée du matin était « moins captivante ».
+   Seul le bleu nuit des FONDS s'allège (--nuit) ; les titres écrits gardent --navy, pour la lecture. ── */
+.mo{--nuit:#3A62B0;--or-clair:#FFE39A}
+.mo-seq{background:linear-gradient(120deg,#2F55A4 0%,#4670BF 70%,var(--m) 140%)}
+.mo-seq .sur,.mo-seq .duo h4{color:var(--or-clair)}
+.mo h2 .n,.mo-capa ol li::before,.ex>.n.c,.ex.comp>.n{background:var(--nuit);color:#fff}
+.mo-rub.point .lab,.epreuve>.t{background:var(--nuit)}
+.mo-rub.exam .lab{background:linear-gradient(90deg,var(--nuit),#4F78C2)}
+.epreuve{border-color:var(--nuit)}
+/* soulignements des sujets imprimés */
 .mo u{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}.mo s{color:#7A8296}
-.mo-capa{border-top:0;padding:0;margin-top:20px}
-.mo .mo-capa h3{position:static;background:none;color:var(--m);box-shadow:none;border-radius:0;padding:0;font-size:15px;letter-spacing:.04em;margin:0 0 8px;align-items:center;gap:8px}
-.mo .mo-capa h3::before{background:currentColor}
-.mo-capa ol li::before{background:none;color:var(--m);flex-basis:14px;height:auto;line-height:inherit;font-size:14px;margin:0;text-align:left}
+/* fond de page blanc : plus de gris autour de la feuille, ni d'ombre */
+html,body{background:#fff}
+#ph-page{box-shadow:none}
+#ph-pied a{box-shadow:none;border:1px solid #DDE3EF}
+/* tableaux : contour arrondi et quadrillage fin à la couleur de la matière */
+.mo{--trait:#D5DAE6;--trait:color-mix(in srgb,var(--m) 30%,#fff);--raie:color-mix(in srgb,var(--m2) 45%,#fff)}
+.tab table{border:1.5px solid var(--m);border-radius:10px}
+.tab th,.tab td{border:0;border-right:1px solid var(--trait);border-bottom:1px solid var(--trait);padding:9px 12px}
+.tab th{border-right-color:rgba(255,255,255,.4)}
+.tab tr>:last-child{border-right:0}
+.tab tr:last-child>*{border-bottom:0}
+.tab tr:nth-child(odd) td{background:var(--raie)}
+.tab tr:has(>td)>th{background:var(--m2);color:var(--m3);border-right-color:var(--trait)}
+.tab td.vide{border:0;border-right:1px solid var(--trait);border-bottom:1px solid var(--trait)}
+/* puces : disque net cerclé d'un halo, anneau au deuxième niveau */
+.mo ul:not(.q)>li::before{left:-1.1em;top:.58em;width:.44em;height:.44em;border-radius:50%;transform:none;box-shadow:0 0 0 .17em color-mix(in srgb,var(--puce) 20%,transparent)}
+.mo ul:not(.q) ul:not(.q)>li::before{box-sizing:border-box;background:none;border:.11em solid var(--puce);box-shadow:none}
+.mo-seq .duo ul>li::before{box-shadow:0 0 0 .17em rgba(255,201,60,.25)}
+.mo h3:not(.mo-capa h3)::before{border-radius:50%;transform:none}
+.epreuve>.t span{color:var(--or-clair)}
+/* pages de corrigés : la police du site est plus large, le petit mot sortait de la pastille */
+.cm-corr .mo-ouv .num small{display:none}
