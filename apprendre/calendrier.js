@@ -809,5 +809,5 @@
 
   W.VRT = W.VRT || {};
   W.VRT.annee = { SESSION: SESSION, rendre: rendre, echeances: echeances, examen: examen, situation: situation,
-    SEMAINES: SEMAINES, NB_COURS: NB_COURS, sequencesDe: sequencesDe, semaineDe: semaineDe, plan: plan, bilan: bilan, kCourant: kCourant, maSemaine: maSemaine, edtRevision: edtRevision, semaine: semaine, aujourdhui: aujourdhui, proposer: proposer };
+    SEMAINES: SEMAINES, NB_COURS: NB_COURS, sequencesDe: sequencesDe, semaineDe: semaineDe, plan: plan, bilan: bilan, kCourant: kCourant, maSemaine: maSemaine, edtRevision: edtRevision, semaine: semaine, aujourdhui: aujourdhui, proposer: proposer, TRONC: TRONC };
 })(window);

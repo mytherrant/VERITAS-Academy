@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/assets/panneaux-abo.css?v=20261208i">
 <link rel="stylesheet" href="jeu.css?v=20261112v">
 <link rel="stylesheet" href="modele.css?v=20261120a">
-<link rel="stylesheet" href="niveau.css?v=20261218a">
+<link rel="stylesheet" href="niveau.css?v=20261218m">
 </head>
 <body class="eleve nv bil">
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -29,8 +29,8 @@
 <script src="charge.js?v=1fb6b181"></script>
 <script src="ressources.js?v=20261217n"></script>
 <script src="commun.js?v=z20261218a"></script>
-<script src="niveau-moteur.js?v=20261218b"></script>
-<script src="calendrier.js?v=s20261218e"></script>
+<script src="niveau-moteur.js?v=20261218m"></script>
+<script src="calendrier.js?v=s20261218m"></script>
 <script>
 (function () {
   "use strict";
@@ -44,9 +44,19 @@
   var c = R.c, P = N.priorites(R), ex = Y.examen(c), lus = A.lire("lus", {}), seq = A.seqEnCours || 1;
   var forts = P.filter(function (p) { return p.etat === "solide" || p.etat === "voie"; }), faibles = P.filter(function (p) { return forts.indexOf(p) < 0; });
   var tete = (faibles.length ? faibles : P).slice(0, 2);
-  var matsDe = function (d) { return N.DOMAINES[d].mats.filter(function (m) { return A.PAR_ID[m] && Y.plan(c, m).some(function (x) { return x.length; }); }); };
+  /* 18/12/2026 — les matières qui inquiètent l'élève (plusieurs), et celles que le test n'a pas pu évaluer. */
+  var SO = N.soucisDe(R), NT = N.nonTestees(R);
+  var aPlan = function (m) { return A.PAR_ID[m] && Y.plan(c, m).some(function (x) { return x.length; }); };
+  /* Dans un domaine (les sciences : physique, chimie, SVT), d'abord la matière qui inquiète, puis la plus lourde. */
+  var matsDe = function (d) {
+    return N.DOMAINES[d].mats.filter(aPlan).map(function (m, i) { return [m, i]; }).sort(function (a, b) {
+      return (SO.indexOf(b[0]) >= 0) - (SO.indexOf(a[0]) >= 0) || (N.coef(c, b[0]) || 0) - (N.coef(c, a[0]) || 0) || a[1] - b[1];
+    }).map(function (x) { return x[0]; });
+  };
   var liste = function (l) { return l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " et " + l[l.length - 1]; };
-  var noms = function (l) { return liste(l.map(function (p) { return p.nom.toLowerCase(); })); };
+  /* « SVT », « ECM » gardent leurs capitales ; « Philosophie » devient « philosophie ». */
+  var bas = function (nom) { return /^[A-Z]{2}/.test(nom) ? nom : nom.charAt(0).toLowerCase() + nom.slice(1); };
+  var noms = function (l) { return liste(l.map(function (p) { return bas(p.nom); })); };
   var ouvert = A.CL_PAYANTES.indexOf(c) < 0;   // classes dont les leçons rédigées sont en accès libre
   var offreActive = (A.cfg.offre || {}).actif !== false;
   /* La mention : celle que l'élève a choisie, sinon une marche au-dessus de son test. */
@@ -57,7 +67,8 @@
   var jours = ex ? Math.max(0, Math.ceil((new Date(Y.SESSION[ex.nom].ecrit[0] + "T07:30:00+01:00") - Date.now()) / 864e5)) : 0;
   var h = '<section class="bl-tete"><div><h1>' + (R.pre ? esc(R.pre) + ", voilà" : "Voilà") + ' ton point de départ.</h1><p class="chapo">' +
     (forts.length ? "Tu as déjà des appuis en " + esc(noms(forts)) + ". " : "") +
-    (faibles.length ? "Le plus gros de tes progrès viendra de : " + esc(noms(faibles)) + ". On commence par là, ensemble." : "On consolide, et on prend de l'avance.") + '</p>' +
+    (faibles.length ? "Le plus gros de tes progrès viendra de : " + esc(noms(faibles)) + ". On commence par là, ensemble." : "On consolide, et on prend de l'avance.") +
+    (NT.length ? " Tu nous as aussi signalé " + esc(noms(NT)) + " : ton plan " + (NT.length > 1 ? "leur" : "lui") + " fait une place." : "") + '</p>' +
     '<p class="bl-merci">Tu as pris le temps de regarder honnêtement où tu en es. C\'est le premier geste de ceux qui réussissent, et tu l\'as fait.</p></div>' +
     (ex && jours ? '<p class="bl-jours"><b>' + jours + '</b> jours avant les écrits du ' + esc(ex.nom) + '<small>Assez pour changer beaucoup de choses.</small></p>' : '') + '</section>';
 
@@ -88,6 +99,32 @@
   }
   h += '</section>';
 
+  /* ── Les matières signalées sans questions dans ce test (ECM, informatique… ou au-delà de deux de plus) :
+     jamais un bilan vide. On montre ce que VÉRITAS a pour elles, sinon on le dit. ── */
+  var epreuvesDe = function (m) { return A.resDeMatiere(c, m).filter(function (id) { var it = RS.items[id]; return it && it.t === "epreuve" && it.u; }); };
+  function premiereLecon(m) {
+    var id = Object.keys(LE).filter(function (k) { var L = LE[k]; return L.c === c && L.m === m && !L.verrou && !lus[k]; })[0];
+    if (id) return id;
+    var pl = Y.plan(c, m), k = Math.max(0, Y.kCourant(new Date()));
+    for (var j = 0; j < pl.length; j++) { var f = pl[(k + j) % pl.length].filter(function (L) { return L.id && LE[L.id] && !lus[L.id]; })[0]; if (f) return f.id; }
+    return null;
+  }
+  var lienLecon = function (id) { var L = LE[id]; return '<li><a href="lecon.html?id=' + esc(id) + '">' + A.icoM(A.PAR_ID[L.m], 36) + '<span class="t"><b>' + esc(L.titre) + '</b><small>' + esc(A.PAR_ID[L.m].nom) + (L.duree ? ' · ' + L.duree + ' min' : '') + '</small></span><span class="g' + (L.verrou ? ' v">Début offert' : '">Gratuite') + '</span></a></li>'; };
+  var de = function (nom) { return (/^[aeiouyéèh]/i.test(nom) ? "d'" : "de ") + nom; };
+  if (NT.length) {
+    h += '<section class="bl-s" id="signalees"><h2>Les matières que tu nous as signalées</h2><p>Ce test n\'a pas encore de questions pour ' + (NT.length > 1 ? "elles" : "elle") + ' : voici par où commencer.</p><ul class="bl-mat">' + NT.map(function (x) {
+      var m = x.m, nom = A.PAR_ID[m].nom, id = premiereLecon(m), cah = A.cahierPour(c, m), ep = epreuvesDe(m), an = ep.filter(function (i) { return RS.items[i].an; }).length, li = "";
+      if (id) li += lienLecon(id);
+      else if (aPlan(m)) li += '<li><a href="matiere.html?c=' + encodeURIComponent(c) + '&m=' + m + '">' + A.icoM(A.PAR_ID[m], 36) + '<span class="t"><b>Le programme ' + esc(de(bas(nom))) + ' en ' + esc(c) + '</b><small>Les chapitres dans l\'ordre officiel</small></span></a></li>';
+      if (cah && cah.h) li += '<li><a href="' + esc(cah.h) + '">' + A.icoM(A.PAR_ID[m], 36) + '<span class="t"><b>' + esc(cah.t) + '</b><small>' + esc(cah.d) + '</small></span><span class="g v">Feuilleter</span></a></li>';
+      if (ep.length) li += '<li><a href="ressources.html?c=' + encodeURIComponent(c) + '&m=' + m + '&f=epreuve">' + A.icoM(A.PAR_ID[m], 36) + '<span class="t"><b>' + ep.length + ' épreuve' + (ep.length > 1 ? 's' : '') + ' ' + esc(de(nom)) + ' avec corrigé</b><small>' + (an ? an + ' sujet' + (an > 1 ? 's' : '') + ' officiel' + (an > 1 ? 's' : '') + ' compris' : 'Au format de tes devoirs') + '</small></span></a></li>';
+      var poids = x.coef ? ' <small>coef. ' + x.coef + (x.fort ? ', 1er groupe' : '') + '</small>' : '';
+      return '<li><h3>' + esc(nom) + poids + '</h3>' + (li
+        ? '<p>' + (id ? "Commence par cette leçon, puis fais son quiz." : "Pas encore de leçon rédigée ici : appuie-toi sur ce qui suit.") + '</p><ul class="bl-le">' + li + '</ul>'
+        : '<p>Pour être honnêtes avec toi : VÉRITAS n\'a encore ni leçon, ni livret, ni épreuve ' + esc(de(bas(nom))) + ' en ' + esc(c) + '. Pose tes questions au Prof. Ambassa, ou demande un suivi particulier plus bas : un professeur t\'aidera.</p>') + '</li>';
+    }).join("") + '</ul></section>';
+  }
+
   /* ── Feuille de route : leçons, épreuve de séquence, examen blanc, sujets officiels ── */
   function leconsDe(d) {
     var out = [], ms = matsDe(d), k = Y.kCourant(new Date());
@@ -108,7 +145,11 @@
     ids.forEach(function (id) { var L = LE[id]; les += '<li><a href="lecon.html?id=' + esc(id) + '">' + A.icoM(A.PAR_ID[L.m], 36) + '<span class="t"><b>' + esc(L.titre) + '</b><small>' + esc(A.PAR_ID[L.m].nom) + (L.duree ? ' · ' + L.duree + ' min' : '') + '</small></span><span class="g' + (L.verrou ? ' v">Début offert' : '">Gratuite') + '</span></a></li>'; });
     if (!ids.length) matsDe(p.d).slice(0, 1).forEach(function (m) { les += '<li><a href="matiere.html?c=' + encodeURIComponent(c) + '&m=' + m + '">' + A.icoM(A.PAR_ID[m], 36) + '<span class="t"><b>Le programme ' + (/^[aeiouyéèh]/i.test(A.PAR_ID[m].nom) ? "d'" : "de ") + esc(A.PAR_ID[m].nom.toLowerCase()) + ' en ' + esc(c) + '</b><small>Les chapitres dans l\'ordre officiel</small></span></a></li>'; });
   });
+  NT.filter(function (x) { return x.fort; }).concat(NT.filter(function (x) { return !x.fort; })).slice(0, 2).forEach(function (x) {
+    var id = premiereLecon(x.m); if (id && !vu[id]) { vu[id] = 1; les += lienLecon(id); }
+  });
   var premiere = (/href="([^"]+)"/.exec(les) || [])[1];
+  var tetes = noms(tete.concat(NT.slice(0, 2)));
 
   /* Les épreuves des matières prioritaires, choisies dans le catalogue réel. */
   var ent = [], nSeq = 0, nBlanc = 0;
@@ -118,7 +159,12 @@
       if (e.seq || e.blanc || e.annale) { e.m = m; ent.push(e); nSeq += e.packSeq; nBlanc += e.packBlanc; }
     });
   });
-  ent = ent.slice(0, 3);
+  NT.forEach(function (x) {
+    if (!aPlan(x.m) && !epreuvesDe(x.m).length) return;
+    var e = N.entrainement(A.resDeMatiere(c, x.m), RS.items, seq);
+    if (e.seq || e.blanc || e.annale) { e.m = x.m; ent.push(e); nSeq += e.packSeq; nBlanc += e.packBlanc; }
+  });
+  ent = ent.slice(0, 4);
   var acces = function (it) { return it.ab ? '<span class="g v">Avec le pack</span>' : '<span class="g">Gratuit</span>'; };
   var epr = function (cle) {
     return ent.filter(function (e) { return e[cle]; }).map(function (e) { var x = e[cle];
@@ -129,7 +175,7 @@
     return '<li><p class="bl-quand">' + quand + '</p><h3>' + titre + '</h3><p>' + texte + '</p>' + (liste ? '<ul class="bl-le">' + liste + '</ul>' : '') + (apres || '') + '</li>';
   };
   var r1 = epr("seq"), r2 = epr("blanc"), r3 = epr("annale");
-  var route = etape("Dès aujourd'hui", "Les leçons qui comptent", "Une leçon et son quiz par jour, en commençant par " + esc(noms(tete)) + ".", les,
+  var route = etape("Dès aujourd'hui", "Les leçons qui comptent", "Une leçon et son quiz par jour, en commençant par " + esc(tetes) + ".", les,
     premiere ? '<div class="nv-act"><a class="nv-or" href="' + premiere + '">Commencer ma première leçon</a></div>' : '');
   if (r1) route += etape("À la fin de la séquence " + seq, "L'épreuve de séquence", "Fais-la comme un devoir surveillé : en temps limité, sans aide. Puis regarde calmement ce qui t'a manqué : c'est là que tu progresses.", r1);
   if (r2) route += etape("Ce trimestre", "L'examen blanc", "Le vrai test de ton cap : <b class=\"jsNote\">" + M.note + "</b> sur 20 ou plus, et tu sais que <span class=\"jsCap\">" + esc(cap(M)) + "</span> est à ta portée.", r2);
@@ -141,15 +187,16 @@
   h += '<section class="bl-s" id="route"><h2>Ton plan pour <span class="jsCapC">' + esc(ex ? "la mention " + M.nom : M.note + " de moyenne") + '</span></h2><p>Tout est déjà choisi pour toi : ta classe, ta séquence, tes priorités. Il ne te reste qu\'à avancer, une étape après l\'autre.</p><ol class="bl-route">' + route + '</ol></section>';
 
   /* ── Emploi du temps ── */
-  h += '<section class="bl-s" id="edt"><h2>Ton emploi du temps</h2><p>Le secret des mentions, c\'est la régularité : un peu chaque jour vaut mieux que tout la veille. Dis-nous le temps que tu as. ' + esc(tete.map(function (p) { return p.nom; }).join(" et ")) + (tete.length > 1 ? " passent" : " passe") + ' en premier.</p>' +
+  h += '<section class="bl-s" id="edt"><h2>Ton emploi du temps</h2><p>Le secret des mentions, c\'est la régularité : un peu chaque jour vaut mieux que tout la veille. Dis-nous le temps que tu as. ' + esc(liste(tete.concat(NT.slice(0, 2)).map(function (p) { return p.nom; }))) + (tete.length + Math.min(2, NT.length) > 1 ? " passent" : " passe") + ' en premier.</p>' +
     '<fieldset class="nv-ch"><legend>Combien d\'heures par semaine, en plus des cours ?</legend><div class="nv-cx">' + [2, 4, 6, 8].map(function (n) { return '<label><input type="radio" name="h" value="' + n + '"' + (n === 4 ? " checked" : "") + '>' + n + ' h</label>'; }).join("") + '</div></fieldset>' +
     '<fieldset class="nv-ch"><legend>Quand es-tu le plus disponible ?</legend><div class="nv-cx">' + [["apres", "Après les cours"], ["soir", "Le soir"], ["weekend", "Surtout le week-end"]].map(function (x, i) { return '<label><input type="radio" name="m" value="' + x[0] + '"' + (i ? "" : " checked") + '>' + x[1] + '</label>'; }).join("") + '</div></fieldset>' +
     '<div class="bl-edt" id="edtG"></div><p class="nv-note" id="edtN"></p><div class="nv-act"><button type="button" class="nv-or" id="edtOk">Garder cet emploi du temps</button><span role="status" class="bl-ok" id="edtS"></span></div></section>';
 
   /* ── Ouvrages : les livrets de la classe, puis les œuvres au programme ── */
-  var dejaL = {}, livres = [];
-  P.forEach(function (p) { matsDe(p.d).forEach(function (m) { var l = A.cahierPour(c, m); if (l && l.h && !dejaL[l.h]) { dejaL[l.h] = 1; livres.push([l, m]); } }); });
-  livres = livres.slice(0, 3);
+  var dejaL = {}, livres = [], livre = function (m) { var l = A.cahierPour(c, m); if (l && l.h && !dejaL[l.h]) { dejaL[l.h] = 1; livres.push([l, m]); } };
+  SO.forEach(function (m) { if (A.PAR_ID[m]) livre(m); });
+  P.forEach(function (p) { matsDe(p.d).forEach(livre); });
+  livres = livres.slice(0, 4);
   var oeuvres = (RS.mat[c + "|francais"] || []).filter(function (id) { var it = RS.items[id]; return it && it.t === "oeuvre"; }).slice(0, 3);
   if (livres.length || oeuvres.length) h += '<section class="bl-s"><h2>Tes ouvrages</h2><p>Écrits pour ta classe, au programme officiel, leçon par leçon. Feuillette-les avant de choisir : commence par la matière qui compte le plus pour toi.</p><ul class="bl-le">' +
     livres.map(function (x) { return '<li><a href="' + esc(x[0].h) + '">' + A.icoM(A.PAR_ID[x[1]], 36) + '<span class="t"><b>' + esc(x[0].t) + '</b><small>' + esc(x[0].d) + '</small></span><span class="g v">Feuilleter</span></a></li>'; }).join("") +
@@ -168,16 +215,16 @@
 
   /* ── Quelqu'un à côté de toi : message WhatsApp rédigé, envoyé par l'élève seulement ── */
   function resume() {
-    return "Classe : " + c + "\nObjectif : " + cap(M) + "\n" + P.map(function (p) { return p.nom + " : " + N.ETATS[p.etat].nom.toLowerCase(); }).join("\n") + "\nLecture : " + N.ETATS[el].nom.toLowerCase();
+    return "Classe : " + c + "\nObjectif : " + cap(M) + (SO.length ? "\nMatières qui m'inquiètent : " + SO.filter(function (m) { return A.PAR_ID[m]; }).map(function (m) { return A.PAR_ID[m].nom; }).join(", ") : "") + "\n" + P.map(function (p) { return p.nom + " : " + N.ETATS[p.etat].nom.toLowerCase(); }).join("\n") + "\nLecture : " + N.ETATS[el].nom.toLowerCase();
   }
   var wa = function (num, t) { return "https://wa.me/" + num + "?text=" + encodeURIComponent(t); };
   var dem = function (quoi) { return wa(A.WA, "Bonjour VÉRITAS, je viens de faire le test de niveau sur Apprendre.\n\n" + resume() + "\n\nJe souhaite un devis : " + quoi + ".\nVille et quartier : "); };
   var demCoach = function () { return dem(ex ? "coaching pour le " + ex.nom + ", mention " + M.nom : "coaching de méthode"); };
-  var demSuivi = function () { return dem("suivi particulier en " + noms(tete)); };
+  var demSuivi = function () { return dem("suivi particulier en " + tetes); };
   var parents = function () { return wa("", "J'ai fait mon test de niveau sur VÉRITAS. Voici mon bilan :\n\n" + resume() + (ex && jours ? "\n\nIl reste " + jours + " jours avant les écrits du " + ex.nom + "." : "") + (R.engage ? "\n\nJ'ai pris un engagement : suivre mon plan chaque jour." : "") + "\n\nhttps://veritas-school.com/apprendre/"); };
   if ((A.cfg.offre || {}).humainActif !== false) h += '<section class="bl-s"><h2>On avance avec toi</h2><p>Certains élèves ont besoin d\'un adulte qui les connaît, les relance et croit en eux. Si c\'est ton cas, écris-nous, ou demande à tes parents de le faire : ton bilan est déjà dans le message, tu n\'as rien à réexpliquer. ' + esc(A.HUMAIN.tarif) + '</p><div class="bl-acc">' +
     '<div><h3>' + (ex ? "Coaching " + esc(ex.nom) : "Coaching de méthode") + '</h3><p>' + (ex ? "Un professeur prépare avec toi <span class=\"jsCap\">" + esc(cap(M)) + "</span> : planning de révision, sujets d'examen travaillés ensemble, méthode pour le jour J." : "Un professeur t'aide à t'organiser, à préparer tes évaluations et à garder le rythme.") + '</p><a class="nv-lien" id="waC" target="_blank" rel="noopener" href="' + esc(demCoach()) + '">Demander un coaching</a></div>' +
-    '<div><h3>Suivi particulier</h3><p>Un professeur attitré en ' + esc(noms(tete)) + ', qui suit tes progrès semaine après semaine, en visio ou à domicile à Douala et environs.</p><a class="nv-lien" id="waS" target="_blank" rel="noopener" href="' + esc(demSuivi()) + '">Demander un suivi</a></div></div></section>';
+    '<div><h3>Suivi particulier</h3><p>Un professeur attitré en ' + esc(tetes) + ', qui suit tes progrès semaine après semaine, en visio ou à domicile à Douala et environs.</p><a class="nv-lien" id="waS" target="_blank" rel="noopener" href="' + esc(demSuivi()) + '">Demander un suivi</a></div></div></section>';
 
   /* ── L'engagement et le vœu : finir sur une promesse partagée, pas sur un prix ── */
   var dateFr = function (iso) { return new Date(iso + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" }); };
@@ -219,10 +266,19 @@
   };
 
   /* L'aperçu est calculé par calendrier.js : c'est exactement la semaine qui sera installée. */
-  var prio = []; P.forEach(function (p) { matsDe(p.d).forEach(function (m) { prio.push(m); }); });
+  /* Les priorités du test d'abord, puis les matières signalées que le test n'a pas évaluées, puis le reste. */
+  var prio = [], pousse = function (m) { if (prio.indexOf(m) < 0) prio.push(m); };
+  tete.forEach(function (p) { matsDe(p.d).forEach(pousse); });
+  NT.forEach(function (x) { if (aPlan(x.m)) pousse(x.m); });
+  P.forEach(function (p) { matsDe(p.d).forEach(pousse); });
+  /* « Ma semaine » suit le tronc commun par défaut : une LV2 ou une option signalée doit y entrer. */
+  var avecSoucis = function (mats) {
+    var base = Array.isArray(mats) && mats.length ? mats.slice() : (Y.TRONC || []).slice(), plus = SO.filter(function (m) { return aPlan(m) && base.indexOf(m) < 0; });
+    return plus.length && base.length ? base.concat(plus) : mats;
+  };
   var J = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
   var val = function (n) { return Z.querySelector('input[name="' + n + '"]:checked').value; };
-  function reglage() { var a = A.lire("edt", null) || {}; return { jours: N.creneaux(+val("h"), val("m")), cours: a.cours || {}, mats: a.mats, prio: prio }; }
+  function reglage() { var a = A.lire("edt", null) || {}; return { jours: N.creneaux(+val("h"), val("m")), cours: a.cours || {}, mats: avecSoucis(a.mats), prio: prio }; }
   function dessiner() {
     var X = reglage(), S = Y.proposer(c, X), g = document.getElementById("edtG"), ok = document.getElementById("edtOk");
     document.getElementById("edtS").textContent = "";
