@@ -382,6 +382,8 @@ jobs:
       #    nouvel élève ne lit pas « 183 leçons à rattraper ».
       - name: 📅 Apprendre place-t-il chaque leçon dans la bonne semaine ?
         run: node tests/banc_apprendre_semaine.cjs
+      - name: Test de niveau de l'élève (questions, adaptatif, bilan, emploi du temps)
+        run: node tests/banc_niveau_eleve.cjs
 
       # ── 🧾 UN PAIEMENT QUI N'OUVRE RIEN DOIT SE VOIR. camerpayGrant() posait
       #    `granted` sur la seule lisibilité de la base : un octroi qui n'avait
@@ -1600,7 +1602,7 @@ jobs:
           #    depuis apprendre/_src/ : les sources restent dans le dépôt, hors ligne.
           #    ÉCHEC BRUYANT si un fichier manque : les quatre pages les chargent tous.
           if [ -d apprendre ]; then
-            for f in index.html matiere.html lecon.html manuel.html ressources.html labo.html notes.html ressources.js verrou.js labo.js charge.js apprendre.css jeu.css commun.js jeu.js calendrier.js lecons.js progressions.js scenes.js atelier.js tuteur.js; do
+            for f in index.html niveau.html bilan.html niveau.css niveau-moteur.js matiere.html lecon.html manuel.html ressources.html labo.html notes.html ressources.js verrou.js labo.js charge.js apprendre.css jeu.css commun.js jeu.js calendrier.js lecons.js progressions.js scenes.js atelier.js tuteur.js; do
               if [ ! -f "apprendre/$f" ]; then
                 echo "::error title=Apprendre incomplet::apprendre/$f manque (régénérez avec 'python tools/build_apprendre.py'). Déploiement ANNULÉ."
                 exit 1

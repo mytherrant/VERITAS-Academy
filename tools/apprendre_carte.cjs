@@ -144,7 +144,7 @@ exports.outils = [
   { id:"o_sujet", t:"direct", ti:"Le sujet du jour", d:"Un sujet à traiter chaque jour, la réponse le soir.", u:"/app.html#sujet-du-jour" },
   { id:"o_erreurs", t:"direct", ti:"Mes erreurs à revoir", d:"Les questions manquées, à refaire.", u:"/app.html#erreurs" },
   { id:"o_mes_eval", t:"direct", ti:"Évaluations de ma classe", d:"Celles que tes enseignants ont ouvertes.", u:"/app.html#mes-evaluations", compte:1 },
-  { id:"o_positionnement", t:"direct", ti:"Tester mon niveau", d:"10 questions, tes forces et tes lacunes.", u:"/app.html#positionnement" },
+  { id:"o_positionnement", t:"direct", ti:"Tester mon niveau", d:"10 minutes : ton niveau, tes leçons, ton emploi du temps.", u:"/apprendre/niveau.html" },
   { id:"o_simulateur", t:"direct", ti:"Examen blanc", d:"Sujet officiel, chronomètre, note.", u:"/app.html#simulateur", c:EXAMENS },
   { id:"o_battles", t:"defis", ti:"Battles de la semaine", d:"10 QCM face aux élèves de ton cycle, classement hebdomadaire.", u:"/app.html#battles", compte:1 },
   { id:"o_classes", t:"defis", ti:"Classes et forum", d:"Échanger avec ta classe et poser tes questions.", u:"/app.html#classes" },

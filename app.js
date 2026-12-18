@@ -37955,65 +37955,12 @@ window.pgParrainageEns = function(){
     + '<button class="btn" style="background:#C9A227;color:#142554;border:none;font-weight:700" onclick="genCertificatAmbassadeur()">🏅 Mon certificat d’ambassadeur</button></div></div>';
 };
 
-// ══ v1.9 (#3) — TEST DE POSITIONNEMENT (diagnostic forces/faiblesses) ════════
-// 10 questions adaptées au profil (banque battle profil-aware). Affiche un bilan
-// par thème, mémorise sur le compte et injecte les ratés dans « Mes erreurs à
-// revoir ». Transforme un site de ressources en outil qui FAIT progresser.
-window.mPositionnement=function(){
-  var qs=(typeof _generateBattleQuestions==='function')?_generateBattleQuestions():[];
-  if(!qs||qs.length<5){ if(typeof toast==='function') toast('Test indisponible pour le moment','warn'); return; }
-  window._posState={qs:qs.slice(0,10), i:0, ok:0, byTopic:{}};
-  M('🎯 Test de positionnement','Réponds à '+Math.min(10,qs.length)+' questions — découvre tes forces et tes points à travailler',
-    '<div id="posBox"></div>',
-    '<button class="btn bo" onclick="cm()">Plus tard</button>', true);
-  _posRender();
-};
-window._posRender=function(){
-  var s=window._posState; if(!s) return;
-  var box=document.getElementById('posBox'); if(!box) return;
-  if(s.i>=s.qs.length){ _posFinish(); return; }
-  var q=s.qs[s.i];
-  var opts=['a','b','c','d'].filter(function(L){return q[L]!=null&&q[L]!=='';});
-  box.innerHTML='<div style="margin-bottom:10px"><div style="height:6px;background:#EEF1F7;border-radius:99px;overflow:hidden"><div style="height:100%;width:'+Math.round(s.i/s.qs.length*100)+'%;background:linear-gradient(90deg,#2563EB,#FFC93C)"></div></div>'
-    +'<div style="font-size:11px;color:var(--ink4);margin-top:4px">Question '+(s.i+1)+' / '+s.qs.length+'</div></div>'
-    +'<div style="font-weight:700;font-size:15px;color:#142554;margin-bottom:14px;line-height:1.5">'+_esc(q.q)+'</div>'
-    +opts.map(function(L){return '<button class="btn" style="display:block;width:100%;text-align:left;margin-bottom:8px;background:#fff;border:1.5px solid #E5E7EB;color:#142554;padding:11px 14px;border-radius:10px;font-size:14px" onclick="_posAnswer(\''+L+'\')">'+L.toUpperCase()+'. '+_esc(q[L])+'</button>';}).join('');
-};
-window._posAnswer=function(L){
-  var s=window._posState; if(!s) return;
-  var q=s.qs[s.i];
-  var topic=(q.src||'Général').replace(/^Quiz\s+/,'').substring(0,26);
-  if(!s.byTopic[topic]) s.byTopic[topic]={ok:0,n:0};
-  s.byTopic[topic].n++;
-  if(L===q.ok){ s.ok++; s.byTopic[topic].ok++; }
-  else if(typeof _recordMissed==='function'){ _recordMissed({q:q.q,a:q.a,b:q.b,c:q.c,d:q.d,ok:q.ok,src:q.src||'Positionnement'}); }
-  s.i++;
-  _posRender();
-};
-window._posFinish=function(){
-  var s=window._posState; if(!s) return;
-  var pct=Math.round(s.ok/s.qs.length*100);
-  var topics=Object.keys(s.byTopic).map(function(t){var o=s.byTopic[t];return {t:t,pct:Math.round(o.ok/o.n*100),n:o.n};});
-  var strong=topics.filter(function(x){return x.pct>=70;}).sort(function(a,b){return b.pct-a.pct;});
-  var weak=topics.filter(function(x){return x.pct<50;}).sort(function(a,b){return a.pct-b.pct;});
-  // Mémoriser sur le compte
-  try{
-    if(typeof SES!=='undefined'&&SES&&SES.accountId){
-      var acc=(DB.visitorAccounts||[]).find(function(a){return a.id===SES.accountId;});
-      if(acc){ acc.positionnement={date:today(),score:pct,weak:weak.map(function(x){return x.t;}),strong:strong.map(function(x){return x.t;})}; save(); }
-    }
-    localStorage.setItem('_posDone','1');
-  }catch(e){}
-  var box=document.getElementById('posBox'); if(!box) return;
-  var bar=function(x){var c=x.pct>=70?'#3A8F73':x.pct>=50?'#F59E0B':'#C46F6F';return '<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>'+_esc(x.t)+'</span><span style="font-weight:700;color:'+c+'">'+x.pct+'%</span></div><div style="height:7px;background:#EEF1F7;border-radius:99px;overflow:hidden"><div style="height:100%;width:'+x.pct+'%;background:'+c+'"></div></div></div>';};
-  box.innerHTML='<div style="text-align:center;margin-bottom:14px"><div style="font-size:40px">'+(pct>=70?'🌟':pct>=50?'💪':'📚')+'</div>'
-    +'<div style="font-family:Libre Baskerville,Georgia,serif;font-size:30px;font-weight:700;color:#142554">'+pct+'%</div>'
-    +'<div style="font-size:12px;color:var(--ink4)">'+s.ok+' / '+s.qs.length+' bonnes réponses</div></div>'
-    +(strong.length?'<div style="font-weight:800;font-size:13px;color:#059669;margin:10px 0 6px">✅ Tes points forts</div>'+strong.slice(0,4).map(bar).join(''):'')
-    +(weak.length?'<div style="font-weight:800;font-size:13px;color:#AE5353;margin:12px 0 6px">🎯 À travailler en priorité</div>'+weak.slice(0,4).map(bar).join(''):'')
-    +'<div class="ib ibi mt12"><span>💡</span><span>Tes erreurs ont été ajoutées à <b>« Mes erreurs à revoir »</b>. Révise-les puis refais le test pour mesurer tes progrès.</span></div>'
-    +'<button class="btn bi" style="width:100%;margin-top:10px" onclick="cm();(typeof mErreursARevoir===\'function\'?mErreursARevoir():(typeof vShowSec===\'function\'?vShowSec(\'elearning\',null):0))"><svg class="vico bico" aria-hidden="true"><use href="#lc-book"/></svg>Réviser mes points faibles</button>';
-};
+// ══ TEST DE NIVEAU — 18/12/2026 ══════════════════════════════════════════════
+// L’ancien test (10 questions de battle tirées au hasard, sans lien avec le
+// programme de la classe) est retiré. Le test d’Apprendre suit le programme
+// officiel et les matières réelles de la classe, et donne un bilan, des leçons,
+// un emploi du temps et l’accompagnement. #positionnement y mène désormais.
+window.mPositionnement=function(){ location.href='/apprendre/niveau.html'; };
 
 // ══ v1.9 (#9) — KIT AMBASSADEUR ENSEIGNANT (fiche A4 imprimable) ════════════
 // Coût d'acquisition minimal : un répétiteur convaincu amène 30-60 élèves. Cette
@@ -51041,7 +50988,7 @@ window._espacePerso = function(role){
       ['lc-message','Demander au tuteur IA','if(typeof mAgentAmbassa===\'function\')mAgentAmbassa()'],
       /* 25/10/2026 — modules existants que l'élève ne trouvait nulle part
          (« les usagers ne savent pas qu'ils existent », Jacques). */
-      ['lc-target','Tester mon niveau (10 questions)','if(typeof mPositionnement===\'function\')mPositionnement()'],
+      ['lc-target','Faire mon test de niveau','if(typeof mPositionnement===\'function\')mPositionnement()'],
       ['lc-award','Ma progression &amp; mes badges','if(typeof mMonParcours===\'function\')mMonParcours()'],
       ['lc-compass','Mon orientation','vShowSec(\'orientation\',null)'],
       ['lc-game','Jeux éducatifs &amp; battles','if(typeof showJeuxEdu===\'function\')showJeuxEdu()'],
