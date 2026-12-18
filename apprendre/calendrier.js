@@ -557,8 +557,9 @@
   var JOURS = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
   var JOURS_L = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
   var EDT_DEFAUT = [{ h: "17:00", min: 60 }, { h: "17:00", min: 60 }, { h: "15:00", min: 60 }, { h: "17:00", min: 60 }, { h: "17:00", min: 45 }, { h: "09:00", min: 90 }, { h: "16:00", min: 45 }];
+  var ESSAI = null;   // réglages proposés par le bilan de niveau, le temps d'un calcul (proposer)
   function reglages() {
-    var r = A.lire("edt", null);
+    var r = ESSAI || A.lire("edt", null);
     if (!r || !Array.isArray(r.jours) || r.jours.length !== 7) r = { jours: EDT_DEFAUT.slice(), cours: {} };
     r.cours = r.cours && typeof r.cours === "object" ? r.cours : {};
     return r;
@@ -571,7 +572,12 @@
     var R = reglages(), sel = Array.isArray(R.mats) && R.mats.length ? R.mats : TRONC;
     var dispo = A.MATIERES.filter(function (m) { return plan(c, m.id).some(function (x) { return x.length; }); });
     var r = dispo.filter(function (m) { return sel.indexOf(m.id) >= 0; });
-    return r.length ? r : dispo;
+    if (!r.length) r = dispo;
+    /* Bilan de niveau (17/12/2026) : les matières prioritaires passent en tête, donc reçoivent les premiers créneaux. */
+    var prio = Array.isArray(R.prio) ? R.prio : [];
+    if (!prio.length) return r;
+    var rg = function (m) { var i = prio.indexOf(m.id); return i < 0 ? 99 : i; };
+    return r.map(function (m, i) { return [m, i]; }).sort(function (a, b) { return rg(a[0]) - rg(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; });
   }
   function dureeL(m) { return m >= 60 ? Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) : "") : m + " min"; }
   function heures() { var L = []; for (var h = 6; h <= 21; h++) { L.push(("0" + h).slice(-2) + ":00"); L.push(("0" + h).slice(-2) + ":30"); } return L; }
@@ -767,6 +773,15 @@
     el.setAttribute("data-vue", v);
   }
 
+  /* La semaine que donneraient ces réglages, sans rien enregistrer : le bilan de
+     niveau montre exactement l'emploi du temps qu'il propose d'installer. */
+  function proposer(c, R, now) {
+    if (!A || !NB_COURS) return null;
+    ESSAI = { jours: R.jours, cours: R.cours || {}, mats: R.mats, prio: R.prio };
+    try { var T = taches(c, now || new Date()); return T.length ? placer(T, reglages()) : null; }
+    finally { ESSAI = null; }
+  }
+
   /* Les séances prévues AUJOURD'HUI dans l'emploi du temps de révision :
      la « Leçon du jour » de l'accueil en est tirée, pour ne plus proposer une
      autre leçon que celle du planning. */
@@ -782,5 +797,5 @@
 
   W.VRT = W.VRT || {};
   W.VRT.annee = { SESSION: SESSION, rendre: rendre, echeances: echeances, examen: examen, situation: situation,
-    SEMAINES: SEMAINES, NB_COURS: NB_COURS, sequencesDe: sequencesDe, semaineDe: semaineDe, plan: plan, bilan: bilan, kCourant: kCourant, maSemaine: maSemaine, edtRevision: edtRevision, semaine: semaine, aujourdhui: aujourdhui };
+    SEMAINES: SEMAINES, NB_COURS: NB_COURS, sequencesDe: sequencesDe, semaineDe: semaineDe, plan: plan, bilan: bilan, kCourant: kCourant, maSemaine: maSemaine, edtRevision: edtRevision, semaine: semaine, aujourdhui: aujourdhui, proposer: proposer };
 })(window);

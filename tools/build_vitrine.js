@@ -917,7 +917,7 @@ const MENU = [
        pour la page Parents ; cette entrée y mène. */
     { t: 'Suivi au centre ou à domicile', d: 'Répétitions, classes virtuelles', i: 'lc-home', c: '#0E7C86', f: '#DDF2F4', vp: 'parents' },
     { t: 'Orientation',          d: 'Choisir sa série',            i: 'lc-compass',     c: '#0E7C86', f: '#DDF2F4', h: APP + '#orientation' },
-    { t: 'Tester son niveau',    d: 'Le point avant de commencer', i: 'lc-target',      c: '#B03A6E', f: '#FBE4EE', h: APP + '#positionnement' },
+    { t: 'Tester son niveau',    d: 'Le point avant de commencer', i: 'lc-target',      c: '#B03A6E', f: '#FBE4EE', h: 'apprendre/niveau.html' },
     { t: 'Matières et coefficients', d: 'Poids réels, orientation',i: 'lc-scale',       c: '#5B4FA8', f: '#EAE7F7', h: 'parcours/' },
     { t: 'Cagnotte de scolarité',d: 'Faire financer son année',    i: 'lc-gift',        c: '#A84200', f: '#FFF3E4', h: APP + '#cagnotte' },
     { t: 'Trophées VÉRITAS',     d: 'Vote gratuit et unique',      i: 'lc-trophy',      c: '#B8860B', f: '#FFF6DA', h: APP + '#trophees' },
