@@ -414,16 +414,16 @@ html:root body #progBadgesT .cpt{padding:0!important;color:#4D5163!important}
     /* 18/12/2026 — « mon bilan est noyé dans l'en-tête » (Jacques) : une carte entière, cliquable, au rang
        du bouton du test, avec le cap choisi dans le bilan. */
     var carte=function(href,ico,titre,sous,bouton){
-      return '<a class="nv-carte" href="'+href+'"><img src="/assets/3d/'+ico+'.webp" width="56" height="56" alt=""><span class="nv-ct"><b>'+titre+'</b><small>'+sous+'</small></span><span class="nv-cb">'+bouton+'</span></a>';
+      return '<a class="nv-carte" href="'+href+'"><img src="'+ico+'" width="56" height="56" alt=""><span class="nv-ct"><b>'+titre+'</b><small>'+sous+'</small></span><span class="nv-cb">'+bouton+'</span></a>';
     };
     if(bil&&bil.v===1){
       var MN={passable:["Passable",10],ab:["Assez bien",12],bien:["Bien",14],tb:["Très bien",16]}[bil.mention],
           EX=bil.c==="3e"?"BEPC":/^1re/.test(bil.c)?"Probatoire":/^Tle/.test(bil.c)?"Baccalauréat":"";
-      z.innerHTML=carte("bilan.html?c="+encodeURIComponent(bil.c),"r-cible","Mon bilan de niveau et mon plan",
+      z.innerHTML=carte("bilan.html?c="+encodeURIComponent(bil.c),"/assets/3d/r-cible.webp","Mon bilan de niveau et mon plan",
         (MN?'Ton cap : <em>'+(EX?esc(EX)+', mention '+esc(MN[0]):MN[1]+' de moyenne')+'</em>'+(bil.engage?' · engagement pris':''):"Tes priorités, tes leçons, tes épreuves et ton emploi du temps"),"Ouvrir mon plan");
     }
-    else if(cours&&cours.v===1) z.innerHTML=carte("niveau.html","r-cible","Ton test de niveau t'attend","Reprends à la question où tu l'as laissé : ton plan est au bout.","Reprendre");
-    else if(Object.keys(A.lire("lus",{})).length) z.innerHTML=carte("niveau.html","r-cible","Fais ton test de niveau","10 minutes pour recevoir ton plan : leçons, épreuves, emploi du temps.","Commencer");
+    else if(cours&&cours.v===1) z.innerHTML=carte("niveau.html","/assets/3d/r-cible.webp","Ton test de niveau t'attend","Reprends à la question où tu l'as laissé : ton plan est au bout.","Reprendre");
+    else if(Object.keys(A.lire("lus",{})).length) z.innerHTML=carte("niveau.html","/assets/3d/r-cible.webp","Fais ton test de niveau","10 minutes pour recevoir ton plan : leçons, épreuves, emploi du temps.","Commencer");
     else {
       $("#heroT").innerHTML='Tu veux réussir. <span>Tu es au bon endroit.</span>';
       $("#heroP").textContent="Fais le point en dix minutes : tu sauras où tu en es, par quelle leçon commencer et comment t'organiser. Ensuite, on avance avec toi jusqu'à l'examen.";
