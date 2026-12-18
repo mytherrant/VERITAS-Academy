@@ -132,7 +132,7 @@
       (T.enCours ? '<p>Tu l\'as commencée : on reprend là où tu en étais. Le temps a continué de tourner.</p>' :
         deja ? '<p>Les questions sont tirées pour toi parmi les leçons de ' + esc(classe) + '. Prends une minute au calme, puis lance-toi.</p>' :
         '<p>Pas besoin de compte. Choisis un pseudo : c\'est le seul nom affiché dans le classement.</p>' +
-        '<div class="nv-ch"><label class="nv-lab" for="btPseudo">Ton pseudo <small>pas ton nom complet</small></label><input class="nv-tx" id="btPseudo" maxlength="18" autocomplete="off" placeholder="Ex. Étoile du Wouri"></div>' +
+        '<div class="nv-ch"><label class="nv-lab" for="btPseudo">Ton pseudo <small>pas ton nom complet</small></label><input class="nv-tx" id="btPseudo" maxlength="18" autocomplete="off"></div>' +
         '<details class="bt-regles" style="margin:0 0 16px"><summary>J\'ai déjà un code de gain</summary><div class="nv-ch"><label class="nv-lab" for="btCode">Mon code de gain</label><input class="nv-tx" id="btCode" maxlength="12" autocomplete="off" style="text-transform:uppercase;letter-spacing:2px"></div></details>') +
       '<button class="nv-or" type="button" id="btGo">' + (T.enCours ? "Reprendre ma battle" : "Lancer ma battle") + '</button><p class="nv-err" id="btErr" hidden></p>' +
       '<p class="nv-note">10 questions, une seule tentative cette semaine. Ton classement se met à jour dès la fin.</p>' + (deja ? serie() : "") + '</section>';

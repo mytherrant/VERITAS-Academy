@@ -28406,14 +28406,14 @@ function _regInit(){
 function _buildRegisterHTML(role){
   role = (typeof role==='string' ? role : (window._regRole||'')).toLowerCase();
   var H = ({
-    auteur:    {ic:'✍️', t:'Créer mon compte auteur',     s:'Proposez vos ressources MINESEC — vous touchez 70% de chaque vente.', btn:'Créer mon compte auteur'},
-    partenaire:{ic:'🤝', t:'Créer mon compte partenaire', s:'Entreprises · ONG · mécènes · établissements — soutenez VÉRITAS, gagnez en visibilité.', btn:'Créer mon compte partenaire'},
-    mecene:    {ic:'💝', t:'Créer mon compte mécène',      s:'Soutenez l\'éducation camerounaise — votre nom mis en avant.', btn:'Créer mon compte mécène'},
+    auteur:    {ic:'r-stylo', t:'Créer mon compte auteur',     s:'Proposez vos ressources MINESEC — vous touchez 70% de chaque vente.', btn:'Créer mon compte auteur'},
+    partenaire:{ic:'ph-partenaires', t:'Créer mon compte partenaire', s:'Entreprises · ONG · mécènes · établissements — soutenez VÉRITAS, gagnez en visibilité.', btn:'Créer mon compte partenaire'},
+    mecene:    {ic:'r-cadeau', t:'Créer mon compte mécène',      s:'Soutenez l\'éducation camerounaise — votre nom mis en avant.', btn:'Créer mon compte mécène'},
     // v1.19.28 — inscription libre PARENT et ENSEIGNANT (jusqu'ici impossible :
     // les enseignants étaient créés par le centre, les parents n'avaient aucun compte).
-    parent:    {ic:'👪', t:'Créer mon compte parent',     s:'Suivez la scolarité de votre enfant — notes, absences, paiements. Gratuit, sans abonnement.', btn:'Créer mon compte parent'},
-    enseignant:{ic:'🎓', t:'Créer mon compte enseignant', s:'Épreuves, corrigés et progressions MINESEC prêts. Publiez vos corrigés, encadrez les candidats.', btn:'Créer mon compte enseignant'}
-  })[role] || {ic:'🎓', t:'Créer mon compte VÉRITAS', s:'Accès gratuit immédiat · Premium débloqué par abonnement', btn:'Créer mon compte gratuit'};
+    parent:    {ic:'ph-parents', t:'Créer mon compte parent',     s:'Suivez la scolarité de votre enfant — notes, absences, paiements. Gratuit, sans abonnement.', btn:'Créer mon compte parent'},
+    enseignant:{ic:'ph-enseignant', t:'Créer mon compte enseignant', s:'Épreuves, corrigés et progressions MINESEC prêts. Publiez vos corrigés, encadrez les candidats.', btn:'Créer mon compte enseignant'}
+  })[role] || {ic:'ph-eleve', t:'Créer mon compte VÉRITAS', s:'Accès gratuit immédiat · Premium débloqué par abonnement', btn:'Créer mon compte gratuit'};
   var isPro = (role==='partenaire'||role==='mecene'); // ni élève ni parcours scolaire
   var isParent = (role==='parent'), isEns = (role==='enseignant');
   var banner = (role==='auteur')
@@ -28450,7 +28450,7 @@ function _buildRegisterHTML(role){
   return "<div style='padding:24px 20px;max-width:460px;margin:0 auto'>"
     +"<input type='hidden' id='rRole' value='"+_esc(role)+"'>"
     +"<div style='text-align:center;margin-bottom:18px'>"
-    +"<div style='font-size:46px;margin-bottom:10px'>"+H.ic+"</div>"
+    +"<div style='margin-bottom:10px'><img src='/assets/3d/"+H.ic+".webp' width='72' height='72' alt='' aria-hidden='true' style='display:inline-block;object-fit:contain'></div>"
     +"<div style='font-family:Montserrat,sans-serif;font-size:20px;font-weight:900;color:#142554;margin-bottom:4px'>"+H.t+"</div>"
     +"<div style='font-size:12px;color:#6B7A99;line-height:1.7'>"+H.s+"</div>"
     +"</div>"
