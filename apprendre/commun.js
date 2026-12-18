@@ -378,7 +378,7 @@
   function livretNum(c, m) {
     if (m === "histoire" || m === "geo" || m === "ecm") m = "hg";
     var l = LIVRETS_NUM.filter(function (x) { return x[1] === m && new RegExp("^" + x[0] + "(?: |$)").test(c); })[0];
-    return l ? { h: "/livrets/livret-" + l[2] + ".html", t: "Mon livret de " + l[3] + ", " + c, d: "Cours, exercices, épreuves et corrigés de l'année : " + (c === "3e" ? "1\u00a0000" : "1\u00a0500") + "\u00a0F l'année. Deux leçons s'ouvrent gratuitement.", k: "/corriges/manuels/" + l[2] + "/" } : null;
+    return l ? { h: "/livrets/livret-" + l[2] + ".html", t: "Mon livret " + (/^[aeiouyéèh]/i.test(l[3]) ? "d'" : "de ") + l[3] + ", " + c, d: "Cours, exercices, épreuves et corrigés de l'année : " + (c === "3e" ? "1\u00a0000" : "1\u00a0500") + "\u00a0F l'année. Deux leçons s'ouvrent gratuitement.", k: "/corriges/manuels/" + l[2] + "/" } : null;
   }
   function cahierDefaut(c, m) {
     c = c || ""; var col = { "6e": "6e", "5e": "5e", "4e": "4e", "3e": "3e" }[c];
@@ -884,5 +884,5 @@
 
   W.VRT.app = { cfg: CFG, FORMULES: FORMULES, HUMAIN: HUMAIN, WA: WA_VERITAS, cahierDefaut: cahierDefaut, replier: replier, titreL: titreL, si: si, net: net, ton: ton, GROUPES: GROUPES, chargerCatalogue: chargerCatalogue, FAMILLES: FAMILLES, famDe: famDe, resLecon: resLecon, resDeMatiere: resDeMatiere, resClasse: resClasse, gratuitDabord: gratuitDabord, selectionGratuite: selectionGratuite, leconsDeRes: leconsDeRes, carteRes: carteRes, pastilles: pastilles, MATIERES: MATIERES, PAR_ID: PAR_ID, CLASSES: CLASSES, lire: lire, ecrire: ecrire, noterJour: noterJour, serie: serie,
     marquerLu: marquerLu, noterQuiz: noterQuiz, teinter: teinter, ico: ico, en3d: en3d, img3d: img3d, icoM: icoM, pic: pic, etoiles: etoiles, esc: esc, slug: slug, rail: rail, chiffreSerie: chiffreSerie, scenesPour: scenesPour, matiereScene: matiereScene, icoScene: icoScene, jour: jour,
-    exporterImage: exporterImage, offre: offre, cahierPour: cahierPour, melanger: melanger, boutonsImage: boutonsImage, filigraneCanvas: filigraneCanvas };
+    exporterImage: exporterImage, offre: offre, carteFormule: carteFormule, examen: examen, CL_PAYANTES: CL_PAYANTES, seqEnCours: SEQ_N, cahierPour: cahierPour, melanger: melanger, boutonsImage: boutonsImage, filigraneCanvas: filigraneCanvas };
 })(window);

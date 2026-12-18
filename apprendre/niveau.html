@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon test de niveau | VÉRITAS</title>
+<meta name="description" content="Dix minutes pour savoir où tu en es, de la 6ᵉ à la Terminale : questions adaptées à ta classe, lecture, rédaction, puis un plan de travail pour réussir. Gratuit, sans compte.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../VERITAS_favicon_512.png">
+<link rel="preload" href="/assets/polices/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="apprendre.css?v=s20261202c">
+<link rel="stylesheet" href="jeu.css?v=20261112v">
+<link rel="stylesheet" href="modele.css?v=20261120a">
+<link rel="stylesheet" href="niveau.css?v=20261217a">
+</head>
+<body class="eleve nv">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <a class="logo" href="/">VÉRI<b>TAS</b></a>
+  <div class="top-d"><a class="nv-lien" href="index.html">Quitter le test</a></div>
+</header>
+<main class="page" id="contenu"><div class="lim" id="nv"><noscript>Le test a besoin de JavaScript pour fonctionner.</noscript></div></main>
+
+<!-- Page LÉGÈRE : ni leçons ni progressions (4 Mo). C'est la première chose qu'ouvre un élève, souvent en 3G. -->
+<script src="/api/apprendre_config.php"></script>
+<script src="commun.js?v=z20261218a"></script>
+<script src="niveau-moteur.js?v=20261218b"></script>
+<script>
+(function () {
+  "use strict";
+  var A = VRT.app, N = VRT.niveau, esc = A.esc, Z = document.getElementById("nv");
+  var $ = function (s) { return Z.querySelector(s); }, $$ = function (s) { return [].slice.call(Z.querySelectorAll(s)); };
+  var BUTS = [["examen", "Réussir mon examen"], ["moyenne", "Remonter ma moyenne"], ["confiance", "Reprendre confiance"], ["avance", "Prendre de l'avance"]];
+  var S = A.lire("niveauEnCours", null);
+
+  function garder() { A.ecrire("niveauEnCours", S); }
+  function montrer(html) {
+    Z.innerHTML = html; window.scrollTo(0, 0);
+    var t = $("[data-foc]"); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); }
+  }
+  function choix(nom, l, val) {
+    return '<div class="nv-cx">' + l.map(function (x) { return '<label><input type="radio" name="' + nom + '" value="' + esc(x[0]) + '"' + (x[0] === String(val) ? ' checked' : '') + '>' + esc(x[1]) + '</label>'; }).join("") + '</div>';
+  }
+
+  /* ── 1. L'accueil : rassurer, puis trois questions pour faire connaissance ── */
+  function accueil() {
+    var q = new URLSearchParams(location.search).get("c"), c = A.CLASSES.indexOf(q) >= 0 ? q : A.lire("classe", "");
+    montrer('<div class="nv-ac"><div><h1 data-foc>Tu es au bon endroit.</h1>' +
+      '<p class="chapo">Commençons par voir ce que tu sais déjà. Dans dix minutes, tu auras ton bilan, les leçons par lesquelles commencer et un emploi du temps à ta mesure.</p></div>' +
+      '<img src="/assets/3d/r-mascotte.webp" width="150" height="150" alt=""></div>' +
+      '<form novalidate>' +
+      '<fieldset class="nv-ch"><legend>Tu es en quelle classe ?</legend>' + choix("c", A.CLASSES.map(function (x) { return [x, x]; }), c) + '</fieldset>' +
+      '<fieldset class="nv-ch"><legend>Qu\'est-ce que tu veux le plus cette année ?</legend>' + choix("but", BUTS, "") + '</fieldset>' +
+      '<fieldset class="nv-ch"><legend>Quelle matière t\'inquiète ? <small>facultatif</small></legend><div id="nvSouci"></div></fieldset>' +
+      '<div class="nv-ch"><label class="nv-lab" for="nvPre">Ton prénom <small>facultatif</small></label><input class="nv-tx" id="nvPre" maxlength="30" autocomplete="given-name"></div>' +
+      '<p class="nv-err" role="alert" hidden></p>' +
+      '<div class="nv-act"><button class="nv-or" type="submit">Commencer mon test</button></div>' +
+      '<p class="nv-note">Gratuit et sans compte. Ce n\'est pas une note : tu as le droit de ne pas savoir. Tes réponses restent dans cet appareil.</p></form>');
+    var f = $("form");
+    function soucis() {
+      var cl = (f.elements.c.value) || "3e";
+      $("#nvSouci").innerHTML = choix("souci", N.domaines(cl).map(function (d) { return [d, N.DOMAINES[d].nom]; }), "");
+    }
+    soucis();
+    f.addEventListener("change", function (e) { if (e.target.name === "c") soucis(); });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var cl = f.elements.c.value, but = f.elements.but.value, err = $(".nv-err");
+      if (!cl || !but) { err.hidden = false; err.textContent = !cl ? "Choisis ta classe pour commencer." : "Choisis ce que tu veux le plus cette année."; return; }
+      S = { v: 1, c: cl, but: but, souci: f.elements.souci ? f.elements.souci.value : "", pre: $("#nvPre").value.trim(), etape: "qcm", rep: {}, ref: [], lec: [], texte: "" };
+      A.ecrire("classe", cl); garder(); suite();
+    });
+  }
+
+  /* ── 2. Les étapes ── */
+  var D = function () { return N.domaines(S.c); };
+  function fait() { return D().reduce(function (n, d) { return n + (S.rep[d] || []).length; }, 0) + S.ref.length + S.lec.length; }
+  function total() { return D().length * N.PAR_DOMAINE + N.REFLEXES.length + 3 + 1; }
+  function avance(nom) {
+    var n = Math.min(total(), fait() + 1);
+    return '<div class="nv-av"><b>' + esc(nom) + '</b><span class="jauge" role="progressbar" aria-label="Avancement du test" aria-valuemin="0" aria-valuemax="' + total() + '" aria-valuenow="' + fait() + '"><i style="width:' + Math.round(fait() / total() * 100) + '%"></i></span><span>' + n + ' sur ' + total() + '</span></div>';
+  }
+  function suite() {
+    if (S.etape === "qcm") {
+      var d = D().filter(function (x) { return (S.rep[x] || []).length < N.PAR_DOMAINE; })[0];
+      if (d) return qcm(d);
+      S.etape = "reflexes"; garder();
+      return pause("Le plus long est fait.", bonnes() + " Maintenant, cinq affirmations rapides sur ta façon de réviser : vrai ou faux ?", "Continuer");
+    }
+    if (S.etape === "reflexes") {
+      if (S.ref.length < N.REFLEXES.length) return reflexe();
+      S.etape = "lecture"; garder();
+    }
+    if (S.etape === "lecture") {
+      if (S.lec.length < 3) return lecture();
+      S.etape = "redaction"; garder();
+    }
+    redaction();
+  }
+  function bonnes() {
+    var n = D().reduce(function (t, d) { return t + (S.rep[d] || []).filter(function (r) { return r.ok; }).length; }, 0);
+    return n >= 2 ? "Tu as déjà " + n + " bonnes réponses." : "Merci d'avoir répondu franchement : on sait maintenant où t'aider.";
+  }
+  function pause(t, p, b) {
+    montrer('<div class="nv-pause"><img src="/assets/3d/r-mascotte.webp" width="110" height="110" alt=""><div><h2 data-foc>' + esc(t) + '</h2><p class="chapo">' + esc(p) + '</p></div></div><div class="nv-act"><button type="button" class="nv-or">' + esc(b) + '</button></div>');
+    $(".nv-or").onclick = suite;
+  }
+
+  /* Une question et son retour immédiat : l'élève apprend quelque chose dès la première minute. */
+  function poser(o) {
+    var m = A.melanger({ r: o.r, b: 0 });
+    montrer(avance(o.nom) + (o.avant || "") + '<h2 class="nv-q" data-foc>' + esc(o.q) + '</h2><div class="nv-r">' +
+      m.r.map(function (r, i) { return '<button type="button" data-k="' + i + '">' + esc(r) + '</button>'; }).join("") + '</div>' +
+      (o.passer === false ? "" : '<button type="button" class="nv-lien nv-sait" data-k="-1">Je ne sais pas encore</button>') + '<div aria-live="polite"></div>');
+    brancher(o, m.b);
+  }
+  function brancher(o, bonne) {
+    $$("[data-k]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = +b.getAttribute("data-k"), ok = k === bonne;
+        $$("[data-k]").forEach(function (x) {
+          x.disabled = true; var j = +x.getAttribute("data-k");
+          if (j < 0) x.hidden = true;
+          if (j === bonne) { x.classList.add("ok"); x.insertAdjacentHTML("beforeend", "<em>Bonne réponse</em>"); }
+          else if (j === k && k >= 0) { x.classList.add("ko"); x.insertAdjacentHTML("beforeend", "<em>Ta réponse</em>"); }
+        });
+        o.note(ok); garder();
+        var z = $("[aria-live]");
+        z.innerHTML = '<div class="nv-ret"><b>' + (ok ? "C'est ça." : k < 0 ? "Merci de ta franchise. Voici l'idée." : "Pas encore. Voici l'idée.") + '</b><p>' + esc(o.e) + '</p><button type="button" class="nv-or">Continuer</button></div>';
+        var s = z.querySelector("button"); s.onclick = suite; s.focus({ preventScroll: true }); s.scrollIntoView({ block: "nearest" });
+      });
+    });
+  }
+  function qcm(d) {
+    var rep = S.rep[d] || (S.rep[d] = []), q = N.suivante(d, S.c, rep);
+    poser({ nom: N.DOMAINES[d].nom, q: q.x[2], r: q.x[3], e: q.x[4], note: function (ok) { rep.push({ i: q.i, n: q.n, ok: ok }); } });
+  }
+  function reflexe() {
+    var x = N.REFLEXES[S.ref.length], o = { nom: "Vrai ou faux", e: (x[1] ? "Vrai. " : "Faux. ") + x[2], note: function (ok) { S.ref.push(ok); } };
+    montrer(avance(o.nom) + '<h2 class="nv-q" data-foc>' + esc(x[0]) + '</h2><div class="nv-r vf"><button type="button" data-k="0">Vrai</button><button type="button" data-k="1">Faux</button></div><div aria-live="polite"></div>');
+    brancher(o, x[1] ? 0 : 1);
+  }
+  function texteHtml(T) { return '<article class="nv-texte"><h3>' + esc(T.titre) + '</h3>' + T.texte.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join("") + '</article>'; }
+  function lecture() {
+    var T = N.textePour(S.c), x = T.q[S.lec.length];
+    poser({ nom: "Lecture", avant: texteHtml(T), q: x[1], r: x[2], e: x[3], note: function (ok) { S.lec.push(ok); } });
+  }
+
+  /* ── 3. La rédaction : facultative, lue par le Prof. Ambassa si l'élève le demande ── */
+  function redaction() {
+    var T = N.textePour(S.c);
+    montrer(avance("Rédaction") + '<h2 data-foc>À toi d\'écrire.</h2><p class="chapo">' + esc(T.sujet) + ' <span>(' + T.lignes + ')</span></p>' +
+      '<label class="vsr" for="nvTexte">Ton texte</label><textarea class="nv-zone" id="nvTexte" maxlength="2500" spellcheck="false" placeholder="Écris comme tu le ferais sur ta copie…"></textarea>' +
+      '<p class="nv-cpt"><span id="nvMots"></span><span>environ ' + T.mots + ' mots</span></p>' +
+      '<p class="nv-err" role="alert" hidden></p>' +
+      '<div class="nv-act"><button type="button" class="nv-or" id="nvLire">Faire lire mon texte</button><button type="button" class="nv-lien" id="nvPasse">Passer cette étape</button></div>' +
+      '<p class="nv-note">Ton texte est envoyé au Prof. Ambassa, notre tuteur IA, qui te dira ce qui est réussi et quoi améliorer. N\'y mets ni ton nom de famille, ni ton numéro.</p>');
+    var z = $("#nvTexte"); z.value = S.texte || "";
+    var cpt = function () { var n = z.value.trim() ? z.value.trim().split(/\s+/).length : 0; $("#nvMots").textContent = n + " mot" + (n > 1 ? "s" : ""); return n; };
+    cpt();
+    z.addEventListener("input", function () { S.texte = z.value; cpt(); garder(); });
+    $("#nvPasse").onclick = function () { finir(null); };
+    $("#nvLire").onclick = function () {
+      if (cpt() < 12) { var e = $(".nv-err"); e.hidden = false; e.textContent = "Écris au moins deux phrases, ou passe cette étape."; z.focus(); return; }
+      var b = this; b.disabled = true; $("#nvPasse").hidden = true; z.readOnly = true; b.textContent = "Le Prof. Ambassa lit ton texte…";
+      lire(z.value.trim(), T).then(finir);
+    };
+  }
+  /* Un seul appel, jamais de nouvel essai : l'hébergeur bannit une IP après six refus par minute, et une
+     classe partage la sienne. Quota épuisé, panne ou réseau coupé : les repères calculés ici suffisent. */
+  function lire(texte, T) {
+    var red = { reperes: N.reperes(texte, T.mots), ia: null };
+    var corps = { prompt: "SUJET : " + T.sujet + "\n\nCOPIE DE L'ÉLÈVE :\n<<<\n" + texte.slice(0, 2500) + "\n>>>", sysPrompt: N.consigneRedaction(S.c, T), ragContext: "",
+      action: "apprendre_tuteur", classe: S.c, matiere: "francais", userId: "", plan: "anon" };
+    try { var t = localStorage.getItem("vrt_app_jeton") || sessionStorage.getItem("_vrtCT"); if (t) { corps.token = t; corps.plan = "compte"; } } catch (e) { }
+    var ctl = window.AbortController ? new AbortController() : null, fin = setTimeout(function () { if (ctl) ctl.abort(); }, 35000);
+    return fetch("/api/ia_proxy.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { red.ia = j && j.text ? N.lireReponse(j.text) : null; })
+      .catch(function () { })
+      .then(function () { clearTimeout(fin); return red; });
+  }
+  function finir(red) {
+    A.ecrire("niveau", { v: 1, d: Date.now(), c: S.c, but: S.but, souci: S.souci, pre: S.pre, rep: S.rep, ref: S.ref, lec: S.lec, red: red });
+    A.ecrire("niveauEnCours", null);
+    location.href = "bilan.html?c=" + encodeURIComponent(S.c);
+  }
+
+  if (S && S.v === 1 && A.CLASSES.indexOf(S.c) >= 0 && fait() > 0) {
+    montrer('<div class="nv-pause"><img src="/assets/3d/r-mascotte.webp" width="110" height="110" alt=""><div><h2 data-foc>Content de te revoir' + (S.pre ? ", " + esc(S.pre) : "") + '.</h2><p class="chapo">Ton test de ' + esc(S.c) + ' t\'attend, à la question où tu l\'as laissé.</p></div></div><div class="nv-act"><button type="button" class="nv-or">Reprendre mon test</button><button type="button" class="nv-lien">Recommencer</button></div>');
+    $(".nv-or").onclick = suite; $(".nv-lien").onclick = function () { S = null; garder(); accueil(); };
+  } else accueil();
+})();
+</script>
+</body>
+</html>
