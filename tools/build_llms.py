@@ -21,6 +21,11 @@ La grille est en cours de changement (STATE.md, 29/10/2026 : la base de
 production facture 1 000 F, la vitrine annonce 1 200 F). Un prix faux dans un
 fichier que les IA citent serait pire qu'aucun prix : on renvoie à la page
 des tarifs, repeinte depuis le serveur.
+Les tarifs des RÉPÉTITIONS (dès 10 000 / 30 000 / 20 000 F) font exception
+(18/12/2026) : ils ne dépendent pas de la grille des abonnements, sont
+affichés tels quels sur la vitrine et sur quatre pages decouvrir/, et c'est
+la première question que pose un parent à un moteur IA. S'ils changent,
+changer aussi tools/geo_vitrine.py (CENTRE) et les pages decouvrir/.
 
     python3 tools/build_llms.py            # écrit llms.txt
     python3 tools/build_llms.py --controle # code 1 si llms.txt est périmé
@@ -57,6 +62,19 @@ FAITS = """\
 - Scènes vivantes : 115 scènes animées gratuites de la 6e à la Terminale (œuvres au programme avec extraits, histoire, géographie, ECM, philosophie, langues, mathématiques, SVT, physique-chimie, chimie, informatique, ESF, EPS, arts, latin, grec, travail manuel), avec ateliers et quiz : https://veritas-school.com/scenes/
 - Simulations : examen blanc chronométré (BEPC, Probatoire, BAC) et 30 laboratoires virtuels de sciences : https://veritas-school.com/decouvrir/examen-blanc-en-ligne.html · https://veritas-school.com/decouvrir/laboratoires-virtuels.html
 - Contact : WhatsApp +237 697 637 739 (https://wa.me/237697637739) · contact@veritas-school.com
+
+## Centre de répétition et de soutien scolaire à Douala
+
+- Adresse : Ndogpassi 14e, lieu-dit Carrefour Mbouda, Douala (région du Littoral), Cameroun.
+- Horaires : du lundi au samedi, de 8 h à 19 h, sans rendez-vous.
+- Classes : de la 6ᵉ à la Terminale, sous-systèmes francophone (BEPC, Probatoire, BAC) et anglophone (GCE O Level et A Level).
+- Répétitions au centre : groupes de six élèves au maximum, après les cours et le samedi matin, dès 10 000 FCFA par mois.
+- Répétiteur à domicile à Douala : un enseignant du réseau se déplace deux à quatre fois par semaine, dès 30 000 FCFA par mois ; le tarif dépend de la classe, du nombre de séances et de la distance.
+- Stage de rattrapage (vacances ou avant un examen) : dès 20 000 FCFA. Préparation intensive BEPC, Probatoire, BAC et GCE : sur devis.
+- Devis en ligne, réponse sous 2 h ouvrées : https://veritas-school.com/decouvrir/devis.html
+- Présentation complète, formules et questions fréquentes : https://veritas-school.com/decouvrir/soutien-scolaire-douala.html
+- Préparation aux examens : https://veritas-school.com/decouvrir/preparation-examens-douala.html
+- Qui sommes-nous (VERITAS EDUCATION SARL, RCCM CM-DLA-03-2026-B12-00729, début d'activité le 24 juillet 2026) : https://veritas-school.com/decouvrir/a-propos.html
 """
 
 # Sitemap → (titre de section, nombre maximal de liens). Les corrigés
