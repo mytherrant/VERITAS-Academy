@@ -222,6 +222,13 @@ def appliquer(page, neuf=None):
     neuf = bloc(page) if neuf is None else neuf
     if DEBUT in page:
         return re.sub(re.escape(DEBUT) + r'.*?' + re.escape(FIN), lambda m: neuf, page, count=1, flags=re.S)
+    # 18/12/2026 : le bloc d'habillage (tools/habiller_pages.py) veut être le
+    # dernier de <head>. Posé après lui, geo-ld était déplacé à la passe
+    # suivante et habiller_pages --controle rougissait le déploiement.
+    tete = '<!--vrt-habillage:tete-->'
+    i = page.find(tete, 0, page.find('</head>'))
+    if i >= 0:
+        return page[:i] + neuf + '\n' + page[i:]
     return page.replace('</head>', neuf + '\n</head>', 1)
 
 
