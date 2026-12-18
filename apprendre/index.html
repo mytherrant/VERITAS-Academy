@@ -225,6 +225,43 @@ html:root body #progBadgesT .cpt{padding:0!important;color:#4D5163!important}
   html:root body .annee-g .act-min>h3,html:root body .annee-g .cv-t b{font-size:21px!important}
   html:root body #tp .tp-gt{font-size:20px!important}
 }
+/* ── AUJOURD'HUI = OBJECTIF + REPRENDRE + MA SEMAINE (Jacques, 18/12/2026) ──
+   L'objectif et le mot de Kalao tiennent sur une bande ; « Reprendre » suit ; puis les leçons de la
+   semaine, sans second calendrier ni second grand titre. */
+.aujourdhui .sec-t{align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.aujourdhui .sec-t .lu{margin:0;font-size:14px}
+.aujourdhui .objectif-z{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin:0 0 18px;background:#F7F9FE;border:1px solid #DCE5F5;border-radius:14px;padding:12px 16px}
+.aujourdhui .objectif{background:none;border:0;padding:0;flex:0 0 auto}
+.aujourdhui .obj-anneau{width:52px;height:52px}
+.aujourdhui .obj-anneau svg{width:100%;height:100%}
+.aujourdhui .objectif p{flex-direction:row;flex-wrap:wrap;gap:2px 16px}
+.aujourdhui .kalao-accueil{flex:1 1 280px;min-width:0}
+.aujourdhui .kalao-bulle{margin:0;gap:10px}
+.aujourdhui .kalao-img{width:48px;height:48px;flex:0 0 48px}
+.aujourdhui .kalao-bulle p{font-size:14px;padding:8px 12px}
+.aujourdhui .blocs{margin:0 0 4px}
+.aujourdhui .ma-semaine{margin-top:22px;padding-top:20px;border-top:1px solid #E6EAF2}
+.aujourdhui .ma-semaine .ms-t .vt-n{display:none}
+.aujourdhui .ma-semaine .ms-t .vt .vt-x h2{font-size:21px}
+@media (max-width:560px){
+  .aujourdhui .objectif-z{padding:12px 14px;gap:10px}
+  .aujourdhui .kalao-accueil{flex-basis:100%}
+  .aujourdhui .kalao-img{width:40px;height:40px;flex-basis:40px}
+  .aujourdhui .ma-semaine .ms-t .vt .vt-x h2{font-size:19px}
+}
+/* « Reprendre » en une ligne, et l'en-tête de la semaine resserré : les leçons arrivent plus haut */
+.aujourdhui .bloc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 18px;padding:14px 18px;border:1px solid #DCE5F5;border-radius:14px;box-shadow:none}
+.aujourdhui .bloc small{grid-column:1}
+.aujourdhui .bloc h2{grid-column:1;font-size:18px;margin:2px 0 2px}
+.aujourdhui .bloc p{grid-column:1;font-size:14px}
+.aujourdhui .bloc .go{grid-column:2;grid-row:1/span 3;margin:0;white-space:nowrap}
+.aujourdhui .ma-semaine .ms-t .vt-x small,.aujourdhui .ma-semaine .ms-mot{display:none}
+.aujourdhui .ma-semaine .ms-t{margin-bottom:12px}
+@media (max-width:560px){
+  .aujourdhui .bloc{grid-template-columns:1fr}
+  .aujourdhui .bloc .go{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px;padding:8px 16px}
+  .aujourdhui .ma-semaine .ms-p{font-size:13px;padding:5px 11px}
+}
 </style>
 <link rel="stylesheet" href="relief3d.css?v=s20261216b">
 </head>
@@ -260,9 +297,10 @@ html:root body #progBadgesT .cpt{padding:0!important;color:#4D5163!important}
     <div class="sec-t"><h2 id="aujT"><img class="i3d si auj-i" src="/assets/3d/p/r-calendrier.webp" width="30" height="30" alt="" aria-hidden="true">Aujourd'hui</h2><span class="lu" id="aujD"></span></div>
     <div class="objectif-z"><div class="objectif" id="objectifJour"></div><div class="kalao-accueil" id="kalaoAccueil"></div></div>
     <div class="blocs" id="blocs"></div>
+    <!-- 18/12/2026 « Aujourd'hui n'a aucun contenu, puis ma semaine en bas… réorganise bien » (Jacques) :
+         les leçons de la semaine sont le contenu du jour ; elles suivent l'objectif, dans la même section. -->
+    <section class="ma-semaine" id="maSemaine" aria-label="Ma semaine" hidden></section>
   </section>
-
-  <section class="ma-semaine" id="maSemaine" aria-label="Ma semaine" hidden></section>
 
   <!-- 13/11/2026 « trop touffu » : les matières juste après le travail du jour et de la semaine. -->
   <div class="sec-t"><h2><span class="livres-m" id="matsI" aria-hidden="true"></span><span id="matsT">Mes matières</span></h2><a href="#defi">Défi express ›</a></div>
