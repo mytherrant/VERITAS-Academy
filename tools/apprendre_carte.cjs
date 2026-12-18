@@ -146,7 +146,7 @@ exports.outils = [
   { id:"o_mes_eval", t:"direct", ti:"Évaluations de ma classe", d:"Celles que tes enseignants ont ouvertes.", u:"/app.html#mes-evaluations", compte:1 },
   { id:"o_positionnement", t:"direct", ti:"Tester mon niveau", d:"10 minutes : ton niveau, tes leçons, ton emploi du temps.", u:"/apprendre/niveau.html" },
   { id:"o_simulateur", t:"direct", ti:"Examen blanc", d:"Sujet officiel, chronomètre, note.", u:"/app.html#simulateur", c:EXAMENS },
-  { id:"o_battles", t:"defis", ti:"Battles de la semaine", d:"10 QCM face aux élèves de ton cycle, classement hebdomadaire.", u:"/app.html#battles", compte:1 },
+  { id:"o_battles", t:"defis", ti:"La battle de la semaine", d:"10 questions sur les leçons de ta classe chaque semaine, sous pseudo. Le podium gagne des livrets et des packs.", u:"/apprendre/battle.html" },
   { id:"o_classes", t:"defis", ti:"Classes et forum", d:"Échanger avec ta classe et poser tes questions.", u:"/app.html#classes" },
   { id:"o_correction", t:"aide", ti:"Faire corriger ma copie", d:"Une correction détaillée par l'IA.", u:"/app.html#correction-ia", compte:1 },
   { id:"o_ambassa", t:"aide", ti:"Poser une question au Professeur Ambassa", d:"Une explication sur le programme.", u:"/app.html#ambassa" },

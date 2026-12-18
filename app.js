@@ -18478,7 +18478,7 @@ window._palmaresHtml = function(){
       +'<button onclick="event.stopPropagation();(typeof mBattles===\'function\'?mBattles():showJeuxEdu())" style="margin-top:9px;width:100%;border:none;cursor:pointer;padding:10px;border-radius:11px;background:#142554;color:#FFC93C;font-weight:800;font-size:12px;letter-spacing:.3px">Participe et gagne ton prix →</button>'
     +'</div>';
   } else {
-    tiles+=tile({color:'#C8961A',lc:'swords',label:'Battle de la semaine',title:'10 QCM · Gagne ton prix !',sub:battleN>0?(battleN+' duel'+(battleN>1?'s':'')+' en cours'):'Général, technique & anglophone — abonnement & manuel à gagner',click:"(typeof mBattles===\'function\'?mBattles():showJeuxEdu())"});
+    tiles+=tile({color:'#C8961A',lc:'swords',label:'Battle de la semaine',title:'10 questions de ta classe · Gagne ton prix',sub:battleN>0?(battleN+' duel'+(battleN>1?'s':'')+' en cours'):'Général, technique & anglophone — abonnement & manuel à gagner',click:"(typeof mBattles===\'function\'?mBattles():showJeuxEdu())"});
   }
   // ── Plan d'abonnement le PLUS souscrit (émulation : « rejoignez les autres ») ──
   var _plans=(DB.elearning&&DB.elearning.plans)||[];
@@ -40398,60 +40398,51 @@ window._generateBattleQuestions = function(){
   return sel;
 };
 
+/* 18/12/2026 — La battle de la semaine vit dans Apprendre (/apprendre/battle.html) :
+   questions tirées par le serveur dans les leçons de la classe, une tentative par
+   semaine, sous pseudo, classement de la semaine et du mois (api/battle.php).
+   L'ancien défi (10 QCM au hasard, classement gardé dans ce navigateur) ne
+   départageait personne. L'équipe garde ici la liste des gagnants à récompenser
+   et la vérification d'un code de gain ; tous les autres vont à la page. */
 window.mBattles = function(){
-  var ses = (typeof SES!=='undefined' && SES) ? SES : null;
-  if(!ses){
-    M('⚔️ Battles hebdo','Connectez-vous pour participer aux défis',
-      '<div style="text-align:center;padding:18px"><p>Affrontez les autres élèves dans 10 QCM hebdomadaires. Top 3 = prix mensuel (manuel offert) !</p></div>',
-      '<button class="btn bo" onclick="cm()">Fermer</button><button class="btn bi" onclick="cm();showRegisterForm()"><svg class="vico bico" aria-hidden="true"><use href="#lc-sparkles"/></svg>S\'inscrire</button>');
-    return;
-  }
-  DB.battles = DB.battles || {};
-  var wk = _battleKey(ses.cls);               // v1.2.2 : clé par cycle
-  var _cy = _battleCycle(ses.cls);
-  DB.battles[wk] = DB.battles[wk] || { participants: {}, questions: null, cycle: _cy };
-  var battle = DB.battles[wk];
-  // Génère les questions si pas encore (ou si vide — FIX v1.2 : [] est truthy)
-  if(!battle.questions || !battle.questions.length){
-    battle.questions = _generateBattleQuestions();
-    try { save(); } catch(e){}
-  }
-  var hasPlayed = !!battle.participants[ses.id];
-  var leaderboard = Object.entries(battle.participants)
-    .sort(function(a,b){
-      if(b[1].score !== a[1].score) return b[1].score - a[1].score;
-      return a[1].timeMs - b[1].timeMs;
+  if(typeof iA==='function' && iA()) return _btGagnants();
+  location.href = '/apprendre/battle.html';
+};
+window._btApi = function(corps){
+  return fetch(_VRT_API + '/battle.php', { method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + ((DB.cloudConfig && DB.cloudConfig.secret) || '') },
+    body: JSON.stringify(corps) }).then(function(r){ return r.json(); }).catch(function(){ return { ok:false }; });
+};
+window._btGagnants = function(semaine){
+  M('Battle d’Apprendre','Gagnants à récompenser','<div id="btAdm" class="s mut">Chargement…</div>',
+    '<button class="btn bo" onclick="cm()">Fermer</button><a class="btn bi" href="/apprendre/battle.html" target="_blank" rel="noopener">Voir la page élève</a>', true);
+  _btApi({ action:'gagnants', semaine: semaine || '' }).then(function(j){
+    var h = _ge('btAdm'); if(!h) return;
+    if(!j || !j.ok){ h.innerHTML = 'Liste indisponible (clé Cloud absente ou serveur injoignable).'; return; }
+    var lun = function(s){ var m = /^(\d{4})-W(\d{2})$/.exec(s); return m ? 'semaine ' + (+m[2]) + ' de ' + m[1] : s; };
+    var html = '<div class="s mb8">Gagnants de la <b>' + _esc(lun(j.semaine)) + '</b>. L’élève envoie son code de gain sur WhatsApp : vérifiez-le ci-dessous, puis remettez le prix à la main.</div>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px"><input id="btAdmCode" placeholder="Code de gain (10 caractères)" maxlength="12" style="flex:1;min-width:180px;text-transform:uppercase;letter-spacing:2px"><button class="btn bi" onclick="_btVerifier()">Vérifier le code</button></div><div id="btAdmV"></div>';
+    if(!j.classes.length) html += '<div class="s mut">Aucune participation cette semaine-là.</div>';
+    j.classes.forEach(function(c){
+      html += '<div class="card mt12"><div class="ct">' + _esc(c.classe) + ' · ' + c.participants + ' participant(s)</div>'
+        + (c.podium.length ? '<div class="tw"><table><thead><tr><th>Rang</th><th>Pseudo</th><th>Score</th><th>Temps</th><th>Prix</th></tr></thead><tbody>'
+          + c.podium.map(function(p){ return '<tr><td>' + p.rang + '</td><td>' + _esc(p.pseudo) + '</td><td>' + p.s + '/10</td><td>' + p.t + ' s</td><td>' + _esc(p.prix) + '</td></tr>'; }).join('') + '</tbody></table></div>'
+          : '<div class="s mut">Personne n’a atteint le seuil du podium.</div>')
+        + (c.mois && c.mois.premier ? '<div class="s mt8">En tête de ' + _esc(c.mois.nom) + ' : <b>' + _esc(c.mois.premier.pseudo) + '</b> (' + c.mois.premier.pts + ' pts, ' + c.mois.premier.n + ' semaines) · prix du mois : ' + _esc(c.mois.premier.prix) + '</div>' : '')
+        + '</div>';
     });
-  var myRank = leaderboard.findIndex(function(e){return e[0]===ses.id;}) + 1;
-
-  var body = '<div style="padding:8px">'
-    +'<div style="background:linear-gradient(135deg,#FEF3C7,#FBBF24);color:#92400E;padding:14px;border-radius:12px;margin-bottom:14px;text-align:center">'
-      +'<div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:800">Défi de la semaine · '+_esc(_battleCycleLabel(_cy))+'</div>'
-      +'<div style="font-size:18px;font-weight:900;margin-top:4px">🏆 '+leaderboard.length+' participant'+(leaderboard.length>1?'s':'')+' de ton niveau</div>'
-      +'<div style="font-size:10.5px;margin-top:3px;opacity:.85">Tu affrontes uniquement les élèves de ton cycle (programmes équivalents)</div>'
-    +'</div>'
-    +(hasPlayed
-      ? '<div style="background:#D1FAE5;border:1px solid #6EE7B7;padding:12px;border-radius:10px;margin-bottom:14px;text-align:center"><div style="font-weight:700;color:#065F46">✓ Vous avez déjà joué cette semaine</div><div style="font-size:13px;color:#047857;margin-top:4px">Votre score : '+battle.participants[ses.id].score+'/10 · Position : #'+myRank+'</div></div>'
-      : '<div style="text-align:center;margin-bottom:14px"><button class="btn bi" style="background:linear-gradient(135deg,#AE5353,#F59E0B);color:#fff;padding:14px 28px;font-size:15px;font-weight:800" onclick="cm();_lancerBattle()"><svg class="vico bico" aria-hidden="true"><use href="#lc-zap"/></svg>Lancer le défi (10 QCM)</button><div style="font-size:11px;color:#6B7280;margin-top:8px">Un seul essai par semaine</div></div>'
-    )
-    +'<div style="font-size:13px;font-weight:700;color:#142554;margin-bottom:8px">🏆 Classement de la semaine</div>';
-  if(!leaderboard.length){
-    body += '<div style="text-align:center;padding:20px;color:#9CA3AF">Soyez le premier à participer !</div>';
-  } else {
-    leaderboard.slice(0,10).forEach(function(e,idx){
-      var p = e[1];
-      var isMe = e[0] === ses.id;
-      var medal = ['🥇','🥈','🥉'][idx] || '#'+(idx+1);
-      body += '<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:'+(isMe?'#FEF3C7':'#fff')+';border:1px solid '+(isMe?'#FCD34D':'#E5E7EB')+';border-radius:8px;margin-bottom:4px">'
-        +'<div style="font-size:18px;min-width:30px;font-weight:800">'+medal+'</div>'
-        +'<div style="flex:1;font-weight:600;color:#142554">'+_esc(p.nom||'Anonyme')+(isMe?' <span style="font-size:10px;background:#FFC93C;padding:1px 5px;border-radius:4px;color:#142554">vous</span>':'')+'</div>'
-        +'<div style="font-weight:800;color:#3A8F73">'+p.score+'/10</div>'
-      +'</div>';
-    });
-  }
-  body += '</div>';
-  M('⚔️ Battle hebdomadaire','Affrontez les autres élèves',body,
-    '<button class="btn bi" onclick="cm()">Fermer</button>', true);
+    h.innerHTML = html;
+  });
+};
+window._btVerifier = function(){
+  var i = _ge('btAdmCode'), o = _ge('btAdmV'); if(!i || !o) return;
+  o.innerHTML = '<div class="s mut">Vérification…</div>';
+  _btApi({ action:'verifier', code: i.value.trim().toUpperCase() }).then(function(j){
+    if(!j || !j.ok){ o.innerHTML = '<div class="s" style="color:#AE5353">Vérification impossible.</div>'; return; }
+    if(!j.trouve){ o.innerHTML = '<div class="s" style="color:#AE5353">Code inconnu.</div>'; return; }
+    o.innerHTML = '<div class="card"><div class="s"><b>' + _esc(j.pseudo) + '</b> · ' + _esc(j.classe) + '</div>'
+      + (j.gains.length ? '<ul class="s" style="margin:6px 0 0 18px">' + j.gains.map(function(g){ return '<li>' + (g.type === 'mois' ? 'Mois de ' + _esc(g.periode) : _esc(g.periode)) + ' : ' + g.rang + (g.rang === 1 ? 'er' : 'e') + ' · ' + _esc(g.prix) + '</li>'; }).join('') + '</ul>'
+        : '<div class="s mut">Aucun prix gagné avec ce code.</div>') + '</div>';
+  });
 };
 
 window._lancerBattle = function(){
