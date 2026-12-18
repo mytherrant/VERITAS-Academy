@@ -372,7 +372,7 @@
   /* Livrets numériques 3e, 1re, Tle (16/12/2026) : slug de vente, séries couvertes, nom. */
   var LIVRETS_NUM = [
     ["3e", "maths", "maths-3e", "mathématiques"], ["3e", "pct", "pct-3e", "PCT"], ["3e", "svt", "svt-3e", "SVT"], ["3e", "hg", "hgecm-3e", "histoire-géographie et ECM"], ["3e", "anglais", "anglais-3e", "anglais"], ["3e", "espagnol", "espagnol-3e", "espagnol"],
-    /* 1re : lot 2 */
+    ["1re [CD]", "maths", "maths-1cd", "mathématiques"], ["1re [CD]", "physique", "physique-1cd", "physique"], ["1re [CD]", "chimie", "chimie-1cd", "chimie"], ["1re D", "svt", "svt-1d", "SVT"], ["1re", "hg", "hgecm-1", "histoire-géographie et ECM"], ["1re", "anglais", "anglais-1", "anglais"], ["1re A", "espagnol", "espagnol-1", "espagnol"],
     ["Tle [CD]", "maths", "maths-tlecd", "mathématiques"], ["Tle [CD]", "physique", "physique-tlecd", "physique"], ["Tle [CD]", "chimie", "chimie-tlecd", "chimie"], ["Tle D", "svt", "svt-tled", "SVT"], ["Tle", "hg", "hgecm-tle", "histoire-géographie et ECM"], ["Tle", "anglais", "anglais-tle", "anglais"], ["Tle A", "espagnol", "espagnol-tle", "espagnol"]
   ];
   function livretNum(c, m) {
