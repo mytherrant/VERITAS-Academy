@@ -2070,31 +2070,34 @@
       var st = document.createElement('style');
       st.id = 'vbq-neufs-css';
       st.textContent =
-        '#vbq-neufs{margin:0 0 30px;padding:20px 20px 16px;border-radius:18px;'
-        + 'background:linear-gradient(135deg,#FFF3E4 0%,#FFFFFF 70%);border:1.5px solid #F4D9BD}'
-        + '#vbq-neufs .vn-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 14px}'
+        /* 18/12/2026 (Jacques) : « trop d'espace en haut, couverture trop
+           petite, trop d'encadrés — il faut que ça fonde dans le décor ».
+           Plus de boîte orangée autour du bandeau, plus de cadre autour de
+           chaque titre : la couverture, agrandie, porte seule la carte. */
+        '[data-vp="boutique"] section:has(#vbq-neufs){padding-top:14px!important}'
+        + '#vbq-neufs{margin:0 0 26px;padding:0;background:none;border:0}'
+        + '#vbq-neufs .vn-h{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin:0 0 12px}'
         + '#vbq-neufs .vn-t{font:700 20px Poppins,sans-serif;color:#001136;margin:0;display:flex;align-items:center;gap:9px}'
         + '#vbq-neufs .vn-p{display:inline-block;width:9px;height:9px;border-radius:50%;background:#007E11;'
         + 'box-shadow:0 0 0 0 rgba(0,126,17,.45);animation:vnP 2.2s ease-out infinite}'
         + '@keyframes vnP{0%{box-shadow:0 0 0 0 rgba(0,126,17,.45)}70%{box-shadow:0 0 0 9px rgba(0,126,17,0)}100%{box-shadow:0 0 0 0 rgba(0,126,17,0)}}'
         + '@media (prefers-reduced-motion:reduce){#vbq-neufs .vn-p{animation:none}}'
         + '#vbq-neufs .vn-s{font:400 13.5px Poppins,sans-serif;color:#6E7385}'
-        + '#vbq-neufs .vn-l{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;'
-        + 'padding:2px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}'
-        + '#vbq-neufs .vn-c{flex:0 0 250px;scroll-snap-align:start;display:flex;gap:12px;align-items:center;'
-        + 'background:#fff;border:1px solid #EEE3D6;border-radius:14px;padding:10px;text-decoration:none;color:inherit;'
-        + 'transition:transform .18s,box-shadow .18s}'
-        + '#vbq-neufs .vn-c:hover,#vbq-neufs .vn-c:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(168,66,0,.13)}'
-        + '#vbq-neufs .vn-i{flex:0 0 58px;height:78px;border-radius:7px;background:#F3E7D8 center/cover no-repeat;'
-        + 'box-shadow:0 2px 6px rgba(0,17,54,.12)}'
+        + '#vbq-neufs .vn-l{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;'
+        + 'padding:4px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}'
+        + '#vbq-neufs .vn-c{flex:0 0 270px;scroll-snap-align:start;display:flex;gap:14px;align-items:center;'
+        + 'background:none;border:0;border-radius:0;padding:0;text-decoration:none;color:inherit;transition:transform .18s}'
+        + '#vbq-neufs .vn-c:hover,#vbq-neufs .vn-c:focus-visible{transform:translateY(-2px)}'
+        + '#vbq-neufs .vn-i{flex:0 0 96px;height:128px;border-radius:8px;background:#F3E7D8 center/cover no-repeat;'
+        + 'box-shadow:0 10px 22px -12px rgba(0,17,54,.45)}'
         + '#vbq-neufs .vn-x{min-width:0;display:flex;flex-direction:column;gap:3px}'
         + '#vbq-neufs .vn-b{align-self:flex-start;font:700 10.5px Poppins,sans-serif;letter-spacing:.5px;text-transform:uppercase;'
-        + 'color:#fff;background:#007E11;border-radius:100px;padding:2px 8px}'
-        + '#vbq-neufs .vn-n{font:600 14px/1.3 Poppins,sans-serif;color:#001136;display:-webkit-box;-webkit-line-clamp:2;'
+        + 'color:#007E11;background:none;padding:0}'
+        + '#vbq-neufs .vn-n{font:600 14.5px/1.3 Poppins,sans-serif;color:#001136;display:-webkit-box;-webkit-line-clamp:3;'
         + '-webkit-box-orient:vertical;overflow:hidden}'
         + '#vbq-neufs .vn-d{font:400 12px Poppins,sans-serif;color:#6E7385}'
-        + '#vbq-neufs .vn-m{font:700 13.5px Poppins,sans-serif;color:#A84200}'
-        + '@media (max-width:620px){#vbq-neufs{padding:16px 14px 12px}#vbq-neufs .vn-c{flex-basis:78%}}';
+        + '#vbq-neufs .vn-m{font:700 14px Poppins,sans-serif;color:#A84200}'
+        + '@media (max-width:620px){#vbq-neufs .vn-c{flex-basis:82%}}';
       document.head.appendChild(st);
     }
 
