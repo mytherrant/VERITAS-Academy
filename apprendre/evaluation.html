@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Évaluation de la semaine | VÉRITAS</title>
+<meta name="description" content="Teste-toi chaque semaine sur les leçons du programme, comme à l'épreuve : note sur 20 et correction détaillée.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../VERITAS_favicon_512.png">
+<link rel="preload" href="/assets/polices/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="apprendre.css?v=s20261202c">
+<link rel="stylesheet" href="/assets/panneaux-abo.css?v=20261208i">
+<link rel="stylesheet" href="jeu.css?v=20261112v">
+<link rel="stylesheet" href="modele.css?v=20261120a">
+<link rel="stylesheet" href="relief3d.css?v=s20261216b">
+<style>
+/* ÉVALUATION DE LA SEMAINE (18/12/2026, Jacques) : « à la fin du programme de la
+   semaine, mets l'évaluation qu'il doit faire ; il ne doit pas attendre la semaine
+   d'évaluation pour travailler les épreuves ». Les questions viennent des quiz des
+   leçons de la semaine ; la note est sur 20, la correction renvoie à la leçon. */
+.ev-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 22px;font-size:14px;color:var(--gris)}
+.ev-meta b{color:#001136}
+.ev-q{margin:0 0 26px;padding:0 0 20px;border-bottom:1px solid #EDF0F6}
+.ev-q small{display:block;font:600 12px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:#1E499B;margin:0 0 6px}
+.ev-q > p{margin:0 0 8px;font-weight:600;color:#001136}
+.ev-q button.choisi{border-color:#1E499B;background:#EEF3FC}
+.ev-q .expl a{white-space:nowrap}
+.ev-go{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border:0;border-radius:100px;background:#FFC93C;color:#001136;font:700 16px var(--sans);cursor:pointer}
+.ev-go[disabled]{opacity:.55;cursor:default}
+.ev-note{margin:0 0 26px;scroll-margin-top:90px}
+.ev-note b{display:block;font:700 44px/1.1 var(--sans);color:#1E499B}
+.ev-note p{margin:6px 0 0;color:#4D5163}
+.ev-verrou{margin:22px 0 0;font-size:14px;color:var(--gris)}
+.ev-verrou ul{margin:6px 0 0;padding-left:20px}
+</style>
+</head>
+<body class="eleve">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <a class="logo" href="/">VÉRI<b>TAS</b></a>
+  <nav class="top-nav" aria-label="Apprendre"><a href="index.html">Apprendre</a><a href="ressources.html">Tout pour progresser</a><a href="notes.html">Mes notes</a><a href="/scenes/">Scènes vivantes</a></nav>
+  <div class="top-d"><a class="niveau-chip" data-niveau href="index.html#progression" aria-label="Mon niveau et mes badges"></a><span class="serie" id="serie" hidden></span></div>
+</header>
+<nav class="rail" id="rail" aria-label="Matières de la classe"></nav>
+<main class="page" id="contenu"><div class="lim res-page" id="zone"><p>Préparation de l'évaluation…</p></div></main>
+
+<script src="/api/apprendre_config.php"></script>
+<script src="progressions.js?v=20261110g"></script>
+<script src="lecons.js?v=20261216a"></script>
+<script src="ressources.js?v=20261217n"></script>
+<script src="charge.js?v=1fb6b181"></script>
+<script src="commun.js?v=z20261218a"></script>
+<script src="jeu.js?v=20261215a"></script>
+<script src="verrou.js?v=m20261208b"></script>
+<script>
+(function(){
+  "use strict";
+  var A=VRT.app,$=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))},esc=A.esc;
+  var u=new URLSearchParams(location.search), c=u.get("c")||A.lire("classe","3e"); if(A.CLASSES.indexOf(c)<0) c="3e";
+  var cle=u.get("s")||A.jour(), LE=window.VRT_LECONS||{};
+  var ids=(u.get("ids")||"").split(",").filter(function(k){return k&&LE[k]});
+  A.rail($("#rail"),c,null); A.chiffreSerie($("#serie"));
+  var MAX=20, PAR_LECON=3;
+  var tete='<p class="ariane"><a href="index.html">Apprendre</a><span>›</span>Évaluation de la semaine</p>'+
+    '<h1 class="res-h1">Évaluation de la semaine <span>· '+esc(c)+'</span></h1>'+
+    '<p class="res-chapo">Les leçons de ta semaine, testées comme à l\'épreuve. N\'attends pas la semaine d\'évaluation : chaque semaine, une note sur 20 et la correction.</p>';
+  if(!ids.length){ $("#zone").innerHTML=tete+'<p>Aucune leçon rédigée cette semaine pour ta classe. <a href="index.html">Retour à Apprendre</a></p>'; return; }
+
+  /* Les quiz des leçons réservées arrivent du serveur. On ne le sollicite que si l'élève
+     a un jeton, une leçon à la fois, et on s'arrête au premier refus : l'hébergeur
+     bannit une IP pour trop de requêtes refusées (voir verrou.js). */
+  var aJeton=false; try{aJeton=!!(localStorage.getItem("vrt_app_jeton")||sessionStorage.getItem("_vrtCT"))}catch(e){}
+  var verrouillees=[];
+  function ouvrirTout(i,fin){
+    if(i>=ids.length) return fin();
+    var L=LE[ids[i]];
+    if(!L.verrou||(L.quiz&&L.quiz.length)) return ouvrirTout(i+1,fin);
+    if(!aJeton||!VRT.verrou){ verrouillees.push(ids[i]); return ouvrirTout(i+1,fin); }
+    VRT.verrou.ouvrir(L,function(err){ if(err){ aJeton=false; verrouillees.push(ids[i]); } ouvrirTout(i+1,fin); });
+  }
+
+  function melangerListe(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+  ouvrirTout(0,function(){
+    var qs=[];
+    ids.forEach(function(k){ var L=LE[k]; if(!L.quiz||!L.quiz.length) return;
+      melangerListe(L.quiz).slice(0,PAR_LECON).forEach(function(x){ qs.push({id:k,x:x,m:A.melanger(x)}); }); });
+    qs=qs.slice(0,MAX);
+    var mats={}; ids.forEach(function(k){mats[LE[k].m]=1});
+    var meta='<div class="ev-meta"><span><b>'+ids.length+'</b> leçon'+(ids.length>1?'s':'')+' de la semaine</span><span><b>'+Object.keys(mats).length+'</b> matière'+(Object.keys(mats).length>1?'s':'')+'</span><span><b>'+qs.length+'</b> question'+(qs.length>1?'s':'')+'</span></div>';
+    var mur=verrouillees.length?'<div class="ev-verrou"><p>'+(qs.length?'Ces leçons ne sont pas dans l\'évaluation : leur quiz s\'ouvre avec l\'abonnement.':'Les quiz de tes leçons de la semaine s\'ouvrent avec l\'abonnement.')+'</p><ul>'+verrouillees.map(function(k){return '<li><a href="lecon.html?id='+k+'">'+esc(LE[k].titre)+'</a> ('+esc((A.PAR_ID[LE[k].m]||{}).nom||"")+')</li>'}).join("")+'</ul><p><a href="/app.html#tarifs">Voir l\'abonnement ›</a></p></div>':'';
+    if(!qs.length){ $("#zone").innerHTML=tete+meta+mur; return; }
+    var deja=(A.lire("evalSem",{})[c+"|"+cle]);
+    $("#zone").innerHTML=tete+meta+(deja?'<p class="ev-meta">Dernière note cette semaine : <b>'+deja.n.toString().replace(".",",")+' / 20</b></p>':'')+
+      '<div id="evN" class="ev-note" hidden></div><div id="evQ">'+qs.map(function(q,i){
+        return '<div class="q ev-q" data-i="'+i+'"><small>'+(i+1)+' · '+esc((A.PAR_ID[LE[q.id].m]||{}).nom||"")+'</small><p>'+q.x.q+'</p>'+
+          q.m.r.map(function(r,k){return '<button type="button" data-k="'+k+'">'+r+'</button>'}).join("")+
+          '<div class="expl" hidden>'+(q.x.e||"")+' <a href="lecon.html?id='+q.id+'">Revoir « '+esc(LE[q.id].titre)+' » ›</a></div></div>';
+      }).join("")+'</div><p><button type="button" class="ev-go" id="evGo" disabled>Corriger ma copie</button> <span id="evR" class="ev-meta" style="display:inline"></span></p>'+mur;
+    var rep={};
+    function compte(){ var n=Object.keys(rep).length; $("#evGo").disabled=!n; $("#evR").textContent=n+" / "+qs.length+" répondue"+(n>1?"s":""); }
+    $$("#evQ .ev-q").forEach(function(d){ var i=+d.dataset.i;
+      $$("button",d).forEach(function(b){ b.addEventListener("click",function(){ if(d.dataset.fait) return; $$("button",d).forEach(function(x){x.classList.remove("choisi")}); b.classList.add("choisi"); rep[i]=+b.dataset.k; compte(); }); }); });
+    compte();
+    $("#evGo").addEventListener("click",function(){
+      var bons=0, parL={};
+      qs.forEach(function(q,i){ var d=$('#evQ .ev-q[data-i="'+i+'"]'), bt=$$("button",d); d.dataset.fait=1;
+        var ok=rep[i]===q.m.b; if(ok) bons++;
+        parL[q.id]=parL[q.id]||[0,0]; parL[q.id][1]++; if(ok) parL[q.id][0]++;
+        bt.forEach(function(x){x.classList.remove("choisi")}); if(rep[i]!=null&&!ok) bt[rep[i]].classList.add("ko"); bt[q.m.b].classList.add("ok"); $(".expl",d).hidden=false; });
+      Object.keys(parL).forEach(function(k){ A.noterQuiz(k,parL[k][0],parL[k][1]); });
+      var n=Math.round(bons/qs.length*40)/2, E=A.lire("evalSem",{}); E[c+"|"+cle]={n:n,b:bons,t:qs.length,d:A.jour()}; A.ecrire("evalSem",E); A.noterJour();
+      var mot=n>=16?"Excellent : ta semaine est maîtrisée.":n>=12?"Bien : revois les questions manquées avant la prochaine leçon.":n>=10?"Juste la moyenne : relis les leçons signalées en rouge.":"Reprends les leçons de la semaine, puis refais l'évaluation.";
+      $("#evN").innerHTML='<b>'+n.toString().replace(".",",")+' / 20</b><p>'+bons+' bonne'+(bons>1?'s':'')+' réponse'+(bons>1?'s':'')+' sur '+qs.length+'. '+mot+'</p><p><a href="evaluation.html?'+esc(u.toString())+'">Refaire une évaluation</a> · <a href="index.html">Retour à ma semaine</a></p>';
+      $("#evN").hidden=false; $("#evGo").hidden=true; $("#evR").hidden=true; $("#evN").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+})();
+</script>
+</body>
+</html>
