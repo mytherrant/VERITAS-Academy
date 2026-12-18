@@ -519,6 +519,9 @@ jobs:
       - name: ⏱️ Interro express — réponses tenues secrètes, notes justes, pause et relance ?
         run: node tests/banc_interro.cjs
 
+      - name: 🏆 Battle d'Apprendre — réponses secrètes, une tentative, classement juste, pseudo seul ?
+        run: node tests/banc_battle.cjs
+
       # ── 🔒 UNE ÉCRITURE SUR LA BASE survit-elle au rename de db.php ?
       #    db.php remplace la base par rename() : qui attendait le verrou sur
       #    l'ancien fichier écrivait dans un fichier détaché (octroi payé,
@@ -1602,7 +1605,7 @@ jobs:
           #    depuis apprendre/_src/ : les sources restent dans le dépôt, hors ligne.
           #    ÉCHEC BRUYANT si un fichier manque : les quatre pages les chargent tous.
           if [ -d apprendre ]; then
-            for f in index.html niveau.html bilan.html niveau.css niveau-moteur.js matiere.html lecon.html manuel.html ressources.html labo.html notes.html ressources.js verrou.js labo.js charge.js apprendre.css jeu.css commun.js jeu.js calendrier.js lecons.js progressions.js scenes.js atelier.js tuteur.js; do
+            for f in index.html niveau.html bilan.html niveau.css niveau-moteur.js battle.html battle.css matiere.html lecon.html manuel.html ressources.html labo.html notes.html ressources.js verrou.js labo.js charge.js apprendre.css jeu.css commun.js jeu.js calendrier.js lecons.js progressions.js scenes.js atelier.js tuteur.js; do
               if [ ! -f "apprendre/$f" ]; then
                 echo "::error title=Apprendre incomplet::apprendre/$f manque (régénérez avec 'python tools/build_apprendre.py'). Déploiement ANNULÉ."
                 exit 1
@@ -1738,6 +1741,7 @@ jobs:
             api/apprendre_config.php \
             api/_lecons_sequences.php             api/evaluer.php             api/_evaluer_lib.php             api/_evaluer_ia.php             api/_evaluer_catalogue.php \
             api/_evaluer_interro.php api/_interro_lecons.php api/_interro_quiz.php \
+            api/battle.php api/_battle_lib.php \
             api/_labos_premium.php \
             api/examens.php \
             api/direct.php \

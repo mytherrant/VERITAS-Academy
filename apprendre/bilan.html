@@ -131,6 +131,8 @@
   var r1 = epr("seq"), r2 = epr("blanc"), r3 = epr("annale");
   var route = etape("Dès aujourd'hui", "Les leçons qui comptent", "Une leçon et son quiz par jour, en commençant par " + esc(noms(tete)) + ".", les,
     premiere ? '<div class="nv-act"><a class="nv-or" href="' + premiere + '">Commencer ma première leçon</a></div>' : '');
+  route += etape("Chaque semaine", "La battle de ta classe", "10 questions sur les leçons déjà vues, face aux élèves de " + esc(c) + ", sous pseudo. Le podium gagne des livrets et des packs, et chaque question ratée t'indique la leçon à revoir.", "",
+    '<p><a class="nv-lien" href="battle.html?c=' + encodeURIComponent(c) + '">Jouer la battle de la semaine</a></p>');
   if (r1) route += etape("À la fin de la séquence " + seq, "L'épreuve de séquence", "Fais-la comme un devoir surveillé : en temps limité, sans aide. Puis regarde calmement ce qui t'a manqué : c'est là que tu progresses.", r1);
   if (r2) route += etape("Ce trimestre", "L'examen blanc", "Le vrai test de ton cap : <b class=\"jsNote\">" + M.note + "</b> sur 20 ou plus, et tu sais que <span class=\"jsCap\">" + esc(cap(M)) + "</span> est à ta portée.", r2);
   if (!r1 && !r2 && toutes) route += etape("Chaque séquence", "Les épreuves de ta classe", "Entraîne-toi sur de vraies épreuves, au format de tes devoirs.", "",
@@ -185,6 +187,7 @@
   if (r1) engs.push("l'épreuve de chaque séquence, en temps limité");
   if (r2) engs.push("les examens blancs du trimestre");
   if (!r1 && !r2 && toutes) engs.push("une épreuve de ma classe à chaque séquence, en temps limité");
+  engs.push("jouer la battle de ma classe chaque semaine");
   engs.push("demander de l'aide dès que je bloque");
   h += '<section class="bl-s bl-eng" id="eng"><h2>Mon engagement</h2><p class="bl-contrat">' + (R.pre ? "Moi, " + esc(R.pre) + ", en " : "En ") + esc(c) + ', je vise <b class="jsCap">' + esc(cap(M)) + '</b>. Je m\'engage à :</p><ul>' +
     engs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul><div class="nv-act" id="engA">' +
