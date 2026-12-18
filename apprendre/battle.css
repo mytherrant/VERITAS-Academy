@@ -14,8 +14,10 @@
 .bt-chips span+span::before{content:"·";margin-right:6px;color:#9AA3B5}
 .bt-chips b{color:#1E499B;font-variant-numeric:tabular-nums}
 .bt-tete img{width:120px;height:auto;justify-self:center}
-.bt .sec-t{margin-top:0}
-.bt .sec-t h2{margin:0}
+/* Titres de section : ceux d'Apprendre (magenta, trait dégradé, picto 3D), que .nv h2 écrasait */
+.bt .sec-t{margin:8px 0 14px}
+.bt.nv .sec-t h2{font-size:28px;line-height:1.25;margin:0}
+@media (max-width:640px){.bt.nv .sec-t h2{font-size:23px}}
 .bt-s{margin:0 0 38px}
 .bt-s>p.mut{color:#4D5163;max-width:64ch}
 
