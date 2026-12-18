@@ -663,6 +663,16 @@ footer { border-top: 0; }
 .wrap h2:nth-of-type(3n+2) { background: var(--t-action);  color: #A84300; }
 .wrap h2:nth-of-type(3n+3) { background: var(--t-premium); color: #4A3F92; }
 
+/* 18/12/2026 (Jacques) : « excès d'encadrés, il faut que ça fonde dans le
+   décor ». Le bandeau teinté disparaît : le titre garde sa couleur (bleu,
+   orange, violet en alternance) mais se pose directement sur la page. */
+.wrap h2, .wrap h2:nth-of-type(3n+2), .wrap h2:nth-of-type(3n+3) {
+  background: none;
+  padding-left: 0;
+  padding-right: 0;
+  border-radius: 0;
+}
+
 /* ── Cartes et tuiles : le fond porte l'accent ─────────────────────────────
    La teinte vient de la DESTINATION du lien (règles plus haut), pas du rang.
    L'alternance ne fait que doser : une tuile sur deux reste blanche, sinon

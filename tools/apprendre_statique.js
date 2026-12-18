@@ -201,7 +201,7 @@ function page({ url, titre, desc, h1, fil, corps, ld, style = '' }) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
 ${STYLE}${style}
-<link rel="stylesheet" href="/assets/veritas-refonte.css?v=1.19.25">
+<link rel="stylesheet" href="/assets/veritas-refonte.css?v=1.19.26">
 ${ld.map(o => '<script type="application/ld+json">' + jsonLd(o) + '</script>').join('\n')}
 </head>
 <body>
