@@ -536,7 +536,7 @@
       "pages": 0,
       "pagesLibres": 0,
       "ajoute": "2026-12-17",
-      "desc": "Dix-huit séquences de 3e ESG / 4e A EST (six d’histoire, six de géographie, six d’ECM) : synthèses de cours, trois travaux dirigés au format de l’examen et une fiche de révision par séquence. Neuf épreuves blanches, trois annales officielles du BEPC corrigées et les corrigés."
+      "desc": "Dix-huit séquences de 3e ESG / 4e A EST (six d’histoire, six de géographie, six d’ECM) : synthèses de cours, trois travaux dirigés au format de l’examen et une fiche de révision par séquence. Neuf épreuves blanches, sept annales officielles du BEPC corrigées et les corrigés."
     },
     "livret-hgecm-tle": {
       "titre": "Livret d’Histoire-Géographie-ECM — Terminale",
@@ -677,6 +677,118 @@
       "pagesLibres": 0,
       "ajoute": "2026-12-17",
       "desc": "Dix-huit notions de grammaire expliquées en français puis en anglais, cinq modules de vocabulaire de 40 mots, vingt textes de lecture de plus de 350 mots, quatre types de rédaction avec modèles, et neuf sujets d’examen corrigés dont six sujets officiels du Baccalauréat. Les exercices suivent le format de l’épreuve (grammar, vocabulary, reading, essay) et les corrigés sont à la fin du livret."
+    },
+    "livret-anglais-1": {
+      "titre": "Livret d'anglais — Première",
+      "niveau": "1ere",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1500,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-18",
+      "desc": "Cinq modules de la progression harmonisée 2026-2027 : 19 notions de grammaire expliquées en français puis en anglais avec six exercices progressifs, 5 modules de vocabulaire (32 mots par module), 20 textes de lecture de plus de 350 mots avec questions traitées, 5 sujets de rédaction guidés et 8 sujets de probatoire. Les annales officielles du probatoire d'anglais 2024 et 2025 sont reproduites avec leur corrigé, et tous les exercices ont un corrigé."
+    },
+    "livret-chimie-1cd": {
+      "titre": "Livret de chimie — Première C et D",
+      "niveau": "1ere",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1500,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-18",
+      "desc": "Onze chapitres de chimie de Première C et D (hydrocarbures, composés oxygénés et aromatiques, oxydoréduction, piles, corrosion, électrolyse, nombres d’oxydation), répartis en cinq séquences. Chaque chapitre : synthèse de cours et quatorze à seize exercices en quatre séries, dont deux situations de compétences ; après chaque séquence, cinq épreuves de 2 heures sur 40 points ; dix épreuves blanches de préparation au probatoire et trois épreuves officielles du Probatoire (2024 à 2026) corrigées ; en fin de livret, les corrigés détaillés des 174 exercices et des 35 épreuves."
+    },
+    "livret-espagnol-1": {
+      "titre": "Livret d’espagnol (LV II) — Première A4",
+      "niveau": "1ere",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1500,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-18",
+      "desc": "Livret d’espagnol (LV II) de Première A4 en cinq séquences et 26 leçons : lexique, notions de grammaire et exercices, activités d’intégration guidées (jeu de rôles, débat, rédaction, traduction), des épreuves d’entraînement au format du probatoire (/40, 3 h), cinq épreuves blanches de fin d’année, une annexe 2026-2027 avec la progression harmonisée, quatre leçons complémentaires et cinq épreuves supplémentaires, et tous les corrigés."
+    },
+    "livret-francais-1lit": {
+      "titre": "Livret de français — Première littéraire",
+      "niveau": "1ere",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1500,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-18",
+      "desc": "Six séquences de la progression de Première littéraire : pour chacune, des épreuves de langue française de type Probatoire sur des textes d’auteurs, puis la méthode d’un exercice de l’épreuve de littérature (dissertation, commentaire composé, contraction de texte, discussion) avec sujets modèles et devoirs rédigés. Avec des épreuves officielles du Probatoire et des corrigés."
+    },
+    "livret-hgecm-1": {
+      "titre": "Livret d’Histoire-Géographie-ECM — Première",
+      "niveau": "1ere",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1500,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-18",
+      "desc": "Dix-huit séquences de Première ESG conformes à la progression harmonisée 2026-2027 (six d’histoire, six de géographie, six d’ECM) : synthèses de cours, deux travaux dirigés au format du Probatoire et une fiche de révision par séquence. Six épreuves blanches, trois annales officielles du Probatoire corrigées et tous les corrigés."
+    },
+    "livret-maths-1cd": {
+      "titre": "Livret de mathématiques — Première C et D",
+      "niveau": "1ere",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1500,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-18",
+      "desc": "Dix-neuf chapitres de mathématiques de Première C et D en six séquences, chacun avec l’essentiel du cours, trois méthodes pas à pas, 10 exercices d’application, 4 exercices de compétences et 4 ou 5 épreuves de chapitre. Cent vingt-neuf épreuves au format du probatoire dont 30 épreuves de synthèse de séquence (douze avec corrigé détaillé) et 10 épreuves de type probatoire, plus quatre sujets officiels du probatoire (C-E et D, 2024 et 2025) corrigés."
+    },
+    "livret-physique-1cd": {
+      "titre": "Livret de physique — Première C et D",
+      "niveau": "1ere",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1500,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-18",
+      "desc": "Vingt chapitres de physique de Première C et D (mesures et incertitudes, travail, puissance et énergies, chocs, calorimétrie, optique et instruments, spectres et photon, dipôles électriques, magnétisme, induction, alternateur, énergie électrique), répartis en six séquences. Chaque chapitre : l’essentiel du cours avec un exemple résolu, dix exercices d’application, cinq exercices de compétences, cinq épreuves et deux TP ; après chaque séquence, quatre épreuves de synthèse ; quatorze épreuves de type probatoire, des annales officielles corrigées et, en fin de livret, les corrigés détaillés."
+    },
+    "livret-svt-1d": {
+      "titre": "Livret de SVTEEHB — Première D",
+      "niveau": "1ere",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1500,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-18",
+      "desc": "Dix-neuf fiches de SVTEEHB de Première D en six séquences, chacune avec l’essentiel du cours, des exercices d’application et les planches illustrées. Vingt-quatre épreuves de séquence et douze épreuves blanches au format du probatoire (4 heures, coefficient 6), trois annales officielles du probatoire D corrigées et les corrigés de toutes les épreuves."
     }
   }
 }
