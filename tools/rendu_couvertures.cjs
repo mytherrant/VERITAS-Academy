@@ -171,6 +171,11 @@ function gabarit({ titre, sous, auteurs, teinte, niveau, classe }) {
 
 (async () => {
   const args = process.argv.slice(2);
+  /* 18/12/2026 : les Bords de 4e à Tle ont maintenant de vraies couvertures dessinées
+     (tools/couvertures_bords.cjs, modèle validé par Jacques). Ce script les écraserait. */
+  if (!args.includes('--ancien')) {
+    console.log('✗ remplacé par tools/couvertures_bords.cjs (ajouter --ancien pour forcer)'); process.exit(2);
+  }
   const controle = args.includes('--controle');
   const demandes = args.filter((a) => !a.startsWith('--'));
   const cibles = Object.keys(BORDS).filter(
