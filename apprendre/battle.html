@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La battle de la semaine | VÉRITAS</title>
+<meta name="description" content="Chaque semaine, 10 questions sur les leçons de ta classe. Mesure-toi aux élèves de ta classe, sous pseudo : les meilleurs gagnent des livrets et des packs VÉRITAS.">
+<link rel="icon" href="../VERITAS_favicon_512.png">
+<link rel="preload" href="/assets/polices/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="apprendre.css?v=s20261202c">
+<link rel="stylesheet" href="jeu.css?v=20261112v">
+<link rel="stylesheet" href="modele.css?v=20261120a">
+<link rel="stylesheet" href="relief3d.css?v=s20261216b">
+<link rel="stylesheet" href="niveau.css?v=20261218a">
+<link rel="stylesheet" href="battle.css?v=20261218b">
+</head>
+<body class="eleve nv bt">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <a class="logo" href="/">VÉRI<b>TAS</b></a>
+  <nav class="top-nav" aria-label="Apprendre"><a href="index.html">Apprendre</a><a href="ressources.html">Tout pour progresser</a><a href="notes.html">Mes notes</a><a href="/scenes/">Scènes vivantes</a><a href="/corriges/">Corrigés</a></nav>
+  <div class="top-d"><a class="niveau-chip" data-niveau href="index.html#progression" aria-label="Mon niveau et mes badges"></a><span class="serie" id="serie" hidden></span></div>
+</header>
+<nav class="rail" id="rail" aria-label="Matières de la classe"></nav>
+<main class="page" id="contenu"><div class="lim res-page" id="bt"><noscript>La battle a besoin de JavaScript pour fonctionner.</noscript></div></main>
+
+<script src="/api/apprendre_config.php"></script>
+<script src="progressions.js?v=20261110g"></script>
+<script src="lecons.js?v=20261216a"></script>
+<script src="commun.js?v=z20261218a"></script>
+<script src="jeu.js?v=20261215a"></script>
+<script>
+(function () {
+  "use strict";
+  var A = VRT.app, esc = A.esc, Z = document.getElementById("bt"), API = "/api/battle.php";
+  var moi = A.lire("battle", {}) || {};                           // {code, pseudo} : le code de gain reste sur ce téléphone
+  var qp = new URLSearchParams(location.search).get("c");
+  var niv = A.lire("niveau", null);
+  var classe = (qp && A.CLASSES.indexOf(qp) >= 0) ? qp : (niv && niv.c) || A.lire("classe", "3e");
+  if (A.CLASSES.indexOf(classe) < 0) classe = "3e";
+  A.ecrire("classe", classe); A.rail(document.getElementById("rail"), classe, null); if (A.chiffreSerie) A.chiffreSerie(document.getElementById("serie"));
+  var T = null, jeu = null, horloge = null;
+  /* Titres de section d'Apprendre : picto 3D, titre, lien éventuel */
+  var P3 = '/assets/3d/', titre = function (ico, t, lien) { return '<div class="sec-t"><h2><img class="i3d" src="' + P3 + 'p/r-' + ico + '.webp" srcset="' + P3 + 'p/r-' + ico + '.webp 64w, ' + P3 + 'r-' + ico + '.webp 128w" sizes="46px" width="46" height="46" alt="" aria-hidden="true"><span>' + t + '</span></h2>' + (lien || '') + '</div>'; };
+
+  function api(corps) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) })
+      .then(function (r) { return r.json(); }).catch(function () { return { ok: false, raison: "reseau" }; });
+  }
+  var MOTS = { reseau: "La connexion a coupé. Vérifie ton réseau et réessaie.", debit: "Beaucoup d'essais d'un coup depuis ce réseau. Attends une minute et réessaie.",
+    pseudo: "Choisis un pseudo de 3 à 18 caractères : lettres, chiffres, espace ou tiret.", code: "Ce code de gain n'est pas reconnu. Vérifie-le, ou laisse la case vide pour jouer avec un nouveau pseudo.",
+    deja: "Tu as déjà joué la battle de cette semaine. Rendez-vous lundi pour la suivante.", indisponible: "La battle de ta classe se prépare. Reviens un peu plus tard.",
+    introuvable: "Cette partie est introuvable. Recharge la page." };
+  var mot = function (r) { return MOTS[r && r.raison] || "Une erreur est survenue. Recharge la page et réessaie."; };
+  var plur = function (n, s, p) { return n + " " + (n > 1 ? (p || s + "s") : s); };
+  var rangT = function (r) { return r === 1 ? "1ʳᵉ place" : r + "ᵉ place"; };
+  var duree = function (s) { return s < 60 ? s + " s" : Math.floor(s / 60) + " min " + String(s % 60).padStart(2, "0"); };
+  function reste(fin) {
+    var s = Math.max(0, fin - Math.floor(Date.now() / 1000)), j = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    return j ? j + " j " + h + " h" : h ? h + " h " + m + " min" : m + " min";
+  }
+  var lienLecon = function (id) { return "lecon.html?id=" + encodeURIComponent(id); };
+  var wa = function (txt) { return "https://wa.me/" + A.WA + "?text=" + encodeURIComponent(txt); };
+  var partage = function (txt) { return "https://wa.me/?text=" + encodeURIComponent(txt); };
+
+  /* ── Le tableau de la classe ── */
+  function charger() {
+    Z.innerHTML = '<p class="mut" style="padding:40px 0">Chargement de la battle de ta classe…</p>';
+    api({ action: "resume", classe: classe, code: moi.code || "" }).then(function (r) {
+      if (!r.ok && r.raison === "classe") return sansBattle(r.classes || []);
+      if (!r.ok) { Z.innerHTML = '<p class="nv-err">' + esc(mot(r)) + '</p><button class="nv-or" type="button" id="btRe">Réessayer</button>'; document.getElementById("btRe").onclick = charger; return; }
+      T = r; dessiner();
+    });
+  }
+  function sansBattle(cls) {
+    Z.innerHTML = '<section class="bt-tete"><div><h1 class="res-h1">La battle de la semaine <span>· ' + esc(classe) + '</span></h1><p class="bt-acc">Elle arrive bientôt pour ta classe.</p>' +
+      '<p class="chapo">On prépare les questions de ta classe. En attendant, les leçons de ' + esc(classe) + ' t\'attendent.</p>' +
+      '<a class="nv-or" href="index.html?c=' + encodeURIComponent(classe) + '">Voir mes leçons</a></div><img src="/assets/3d/r-trophee.webp" alt="" width="170" height="170"></section>' +
+      (cls.length ? '<p>Déjà ouverte pour : ' + cls.map(function (c) { return '<a href="battle.html?c=' + encodeURIComponent(c) + '">' + esc(c) + '</a>'; }).join(", ") + '.</p>' : "");
+  }
+
+  function tete() {
+    return '<section class="bt-tete"><div><h1 class="res-h1">La battle de la semaine <span>· ' + esc(classe) + '</span></h1>' +
+      '<p class="bt-acc">10 questions. Ta classe. Ta place sur le podium.</p>' +
+      '<p class="chapo">Les questions viennent des leçons que ta classe a déjà vues. Une seule tentative compte : prends ton temps pour bien lire, la rapidité ne départage qu\'à égalité.</p>' +
+      '<div class="bt-chips"><span>Fin dans <b id="btReste">' + reste(T.fin) + '</b></span><span>' + (T.participants ? '<b>' + T.participants + '</b> ' + (T.participants > 1 ? "élèves ont" : "élève a") + ' déjà joué' : "Personne n'a encore joué : la 1ʳᵉ place est libre") + '</span></div></div>' +
+      '<img src="/assets/3d/r-trophee.webp" alt="" width="170" height="170"></section>';
+  }
+  function prix() {
+    var p = T.prix;
+    return '<section class="bt-s">' + titre("etoile", "Ce que tu peux gagner") + '<p class="mut">Chaque lundi, les 3 premiers de chaque classe sont récompensés (à partir de ' + T.seuil + '/10). À la fin du mois, le meilleur total de la classe gagne le grand prix.</p>' +
+      '<div class="bt-prix">' + p.semaine.map(function (x, i) { return '<div class="bt-px r' + (i + 1) + '"><b>' + (i + 1) + '</b><small>' + (i ? (i + 1) + "ᵉ" : "1ʳᵉ") + ' place de la semaine</small><span>' + esc(x) + '</span></div>'; }).join("") +
+      '<div class="bt-px mo"><b>Mois</b><small>Grand prix de ' + esc(T.mois.nom.split(" ")[0]) + '</small><span>' + esc(p.mois) + '</span></div></div></section>';
+  }
+  function ligne(x, val) {
+    return '<li class="' + (x.rang <= 3 ? "p" + x.rang : "") + (x.moi ? " moi" : "") + '"><i>' + x.rang + '</i><span>' + esc(x.pseudo) + (x.moi ? " (toi)" : "") + '</span><em>' + val + '</em></li>';
+  }
+  function classements() {
+    var top = T.top, h = '<section class="bt-s bt-cols"><div>' + titre("trophee", "Classement de la semaine");
+    h += top.length ? '<ol class="bt-cl">' + top.map(function (x) { return ligne(x, x.s + '/10 <small>· ' + duree(x.t) + '</small>'); }).join("") +
+      (T.moi && T.moi.rang > 10 ? '<li class="sep">…</li>' + ligne(T.moi, T.moi.s + '/10 <small>· ' + duree(T.moi.t) + '</small>') : "") + '</ol>'
+      : '<p class="bt-vide">Personne n\'a encore joué cette semaine. La première place est libre : prends-la.</p>';
+    h += '</div><div>' + titre("calendrier", "Le mois de " + esc(T.mois.nom.split(" ")[0]));
+    var mt = T.mois.top;
+    h += mt.length ? '<ol class="bt-cl">' + mt.map(function (x) { return ligne(x, x.pts + ' pts <small>· ' + plur(x.n, "sem.", "sem.") + '</small>'); }).join("") +
+      (T.mois.moi && T.mois.moi.rang > 5 ? '<li class="sep">…</li>' + ligne({ rang: T.mois.moi.rang, pseudo: moi.pseudo || "Toi", moi: true }, T.mois.moi.pts + ' pts') : "") + '</ol>' +
+      '<p class="nv-note">Chaque semaine jouée ajoute ton score. Il faut au moins ' + T.semainesMois + ' semaines dans le mois pour le grand prix : celui qui revient chaque semaine a l\'avantage.</p>'
+      : '<p class="bt-vide">Le classement du mois commence avec ta première battle.</p>';
+    if (T.precedente && T.precedente.length) {
+      h += '<h3 style="margin:22px 0 6px">Les gagnants de la semaine dernière</h3><ol class="bt-cl">' + T.precedente.map(function (x) { return ligne(x, x.s + '/10'); }).join("") + '</ol>';
+    }
+    return h + '</div></section>';
+  }
+  function gagne() {
+    var mien = (T.precedente || []).filter(function (x) { return x.moi; })[0];
+    if (!mien || !moi.code) return "";
+    return '<div class="bt-gagne"><img src="/assets/3d/r-trophee.webp" alt="" width="70" height="70"><div><h2 style="margin:0 0 6px">Bravo ' + esc(moi.pseudo || "") + ' : ' + rangT(mien.rang) + ' la semaine dernière !</h2>' +
+      '<p>Ton prix : <b>' + esc(mien.prix) + '</b>. Envoie ton code de gain à l\'équipe VÉRITAS, on te le remet.</p>' +
+      '<a class="nv-or" target="_blank" rel="noopener" href="' + wa("Bonjour VÉRITAS, j'ai gagné la battle de " + classe + " (" + rangT(mien.rang) + ", pseudo " + (moi.pseudo || "") + "). Mon code de gain : " + moi.code) + '">Réclamer mon prix sur WhatsApp</a></div></div>';
+  }
+  function zone() {
+    if (T.moi) {
+      var m = T.moi, e = m.podium ? "Tu es sur le podium. Garde ta place jusqu'à dimanche soir !"
+        : m.ecart != null ? (m.ecart ? "Il te manque " + plur(m.ecart, "bonne réponse") + " pour le podium. La semaine prochaine, c'est jouable." : "Tu as le score du podium : le temps t'a départagé. La semaine prochaine, c'est jouable.")
+        : "Chaque battle te fait revoir des leçons : c'est déjà gagné pour tes notes.";
+      return '<section class="bt-s bt-jeu">' + titre("cible", "Ta battle de cette semaine est jouée") + '<div class="bt-score"><span class="n">' + m.s + '<small>/10</small></span><p><b class="r">' + rangT(m.rang) + ' sur ' + T.participants + '</b>' + esc(e) + '</p></div>' +
+        serie() + '<div class="nv-act"><a class="nv-or" target="_blank" rel="noopener" href="' + partage("J'ai fait " + m.s + "/10 à la battle de " + classe + " sur VÉRITAS. Viens me battre : " + location.origin + "/apprendre/battle.html?c=" + encodeURIComponent(classe)) + '">Défier un ami</a>' +
+        '<a class="nv-lien" href="index.html?c=' + encodeURIComponent(classe) + '">Réviser mes leçons d\'ici lundi</a></div>' + code() + '</section>';
+    }
+    var deja = !!moi.code;
+    return '<section class="bt-s bt-jeu">' + titre("cible", T.enCours ? "Ta battle t'attend" : deja ? "À toi de jouer, " + esc(moi.pseudo || "") + " !" : "Entre dans la battle") +
+      (T.enCours ? '<p>Tu l\'as commencée : on reprend là où tu en étais. Le temps a continué de tourner.</p>' :
+        deja ? '<p>Les questions sont tirées pour toi parmi les leçons de ' + esc(classe) + '. Prends une minute au calme, puis lance-toi.</p>' :
+        '<p>Pas besoin de compte. Choisis un pseudo : c\'est le seul nom affiché dans le classement.</p>' +
+        '<div class="nv-ch"><label class="nv-lab" for="btPseudo">Ton pseudo <small>pas ton nom complet</small></label><input class="nv-tx" id="btPseudo" maxlength="18" autocomplete="off"></div>' +
+        '<details class="bt-regles" style="margin:0 0 16px"><summary>J\'ai déjà un code de gain</summary><div class="nv-ch"><label class="nv-lab" for="btCode">Mon code de gain</label><input class="nv-tx" id="btCode" maxlength="12" autocomplete="off" style="text-transform:uppercase;letter-spacing:2px"></div></details>') +
+      '<button class="nv-or" type="button" id="btGo">' + (T.enCours ? "Reprendre ma battle" : "Lancer ma battle") + '</button><p class="nv-err" id="btErr" hidden></p>' +
+      '<p class="nv-note">10 questions, une seule tentative cette semaine. Ton classement se met à jour dès la fin.</p>' + (deja ? serie() : "") + '</section>';
+  }
+  function serie() {
+    var h = T.historique || {}, k = Object.keys(h);
+    if (!k.length) return "";
+    return '<p class="nv-note" style="margin-top:16px">Tes dernières battles :</p><div class="bt-serie">' + k.map(function (s) { return '<span>S' + esc(s.slice(-2)) + '<b>' + h[s].s + '</b></span>'; }).join("") + '</div>';
+  }
+  function code() {
+    if (!moi.code) return "";
+    return '<details class="bt-regles" style="margin-top:18px"><summary>Mon code de gain</summary><div class="bt-code" style="margin:0 0 14px"><code>' + esc(moi.code) + '</code>' +
+      '<p>Ce code prouve que ce pseudo est le tien. Recopie-le dans ton cahier : il permet de réclamer un prix et de jouer depuis un autre téléphone. Ne le donne qu\'à l\'équipe VÉRITAS.</p></div></details>';
+  }
+  function regles() {
+    return '<section class="bt-s"><details class="bt-regles"><summary>Les règles de la battle</summary><ul>' +
+      '<li>Une battle par classe et par semaine, du lundi 00 h au dimanche 23 h 59 (heure du Cameroun).</li>' +
+      '<li>10 questions tirées des leçons déjà vues par ta classe. Chaque élève reçoit ses propres questions, dans un ordre mélangé.</li>' +
+      '<li>Une seule tentative compte. Le classement se fait au score, puis au temps en cas d\'égalité.</li>' +
+      '<li>Prix de la semaine à partir de ' + T.seuil + '/10. Grand prix du mois : meilleur total, au moins ' + T.semainesMois + ' semaines jouées dans le mois.</li>' +
+      '<li>Seul ton pseudo est affiché. Ton code de gain reste sur ton téléphone : il sert à réclamer ton prix sur WhatsApp, l\'équipe le vérifie puis te remet le prix.</li>' +
+      '<li>Jouer avec plusieurs pseudos ou se faire souffler les réponses fait perdre le prix. La battle est faite pour progresser.</li></ul></details></section>';
+  }
+  function dessiner() {
+    Z.innerHTML = tete() + gagne() + zone() + prix() + classements() + regles();
+    var go = document.getElementById("btGo"); if (go) go.onclick = commencer;
+    clearInterval(horloge); horloge = setInterval(function () { var e = document.getElementById("btReste"); if (e) e.textContent = reste(T.fin); }, 30000);
+  }
+
+  /* ── Jouer ── */
+  function commencer() {
+    var err = document.getElementById("btErr"), ps = document.getElementById("btPseudo"), cd = document.getElementById("btCode");
+    var code = cd && cd.value.trim() ? cd.value.trim().toUpperCase() : moi.code || "";
+    var corps = { action: "commencer", classe: classe, code: code, pseudo: ps ? ps.value : "" };
+    this.disabled = true; var b = this;
+    api(corps).then(function (r) {
+      if (!r.ok) { b.disabled = false; err.hidden = false; err.textContent = mot(r); return; }
+      if (r.code) moi = { code: r.code, pseudo: r.pseudo }; else if (code) moi = { code: code, pseudo: r.pseudo };
+      A.ecrire("battle", moi);
+      var gard = {}; try { gard = JSON.parse(sessionStorage.getItem("vrt_bt_" + r.pid) || "{}"); } catch (e) { }
+      jeu = { pid: r.pid, qs: r.questions, rep: gard.rep || [], i: (gard.rep || []).length, t0: Date.now() - (r.maintenant - r.debut) * 1000, neuf: !!r.code };
+      if (jeu.i >= jeu.qs.length) return remettre();
+      question();
+    });
+  }
+  function question() {
+    var q = jeu.qs[jeu.i], n = jeu.qs.length;
+    Z.innerHTML = '<section class="bt-jeu" style="margin-top:12px"><div class="nv-av"><b>Question ' + (jeu.i + 1) + ' sur ' + n + '</b><span class="jauge"><i style="width:' + Math.round(jeu.i / n * 100) + '%"></i></span><span class="bt-chrono" id="btCh"></span></div>' +
+      '<h2 class="nv-q" tabindex="-1" id="btQ">' + esc(q.q) + '</h2><div class="nv-r">' + q.r.map(function (x, k) { return '<button type="button" data-k="' + k + '">' + esc(x) + '</button>'; }).join("") + '</div>' +
+      '<p class="nv-note">Lis bien chaque choix : une seule réponse est juste.</p></section>';
+    document.getElementById("btQ").focus();
+    var ch = document.getElementById("btCh"), tic = function () { var s = Math.floor((Date.now() - jeu.t0) / 1000); ch.textContent = duree(Math.max(0, s)); };
+    tic(); clearInterval(horloge); horloge = setInterval(tic, 1000);
+    Array.prototype.forEach.call(Z.querySelectorAll(".nv-r button"), function (bt) {
+      bt.onclick = function () {
+        Array.prototype.forEach.call(Z.querySelectorAll(".nv-r button"), function (x) { x.disabled = true; });
+        bt.classList.add("ok");                                     // choix marqué, sans dire s'il est juste : la correction vient à la fin
+        jeu.rep.push(+bt.getAttribute("data-k")); jeu.i++;
+        try { sessionStorage.setItem("vrt_bt_" + jeu.pid, JSON.stringify({ rep: jeu.rep })); } catch (e) { }
+        setTimeout(function () { jeu.i < jeu.qs.length ? question() : remettre(); }, 260);
+      };
+    });
+  }
+  function remettre() {
+    clearInterval(horloge);
+    Z.innerHTML = '<p class="mut" style="padding:40px 0">On corrige ta battle…</p>';
+    api({ action: "remettre", classe: classe, pid: jeu.pid, code: moi.code, reponses: jeu.rep }).then(function (r) {
+      if (!r.ok) { Z.innerHTML = '<p class="nv-err">' + esc(mot(r)) + '</p><button class="nv-or" type="button" id="btRe">Réessayer</button>'; document.getElementById("btRe").onclick = remettre; return; }
+      try { sessionStorage.removeItem("vrt_bt_" + jeu.pid); } catch (e) { }
+      A.ecrire("xp", (A.lire("xp", 0) || 0) + 20 + r.score * 5);      // la battle compte dans « Ma progression »
+      T = r.tableau; resultat(r);
+    });
+  }
+  function resultat(r) {
+    var m = T.moi || { rang: "?", podium: false, ecart: null }, s = r.score;
+    var ton = s >= 9 ? "Impressionnant. Tu maîtrises ces leçons : défends ta place jusqu'à dimanche."
+      : s >= 7 ? "Très solide. Encore un petit effort et le podium est à toi."
+      : s >= 5 ? "Bien joué : plus de la moitié. Revois les questions ratées ci-dessous, ce sont tes points de la semaine prochaine."
+      : "Merci d'avoir joué, c'est comme ça qu'on progresse. Chaque question ratée est une leçon à revoir : on te les donne juste en dessous.";
+    var rates = r.correction.filter(function (q) { return !q.ok; }), lec = {};
+    rates.forEach(function (q) { lec[q.l] = 1; });
+    var h = '<section class="bt-s bt-jeu" style="margin-top:12px"><p class="bt-sur" style="color:#8A6300">Battle de ' + esc(classe) + ' · terminée</p>' +
+      '<div class="bt-score"><span class="n">' + s + '<small>/10</small></span><p><b class="r">' + rangT(m.rang) + ' sur ' + T.participants + ' · ' + duree(r.temps) + '</b>' + esc(ton) +
+      (m.podium ? ' <b>Tu es sur le podium.</b>' : m.ecart ? ' Il te manque ' + plur(m.ecart, "bonne réponse") + ' pour le podium.' : "") + '</p></div>';
+    if (jeu && jeu.neuf) h += '<div class="bt-code"><span>Ton code de gain</span><code>' + esc(moi.code) + '</code><p>Recopie-le dans ton cahier. Si tu gagnes, c\'est lui qui prouve que ' + esc(moi.pseudo) + ' c\'est toi. Il sert aussi à jouer depuis un autre téléphone.</p></div>';
+    h += '<div class="nv-act"><a class="nv-or" target="_blank" rel="noopener" href="' + partage("J'ai fait " + s + "/10 à la battle de " + classe + " sur VÉRITAS. Viens me battre : " + location.origin + "/apprendre/battle.html?c=" + encodeURIComponent(classe)) + '">Défier un ami</a>' +
+      '<button class="nv-lien" type="button" id="btTab">Voir le classement</button></div>';
+    if (rates.length) {
+      h += '<div style="margin-top:28px">' + titre("livre", "Tes questions à revoir") + '</div><p class="mut">La bonne réponse, l\'explication et la leçon d\'où vient la question.</p><ul class="bt-corr">' + rates.map(function (q) {
+        return '<li><b>' + esc(q.q) + '</b>' + (q.tienne ? '<span class="tn">Ta réponse : ' + esc(q.tienne) + '</span><br>' : '<span class="tn">Pas de réponse</span><br>') +
+          '<span class="bn">Bonne réponse : ' + esc(q.bonne) + '</span>' + (q.e ? '<p>' + esc(q.e) + '</p>' : "") +
+          (r.lecons[q.l] ? '<p><a href="' + lienLecon(q.l) + '">Revoir la leçon « ' + esc(r.lecons[q.l]) + ' »</a></p>' : "") + '</li>';
+      }).join("") + '</ul>';
+      if (A.CL_PAYANTES.indexOf(classe) >= 0) h += '<p class="nv-note" style="margin-top:18px">Ces questions viennent des leçons offertes. Le pack de ta classe ouvre toutes les leçons de la séquence, avec leurs quiz : de quoi monter sur le podium. <a href="/app.html#tarifs">Voir les packs</a></p>';
+    } else h += '<p style="margin-top:20px"><b>Sans faute.</b> Aucune question à revoir cette semaine. Bravo !</p>';
+    Z.innerHTML = h + '</section>' + classements();
+    document.getElementById("btTab").onclick = function () { dessiner(); var e = Z.querySelector(".bt-cols"); if (e) e.scrollIntoView({ behavior: "smooth" }); };
+    window.scrollTo(0, 0);
+  }
+
+  charger();
+})();
+</script>
+</body>
+</html>

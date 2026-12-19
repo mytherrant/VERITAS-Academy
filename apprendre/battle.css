@@ -1,0 +1,80 @@
+/* VÉRITAS — Apprendre : battle de la semaine (18/12/2026). L'or reste réservé à l'action principale ;
+   le podium garde des tons métalliques doux ; rien d'humiliant pour qui finit loin. */
+/* Mise en page d'Apprendre : rail des matières à gauche, page claire, titres à picto 3D. */
+.bt.nv .page{margin-left:62px;padding:20px 24px 90px}
+@media (max-width:640px){.bt.nv .page{margin-left:0;padding:14px 16px 96px}}
+.bt .lim{max-width:1000px}
+.bt-tete{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:24px;align-items:center;margin:4px 0 30px}
+.bt-tete .res-h1{margin:0 0 6px}
+.bt-acc{font:700 19px/1.35 var(--sans);color:#0C2A6A;margin:0 0 8px!important}
+.bt-tete .chapo{margin:0 0 14px}
+.bt-sur{font:700 13px var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:#8A6300}
+.bt-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bt-chips span{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#3B4158}
+.bt-chips span+span::before{content:"·";margin-right:6px;color:#9AA3B5}
+.bt-chips b{color:#1E499B;font-variant-numeric:tabular-nums}
+.bt-tete img{width:120px;height:auto;justify-self:center}
+/* Titres de section : ceux d'Apprendre (magenta, trait dégradé, picto 3D), que .nv h2 écrasait */
+.bt .sec-t{margin:8px 0 14px}
+.bt.nv .sec-t h2{font-size:28px;line-height:1.25;margin:0}
+@media (max-width:640px){.bt.nv .sec-t h2{font-size:23px}}
+.bt-s{margin:0 0 38px}
+.bt-s>p.mut{color:#4D5163;max-width:64ch}
+
+/* prix */
+.bt-prix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 0}
+.bt-px{padding:4px 0}
+.bt-px b{display:flex;align-items:center;justify-content:center;width:auto;height:auto;justify-content:flex-start;color:var(--pi);font:800 22px Georgia,serif;margin-bottom:4px}
+.bt-px small{display:block;font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.8px;color:var(--pi)}
+.bt-px span{display:block;margin-top:3px;font:700 15px/1.35 var(--sans);color:#001136}
+.bt-px.r1{--pc:#F3E4BC;--pi:#9A6B0F}.bt-px.r2{--pc:#E7EAF1;--pi:#5C6675}.bt-px.r3{--pc:#EAD6C1;--pi:#8A5A2B}
+.bt-px.mo{--pc:#DCE5F5;--pi:#1E499B}
+.bt-px.mo b{font-size:13px;font-family:var(--sans)}
+
+/* zone de jeu */
+.bt-jeu{padding:0}
+.bt-jeu h2{margin-top:0}
+.bt-chrono{margin-left:auto;font:700 15px var(--sans);color:var(--bleu);font-variant-numeric:tabular-nums}
+.bt-code{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 0}
+.bt-code code{font:800 22px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:#001136}
+.bt-code p{flex-basis:100%;margin:0!important;font-size:14px;color:#6B4E00}
+.bt-score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin:0 0 18px}
+.bt-score .n{font:800 56px/1 var(--sans);color:var(--bleu);font-variant-numeric:tabular-nums}
+.bt-score .n small{font-size:24px;color:#5F6B80}
+.bt-score p{margin:0!important}
+.bt-score b.r{display:block;font-size:20px;color:var(--nuit);margin-bottom:4px}
+.bt-corr{list-style:none;margin:16px 0 0;padding:0}
+.bt-corr li{padding:12px 0;border-top:1px solid #E6EAF2}
+.bt-corr li>b{display:block;color:var(--nuit);margin-bottom:4px}
+.bt-corr .tn{color:#8A5A00}.bt-corr .bn{color:#0B6B2E;font-weight:700}
+.bt-corr p{margin:4px 0 0!important;font-size:15px;color:#4D5163}
+.bt-corr a{font-weight:600;color:var(--bleu)}
+
+/* classements */
+.bt-cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
+.bt-cl{list-style:none;margin:10px 0 0;padding:0}
+.bt-cl li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 2px;border-bottom:1px solid #E6EAF2}
+.bt-cl li i{font:800 15px Georgia,serif;font-style:normal;color:#5F6B80;text-align:center}
+.bt-cl li span{font-weight:600;color:var(--nuit);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt-cl li em{font-style:normal;font-weight:700;color:#1F2740;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bt-cl li em small{font-weight:500;color:#5F6B80}
+.bt-cl li.p1 i{color:#9A6B0F}.bt-cl li.p2 i{color:#5C6675}.bt-cl li.p3 i{color:#8A5A2B}
+.bt-cl li.moi span,.bt-cl li.moi em{color:#1E499B;font-weight:800}
+.bt-cl li.sep{display:block;border:0;padding:2px;text-align:center;color:#9AA3B5}
+.bt-vide{color:#4D5163}
+.bt-serie{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.bt-serie span{min-width:40px;text-align:center;font-size:13px;color:#5F6B80}
+.bt-serie span b{display:block;font-size:16px;color:#001136}
+.bt-regles{border-top:1px solid #E6EAF2;padding:0}
+.bt-regles summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--bleu)}
+.bt-regles ul{margin:0 0 14px;padding-left:20px}.bt-regles li{margin:0 0 8px;line-height:1.55}
+.bt-gagne{display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 26px}
+.bt-gagne img{width:70px;height:auto}
+.bt-gagne p{margin:0 0 10px!important}
+
+@media (max-width:760px){
+  .bt-tete{grid-template-columns:1fr;padding:0}.bt-tete img{display:none}
+  .bt-prix{grid-template-columns:1fr 1fr}
+  .bt-cols{grid-template-columns:1fr}
+  .bt-score{grid-template-columns:1fr;gap:8px}
+}

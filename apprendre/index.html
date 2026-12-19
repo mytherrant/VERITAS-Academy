@@ -30,6 +30,19 @@
 .hero-nv .nv-cb{flex:0 0 auto;background:#FFC93C;color:#001136;border-radius:999px;padding:10px 18px;font:700 15px var(--sans);white-space:nowrap}
 @media (max-width:520px){.hero-nv a.nv-carte{flex-wrap:wrap}.hero-nv .nv-ct{flex-basis:calc(100% - 70px)}.hero-nv .nv-cb{flex:1 1 100%;text-align:center;padding:12px}}
 .hero-nv{margin:0 0 20px}
+/* Battle de la semaine, dans « Ma progression » (18/12/2026) */
+.prog-bt{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;margin:18px 0 0;padding:18px 0 0;border-top:1px solid #E6EAF2;color:#001136;text-decoration:none}
+.prog-bt[hidden]{display:none}
+.prog-bt img{width:64px;height:64px}
+.prog-bt small{display:block;font:700 12px var(--sans);letter-spacing:1px;text-transform:uppercase;color:#8A6300}
+.prog-bt b{display:block;font:700 18px/1.3 var(--sans);margin:2px 0}
+.prog-bt span.st{display:block;font-size:14px;color:#3B4158}
+.prog-bt .pod{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.prog-bt .pod i{font-style:normal;font-size:12.5px;color:#3B4158;white-space:nowrap}
+.prog-bt .pod i.moi{color:#1E499B;font-weight:700}
+.prog-bt .go{background:#FFC93C;color:#001136;border-radius:999px;padding:11px 20px;font:700 15px var(--sans);white-space:nowrap}
+.prog-bt:hover .go{background:#FFD562}
+@media (max-width:620px){.prog-bt{grid-template-columns:52px minmax(0,1fr)}.prog-bt img{width:52px;height:52px}.prog-bt .go{grid-column:1/-1;text-align:center}}
 .hero-nv a.nv-go{display:inline-flex;align-items:center;min-height:48px;background:#FFC93C;color:#001136;border-radius:999px;padding:12px 24px;font:700 16px var(--sans);text-decoration:none}
 .hero-nv a.nv-go:hover{background:#FFD562}
 .hero-nv small{display:block;margin-top:8px;font-size:14px;color:#4D5163}
@@ -356,6 +369,7 @@ html:root body .aujourdhui div.objectif{background:none!important;padding:0!impo
       <div class="prog-niv" id="progNiv"></div>
       <div class="prog-badges"><p class="prog-t" id="progBadgesT">Mes badges</p><div class="badges" id="progBadges"></div></div>
     </div>
+    <a class="prog-bt" id="progBattle" href="battle.html" hidden></a>
   </section>
 
   <div id="offreAccueil"></div>
@@ -546,6 +560,27 @@ html:root body .aujourdhui div.objectif{background:none!important;padding:0!impo
       : "Salut ! Une leçon et un quiz par jour, et tu verras tes notes grimper.";
     J.bulle($("#kalaoAccueil"), msg, o.fait?"bravo":"salut");
     J.majChips();
+    battle();
+  }
+
+  /* ── Battle de la semaine : le podium de la classe, et ma place ── */
+  function battle(){
+    var el=$("#progBattle"); if(!el||!window.fetch) return;
+    var bm=A.lire("battle",{})||{};
+    fetch("/api/battle.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"resume",classe:classe,code:bm.code||""})})
+      .then(function(r){return r.json()}).then(function(r){
+        if(!r||!r.ok){el.hidden=true;return;}
+        var m=r.moi, rang=function(n){return n===1?"1ʳᵉ":n+"ᵉ"};
+        var st=m?("Tu as fait "+m.s+"/10 : "+rang(m.rang)+" sur "+r.participants+(m.podium?", sur le podium.":"."))
+          :r.enCours?"Ta battle est commencée : termine-la avant dimanche soir."
+          :(r.participants?r.participants+(r.participants>1?" élèves de "+esc(classe)+" ont déjà joué cette semaine.":" élève de "+esc(classe)+" a déjà joué cette semaine."):"Personne n'a encore joué cette semaine : la 1ʳᵉ place est libre.")+" À gagner cette semaine : "+esc(r.prix.semaine[0].charAt(0).toLowerCase()+r.prix.semaine[0].slice(1))+".";
+        el.href="battle.html?c="+encodeURIComponent(classe);
+        el.innerHTML='<img src="/assets/3d/r-trophee.webp" alt="" width="64" height="64"><span><small>La battle de la semaine · '+esc(classe)+'</small>'+
+          '<b>10 questions sur tes leçons. Le podium gagne des livrets et des packs.</b><span class="st">'+st+'</span>'+
+          (r.top.length?'<span class="pod">'+r.top.slice(0,3).map(function(x){return '<i'+(x.moi?' class="moi"':'')+'>'+x.rang+'. '+esc(x.pseudo)+' · '+x.s+'/10</i>'}).join("")+'</span>':'')+
+          '</span><span class="go">'+(m?"Voir le classement":r.enCours?"Reprendre":"Jouer la battle")+'</span>';
+        el.hidden=false;
+      }).catch(function(){el.hidden=true;});
   }
   if(VRT.annee) VRT.annee.apres=function(){tout()};
   tout();
