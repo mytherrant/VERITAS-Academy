@@ -582,6 +582,19 @@
   };
   delete T.droitegrad;
 
-  function monter(boite, o) { if (!o || !T[o.type]) throw new Error("Labo inconnu : " + (o && o.type)); boite.classList.add("labo"); T[o.type](boite, o); }
+  /* Aperçu en direct (21/12/2026) : le premier curseur se promène seul tant que l'élève n'y touche pas,
+     et le dessin suit puisqu'il se refait à chaque « input ». Rien n'est ajouté autour du labo : une petite
+     mention « en direct » dans le libellé du curseur, qui s'efface dès la prise en main. Pause hors écran,
+     arrêt sous « réduire les animations ». Il faut assets/veritas-labfx.js ; sans lui, rien ne change.
+     o.apercu = false le coupe ; o.apercu = n choisit le curseur n (0 par défaut). */
+  function apercu(boite, o) {
+    if (!W.VFX || o.apercu === false) return;
+    var cs = boite.querySelectorAll(".labo-c"), c = cs[+o.apercu || 0] || cs[0], i = c && c.querySelector("input[type=range]");
+    if (!i || +i.max <= +i.min) return;
+    var p = el("span", "vfx-direct", "<i></i>en direct"); p.setAttribute("aria-hidden", "true");
+    c.querySelector("span").appendChild(p);
+    W.VFX.apercu(i, { pastille: p, carte: ".labo", periode: 7000 });
+  }
+  function monter(boite, o) { if (!o || !T[o.type]) throw new Error("Labo inconnu : " + (o && o.type)); boite.classList.add("labo"); T[o.type](boite, o); apercu(boite, o); }
   W.VRT = W.VRT || {}; W.VRT.labo = { monter: monter, types: Object.keys(T) };
 })(window);
