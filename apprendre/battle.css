@@ -78,3 +78,10 @@
   .bt-cols{grid-template-columns:1fr}
   .bt-score{grid-template-columns:1fr;gap:8px}
 }
+/* Bilan par leçon et carnet (21/12/2026) : simples lignes, sans cadre ni animation. */
+.bt-bilan{list-style:none;margin:6px 0 0;padding:0}
+.bt-bilan li{display:flex;gap:12px;align-items:baseline;padding:6px 0;border-top:1px solid #E6EAF2}
+.bt-bilan li span{flex:none;min-width:70px;font-weight:700;color:#8A5A00}
+.bt-bilan a{font-weight:600;color:var(--bleu)}
+.bt-carnet details{margin-top:4px}
+.bt-carnet summary{cursor:pointer;color:var(--bleu);font-weight:600;font-size:15px}

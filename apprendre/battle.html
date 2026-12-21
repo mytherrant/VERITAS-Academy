@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="modele.css?v=20261120a">
 <link rel="stylesheet" href="relief3d.css?v=s20261216b">
 <link rel="stylesheet" href="niveau.css?v=20261218a">
-<link rel="stylesheet" href="battle.css?v=20261218b">
+<link rel="stylesheet" href="battle.css?v=20261221c">
 </head>
 <body class="eleve nv bt">
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -60,6 +60,34 @@
     return j ? j + " j " + h + " h" : h ? h + " h " + m + " min" : m + " min";
   }
   var lienLecon = function (id) { return "lecon.html?id=" + encodeURIComponent(id); };
+  /* Carnet de la battle (21/12/2026) : les questions ratées restent sur ce téléphone (clé vrt_app_battle_carnet,
+     une entrée par classe) et reviennent la semaine suivante, avant de jouer. Rien n'est envoyé. */
+  function carnet() { return (A.lire("battle_carnet", {}) || {})[classe] || null; }
+  function garderCarnet(qs, lecons) {
+    var c = A.lire("battle_carnet", {}) || {};
+    c[classe] = qs.length ? { fin: T.fin, qs: qs.slice(0, 10).map(function (q) { return { q: q.q, b: q.bonne, e: q.e || "", l: q.l, lt: lecons[q.l] || "" }; }) } : undefined;
+    A.ecrire("battle_carnet", c);
+  }
+  function aRevoir() {
+    var c = carnet();
+    if (!c || !c.qs || !c.qs.length || c.fin >= T.fin) return "";                 // seulement les questions d'une semaine passée
+    return '<div class="bt-carnet"><h3 style="margin:24px 0 4px">Avant de jouer : tes questions de la dernière battle</h3><p class="mut">Essaie de retrouver la bonne réponse de tête, puis vérifie.</p><ul class="bt-corr">' +
+      c.qs.map(function (q) {
+        return '<li><b>' + esc(q.q) + '</b><details><summary>Vérifier</summary><span class="bn">Bonne réponse : ' + esc(q.b) + '</span>' + (q.e ? '<p>' + esc(q.e) + '</p>' : "") +
+          (q.lt ? '<p><a href="' + lienLecon(q.l) + '">Revoir la leçon « ' + esc(q.lt) + ' »</a></p>' : "") + '</details></li>';
+      }).join("") + '</ul><button class="nv-lien" type="button" id="btCarnetOk">C\'est revu, je vide mon carnet</button></div>';
+  }
+  /* Où sont partis les points : les leçons des questions ratées, la plus coûteuse d'abord. */
+  function bilanLecons(rates, lecons) {
+    var n = {}, ordre = [];
+    rates.forEach(function (q) { if (!n[q.l]) { n[q.l] = 0; ordre.push(q.l); } n[q.l]++; });
+    ordre.sort(function (a, b) { return n[b] - n[a]; });
+    if (!ordre.length) return "";
+    return '<p class="mut" style="margin-top:18px"><b>Où tu as perdu tes points</b></p><ul class="bt-bilan">' + ordre.map(function (l) {
+      var t = lecons[l] || "Leçon de " + classe;
+      return '<li><span>' + plur(n[l], "point") + '</span>' + (lecons[l] ? '<a href="' + lienLecon(l) + '">' + esc(t) + '</a>' : esc(t)) + '</li>';
+    }).join("") + '</ul>';
+  }
   var wa = function (txt) { return "https://wa.me/" + A.WA + "?text=" + encodeURIComponent(txt); };
   var partage = function (txt) { return "https://wa.me/?text=" + encodeURIComponent(txt); };
 
@@ -134,7 +162,7 @@
         '<p>Pas besoin de compte. Choisis un pseudo : c\'est le seul nom affiché dans le classement.</p>' +
         '<div class="nv-ch"><label class="nv-lab" for="btPseudo">Ton pseudo <small>pas ton nom complet</small></label><input class="nv-tx" id="btPseudo" maxlength="18" autocomplete="off"></div>' +
         '<details class="bt-regles" style="margin:0 0 16px"><summary>J\'ai déjà un code de gain</summary><div class="nv-ch"><label class="nv-lab" for="btCode">Mon code de gain</label><input class="nv-tx" id="btCode" maxlength="12" autocomplete="off" style="text-transform:uppercase;letter-spacing:2px"></div></details>') +
-      '<button class="nv-or" type="button" id="btGo">' + (T.enCours ? "Reprendre ma battle" : "Lancer ma battle") + '</button><p class="nv-err" id="btErr" hidden></p>' +
+      aRevoir() + '<button class="nv-or" type="button" id="btGo"' + (aRevoir() ? ' style="margin-top:18px"' : '') + '>' + (T.enCours ? "Reprendre ma battle" : "Lancer ma battle") + '</button><p class="nv-err" id="btErr" hidden></p>' +
       '<p class="nv-note">10 questions, une seule tentative cette semaine. Ton classement se met à jour dès la fin.</p>' + (deja ? serie() : "") + '</section>';
   }
   function serie() {
@@ -159,6 +187,7 @@
   function dessiner() {
     Z.innerHTML = tete() + gagne() + zone() + prix() + classements() + regles();
     var go = document.getElementById("btGo"); if (go) go.onclick = commencer;
+    var ok = document.getElementById("btCarnetOk"); if (ok) ok.onclick = function () { var c = A.lire("battle_carnet", {}) || {}; delete c[classe]; A.ecrire("battle_carnet", c); var z = Z.querySelector(".bt-carnet"); if (z) z.remove(); };
     clearInterval(horloge); horloge = setInterval(function () { var e = document.getElementById("btReste"); if (e) e.textContent = reste(T.fin); }, 30000);
   }
 
@@ -214,6 +243,7 @@
       : "Merci d'avoir joué, c'est comme ça qu'on progresse. Chaque question ratée est une leçon à revoir : on te les donne juste en dessous.";
     var rates = r.correction.filter(function (q) { return !q.ok; }), lec = {};
     rates.forEach(function (q) { lec[q.l] = 1; });
+    garderCarnet(rates, r.lecons || {});
     var h = '<section class="bt-s bt-jeu" style="margin-top:12px"><p class="bt-sur" style="color:#8A6300">Battle de ' + esc(classe) + ' · terminée</p>' +
       '<div class="bt-score"><span class="n">' + s + '<small>/10</small></span><p><b class="r">' + rangT(m.rang) + ' sur ' + T.participants + ' · ' + duree(r.temps) + '</b>' + esc(ton) +
       (m.podium ? ' <b>Tu es sur le podium.</b>' : m.ecart ? ' Il te manque ' + plur(m.ecart, "bonne réponse") + ' pour le podium.' : "") + '</p></div>';
@@ -221,7 +251,7 @@
     h += '<div class="nv-act"><a class="nv-or" target="_blank" rel="noopener" href="' + partage("J'ai fait " + s + "/10 à la battle de " + classe + " sur VÉRITAS. Viens me battre : " + location.origin + "/apprendre/battle.html?c=" + encodeURIComponent(classe)) + '">Défier un ami</a>' +
       '<button class="nv-lien" type="button" id="btTab">Voir le classement</button></div>';
     if (rates.length) {
-      h += '<div style="margin-top:28px">' + titre("livre", "Tes questions à revoir") + '</div><p class="mut">La bonne réponse, l\'explication et la leçon d\'où vient la question.</p><ul class="bt-corr">' + rates.map(function (q) {
+      h += '<div style="margin-top:28px">' + titre("livre", "Tes questions à revoir") + '</div><p class="mut">La bonne réponse, l\'explication et la leçon d\'où vient la question. Elles restent dans ton carnet : on te les remontre avant ta prochaine battle.</p>' + bilanLecons(rates, r.lecons || {}) + '<ul class="bt-corr">' + rates.map(function (q) {
         return '<li><b>' + esc(q.q) + '</b>' + (q.tienne ? '<span class="tn">Ta réponse : ' + esc(q.tienne) + '</span><br>' : '<span class="tn">Pas de réponse</span><br>') +
           '<span class="bn">Bonne réponse : ' + esc(q.bonne) + '</span>' + (q.e ? '<p>' + esc(q.e) + '</p>' : "") +
           (r.lecons[q.l] ? '<p><a href="' + lienLecon(q.l) + '">Revoir la leçon « ' + esc(r.lecons[q.l]) + ' »</a></p>' : "") + '</li>';
