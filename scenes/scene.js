@@ -73,6 +73,16 @@
   var jauges = S.jauges || [];
   var i = 0, auto = false, voix = false, role = '';
   var reponses = {};             // index d'étape -> {ok, k, fait}
+  /* Effets (21/12/2026) : retour animé des réponses et score qui défile, posés sur les éléments
+     de la scène sans rien ajouter autour. Kit commun aux labos : /assets/veritas-labfx.* (chargé
+     ici pour ne pas toucher aux 117 pages). S'il ne charge pas, la scène marche comme avant. */
+  var CALME = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  (function(){
+    if(window.VFX || document.getElementById('vfxJs')){ return; }
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/veritas-labfx.css?v=20261221a'; document.head.appendChild(l);
+    var j = document.createElement('script'); j.id = 'vfxJs'; j.src = '/assets/veritas-labfx.js?v=20261221a'; j.async = true; document.head.appendChild(j);
+  })();
+  function effet(b, ok){ if(!window.VFX || !b){ return; } if(ok){ VFX.bonne(b); } else { VFX.mauvaise(b); } }
   var frappe = null, minuterie = null, decorCourant = null, presentsAvant = {};
 
   function esc(s){
@@ -649,6 +659,7 @@
       b.onclick = function(){
         var k = +b.getAttribute('data-k'), o = e.options[k];
         var txt = montrer(k);
+        if(e.t !== 'choix'){ effet(b, o.ok); }
         valider(e.t === 'choix' ? true : o.ok, k, txt, e.t === 'choix' ? 'neutre' : (o.ok ? '' : 'faux'));
         if(e.t === 'choix'){ afficherJauges(); }
       };
@@ -1070,13 +1081,40 @@
       $('lRes').innerHTML = liens + svgP;
       L.curseurs.forEach(function(c){
         var r = $('r-' + c.id);
-        r.oninput = function(){ self.v[c.id] = +r.value; self.marquerScen(-1); self.maj(); };
+        r.oninput = function(){ self.jeton = null; self.v[c.id] = +r.value; self.marquerScen(-1); self.maj(); };
       });
       document.querySelectorAll('.sc-scen').forEach(function(b){
-        b.onclick = function(){ var s = L.scenarios[+b.getAttribute('data-k')]; self.v = self.depart(); /* chaque scénario repart des réglages de départ */ for(var id in s.valeurs){ self.v[id] = s.valeurs[id]; } self.marquerScen(+b.getAttribute('data-k')); self.maj(); };
+        b.onclick = function(){ var s = L.scenarios[+b.getAttribute('data-k')], cible = self.depart(); /* chaque scénario repart des réglages de départ */ for(var id in s.valeurs){ cible[id] = s.valeurs[id]; } self.marquerScen(+b.getAttribute('data-k')); self.glisser(cible); };
       });
-      $('lReset').onclick = function(){ self.v = self.depart(); self.marquerScen(-1); self.maj(); };
+      $('lReset').onclick = function(){ self.marquerScen(-1); self.glisser(self.depart()); };
       $('lCote').onclick = function(){ self.cote = !self.cote; marquer(this, self.cote); self.maj(); };
+    },
+    /* Les curseurs et les liens du réseau glissent vers les nouveaux réglages (0,6 s) au lieu de sauter :
+       on voit ce que le scénario change. Le récit et le badge ne se réécrivent qu'à l'arrivée. */
+    glisser: function(cible){
+      var self = this, dep = Object.assign({}, this.v), t0 = null, jeton = {};
+      this.jeton = jeton;
+      if(CALME){ this.v = cible; this.maj(); return; }
+      function image(t){
+        if(self.jeton !== jeton){ return; }
+        if(t0 == null){ t0 = t; }
+        var k = Math.min(1, (t - t0) / 600), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        for(var id in cible){ self.v[id] = Math.round((dep[id] == null ? cible[id] : dep[id]) + (cible[id] - (dep[id] == null ? cible[id] : dep[id])) * e); }
+        if(k < 1){ self.majCurseurs(); requestAnimationFrame(image); } else { self.v = cible; self.maj(); }
+      }
+      requestAnimationFrame(image);
+    },
+    majCurseurs: function(){
+      var L = S.labo, v = this.v, self = this;
+      L.curseurs.forEach(function(c){
+        $('r-' + c.id).value = v[c.id];
+        $('o-' + c.id).textContent = v[c.id];
+        $('r-' + c.id).style.setProperty('--p', v[c.id] + '%');
+      });
+      (L.liens || []).forEach(function(l, j){
+        var f = self.force(l, v), ln = $('lk' + j);
+        if(ln){ ln.setAttribute('stroke-width', (1 + f * 10).toFixed(1)); ln.setAttribute('opacity', (.12 + f * .88).toFixed(2)); }
+      });
     },
     marquerScen: function(k){ document.querySelectorAll('.sc-scen').forEach(function(b, j){ b.classList.toggle('on', j === k); }); },
     force: function(l, v){
@@ -1150,6 +1188,8 @@
         c.innerHTML = '<h2 id="modalT">Résultat du quiz</h2><div class="sc-medaille"><div class="rond">' + bons + '/' + Q.length + '</div><p><b>' + (bons === Q.length ? 'Sans faute !' : bons >= Q.length / 2 ? 'Bien joué.' : 'Rejoue la scène et réessaie.') + '</b></p></div>'
           + '<div class="sc-actions"><button class="sc-mini or" id="mRe">' + ico('rejouer') + 'Recommencer</button><button class="sc-mini" id="mFin">Fermer</button></div>';
         $('mRe').onclick = function(){ k = 0; bons = 0; poser(); }; $('mFin').onclick = fermerModal;
+        var rond = c.querySelector('.sc-medaille .rond');
+        if(window.VFX && rond){ rond.innerHTML = '<span>0</span>/' + Q.length; VFX.compter(rond.firstChild, 0, bons, 600); if(bons / Q.length >= .6){ setTimeout(function(){ VFX.eclats(rond, 24); }, CALME ? 0 : 450); } }
         return;
       }
       var q = Q[k];
@@ -1160,6 +1200,7 @@
           var j = +b.getAttribute('data-j'), o = q.options[j];
           if(o.ok){ bons++; }
           c.querySelectorAll('.sc-opt').forEach(function(x, n){ x.disabled = true; if(q.options[n].ok){ x.classList.add('ok'); } else if(n === j){ x.classList.add('ko'); } });
+          effet(b, o.ok);
           $('mRet').innerHTML = '<div class="sc-retour-q' + (o.ok ? '' : ' faux') + '"><b>' + (o.ok ? 'Juste. ' : 'Non. ') + '</b>' + esc(o.retour || '') + '</div><div class="sc-actions"><button class="sc-mini or" id="mSuiv">' + (k + 1 < Q.length ? 'Question suivante' : 'Voir le résultat') + ico('droite') + '</button></div>';
           $('mSuiv').onclick = function(){ k++; poser(); }; $('mSuiv').focus();
         };
