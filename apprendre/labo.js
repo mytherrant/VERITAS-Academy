@@ -582,19 +582,687 @@
   };
   delete T.droitegrad;
 
+
+  /* ═══ Nouveaux labos (21/12/2026) : chapitres dont le labo n'était qu'un calcul, un tri ou des étapes ═══
+     Physique et chimie de Tle, induction et spectres de 1re, PCT de 3e, SVT de 1re et Tle.
+     Chaque dessin pose un élément fixe (classe vx-fixe) ; le mouvement, quand il existe, est un calque à part. */
+  var OR2 = "#FFC93C", ROSE = "#B03A6E";
+  function fleche(x1, y1, x2, y2, c, ep) {
+    var a = Math.atan2(y2 - y1, x2 - x1), l = 9;
+    return trait(x1, y1, x2, y2, c, ep || 3) + '<path d="M' + x2 + " " + y2 + " L" + (x2 - l * Math.cos(a - 0.45)).toFixed(1) + " " + (y2 - l * Math.sin(a - 0.45)).toFixed(1) + " L" + (x2 - l * Math.cos(a + 0.45)).toFixed(1) + " " + (y2 - l * Math.sin(a + 0.45)).toFixed(1) + 'Z" fill="' + (c || NU) + '"/>';
+  }
+  /* Couleur approchée d'une radiation visible (380 à 780 nm) ; gris hors du visible. */
+  function couleurOnde(l) {
+    if (l < 380 || l > 780) return GR;
+    var h = l < 440 ? 270 - (l - 380) / 60 * 30 : l < 490 ? 240 - (l - 440) / 50 * 50 : l < 510 ? 190 - (l - 490) / 20 * 50 : l < 580 ? 140 - (l - 510) / 70 * 80 : l < 645 ? 60 - (l - 580) / 65 * 55 : 0;
+    return "hsl(" + h.toFixed(0) + ",85%,48%)";
+  }
+  function sci(v, d) { if (v === 0) return "0"; var e = Math.floor(Math.log10(Math.abs(v))), mt = v / Math.pow(10, e); return nb(mt, d == null ? 2 : d) + " × 10<sup>" + String(e).replace("-", "−") + "</sup>"; }
+  function bouton(f, lib, cb) { var c = el("button", "btn-l", lib); c.type = "button"; c.onclick = cb; f.c.appendChild(c); return c; }
+
+  var NOUVEAUX = {
+    /* Tle · loi de Coulomb */
+    coulomb: function (b, o) {
+      var f = cadre(b), q1 = o.q1 == null ? 2 : o.q1, q2 = o.q2 == null ? -3 : o.q2, d = o.d || 30, s = plan(f.z, 440, 150);
+      curseur(f.c, "Charge q₁ (µC)", -5, 5, 0.5, q1, function (v) { q1 = v; dess(); }); curseur(f.c, "Charge q₂ (µC)", -5, 5, 0.5, q2, function (v) { q2 = v; dess(); }); curseur(f.c, "Distance d (cm)", 5, 60, 1, d, function (v) { d = v; dess(); });
+      function bille(x, q) { return '<circle cx="' + x + '" cy="75" r="' + (10 + Math.abs(q) * 2.4) + '" fill="' + (q > 0 ? OR : q < 0 ? BL : GR) + '"/>' + txt(x, 80, q > 0 ? "+" : q < 0 ? "−" : "0", "#fff", "middle"); }
+      function dess() {
+        var F = 9e9 * Math.abs(q1 * q2) * 1e-12 / Math.pow(d / 100, 2), x1 = 220 - d * 2.6, x2 = 220 + d * 2.6, L = Math.min(70, 12 + 18 * Math.log10(1 + F * 10)), att = q1 * q2 < 0, h = trait(20, 120, 420, 120, GR, 1);
+        if (q1 && q2) h += att ? fleche(x1, 75, x1 + L, 75, NU) + fleche(x2, 75, x2 - L, 75, NU) : fleche(x1, 75, x1 - L, 75, NU) + fleche(x2, 75, x2 + L, 75, NU);
+        s.innerHTML = h + bille(x1, q1) + bille(x2, q2) + txt(220, 140, "d = " + d + " cm", NU, "middle");
+        f.r.innerHTML = !q1 || !q2 ? "Une charge nulle : aucune force électrique." : "F = k|q₁q₂| / d² = <b>" + nb(F, F < 1 ? 3 : 1) + " N</b> · les charges " + (att ? "<b>s'attirent</b> (signes contraires)." : "<b>se repoussent</b> (même signe).") + " (k = 9 × 10⁹ SI)";
+      } dess();
+    },
+    /* Tle · gravitation, satellites */
+    satellite: function (b, o) {
+      var f = cadre(b), h = o.h == null ? 800 : o.h, M = o.m || 1, s = plan(f.z, 300, 300);
+      curseur(f.c, "Altitude h (km)", 200, 40000, 100, h, function (v) { h = v; dess(); }); curseur(f.c, "Masse de l'astre (× masse de la Terre)", 0.1, 5, 0.1, M, function (v) { M = v; dess(); });
+      function dess() {
+        var G = 6.67e-11, MT = 5.97e24 * M, R = 6.37e6, r = R + h * 1000, v = Math.sqrt(G * MT / r), T = 2 * Math.PI * r / v, g = G * MT / (r * r), ro = 40 + 105 * Math.log(r / R) / Math.log(48000 / 6370);
+        s.innerHTML = '<circle cx="150" cy="150" r="' + ro.toFixed(1) + '" fill="none" stroke="' + GR + '" stroke-width="1.5" stroke-dasharray="5 5"/><circle cx="150" cy="150" r="34" fill="' + CL + '" stroke="' + BL + '" stroke-width="2.5"/>' + txt(150, 155, "astre", BL, "middle") + '<circle class="vx-fixe" cx="' + (150 + ro).toFixed(1) + '" cy="150" r="7" fill="' + OR + '"/>';
+        s.setAttribute("data-r", ro.toFixed(1)); s.setAttribute("data-t", T.toFixed(0));
+        f.r.innerHTML = "v = √(GM / r) = <b>" + nb(v / 1000, 2) + " km/s</b> · période T = <b>" + (T < 7200 ? nb(T / 60, 0) + " min" : nb(T / 3600, 1) + " h") + "</b> · intensité du champ à cette altitude : <b>" + nb(g, 2) + " N/kg</b>." + (Math.abs(T - 86164) < 1800 && M === 1 ? " C'est l'orbite <b>géostationnaire</b>." : "");
+      } dess();
+    },
+    /* Tle · particule chargée entre deux plaques */
+    deviation: function (b, o) {
+      var f = cadre(b), U = o.u || 200, v0 = o.v0 || 2e7, s = plan(f.z, 440, 220), me = 9.1e-31, e = 1.6e-19, L = 0.1, dP = 0.04;
+      curseur(f.c, "Tension entre les plaques U (V)", 0, 1000, 10, U, function (v) { U = v; dess(); }); curseur(f.c, "Vitesse d'entrée v₀ (× 10⁶ m/s)", 5, 60, 1, v0 / 1e6, function (v) { v0 = v * 1e6; dess(); });
+      function y(x) { return e * U / (dP * me) * x * x / (2 * v0 * v0); }
+      function dess() {
+        var X = function (x) { return 40 + x / L * 300; }, Y = function (yy) { return 110 - yy / (dP / 2) * 70; }, d = "", touche = null;
+        for (var i = 0; i <= 60; i++) { var xx = L * i / 60, yy = y(xx); if (yy > dP / 2) { touche = xx; break; } d += (i ? " L" : "M") + X(xx).toFixed(1) + " " + Y(yy).toFixed(1); }
+        var yS = y(L), sortie = touche == null, pente = e * U * L / (dP * me * v0 * v0);
+        if (sortie) d += " L" + (X(L) + 80).toFixed(1) + " " + Y(yS + pente * 0.0267).toFixed(1);
+        s.innerHTML = '<rect x="40" y="30" width="300" height="8" fill="' + OR + '"/><rect x="40" y="182" width="300" height="8" fill="' + BL + '"/>' + txt(346, 40, "+", OR) + txt(346, 192, "−", BL) + trait(20, 110, 430, 110, GR, 1, true) + '<path d="' + d + '" fill="none" stroke="' + NU + '" stroke-width="2.5"/>';
+        s.setAttribute("data-chemin", d);
+        f.r.innerHTML = U === 0 ? "Sans tension, l'électron va tout droit : mouvement rectiligne uniforme." : sortie ? "Trajectoire <b>parabolique</b> entre les plaques, déviée vers la plaque +. Déviation à la sortie : <b>" + nb(yS * 1000, 1) + " mm</b>." : "L'électron <b>heurte la plaque positive</b> : la tension est trop forte ou la vitesse trop faible.";
+      } dess();
+    },
+    /* Tle · particule dans un champ magnétique (force de Lorentz) */
+    lorentz: function (b, o) {
+      var f = cadre(b), B = o.b || 2, v = o.v || 4, proton = o.proton !== false, s = plan(f.z, 300, 260);
+      curseur(f.c, "Champ B (mT)", 0.5, 10, 0.5, B, function (x) { B = x; dess(); }); curseur(f.c, "Vitesse v (× 10⁶ m/s)", 0.5, 10, 0.5, v, function (x) { v = x; dess(); });
+      bouton(f, "Proton ou électron", function () { proton = !proton; dess(); });
+      function dess() {
+        var m = proton ? 1.67e-27 : 9.1e-31, q = 1.6e-19, R = m * v * 1e6 / (q * B * 1e-3), T = 2 * Math.PI * m / (q * B * 1e-3), rp = Math.max(18, Math.min(110, 30 + 25 * Math.log10(R * (proton ? 1 : 1836) / 0.3 + 1))), h = "";
+        for (var i = 0; i < 5; i++) for (var j = 0; j < 4; j++) h += txt(30 + i * 60, 30 + j * 66, "×", "#9AA6BF", "middle");
+        s.innerHTML = h + '<circle cx="150" cy="130" r="' + rp.toFixed(1) + '" fill="none" stroke="' + (proton ? OR : BL) + '" stroke-width="2.5"/><circle class="vx-fixe" cx="150" cy="' + (130 + rp).toFixed(1) + '" r="7" fill="' + (proton ? OR : BL) + '"/>';
+        s.setAttribute("data-r", rp.toFixed(1)); s.setAttribute("data-sens", proton ? 1 : -1);
+        f.r.innerHTML = (proton ? "Proton" : "Électron") + " : rayon R = mv / (|q|B) = <b>" + (R < 1 ? nb(R * 100, 2) + " cm" : nb(R, 2) + " m") + "</b> · période T = <b>" + sci(T) + " s</b>, indépendante de v. B est rentrant (×) ; le sens de rotation dépend du signe de la charge.";
+      } dess();
+    },
+    /* Tle · effet photoélectrique */
+    photoelec: function (b, o) {
+      var M = [["Césium", 1.9], ["Potassium", 2.3], ["Sodium", 2.75], ["Zinc", 4.3], ["Cuivre", 4.7]], f = cadre(b), l = o.l || 450, k = o.metal == null ? 2 : o.metal, s = plan(f.z, 440, 200);
+      curseur(f.c, "Longueur d'onde λ (nm)", 200, 750, 5, l, function (v) { l = v; dess(); });
+      var w = el("label", "labo-c", "<span>Métal de la cathode</span>"), sel = el("select", "labo-sel"); M.forEach(function (x, i) { var op = el("option", null, x[0] + " (W₀ = " + nb(x[1]) + " eV)"); op.value = i; sel.appendChild(op); }); sel.value = k; sel.onchange = function () { k = +sel.value; dess(); }; w.appendChild(sel); f.c.appendChild(w);
+      function dess() {
+        var E = 1240 / l, W0 = M[k][1], Ec = E - W0, l0 = 1240 / W0, c = couleurOnde(l);
+        s.innerHTML = '<rect x="300" y="30" width="16" height="140" fill="' + GR + '"/>' + txt(308, 190, M[k][0], NU, "middle") + '<path d="M30 60 L290 100 M30 100 L290 100 M30 140 L290 100" stroke="' + c + '" stroke-width="3" fill="none" opacity=".55"/>' + txt(30, 40, "lumière " + l + " nm", c === GR ? NU : c);
+        s.setAttribute("data-ec", Ec.toFixed(3)); s.setAttribute("data-c", c);
+        f.r.innerHTML = "Énergie d'un photon E = hc / λ = <b>" + nb(E, 2) + " eV</b> · seuil λ₀ = <b>" + nb(l0, 0) + " nm</b> · " + (Ec > 0 ? "électrons <b>émis</b> avec Ec max = <b>" + nb(Ec, 2) + " eV</b>." : "<b>aucun électron émis</b>, même avec une lumière très intense : λ dépasse le seuil.");
+      } dess();
+    },
+    /* Tle · fentes d'Young */
+    young: function (b, o) {
+      var f = cadre(b), l = o.l || 600, a = o.a || 0.5, D = o.d || 2, s = plan(f.z, 440, 150);
+      curseur(f.c, "Longueur d'onde λ (nm)", 400, 750, 5, l, function (v) { l = v; dess(); }); curseur(f.c, "Distance entre les fentes a (mm)", 0.1, 2, 0.05, a, function (v) { a = v; dess(); }); curseur(f.c, "Distance à l'écran D (m)", 0.5, 4, 0.1, D, function (v) { D = v; dess(); });
+      function dess() {
+        var i = l * 1e-9 * D / (a * 1e-3) * 1000, c = couleurOnde(l), h = '<rect x="20" y="30" width="400" height="70" fill="#0C1530"/>', px = 400 / 30;
+        for (var x = 0; x < 400; x += 2) { var mm = (x - 200) / px, I = Math.pow(Math.cos(Math.PI * mm / i), 2); if (I > 0.03) h += '<rect x="' + (20 + x) + '" y="30" width="2.2" height="70" fill="' + c + '" opacity="' + I.toFixed(2) + '"/>'; }
+        h += trait(220, 108, 220 + i * px, 108, NU, 2) + txt(220 + i * px / 2, 128, "i", NU, "middle") + txt(20, 146, "écran : 30 mm de large", GR);
+        s.innerHTML = h;
+        f.r.innerHTML = "Interfrange i = λD / a = <b>" + nb(i, 2) + " mm</b>. Les franges s'écartent si λ ou D augmente, se resserrent si les fentes s'écartent.";
+      } dess();
+    },
+    /* Tle · effet Doppler */
+    doppler: function (b, o) {
+      var f = cadre(b), v = o.v || 30, f0 = o.f0 || 440, s = plan(f.z, 440, 200), c = 340;
+      curseur(f.c, "Vitesse de la source (m/s)", 0, 300, 5, v, function (x) { v = x; dess(); }); curseur(f.c, "Fréquence émise f₀ (Hz)", 100, 1000, 10, f0, function (x) { f0 = x; dess(); });
+      function dess() {
+        var fa = f0 * c / (c - Math.min(v, c - 1)), fr = f0 * c / (c + v);
+        s.innerHTML = trait(20, 100, 420, 100, GR, 1) + txt(420, 92, "observateur A", NU, "end") + txt(20, 92, "observateur B", NU) + '<circle class="vx-fixe" cx="220" cy="100" r="8" fill="' + OR + '"/>';
+        s.setAttribute("data-v", v);
+        f.r.innerHTML = "Devant la source (A) : f = f₀ c / (c − v) = <b>" + nb(fa, 0) + " Hz</b>, son plus aigu · derrière (B) : f = f₀ c / (c + v) = <b>" + nb(fr, 0) + " Hz</b>, plus grave." + (v >= c ? " La source franchit le mur du son." : "");
+      } dess();
+    },
+    /* 1re et Tle · niveaux d'énergie de l'atome d'hydrogène */
+    bohr: function (b, o) {
+      var f = cadre(b), nh = o.n || 3, nb2 = o.p || 2, s = plan(f.z, 440, 240);
+      curseur(f.c, "Niveau de départ n", 2, 6, 1, nh, function (v) { nh = v; dess(); }); curseur(f.c, "Niveau d'arrivée p", 1, 5, 1, nb2, function (v) { nb2 = v; dess(); });
+      function E(n) { return -13.6 / (n * n); }
+      function dess() {
+        var h = txt(436, 232, "niveaux espacés régulièrement (énergies non à l'échelle)", GR, "end"), Yn = function (n) { return 205 - (n - 1) * 36; };
+        for (var n = 1; n <= 6; n++) h += trait(40, Yn(n), 250, Yn(n), n === nh || n === nb2 ? NU : GR, n === nh || n === nb2 ? 2.5 : 1) + txt(256, Yn(n) + 5, "n = " + n + " · " + nb(E(n), 2) + " eV", NU);
+        if (nh <= nb2) { s.innerHTML = h; f.r.innerHTML = "Pour une <b>émission</b>, l'électron descend : choisis p plus petit que n."; s.removeAttribute("data-l"); return; }
+        var dE = E(nh) - E(nb2), l = 1240 / dE, c = couleurOnde(l);
+        h += fleche(120, Yn(nh), 120, Yn(nb2) - 2, c === GR ? NU : c, 3) + '<circle class="vx-fixe" cx="120" cy="' + Yn(nb2) + '" r="6" fill="' + BL + '"/>';
+        s.innerHTML = h; s.setAttribute("data-y1", Yn(nh).toFixed(1)); s.setAttribute("data-y2", Yn(nb2).toFixed(1)); s.setAttribute("data-c", c === GR ? "#6B7287" : c);
+        f.r.innerHTML = "Photon émis : ΔE = <b>" + nb(dE, 2) + " eV</b>, λ = hc / ΔE = <b>" + nb(l, 0) + " nm</b> · " + (l < 380 ? "ultraviolet (série de Lyman si p = 1)." : l > 780 ? "infrarouge." : "<b>lumière visible</b> (série de Balmer, p = 2).");
+      } dess();
+    },
+    /* Tle · noyau et désintégrations */
+    noyau: function (b, o) {
+      var f = cadre(b), A = o.a || 226, Z = o.z || 88, mode = o.mode || "alpha", s = plan(f.z, 440, 170), NOMS = { 6: "C", 7: "N", 19: "K", 27: "Co", 28: "Ni", 38: "Sr", 39: "Y", 53: "I", 54: "Xe", 55: "Cs", 56: "Ba", 82: "Pb", 83: "Bi", 84: "Po", 86: "Rn", 88: "Ra", 90: "Th", 91: "Pa", 92: "U" };
+      curseur(f.c, "Nombre de masse A", 10, 240, 1, A, function (v) { A = v; dess(); }); curseur(f.c, "Numéro atomique Z", 5, 95, 1, Z, function (v) { Z = v; dess(); });
+      [["alpha", "α"], ["moins", "β⁻"], ["plus", "β⁺"]].forEach(function (x) { bouton(f, "Désintégration " + x[1], function () { mode = x[0]; dess(); }); });
+      function sym(z) { return NOMS[z] || "X"; }
+      function dess() {
+        if (Z >= A) { s.innerHTML = ""; f.r.innerHTML = "Un noyau compte au moins autant de nucléons que de protons : A ≥ Z."; return; }
+        var A2 = mode === "alpha" ? A - 4 : A, Z2 = mode === "alpha" ? Z - 2 : mode === "moins" ? Z + 1 : Z - 1, part = mode === "alpha" ? "⁴₂He" : mode === "moins" ? "⁰₋₁e" : "⁰₊₁e";
+        s.innerHTML = '<circle cx="90" cy="85" r="44" fill="' + CL + '" stroke="' + BL + '" stroke-width="2.5"/>' + txt(90, 82, A + " " + sym(Z), NU, "middle") + txt(90, 102, "Z = " + Z, BL, "middle") + fleche(150, 85, 250, 85, NU) + '<circle cx="320" cy="85" r="40" fill="#F4F8FF" stroke="' + VE + '" stroke-width="2.5"/>' + txt(320, 82, A2 + " " + sym(Z2), NU, "middle") + txt(320, 102, "Z = " + Z2, VE, "middle") + '<circle class="vx-fixe" cx="200" cy="40" r="' + (mode === "alpha" ? 9 : 5) + '" fill="' + (mode === "alpha" ? OR : BL) + '"/>' + txt(200, 22, part, NU, "middle");
+        s.setAttribute("data-k", mode === "alpha" ? 9 : 5);
+        f.r.innerHTML = "<b>" + A + sym(Z) + "</b> (Z = " + Z + ") → <b>" + A2 + sym(Z2) + "</b> (Z = " + Z2 + ") + " + part + " · conservation : A = " + A + " = " + A2 + " + " + (mode === "alpha" ? 4 : 0) + " et Z = " + Z + " = " + Z2 + " + " + (mode === "alpha" ? 2 : mode === "moins" ? "(−1)" : "1") + ".";
+      } dess();
+    },
+    /* Tle chimie · estérification, équilibre et rendement */
+    esterif: function (b, o) {
+      var f = cadre(b), na = o.a || 1, nl = o.b || 1, K = o.k || 4, s = plan(f.z, 440, 190);
+      curseur(f.c, "Acide carboxylique (mol)", 0.2, 5, 0.1, na, function (v) { na = v; dess(); }); curseur(f.c, "Alcool (mol)", 0.2, 5, 0.1, nl, function (v) { nl = v; dess(); });
+      function xeq() { var A = K - 1, B = -K * (na + nl), C = K * na * nl; return A === 0 ? C / -B : (-B - Math.sqrt(B * B - 4 * A * C)) / (2 * A); }
+      function dess() {
+        var x = xeq(), lim = Math.min(na, nl), r = x / lim, L = [["acide", na - x, OR], ["alcool", nl - x, BL], ["ester", x, VE], ["eau", x, GR]], M = Math.max(na, nl), h = "";
+        L.forEach(function (t, i) { var H = t[1] / M * 120; h += '<rect class="vx-barre" x="' + (40 + i * 100) + '" y="' + (150 - H).toFixed(1) + '" width="60" height="' + H.toFixed(1) + '" fill="' + t[2] + '"/>' + txt(70 + i * 100, 170, t[0], NU, "middle") + txt(70 + i * 100, 144 - H, nb(t[1], 2), NU, "middle"); });
+        s.innerHTML = trait(30, 150, 430, 150, NU, 1.5) + h;
+        f.r.innerHTML = "À l'équilibre (K = " + K + ") : <b>" + nb(x, 2) + " mol</b> d'ester · rendement <b>" + nb(100 * r, 0) + " %</b>" + (na === nl ? " : les deux tiers en proportions équimolaires." : " : l'excès d'un réactif déplace l'équilibre et améliore le rendement.") + " Réaction lente, limitée, athermique.";
+      } dess();
+    },
+    /* Tle chimie · acides et bases : pH et domaines de prédominance */
+    acidebase: function (b, o) {
+      var f = cadre(b), fort = o.mode === "fort", base = !!o.base, C = o.c || 0.01, pKa = o.pka || 4.8, pH = o.ph || 6, s = plan(f.z, 440, 150);
+      if (fort) { curseur(f.c, "Concentration C (mol/L) : 10 puissance", -6, 0, 0.5, Math.log10(C), function (v) { C = Math.pow(10, v); dess(); }); bouton(f, "Acide fort ou base forte", function () { base = !base; dess(); }); }
+      else { curseur(f.c, "pKa du couple", 1, 13, 0.1, pKa, function (v) { pKa = v; dess(); }); curseur(f.c, "pH de la solution", 0, 14, 0.1, pH, function (v) { pH = v; dess(); }); }
+      function axe(p) { return 20 + p / 14 * 400; }
+      function dess() {
+        var h = "";
+        for (var a = 0; a < 14; a++) h += '<rect x="' + axe(a) + '" y="40" width="' + (400 / 14 + 0.5).toFixed(1) + '" height="14" fill="hsl(' + (a / 14 * 250) + ',65%,62%)"/>';
+        if (fort) {
+          var p = base ? 14 + Math.log10(C) : -Math.log10(C); p = Math.max(0, Math.min(14, p));
+          if (C < 1e-6 * 1.01) p = 7;
+          s.innerHTML = h + point(axe(p), 47, NU) + txt(axe(p), 82, "pH = " + nb(p, 1), NU, "middle");
+          f.r.innerHTML = (base ? "Base forte : pH = 14 + log C = " : "Acide fort : pH = − log C = ") + "<b>" + nb(p, 1) + "</b>. Diluer 10 fois fait varier le pH d'une unité, " + (base ? "vers 7 par le haut." : "vers 7 par le bas.") + " (Formule valable pour C ≥ 10⁻⁶ mol/L.)";
+          return;
+        }
+        var acide = 100 / (1 + Math.pow(10, pH - pKa));
+        h += '<rect x="20" y="70" width="' + (axe(pKa) - 20).toFixed(1) + '" height="10" fill="' + OR + '" opacity=".75"/><rect x="' + axe(pKa).toFixed(1) + '" y="70" width="' + (420 - axe(pKa)).toFixed(1) + '" height="10" fill="' + BL + '" opacity=".75"/>' + txt(axe(pKa), 100, "pKa", NU, "middle") + txt(24, 120, "AH prédomine", OR) + txt(416, 120, "A⁻ prédomine", BL, "end") + point(axe(pH), 47, NU) + txt(axe(pH), 30, "pH", NU, "middle");
+        s.innerHTML = h;
+        f.r.innerHTML = "pH = pKa + log([A⁻]/[AH]) · forme acide AH : <b>" + nb(acide, 1) + " %</b>, forme basique A⁻ : <b>" + nb(100 - acide, 1) + " %</b>" + (Math.abs(pH - pKa) < 0.05 ? " : <b>pH = pKa</b>, les deux formes à égalité (zone tampon)." : Math.abs(pH - pKa) <= 1 ? " : zone tampon, le pH varie peu." : ".");
+      } dess();
+    },
+    /* 1re · induction électromagnétique */
+    induction: function (b, o) {
+      var f = cadre(b), N = o.n || 200, vit = o.v || 1, s = plan(f.z, 440, 190), sens = 1;
+      curseur(f.c, "Nombre de spires N", 50, 1000, 50, N, function (v) { N = v; dess(); }); curseur(f.c, "Vitesse de l'aimant", 0, 3, 0.1, vit, function (v) { vit = v; dess(); });
+      bouton(f, "Retourner l'aimant", function () { sens = -sens; dess(); });
+      function dess() {
+        var e = N * vit * 0.004, h = "";
+        for (var i = 0; i < 9; i++) h += '<ellipse cx="' + (250 + i * 12) + '" cy="80" rx="6" ry="34" fill="none" stroke="' + OR + '" stroke-width="3"/>';
+        h += trait(250, 114, 250, 150, NU, 2) + trait(346, 114, 346, 150, NU, 2) + trait(250, 150, 270, 150, NU, 2) + trait(326, 150, 346, 150, NU, 2) + '<circle cx="298" cy="150" r="24" fill="#F4F8FF" stroke="' + NU + '" stroke-width="2"/>' + txt(298, 186, "galvanomètre", NU, "middle");
+        h += '<g class="vx-fixe"><rect x="70" y="68" width="110" height="24" fill="' + (sens > 0 ? ROSE : BL) + '"/><rect x="125" y="68" width="55" height="24" fill="' + (sens > 0 ? BL : ROSE) + '"/>' + txt(97, 85, sens > 0 ? "N" : "S", "#fff", "middle") + txt(152, 85, sens > 0 ? "S" : "N", "#fff", "middle") + "</g>" + trait(298, 150, 298, 132, NU, 2.5);
+        s.innerHTML = h; s.setAttribute("data-e", (e * sens).toFixed(3)); s.setAttribute("data-v", vit);
+        f.r.innerHTML = vit === 0 ? "Aimant immobile : le flux ne varie pas, <b>aucun courant induit</b>." : "Le flux varie : f.é.m. induite e = − dΦ/dt, d'ordre <b>" + nb(e, 2) + " V</b> (proportionnelle à N et à la vitesse). Le courant induit s'oppose à la cause qui lui donne naissance (loi de Lenz) : il change de sens quand l'aimant entre ou sort.";
+      } dess();
+    },
+    /* 1re · spectres d'émission et d'absorption */
+    spectre: function (b, o) {
+      var R = { H: [410, 434, 486, 656], Na: [589, 589.6], Hg: [405, 436, 546, 577, 579], He: [447, 471, 492, 501, 588, 668] }, f = cadre(b), el0 = o.el || "H", mode = o.mode || "emission", s = plan(f.z, 440, 110);
+      ["H", "Na", "Hg", "He"].forEach(function (x) { bouton(f, x === "H" ? "Hydrogène" : x === "Na" ? "Sodium" : x === "Hg" ? "Mercure" : "Hélium", function () { el0 = x; dess(); }); });
+      bouton(f, "Émission ou absorption", function () { mode = mode === "emission" ? "absorption" : mode === "absorption" ? "continu" : "emission"; dess(); });
+      function X(l) { return 20 + (l - 380) / 400 * 400; }
+      function dess() {
+        var h = '<rect x="20" y="20" width="400" height="50" fill="#0C1530"/>';
+        if (mode !== "emission") for (var l = 380; l < 780; l += 2) h += '<rect x="' + X(l).toFixed(1) + '" y="20" width="2.2" height="50" fill="' + couleurOnde(l) + '"/>';
+        if (mode !== "continu") R[el0].forEach(function (l) { h += '<rect x="' + (X(l) - 1.5).toFixed(1) + '" y="20" width="3" height="50" fill="' + (mode === "emission" ? couleurOnde(l) : "#0C1530") + '"/>'; });
+        h += txt(20, 92, "380 nm", NU) + txt(420, 92, "780 nm", NU, "end");
+        s.innerHTML = h;
+        f.r.innerHTML = mode === "continu" ? "<b>Spectre continu</b> : un corps chaud (filament, Soleil) émet toutes les couleurs ; plus il est chaud, plus le violet est présent." : mode === "emission" ? "<b>Spectre de raies d'émission</b> : un gaz excité n'émet que certaines longueurs d'onde, propres à l'élément : sa signature." : "<b>Spectre d'absorption</b> : le même gaz, éclairé en lumière blanche, absorbe exactement les raies qu'il sait émettre.";
+      } dess();
+    },
+    /* 3e · machines simples : le levier */
+    levier: function (b, o) {
+      var f = cadre(b), F2 = o.charge || 600, d2 = o.d2 || 0.5, d1 = o.d1 || 1.5, F1 = o.f1 || 150, s = plan(f.z, 440, 200);
+      curseur(f.c, "Charge à soulever (N)", 100, 1500, 50, F2, function (v) { F2 = v; dess(); }); curseur(f.c, "Bras de la charge (m)", 0.2, 1.5, 0.1, d2, function (v) { d2 = v; dess(); }); curseur(f.c, "Bras de l'effort (m)", 0.2, 2.5, 0.1, d1, function (v) { d1 = v; dess(); }); curseur(f.c, "Effort exercé (N)", 50, 1500, 10, F1, function (v) { F1 = v; dess(); });
+      function dess() {
+        var mE = F1 * d1, mC = F2 * d2, k = 90, a = Math.max(-14, Math.min(14, (mE - mC) / Math.max(mC, mE) * 14)), x0 = 220, xa = x0 - d2 * k, xb = x0 + d1 * k;
+        s.innerHTML = '<path d="M' + (x0 - 16) + ' 170 L' + (x0 + 16) + ' 170 L' + x0 + ' 140Z" fill="' + NU + '"/>' + trait(20, 170, 420, 170, GR, 1.5) + '<g transform="rotate(' + a.toFixed(1) + " " + x0 + ' 140)">' + trait(xa - 10, 140, xb + 10, 140, OR, 6) + '<rect x="' + (xa - 20) + '" y="104" width="40" height="32" fill="' + BL + '"/>' + fleche(xb, 82, xb, 132, VE, 3) + txt(xb, 76, "effort", VE, "middle") + txt(xa, 98, "charge", BL, "middle") + "</g>";
+        f.r.innerHTML = "Moment de l'effort : " + nb(mE, 0) + " N·m · moment de la charge : " + nb(mC, 0) + " N·m · " + (Math.abs(mE - mC) < 0.02 * mC ? "<b>équilibre</b> : F₁ × d₁ = F₂ × d₂." : mE > mC ? "<b>la charge se soulève</b>." : "<b>l'effort ne suffit pas</b>.") + " Effort minimal : <b>" + nb(mC / d1, 0) + " N</b>. Plus le bras de l'effort est long, moins on force.";
+      } dess();
+    },
+    /* 3e · effet Joule, puissance et énergie électriques */
+    joule: function (b, o) {
+      var f = cadre(b), U = o.u || 220, R = o.r || 50, t = o.t || 2, s = plan(f.z, 300, 170);
+      curseur(f.c, "Tension U (V)", 6, 240, 1, U, function (v) { U = v; dess(); }); curseur(f.c, "Résistance R (Ω)", 10, 500, 5, R, function (v) { R = v; dess(); }); curseur(f.c, "Durée d'utilisation (h)", 0.5, 10, 0.5, t, function (v) { t = v; dess(); });
+      function dess() {
+        var I = U / R, P = U * I, E = P * t / 1000, k = Math.min(1, P / 1500);
+        s.innerHTML = '<circle cx="150" cy="70" r="' + (26 + k * 30).toFixed(1) + '" fill="' + OR2 + '" opacity="' + (0.15 + 0.5 * k).toFixed(2) + '"/><circle cx="150" cy="70" r="26" fill="#FFF3CC" stroke="' + NU + '" stroke-width="2"/><path d="M138 70 q6 -12 12 0 q6 12 12 0" fill="none" stroke="' + OR + '" stroke-width="2.5"/>' + trait(140, 96, 140, 140, NU, 3) + trait(160, 96, 160, 140, NU, 3) + txt(150, 162, "P = " + nb(P, 0) + " W", NU, "middle");
+        s.setAttribute("data-k", k.toFixed(2));
+        f.r.innerHTML = "I = U / R = <b>" + nb(I, 2) + " A</b> · P = U × I = <b>" + nb(P, 0) + " W</b> · énergie consommée en " + nb(t) + " h : <b>" + nb(E, 2) + " kWh</b>. Toute cette énergie devient chaleur : c'est l'effet Joule.";
+      } dess();
+    },
+    /* 3e · électrolyse de l'eau */
+    electrolyse: function (b, o) {
+      var f = cadre(b), I = o.i || 1, t = o.t || 10, s = plan(f.z, 300, 220);
+      curseur(f.c, "Intensité du courant (A)", 0, 3, 0.1, I, function (v) { I = v; dess(); }); curseur(f.c, "Durée (min)", 0, 30, 1, t, function (v) { t = v; dess(); });
+      function dess() {
+        var vH = I * t * 60 / 96500 / 2 * 24, vO = vH / 2, M = 0.5, hH = Math.min(120, vH / M * 120), hO = Math.min(120, vO / M * 120);
+        s.innerHTML = '<rect x="30" y="120" width="240" height="90" fill="' + CL + '"/><rect x="80" y="40" width="40" height="140" fill="none" stroke="' + NU + '" stroke-width="2.5"/><rect x="180" y="40" width="40" height="140" fill="none" stroke="' + NU + '" stroke-width="2.5"/><rect x="82" y="42" width="36" height="' + hH.toFixed(1) + '" fill="#fff"/><rect x="182" y="42" width="36" height="' + hO.toFixed(1) + '" fill="#fff"/>' + txt(100, 34, "H₂", BL, "middle") + txt(200, 34, "O₂", OR, "middle") + txt(100, 202, "cathode −", NU, "middle") + txt(200, 202, "anode +", NU, "middle");
+        s.setAttribute("data-i", I);
+        f.r.innerHTML = I === 0 ? "Sans courant, rien ne se passe : l'électrolyse a besoin d'un générateur." : "2 H₂O → 2 H₂ + O₂ · dihydrogène : <b>" + nb(vH * 1000, 0) + " mL</b> · dioxygène : <b>" + nb(vO * 1000, 0) + " mL</b> : toujours <b>deux fois plus</b> de dihydrogène (Vm = 24 L/mol).";
+      } dess();
+    },
+    /* 1re chimie · chaînes carbonées : alcanes, alcènes, alcynes */
+    carbone: function (b, o) {
+      var NOM = ["méth", "éth", "prop", "but", "pent", "hex", "hept", "oct", "non", "déc"], f = cadre(b), n = o.n || 4, fam = o.fam || "ane", s = plan(f.z, 440, 130);
+      curseur(f.c, "Nombre d'atomes de carbone n", 1, 10, 1, n, function (v) { n = v; dess(); });
+      [["ane", "Alcane"], ["ene", "Alcène"], ["yne", "Alcyne"]].forEach(function (x) { bouton(f, x[1], function () { fam = x[0]; dess(); }); });
+      function dess() {
+        if (fam !== "ane" && n < 2) { s.innerHTML = ""; f.r.innerHTML = "Une double ou une triple liaison relie <b>deux</b> carbones : il faut n ≥ 2."; return; }
+        var H = fam === "ane" ? 2 * n + 2 : fam === "ene" ? 2 * n : 2 * n - 2, w = n > 1 ? 380 / (n - 1) : 0, h = "";
+        for (var i = 0; i < n; i++) { var x = 30 + i * w, y = n > 1 ? (i % 2 ? 50 : 90) : 70; if (i) { var px = 30 + (i - 1) * w, py = (i - 1) % 2 ? 50 : 90; h += trait(px, py, x, y, NU, 2.5); if (i === 1 && fam !== "ane") { h += trait(px + 4, py - 7, x + 4, y - 7, fam === "ene" ? OR : VE, 2.5); if (fam === "yne") h += trait(px - 4, py + 7, x - 4, y + 7, VE, 2.5); } } h += '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="6" fill="' + BL + '"/>'; }
+        s.innerHTML = h + txt(220, 122, "squelette carboné (un point = un atome de carbone)", GR, "middle");
+        var nom = NOM[n - 1] + (fam === "ane" ? "ane" : fam === "ene" ? (n > 3 ? "-1-ène" : "ène") : (n > 3 ? "-1-yne" : "yne"));
+        f.r.innerHTML = "Formule brute <b>C" + (n > 1 ? "<sub>" + n + "</sub>" : "") + "H<sub>" + H + "</sub></b> · nom : <b>" + nom.replace("éthène", "éthène (éthylène)").replace("éthyne", "éthyne (acétylène)") + "</b> · famille C<sub>n</sub>H<sub>" + (fam === "ane" ? "2n+2" : fam === "ene" ? "2n" : "2n−2") + "</sub>" + (fam === "ane" ? ", molécule saturée." : ", molécule insaturée.");
+      } dess();
+    },
+    /* SVT · mitose et méiose */
+    division: function (b, o) {
+      var Ph = o.mode === "meiose" ? [["Cellule mère 2n", "Chaque chromosome est dupliqué : deux chromatides."], ["Prophase I", "Les homologues s'apparient en tétrades : des crossing-over peuvent mélanger les allèles."], ["Métaphase I", "Les paires d'homologues se placent de part et d'autre de la plaque équatoriale."], ["Anaphase I", "Les homologues se séparent : c'est la division réductionnelle."], ["Fin de méiose I", "Deux cellules à n chromosomes, encore à deux chromatides."], ["Méiose II", "Les chromatides se séparent comme dans une mitose : quatre cellules à n chromosomes."]]
+        : [["Interphase", "L'ADN est dupliqué : chaque chromosome a deux chromatides."], ["Prophase", "Les chromosomes se condensent, l'enveloppe du noyau disparaît."], ["Métaphase", "Les chromosomes s'alignent sur la plaque équatoriale."], ["Anaphase", "Les chromatides sœurs se séparent et migrent vers les pôles."], ["Télophase", "Deux noyaux se reforment, la cellule se divise : deux cellules identiques à 2n."]],
+        f = cadre(b), k = 0, mei = o.mode === "meiose", s = plan(f.z, 440, 200), C = [BL, OR];
+      curseur(f.c, "Phase", 0, Ph.length - 1, 1, 0, function (v) { k = v; dess(); });
+      function chromo(x, y, c, doubl, r) { return '<g transform="translate(' + x + " " + y + ") rotate(" + (r || 0) + ')"><rect x="-3" y="-14" width="6" height="28" rx="3" fill="' + c + '"/>' + (doubl ? '<rect x="4" y="-14" width="6" height="28" rx="3" fill="' + c + '"/>' : "") + "</g>"; }
+      function dess() {
+        var h = "", ph = Ph[k][0];
+        if (!mei) {
+          if (k <= 1) h += '<circle cx="220" cy="100" r="80" fill="#F4F8FF" stroke="' + NU + '" stroke-width="2"/>' + (k === 0 ? '<circle cx="220" cy="100" r="40" fill="' + CL + '"/>' : "") + chromo(195, 90, C[0], true, 20) + chromo(240, 110, C[0], true, -30) + chromo(215, 120, C[1], true, 60) + chromo(250, 80, C[1], true, -10);
+          else if (k === 2) { h += '<circle cx="220" cy="100" r="80" fill="#F4F8FF" stroke="' + NU + '" stroke-width="2"/>' + trait(220, 22, 220, 178, GR, 1, true); [55, 85, 115, 145].forEach(function (y, i) { h += chromo(216, y, C[i % 2], true, 90); }); }
+          else if (k === 3) { h += '<ellipse cx="220" cy="100" rx="110" ry="72" fill="#F4F8FF" stroke="' + NU + '" stroke-width="2"/>'; [70, 90, 110, 130].forEach(function (y, i) { h += chromo(160, y, C[i % 2], false, 90) + chromo(280, y, C[i % 2], false, 90); }); }
+          else { [120, 320].forEach(function (cx) { h += '<circle cx="' + cx + '" cy="100" r="62" fill="#F4F8FF" stroke="' + NU + '" stroke-width="2"/><circle cx="' + cx + '" cy="100" r="32" fill="' + CL + '"/>' + chromo(cx - 14, 96, C[0]) + chromo(cx + 8, 104, C[1]) + chromo(cx - 4, 110, C[0], false, 40) + chromo(cx + 16, 88, C[1], false, -30); }); }
+        } else {
+          var cell = function (cx, cy, r) { return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#F4F8FF" stroke="' + NU + '" stroke-width="2"/>'; };
+          if (k <= 1) h += cell(220, 100, 80) + (k === 0 ? chromo(195, 90, C[0], true) + chromo(215, 92, C[1], true) + chromo(245, 110, C[0], true, 30) + chromo(225, 120, C[1], true, 30) : chromo(205, 90, C[0], true) + chromo(220, 90, C[1], true) + chromo(225, 125, C[0], true, 90) + chromo(225, 112, C[1], true, 90));
+          else if (k === 2) h += cell(220, 100, 80) + trait(220, 22, 220, 178, GR, 1, true) + chromo(204, 80, C[0], true) + chromo(232, 80, C[1], true) + chromo(204, 120, C[1], true) + chromo(232, 120, C[0], true);
+          else if (k === 3) h += '<ellipse cx="220" cy="100" rx="110" ry="72" fill="#F4F8FF" stroke="' + NU + '" stroke-width="2"/>' + chromo(160, 80, C[0], true) + chromo(160, 120, C[1], true) + chromo(280, 80, C[1], true) + chromo(280, 120, C[0], true);
+          else if (k === 4) h += cell(120, 100, 60) + cell(320, 100, 60) + chromo(112, 100, C[0], true) + chromo(132, 100, C[1], true, 30) + chromo(312, 100, C[1], true) + chromo(332, 100, C[0], true, 30);
+          else [[60, 1], [160, 0], [280, 1], [380, 0]].forEach(function (p, i) { h += cell(p[0], 100, 40) + chromo(p[0] - 6, 100, C[i % 2]) + chromo(p[0] + 8, 100, C[(i + 1) % 2], false, 25); });
+        }
+        s.innerHTML = h;
+        f.r.innerHTML = "<b>" + ph + "</b> : " + Ph[k][1];
+      } dess();
+    },
+    /* SVT · effet de serre et bilan radiatif */
+    effetserre: function (b, o) {
+      var f = cadre(b), co2 = o.co2 || 420, alb = o.albedo || 30, s = plan(f.z, 440, 220);
+      curseur(f.c, "CO₂ dans l'atmosphère (ppm)", 0, 1200, 10, co2, function (v) { co2 = v; dess(); }); curseur(f.c, "Albédo de la Terre (%)", 10, 60, 1, alb, function (v) { alb = v; dess(); });
+      function dess() {
+        var S = 1361, sig = 5.67e-8, eps = Math.min(0.95, 0.62 + 0.105 * Math.log(1 + co2 / 280)), T0 = Math.pow(S * (1 - alb / 100) / (4 * sig), 0.25), T = Math.pow(S * (1 - alb / 100) / (4 * sig * (1 - eps / 2)), 0.25), Tc = T - 273.15;
+        s.innerHTML = '<rect x="0" y="170" width="440" height="50" fill="#CDB892"/><rect x="0" y="40" width="440" height="' + (20 + eps * 30).toFixed(0) + '" fill="' + CL + '" opacity=".8"/>' + txt(10, 34, "atmosphère", BL) + fleche(70, 10, 120, 168, OR2, 4) + fleche(150, 168, 190, 20, OR, 2) + txt(196, 26, "réfléchi " + alb + " %", OR) + txt(300, 196, "sol : " + nb(Tc, 1) + " °C", NU, "middle");
+        s.setAttribute("data-eps", eps.toFixed(2));
+        f.r.innerHTML = "Sans effet de serre, la surface serait à <b>" + nb(T0 - 273.15, 0) + " °C</b>. Avec " + co2 + " ppm de CO₂ : <b>" + nb(Tc, 1) + " °C</b> (modèle scolaire à une couche). Plus de CO₂ : l'atmosphère renvoie davantage d'infrarouge vers le sol, qui se réchauffe.";
+      } dess();
+    },
+    /* SVT · transcription et traduction */
+    traduction: function (b, o) {
+      var CODE = { AUG: "Met", UUU: "Phe", UUC: "Phe", GGC: "Gly", GGA: "Gly", GCU: "Ala", GCA: "Ala", AAA: "Lys", AAG: "Lys", UGG: "Trp", CAU: "His", GAA: "Glu", GAU: "Asp", UCU: "Ser", CCA: "Pro", ACU: "Thr", UAA: "STOP", UAG: "STOP", UGA: "STOP", GUU: "Val", CUU: "Leu", UAU: "Tyr", UGU: "Cys", AGA: "Arg", CAA: "Gln", AAU: "Asn", AUU: "Ile" },
+        f = cadre(b), adn = (o.adn || "TACAAACCGCGATTTACT").split(""), k = 6, mut = -1, s = plan(f.z, 460, 170), COMP = { A: "U", T: "A", G: "C", C: "G" };
+      curseur(f.c, "Avancée du ribosome (codons lus)", 0, adn.length / 3, 1, k, function (v) { k = v; dess(); });
+      bouton(f, "Provoquer une mutation", function () { var i = 4 + Math.floor(Math.random() * (adn.length - 6)); mut = i; var B = ["A", "T", "G", "C"].filter(function (x) { return x !== adn[i]; }); adn[i] = B[Math.floor(Math.random() * 3)]; dess(); });
+      function dess() {
+        var arn = adn.map(function (x) { return COMP[x]; }), w = 420 / adn.length, h = "", prot = [];
+        adn.forEach(function (x, i) { h += txt(30 + i * w, 30, x, i === mut ? ROSE : NU, "middle"); h += txt(30 + i * w, 62, arn[i], i === mut ? ROSE : BL, "middle"); });
+        for (var c = 0; c < adn.length / 3; c++) { var co = arn.slice(c * 3, c * 3 + 3).join(""), aa = CODE[co] || "?"; if (c < k) { prot.push(aa); h += '<rect x="' + (22 + c * 3 * w).toFixed(1) + '" y="96" width="' + (3 * w - 6).toFixed(1) + '" height="26" rx="13" fill="' + (aa === "STOP" ? GR : c % 2 ? VE : OR) + '"/>' + txt(19 + (c * 3 + 1.5) * w, 114, aa, "#fff", "middle"); if (aa === "STOP") break; } }
+        h += '<g class="vx-fixe"><rect x="' + (18 + Math.min(k, adn.length / 3 - 1) * 3 * w).toFixed(1) + '" y="44" width="' + (3 * w).toFixed(1) + '" height="26" rx="8" fill="none" stroke="' + NU + '" stroke-width="2"/></g>' + txt(230, 160, "en haut le brin transcrit de l'ADN, dessous l'ARNm, puis la chaîne d'acides aminés", GR, "middle");
+        s.innerHTML = h;
+        f.r.innerHTML = "Protéine : <b>" + (prot.join(" – ") || "rien encore") + "</b>. Chaque codon de trois nucléotides de l'ARNm désigne un acide aminé ; AUG ouvre la lecture, UAA, UAG et UGA la ferment." + (mut >= 0 ? " Une base a muté (en rose) : compare la protéine obtenue." : "");
+      } dess();
+    },
+    /* SVT · fonctionnement de la synapse */
+    synapse: function (b, o) {
+      var f = cadre(b), fq = o.f || 40, drogue = 0, s = plan(f.z, 440, 200), D = [["aucune substance", 1, 1], ["curare (bloque les récepteurs)", 1, 0], ["morphine ou alcool (freine la libération)", 0.4, 1], ["cocaïne (empêche la recapture)", 1, 1.8]];
+      curseur(f.c, "Fréquence des potentiels d'action (Hz)", 0, 100, 5, fq, function (v) { fq = v; dess(); });
+      var w = el("label", "labo-c", "<span>Substance présente</span>"), sel = el("select", "labo-sel"); D.forEach(function (x, i) { var op = el("option", null, x[0]); op.value = i; sel.appendChild(op); }); sel.onchange = function () { drogue = +sel.value; dess(); }; w.appendChild(sel); f.c.appendChild(w);
+      function dess() {
+        var lib = fq * D[drogue][1], rep = Math.min(100, lib * D[drogue][2] * 1.4), seuil = 40;
+        s.innerHTML = '<path d="M20 30 L200 30 Q250 30 250 90 Q250 150 200 150 L20 150Z" fill="' + CL + '" stroke="' + BL + '" stroke-width="2"/><path d="M420 30 L300 30 Q280 90 300 150 L420 150Z" fill="#F4F8FF" stroke="' + VE + '" stroke-width="2"/>' + txt(100, 95, "neurone présynaptique", BL, "middle") + txt(360, 95, "postsynaptique", VE, "middle") + '<rect x="292" y="' + (180 - rep * 0.3).toFixed(1) + '" width="120" height="' + (rep * 0.3).toFixed(1) + '" fill="' + (rep >= seuil ? VE : GR) + '"/>' + txt(352, 196, rep >= seuil ? "message transmis" : "sous le seuil", NU, "middle");
+        s.setAttribute("data-lib", lib.toFixed(1)); s.setAttribute("data-rec", D[drogue][2]);
+        f.r.innerHTML = "Le message nerveux est codé en <b>fréquence</b> : plus de potentiels d'action, plus de neurotransmetteur libéré dans la fente. Effet postsynaptique : <b>" + nb(rep, 0) + " %</b>" + (rep >= seuil ? ", le neurone suivant émet à son tour." : ", trop faible pour déclencher un message.") + (drogue ? " " + D[drogue][0].replace(/^[^(]*\(/, "La substance ").replace(")", ".") : "");
+      } dess();
+    },
+    /* SVT · respiration et fermentation chez la levure */
+    levure: function (b, o) {
+      var f = cadre(b), ox = o.o2 == null ? 100 : o.o2, g = o.g || 10, s = plan(f.z, 440, 190);
+      curseur(f.c, "Dioxygène disponible (%)", 0, 100, 5, ox, function (v) { ox = v; dess(); }); curseur(f.c, "Glucose (mmol)", 1, 20, 1, g, function (v) { g = v; dess(); });
+      function dess() {
+        var r = ox / 100, gR = g * r, gF = g - gR, atp = gR * 36 + gF * 2, eth = gF * 2, co2 = gR * 6 + gF * 2, L = [["ATP", atp, OR, 380], ["CO₂", co2, BL, 130], ["éthanol", eth, VE, 50]], h = trait(30, 160, 430, 160, NU, 1.5);
+        L.forEach(function (t, i) { var H = Math.min(130, t[1] / t[3] * 130); h += '<rect x="' + (60 + i * 130) + '" y="' + (160 - H).toFixed(1) + '" width="70" height="' + H.toFixed(1) + '" fill="' + t[2] + '"/>' + txt(95 + i * 130, 178, t[0], NU, "middle") + txt(95 + i * 130, 154 - H, nb(t[1], 0), NU, "middle"); });
+        s.innerHTML = h; s.setAttribute("data-co2", co2.toFixed(0));
+        f.r.innerHTML = (r === 1 ? "<b>Respiration</b> seule : " : r === 0 ? "<b>Fermentation alcoolique</b> seule : " : "Respiration et fermentation à la fois : ") + "<b>" + nb(atp, 0) + " ATP</b> pour " + g + " mmol de glucose. Bilan par glucose : 36 ATP par respiration (oxydation complète en CO₂ et H₂O), 2 ATP seulement par fermentation (il reste de l'éthanol, encore riche en énergie).";
+      } dess();
+    }
+  };
+  Object.keys(NOUVEAUX).forEach(function (k) { T[k] = NOUVEAUX[k]; });
+
+  /* ═══ Enrichissement des labos (21/12/2026) ═══════════════════════════════════════════════════
+     Sans toucher au dessin de chaque labo : on lit ses curseurs et on ajoute, si le type en déclare,
+     (1) des valeurs prêtes à essayer, avec ce qu'elles montrent ; (2) une phrase « ce qui se passe »
+     recalculée à chaque réglage ; (3) des étapes guidées qui se cochent seules (VFX.etapes) ;
+     (4) un mouvement dans le dessin (un calque SVG déplacé par transform, jamais redessiné).
+     Le mouvement s'arrête hors écran, onglet caché, et n'existe pas sous « réduire les animations ». */
+  var CALME = !!(W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function reglages(boite) { return [].slice.call(boite.querySelectorAll(".labo-cs input[type=range], .labo-cs select")); }
+  function valeurs(boite) { return reglages(boite).map(function (i) { var n = parseFloat(i.value); return isNaN(n) ? i.value : n; }); }
+  function vivant(boite, fn) {
+    if (CALME) return;
+    var vu = true, raf = 0, t0 = null, der = 0;
+    function image(t) {
+      raf = 0;
+      if (!vu || document.hidden || !boite.isConnected) return;
+      if (t0 == null) t0 = t;
+      if (t - der >= 33) { der = t; try { fn((t - t0) / 1000); } catch (e) { if (W.console) console.warn("Labo vivant", e); return; } }
+      raf = requestAnimationFrame(image);
+    }
+    function relancer() { if (!raf && vu && !document.hidden) raf = requestAnimationFrame(image); }
+    if ("IntersectionObserver" in W) new IntersectionObserver(function (es) { vu = es[0].isIntersecting; relancer(); }, { threshold: 0.1 }).observe(boite);
+    document.addEventListener("visibilitychange", relancer);
+    relancer();
+  }
+  /* Un calque mobile : créé une fois, recréé si le dessin a été réécrit par un réglage. */
+  function calque(s, cle, html) {
+    var g = s.querySelector('[data-vx="' + cle + '"]');
+    if (!g) { s.insertAdjacentHTML("beforeend", '<g data-vx="' + cle + '">' + html + "</g>"); g = s.querySelector('[data-vx="' + cle + '"]'); }
+    return g;
+  }
+  function placer(e, x, y, r, k) { e.setAttribute("transform", "translate(" + (+x).toFixed(1) + " " + (+y).toFixed(1) + ")" + (r ? " rotate(" + (+r).toFixed(1) + ")" : "") + (k != null ? " scale(" + (+k).toFixed(3) + ")" : "")); }
+  function boucle(t, duree, pause) { var c = duree + (pause || 0.8), u = t % c; return Math.min(1, u / duree); }
+
+  function enrichir(boite, o) {
+    var P = PLUS[o.type]; if (!P) return;
+    var cs = boite.querySelector(".labo-cs"), r = boite.querySelector(".labo-r"), x = null, essai = false, m = {};
+    if (P.dit || P.essais) { x = el("p", "labo-x"); x.setAttribute("aria-live", "polite"); if (r) r.parentNode.insertBefore(x, r.nextSibling); else boite.appendChild(x); }
+    function dire() { if (x && P.dit) { var t = P.dit(valeurs(boite), o); if (t) x.innerHTML = '<span class="labo-x-t">Ce qui se passe</span> ' + t; } }
+    if (P.essais && cs) {
+      var e = el("div", "labo-essais"); e.setAttribute("data-pas-onglets", "");
+      e.appendChild(el("span", "labo-essais-t", "À essayer"));
+      P.essais.forEach(function (s) {
+        var bt = el("button", "btn-l", s.t); bt.type = "button";
+        bt.addEventListener("click", function () {
+          if (boite._apercu) boite._apercu.stop();
+          var rg = reglages(boite);
+          (typeof s.v === "function" ? s.v(o) : s.v || []).forEach(function (v, k) {
+            var i = rg[k]; if (v == null || !i) return;
+            if (i.tagName === "SELECT") { i.value = v; i.dispatchEvent(new Event("change", { bubbles: true })); }
+            else if (W.VFX) W.VFX.glisser(i, v, 600); else { i.value = v; i.dispatchEvent(new Event("input", { bubbles: true })); }
+          });
+          if (s.clic) s.clic(boite);
+          essai = true;
+          if (x && s.x) x.innerHTML = '<span class="labo-x-t">' + s.t + "</span> " + s.x;
+        });
+        e.appendChild(bt);
+      });
+      cs.parentNode.insertBefore(e, cs.nextSibling);
+    }
+    var guide = null;
+    if (P.guide && W.VFX) guide = W.VFX.etapes(boite, P.guide.map(function (g) { return { titre: g.t, txt: g.x, test: function () { return g.ok(valeurs(boite), m, o, boite); } }; }));
+    function surReglage(ev) {
+      if (ev && ev.isTrusted) essai = false;
+      if (!essai) dire();
+      if (guide) guide.verifier();
+    }
+    boite.addEventListener("input", surReglage); boite.addEventListener("change", surReglage); boite.addEventListener("click", function (ev) { if (ev.target.closest(".labo-cs button")) surReglage(ev); });
+    dire();
+    if (P.vit) { var s0 = boite.querySelector("svg.labo-s"); if (s0) vivant(boite, function (t) { var s = boite.querySelector("svg.labo-s"); if (s) P.vit(t, s, valeurs(boite), o, boite); }); }
+  }
+  /* Dans les étapes, m garde la mémoire de ce que l'élève a déjà vu (m.vu45, m.lune…). */
+  function vu(m, cle, cond) { if (cond) m[cle] = true; return !!m[cle]; }
+
+  /* ── Ce que chaque type ajoute. v = valeurs des réglages, dans l'ordre d'affichage. ── */
+  function VE_(o) { return (o.ca || 0.1) * (o.va || 20) / (o.cb || 0.1); }
+  function or(s) { s.classList.add("vx-on"); }
+  var BALLE = '<circle r="7" fill="#FFC93C" stroke="#001136" stroke-width="1.5"/>', PT = function (c, r) { return '<circle r="' + (r || 6) + '" fill="' + (c || OR) + '"/>'; };
+  var PLUS = {
+    projectile: {
+      essais: [{ t: "Tir à 45°", v: [20, 45], x: "À vitesse égale, 45° donne la plus grande portée : c'est l'angle qui partage au mieux la vitesse entre « avancer » et « rester en l'air »." }, { t: "30° puis 60°", v: [20, 30], x: "30° et 60° sont complémentaires : même portée, mais à 60° le projectile monte plus haut et vole plus longtemps. Essaie 60° pour comparer." }, { t: "Doubler la vitesse", v: [40, 45], x: "La portée dépend de v₀² : doubler la vitesse multiplie la portée par quatre." }],
+      dit: function (v) { return v[1] === 45 ? "Angle de portée maximale." : v[1] > 45 ? "Tir en cloche : plus haut, moins loin qu'à 45°." : "Tir tendu : il reste peu de temps en l'air."; },
+      guide: [{ t: "Trouve l'angle de portée maximale", x: "Fais varier l'angle de tir sans toucher à la vitesse.", ok: function (v) { return v[1] === 45; } }, { t: "Compare deux angles complémentaires", x: "Essaie 30° puis 60° : que remarques-tu sur la portée ?", ok: function (v, m) { vu(m, "a30", v[1] === 30); vu(m, "a60", v[1] === 60); return m.a30 && m.a60; } }, { t: "Teste l'effet de la vitesse", x: "Monte la vitesse à 40 m/s ou plus.", ok: function (v) { return v[0] >= 40; } }],
+      vit: function (t, s, v) { var r = v[1] * Math.PI / 180, T = 2 * v[0] * Math.sin(r) / 10, u = boucle(t, Math.max(1, Math.min(3, T * 0.5)), 0.7) * T, x = v[0] * Math.cos(r) * u, y = v[0] * Math.sin(r) * u - 5 * u * u; placer(calque(s, "balle", BALLE), 20 + x * 2.5, 225 - Math.max(0, y) * 200 / 90); }
+    },
+    pendule: {
+      essais: [{ t: "Sur la Lune", v: [null, 1.6], x: "g est six fois plus faible : la période est multipliée par √6 ≈ 2,4. Le pendule bat beaucoup plus lentement." }, { t: "Sur Jupiter", v: [null, 24.8], x: "g plus grand : le pendule oscille plus vite." }, { t: "Pendule qui bat la seconde", v: [1, 9.8], x: "Avec L ≈ 1 m sur Terre, T ≈ 2 s : chaque aller (ou retour) dure une seconde." }],
+      guide: [{ t: "Quadruple la longueur", x: "Passe de 0,5 m à 2 m : la période double seulement (racine carrée).", ok: function (v, m) { vu(m, "c", v[0] <= 0.5); return m.c && v[0] >= 2; } }, { t: "Emmène le pendule sur la Lune", x: "Règle g sur 1,6 m/s².", ok: function (v) { return v[1] <= 1.7; } }]
+    },
+    rc: {
+      essais: [{ t: "Doubler R", v: [2000, 100], x: "τ = RC double : la charge est deux fois plus lente. La forme de la courbe ne change pas, seule l'échelle de temps." }, { t: "Petit condensateur", v: [1000, 10], x: "C dix fois plus petit : charge en quelques centièmes de seconde, comme le flash d'un appareil photo qui se recharge." }],
+      dit: function (v) { var t = v[0] * v[1] * 1e-6; return "Il faut environ 5τ ≈ " + nb(5 * t, 3) + " s pour charger le condensateur. Le point qui court montre la tension u_C qui monte de plus en plus lentement."; },
+      guide: [{ t: "Rends la charge plus lente", x: "Augmente R ou C jusqu'à τ ≥ 1 s.", ok: function (v) { return v[0] * v[1] * 1e-6 >= 1; } }, { t: "Rends-la très rapide", x: "Descends jusqu'à τ ≤ 0,01 s.", ok: function (v) { return v[0] * v[1] * 1e-6 <= 0.01; } }],
+      vit: function (t, s) { var x = boucle(t, 3, 0.8) * 5; placer(calque(s, "pt", PT(OR2, 7)), 30 + x * 78, 195 - 170 * (1 - Math.exp(-x))); }
+    },
+    resonance: {
+      essais: [{ t: "Résistance faible", v: [5, null, null], x: "Petit R : pic aigu et haut, résonance très sélective (c'est ainsi qu'un poste radio choisit une station)." }, { t: "Résistance forte", v: [200, null, null], x: "Grand R : la courbe s'aplatit, la résonance devient floue." }],
+      guide: [{ t: "Rends la résonance aiguë", x: "Descends R à 10 Ω ou moins.", ok: function (v) { return v[0] <= 10; } }, { t: "Déplace la fréquence propre", x: "Change L ou C : f₀ = 1 / (2π√(LC)) se déplace, la forme reste.", ok: function (v, m) { var k = v[1] + "|" + v[2]; if (!m.k0) m.k0 = k; return k !== m.k0; } }]
+    },
+    onde: {
+      essais: [{ t: "Son à 340 m/s", v: [340, 340], x: "Un son de 340 Hz dans l'air a une longueur d'onde de 1 m." }, { t: "Corde lente", v: [10, 2], x: "Sur une corde, l'onde avance lentement : λ = 20 cm." }],
+      dit: function () { return "Les points dorés montent et descendent sur place : c'est la <b>perturbation</b> qui avance, pas la matière."; },
+      guide: [{ t: "Double la fréquence", x: "À célérité égale, la longueur d'onde est divisée par deux.", ok: function (v, m) { if (!m.f) m.f = v[0]; return v[0] >= 2 * m.f; } }],
+      vit: function (t, s) { var pts = ""; for (var i = 0; i < 17; i++) pts += '<circle cx="' + (20 + i * 25) + '" cy="0" r="' + (i === 8 ? 7 : 4.5) + '" fill="' + (i === 8 ? OR2 : BL) + '"' + (i === 8 ? ' stroke="#001136" stroke-width="1.5"' : "") + "/>"; var g = calque(s, "pts", pts), ph = t * 2 * Math.PI * 0.5, p = s.querySelector("path"); if (p) p.style.opacity = ".22"; [].forEach.call(g.children, function (c, i) { c.setAttribute("transform", "translate(0 " + (65 - 45 * Math.sin(i * 25 / 400 * 6 * Math.PI - ph)).toFixed(1) + ")"); }); }
+    },
+    decroissance: {
+      essais: [{ t: "Une demi-vie", v: function (o) { var T = Math.min(500, o.t || 138); return [T, T]; }, x: "Après une demi-vie, il reste exactement la moitié des noyaux : 50 %." }, { t: "Trois demi-vies", v: function (o) { var T = Math.min(300, o.t || 138); return [T, 3 * T]; }, x: "Après 3 demi-vies : 1/2 × 1/2 × 1/2 = 12,5 %. La décroissance ne s'arrête jamais tout à fait." }],
+      dit: function () { return "Chaque pastille est un noyau : on ne sait pas lequel se désintégrera, mais on sait combien, en moyenne."; },
+      vit: function (t, s, v) { var T = v[0], D = Math.max(v[1], T * 0.5), M = Math.max(4 * T, v[1] * 1.05), u = boucle(t, 3.2, 1) * D, nx = "", i; for (i = 0; i < 40; i++) nx += '<circle cx="' + (300 + (i % 10) * 12) + '" cy="' + (32 + Math.floor(i / 10) * 12) + '" r="4.5" fill="' + OR + '"/>'; var g = calque(s, "noyaux", nx); if (!s._vies) { s._vies = []; for (i = 0; i < 40; i++) s._vies.push(-Math.log(((i * 7919) % 997 + 0.5) / 997) / Math.LN2); } [].forEach.call(g.children, function (c, k) { c.style.opacity = s._vies[k] * T > u ? "1" : ".15"; }); placer(calque(s, "pt", PT(OR2, 7)), 30 + u / M * 400, 195 - 170 * Math.pow(2, -u / T)); }
+    },
+    cinetique: {
+      essais: [{ t: "Réaction rapide", v: [0.8, null], x: "Facteur de vitesse élevé (température plus haute, catalyseur) : l'avancement final est atteint en quelques minutes." }, { t: "Réaction lente", v: [0.05, null], x: "Facteur faible : après 30 minutes, la réaction est loin d'être finie. La quantité finale, elle, ne dépend pas de la vitesse." }],
+      guide: [{ t: "Cherche le temps de demi-réaction", x: "Place la date pour que la moitié du produit final soit formée.", ok: function (v) { var x = 1 - Math.exp(-v[0] * v[1]); return x > 0.45 && x < 0.55; } }],
+      vit: function (t, s, v) { var u = boucle(t, 2.6, 0.8) * 30; placer(calque(s, "pt", PT(OR2, 7)), 30 + u / 30 * 400, 195 - 170 * (1 - Math.exp(-v[0] * u))); }
+    },
+    dosage: {
+      essais: [{ t: "Avant l'équivalence", v: function (o) { return [VE_(o) / 2, null]; }, x: "Le pH varie peu : il reste du réactif titré." }, { t: "À l'équivalence", v: function (o) { return [VE_(o), null]; }, x: "Saut de pH brutal : les réactifs ont été introduits en proportions stœchiométriques. C'est là que l'indicateur coloré doit virer." }, { t: "Après l'équivalence", v: function (o) { return [Math.min(40, VE_(o) * 1.5), null]; }, x: "Le réactif titrant est en excès : le pH se stabilise de nouveau." }],
+      guide: [{ t: "Repère l'équivalence", x: "Place le volume versé au milieu du saut de pH.", ok: function (v, m, o) { return Math.abs(v[0] - VE_(o)) <= 1; } }, { t: "Va au-delà", x: "Verse bien plus que le volume équivalent : que devient le pH ?", ok: function (v, m, o) { return v[0] >= VE_(o) * 1.4; } }]
+    },
+    lentille: {
+      essais: [{ t: "Objet loin", v: [10, -60], x: "Image réelle, renversée, plus petite, près du foyer : c'est l'appareil photo." }, { t: "Objet entre F et 2F", v: [10, -15], x: "Image réelle, renversée, agrandie : c'est le projecteur." }, { t: "Objet entre F et O", v: [10, -6], x: "Image virtuelle, droite, agrandie : c'est la loupe." }, { t: "Lentille divergente", v: [-10, -30], x: "Image toujours virtuelle, droite et plus petite." }],
+      guide: [{ t: "Obtiens une image agrandie et renversée", x: "Place l'objet entre 2F et F.", ok: function (v) { return v[0] > 0 && v[1] < -v[0] && v[1] > -2 * v[0]; } }, { t: "Fais une loupe", x: "Place l'objet entre le foyer et la lentille.", ok: function (v) { return v[0] > 0 && v[1] > -v[0]; } }]
+    },
+    calorimetre: {
+      essais: [{ t: "Beaucoup d'eau", v: [null, null, 1000, null], x: "Plus il y a d'eau, moins sa température monte : la même chaleur se répartit sur une plus grande masse." }, { t: "Calorimètre parfait", v: [null, null, null, 0], x: "Capacité nulle : le calorimètre n'absorbe rien, toute la chaleur va à l'eau." }]
+    },
+    fonctionnement: {
+      essais: [{ t: "Générateur idéal", v: [null, 0, null], x: "r = 0 : la tension aux bornes reste égale à E quel que soit le courant." }, { t: "Court-circuit", v: [null, null, 1], x: "R très faible : le courant devient grand et la tension aux bornes chute ; le générateur chauffe." }],
+      guide: [{ t: "Obtiens un rendement d'au moins 90 %", x: "Choisis R grand devant r.", ok: function (v) { return v[2] / (v[2] + v[1]) >= 0.9; } }]
+    },
+    travail: {
+      essais: [{ t: "Force perpendiculaire", v: [null, null, 90], x: "cos 90° = 0 : une force perpendiculaire au déplacement ne travaille pas (le poids d'une valise portée à l'horizontale)." }, { t: "Force qui freine", v: [null, null, 180], x: "Force opposée au déplacement : travail résistant, négatif, comme un frottement." }],
+      guide: [{ t: "Annule le travail", x: "Trouve l'angle où W = 0.", ok: function (v) { return v[2] === 90; } }, { t: "Rends le travail résistant", x: "Choisis un angle au-delà de 90°.", ok: function (v) { return v[2] > 90; } }],
+      vit: function (t, s) { var k = boucle(t, 2, 0.8) * 90; [0, 2, 3].forEach(function (i) { var e = s.children[i]; if (e) e.setAttribute("transform", "translate(" + k.toFixed(1) + " 0)"); }); }
+    },
+    piste: {
+      essais: [{ t: "Sans frottement", v: [null, null, 0], x: "Énergie mécanique conservée : toute l'énergie potentielle devient énergie cinétique en bas." }, { t: "Frottements forts", v: [1, null, 5], x: "Les frottements dissipent l'énergie en chaleur : le solide peut s'arrêter avant l'arrivée." }],
+      guide: [{ t: "Conserve l'énergie mécanique", x: "Supprime les frottements.", ok: function (v) { return v[2] === 0; } }, { t: "Montre que la masse ne compte pas", x: "Sans frottement, change la masse : la vitesse en bas reste la même.", ok: function (v, m) { if (v[2] !== 0) return false; if (m.m == null) m.m = v[1]; return v[1] !== m.m; } }],
+      vit: function (t, s, v) { var h = v[0], Ep = v[1] * 9.8 * h, Ec = Ep - v[2] * 4, H = 20 + h * 14, fin = Ec > 0 ? 1 : 0.75, u = boucle(t, 2.4, 0.8) * fin, x, y; if (u < 0.75) { var q = u / 0.75; q = q * q; x = (1 - q) * (1 - q) * 30 + 2 * (1 - q) * q * 150 + q * q * 260; y = (1 - q) * (1 - q) * (180 - H) + 2 * (1 - q) * q * 180 + q * q * 180; } else { x = 260 + (u - 0.75) / 0.25 * 70; y = 180; } placer(calque(s, "balle", BALLE), x, y - 8); }
+    },
+    enzyme: {
+      essais: [{ t: "Fièvre forte", v: [41, null], x: "Au-dessus de 37 °C, l'activité baisse puis l'enzyme se dénature." }, { t: "Estomac", v: [37, 2], x: "Une enzyme de l'intestin (optimum pH 7) ne fonctionne presque plus à pH 2 ; la pepsine de l'estomac, elle, y est à son optimum." }, { t: "Réfrigérateur", v: [4, 7], x: "Le froid ralentit l'enzyme sans la détruire : c'est pour cela qu'on conserve les aliments au frais." }],
+      guide: [{ t: "Trouve l'optimum", x: "Règle température et pH pour une activité d'au moins 95 %.", ok: function (v, m, o) { var aT = v[0] <= 37 ? Math.exp(-Math.pow((v[0] - 37) / 15, 2)) : v[0] >= 60 ? 0 : 1 - (v[0] - 37) / 23, aP = Math.exp(-Math.pow((v[1] - (o.opt == null ? 7 : o.opt)) / 1.8, 2)); return aT * aP >= 0.95; } }, { t: "Dénature l'enzyme", x: "Dépasse 60 °C.", ok: function (v) { return v[0] >= 60; } }]
+    },
+    photosynthese: {
+      essais: [{ t: "Nuit", v: [0, null], x: "Sans lumière, pas de photosynthèse : la plante rejette du CO₂ par sa respiration." }, { t: "Serre enrichie en CO₂", v: [80, 0.2], x: "Les maraîchers enrichissent l'air des serres en CO₂ : quand la lumière n'est plus limitante, c'est lui qui freine." }],
+      guide: [{ t: "Rends la lumière limitante", x: "Garde du CO₂ et baisse l'éclairement.", ok: function (v) { return v[0] / (v[0] + 15) < v[1] / (v[1] + 0.05) && v[0] > 0; } }, { t: "Puis le CO₂", x: "Éclaire fort et baisse le CO₂.", ok: function (v) { return v[0] / (v[0] + 15) > v[1] / (v[1] + 0.05) && v[1] > 0; } }]
+    },
+    epidemie: {
+      essais: [{ t: "Rougeole sans vaccin", v: [5, 0], x: "Un malade contamine environ 5 personnes : l'épidémie explose." }, { t: "Rougeole, 85 % vaccinés", v: [5, 85], x: "Au-delà d'environ 80 % de personnes protégées, chaque malade contamine moins d'une personne : c'est l'immunité collective." }],
+      guide: [{ t: "Fais reculer l'épidémie", x: "Trouve la part de protégés à partir de laquelle chaque malade contamine moins d'une personne.", ok: function (v) { return v[0] * (1 - v[1] / 100) < 1; } }]
+    },
+    coeur: {
+      essais: [{ t: "Au repos", v: [70, 70], x: "Environ 5 L de sang par minute : tout le sang du corps fait le tour en une minute." }, { t: "Pendant un effort", v: [160, 110], x: "Le cœur bat plus vite et plus fort : le débit peut tripler pour apporter le dioxygène aux muscles." }]
+    },
+    glycemie: {
+      essais: [{ t: "Repas équilibré", v: [60, 100], x: "La glycémie monte puis revient vers 1 g/L grâce à l'insuline, qui fait stocker le glucose." }, { t: "Diabète", v: [90, 30], x: "Insuline peu efficace : la glycémie reste au-dessus de 1,26 g/L, seuil du diabète." }],
+      guide: [{ t: "Provoque une hyperglycémie persistante", x: "Rends l'insuline peu efficace.", ok: function (v) { return v[1] <= 40; } }]
+    },
+    potentiel: {
+      essais: [{ t: "Sous le seuil", v: [12], x: "Réponse locale, qui s'efface : pas de message propagé." }, { t: "Juste au seuil", v: [20], x: "Le potentiel d'action apparaît d'un coup, avec toute son amplitude." }, { t: "Très fort", v: [40], x: "Même amplitude : une stimulation plus forte se traduit par plus de potentiels d'action, pas par des potentiels plus grands." }],
+      guide: [{ t: "Trouve le seuil", x: "Cherche la plus petite intensité qui déclenche un potentiel d'action.", ok: function (v) { return v[0] === 20; } }]
+    },
+    osmose: {
+      essais: [{ t: "Eau pure", v: [0], x: "Milieu hypotonique : l'eau entre dans la cellule." }, { t: "Eau très salée", v: [35], x: "Milieu hypertonique : l'eau sort, la cellule se rétracte. C'est ainsi que le sel conserve le poisson." }]
+    },
+    parabole: {
+      essais: [{ t: "Δ < 0", v: [1, 0, 3], x: "La parabole ne coupe pas l'axe des abscisses : pas de racine réelle." }, { t: "Δ = 0", v: [1, -4, 4], x: "Elle touche l'axe en un seul point : racine double x = 2." }, { t: "a négatif", v: [-1, 2, 3], x: "a < 0 : la parabole est tournée vers le bas, le sommet est un maximum." }],
+      guide: [{ t: "Obtiens deux racines", x: "Règle a, b, c pour que Δ > 0.", ok: function (v) { return v[0] && v[1] * v[1] - 4 * v[0] * v[2] > 0; } }, { t: "Puis aucune", x: "Rends Δ négatif.", ok: function (v) { return v[0] && v[1] * v[1] - 4 * v[0] * v[2] < 0; } }]
+    },
+    suite: {
+      essais: [{ t: "Suite arithmétique", v: [1, 2, 0], x: "a = 1 : on ajoute b à chaque rang, les points s'alignent." }, { t: "Suite géométrique", v: [1.2, 0, 1], x: "b = 0 : on multiplie par a à chaque rang ; avec a > 1, la suite s'envole." }, { t: "Convergence", v: [0.5, 2, -6], x: "|a| < 1 : la suite se rapproche de b / (1 − a) = 4, quel que soit u₀." }],
+      guide: [{ t: "Fais converger la suite", x: "Choisis |a| < 1.", ok: function (v) { return Math.abs(v[0]) < 1; } }, { t: "Fais-la osciller", x: "Choisis a négatif.", ok: function (v) { return v[0] < 0; } }]
+    },
+    binomiale: {
+      essais: [{ t: "Pièce équilibrée", v: [10, 0.5], x: "p = 0,5 : la loi est symétrique autour de 5." }, { t: "Événement rare", v: [30, 0.05], x: "p petit : les valeurs proches de 0 sont les plus probables." }]
+    },
+    trigo: {
+      essais: [{ t: "Angle de 45°", v: [45, null], x: "À 45°, côté opposé et côté adjacent sont égaux : tan 45° = 1." }, { t: "Angle de 30°", v: [30, null], x: "sin 30° = 0,5 : le côté opposé est la moitié de l'hypoténuse." }]
+    },
+    sinus: {
+      essais: [{ t: "Secteur camerounais", v: [311, 50], x: "220 V efficaces, 50 Hz : la tension maximale vaut 220 × √2 ≈ 311 V." }, { t: "Fréquence doublée", v: [null, 100], x: "La période est divisée par deux : deux fois plus d'alternances par seconde." }],
+      vit: function (t, s, v) { var x = boucle(t, 3, 0.3) * 400, A = v[0] / 400 * 80; placer(calque(s, "pt", PT(OR2, 7)), 20 + x, 100 - A * Math.sin(2 * Math.PI * v[1] * 0.04 * x / 400)); }
+    },
+    poulies: {
+      essais: [{ t: "Réducteur", v: [10, 40, null], x: "Petite poulie motrice, grande réceptrice : la vitesse est divisée par 4, la force (le couple) multipliée." }, { t: "Multiplicateur", v: [40, 10, null], x: "Grande motrice, petite réceptrice : la machine tourne quatre fois plus vite, comme le pédalier d'un vélo." }]
+    },
+    bacteries: {
+      essais: [{ t: "8 heures", v: [8], x: "Avec un doublement toutes les 20 min, une seule bactérie en donne plus de 16 millions : d'où l'importance de la conservation au froid." }]
+    },
+    seisme: {
+      essais: [{ t: "Magnitude 6 puis 7", v: [7], x: "Un degré de plus : environ 32 fois plus d'énergie libérée." }]
+    },
+    atome: {
+      essais: [{ t: "Ion sodium Na⁺", v: [11, 1], x: "Le sodium perd son électron externe : il prend la structure du néon, plus stable." }, { t: "Ion chlorure Cl⁻", v: [17, -1], x: "Le chlore gagne un électron et complète sa couche externe à 8." }]
+    },
+    courant: {
+      essais: [{ t: "Seuil du différentiel", v: [30], x: "30 mA : c'est le seuil des disjoncteurs différentiels qui protègent les personnes." }]
+    },
+    pente: {
+      essais: [{ t: "Colline déboisée", v: [45, 80, 0], x: "Pente forte, pluie abondante, sol nu : le risque de glissement est maximal." }, { t: "Reboiser", v: [45, 80, 90], x: "Les racines tiennent le sol et l'eau s'infiltre moins vite : le risque baisse." }]
+    },
+    /* ── nouveaux types ── */
+    coulomb: {
+      essais: [{ t: "Distance divisée par 2", v: [null, null, 15], x: "La force est multipliée par 4 : elle varie comme 1 / d²." }, { t: "Deux charges positives", v: [3, 3, null], x: "Même signe : les flèches s'écartent, les charges se repoussent." }],
+      guide: [{ t: "Fais-les s'attirer", x: "Donne-leur des signes contraires.", ok: function (v) { return v[0] * v[1] < 0; } }, { t: "Fais-les se repousser", x: "Même signe.", ok: function (v) { return v[0] * v[1] > 0; } }, { t: "Quadruple la force", x: "Divise la distance par deux.", ok: function (v, m) { if (!m.d) m.d = v[2]; return v[2] <= m.d / 2; } }]
+    },
+    satellite: {
+      essais: [{ t: "Station spatiale", v: [400, 1], x: "À 400 km, l'ISS fait le tour de la Terre en 1 h 32 min, à 7,7 km/s." }, { t: "Géostationnaire", v: [35800, 1], x: "À 35 800 km, la période vaut un jour sidéral : le satellite reste au-dessus du même point de l'équateur. C'est l'orbite des satellites de télévision." }],
+      dit: function () { return "Plus le satellite est haut, plus il va lentement et plus son tour est long. Sa masse n'intervient pas."; },
+      guide: [{ t: "Place un satellite géostationnaire", x: "Cherche l'altitude où la période vaut environ 24 h.", ok: function (v) { var r = 6.37e6 + v[0] * 1000, T = 2 * Math.PI * Math.sqrt(r * r * r / (6.67e-11 * 5.97e24 * v[1])); return Math.abs(T - 86164) < 1800; } }],
+      vit: function (t, s) { or(s); var ro = +s.getAttribute("data-r"), T = +s.getAttribute("data-t"), per = Math.max(2, Math.min(14, Math.log10(T) * 2.4)), a = t / per * 2 * Math.PI; placer(calque(s, "sat", PT(OR, 7)), 150 + ro * Math.cos(a), 150 - ro * Math.sin(a)); }
+    },
+    deviation: {
+      essais: [{ t: "Sans tension", v: [0, null], x: "Aucun champ, aucune force : l'électron continue en ligne droite." }, { t: "Électron lent", v: [600, 10], x: "Plus l'électron est lent, plus il reste longtemps entre les plaques et plus il est dévié." }],
+      guide: [{ t: "Fais heurter la plaque", x: "Augmente la tension ou baisse la vitesse.", ok: function (v) { return 1.6e-19 * v[0] / (0.04 * 9.1e-31) * 0.01 / (2 * v[1] * v[1] * 1e12) > 0.02; } }, { t: "Fais-le ressortir dévié", x: "Trouve un réglage où il sort d'entre les plaques avec une déviation visible.", ok: function (v) { var y = 1.6e-19 * v[0] / (0.04 * 9.1e-31) * 0.01 / (2 * v[1] * v[1] * 1e12); return y > 0.004 && y <= 0.02; } }],
+      vit: function (t, s) { or(s); var p = s.querySelector("path"); if (!p || !p.getTotalLength) return; var L = p.getTotalLength(), q = p.getPointAtLength(boucle(t, 1.8, 0.6) * L); placer(calque(s, "e", PT(BL, 6)), q.x, q.y); }
+    },
+    lorentz: {
+      essais: [{ t: "Champ doublé", v: [4, null], x: "Le rayon est divisé par deux : la force magnétique courbe davantage la trajectoire." }, { t: "Vitesse doublée", v: [null, 8], x: "Le rayon double… mais la durée d'un tour ne change pas : c'est le principe du cyclotron." }],
+      dit: function () { return "Regarde la vitesse de rotation : elle ne dépend pas de v. Une particule plus rapide décrit un cercle plus grand dans le même temps."; },
+      vit: function (t, s) { or(s); var r = +s.getAttribute("data-r"), sn = +s.getAttribute("data-sens"), a = sn * t / 3 * 2 * Math.PI - Math.PI / 2; placer(calque(s, "p", PT(sn > 0 ? OR : BL, 7)), 150 + r * Math.cos(a), 130 - r * Math.sin(a)); }
+    },
+    photoelec: {
+      essais: [{ t: "Lumière rouge sur zinc", v: [680, 3], x: "Rien ne sort, même en éclairant très fort : chaque photon rouge n'a pas assez d'énergie. C'est ce qu'Einstein a expliqué en 1905." }, { t: "Ultraviolet sur zinc", v: [250, 3], x: "Les photons UV dépassent le travail d'extraction : des électrons jaillissent aussitôt." }],
+      guide: [{ t: "Trouve le seuil du sodium", x: "Choisis le sodium et cherche la plus grande λ qui arrache encore des électrons (vers 450 nm).", ok: function (v) { return +v[1] === 2 && v[0] >= 440 && v[0] <= 452; } }],
+      vit: function (t, s) { var ec = +s.getAttribute("data-ec"), c = s.getAttribute("data-c"), ph = "", i; for (i = 0; i < 3; i++) ph += '<circle r="5" fill="' + c + '"/>'; var g = calque(s, "ph", ph), el2 = calque(s, "el", PT(BL, 4) + PT(BL, 4) + PT(BL, 4)); [].forEach.call(g.children, function (e, k) { var u = boucle(t + k * 0.33, 1, 0); placer(e, 30 + 260 * u, [60, 100, 140][k] + (100 - [60, 100, 140][k]) * u); }); [].forEach.call(el2.children, function (e, k) { var u = boucle(t + k * 0.33 + 0.5, 0.6 + 0.8 / Math.sqrt(Math.max(ec, 0.05)), 0); e.style.opacity = ec > 0 ? (1 - u).toFixed(2) : "0"; placer(e, 320 + 110 * u, 80 + k * 20); }); }
+    },
+    young: {
+      essais: [{ t: "Lumière rouge", v: [680, null, null], x: "λ plus grand : franges plus espacées." }, { t: "Lumière violette", v: [410, null, null], x: "λ plus petit : franges plus serrées. La couleur change l'interfrange." }, { t: "Fentes écartées", v: [null, 2, null], x: "Plus a est grand, plus les franges se resserrent : i est inversement proportionnel à a." }],
+      guide: [{ t: "Mesure un interfrange d'au moins 4 mm", x: "Joue sur λ, a et D.", ok: function (v) { return v[0] * 1e-9 * v[2] / (v[1] * 1e-3) * 1000 >= 4; } }]
+    },
+    doppler: {
+      essais: [{ t: "Moto qui passe", v: [30, 440], x: "Le son est plus aigu quand la moto arrive, plus grave quand elle s'éloigne." }, { t: "Avion supersonique", v: [300, null], x: "Les fronts d'onde s'entassent devant la source : près de la vitesse du son, ils forment le « mur du son »." }],
+      dit: function () { return "Les cercles sont les fronts d'onde : serrés devant la source (fréquence perçue plus haute), espacés derrière."; },
+      vit: function (t, s) { or(s); var v = +s.getAttribute("data-v"), cv = 70, vs = v / 340 * cv, per = 4, u = t % per, ronds = "", i; for (i = 0; i < 8; i++) ronds += '<circle r="10" fill="none" stroke="' + BL + '" stroke-width="2" vector-effect="non-scaling-stroke"/>'; var g = calque(s, "fronts", ronds), x0 = 220 - vs * per / 2; [].forEach.call(g.children, function (c, k) { var te = k * 0.5, age = u - te; if (age < 0) { c.style.opacity = "0"; return; } c.style.opacity = Math.max(0, 1 - age / 4).toFixed(2); placer(c, x0 + vs * te, 100, 0, Math.max(0.01, age * cv / 10)); }); placer(calque(s, "src", PT(OR, 8)), x0 + vs * u, 100); }
+    },
+    bohr: {
+      essais: [{ t: "Raie rouge Hα", v: [3, 2], x: "De n = 3 à n = 2 : 656 nm, la raie rouge de l'hydrogène (série de Balmer)." }, { t: "Lyman", v: [2, 1], x: "Retour au niveau fondamental : 122 nm, dans l'ultraviolet, invisible." }],
+      guide: [{ t: "Trouve les quatre raies visibles", x: "Descends vers p = 2 depuis n = 3, 4, 5 et 6.", ok: function (v, m) { if (v[1] === 2 && v[0] > 2) m["n" + v[0]] = 1; return m.n3 && m.n4 && m.n5 && m.n6; } }],
+      vit: function (t, s) { or(s); var y1 = s.getAttribute("data-y1"), y2 = +s.getAttribute("data-y2"), c = s.getAttribute("data-c"); var e = calque(s, "e", PT(BL, 6)), p = calque(s, "ph", '<path d="M0 0 q5 -8 10 0 t10 0 t10 0" fill="none" stroke-width="3"/>'); if (y1 == null) { e.style.opacity = p.style.opacity = "0"; return; } y1 = +y1; var u = boucle(t, 2.2, 0.4); e.style.opacity = "1"; placer(e, 120, u < 0.4 ? y1 + (y2 - y1) * (u / 0.4) : y2); p.firstChild.setAttribute("stroke", c); p.style.opacity = u < 0.4 ? "0" : (1 - (u - 0.4) / 0.6).toFixed(2); placer(p, 130 + (u < 0.4 ? 0 : (u - 0.4) / 0.6 * 100), y2); }
+    },
+    noyau: {
+      essais: [{ t: "Radium 226 (α)", v: [226, 88], x: "Le radium émet une particule α et devient du radon 222, un gaz radioactif." }, { t: "Carbone 14 (β⁻)", v: [14, 6], clic: function (b) { var k = b.querySelectorAll(".labo-cs button")[1]; if (k) k.click(); }, x: "Un neutron devient proton : le carbone 14 devient de l'azote 14. C'est l'horloge de la datation au carbone 14." }],
+      guide: [{ t: "Vérifie la conservation", x: "Choisis un noyau et un type de désintégration : A et Z se conservent.", ok: function (v, m) { vu(m, "z", true); return v[0] > v[1]; } }],
+      vit: function (t, s) { or(s); var k = +s.getAttribute("data-k") || 5, u = boucle(t, 1.4, 0.8), p = calque(s, "pa", '<circle r="' + k + '" fill="' + (k > 6 ? OR : BL) + '"/>'); p.style.opacity = (1 - u).toFixed(2); placer(p, 120 + 300 * u, 70 - 50 * u); }
+    },
+    esterif: {
+      essais: [{ t: "Mélange équimolaire", v: [1, 1], x: "Avec K = 4, le rendement plafonne aux deux tiers : la réaction est limitée par l'hydrolyse de l'ester." }, { t: "Alcool en large excès", v: [1, 5], x: "L'excès d'alcool déplace l'équilibre : plus de 90 % de l'acide est estérifié." }],
+      guide: [{ t: "Dépasse 85 % de rendement", x: "Mets un des réactifs en excès.", ok: function (v) { var a = v[0], b = v[1], B = -4 * (a + b), C = 4 * a * b, x = (-B - Math.sqrt(B * B - 12 * C)) / 6; return x / Math.min(a, b) >= 0.85; } }]
+    },
+    acidebase: {
+      essais: [{ t: "pH = pKa", v: [4.8, 4.8], x: "Demi-équivalence : autant d'acide que de base. C'est la zone tampon, où le pH résiste aux ajouts." }, { t: "Estomac", v: [4.8, 1.5], x: "pH très inférieur au pKa : la forme acide AH prédomine presque totalement." }],
+      guide: [{ t: "Fais prédominer la base", x: "Place le pH au-dessus du pKa.", ok: function (v) { return v[1] > v[0] + 0.5; } }, { t: "Mets les deux formes à égalité", x: "pH = pKa.", ok: function (v) { return Math.abs(v[1] - v[0]) < 0.05; } }]
+    },
+    induction: {
+      essais: [{ t: "Aimant immobile", v: [null, 0], x: "Pas de variation de flux, pas de courant : l'aiguille reste au zéro." }, { t: "Mouvement rapide", v: [null, 3], x: "Plus le flux varie vite, plus la tension induite est grande : c'est le principe de l'alternateur et de la dynamo de vélo." }],
+      dit: function () { return "L'aiguille dévie dans un sens quand l'aimant entre, dans l'autre quand il sort."; },
+      vit: function (t, s, v) { var g = s.querySelector("g.vx-fixe"), ai = s.querySelectorAll("line"), aig = ai[ai.length - 1], vit2 = v[1], w = 2 * Math.PI * 0.3 * Math.max(vit2, 0.0001), e = +s.getAttribute("data-e"); if (!g || !aig) return; var x = vit2 ? 45 * Math.sin(w * t) : 0, a = vit2 ? Math.max(-60, Math.min(60, e * 12)) * Math.cos(w * t) : 0; g.setAttribute("transform", "translate(" + x.toFixed(1) + " 0)"); aig.setAttribute("transform", "rotate(" + a.toFixed(1) + " 298 150)"); }
+    },
+    spectre: { dit: function () { return "Clique un élément, puis bascule émission, absorption, spectre continu."; } },
+    levier: {
+      essais: [{ t: "Long bras d'effort", v: [600, 0.5, 2.5, null], x: "Avec un bras cinq fois plus long, 120 N suffisent à soulever 600 N : c'est l'avantage du pied-de-biche." }, { t: "Équilibre", v: [600, 0.5, 1.5, 200], x: "200 × 1,5 = 600 × 0,5 : les moments sont égaux, la barre reste horizontale." }],
+      guide: [{ t: "Équilibre la barre", x: "Ajuste l'effort ou les bras pour que les moments soient égaux.", ok: function (v) { return Math.abs(v[3] * v[2] - v[0] * v[1]) < 0.02 * v[0] * v[1]; } }, { t: "Soulève 1 500 N avec moins de 400 N", x: "Allonge le bras de l'effort.", ok: function (v) { return v[0] >= 1500 && v[3] < 400 && v[3] * v[2] >= v[0] * v[1]; } }]
+    },
+    joule: {
+      essais: [{ t: "Fer à repasser", v: [220, 48, 1], x: "Environ 1 000 W : une heure de repassage consomme 1 kWh." }, { t: "Ampoule de 60 W", v: [220, 805, 5], x: "Une résistance plus grande laisse passer moins de courant : moins de puissance." }],
+      guide: [{ t: "Dépasse 1 000 W", x: "Baisse R ou augmente U.", ok: function (v) { return v[0] * v[0] / v[1] >= 1000; } }]
+    },
+    electrolyse: {
+      essais: [{ t: "Courant doublé", v: [2, null], x: "Deux fois plus de courant : deux fois plus de gaz dans le même temps." }],
+      dit: function (v) { return v[0] ? "Les bulles montent : du dihydrogène à la cathode, du dioxygène à l'anode, deux fois moins." : "Aucun courant : aucune bulle."; },
+      vit: function (t, s, v) { var I = v[0], b = "", i; for (i = 0; i < 9; i++) b += '<circle cx="' + (i < 6 ? 92 + (i % 3) * 8 : 192 + (i % 3) * 8) + '" cy="0" r="3" fill="#fff" stroke="' + BL + '" stroke-width="1"/>'; var g = calque(s, "bul", b); [].forEach.call(g.children, function (c, k) { var u = boucle(t * Math.max(I, 0.01) * 0.8 + k * 0.37, 1, 0); c.style.opacity = I ? "1" : "0"; c.setAttribute("transform", "translate(0 " + (175 - u * 120).toFixed(1) + ")"); }); }
+    },
+    carbone: {
+      essais: [{ t: "Butane", v: [4], x: "C₄H₁₀ : le gaz des bouteilles de cuisine." }, { t: "Octane", v: [8], x: "C₈H₁₈ : un des constituants de l'essence." }],
+      guide: [{ t: "Construis le butane", x: "Quatre carbones, famille des alcanes.", ok: function (v, m, o, b) { return /C4H10/.test(b.querySelector(".labo-r").textContent); } }, { t: "Passe à l'alcène", x: "Garde quatre carbones et clique « Alcène » : deux atomes d'hydrogène disparaissent.", ok: function (v, m, o, b) { return /C4H8/.test(b.querySelector(".labo-r").textContent); } }, { t: "Construis l'acétylène", x: "Deux carbones reliés par une triple liaison.", ok: function (v, m, o, b) { return /C2H2/.test(b.querySelector(".labo-r").textContent); } }]
+    },
+    division: {
+      essais: [{ t: "Métaphase", v: [2], x: "Les chromosomes alignés au centre : c'est le meilleur moment pour les compter et établir un caryotype." }]
+    },
+    effetserre: {
+      essais: [{ t: "Ère préindustrielle", v: [280, 30], x: "280 ppm de CO₂ : environ 14 °C en moyenne." }, { t: "Fin du siècle, scénario haut", v: [900, 30], x: "Plusieurs degrés de plus : fonte des glaces, montée des océans, sécheresses au Sahel." }, { t: "Terre couverte de glace", v: [420, 60], x: "Un albédo élevé renvoie la lumière : la Terre se refroidit fortement." }],
+      guide: [{ t: "Supprime l'effet de serre", x: "Mets le CO₂ à zéro : la Terre reste-t-elle habitable ?", ok: function (v) { return v[0] === 0; } }]
+    },
+    traduction: { dit: function () { return "Avance le ribosome codon par codon, puis provoque une mutation et relis la protéine."; } },
+    synapse: {
+      essais: [{ t: "Curare", v: [60, 1], x: "Le curare occupe les récepteurs : le neurotransmetteur est libéré mais ne fait plus effet. Les flèches empoisonnées paralysaient ainsi le gibier." }, { t: "Cocaïne", v: [40, 3], x: "La recapture est bloquée : le neurotransmetteur s'accumule et l'effet est amplifié." }],
+      guide: [{ t: "Atteins le seuil", x: "Augmente la fréquence jusqu'à transmettre le message.", ok: function (v) { return +v[1] === 0 && v[0] * 1.4 >= 40; } }, { t: "Bloque la transmission", x: "Choisis une substance qui empêche le message de passer, même à fréquence élevée.", ok: function (v) { return +v[1] === 1 && v[0] >= 60; } }],
+      vit: function (t, s) { var lib = +s.getAttribute("data-lib"), d = "", i; for (i = 0; i < 8; i++) d += '<circle cx="0" cy="' + (60 + i * 8) + '" r="3" fill="' + OR + '"/>'; var g = calque(s, "nt", d); [].forEach.call(g.children, function (c, k) { var u = boucle(t * (0.4 + lib / 60) + k * 0.29, 1, 0); c.style.opacity = k < Math.round(lib / 12.5) ? (1 - u * 0.6).toFixed(2) : "0"; c.setAttribute("transform", "translate(" + (248 + u * 42).toFixed(1) + " 0)"); }); }
+    },
+    levure: {
+      essais: [{ t: "Cuve fermée", v: [0, null], x: "Sans dioxygène, la levure fermente : peu d'ATP, de l'éthanol et du CO₂. C'est le principe du vin de palme et du pain qui lève." }, { t: "Cuve aérée", v: [100, null], x: "Avec du dioxygène, la respiration rapporte 18 fois plus d'ATP par glucose : la levure se multiplie." }],
+      guide: [{ t: "Produis de l'éthanol", x: "Prive la levure de dioxygène.", ok: function (v) { return v[0] <= 20; } }]
+    }
+  };
+
+  /* ── Labos ajoutés aux leçons (21/12/2026) ──────────────────────────────────────────────────────
+     Ces leçons n'avaient qu'un labo générique (calcul, tri, étapes). Le labo visuel s'ajoute à la
+     première partie OUVERTE après la partie gratuite qui n'a encore ni labo ni animation : il ne
+     touche jamais la partie gratuite (règle du build payant) ni une partie verrouillée, et n'exige
+     ni reconstruction des suites ni dépôt FTP. Une leçon dont la source pose déjà ce type n'est pas
+     touchée. Format : [type, réglages, identifiants…]. */
+  var AJOUTS = [
+    ["coulomb", {}, "tle-c-physique-r05", "tle-d-physique-r05"],
+    ["deviation", {}, "tle-c-physique-r06", "tle-c-physique-r13", "tle-d-physique-r06", "tle-d-physique-r14"],
+    ["satellite", {}, "tle-c-physique-r03", "tle-c-physique-r04", "tle-c-physique-r12", "tle-d-physique-r03", "tle-d-physique-r04", "tle-d-physique-r13"],
+    ["lorentz", {}, "tle-c-physique-r08", "tle-c-physique-r14", "tle-d-physique-r08", "tle-d-physique-r15"],
+    ["photoelec", {}, "tle-c-physique-r31", "tle-d-physique-r24"],
+    ["young", {}, "tle-c-physique-r29", "tle-d-physique-r23"],
+    ["doppler", {}, "tle-c-physique-r30"],
+    ["bohr", {}, "tle-c-physique-r33", "1re-c-physique-r17", "1re-d-physique-r17"],
+    ["noyau", {}, "tle-c-physique-r34", "tle-c-physique-r35", "tle-c-physique-r37", "tle-d-physique-r25", "tle-d-physique-r26", "tle-d-physique-r28"],
+    ["esterif", {}, "tle-c-chimie-r04", "tle-d-chimie-r04"],
+    ["acidebase", { mode: "fort", c: 0.01 }, "tle-c-chimie-r17", "tle-c-chimie-r18", "tle-d-chimie-r17", "tle-d-chimie-r18"],
+    ["acidebase", { mode: "fort", base: true, c: 0.01 }, "tle-c-chimie-r19", "tle-d-chimie-r19"],
+    ["acidebase", { pka: 4.8, ph: 6 }, "tle-c-chimie-r20", "tle-c-chimie-r21", "tle-c-chimie-r25", "tle-d-chimie-r20", "tle-d-chimie-r21", "tle-d-chimie-r25"],
+    ["induction", {}, "1re-c-physique-r21", "1re-c-physique-r22", "1re-c-physique-r23", "1re-d-physique-r21", "1re-d-physique-r22", "1re-d-physique-r23"],
+    ["spectre", {}, "1re-c-physique-r16", "1re-d-physique-r16"],
+    ["carbone", { n: 1 }, "1re-c-chimie-r02", "1re-d-chimie-r02"],
+    ["carbone", { n: 4 }, "1re-c-chimie-r01", "1re-c-chimie-r03", "1re-c-chimie-r04", "1re-d-chimie-r01", "1re-d-chimie-r03", "1re-d-chimie-r04"],
+    ["levier", {}, "3e-pct-r15", "3e-pct-r16"],
+    ["joule", {}, "3e-pct-r19", "3e-pct-r20", "3e-pct-r21"],
+    ["electrolyse", {}, "3e-pct-r07"],
+    ["division", {}, "1re-d-svt-r08"],
+    ["division", { mode: "meiose" }, "tle-c-svt-r08", "tle-d-svt-r11", "tle-a-sciences-r10"],
+    ["effetserre", {}, "1re-c-svt-r42", "1re-c-svt-r80", "1re-d-svt-r73", "1re-d-svt-r74"],
+    ["traduction", {}, "1re-d-svt-r14", "1re-d-svt-r15", "1re-d-svt-r16", "1re-d-svt-r17"],
+    ["synapse", {}, "tle-c-svt-r21", "tle-c-svt-r22", "tle-d-svt-r43", "tle-d-svt-r45", "tle-d-svt-r46"],
+    ["levure", {}, "1re-c-svt-r04", "1re-c-svt-r06", "1re-c-svt-r07", "1re-d-svt-r38", "1re-d-svt-r39", "1re-d-svt-r42", "1re-d-svt-r43"]
+  ];
+  var PAR_LECON = {};
+  AJOUTS.forEach(function (a) { for (var i = 2; i < a.length; i++) (PAR_LECON[a[i]] = PAR_LECON[a[i]] || []).push(a); });
+  function rattacher(id, L) {
+    var A = PAR_LECON[id]; if (!A || !L || !L.parties) return 0;
+    var n = 0;
+    A.forEach(function (a) {
+      if (L.parties.some(function (p) { return p.labo && p.labo.type === a[0]; })) return;
+      for (var k = 1; k < L.parties.length; k++) {
+        var p = L.parties[k];
+        if (p.verrou || p.labo || p.anim || /class=.integ/.test(p.html || "")) continue;
+        var cfg = { type: a[0] }; for (var c in a[1]) cfg[c] = a[1][c];
+        p.labo = cfg; n++; return;
+      }
+    });
+    return n;
+  }
+
   /* Aperçu en direct (21/12/2026) : le premier curseur se promène seul tant que l'élève n'y touche pas,
      et le dessin suit puisqu'il se refait à chaque « input ». Rien n'est ajouté autour du labo : une petite
      mention « en direct » dans le libellé du curseur, qui s'efface dès la prise en main. Pause hors écran,
      arrêt sous « réduire les animations ». Il faut assets/veritas-labfx.js ; sans lui, rien ne change.
      o.apercu = false le coupe ; o.apercu = n choisit le curseur n (0 par défaut). */
   function apercu(boite, o) {
-    if (!W.VFX || o.apercu === false) return;
+    if (!W.VFX || o.apercu === false || (PLUS[o.type] && PLUS[o.type].vit && o.apercu == null)) return;
     var cs = boite.querySelectorAll(".labo-c"), c = cs[+o.apercu || 0] || cs[0], i = c && c.querySelector("input[type=range]");
     if (!i || +i.max <= +i.min) return;
     var p = el("span", "vfx-direct", "<i></i>en direct"); p.setAttribute("aria-hidden", "true");
     c.querySelector("span").appendChild(p);
-    W.VFX.apercu(i, { pastille: p, carte: ".labo", periode: 7000 });
+    boite._apercu = W.VFX.apercu(i, { pastille: p, carte: ".labo", periode: 7000 });
   }
-  function monter(boite, o) { if (!o || !T[o.type]) throw new Error("Labo inconnu : " + (o && o.type)); boite.classList.add("labo"); T[o.type](boite, o); apercu(boite, o); }
-  W.VRT = W.VRT || {}; W.VRT.labo = { monter: monter, types: Object.keys(T) };
+  function monter(boite, o) { if (!o || !T[o.type]) throw new Error("Labo inconnu : " + (o && o.type)); boite.classList.add("labo"); T[o.type](boite, o); enrichir(boite, o); apercu(boite, o); }
+  W.VRT = W.VRT || {}; W.VRT.labo = { monter: monter, types: Object.keys(T), rattacher: rattacher, enrichis: Object.keys(PLUS) };
 })(window);

@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="../VERITAS_favicon_512.png">
 <link rel="preload" href="/assets/polices/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="apprendre.css?v=s20261202c">
+<link rel="stylesheet" href="apprendre.css?v=s20261221l">
 <link rel="stylesheet" href="/assets/panneaux-abo.css?v=20261208i">
 <link rel="stylesheet" href="jeu.css?v=20261112v">
 <link rel="stylesheet" href="planches.css?v=20261116b">
@@ -87,7 +87,7 @@
 <script src="commun.js?v=z20261218a"></script>
 <script src="jeu.js?v=20261215a"></script>
 <script src="/assets/veritas-labfx.js?v=20261221a"></script>
-<script src="labo.js?v=20261221fx"></script>
+<script src="labo.js?v=l20261221b"></script>
 <script src="planche3d.js?v=20261116e"></script>
 <script src="verrou.js?v=m20261208b"></script>
 <script src="tuteur.js?v=s20261208pm"></script>
@@ -99,6 +99,8 @@
   var L=(window.VRT_LECONS||{})[id], boite=$("#lecon");
   if(!L){ boite.innerHTML='<p class="vide">Cette leçon n\'existe pas encore. <a href="index.html">Retour aux cours</a>.</p>'; return; }
   function demarrer(mur){
+  /* Labos visuels ajoutés aux parties ouvertes (labo.js, 21/12/2026) : jamais la partie gratuite. */
+  if(!mur&&VRT.labo&&VRT.labo.rattacher){ try{ VRT.labo.rattacher(id,L) }catch(e){ if(window.console) console.warn("Labo ajouté", id, e) } }
   var M=A.PAR_ID[L.m]||A.MATIERES[0];
   A.teinter(M); A.rail($("#rail"),L.c,L.m); A.chiffreSerie($("#serie"));
   document.title=L.titre+" · "+L.c+" · "+M.nom+" | VÉRITAS";
