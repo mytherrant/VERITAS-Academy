@@ -68,7 +68,7 @@ async function navigateur() {
       const err = []; page.on('pageerror', e => err.push(e.message)); page.on('console', async m => { if (m.type() === 'error' || m.type() === 'warning') err.push(m.text() + ' [' + await page.evaluate(() => window.__type).catch(() => '?') + ']'); });
       await page.goto('http://127.0.0.1:' + port + '/banc.html');
       const res = await page.evaluate(async (calme) => {
-        const L = window.VRT.labo, NOUV = ['coulomb', 'satellite', 'deviation', 'lorentz', 'photoelec', 'young', 'doppler', 'bohr', 'noyau', 'esterif', 'acidebase', 'induction', 'spectre', 'levier', 'joule', 'electrolyse', 'carbone', 'division', 'effetserre', 'traduction', 'synapse', 'levure'];
+        const L = window.VRT.labo, NOUV = ['coulomb', 'satellite', 'deviation', 'lorentz', 'photoelec', 'young', 'doppler', 'bohr', 'noyau', 'esterif', 'acidebase', 'induction', 'spectre', 'levier', 'joule', 'electrolyse', 'carbone', 'division', 'effetserre', 'traduction', 'synapse', 'levure', 'vih', 'memoire', 'insolation', 'alcools', 'polynome', 'strates', 'cycle'];
         const DEF = { calcul: null, trier: null, choix: null, etapes: null, coupe: null, chaine: null, equilibre: null, graphe: null, croisement: null, valeur: null, stats: null, nuage: null, courbe: null, integrale: null, suite: { a: 0.5, b: 2, u0: 1 }, poulies: { d1: 20, d2: 40, n1: 600 } };
         const out = {};
         const types = Array.from(new Set(NOUV.concat(L.enrichis)));
