@@ -693,7 +693,7 @@
       curseur(f.c, "Niveau de départ n", 2, 6, 1, nh, function (v) { nh = v; dess(); }); curseur(f.c, "Niveau d'arrivée p", 1, 5, 1, nb2, function (v) { nb2 = v; dess(); });
       function E(n) { return -13.6 / (n * n); }
       function dess() {
-        var h = "", Yn = function (n) { return 215 - (E(n) + 13.6) / 13.6 * 190; };
+        var h = txt(436, 232, "niveaux espacés régulièrement (énergies non à l'échelle)", GR, "end"), Yn = function (n) { return 205 - (n - 1) * 36; };
         for (var n = 1; n <= 6; n++) h += trait(40, Yn(n), 250, Yn(n), n === nh || n === nb2 ? NU : GR, n === nh || n === nb2 ? 2.5 : 1) + txt(256, Yn(n) + 5, "n = " + n + " · " + nb(E(n), 2) + " eV", NU);
         if (nh <= nb2) { s.innerHTML = h; f.r.innerHTML = "Pour une <b>émission</b>, l'électron descend : choisis p plus petit que n."; s.removeAttribute("data-l"); return; }
         var dE = E(nh) - E(nb2), l = 1240 / dE, c = couleurOnde(l);
@@ -784,7 +784,7 @@
       var f = cadre(b), F2 = o.charge || 600, d2 = o.d2 || 0.5, d1 = o.d1 || 1.5, F1 = o.f1 || 150, s = plan(f.z, 440, 200);
       curseur(f.c, "Charge à soulever (N)", 100, 1500, 50, F2, function (v) { F2 = v; dess(); }); curseur(f.c, "Bras de la charge (m)", 0.2, 1.5, 0.1, d2, function (v) { d2 = v; dess(); }); curseur(f.c, "Bras de l'effort (m)", 0.2, 2.5, 0.1, d1, function (v) { d1 = v; dess(); }); curseur(f.c, "Effort exercé (N)", 50, 1500, 10, F1, function (v) { F1 = v; dess(); });
       function dess() {
-        var mE = F1 * d1, mC = F2 * d2, k = 90, a = Math.max(-14, Math.min(14, (mC - mE) / Math.max(mC, mE) * 14)), x0 = 220, xa = x0 - d2 * k, xb = x0 + d1 * k;
+        var mE = F1 * d1, mC = F2 * d2, k = 90, a = Math.max(-14, Math.min(14, (mE - mC) / Math.max(mC, mE) * 14)), x0 = 220, xa = x0 - d2 * k, xb = x0 + d1 * k;
         s.innerHTML = '<path d="M' + (x0 - 16) + ' 170 L' + (x0 + 16) + ' 170 L' + x0 + ' 140Z" fill="' + NU + '"/>' + trait(20, 170, 420, 170, GR, 1.5) + '<g transform="rotate(' + a.toFixed(1) + " " + x0 + ' 140)">' + trait(xa - 10, 140, xb + 10, 140, OR, 6) + '<rect x="' + (xa - 20) + '" y="104" width="40" height="32" fill="' + BL + '"/>' + fleche(xb, 82, xb, 132, VE, 3) + txt(xb, 76, "effort", VE, "middle") + txt(xa, 98, "charge", BL, "middle") + "</g>";
         f.r.innerHTML = "Moment de l'effort : " + nb(mE, 0) + " N·m · moment de la charge : " + nb(mC, 0) + " N·m · " + (Math.abs(mE - mC) < 0.02 * mC ? "<b>équilibre</b> : F₁ × d₁ = F₂ × d₂." : mE > mC ? "<b>la charge se soulève</b>." : "<b>l'effort ne suffit pas</b>.") + " Effort minimal : <b>" + nb(mC / d1, 0) + " N</b>. Plus le bras de l'effort est long, moins on force.";
       } dess();
@@ -872,7 +872,7 @@
         var arn = adn.map(function (x) { return COMP[x]; }), w = 420 / adn.length, h = "", prot = [];
         adn.forEach(function (x, i) { h += txt(30 + i * w, 30, x, i === mut ? ROSE : NU, "middle"); h += txt(30 + i * w, 62, arn[i], i === mut ? ROSE : BL, "middle"); });
         for (var c = 0; c < adn.length / 3; c++) { var co = arn.slice(c * 3, c * 3 + 3).join(""), aa = CODE[co] || "?"; if (c < k) { prot.push(aa); h += '<rect x="' + (22 + c * 3 * w).toFixed(1) + '" y="96" width="' + (3 * w - 6).toFixed(1) + '" height="26" rx="13" fill="' + (aa === "STOP" ? GR : c % 2 ? VE : OR) + '"/>' + txt(19 + (c * 3 + 1.5) * w, 114, aa, "#fff", "middle"); if (aa === "STOP") break; } }
-        h += txt(10, 30, "ADN", GR, "end") + '<g class="vx-fixe"><rect x="' + (18 + Math.min(k, adn.length / 3 - 1) * 3 * w).toFixed(1) + '" y="44" width="' + (3 * w).toFixed(1) + '" height="26" rx="8" fill="none" stroke="' + NU + '" stroke-width="2"/></g>' + txt(230, 160, "brin transcrit de l'ADN, ARNm, puis chaîne d'acides aminés", GR, "middle");
+        h += '<g class="vx-fixe"><rect x="' + (18 + Math.min(k, adn.length / 3 - 1) * 3 * w).toFixed(1) + '" y="44" width="' + (3 * w).toFixed(1) + '" height="26" rx="8" fill="none" stroke="' + NU + '" stroke-width="2"/></g>' + txt(230, 160, "en haut le brin transcrit de l'ADN, dessous l'ARNm, puis la chaîne d'acides aminés", GR, "middle");
         s.innerHTML = h;
         f.r.innerHTML = "Protéine : <b>" + (prot.join(" – ") || "rien encore") + "</b>. Chaque codon de trois nucléotides de l'ARNm désigne un acide aminé ; AUG ouvre la lecture, UAA, UAG et UGA la ferment." + (mut >= 0 ? " Une base a muté (en rose) : compare la protéine obtenue." : "");
       } dess();
@@ -1147,7 +1147,7 @@
     noyau: {
       essais: [{ t: "Radium 226 (α)", v: [226, 88], x: "Le radium émet une particule α et devient du radon 222, un gaz radioactif." }, { t: "Carbone 14 (β⁻)", v: [14, 6], clic: function (b) { var k = b.querySelectorAll(".labo-cs button")[1]; if (k) k.click(); }, x: "Un neutron devient proton : le carbone 14 devient de l'azote 14. C'est l'horloge de la datation au carbone 14." }],
       guide: [{ t: "Vérifie la conservation", x: "Choisis un noyau et un type de désintégration : A et Z se conservent.", ok: function (v, m) { vu(m, "z", true); return v[0] > v[1]; } }],
-      vit: function (t, s) { var k = +s.getAttribute("data-k") || 5, u = boucle(t, 1.4, 0.8), p = calque(s, "pa", '<circle r="' + k + '" fill="' + (k > 6 ? OR : BL) + '"/>'); p.style.opacity = (1 - u).toFixed(2); placer(p, 120 + 300 * u, 70 - 50 * u); }
+      vit: function (t, s) { or(s); var k = +s.getAttribute("data-k") || 5, u = boucle(t, 1.4, 0.8), p = calque(s, "pa", '<circle r="' + k + '" fill="' + (k > 6 ? OR : BL) + '"/>'); p.style.opacity = (1 - u).toFixed(2); placer(p, 120 + 300 * u, 70 - 50 * u); }
     },
     esterif: {
       essais: [{ t: "Mélange équimolaire", v: [1, 1], x: "Avec K = 4, le rendement plafonne aux deux tiers : la réaction est limitée par l'hydrolyse de l'ester." }, { t: "Alcool en large excès", v: [1, 5], x: "L'excès d'alcool déplace l'équilibre : plus de 90 % de l'acide est estérifié." }],
