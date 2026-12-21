@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L’âge de la vieille pirogue — Scènes vivantes | VÉRITAS</title>
+<meta name="description" content="Scène animée de physique (Tle C et D) : radioactivité α et β, lois de conservation, loi de décroissance, demi-vie, activité et datation au carbone 14.">
+<link rel="icon" href="../VERITAS_favicon_512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="scene.css?v=20261113a">
+<!-- scene-tete -->
+<link rel="canonical" href="https://veritas-school.com/scenes/tle-physique-datation-pirogue.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="L’âge de la vieille pirogue — Scènes vivantes | VÉRITAS">
+<meta property="og:description" content="Scène animée de physique (Tle C et D) : radioactivité α et β, lois de conservation, loi de décroissance, demi-vie, activité et datation au carbone 14.">
+<meta property="og:url" content="https://veritas-school.com/scenes/tle-physique-datation-pirogue.html">
+<meta property="og:image" content="https://veritas-school.com/og-image.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"L’âge de la vieille pirogue","description":"Scène animée de physique (Tle C et D) : radioactivité α et β, lois de conservation, loi de décroissance, demi-vie, activité et datation au carbone 14.","url":"https://veritas-school.com/scenes/tle-physique-datation-pirogue.html","inLanguage":"fr","learningResourceType":"Simulation interactive","educationalLevel":"Terminale","about":"Physique","teaches":"Comprendre la radioactivité et la loi de décroissance N(t) = N₀ e^(−λt), utiliser la demi-vie t½ = ln2 / λ, écrire une équation de désintégration en appliquant les lois de conservation, et dater un échantillon au carbone 14.","isAccessibleForFree":true,"interactivityType":"active","provider":{"@type":"EducationalOrganization","name":"Centre VÉRITAS","url":"https://veritas-school.com/"},"isPartOf":{"@type":"CollectionPage","name":"Scènes vivantes","url":"https://veritas-school.com/scenes/"}}</script>
+<!-- /scene-tete -->
+</head>
+<body>
+<noscript>Cette scène a besoin de JavaScript pour se jouer.</noscript>
+<script>
+window.SCENE = {
+  id: 'tle-physique-carbone14',
+  discipline: 'Physique', niveau: 'Tle',
+  titre: 'L’âge de la vieille pirogue',
+  tableau: ['La décroissance radioactive', 'N(t) = N₀ e^(−λt)'],
+  decor: 'fleuve', lieu: 'Au bord de la Sanaga, près d’Édéa', moment: 'Pendant les vacances de Pâques',
+  objectif: 'Comprendre la radioactivité et la loi de décroissance N(t) = N₀ e^(−λt), utiliser la demi-vie t½ = ln2 / λ, écrire une équation de désintégration en appliquant les lois de conservation, et dater un échantillon au carbone 14.',
+  programme: 'Progression harmonisée Tle C et D · Physique nucléaire : le noyau atomique, la radioactivité (α, β⁻, β⁺, γ), la loi de décroissance radioactive, demi-vie et activité, applications (datation, médecine)',
+  jauges: [
+    { id: 'datation', nom: 'Datation', val: 10, couleur: '#C24E00' },
+    { id: 'comprendre', nom: 'Compréhension', val: 10, couleur: '#1E499B' }
+  ],
+  personnages: {
+    prof: { nom: 'Mme Ebongue, professeure de physique', couleur: '#2E5A7A', look: { metier: 'enseignant', tenue: 'robe', peau: 'fonce', coiffe: 'foulard', couleurCoiffe: '#2E5A7A', objet: 'dossier' } },
+    serge: { nom: 'Serge, élève de Tle C', couleur: '#1E499B', look: { metier: 'eleve', peau: 'fonce', cheveux: 'ras' } },
+    nadege: { nom: 'Nadège, élève de Tle D', couleur: '#B03A6E', look: { metier: 'eleve', tenue: 'jupe', peau: 'fonce', cheveux: 'tresses' } },
+    pecheur: { nom: 'Papa Dikoume, pêcheur', couleur: '#C2551F', look: { metier: 'paysan', tenue: 'boubou', habit: '#D9C9A8', peau: 'tresfonce', vieux: true, barbe: true } }
+  },
+  etapes: [
+    { t: 'recit', entre: ['prof', 'serge', 'nadege', 'pecheur'], txt: 'La décrue de la Sanaga a dégagé, dans la vase, une pirogue creusée dans un seul tronc. Papa Dikoume affirme qu’elle date « du temps des ancêtres ». La classe de Mme Ebongue est venue en sortie.', objet: { i: 'bateau', lib: 'Une pirogue dans la vase' } },
+    { t: 'dit', qui: 'pecheur', emo: 'fier', txt: 'Mon grand-père disait déjà qu’elle était là avant lui. Mais combien d’années, personne ne sait.' },
+    { t: 'dit', qui: 'prof', txt: 'Le bois peut nous le dire. Tant que l’arbre vivait, il échangeait du carbone avec l’air. Une petite partie de ce carbone est du carbone 14, radioactif.' },
+    { t: 'remarque', titre: 'Un noyau instable', txt: 'Le carbone 14 (6 protons, 8 neutrons) est radioactif β⁻ : un neutron se transforme en proton en émettant un électron. L’équation s’écrit ¹⁴₆C → ¹⁴₇N + ⁰₋₁e. Le nombre de masse A et le numéro atomique Z se conservent : 14 = 14 + 0 et 6 = 7 − 1.' },
+    { t: 'question', q: 'Le radium 226 (Z = 88) est émetteur α. Quel noyau obtient-on ?',
+      options: [
+        { txt: 'Le radon 222 (Z = 86).', ok: true, retour: 'Une particule α est un noyau d’hélium ⁴₂He : A baisse de 4, Z de 2.' },
+        { txt: 'Le radium 225 (Z = 88).', retour: 'Non : l’émission α retire 4 nucléons, dont 2 protons.' },
+        { txt: 'L’actinium 226 (Z = 89).', retour: 'Ce serait une désintégration β⁻ : A inchangé, Z augmente de 1.' }
+      ], jauges: { comprendre: 35 } },
+    { t: 'dit', qui: 'nadege', emo: 'doute', txt: 'Mais comment un noyau sait-il quand se désintégrer ?' },
+    { t: 'remarque', titre: 'La loi de décroissance', txt: 'Il ne le « sait » pas : la désintégration est aléatoire pour un noyau, mais prévisible pour un très grand nombre. Le nombre de noyaux restants suit N(t) = N₀ e^(−λt). La demi-vie t½ = ln2 / λ est la durée au bout de laquelle la moitié des noyaux s’est désintégrée. Pour le carbone 14, t½ ≈ 5 730 ans.' },
+    { t: 'atelier', mode: 'ordre', titre: 'Atelier · dater un échantillon', consigne: 'Remets dans l’ordre les étapes de la datation au carbone 14.',
+      items: [
+        'Prélever un petit morceau de bois au cœur de la pirogue.',
+        'Mesurer au laboratoire l’activité A du carbone 14 de l’échantillon.',
+        'La comparer à l’activité A₀ d’un bois vivant de même masse.',
+        'Calculer t = (t½ / ln2) × ln(A₀ / A).',
+        'Donner l’âge avec sa marge d’incertitude.'
+      ],
+      bravo: 'L’activité A = λN décroît comme le nombre de noyaux : c’est elle qu’on mesure.', jauges: { datation: 40 } },
+    { t: 'recit', txt: 'Quelques semaines plus tard, le laboratoire répond : l’activité du bois de la pirogue vaut environ le quart de celle d’un bois vivant.', objet: { i: 'document', lib: 'Le résultat du labo' } },
+    { t: 'question', q: 'Activité réduite au quart : quel est l’âge approximatif du bois ?',
+      options: [
+        { txt: 'Environ 11 500 ans, soit deux demi-vies.', ok: true, retour: 'Une demi-vie : la moitié ; deux demi-vies : le quart. 2 × 5 730 ≈ 11 460 ans.' },
+        { txt: 'Environ 1 430 ans, le quart d’une demi-vie.', retour: 'Non : le quart de l’activité correspond à deux demi-vies, pas à un quart de demi-vie.' },
+        { txt: 'Environ 22 900 ans, quatre demi-vies.', retour: 'Quatre demi-vies donneraient 1/16 de l’activité.' }
+      ], jauges: { datation: 70, comprendre: 60 } },
+    { t: 'dit', qui: 'serge', emo: 'surpris', txt: 'Onze mille ans ? Alors c’est bien plus vieux que le grand-père de Papa Dikoume !' },
+    { t: 'dit', qui: 'prof', txt: 'Attention : le résultat est fictif, c’est un exercice. Mais la méthode est réelle, et elle marche jusqu’à environ 50 000 ans. Au-delà, il reste trop peu de carbone 14 pour le mesurer.' },
+    { t: 'remarque', titre: 'La radioactivité à l’hôpital', txt: 'L’iode 131, de demi-vie environ 8 jours, sert à examiner et à soigner la thyroïde. On choisit une demi-vie courte : le produit agit, puis l’activité devient vite négligeable dans le corps du patient.' },
+    { t: 'choix', qui: 'nadege', q: 'Pour un examen médical, quel noyau radioactif choisir ?',
+      options: [
+        { txt: 'Un noyau de demi-vie courte, quelques heures ou quelques jours.', consequence: 'L’image est obtenue, puis la radioactivité disparaît presque entièrement en quelques demi-vies.', jauges: { comprendre: 20 } },
+        { txt: 'Un noyau de demi-vie très longue, des milliers d’années.', consequence: 'Le patient resterait exposé toute sa vie : c’est exclu.', jauges: { comprendre: -10 } }
+      ],
+      oeuvre: 'La demi-vie décide de l’usage d’un noyau radioactif.' },
+    { t: 'dit', qui: 'pecheur', emo: 'joie', txt: 'Alors ma pirogue a un âge, maintenant. Je le dirai aux enfants du village.' }
+  ],
+  labo: {
+    titre: 'Laboratoire · dater le bois',
+    intro: 'Règle le temps écoulé depuis l’abattage de l’arbre, la précision de la mesure et la pollution de l’échantillon : la datation est-elle fiable ?',
+    persos: ['prof', 'serge', 'nadege', 'pecheur'],
+    curseurs: [
+      { id: 'age', nom: 'Temps écoulé (en demi-vies)', val: 30, bas: '0', haut: '10 demi-vies' },
+      { id: 'precision', nom: 'Précision de la mesure', val: 60, bas: 'compteur grossier', haut: 'spectromètre' },
+      { id: 'pollution', nom: 'Bois récent mêlé à l’échantillon', val: 10, bas: 'propre', haut: 'pollué' }
+    ],
+    scenarios: [
+      { nom: 'La pirogue', icone: 'bateau', valeurs: { age: 20, precision: 70, pollution: 5 } },
+      { nom: 'Échantillon pollué', icone: 'nuage', valeurs: { pollution: 80 } },
+      { nom: 'Un fossile très ancien', icone: 'statue', valeurs: { age: 95, precision: 60 } }
+    ],
+    liens: [
+      { a: 'prof', b: 'serge', type: 'confiance', lib: 'explique', base: .5, poids: { precision: .2 } },
+      { a: 'serge', b: 'nadege', type: 'alliance', lib: 'calculent', base: .5, poids: { precision: .2 } },
+      { a: 'pecheur', b: 'prof', type: 'confiance', lib: 'confie', base: .5, poids: { pollution: -.3 } }
+    ],
+    issue: function(v){
+      var n = v.age / 10, reste = Math.pow(2, -n);
+      if(v.pollution > 50){ return { niveau: 'ko', badge: 'Âge faussé', recit: 'Du bois récent, riche en carbone 14, s’est mêlé à l’échantillon : l’activité mesurée est trop forte, l’âge trouvé trop jeune.', apres: 'Un prélèvement soigné conditionne la datation.', themes: ['activité'] }; }
+      if(reste < 0.002){ return { niveau: 'moyen', badge: 'Trop ancien pour le carbone 14', recit: 'Après ' + Math.round(n) + ' demi-vies, il reste moins de 0,2 % du carbone 14 : la mesure se perd dans le bruit de fond.', apres: 'Au-delà d’environ 50 000 ans, on change de méthode (potassium-argon).', themes: ['demi-vie'] }; }
+      if(v.precision < 35){ return { niveau: 'moyen', badge: 'Marge trop large', recit: 'Le compteur grossier donne un âge à plusieurs milliers d’années près.', apres: 'Une mesure précise réduit l’incertitude.', themes: ['mesure'] }; }
+      return { niveau: 'ok', badge: 'Âge fiable : ' + Math.round(n * 5730).toLocaleString('fr-FR') + ' ans', recit: 'Il reste ' + Math.round(reste * 100) + ' % du carbone 14 initial : t = n × t½.', apres: 'N(t) = N₀ e^(−λt), avec t½ = ln2 / λ.', themes: ['décroissance'] };
+    }
+  },
+  quiz: [
+    { q: 'Lors d’une désintégration β⁻…', options: [
+      { txt: 'A est conservé et Z augmente de 1.', ok: true, retour: 'Un neutron devient proton.' },
+      { txt: 'A diminue de 4.', retour: 'C’est le cas de l’émission α.' } ] },
+    { q: 'La demi-vie t½ et la constante radioactive λ sont liées par…', options: [
+      { txt: 't½ = ln2 / λ.', ok: true, retour: 'Plus λ est grande, plus la demi-vie est courte.' },
+      { txt: 't½ = λ / 2.', retour: 'Non.' } ] },
+    { q: 'Au bout de trois demi-vies, il reste…', options: [
+      { txt: '1/8 des noyaux initiaux.', ok: true, retour: '(1/2)³ = 1/8.' },
+      { txt: '1/3 des noyaux initiaux.', retour: 'Non : on divise par 2 à chaque demi-vie.' } ] },
+    { q: 'L’activité A d’un échantillon vaut…', options: [
+      { txt: 'A = λN, en becquerels (Bq).', ok: true, retour: 'Un becquerel = une désintégration par seconde.' },
+      { txt: 'A = N / λ.', retour: 'Non.' } ] },
+    { q: 'Pour dater un os de 200 000 ans, le carbone 14…', options: [
+      { txt: 'ne convient pas : il n’en reste presque plus.', ok: true, retour: 'Environ 35 demi-vies : quantité indétectable.' },
+      { txt: 'convient parfaitement.', retour: 'Non : sa limite est d’environ 50 000 ans.' } ] }
+  ],
+  bilan: {
+    retenir: [
+      'Désintégrations α, β⁻, β⁺ : conservation du nombre de masse A et du numéro atomique Z (lois de Soddy).',
+      'Loi de décroissance : N(t) = N₀ e^(−λt) ; activité A = λN, en becquerels.',
+      'Demi-vie : t½ = ln2 / λ ; après n demi-vies, il reste N₀ / 2ⁿ.',
+      'Datation au carbone 14 (t½ ≈ 5 730 ans) : t = (t½ / ln2) × ln(A₀ / A), valable jusqu’à environ 50 000 ans.'
+    ],
+    ecrire: 'Rédigez le rapport de datation de la pirogue : principe de la méthode, mesure, calcul de l’âge et limites de la méthode.'
+  }
+};
+</script>
+<script src="decors.js?v=20261113c"></script>
+<script src="scene.js?v=20261221fx"></script>
+<!-- scene-texte -->
+<details id="scene-texte" style="max-width:860px;margin:28px auto 40px;padding:0 16px;font:15px/1.6 Poppins,system-ui,sans-serif;color:#0C2A6A">
+<summary style="cursor:pointer;font-weight:600;padding:12px 0">Lire la scène en texte</summary>
+<article lang="fr">
+<h1>L’âge de la vieille pirogue</h1>
+<p><b>Physique · Terminale</b></p>
+<p><i>Dialogue fictif écrit pour la leçon. Les faits et les dates cités sont exacts.</i></p>
+<h3>Objectif</h3><p>Comprendre la radioactivité et la loi de décroissance N(t) = N₀ e^(−λt), utiliser la demi-vie t½ = ln2 / λ, écrire une équation de désintégration en appliquant les lois de conservation, et dater un échantillon au carbone 14.</p>
+<p>Programme : Progression harmonisée Tle C et D · Physique nucléaire : le noyau atomique, la radioactivité (α, β⁻, β⁺, γ), la loi de décroissance radioactive, demi-vie et activité, applications (datation, médecine)</p>
+<p>Lieu : Au bord de la Sanaga, près d’Édéa · Pendant les vacances de Pâques</p>
+<h3>Personnages</h3><ul><li>Mme Ebongue, professeure de physique</li><li>Serge, élève de Tle C</li><li>Nadège, élève de Tle D</li><li>Papa Dikoume, pêcheur</li></ul>
+<h3>La scène</h3>
+<p>La décrue de la Sanaga a dégagé, dans la vase, une pirogue creusée dans un seul tronc. Papa Dikoume affirme qu’elle date « du temps des ancêtres ». La classe de Mme Ebongue est venue en sortie.</p>
+<p><b>Papa Dikoume, pêcheur</b> : Mon grand-père disait déjà qu’elle était là avant lui. Mais combien d’années, personne ne sait.</p>
+<p><b>Mme Ebongue, professeure de physique</b> : Le bois peut nous le dire. Tant que l’arbre vivait, il échangeait du carbone avec l’air. Une petite partie de ce carbone est du carbone 14, radioactif.</p>
+<h4>Un noyau instable</h4><p>Le carbone 14 (6 protons, 8 neutrons) est radioactif β⁻ : un neutron se transforme en proton en émettant un électron. L’équation s’écrit ¹⁴₆C → ¹⁴₇N + ⁰₋₁e. Le nombre de masse A et le numéro atomique Z se conservent : 14 = 14 + 0 et 6 = 7 − 1.</p>
+<p><b>Question :</b> Le radium 226 (Z = 88) est émetteur α. Quel noyau obtient-on ?</p><ul><li>Le radon 222 (Z = 86). <b>(bonne réponse)</b></li><li>Le radium 225 (Z = 88).</li><li>L’actinium 226 (Z = 89).</li></ul><p>Une particule α est un noyau d’hélium ⁴₂He : A baisse de 4, Z de 2.</p>
+<p><b>Nadège, élève de Tle D</b> : Mais comment un noyau sait-il quand se désintégrer ?</p>
+<h4>La loi de décroissance</h4><p>Il ne le « sait » pas : la désintégration est aléatoire pour un noyau, mais prévisible pour un très grand nombre. Le nombre de noyaux restants suit N(t) = N₀ e^(−λt). La demi-vie t½ = ln2 / λ est la durée au bout de laquelle la moitié des noyaux s’est désintégrée. Pour le carbone 14, t½ ≈ 5 730 ans.</p>
+<h4>Atelier · dater un échantillon</h4><p>Remets dans l’ordre les étapes de la datation au carbone 14.</p>
+<ol><li>Prélever un petit morceau de bois au cœur de la pirogue.</li><li>Mesurer au laboratoire l’activité A du carbone 14 de l’échantillon.</li><li>La comparer à l’activité A₀ d’un bois vivant de même masse.</li><li>Calculer t = (t½ / ln2) × ln(A₀ / A).</li><li>Donner l’âge avec sa marge d’incertitude.</li></ol>
+<p>L’activité A = λN décroît comme le nombre de noyaux : c’est elle qu’on mesure.</p>
+<p>Quelques semaines plus tard, le laboratoire répond : l’activité du bois de la pirogue vaut environ le quart de celle d’un bois vivant.</p>
+<p><b>Question :</b> Activité réduite au quart : quel est l’âge approximatif du bois ?</p><ul><li>Environ 11 500 ans, soit deux demi-vies. <b>(bonne réponse)</b></li><li>Environ 1 430 ans, le quart d’une demi-vie.</li><li>Environ 22 900 ans, quatre demi-vies.</li></ul><p>Une demi-vie : la moitié ; deux demi-vies : le quart. 2 × 5 730 ≈ 11 460 ans.</p>
+<p><b>Serge, élève de Tle C</b> : Onze mille ans ? Alors c’est bien plus vieux que le grand-père de Papa Dikoume !</p>
+<p><b>Mme Ebongue, professeure de physique</b> : Attention : le résultat est fictif, c’est un exercice. Mais la méthode est réelle, et elle marche jusqu’à environ 50 000 ans. Au-delà, il reste trop peu de carbone 14 pour le mesurer.</p>
+<h4>La radioactivité à l’hôpital</h4><p>L’iode 131, de demi-vie environ 8 jours, sert à examiner et à soigner la thyroïde. On choisit une demi-vie courte : le produit agit, puis l’activité devient vite négligeable dans le corps du patient.</p>
+<p><b>À toi de décider :</b> Pour un examen médical, quel noyau radioactif choisir ?</p><ul><li>Un noyau de demi-vie courte, quelques heures ou quelques jours. — L’image est obtenue, puis la radioactivité disparaît presque entièrement en quelques demi-vies.</li><li>Un noyau de demi-vie très longue, des milliers d’années. — Le patient resterait exposé toute sa vie : c’est exclu.</li></ul>
+<p><b>Papa Dikoume, pêcheur</b> : Alors ma pirogue a un âge, maintenant. Je le dirai aux enfants du village.</p>
+<h3>Quiz</h3><ol><li>Lors d’une désintégration β⁻… — <b>A est conservé et Z augmente de 1.</b> Un neutron devient proton.</li><li>La demi-vie t½ et la constante radioactive λ sont liées par… — <b>t½ = ln2 / λ.</b> Plus λ est grande, plus la demi-vie est courte.</li><li>Au bout de trois demi-vies, il reste… — <b>1/8 des noyaux initiaux.</b> (1/2)³ = 1/8.</li><li>L’activité A d’un échantillon vaut… — <b>A = λN, en becquerels (Bq).</b> Un becquerel = une désintégration par seconde.</li><li>Pour dater un os de 200 000 ans, le carbone 14… — <b>ne convient pas : il n’en reste presque plus.</b> Environ 35 demi-vies : quantité indétectable.</li></ol>
+<h3>À retenir</h3><ul><li>Désintégrations α, β⁻, β⁺ : conservation du nombre de masse A et du numéro atomique Z (lois de Soddy).</li><li>Loi de décroissance : N(t) = N₀ e^(−λt) ; activité A = λN, en becquerels.</li><li>Demi-vie : t½ = ln2 / λ ; après n demi-vies, il reste N₀ / 2ⁿ.</li><li>Datation au carbone 14 (t½ ≈ 5 730 ans) : t = (t½ / ln2) × ln(A₀ / A), valable jusqu’à environ 50 000 ans.</li></ul>
+<h3>À écrire</h3><p>Rédigez le rapport de datation de la pirogue : principe de la méthode, mesure, calcul de l’âge et limites de la méthode.</p>
+<p><a href="index.html">Toutes les Scènes vivantes</a> · <a href="tle-physique-datation-pirogue.html">Jouer la scène</a></p>
+</article>
+<!-- /scene-texte -->
+</body>
+</html>
