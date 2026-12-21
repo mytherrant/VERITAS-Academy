@@ -11,7 +11,7 @@
     ["anglais", "Anglais", "m-anglais", ["#B03A6E", "#FBE4EE", "#E79BBE", "#6E1F43"], ["Anglais"], ["anglais"]],
     ["maths", "Mathématiques", "m-maths", ["#0E7C86", "#DDF2F4", "#7CCCD3", "#0A4F55"], ["Mathématiques"], []],
     ["pct", "Physique-chimie-techno", "m-pct-violet", ["#5B4FA8", "#EAE7F7", "#ADA4DE", "#352C72"], ["PCT"], []],
-    ["physique", "Physique", "m-pct-violet", ["#5B4FA8", "#EAE7F7", "#ADA4DE", "#352C72"], ["Physique"], []],
+    ["physique", "Physique", "m-pct-violet", ["#5B4FA8", "#EAE7F7", "#ADA4DE", "#352C72"], ["Physique"], ["physique"]],
     ["chimie", "Chimie", "m-pct-orange", ["#C24E00", "#FDEBDD", "#F5B57A", "#6B2A00"], ["Chimie"], []],
     ["svt", "SVT", "m-svt", ["#007E11", "#E0F5E5", "#7FCB8C", "#00520B"], ["SVTEEHB", "SVT"], []],
     ["histoire", "Histoire", "m-histoire", ["#A84200", "#FFF3E4", "#F5B57A", "#6B2A00"], ["Histoire"], ["histoire"]],
