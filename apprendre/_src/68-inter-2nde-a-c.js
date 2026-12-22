@@ -314,33 +314,6 @@
     ]
   });
 
-  L("2nde-a-sciences-facteurs-production", C, "sciences", 3, "L'influence de certains facteurs sur la production végétale", {
-    acc: "Lumière, CO₂, eau, température, sels minéraux : le plus rare limite tout.",
-    intro: "L'intensité de la photosynthèse, et donc la production végétale, dépend de plusieurs facteurs du milieu. Quand l'un d'eux manque, il freine la production même si les autres sont abondants : c'est un facteur limitant.",
-    obj: ["identifier les facteurs de la production végétale", "définir un facteur limitant", "interpréter un graphique d'intensité photosynthétique"],
-    sit: "Deux champs de maïs voisins reçoivent la même pluie, mais l'un produit deux fois plus que l'autre.",
-    tache: "Propose des hypothèses expliquant cette différence.",
-    p: [
-      ["Les facteurs", TB(["Facteur", "Influence"], [["Lumière", "l'intensité photosynthétique augmente avec l'éclairement jusqu'à un plateau"], ["CO₂", "plus il y en a, plus la photosynthèse augmente, jusqu'à un plateau"], ["Température", "optimum vers 25-30 °C pour beaucoup de plantes ; trop chaud ou trop froid la freine"], ["Eau", "un manque ferme les stomates et arrête la photosynthèse"], ["Sels minéraux", "azote, phosphore, potassium indispensables à la croissance"]]),
-        "Lumière, CO₂, température, eau, sels minéraux."],
-      ["Le facteur limitant", D("Facteur limitant", "Facteur présent en quantité insuffisante qui limite la production, quels que soient les autres facteurs.") +
-        "<p>Sur un graphique, tant que la courbe monte, le facteur étudié est limitant ; quand elle atteint un plateau, un autre facteur devient limitant.</p>",
-        "Le facteur le plus insuffisant fixe la production."],
-      ["Interpréter un graphique", EX("Intensité photosynthétique en fonction de l'éclairement : la courbe monte puis plafonne. Si l'on augmente le CO₂, le plateau s'élève : au plateau, le CO₂ était le facteur limitant.") +
-        AS("Méthode : décris la courbe (phases), explique chaque phase, puis conclus sur le facteur limitant.") +
-        AT("Au-delà de l'optimum de température, les enzymes sont altérées et la photosynthèse chute."),
-        "Décrire, expliquer, conclure."]
-    ],
-    rev: ["Facteurs : lumière, CO₂, température, eau, sels minéraux.", "Facteur limitant = le plus insuffisant.", "Plateau : un autre facteur devient limitant.", "Optimum de température."],
-    exo: "<p>Un champ manque d'azote mais reçoit beaucoup de lumière et d'eau. Quel est le facteur limitant ? Que proposer à l'agriculteur ? <em>(l'azote ; apporter un engrais azoté ou du compost)</em></p>",
-    q: [
-      ["Un facteur limitant est…", "le facteur le plus insuffisant", "le facteur le plus abondant", "toujours la lumière", "Il fixe la production."],
-      ["Quand la courbe atteint un plateau…", "un autre facteur devient limitant", "la plante meurt", "la lumière disparaît", "Changement de facteur limitant."],
-      ["Le manque d'eau provoque…", "la fermeture des stomates", "l'ouverture des stomates", "plus de photosynthèse", "Limitation des pertes."],
-      ["Un sel minéral indispensable :", "l'azote", "le sucre", "l'oxygène", "Engrais N-P-K."]
-    ]
-  });
-
   /* ═══════════ ARTS ═══════════ */
   L("2nde-a-arts-lecture-oeuvre", C, "arts", 1, "Les artistes et leurs œuvres : lecture d'une œuvre camerounaise", {
     acc: "Observer, décrire, analyser, interpréter : lire une œuvre comme on lit un texte.",

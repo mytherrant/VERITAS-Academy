@@ -159,35 +159,6 @@
   });
 
   /* ═══════════ MATHÉMATIQUES ═══════════ */
-  L("5e-maths-divisibilite-4-25", "5e", "maths", 2, "Critères de divisibilité par 4 et par 25", {
-    acc: "1 324 est-il divisible par 4 ? Regarde seulement ses deux derniers chiffres.",
-    intro: "Les critères de divisibilité permettent de savoir si un nombre est divisible par un autre sans faire la division. Après 2, 3, 5, 9 et 10, voici les critères par 4 et par 25.",
-    obj: ["énoncer les critères de divisibilité par 4 et par 25", "les appliquer rapidement", "résoudre un problème de partage"],
-    sit: "Le club de théâtre a vendu 1 350 tickets. La trésorière veut les ranger en paquets de 25, puis en paquets de 4, sans qu'il en reste.",
-    tache: "Dis, sans poser de division, si chaque rangement est possible.",
-    p: [
-      ["Rappel : divisible par", D("Divisibilité", "Un entier naturel <em>a</em> est divisible par <em>b</em> si le reste de la division euclidienne de <em>a</em> par <em>b</em> est nul : a = b × q.") +
-        EX("36 est divisible par 4 car 36 = 4 × 9 ; 38 ne l'est pas car 38 = 4 × 9 + 2."),
-        "Divisible = reste nul."],
-      ["Critère de divisibilité par 4", "<p class='formule'>Un nombre est divisible par 4 si le nombre formé par ses <strong>deux derniers chiffres</strong> est divisible par 4.</p>" +
-        EX("1 324 : 24 = 4 × 6, donc 1 324 est divisible par 4.<br>5 718 : 18 n'est pas divisible par 4, donc 5 718 ne l'est pas.<br>2 300 : 00 → divisible.") +
-        AS("Pourquoi ? 100 est divisible par 4 : seules les dizaines et les unités comptent."),
-        "Par 4 : on regarde les deux derniers chiffres."],
-      ["Critère de divisibilité par 25", "<p class='formule'>Un nombre est divisible par 25 s'il se termine par <strong>00, 25, 50 ou 75</strong>.</p>" +
-        EX("1 350 se termine par 50 : divisible par 25 (1 350 = 25 × 54).<br>1 350 se termine par 50 : 50 n'est pas divisible par 4, donc 1 350 n'est pas divisible par 4.") +
-        AT("Un nombre divisible par 25 n'est pas forcément divisible par 4, et inversement. Divisible par les deux ⇔ divisible par 100."),
-        "Par 25 : fin en 00, 25, 50 ou 75."]
-    ],
-    rev: ["a divisible par b : le reste de a ÷ b est nul.", "Par 4 : les deux derniers chiffres forment un multiple de 4.", "Par 25 : le nombre finit par 00, 25, 50 ou 75.", "Divisible par 4 et par 25 = divisible par 100."],
-    exo: "<p>Parmi 516, 875, 1 200, 2 034, 3 425, lesquels sont divisibles par 4 ? par 25 ? <em>(par 4 : 516, 1 200 ; par 25 : 875, 1 200, 3 425)</em></p>",
-    q: [
-      ["Lequel est divisible par 4 ?", "7 132", "7 130", "7 134", "32 = 4 × 8."],
-      ["Lequel est divisible par 25 ?", "4 175", "4 170", "4 155", "Il se termine par 75."],
-      ["1 350 tickets en paquets de 4 :", "impossible, il reste des tickets", "possible", "possible avec 25 paquets", "50 n'est pas divisible par 4."],
-      ["Un nombre divisible par 4 et par 25 est divisible par…", "100", "29", "50 seulement", "4 × 25 = 100."]
-    ]
-  });
-
   /* ═══════════ HISTOIRE ═══════════ */
   L("5e-hist-migrations", "5e", "histoire", 2, "Les vagues de migrations au Cameroun", {
     acc: "Bantou, semi-Bantou, Soudanais : d'où viennent les peuples du Cameroun ?",

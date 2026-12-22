@@ -21141,87 +21141,6 @@ VRT_PLUS("3e-en-articles", [
   });
 
   /* ═══════════ SCIENCES ═══════════ */
-  L("6e-sciences-climat", "6e", "sciences", 1, "L'influence du climat sur la production végétale", {
-    acc: "Trop de soleil, pas assez de pluie : la récolte de maïs change.",
-    intro: "Une plante a besoin de chaleur, d'eau et de lumière pour grandir. Ces trois éléments du climat expliquent pourquoi on ne cultive pas les mêmes plantes à Maroua et à Kribi.",
-    obj: ["citer les éléments du climat utiles aux plantes", "expliquer leur influence sur la croissance", "relier climat et cultures des régions du Cameroun"],
-    sit: "Ton oncle a semé du maïs à Garoua en avril, mais les pluies sont arrivées en retard. Ses jeunes plants ont jauni et beaucoup sont morts.",
-    tache: "Explique pourquoi les plants ont souffert et propose un conseil pour la prochaine saison.",
-    p: [
-      ["La température", "<p>Chaque plante pousse bien entre une température minimale et une température maximale. Trop froid, elle grandit lentement ; trop chaud, elle se dessèche.</p>" +
-        EX("Le cacaoyer aime la chaleur humide du Sud (25 à 30 °C) ; la pomme de terre préfère la fraîcheur des hauts plateaux de l'Ouest."),
-        "Chaque plante a sa température idéale."],
-      ["La pluviosité", D("La pluviosité", "C'est la quantité de pluie tombée en un lieu pendant une période ; elle se mesure en millimètres avec un pluviomètre.") +
-        "<p>L'eau transporte les sels minéraux du sol vers la plante. Sans pluie ni arrosage, la plante flétrit ; avec trop d'eau, ses racines pourrissent.</p>",
-        "L'eau est indispensable, mais l'excès d'eau est aussi nuisible."],
-      ["La luminosité", "<p>La lumière permet à la plante verte de fabriquer sa matière (photosynthèse). Une plante à l'ombre devient pâle et allongée.</p>" +
-        TB(["Région", "Climat", "Cultures adaptées"], [["Extrême-Nord", "chaud et sec, pluies courtes", "mil, sorgho, coton, arachide"], ["Ouest", "frais, pluvieux", "maïs, haricot, pomme de terre, café arabica"], ["Sud, Centre", "chaud et très humide", "cacao, banane plantain, manioc"]]),
-        "Chaleur, eau, lumière : le climat décide des cultures possibles."]
-    ],
-    rev: ["Le climat agit par la température, la pluviosité et la luminosité.", "Chaque plante a des besoins précis.", "Manque ou excès d'eau nuisent à la production.", "Les cultures du Nord, de l'Ouest et du Sud sont adaptées à leur climat."],
-    exo: "<p>Pourquoi cultive-t-on le mil à Maroua et le cacao à Ebolowa ? Réponds en deux phrases.</p>",
-    q: [
-      ["La pluviosité se mesure avec…", "un pluviomètre", "un thermomètre", "une boussole", "Le pluviomètre recueille l'eau de pluie."],
-      ["Une plante placée longtemps à l'ombre devient…", "pâle et allongée", "plus verte", "plus petite et plus dure", "Elle manque de lumière."],
-      ["Quelle culture convient au climat sec du Nord ?", "le mil", "le cacao", "le palmier à huile", "Le mil supporte la sécheresse."],
-      ["Trop d'eau peut…", "faire pourrir les racines", "accélérer toujours la croissance", "rendre la plante verte", "Les racines manquent alors d'air."]
-    ]
-  });
-
-  L("6e-sciences-sol", "6e", "sciences", 2, "L'influence du sol sur la production végétale et le choix des sols", {
-    acc: "Sable, argile ou terre noire : où ton haricot poussera-t-il le mieux ?",
-    intro: "Le sol nourrit la plante : il retient l'eau, l'air et les sels minéraux. Tous les sols ne se valent pas : l'agriculteur doit savoir les reconnaître.",
-    obj: ["décrire les constituants d'un sol", "reconnaître sol sableux, argileux et humifère", "choisir un sol pour une culture (TP)"],
-    sit: "Le club agricole du collège dispose de deux parcelles : l'une au sol sableux près du terrain de sport, l'autre au sol noir sous les arbres.",
-    tache: "Propose la meilleure parcelle pour le jardin potager et justifie avec une expérience simple.",
-    p: [
-      ["Les constituants du sol", UL(["des <strong>éléments minéraux</strong> : sable, limon, argile, cailloux ;", "de l'<strong>humus</strong> : matière noire issue des débris de plantes et d'animaux décomposés ;", "de l'<strong>eau</strong> et de l'<strong>air</strong> entre les grains ;", "des <strong>êtres vivants</strong> : vers de terre, insectes, microbes."]),
-        "Un bon sol contient minéraux, humus, eau, air et êtres vivants."],
-      ["Trois types de sols", TB(["Sol", "Reconnaissance", "Qualités et défauts"], [["Sableux", "grains gros, ne colle pas", "léger, aéré, mais laisse partir l'eau"], ["Argileux", "colle aux doigts, se fendille au sec", "retient l'eau, mais lourd et mal aéré"], ["Humifère", "noir, friable, sent la forêt", "riche, retient l'eau sans asphyxier : le plus fertile"]]),
-        "Le sol humifère est le plus favorable aux cultures."],
-      ["TP : choisir un sol", "<p><strong>Expérience</strong> : mets la même masse de chaque sol dans trois entonnoirs garnis de coton, verse 100 mL d'eau sur chacun et mesure l'eau récupérée après 10 minutes.</p>" +
-        EX("Sable : 80 mL récupérés (retient 20 mL) ; argile : 30 mL (retient 70 mL, mais l'eau passe très lentement) ; humus : 45 mL (retient 55 mL).", "Résultats possibles") +
-        AS("Pour améliorer un sol sableux ou argileux, on y ajoute du <strong>compost</strong> ou du fumier."),
-        "On choisit le sol qui retient l'eau tout en restant aéré."]
-    ],
-    rev: ["Le sol contient minéraux, humus, eau, air, êtres vivants.", "Sol sableux : léger mais sec ; argileux : humide mais lourd.", "Sol humifère : le plus fertile.", "On améliore un sol pauvre avec du compost."],
-    exo: "<p>Dans le TP, quel sol a retenu le plus d'eau ? Pourquoi n'est-il pas forcément le meilleur ? <em>(L'argile ; elle manque d'air et se tasse.)</em></p>",
-    q: [
-      ["Le sol le plus fertile est le sol…", "humifère", "sableux", "caillouteux", "Il est riche en humus."],
-      ["Un sol qui colle aux doigts est…", "argileux", "sableux", "humifère", "L'argile est collante quand elle est humide."],
-      ["L'humus provient…", "de débris végétaux et animaux décomposés", "des cailloux", "de l'eau de pluie", "Les décomposeurs le fabriquent."],
-      ["Pour améliorer un sol sableux, on ajoute…", "du compost", "du sable", "du sel", "Le compost retient l'eau."]
-    ]
-  });
-
-  L("6e-sciences-fleur-graine", "6e", "sciences", 3, "La reproduction sexuée des plantes : la fleur et la graine", {
-    acc: "De la fleur du haricot naît la gousse, et dans la gousse, les graines.",
-    intro: "Beaucoup de plantes se reproduisent grâce à leurs fleurs : c'est la reproduction sexuée. La fleur donne un fruit qui contient des graines ; chaque graine peut donner une nouvelle plante.",
-    obj: ["nommer les pièces d'une fleur complète", "expliquer la pollinisation et la fécondation", "décrire les parties d'une graine (TP)"],
-    sit: "Au jardin scolaire, les plants de gombo ont fleuri mais certaines fleurs tombent sans donner de fruit. Le surveillant dit qu'il manque des abeilles.",
-    tache: "Explique le rôle des insectes dans la formation des fruits.",
-    p: [
-      ["La fleur complète (TP de dissection)", "<p>De l'extérieur vers l'intérieur, on trouve :</p>" +
-        TB(["Pièce", "Rôle"], [["Sépales (le calice)", "protègent le bouton floral"], ["Pétales (la corolle)", "colorés, attirent les insectes"], ["Étamines (organes mâles)", "produisent le pollen"], ["Pistil (organe femelle)", "contient les ovules dans l'ovaire"]]),
-        "Étamines = mâle ; pistil = femelle."],
-      ["Pollinisation et fécondation", D("La pollinisation", "C'est le transport du pollen des étamines jusqu'au pistil, par le vent ou par les insectes (abeilles, papillons).") +
-        "<p>Le pollen féconde l'ovule : l'<strong>ovaire devient le fruit</strong>, l'<strong>ovule devient la graine</strong>.</p>",
-        "Ovaire → fruit ; ovule → graine."],
-      ["La graine (TP)", "<p>Fais tremper une graine de haricot dans l'eau une nuit, puis ouvre-la délicatement :</p>" +
-        UL(["les <strong>téguments</strong> : enveloppe protectrice ;", "les <strong>cotylédons</strong> : réserves de nourriture ;", "l'<strong>embryon</strong> (plantule) : future plante, avec une petite racine et une petite tige."]) +
-        SV("Le maïs n'a qu'un cotylédon, le haricot en a deux."),
-        "La graine contient une jeune plante et sa nourriture."]
-    ],
-    rev: ["Fleur : sépales, pétales, étamines, pistil.", "Pollinisation par le vent ou les insectes.", "Après fécondation : l'ovaire donne le fruit, l'ovule la graine.", "Graine : téguments, cotylédons, embryon."],
-    exo: "<p>Dessine une fleur et légende-la. Puis explique en une phrase pourquoi tuer toutes les abeilles diminue les récoltes.</p>",
-    q: [
-      ["L'organe mâle de la fleur est…", "l'étamine", "le pistil", "le sépale", "Il produit le pollen."],
-      ["Après la fécondation, l'ovaire devient…", "le fruit", "la racine", "la feuille", "L'ovaire grossit en fruit."],
-      ["Les réserves de la graine sont dans…", "les cotylédons", "les téguments", "les pétales", "Ils nourrissent la plantule."],
-      ["Le transport du pollen s'appelle…", "la pollinisation", "la germination", "la respiration", "Il est fait par le vent ou les insectes."]
-    ]
-  });
-
   /* ═══════════ EPS ═══════════ */
   L("6e-eps-marche-course-saut", "6e", "eps", 4, "Les activités de mobilité : marche, course et saut", {
     acc: "Marcher, courir, sauter : trois façons de se déplacer, trois techniques.",
@@ -21650,35 +21569,6 @@ VRT_PLUS("3e-en-articles", [
   });
 
   /* ═══════════ MATHÉMATIQUES ═══════════ */
-  L("5e-maths-divisibilite-4-25", "5e", "maths", 2, "Critères de divisibilité par 4 et par 25", {
-    acc: "1 324 est-il divisible par 4 ? Regarde seulement ses deux derniers chiffres.",
-    intro: "Les critères de divisibilité permettent de savoir si un nombre est divisible par un autre sans faire la division. Après 2, 3, 5, 9 et 10, voici les critères par 4 et par 25.",
-    obj: ["énoncer les critères de divisibilité par 4 et par 25", "les appliquer rapidement", "résoudre un problème de partage"],
-    sit: "Le club de théâtre a vendu 1 350 tickets. La trésorière veut les ranger en paquets de 25, puis en paquets de 4, sans qu'il en reste.",
-    tache: "Dis, sans poser de division, si chaque rangement est possible.",
-    p: [
-      ["Rappel : divisible par", D("Divisibilité", "Un entier naturel <em>a</em> est divisible par <em>b</em> si le reste de la division euclidienne de <em>a</em> par <em>b</em> est nul : a = b × q.") +
-        EX("36 est divisible par 4 car 36 = 4 × 9 ; 38 ne l'est pas car 38 = 4 × 9 + 2."),
-        "Divisible = reste nul."],
-      ["Critère de divisibilité par 4", "<p class='formule'>Un nombre est divisible par 4 si le nombre formé par ses <strong>deux derniers chiffres</strong> est divisible par 4.</p>" +
-        EX("1 324 : 24 = 4 × 6, donc 1 324 est divisible par 4.<br>5 718 : 18 n'est pas divisible par 4, donc 5 718 ne l'est pas.<br>2 300 : 00 → divisible.") +
-        AS("Pourquoi ? 100 est divisible par 4 : seules les dizaines et les unités comptent."),
-        "Par 4 : on regarde les deux derniers chiffres."],
-      ["Critère de divisibilité par 25", "<p class='formule'>Un nombre est divisible par 25 s'il se termine par <strong>00, 25, 50 ou 75</strong>.</p>" +
-        EX("1 350 se termine par 50 : divisible par 25 (1 350 = 25 × 54).<br>1 350 se termine par 50 : 50 n'est pas divisible par 4, donc 1 350 n'est pas divisible par 4.") +
-        AT("Un nombre divisible par 25 n'est pas forcément divisible par 4, et inversement. Divisible par les deux ⇔ divisible par 100."),
-        "Par 25 : fin en 00, 25, 50 ou 75."]
-    ],
-    rev: ["a divisible par b : le reste de a ÷ b est nul.", "Par 4 : les deux derniers chiffres forment un multiple de 4.", "Par 25 : le nombre finit par 00, 25, 50 ou 75.", "Divisible par 4 et par 25 = divisible par 100."],
-    exo: "<p>Parmi 516, 875, 1 200, 2 034, 3 425, lesquels sont divisibles par 4 ? par 25 ? <em>(par 4 : 516, 1 200 ; par 25 : 875, 1 200, 3 425)</em></p>",
-    q: [
-      ["Lequel est divisible par 4 ?", "7 132", "7 130", "7 134", "32 = 4 × 8."],
-      ["Lequel est divisible par 25 ?", "4 175", "4 170", "4 155", "Il se termine par 75."],
-      ["1 350 tickets en paquets de 4 :", "impossible, il reste des tickets", "possible", "possible avec 25 paquets", "50 n'est pas divisible par 4."],
-      ["Un nombre divisible par 4 et par 25 est divisible par…", "100", "29", "50 seulement", "4 × 25 = 100."]
-    ]
-  });
-
   /* ═══════════ HISTOIRE ═══════════ */
   L("5e-hist-migrations", "5e", "histoire", 2, "Les vagues de migrations au Cameroun", {
     acc: "Bantou, semi-Bantou, Soudanais : d'où viennent les peuples du Cameroun ?",
@@ -25776,33 +25666,6 @@ VRT_PLUS("3e-en-articles", [
     ]
   });
 
-  L("2nde-a-sciences-facteurs-production", C, "sciences", 3, "L'influence de certains facteurs sur la production végétale", {
-    acc: "Lumière, CO₂, eau, température, sels minéraux : le plus rare limite tout.",
-    intro: "L'intensité de la photosynthèse, et donc la production végétale, dépend de plusieurs facteurs du milieu. Quand l'un d'eux manque, il freine la production même si les autres sont abondants : c'est un facteur limitant.",
-    obj: ["identifier les facteurs de la production végétale", "définir un facteur limitant", "interpréter un graphique d'intensité photosynthétique"],
-    sit: "Deux champs de maïs voisins reçoivent la même pluie, mais l'un produit deux fois plus que l'autre.",
-    tache: "Propose des hypothèses expliquant cette différence.",
-    p: [
-      ["Les facteurs", TB(["Facteur", "Influence"], [["Lumière", "l'intensité photosynthétique augmente avec l'éclairement jusqu'à un plateau"], ["CO₂", "plus il y en a, plus la photosynthèse augmente, jusqu'à un plateau"], ["Température", "optimum vers 25-30 °C pour beaucoup de plantes ; trop chaud ou trop froid la freine"], ["Eau", "un manque ferme les stomates et arrête la photosynthèse"], ["Sels minéraux", "azote, phosphore, potassium indispensables à la croissance"]]),
-        "Lumière, CO₂, température, eau, sels minéraux."],
-      ["Le facteur limitant", D("Facteur limitant", "Facteur présent en quantité insuffisante qui limite la production, quels que soient les autres facteurs.") +
-        "<p>Sur un graphique, tant que la courbe monte, le facteur étudié est limitant ; quand elle atteint un plateau, un autre facteur devient limitant.</p>",
-        "Le facteur le plus insuffisant fixe la production."],
-      ["Interpréter un graphique", EX("Intensité photosynthétique en fonction de l'éclairement : la courbe monte puis plafonne. Si l'on augmente le CO₂, le plateau s'élève : au plateau, le CO₂ était le facteur limitant.") +
-        AS("Méthode : décris la courbe (phases), explique chaque phase, puis conclus sur le facteur limitant.") +
-        AT("Au-delà de l'optimum de température, les enzymes sont altérées et la photosynthèse chute."),
-        "Décrire, expliquer, conclure."]
-    ],
-    rev: ["Facteurs : lumière, CO₂, température, eau, sels minéraux.", "Facteur limitant = le plus insuffisant.", "Plateau : un autre facteur devient limitant.", "Optimum de température."],
-    exo: "<p>Un champ manque d'azote mais reçoit beaucoup de lumière et d'eau. Quel est le facteur limitant ? Que proposer à l'agriculteur ? <em>(l'azote ; apporter un engrais azoté ou du compost)</em></p>",
-    q: [
-      ["Un facteur limitant est…", "le facteur le plus insuffisant", "le facteur le plus abondant", "toujours la lumière", "Il fixe la production."],
-      ["Quand la courbe atteint un plateau…", "un autre facteur devient limitant", "la plante meurt", "la lumière disparaît", "Changement de facteur limitant."],
-      ["Le manque d'eau provoque…", "la fermeture des stomates", "l'ouverture des stomates", "plus de photosynthèse", "Limitation des pertes."],
-      ["Un sel minéral indispensable :", "l'azote", "le sucre", "l'oxygène", "Engrais N-P-K."]
-    ]
-  });
-
   /* ═══════════ ARTS ═══════════ */
   L("2nde-a-arts-lecture-oeuvre", C, "arts", 1, "Les artistes et leurs œuvres : lecture d'une œuvre camerounaise", {
     acc: "Observer, décrire, analyser, interpréter : lire une œuvre comme on lit un texte.",
@@ -26885,6 +26748,655 @@ VRT_PLUS("3e-en-articles", [
       ["L'ECM s'apprend mieux en…", "reliant le cours à l'actualité", "ignorant les institutions", "ne lisant pas", "Citoyenneté vivante."],
       ["Les matières jugées « secondaires »…", "comptent dans la moyenne", "ne comptent pas", "sont facultatives", "Chaque point compte."]
     ]
+  });
+})();
+
+/* Outils communs des leçons APPROFONDIES des classes intermédiaires (6e, 5e, 4e, 2nde A, 2nde C), 22/12/2026.
+   Gabarit validé : situation-problème (enquete) à 3 hypothèses, 3 parties (définition, formule, méthode, attention,
+   à retenir, planches 2D et une planche 3D, indice « fil » qui tranche une hypothèse), dénouement par étapes avec
+   formules, transfert, révision, exercice, 10 QCM. Chaque leçon REMPLACE la version courte de même identifiant.
+   Les fichiers 70-approf-*.js utilisent window.VRT_AP ; celui-ci doit rester le premier (ordre alphabétique). */
+window.VRT_AP = (function () {
+  "use strict";
+  var C = { NUIT: "#001136", BLEU: "#1E499B", GRIS: "#4D5163", VERT: "#17784D", ORANGE: "#C2540A", ROUGE: "#C62828", OR: "#D4A017", VIOLET: "#7B3F99" };
+  function txt(x, y, t, o) { o = o || {}; return "<text x='" + x + "' y='" + y + "' text-anchor='" + (o.a || "middle") + "' font-size='" + (o.s || 12) + "' font-weight='" + (o.w || 700) + "' fill='" + (o.c || C.NUIT) + "'" + (o.halo ? " paint-order='stroke' stroke='#fff' stroke-width='3'" : "") + ">" + t + "</text>"; }
+  function svg(w, h, alt, corps) { return "<svg viewBox='0 0 " + w + " " + h + "' role='img' aria-label='" + String(alt).replace(/'/g, "&#39;") + "' font-family='Inter,Arial,sans-serif'><rect width='" + w + "' height='" + h + "' fill='#fff'/>" + corps + "<text x='" + (w - 6) + "' y='" + (h - 5) + "' font-size='8' text-anchor='end' fill='#8A93A6'>Planche VÉRITAS</text></svg>"; }
+  function pl2(titre, legende, w, h, alt, corps) { return { type: "2D", titre: titre, legende: legende, svg: svg(w, h, alt, corps) }; }
+  function pl3(titre, legende, modele) { return { type: "3d", titre: titre, legende: legende, modele: modele }; }
+  function F(nom, f, calcul) { return { nom: nom, f: f, calcul: calcul }; }
+  function def(t, h) { return "<div class='def'><b>" + t + "</b>" + h + "</div>"; }
+  function ex(t, h) { return "<div class='ex'><b>" + t + "</b>" + h + "</div>"; }
+  function astuce(h) { return "<div class='astuce'><b>Astuce pour retenir</b>" + h + "</div>"; }
+  function attention(h) { return "<div class='attention'><b>Attention</b>" + h + "</div>"; }
+  function formule(h) { return "<p class='formule'>" + h + "</p>"; }
+  function methode(t, items) { return "<div class='methode'><b>" + t + "</b><ul>" + items.map(function (i) { return "<li>" + i + "</li>"; }).join("") + "</ul></div>"; }
+  function tableau(tete, lignes) { return "<table class='donnees'><tr><th>" + tete.join("</th><th>") + "</th></tr>" + lignes.map(function (l) { return "<tr><td>" + l.join("</td><td>") + "</td></tr>"; }).join("") + "</table>"; }
+  function seg(x1, y1, x2, y2, c, w, tir) { return "<path d='M" + x1 + " " + y1 + "L" + x2 + " " + y2 + "' stroke='" + (c || C.NUIT) + "' stroke-width='" + (w || 2.5) + "'" + (tir ? " stroke-dasharray='7 5'" : "") + " fill='none'/>"; }
+  function ligne(pts, c, w, tir) { return "<polyline points='" + pts.map(function (p) { return p.join(","); }).join(" ") + "' fill='none' stroke='" + (c || C.NUIT) + "' stroke-width='" + (w || 2.5) + "' stroke-linejoin='round'" + (tir ? " stroke-dasharray='7 5'" : "") + "/>"; }
+  function point(x, y, c, t, o) { o = o || {}; return "<circle cx='" + x + "' cy='" + y + "' r='5.5' fill='" + (c || C.ROUGE) + "' stroke='#fff' stroke-width='1.5'/>" + (t ? txt(x + (o.dx == null ? 10 : o.dx), y + (o.dy == null ? -8 : o.dy), t, { s: o.s || 12, c: c || C.ROUGE, a: o.a || "start" }) : ""); }
+  function rect(x, y, w, h, f, o) { o = o || {}; return "<rect x='" + x + "' y='" + y + "' width='" + w + "' height='" + h + "' rx='" + (o.rx || 0) + "' fill='" + f + "'" + (o.st ? " stroke='" + o.st + "'" : "") + "/>"; }
+  function bulle(x, y, w, t, c) { return "<rect x='" + x + "' y='" + y + "' width='" + w + "' height='28' rx='12' fill='#fff' stroke='" + (c || "#C9D2E3") + "'/>" + txt(x + w / 2, y + 19, t, { s: 11 }); }
+  function perso(x, y, peau, habit) { return "<circle cx='" + x + "' cy='" + y + "' r='11' fill='" + peau + "'/><path d='M" + (x - 14) + " " + (y + 50) + "q0 -36 14 -36t14 36Z' fill='" + habit + "'/><path d='M" + (x - 6) + " " + (y + 50) + "v26M" + (x + 6) + " " + (y + 50) + "v26' stroke='#2E3445' stroke-width='5'/>"; }
+  function fleche(x1, y1, x2, y2, c) {
+    var a = Math.atan2(y2 - y1, x2 - x1), k = 9, p1 = [x2 - k * Math.cos(a - 0.4), y2 - k * Math.sin(a - 0.4)], p2 = [x2 - k * Math.cos(a + 0.4), y2 - k * Math.sin(a + 0.4)];
+    return seg(x1, y1, x2, y2, c, 2.2) + "<path d='M" + x2 + " " + y2 + "L" + p1[0].toFixed(1) + " " + p1[1].toFixed(1) + "L" + p2[0].toFixed(1) + " " + p2[1].toFixed(1) + "Z' fill='" + (c || C.NUIT) + "'/>";
+  }
+  /* QCM : [question, bonne, faux1, faux2, explication] ; la bonne réponse change de place. */
+  function qcm(liste) { return liste.map(function (x, i) { var b = i % 3, r = [x[2], x[3]]; r.splice(b, 0, x[1]); return { q: x[0], r: r, b: b, e: x[4] }; }); }
+  /* Remplace une leçon : garde les champs serveur de l'ancienne version (examen, scènes, clé) s'ils existent. */
+  function poser(id, o) {
+    var a = window.VRT_LECONS[id];
+    if (a) ["c", "m", "rang", "cle", "examen", "scenes"].forEach(function (k) { if (a[k] != null && o[k] == null) o[k] = a[k]; });
+    VRT_L(id, o);
+  }
+  return { C: C, txt: txt, svg: svg, pl2: pl2, pl3: pl3, F: F, def: def, ex: ex, astuce: astuce, attention: attention, formule: formule, methode: methode, tableau: tableau,
+    seg: seg, ligne: ligne, point: point, rect: rect, bulle: bulle, perso: perso, fleche: fleche, qcm: qcm, poser: poser };
+})();
+
+/* Leçon APPROFONDIE (validée le 22/12/2026, ex-leçon-test) : 2nde A Sciences r3.
+   Gabarit : apprendre_prive/sources/a1-approfondies-1re-cd-maths-1.js (enquête à 3 hypothèses, 3 parties avec
+   définition, formule, méthode, attention, à retenir, planches 2D et une planche 3D, fil qui revient à l'enquête,
+   dénouement par étapes avec formules, transfert, révision, exercice, 10 QCM) + une animation VRT_A.
+   Remplace la version courte de 2nde-a-sciences-facteurs-production (apprendre/_src/68-inter-2nde-a-c.js).
+   À placer APRÈS 68-inter-2nde-a-c.js dans apprendre/_src pour être construite. */
+(function () {
+  "use strict";
+  var NUIT = "#001136", BLEU = "#1E499B", GRIS = "#4D5163", VERT = "#17784D", ORANGE = "#C2540A", ROUGE = "#C62828";
+  function txt(x, y, t, o) { o = o || {}; return "<text x='" + x + "' y='" + y + "' text-anchor='" + (o.a || "middle") + "' font-size='" + (o.s || 12) + "' font-weight='" + (o.w || 700) + "' fill='" + (o.c || NUIT) + "'>" + t + "</text>"; }
+  function svg(w, h, alt, corps) { return "<svg viewBox='0 0 " + w + " " + h + "' role='img' aria-label='" + String(alt).replace(/'/g, "&#39;") + "' font-family='Inter,Arial,sans-serif'><rect width='" + w + "' height='" + h + "' fill='#fff'/>" + corps + "<text x='" + (w - 6) + "' y='" + (h - 5) + "' font-size='8' text-anchor='end' fill='#8A93A6'>Planche VÉRITAS</text></svg>"; }
+  function pl2(titre, legende, w, h, alt, corps) { return { type: "2D", titre: titre, legende: legende, svg: svg(w, h, alt, corps) }; }
+  function F(nom, f, calcul) { return { nom: nom, f: f, calcul: calcul }; }
+  function def(t, h) { return "<div class='def'><b>" + t + "</b>" + h + "</div>"; }
+  function ex(t, h) { return "<div class='ex'><b>" + t + "</b>" + h + "</div>"; }
+  function astuce(h) { return "<div class='astuce'><b>Astuce pour retenir</b>" + h + "</div>"; }
+  function attention(h) { return "<div class='attention'><b>Attention</b>" + h + "</div>"; }
+  function formule(h) { return "<p class='formule'>" + h + "</p>"; }
+  function methode(t, items) { return "<div class='methode'><b>" + t + "</b><ul>" + items.map(function (i) { return "<li>" + i + "</li>"; }).join("") + "</ul></div>"; }
+  function seg(x1, y1, x2, y2, c, w, tir) { return "<path d='M" + x1 + " " + y1 + "L" + x2 + " " + y2 + "' stroke='" + (c || NUIT) + "' stroke-width='" + (w || 2.5) + "'" + (tir ? " stroke-dasharray='7 5'" : "") + " fill='none'/>"; }
+  function ligne(pts, c, w, tir) { return "<polyline points='" + pts.map(function (p) { return p.join(","); }).join(" ") + "' fill='none' stroke='" + (c || NUIT) + "' stroke-width='" + (w || 2.5) + "' stroke-linejoin='round'" + (tir ? " stroke-dasharray='7 5'" : "") + "/>"; }
+  function point(x, y, c, t, o) { o = o || {}; return "<circle cx='" + x + "' cy='" + y + "' r='5.5' fill='" + (c || ROUGE) + "' stroke='#fff' stroke-width='1.5'/>" + (t ? txt(x + (o.dx == null ? 10 : o.dx), y + (o.dy == null ? -8 : o.dy), t, { s: o.s || 12, c: c || ROUGE, a: o.a || "start" }) : ""); }
+  function bulle(x, y, w, t, c) { return "<rect x='" + x + "' y='" + y + "' width='" + w + "' height='28' rx='12' fill='#fff' stroke='" + (c || "#C9D2E3") + "'/>" + txt(x + w / 2, y + 19, t, { s: 11 }); }
+  function perso(x, y, peau, habit) { return "<circle cx='" + x + "' cy='" + y + "' r='11' fill='" + peau + "'/><path d='M" + (x - 14) + " " + (y + 50) + "q0 -36 14 -36t14 36Z' fill='" + habit + "'/><path d='M" + (x - 6) + " " + (y + 50) + "v26M" + (x + 6) + " " + (y + 50) + "v26' stroke='#2E3445' stroke-width='5'/>"; }
+  /* QCM : la bonne réponse change de place d'une question à l'autre */
+  function qcm(liste) { return liste.map(function (x, i) { var b = i % 3, r = [x[2], x[3]]; r.splice(b, 0, x[1]); return { q: x[0], r: r, b: b, e: x[4] }; }); }
+
+  /* Rendement modèle de l'essai (t/ha) : utilisé par la planche 2D et par l'animation.
+     d = dose de NPK en kg/ha ; eau = plafond fixé par l'eau (21 t/ha en saison sèche, 44 t/ha irrigué). */
+  function rendement(d, irrigue) {
+    var engrais = 18 + 27 * (1 - Math.exp(-d / 220)), plafond = irrigue ? 44 : 21, exces = d > 600 ? 1 - 0.00000015 * (d - 600) * (d - 600) : 1;
+    return Math.min(engrais, plafond) * exces;
+  }
+
+  /* ── planche 3D : les quatre parcelles de l'essai ── */
+  function parcelles3D() {
+    var o = [], P = [["A", -270, 26, 0, false], ["B", -90, 40, 1, false], ["C", 90, 78, 1, true], ["D", 270, 36, 2, false]];
+    P.forEach(function (p) {
+      var x0 = p[1], h = p[2];
+      o.push({ f: "boite", c: [x0, -6, 0], d: [150, 12, 110], coul: "#6B4423", dessus: "#8B5A2B" });
+      [-40, 0, 40].forEach(function (dx) {
+        [-30, 30].forEach(function (dz) {
+          o.push({ f: "cylindre", c: [x0 + dx, 0, dz], r: 2.5, h: h, n: 6, coul: "#3E7B2E" });
+          o.push({ f: "sphere", c: [x0 + dx, h, dz], r: 8 + h / 8, coul: p[3] === 2 ? "#9E9D24" : "#2E7D32" });
+          if (h > 34) o.push({ f: "sphere", c: [x0 + dx + 10, h - 6, dz + 10], r: 6.5, coul: "#FF1744" });
+          if (h > 60) { o.push({ f: "sphere", c: [x0 + dx - 10, h - 14, dz + 9], r: 6.5, coul: "#FF1744" }); o.push({ f: "sphere", c: [x0 + dx + 2, h - 22, dz + 12], r: 6, coul: "#FF1744" }); }
+        });
+      });
+      if (p[4]) [-30, 30].forEach(function (dz) { o.push({ f: "boite", c: [x0, 2, dz + 10], d: [140, 3, 3], coul: "#263238" }); });
+      if (p[3]) o.push({ f: "boite", c: [x0 - 62, 6, 48], d: [14, 12, 10], coul: p[3] === 2 ? ORANGE : "#F4F1EA", dessus: "#E0E0E0" });
+    });
+    return o;
+  }
+
+  VRT_L("2nde-a-sciences-facteurs-production", {
+    c: "2nde A", m: "sciences", rang: 3, titre: "L'influence de certains facteurs sur la production végétale", duree: 40,
+    accroche: "Même engrais, même semence, mêmes tomates : à Foumbot, une parcelle donne 420 kg et sa voisine 210 kg. Qu'est-ce qui manquait ?",
+    intro: "L'essai de tomates de l'oncle Njoya, à Foumbot, est ton fil rouge : à chaque partie, un indice t'aide à trancher entre trois explications.",
+    objectifs: ["citer les facteurs dont dépend la production végétale", "calculer un rendement et un gain de rendement", "définir et repérer un facteur limitant", "expliquer pourquoi un excès d'engrais ne sert à rien, voire nuit"],
+    enquete: {
+      titre: "L'essai de tomates de l'oncle Njoya",
+      svg: svg(640, 220, "Quatre parcelles de tomates de hauteurs différentes, un tuyau de goutte-à-goutte sur la troisième, l'oncle, le voisin et une lycéenne qui discutent",
+        "<rect width='640' height='220' fill='#EAF3FB'/><circle cx='590' cy='36' r='22' fill='#F7C948'/><path d='M0 150Q160 120 320 140T640 132V220H0Z' fill='#7A9A3A'/>" +
+        [[10, 26, "A"], [120, 36, "B"], [230, 64, "C"], [340, 32, "D"]].map(function (p) {
+          var s = "<rect x='" + p[0] + "' y='160' width='95' height='40' fill='#6B4423'/>" + txt(p[0] + 47, 214, "parcelle " + p[2], { s: 10, c: "#fff" }), k;
+          for (k = 0; k < 4; k++) { var X = p[0] + 14 + k * 22; s += seg(X, 160, X, 160 - p[1], "#3E7B2E", 2.5) + "<circle cx='" + X + "' cy='" + (160 - p[1]) + "' r='" + (7 + p[1] / 9) + "' fill='" + (p[2] === "D" ? "#9E9D24" : "#2E7D32") + "'/>" + (p[1] > 34 ? "<circle cx='" + (X + 5) + "' cy='" + (166 - p[1]) + "' r='3' fill='" + ROUGE + "'/>" : ""); }
+          return s;
+        }).join("") + seg(230, 174, 325, 174, "#263238", 3) +
+        perso(612, 112, "#5A3A1E", BLEU) + perso(576, 118, "#6B4423", ORANGE) + perso(540, 124, "#4A2E1A", "#7B3F99") +
+        bulle(505, 40, 120, "Plus d'engrais !", "#F7C948") + bulle(470, 74, 90, "Et l'eau ?", "#9FC5E8")),
+      legende: "Foumbot, en pleine saison sèche : quatre parcelles de 100 m² plantées le même jour avec la même variété de tomates.",
+      contexte: "<p>L'oncle Njoya cultive des tomates à Foumbot. Pour savoir si l'engrais vaut son prix, il partage son terrain en <strong>quatre parcelles de 100 m²</strong>, plantées le même jour avec la même variété, en pleine saison sèche. Sa nièce Aïcha, en 2nde A, note tout dans un cahier.</p>",
+      documents: [{ t: "Le cahier d'Aïcha", html: "<table class='donnees'><tr><th>Parcelle</th><th>Traitement</th><th>Récolte</th></tr><tr><td>A</td><td>rien (témoin), pluie seule</td><td>180 kg</td></tr><tr><td>B</td><td>5 kg de NPK, pluie seule</td><td>210 kg</td></tr><tr><td>C</td><td>5 kg de NPK + goutte-à-goutte</td><td>420 kg</td></tr><tr><td>D</td><td>10 kg de NPK (double dose), pluie seule</td><td>205 kg, feuilles jaunies aux bords</td></tr></table>" },
+        { t: "La météo de la saison", html: "<p>De décembre à février : <strong>18 mm</strong> de pluie en tout, alors qu'un plant de tomate a besoin d'environ <strong>4 mm d'eau par jour</strong>.</p>" }],
+      question: "Pourquoi l'engrais seul a-t-il si peu augmenté la récolte, et que faut-il conseiller à l'oncle ?",
+      tache: "Calcule le rendement de chaque parcelle, compare-les, repère le facteur limitant et propose un conseil chiffré.",
+      hypotheses: ["L'oncle : l'engrais est la clé ; s'il a peu agi, c'est qu'il était de mauvaise qualité.", "Le voisin Moussa : plus on met d'engrais, plus on récolte ; il faut doubler la dose.", "Aïcha : en saison sèche, c'est l'eau qui manque ; tant qu'elle manque, l'engrais ne peut presque rien."]
+    },
+    parties: [
+      { t: "Les facteurs de la production végétale",
+        html: def("Production végétale", "Quantité de matière végétale fabriquée par les plantes grâce à la photosynthèse. Elle dépend de facteurs du milieu : la <strong>lumière</strong>, le <strong>dioxyde de carbone</strong> (CO₂), la <strong>température</strong>, l'<strong>eau</strong> et les <strong>sels minéraux</strong> (azote N, phosphore P, potassium K…).") +
+          def("Rendement", "Production obtenue par unité de surface. En agriculture, on l'exprime en tonnes par hectare (t/ha) :") +
+          formule("R = P ÷ S &nbsp;&nbsp;(P en tonnes, S en hectares ; 1 ha = 10 000 m²)") +
+          ex("Parcelle A (témoin)", "S = 100 m² = 0,01 ha ; P = 180 kg = 0,18 t. Donc R = 0,18 ÷ 0,01 = <strong>18 t/ha</strong>.") +
+          methode("Comparer des parcelles d'essai", ["une seule chose change d'une parcelle à l'autre (la variable) ;", "une parcelle <strong>témoin</strong> ne reçoit aucun traitement ;", "on ramène chaque récolte à la même unité (t/ha) avant de comparer."]) +
+          astuce("Pour passer des m² aux ha, divise par 10 000 : 100 m² = 0,01 ha."),
+        planches: [{ type: "3d", titre: "Les quatre parcelles de l'essai", legende: "Fais tourner le terrain : A (témoin), B (engrais), C (engrais + goutte-à-goutte, tuyaux noirs), D (double dose, feuillage jauni). Les plants de C sont les plus hauts et portent le plus de tomates.",
+          modele: { h: 300, rx: -24, ry: 14, echelle: 0.86, dy: 6, alt: "Quatre parcelles de terre portant chacune six plants de tomates de hauteurs différentes ; des tuyaux de goutte-à-goutte sur la troisième",
+            objets: parcelles3D(),
+            etiquettes: [{ p: [-270, 0, 60], t: "A : témoin" }, { p: [-90, 0, 60], t: "B : engrais" }, { p: [90, 75, 0], t: "C : engrais + eau" }, { p: [270, 0, 60], t: "D : double dose", cote: "d" }] } }],
+        fil: { html: "<p>Ramenées à l'hectare, les récoltes donnent : A = 18 t/ha, B = 0,21 ÷ 0,01 = <strong>21 t/ha</strong>, C = 0,42 ÷ 0,01 = <strong>42 t/ha</strong>, D = <strong>20,5 t/ha</strong>. Le même engrais (B et C) donne 21 ou 42 t/ha selon qu'il y a de l'eau ou non : ce n'est donc pas sa qualité qui est en cause.</p>", verdicts: [[0, "rejetee", "Même engrais en B et en C : 21 t/ha contre 42 t/ha. L'engrais n'est pas mauvais."]] },
+        retenir: "Rendement R = P ÷ S, en t/ha ; on compare toujours à une parcelle témoin." },
+      { t: "Le facteur limitant",
+        html: def("Facteur limitant", "Facteur présent en quantité insuffisante qui fixe le niveau de la production, quels que soient les autres. Augmenter un autre facteur ne sert presque à rien tant que le facteur limitant n'est pas corrigé : c'est la <strong>loi du minimum</strong>.") +
+          formule("Gain de rendement = (R − R<sub>témoin</sub>) ÷ R<sub>témoin</sub> × 100") +
+          ex("Parcelles B et C", "B : (21 − 18) ÷ 18 × 100 ≈ <strong>17 %</strong>. C : (42 − 18) ÷ 18 × 100 ≈ <strong>133 %</strong>. L'apport d'eau multiplie l'effet de l'engrais.") +
+          ex("Le besoin en eau", "Sur 90 jours, un plant a besoin d'environ 4 × 90 = 360 mm d'eau ; la saison n'en a apporté que 18 mm, soit 5 % du besoin. L'eau est de loin le facteur le plus insuffisant.") +
+          attention("Le facteur limitant n'est pas toujours le même : en saison des pluies à Foumbot, ce peut être l'azote du sol ou la lumière sous un ciel couvert."),
+        planches: [pl2("Le tonneau de la loi du minimum", "Chaque douelle est un facteur. L'eau ne monte pas plus haut que la douelle la plus courte : en saison sèche, c'est l'eau qui fixe la récolte, même si l'engrais (douelle N-P-K) est haut.", 640, 260, "Tonneau à douelles de hauteurs différentes ; l'eau déborde au niveau de la plus courte, marquée eau",
+          (function () {
+            var s = "<ellipse cx='320' cy='230' rx='150' ry='18' fill='#E0D3BD'/>", D = [["lumière", 190], ["CO₂", 180], ["chaleur", 175], ["N-P-K", 160], ["eau", 70], ["sol", 170]], k;
+            s += "<rect x='182' y='" + (230 - 100) + "' width='276' height='100' fill='#64B5F6' opacity='.55'/>" + seg(182, 130, 458, 130, BLEU, 2, true) + txt(480, 134, "niveau de récolte", { s: 11, c: BLEU, a: "start" });
+            for (k = 0; k < D.length; k++) { var x = 185 + k * 46, h = D[k][1]; s += "<rect x='" + x + "' y='" + (230 - h) + "' width='40' height='" + h + "' rx='4' fill='" + (D[k][0] === "eau" ? "#E57373" : "#B98C4E") + "' stroke='#6B4423'/>" + txt(x + 20, 230 - h - 8, D[k][0], { s: 11, c: D[k][0] === "eau" ? ROUGE : NUIT }); }
+            s += "<path d='M182 130q-20 6 -26 40' stroke='#64B5F6' stroke-width='5' fill='none'/>" + txt(110, 190, "ça déborde ici", { s: 11, c: BLEU });
+            return s;
+          })())],
+        fil: { html: "<p>L'engrais seul n'apporte que 17 % de récolte en plus, l'engrais avec de l'eau 133 % : en saison sèche, l'<strong>eau</strong> est le facteur limitant. Tant qu'elle manque, les stomates se ferment, la photosynthèse ralentit et l'azote, le phosphore et le potassium restent inutilisés dans le sol.</p>", verdicts: [[2, "validee", "Gain : 17 % avec l'engrais seul, 133 % avec engrais + eau. L'eau était le facteur limitant."]] },
+        retenir: "Le facteur le plus insuffisant fixe la production : on le corrige en premier." },
+      { t: "La dose d'engrais : ni trop peu, ni trop",
+        html: def("Dose optimale", "Quantité d'engrais au-delà de laquelle le rendement n'augmente plus. Au-delà, un <strong>excès</strong> brûle les racines (le sol devient trop salé), gaspille l'argent et pollue les rivières.") +
+          formule("Dose par hectare = dose sur la parcelle ÷ S &nbsp;: 5 kg ÷ 0,01 ha = 500 kg/ha") +
+          ex("Parcelle D", "10 kg sur 0,01 ha, soit 1 000 kg/ha : 20,5 t/ha, moins que B (21 t/ha) qui en a reçu deux fois moins. Les bords jaunis des feuilles sont des brûlures d'excès d'engrais.") +
+          methode("Lire une courbe de réponse à l'engrais", ["décrire les phases : hausse, plateau, éventuelle baisse ;", "repérer le plateau : un autre facteur est devenu limitant ;", "lire la dose à partir de laquelle la courbe ne monte plus : c'est la dose optimale."]) +
+          attention("Le plateau dépend des autres facteurs : avec le goutte-à-goutte, il monte (l'eau n'est plus limitante) et la dose utile peut être plus élevée."),
+        planches: [pl2("Le rendement selon la dose de NPK", "En saison sèche (courbe rouge), le rendement plafonne vers 21 t/ha dès 150 kg/ha : l'eau limite. Avec le goutte-à-goutte (courbe bleue), le plafond monte à 42 t/ha pour 500 kg/ha. Au-delà de 600 kg/ha, l'excès fait baisser la récolte.", 640, 260, "Deux courbes de rendement en fonction de la dose d'engrais, l'une plafonnant à vingt et une tonnes, l'autre montant à quarante-deux tonnes",
+          (function () {
+            var X = function (d) { return 70 + d * 0.5; }, Y = function (r) { return 220 - r * 4; }, sec = [], irr = [], d;
+            for (d = 0; d <= 1000; d += 25) { sec.push([X(d).toFixed(1), Y(rendement(d, false)).toFixed(1)]); irr.push([X(d).toFixed(1), Y(rendement(d, true)).toFixed(1)]); }
+            var s = seg(70, 220, 590, 220, GRIS, 1.5) + seg(70, 220, 70, 30, GRIS, 1.5) + txt(596, 224, "dose (kg/ha)", { s: 10.5, c: GRIS, a: "start" }) + txt(76, 26, "R (t/ha)", { s: 10.5, c: GRIS, a: "start" });
+            [0, 250, 500, 750, 1000].forEach(function (v) { s += seg(X(v), 216, X(v), 224, GRIS, 1.5) + txt(X(v), 238, String(v), { s: 10, c: GRIS }); });
+            [10, 20, 30, 40].forEach(function (v) { s += seg(66, Y(v), 74, Y(v), GRIS, 1.5) + txt(60, Y(v) + 4, String(v), { s: 10, c: GRIS, a: "end" }); });
+            s += ligne(sec, ROUGE, 3) + ligne(irr, BLEU, 3);
+            s += point(X(0), Y(18), GRIS, "A", { dx: 8, dy: 16 }) + point(X(500), Y(21), ROUGE, "B", { dy: 18 }) + point(X(500), Y(rendement(500, true)), BLEU, "C") + point(X(1000), Y(20.5), ORANGE, "D", { dx: -18, dy: 18 });
+            return s;
+          })())],
+        fil: { html: "<p>La parcelle D a reçu 1 000 kg/ha de NPK, deux fois la dose de B, et a donné 20,5 t/ha, un peu <strong>moins</strong> que B. Doubler l'engrais n'a rien rapporté : l'eau limitait déjà, et l'excès a brûlé les feuilles. L'argent du second sac est perdu.</p>", verdicts: [[1, "rejetee", "Double dose (D) : 20,5 t/ha, moins que B (21 t/ha). Au-delà de l'optimum, l'excès nuit."]] },
+        retenir: "Au-delà de la dose optimale, l'engrais ne sert plus et peut nuire." }
+    ],
+    denouement: {
+      titre: "Le conseil d'Aïcha : d'abord l'eau, puis la bonne dose",
+      etapes: ["Ramenés à l'hectare, les rendements sont 18, 21, 42 et 20,5 t/ha (indice 1).", "Le gain passe de 17 % (engrais seul) à 133 % (engrais + eau) : l'eau est le facteur limitant (indice 2).", "Doubler la dose (D) n'apporte rien et brûle les feuilles (indice 3)."],
+      formules: [
+        F("Surface", "100 m² ÷ 10 000", "0,01 ha"),
+        F("Rendement de A", "R = P ÷ S = 0,18 ÷ 0,01", "18 t/ha"),
+        F("Rendements de B, C, D", "0,21 ÷ 0,01 ; 0,42 ÷ 0,01 ; 0,205 ÷ 0,01", "21 ; 42 ; 20,5 t/ha"),
+        F("Gain de B", "(21 − 18) ÷ 18 × 100", "≈ 17 %"),
+        F("Gain de C", "(42 − 18) ÷ 18 × 100", "≈ 133 %"),
+        F("Dose de B", "5 kg ÷ 0,01 ha", "500 kg/ha")
+      ],
+      reponse: "<p>Les rendements sont de 18 t/ha pour le témoin A, 21 t/ha avec l'engrais seul (B), 42 t/ha avec l'engrais et le goutte-à-goutte (C) et 20,5 t/ha avec la double dose (D). Le même engrais donne 21 ou 42 t/ha selon l'eau disponible : il n'est donc pas de mauvaise qualité (l'oncle se trompait). En saison sèche, la pluie n'a couvert que 5 % du besoin des plants : l'<strong>eau est le facteur limitant</strong>, et tant qu'elle manque l'engrais ne fait gagner que 17 % (Aïcha avait raison). Doubler la dose (D) n'apporte rien et brûle les feuilles : au-delà de l'optimum, l'engrais est gaspillé (Moussa se trompait). Conseil : installer d'abord l'irrigation, puis garder la dose de 500 kg/ha de NPK ; la récolte passe de 180 à 420 kg sur 100 m².</p>",
+      transfert: "<p>Sur une parcelle de 250 m² irriguée mais sans engrais, une voisine récolte 600 kg de tomates. Calcule son rendement et le gain par rapport au témoin A. Quel facteur est sans doute limitant chez elle ? <em>(R = 0,6 ÷ 0,025 = 24 t/ha ; gain ≈ 33 % ; les sels minéraux, puisque l'eau ne manque plus.)</em></p>"
+    },
+    apc: { situation: "Deux parcelles de tomates voisines, à Foumbot, reçoivent le même engrais en saison sèche, mais l'une produit deux fois plus que l'autre.", tache: "Calcule les rendements, repère le facteur limitant et propose un conseil chiffré au producteur." },
+    revision: ["Facteurs de la production végétale : lumière, CO₂, température, eau, sels minéraux.", "Rendement R = P ÷ S, en t/ha (1 ha = 10 000 m²).", "Gain = (R − R témoin) ÷ R témoin × 100.", "Facteur limitant : le plus insuffisant fixe la production (loi du minimum).", "Au-delà de la dose optimale, l'engrais est gaspillé et peut nuire."],
+    exo: "<p>Un champ de maïs de 2 500 m² produit 1,5 t sans engrais et 2,4 t avec 125 kg de NPK. Calcule les deux rendements, le gain en pourcentage et la dose de NPK par hectare. <em>(6 t/ha et 9,6 t/ha ; gain 60 % ; 500 kg/ha.)</em></p>",
+    quiz: qcm([
+      ["100 m² correspondent à :", "0,01 ha", "0,1 ha", "1 ha", "1 ha = 10 000 m²."],
+      ["Le rendement d'une parcelle de 0,01 ha qui produit 0,18 t est :", "18 t/ha", "1,8 t/ha", "180 t/ha", "R = 0,18 ÷ 0,01."],
+      ["Un facteur limitant est :", "le facteur le plus insuffisant", "le facteur le plus abondant", "toujours l'engrais", "Loi du minimum."],
+      ["En saison sèche à Foumbot, le facteur limitant de l'essai est :", "l'eau", "la lumière", "le CO₂", "La pluie couvre 5 % du besoin."],
+      ["Le gain de rendement de C (42 t/ha) par rapport à A (18 t/ha) est d'environ :", "133 %", "24 %", "57 %", "(42 − 18) ÷ 18 × 100."],
+      ["Une parcelle témoin sert à :", "comparer avec les parcelles traitées", "recevoir le plus d'engrais", "remplacer l'irrigation", "Elle ne reçoit aucun traitement."],
+      ["Doubler la dose d'engrais au-delà de l'optimum :", "n'augmente plus le rendement et peut nuire", "double toujours la récolte", "remplace l'eau", "Parcelle D."],
+      ["5 kg d'engrais sur 0,01 ha correspondent à :", "500 kg/ha", "50 kg/ha", "5 000 kg/ha", "5 ÷ 0,01."],
+      ["Sur une courbe de réponse, le plateau signifie :", "qu'un autre facteur est devenu limitant", "que la plante est morte", "que l'engrais est de mauvaise qualité", "Changement de facteur limitant."],
+      ["Quand l'eau manque, les stomates :", "se ferment et la photosynthèse ralentit", "s'ouvrent davantage", "absorbent l'engrais", "Limiter les pertes d'eau."]
+    ])
+  });
+
+  /* Animation : l'élève règle la dose de NPK et l'irrigation, et voit le rendement et le facteur limitant. */
+  VRT_A("2nde-a-sciences-facteurs-production", 2, "Règle l'engrais et l'eau, observe la récolte", function (el) {
+    el.innerHTML = "<div style='display:flex;flex-wrap:wrap;gap:10px 20px;align-items:end'><label class='labo-c'><span>Dose de NPK : <b data-dv>500</b> kg/ha</span><input type='range' min='0' max='1000' step='25' value='500' data-d style='width:220px'></label>" +
+      "<label class='labo-c' style='display:flex;gap:6px;align-items:center'><input type='checkbox' data-i> goutte-à-goutte</label></div><div data-g style='margin-top:10px'></div><p data-r style='margin:8px 0 0'></p>";
+    var D = el.querySelector("[data-d]"), I = el.querySelector("[data-i]");
+    function maj() {
+      var d = +D.value, irr = I.checked, r = rendement(d, irr), kg = Math.round(r * 10), sec = rendement(d, false), s = "", k;
+      el.querySelector("[data-dv]").textContent = d;
+      s += "<rect width='470' height='120' fill='#F3EFE2'/><rect x='20' y='" + (110 - r * 2.2).toFixed(1) + "' width='70' height='" + (r * 2.2).toFixed(1) + "' fill='" + (irr ? BLEU : ROUGE) + "'/>" + txt(55, (104 - r * 2.2).toFixed(1), String(Math.round(r * 10) / 10).replace(".", ",") + " t/ha", { s: 11 });
+      for (k = 0; k < Math.min(30, Math.round(kg / 15)); k++) s += "<circle cx='" + (130 + (k % 15) * 22) + "' cy='" + (40 + Math.floor(k / 15) * 30) + "' r='9' fill='" + ROUGE + "'/>";
+      s += txt(300, 108, "récolte sur 100 m² : " + kg + " kg", { s: 12 });
+      el.querySelector("[data-g]").innerHTML = "<svg viewBox='0 0 470 120' style='max-width:520px;width:100%' role='img' aria-label='Barre de rendement et tomates récoltées'>" + s + "</svg>";
+      var lim = !irr && sec >= 20.9 ? "l'<b>eau</b> est le facteur limitant : ajoute du goutte-à-goutte." : d > 600 ? "<b>excès d'engrais</b> : la récolte baisse et le sol se sale." : d < 400 ? "les <b>sels minéraux</b> limitent : la dose est trop faible." : "bon équilibre eau-engrais.";
+      el.querySelector("[data-r]").innerHTML = "R = " + String(Math.round(r * 10) / 10).replace(".", ",") + " t/ha · gain par rapport au témoin : " + Math.round((r - 18) / 18 * 100) + " % · " + lim;
+    }
+    D.addEventListener("input", maj); I.addEventListener("change", maj); maj();
+  });
+})();
+
+/* Leçons APPROFONDIES — lot 1a (22/12/2026) : 6e Sciences r1, r2, r3 ; 5e Mathématiques r2.
+   Remplacent les versions courtes de 65-inter-6e.js et 66-inter-5e-a.js. Outils : 70-approf-00-outils.js. */
+(function () {
+  "use strict";
+  var A = window.VRT_AP, K = A.C, txt = A.txt, seg = A.seg, rect = A.rect, def = A.def, ex = A.ex, formule = A.formule, methode = A.methode,
+    attention = A.attention, astuce = A.astuce, F = A.F, tableau = A.tableau, point = A.point, ligne = A.ligne;
+  var MOIS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+
+  /* ═══════════ 6e SCIENCES r1 — LE CLIMAT ET LA PRODUCTION VÉGÉTALE ═══════════ */
+  var PG = [0, 0, 3, 30, 110, 150, 190, 230, 180, 60, 2, 0], TG = [27, 29, 32, 33, 31, 28, 27, 26, 27, 28, 28, 27];
+  var PB = [20, 50, 130, 180, 200, 200, 220, 230, 250, 200, 50, 20];
+  function champs3D() {
+    var o = [], k;
+    o.push({ f: "boite", c: [-150, -6, 0], d: [220, 12, 160], coul: "#C9A46A", dessus: "#E2C48F" });
+    o.push({ f: "boite", c: [150, -6, 0], d: [220, 12, 160], coul: "#5D4037", dessus: "#6D4C41" });
+    for (k = 0; k < 9; k++) {
+      var x = -220 + (k % 3) * 70, z = -50 + Math.floor(k / 3) * 50;
+      o.push({ f: "cone", c: [x, 0, z], r: 4, h: 10, coul: "#A1887F" });
+      var X = 80 + (k % 3) * 70;
+      o.push({ f: "cylindre", c: [X, 0, z], r: 3, h: 90, n: 6, coul: "#558B2F" });
+      o.push({ f: "boite", c: [X + 10, 50, z], d: [22, 3, 5], coul: "#7CB342" });
+      o.push({ f: "boite", c: [X - 10, 70, z], d: [22, 3, 5], coul: "#7CB342" });
+      o.push({ f: "cylindre", c: [X + 4, 58, z + 4], r: 5, h: 18, n: 8, coul: "#FBC02D" });
+    }
+    o.push({ f: "sphere", c: [-150, 190, -40], r: 30, coul: "#FFB300" });
+    [[120, 200], [150, 210], [180, 200], [150, 190]].forEach(function (p) { o.push({ f: "sphere", c: [p[0], p[1], -40], r: 24, coul: "#90A4AE" }); });
+    [[110, 150], [140, 130], [170, 155], [195, 135]].forEach(function (p) { o.push({ f: "cylindre", c: [p[0], p[1], -40], r: 2, h: 14, n: 5, coul: "#42A5F5" }); });
+    return o;
+  }
+  A.poser("6e-sciences-climat", {
+    c: "6e", m: "sciences", rang: 1, titre: "L'influence du climat sur la production végétale", duree: 40,
+    accroche: "Même semence, même jour de semis : à Bafoussam, le maïs de Tante Mireille pousse ; à Garoua, celui de Tante Aïssatou sèche sur place. Pourquoi ?",
+    intro: "Deux sœurs, deux champs de maïs, deux climats : c'est ton fil rouge. À chaque partie, un indice t'aide à trancher entre trois explications.",
+    objectifs: ["nommer les éléments du climat", "calculer un total de pluies et une température moyenne", "reconnaître un mois sec et un mois humide", "choisir la bonne période de semis"],
+    enquete: {
+      titre: "Le maïs qui n'a pas levé à Garoua",
+      svg: A.svg(640, 210, "À gauche un champ sec et craquelé sous le soleil à Garoua, à droite un champ de maïs vert sous la pluie à Bafoussam",
+        rect(0, 0, 320, 210, "#FFF3D6") + rect(320, 0, 320, 210, "#E3EEF7") + "<circle cx='70' cy='45' r='26' fill='#FFB300'/>" +
+        rect(0, 150, 320, 60, "#D7B98A") + [40, 110, 180, 250].map(function (x) { return "<path d='M" + x + " 165l12 10l-6 12l14 8' stroke='#8D6E63' stroke-width='2' fill='none'/>" + "<path d='M" + (x + 20) + " 152l-3 -8l6 0Z' fill='#A1887F'/>"; }).join("") +
+        "<ellipse cx='470' cy='40' rx='70' ry='22' fill='#90A4AE'/>" + [430, 460, 490, 520].map(function (x) { return seg(x, 66, x - 6, 84, "#42A5F5", 2); }).join("") + rect(320, 150, 320, 60, "#6D4C41") +
+        [360, 410, 460, 510, 560, 600].map(function (x) { return seg(x, 150, x, 92, "#558B2F", 3) + "<path d='M" + x + " 118q16 -6 22 -18M" + x + " 106q-16 -4 -20 -16' stroke='#7CB342' stroke-width='3' fill='none'/>"; }).join("") +
+        txt(160, 200, "Garoua (Nord)", { s: 12, c: "#5D4037" }) + txt(480, 200, "Bafoussam (Ouest)", { s: 12, c: "#fff" }) + A.bulle(150, 20, 150, "Semé le 10 mars…", "#F7C948")),
+      legende: "Le 10 mars, les deux sœurs sèment la même variété de maïs, achetée au même magasin.",
+      contexte: "<p>Tante Aïssatou habite Garoua, dans le Nord ; sa sœur Mireille habite Bafoussam, dans l'Ouest. Le <strong>10 mars</strong>, elles sèment le même jour la même variété de maïs, achetée au même magasin. Trois semaines plus tard, le champ de Bafoussam est vert ; à Garoua, rien n'a levé, et les quelques pousses ont séché. Ton cousin a recopié les relevés de la météo des deux villes.</p>",
+      documents: [{ t: "Les pluies (mm) et la température (°C) à Garoua", html: tableau(["Mois"].concat(MOIS), [["Pluie"].concat(PG), ["T (°C)"].concat(TG)]) },
+        { t: "Les pluies (mm) à Bafoussam", html: tableau(["Mois"].concat(MOIS), [["Pluie"].concat(PB)]) + "<p>À Bafoussam, la température reste proche de <strong>20 °C</strong> toute l'année. Le maïs a besoin d'environ <strong>500 à 800 mm</strong> d'eau pendant son cycle de <strong>4 mois</strong>, et d'une température de 20 à 30 °C.</p>" }],
+      question: "Pourquoi le maïs n'a-t-il pas levé à Garoua, et quand Tante Aïssatou doit-elle semer ?",
+      tache: "Compare les deux climats, repère les mois secs et humides de Garoua, puis propose une date de semis justifiée par un calcul.",
+      hypotheses: ["La grand-mère : la semence de Garoua était mauvaise.", "Le cousin : il fait trop chaud à Garoua, le maïs ne peut pas y pousser.", "Toi : en mars, il ne pleut pas à Garoua ; il faut semer au début de la saison des pluies."]
+    },
+    parties: [
+      { t: "Le climat et ses éléments",
+        html: def("Climat", "Ensemble des temps qu'il fait en un lieu, observés pendant de nombreuses années. Ses principaux éléments sont la <strong>température</strong>, les <strong>précipitations</strong> (pluies), l'<strong>ensoleillement</strong> et le <strong>vent</strong>.") +
+          formule("Total annuel des pluies = somme des pluies des 12 mois &nbsp;·&nbsp; Température moyenne = somme des 12 températures ÷ 12") +
+          ex("Garoua", "Pluies : 0 + 0 + 3 + 30 + 110 + 150 + 190 + 230 + 180 + 60 + 2 + 0 = <strong>955 mm</strong>. Températures : 343 ÷ 12 ≈ <strong>28,6 °C</strong>.") +
+          ex("Bafoussam", "Pluies : 20 + 50 + 130 + 180 + 200 + 200 + 220 + 230 + 250 + 200 + 50 + 20 = <strong>1 750 mm</strong>, presque deux fois plus qu'à Garoua.") +
+          methode("Lire un relevé climatique", ["repérer l'unité (mm pour les pluies, °C pour la température) ;", "calculer le total des pluies et la moyenne des températures ;", "repérer les mois les plus pluvieux et les mois sans pluie."]) +
+          astuce("1 mm de pluie, c'est 1 litre d'eau tombé sur 1 m² de sol."),
+        planches: [A.pl3("Deux champs, deux climats", "Fais tourner la scène : à gauche, le champ de Garoua en mars, sol sec et craquelé sous le soleil, pousses mortes ; à droite, le champ de Bafoussam sous la pluie, maïs en épis.",
+          { h: 300, rx: -20, ry: 18, echelle: 0.85, dy: 10, alt: "Un champ sec sous le soleil et un champ de maïs vert sous un nuage de pluie", objets: champs3D(),
+            etiquettes: [{ p: [-150, 0, 80], t: "Garoua : sol sec" }, { p: [150, 0, 80], t: "Bafoussam : maïs" }, { p: [-150, 220, -40], t: "soleil" }, { p: [190, 215, -40], t: "nuage de pluie", cote: "d" }] })],
+        fil: { html: "<p>Garoua reçoit 955 mm de pluie par an, Bafoussam 1 750 mm. La même semence a levé à Bafoussam : elle n'était donc pas mauvaise. La différence vient du climat des deux villes.</p>", verdicts: [[0, "rejetee", "La même semence a levé à Bafoussam : elle était bonne."]] },
+        retenir: "Climat : température, pluies, ensoleillement, vent, observés sur des années." },
+      { t: "Mois secs et mois humides",
+        html: def("Mois sec, mois humide", "Un mois est <strong>sec</strong> quand les pluies (en mm) sont inférieures au double de la température (en °C). Sinon, il est <strong>humide</strong>.") +
+          formule("Mois sec : P &lt; 2 × T &nbsp;·&nbsp; Mois humide : P ≥ 2 × T") +
+          ex("Mars à Garoua", "P = 3 mm et 2 × T = 2 × 32 = 64 ; 3 &lt; 64 : mars est un mois <strong>sec</strong>.") +
+          ex("Juin à Garoua", "P = 150 mm et 2 × T = 2 × 28 = 56 ; 150 ≥ 56 : juin est un mois <strong>humide</strong>.") +
+          ex("Mars à Bafoussam", "P = 130 mm et 2 × T = 2 × 20 = 40 ; 130 ≥ 40 : mars est déjà <strong>humide</strong> à Bafoussam.") +
+          attention("Un mois chaud n'est pas forcément sec : ce qui compte, c'est la pluie comparée à la chaleur, qui fait évaporer l'eau."),
+        planches: [A.pl2("Le diagramme ombrothermique de Garoua", "Les barres bleues sont les pluies, la ligne rouge le double de la température. Quand la barre passe au-dessus de la ligne, le mois est humide : de mai à octobre à Garoua.", 640, 260, "Diagramme en barres des pluies de Garoua avec la courbe du double de la température",
+          (function () {
+            var s = seg(60, 220, 600, 220, K.GRIS, 1.5) + seg(60, 220, 60, 40, K.GRIS, 1.5) + txt(66, 34, "mm", { s: 10.5, c: K.GRIS, a: "start" }), pts = [], k;
+            [0, 50, 100, 150, 200].forEach(function (v) { s += seg(56, 220 - v * 0.75, 64, 220 - v * 0.75, K.GRIS, 1.5) + txt(50, 224 - v * 0.75, String(v), { s: 10, c: K.GRIS, a: "end" }); });
+            for (k = 0; k < 12; k++) {
+              var x = 72 + k * 44, h = PG[k] * 0.75, hum = PG[k] >= 2 * TG[k];
+              s += rect(x, 220 - h, 30, h, hum ? K.BLEU : "#90CAF9") + txt(x + 15, 236, MOIS[k], { s: 11, c: hum ? K.BLEU : K.GRIS });
+              pts.push([x + 15, (220 - 2 * TG[k] * 0.75).toFixed(1)]);
+            }
+            s += ligne(pts, K.ROUGE, 3) + txt(600, 160, "2 × T", { s: 11, c: K.ROUGE, a: "end" }) + rect(248, 28, 264, 20, "#E3F2FD", { rx: 6 }) + txt(380, 42, "mois humides : mai à octobre", { s: 11, c: K.BLEU });
+            return s;
+          })())],
+        fil: { html: "<p>En mars, Garoua ne reçoit que 3 mm de pluie pour une température de 32 °C : 3 &lt; 64, c'est un mois sec. Les graines ont manqué d'eau pour germer et les rares pousses ont séché. À Bafoussam, mars est déjà humide (130 ≥ 40). Ce n'est pas la chaleur seule qui gêne : c'est le manque d'eau pendant la saison sèche.</p>", verdicts: [[1, "precisee", "La chaleur n'est pas en cause seule : c'est le manque d'eau en saison sèche (mars : 3 mm)."]] },
+        retenir: "Mois sec si P < 2 × T ; à Garoua, les mois humides vont de mai à octobre." },
+      { t: "Le climat commande le calendrier agricole",
+        html: def("Calendrier agricole", "Ensemble des dates des travaux des champs (préparation, semis, entretien, récolte), réglé sur les saisons du climat local.") +
+          formule("Eau reçue pendant le cycle = somme des pluies des mois du cycle") +
+          ex("Semis début juin à Garoua", "Cycle de 4 mois : juin, juillet, août, septembre. Pluie reçue : 150 + 190 + 230 + 180 = <strong>750 mm</strong>, dans l'intervalle 500 à 800 mm. Températures : 26 à 28 °C, dans l'intervalle 20 à 30 °C.") +
+          ex("Semis en mars à Garoua", "Mars, avril, mai, juin : 3 + 30 + 110 + 150 = <strong>293 mm</strong> seulement, et les premières semaines sans eau du tout.") +
+          methode("Choisir une date de semis", ["repérer les mois humides ;", "compter la durée du cycle de la plante ;", "vérifier que la pluie du cycle couvre son besoin ;", "semer quand les pluies sont bien installées."]) +
+          attention("Au Nord, la saison des pluies est courte : on préfère des variétés à cycle court (90 à 110 jours) et des cultures adaptées comme le mil, le sorgho, le coton ou l'arachide."),
+        planches: [A.pl2("Le calendrier du maïs à Garoua", "Le semis de mars tombe en saison sèche ; le semis de juin profite de quatre mois humides : 750 mm de pluie pendant le cycle.", 640, 190, "Bande des douze mois avec saison sèche en jaune et saison des pluies en bleu, et deux flèches de cycle du maïs",
+          (function () {
+            var s = "", k;
+            for (k = 0; k < 12; k++) { var hum = PG[k] >= 2 * TG[k]; s += rect(40 + k * 48, 70, 46, 40, hum ? "#BBDEFB" : "#FFE0A3") + txt(63 + k * 48, 95, MOIS[k], { s: 12, c: hum ? K.BLEU : "#8D6E63" }); }
+            s += A.fleche(112, 140, 300, 140, K.ROUGE) + txt(206, 160, "semis de mars : 293 mm", { s: 11, c: K.ROUGE });
+            s += A.fleche(280, 40, 472, 40, K.VERT) + txt(376, 30, "semis de juin : 750 mm", { s: 11, c: K.VERT });
+            return s + txt(150, 128, "saison sèche", { s: 10.5, c: "#8D6E63" }) + txt(400, 128, "saison des pluies", { s: 10.5, c: K.BLEU });
+          })())],
+        fil: { html: "<p>En semant début juin, le maïs reçoit 750 mm de pluie en quatre mois, à 26-28 °C : exactement ce dont il a besoin. Le climat de Garoua permet donc de cultiver le maïs, à condition de suivre son calendrier.</p>", verdicts: [[2, "validee", "Semis de juin : 750 mm en 4 mois, dans le besoin du maïs (500 à 800 mm)."]] },
+        retenir: "On sème au début de la saison des pluies, pour que le cycle entier reçoive assez d'eau." }
+    ],
+    denouement: {
+      titre: "Semer en juin à Garoua",
+      etapes: ["La même semence a levé à Bafoussam : elle était bonne (indice 1).", "Mars est un mois sec à Garoua : 3 mm contre 2 × 32 = 64 (indice 2).", "Un semis début juin reçoit 750 mm en 4 mois (indice 3)."],
+      formules: [F("Total annuel à Garoua", "0 + 0 + 3 + … + 2 + 0", "955 mm"), F("Température moyenne", "343 ÷ 12", "≈ 28,6 °C"), F("Mars", "P = 3 ; 2 × T = 64", "3 < 64 : sec"), F("Juin", "P = 150 ; 2 × T = 56", "150 ≥ 56 : humide"), F("Pluie du cycle juin-septembre", "150 + 190 + 230 + 180", "750 mm")],
+      reponse: "<p>La semence n'était pas mauvaise : elle a levé à Bafoussam, où mars est déjà un mois humide (130 mm ≥ 40). À Garoua, mars est un mois sec : 3 mm de pluie pour 32 °C (3 &lt; 64). Les graines n'ont pas eu d'eau pour germer. La chaleur n'est pas le vrai problème : pendant les mois humides (mai à octobre), il fait 26 à 31 °C, ce que le maïs supporte. Tante Aïssatou doit semer <strong>début juin</strong>, quand les pluies sont installées : de juin à septembre, le maïs recevra 150 + 190 + 230 + 180 = 750 mm, dans son besoin de 500 à 800 mm.</p>",
+      transfert: "<p>À Bafoussam, novembre reçoit 50 mm et décembre 20 mm, pour 20 °C. Ces mois sont-ils secs ou humides ? <em>(2 × 20 = 40 : novembre humide car 50 ≥ 40 ; décembre sec car 20 &lt; 40.)</em></p>"
+    },
+    apc: { situation: "Deux sœurs ont semé le même maïs le même jour, l'une à Garoua, l'autre à Bafoussam ; seul le champ de Bafoussam a levé.", tache: "Explique le rôle du climat et propose une date de semis pour Garoua, calcul à l'appui." },
+    revision: ["Climat : température, pluies, ensoleillement, vent, sur de longues années.", "Total des pluies = somme des 12 mois ; température moyenne = somme ÷ 12.", "Mois sec si P < 2 × T, humide sinon.", "On sème au début de la saison des pluies ; la pluie du cycle doit couvrir le besoin de la plante."],
+    exo: "<p>À Maroua, on relève : juin 80 mm et 31 °C ; juillet 180 mm et 28 °C ; août 220 mm et 27 °C ; septembre 120 mm et 28 °C. Quels mois sont humides ? Quelle pluie reçoit un sorgho semé fin juin pour un cycle de trois mois (juillet à septembre) ? <em>(Doubles des températures : 62, 56, 54 et 56 ; 80, 180, 220 et 120 sont plus grands : les quatre mois sont humides. Pluie du cycle : 180 + 220 + 120 = 520 mm.)</em></p>",
+    quiz: A.qcm([
+      ["Un élément du climat est :", "la température", "le relief", "la nature du sol", "Température, pluies, ensoleillement, vent."],
+      ["Les pluies se mesurent en :", "millimètres", "degrés", "kilogrammes", "1 mm = 1 L d'eau par m²."],
+      ["La température moyenne d'un lieu se calcule en :", "divisant la somme des 12 températures par 12", "prenant la plus forte température", "additionnant les pluies", "Moyenne."],
+      ["Un mois est sec quand :", "P < 2 × T", "P > 2 × T", "T > 30 °C", "Règle du double."],
+      ["À Garoua, mars (3 mm, 32 °C) est un mois :", "sec", "humide", "très pluvieux", "3 < 64."],
+      ["Le total des pluies de Garoua est :", "955 mm", "1 750 mm", "343 mm", "Somme des 12 mois."],
+      ["Le maïs semé en mars à Garoua n'a pas levé parce que :", "les graines ont manqué d'eau", "la semence était mauvaise", "le sol était trop froid", "Mois sec."],
+      ["La meilleure date de semis du maïs à Garoua est :", "début juin", "début mars", "fin novembre", "Début de la saison des pluies."],
+      ["De juin à septembre, le maïs de Garoua reçoit :", "750 mm", "293 mm", "955 mm", "150 + 190 + 230 + 180."],
+      ["Au Nord, on choisit de préférence des variétés :", "à cycle court", "à cycle très long", "qui ont besoin de beaucoup d'eau", "Saison des pluies courte."]
+    ])
+  });
+
+  /* ═══════════ 6e SCIENCES r2 — LE SOL ET LA PRODUCTION VÉGÉTALE ═══════════ */
+  function bocal3D() {
+    var o = [];
+    o.push({ f: "cylindre", c: [0, 0, 0], r: 62, h: 8, n: 24, coul: "#8D6E63", dessus: "#795548", ec: [0, 0, 0] });
+    o.push({ f: "cylindre", c: [0, 8, 0], r: 60, h: 32, n: 24, coul: "#E0C068", dessus: "#EBCF84", ec: [0, 10, 0] });
+    o.push({ f: "cylindre", c: [0, 40, 0], r: 60, h: 16, n: 24, coul: "#A1887F", dessus: "#B09A90", ec: [0, 25, 0] });
+    o.push({ f: "cylindre", c: [0, 56, 0], r: 60, h: 8, n: 24, coul: "#BF8F6A", dessus: "#CDA284", ec: [0, 40, 0] });
+    o.push({ f: "cylindre", c: [0, 64, 0], r: 60, h: 70, n: 24, coul: "#B3E5FC", dessus: "#D7F0FB", ec: [0, 55, 0] });
+    [[-30, 10], [10, -25], [35, 20], [-10, 30]].forEach(function (p) { o.push({ f: "sphere", c: [p[0], 138, p[1]], r: 6, coul: "#3E2723" }); });
+    return o;
+  }
+  A.poser("6e-sciences-sol", {
+    c: "6e", m: "sciences", rang: 2, titre: "L'influence du sol sur la production végétale et le choix des sols", duree: 40,
+    accroche: "Trois planches du jardin scolaire, trois sols, la même semaine de semis : au bout d'un mois, le maïs mesure 12, 18 ou 35 cm. Lequel est le bon sol ?",
+    intro: "Le jardin du club environnement de ton collège sert de fil rouge : trois sols, trois résultats, et trois avis à départager.",
+    objectifs: ["nommer les constituants d'un sol", "calculer la part d'un constituant et le pourcentage d'eau retenue", "expliquer pourquoi un sol trop sableux ou trop argileux pousse mal", "choisir un sol selon la culture"],
+    enquete: {
+      titre: "Les trois planches du jardin scolaire",
+      svg: A.svg(640, 200, "Trois planches de jardin : sol jaune sableux avec maïs moyen, sol gris argileux avec flaques et maïs chétif, sol noir humifère avec maïs haut",
+        rect(0, 0, 640, 200, "#EEF6E8") + [[30, "#E0C068", 54, "planche 1 : sable"], [235, "#9E9E9E", 36, "planche 2 : argile"], [440, "#4E342E", 105, "planche 3 : terre noire"]].map(function (p) {
+          var s = rect(p[0], 130, 170, 40, p[1]) + txt(p[0] + 85, 190, p[3], { s: 11 }), k;
+          for (k = 0; k < 4; k++) { var x = p[0] + 25 + k * 40; s += seg(x, 130, x, 130 - p[2], "#558B2F", 3) + "<path d='M" + x + " " + (130 - p[2] / 2) + "q12 -4 16 -14' stroke='#7CB342' stroke-width='3' fill='none'/>"; }
+          return s;
+        }).join("") + "<ellipse cx='290' cy='136' rx='22' ry='4' fill='#64B5F6'/><ellipse cx='350' cy='138' rx='16' ry='3' fill='#64B5F6'/>"),
+      legende: "Le jardin du club environnement : trois planches semées le même jour avec le même maïs, arrosées de la même façon.",
+      contexte: "<p>Au club environnement, les élèves ont préparé trois planches avec trois sols différents : du <strong>sable</strong> du bord de la rivière, de l'<strong>argile</strong> grise du bas-fond et de la <strong>terre noire</strong> prise sous les arbres. Même maïs, même jour de semis, même arrosage. Après un mois, ils mesurent les plants et font une expérience d'arrosage.</p>",
+      documents: [{ t: "La croissance après un mois", html: tableau(["Planche", "Sol", "Hauteur moyenne", "Observation"], [["1", "sableux", "18 cm", "sol sec deux heures après l'arrosage"], ["2", "argileux", "12 cm", "flaques, racines courtes et brunes"], ["3", "humifère (terre noire)", "35 cm", "sol frais, grumeleux, plein de vers"]]) },
+        { t: "L'expérience des entonnoirs", html: "<p>Dans trois entonnoirs garnis de coton, on met <strong>200 g</strong> de chaque sol et on verse <strong>500 mL</strong> d'eau. Après 10 minutes, on mesure l'eau recueillie dessous : sable <strong>400 mL</strong>, argile <strong>100 mL</strong>, terre noire <strong>220 mL</strong>.</p>" }],
+      question: "Quel est le meilleur sol pour le maïs, et pourquoi les deux autres donnent-ils de moins bons résultats ?",
+      tache: "Calcule l'eau retenue par chaque sol, explique les hauteurs mesurées et conseille le club pour la prochaine saison.",
+      hypotheses: ["Paul : le sable, léger et facile à travailler, est le meilleur sol pour toutes les cultures.", "Nadège : l'argile garde le plus d'eau ; c'est donc le meilleur sol.", "Toi : le meilleur sol garde de l'eau sans noyer les racines, grâce à un mélange de sable, d'argile et d'humus."]
+    },
+    parties: [
+      { t: "De quoi est fait un sol ?",
+        html: def("Sol", "Couche superficielle, meuble, de l'écorce terrestre, où poussent les plantes. Il contient des <strong>éléments minéraux</strong> (graviers, sable, limon, argile), de la <strong>matière organique</strong> (humus, débris de feuilles), de l'<strong>eau</strong>, de l'<strong>air</strong> et des êtres vivants (vers de terre, insectes, microbes).") +
+          methode("Le test du bocal (décantation)", ["mettre un peu de sol dans un bocal, le remplir d'eau ;", "agiter fort, puis laisser reposer une journée ;", "les plus gros grains tombent les premiers : graviers, puis sable, limon et argile ;", "l'humus, léger, flotte à la surface."]) +
+          formule("Part d'un constituant (%) = hauteur de sa couche ÷ hauteur totale des couches × 100") +
+          ex("Le sol de la planche 3", "Couches : graviers 1 cm, sable 4 cm, limon 2 cm, argile 1 cm ; total 8 cm. Part du sable : 4 ÷ 8 × 100 = <strong>50 %</strong> ; de l'argile : 1 ÷ 8 × 100 = <strong>12,5 %</strong>.") +
+          astuce("Dans le bocal, l'ordre des couches suit la taille des grains : du plus gros (en bas) au plus fin (en haut)."),
+        planches: [A.pl3("Le bocal de décantation", "Fais tourner le bocal, puis écarte les couches : graviers au fond, sable, limon, argile, eau, et l'humus qui flotte.",
+          { h: 320, rx: -18, ry: 20, echelle: 0.9, dy: 60, alt: "Bocal cylindrique montrant des couches de graviers, sable, limon, argile et eau avec de l'humus en surface", eclate: "Écarter les couches", objets: bocal3D(),
+            etiquettes: [{ p: [62, 4, 0], t: "graviers : 1 cm", cote: "d", ec: [0, 0, 0] }, { p: [60, 24, 0], t: "sable : 4 cm", cote: "d", ec: [0, 10, 0] }, { p: [60, 48, 0], t: "limon : 2 cm", cote: "d", ec: [0, 25, 0] }, { p: [60, 60, 0], t: "argile : 1 cm", cote: "d", ec: [0, 40, 0] }, { p: [-60, 100, 0], t: "eau", cote: "g", ec: [0, 55, 0] }, { p: [-30, 140, 10], t: "humus (flotte)", cote: "g" }] })],
+        fil: { html: "<p>La terre noire de la planche 3 contient 50 % de sable, 12,5 % d'argile, du limon et de l'humus : c'est un <strong>mélange</strong>. Le sable de la rivière est presque pur sable, l'argile du bas-fond presque pure argile. Les trois sols ne sont pas faits de la même façon.</p>", verdicts: [] },
+        retenir: "Un sol : minéraux (graviers, sable, limon, argile) + humus + eau + air + êtres vivants." },
+      { t: "Le sol, réserve d'eau et d'air",
+        html: def("Perméabilité", "Facilité avec laquelle l'eau traverse un sol. Un sol <strong>perméable</strong> (sableux) laisse filer l'eau ; un sol <strong>imperméable</strong> (argileux) la retient et se gorge d'eau.") +
+          formule("Eau retenue = eau versée − eau recueillie &nbsp;·&nbsp; Pourcentage retenu = eau retenue ÷ eau versée × 100") +
+          ex("Les trois entonnoirs", "Sable : 500 − 400 = 100 mL, soit 100 ÷ 500 × 100 = <strong>20 %</strong>. Argile : 500 − 100 = 400 mL, soit <strong>80 %</strong>. Terre noire : 500 − 220 = 280 mL, soit <strong>56 %</strong>.") +
+          attention("Les racines ont besoin d'eau, mais aussi d'<strong>air</strong> pour respirer. Dans un sol gorgé d'eau, l'air manque et les racines pourrissent (elles deviennent brunes)."),
+        planches: [A.pl2("L'eau retenue par 200 g de chaque sol", "Sur 500 mL versés, le sable n'en garde que 100 mL (20 %), l'argile 400 mL (80 %) et la terre noire 280 mL (56 %) : assez d'eau, et de la place pour l'air.", 640, 250, "Trois entonnoirs au-dessus de trois éprouvettes graduées contenant 400, 100 et 220 millilitres",
+          (function () {
+            var s = "", D = [["sable", "#E0C068", 400, 20], ["argile", "#9E9E9E", 100, 80], ["terre noire", "#4E342E", 220, 56]];
+            D.forEach(function (d, k) {
+              var x = 110 + k * 200;
+              s += "<path d='M" + (x - 50) + " 30h100l-40 50v20h-20v-20Z' fill='" + d[1] + "' stroke='" + K.GRIS + "'/>" + rect(x - 22, 120, 44, 100, "#fff", { st: K.GRIS }) + rect(x - 22, 220 - d[2] / 5, 44, d[2] / 5, "#64B5F6");
+              s += txt(x, 214 - d[2] / 5, d[2] + " mL", { s: 11, c: K.BLEU, halo: true }) + txt(x, 22, d[0], { s: 12 }) + txt(x, 240, "retient " + d[3] + " %", { s: 12, c: d[3] === 56 ? K.VERT : K.ROUGE });
+            });
+            return s;
+          })())],
+        fil: { html: "<p>L'argile retient 80 % de l'eau : le sol reste noyé, l'air manque, les racines de la planche 2 brunissent ; le maïs n'atteint que 12 cm. Le sable n'en retient que 20 % : deux heures après l'arrosage, il est sec, et le maïs de la planche 1 a soif (18 cm). Ni « le plus léger » ni « celui qui garde le plus d'eau » n'est le meilleur.</p>", verdicts: [[0, "rejetee", "Le sable ne retient que 20 % de l'eau : le maïs y manque d'eau (18 cm)."], [1, "rejetee", "L'argile retient 80 % : racines noyées et sans air (12 cm)."]] },
+        retenir: "Eau retenue = eau versée − eau recueillie ; un bon sol garde l'eau ET laisse passer l'air." },
+      { t: "Choisir et améliorer un sol",
+        html: def("Sol humifère", "Sol riche en <strong>humus</strong>, matière noire issue de la décomposition des feuilles, des débris végétaux et des déjections animales. L'humus colle les grains en <strong>grumeaux</strong>, retient l'eau et nourrit la plante en sels minéraux.") +
+          tableau(["Type de sol", "Qualités", "Défauts", "Cultures adaptées"], [["sableux", "léger, facile à travailler, bien aéré", "sec, pauvre", "arachide, manioc"], ["argileux", "riche, garde l'eau", "lourd, asphyxiant s'il est noyé", "riz (bas-fonds), canne à sucre"], ["humifère", "garde l'eau et l'air, riche", "s'épuise sans apport", "maraîchage, maïs, cacaoyer"]]) +
+          formule("Gain de croissance = hauteur obtenue − hauteur de comparaison") +
+          ex("La terre noire contre l'argile", "35 − 12 = <strong>23 cm</strong> de plus en un mois ; contre le sable : 35 − 18 = <strong>17 cm</strong>.") +
+          methode("Améliorer un sol", ["sol sableux : apporter du compost ou du fumier pour retenir l'eau ;", "sol argileux : ajouter du sable et du compost, faire des billons pour drainer l'eau ;", "tous les sols : couvrir le sol (paillage) et ne pas brûler les herbes, qui deviennent de l'humus."]) +
+          attention("Brûler les champs détruit l'humus et les êtres vivants du sol : la terre s'appauvrit d'année en année."),
+        planches: [A.pl2("La hauteur du maïs selon le sol", "Après un mois : 18 cm sur le sable, 12 cm sur l'argile, 35 cm sur la terre noire, soit 23 cm de plus que sur l'argile.", 640, 230, "Diagramme en bâtons des hauteurs de maïs : 18, 12 et 35 centimètres",
+          (function () {
+            var s = seg(80, 200, 580, 200, K.GRIS, 1.5) + seg(80, 200, 80, 30, K.GRIS, 1.5) + txt(86, 26, "cm", { s: 10.5, c: K.GRIS, a: "start" });
+            [0, 10, 20, 30, 40].forEach(function (v) { s += seg(76, 200 - v * 4, 84, 200 - v * 4, K.GRIS, 1.5) + txt(70, 204 - v * 4, String(v), { s: 10, c: K.GRIS, a: "end" }); });
+            [["sable", 18, "#E0C068"], ["argile", 12, "#9E9E9E"], ["terre noire", 35, "#4E342E"]].forEach(function (d, k) { var x = 140 + k * 150; s += rect(x, 200 - d[1] * 4, 70, d[1] * 4, d[2]) + txt(x + 35, 192 - d[1] * 4, d[1] + " cm", { s: 12 }) + txt(x + 35, 218, d[0], { s: 12 }); });
+            return s;
+          })())],
+        fil: { html: "<p>La terre noire, mélange de sable, d'argile et d'humus, retient 56 % de l'eau, reste aérée et grumeleuse : le maïs y atteint 35 cm. Pour la prochaine saison, le club peut améliorer les deux autres planches avec du compost, et ajouter du sable à l'argile.</p>", verdicts: [[2, "validee", "Terre noire (mélange + humus) : 56 % d'eau retenue, sol aéré, maïs de 35 cm."]] },
+        retenir: "Le meilleur sol est un mélange équilibré riche en humus ; on améliore un sol avec du compost." }
+    ],
+    denouement: {
+      titre: "La terre noire, puis du compost partout",
+      etapes: ["Les trois sols n'ont pas la même composition ; la terre noire est un mélange (indice 1).", "Le sable retient 20 % de l'eau, l'argile 80 %, la terre noire 56 % (indice 2).", "La terre noire donne 35 cm, soit 23 cm de plus que l'argile (indice 3)."],
+      formules: [F("Part du sable (planche 3)", "4 ÷ 8 × 100", "50 %"), F("Eau retenue par le sable", "500 − 400 = 100 mL ; 100 ÷ 500 × 100", "20 %"), F("Eau retenue par l'argile", "500 − 100 = 400 mL ; 400 ÷ 500 × 100", "80 %"), F("Eau retenue par la terre noire", "500 − 220 = 280 mL ; 280 ÷ 500 × 100", "56 %"), F("Gain de croissance", "35 − 12", "23 cm")],
+      reponse: "<p>Le meilleur sol pour le maïs est la <strong>terre noire humifère</strong> de la planche 3. Le sable laisse filer l'eau : il n'en retient que 20 % et se dessèche vite, le maïs a soif (18 cm). L'argile en retient 80 % : le sol reste noyé, l'air manque et les racines pourrissent (12 cm). La terre noire, mélange de sable (50 %), de limon, d'argile et d'humus, retient 56 % de l'eau tout en restant aérée : le maïs atteint 35 cm. Ni Paul ni Nadège n'avaient raison. Pour la prochaine saison, le club doit enrichir les planches 1 et 2 en compost, et alléger l'argile avec du sable.</p>",
+      transfert: "<p>On verse 500 mL d'eau sur 200 g d'un sol de jardin et l'on recueille 300 mL. Quel pourcentage d'eau ce sol retient-il ? Est-il plutôt sableux ou humifère ? <em>(500 − 300 = 200 mL ; 200 ÷ 500 × 100 = 40 % : entre le sable (20 %) et la terre noire (56 %), assez sableux ; à enrichir en compost.)</em></p>"
+    },
+    apc: { situation: "Au jardin du collège, le même maïs semé dans trois sols différents atteint 18, 12 ou 35 cm en un mois.", tache: "Explique ces différences par la composition des sols et conseille le club pour la prochaine saison." },
+    revision: ["Sol : minéraux, humus, eau, air, êtres vivants.", "Test du bocal : graviers, sable, limon, argile ; l'humus flotte.", "Part (%) = hauteur de la couche ÷ hauteur totale × 100.", "Eau retenue = eau versée − eau recueillie ; sable 20 %, argile 80 %, humifère 56 %.", "Un bon sol garde l'eau et l'air ; on l'améliore avec du compost."],
+    exo: "<p>Dans un bocal, on lit : graviers 2 cm, sable 3 cm, limon 3 cm, argile 2 cm. Calcule la part de chaque constituant. Ce sol est-il plutôt sableux ou équilibré ? <em>(Total 10 cm : 20 %, 30 %, 30 %, 20 % ; sol équilibré.)</em></p>",
+    quiz: A.qcm([
+      ["Dans le test du bocal, le constituant qui flotte est :", "l'humus", "le sable", "le gravier", "Matière organique légère."],
+      ["Au fond du bocal, on trouve :", "les graviers", "l'argile", "l'humus", "Les plus gros grains tombent d'abord."],
+      ["Un sol sableux est :", "perméable", "imperméable", "toujours humide", "L'eau le traverse vite."],
+      ["Sur 500 mL versés, le sable en laisse passer 400 mL. Il retient :", "20 %", "80 %", "40 %", "100 ÷ 500 × 100."],
+      ["Dans un sol argileux noyé, les racines :", "manquent d'air et pourrissent", "poussent plus vite", "boivent moins", "Asphyxie."],
+      ["L'humus provient :", "de la décomposition des débris végétaux et animaux", "de l'érosion des roches", "de la pluie", "Matière organique."],
+      ["Une couche de sable de 4 cm sur 8 cm de couches représente :", "50 %", "4 %", "25 %", "4 ÷ 8 × 100."],
+      ["Pour améliorer un sol sableux, on apporte :", "du compost", "du sable", "du sel", "Il retiendra mieux l'eau."],
+      ["Le riz pousse bien :", "dans les bas-fonds argileux", "sur le sable sec", "sur les rochers", "Sol qui garde l'eau."],
+      ["Brûler les herbes d'un champ :", "détruit l'humus du sol", "enrichit le sol pour toujours", "rend le sol plus argileux", "Appauvrissement."]
+    ])
+  });
+
+  /* ═══════════ 6e SCIENCES r3 — LA FLEUR ET LA GRAINE ═══════════ */
+  function fleur3D() {
+    var o = [], P = "#FF8A65";
+    o.push({ f: "cylindre", c: [0, -80, 0], r: 4, h: 80, n: 8, coul: "#558B2F" });
+    o.push({ f: "cylindre", c: [0, 0, 0], r: 16, r2: 12, h: 10, n: 12, coul: "#7CB342", dessus: "#8BC34A" });
+    [[0, 1], [0, -1], [1, 0], [-1, 0]].forEach(function (d) { o.push({ f: "boite", c: [d[0] * 22, 12, d[1] * 22], d: [d[0] ? 30 : 12, 3, d[1] ? 30 : 12], coul: "#689F38", ec: [d[0] * 30, -20, d[1] * 30] }); });
+    [[0, 1], [0, -1], [1, 0], [-1, 0]].forEach(function (d) { o.push({ f: "boite", c: [d[0] * 40, 18, d[1] * 40], d: [d[0] ? 60 : 30, 3, d[1] ? 60 : 30], coul: P, dessus: "#FFAB91", ec: [d[0] * 70, 0, d[1] * 70] }); });
+    [[12, 0], [-12, 0], [0, 12], [0, -12], [9, 9], [-9, -9]].forEach(function (d) { o.push({ f: "cylindre", c: [d[0], 18, d[1]], r: 1.5, h: 38, n: 5, coul: "#FFF59D", ec: [d[0] * 4, 40, d[1] * 4] }); o.push({ f: "sphere", c: [d[0], 58, d[1]], r: 4, coul: "#FBC02D", ec: [d[0] * 4, 40, d[1] * 4] }); });
+    o.push({ f: "sphere", c: [0, 26, 0], r: 9, coul: "#AED581", ec: [0, 70, 0] });
+    o.push({ f: "cylindre", c: [0, 33, 0], r: 2.5, h: 34, n: 6, coul: "#C5E1A5", ec: [0, 70, 0] });
+    o.push({ f: "sphere", c: [0, 69, 0], r: 4.5, coul: "#9CCC65", ec: [0, 70, 0] });
+    return o;
+  }
+  A.poser("6e-sciences-fleur-graine", {
+    c: "6e", m: "sciences", rang: 3, titre: "La reproduction sexuée des plantes : la fleur et la graine", duree: 40,
+    accroche: "Dans la cour de Mamie Ewodo, six papayers plantés le même jour : quatre croulent sous les fruits, deux n'en ont jamais porté. Faut-il couper ces deux-là ?",
+    intro: "Les papayers de Mamie Ewodo, à Mbalmayo, sont ton fil rouge : à chaque partie, un indice t'aide à trancher entre trois explications.",
+    objectifs: ["nommer les pièces d'une fleur et dire leur rôle", "distinguer fleur mâle et fleur femelle", "expliquer la pollinisation et la formation du fruit et de la graine", "calculer un taux de germination"],
+    enquete: {
+      titre: "Les papayers qui ne donnent rien",
+      svg: A.svg(640, 220, "Six papayers dans une cour : quatre portent des papayes, deux ont de longues grappes de petites fleurs pendantes sans fruit",
+        rect(0, 0, 640, 220, "#F1F8E9") + rect(0, 190, 640, 30, "#BCAAA4") +
+        [60, 160, 260, 360, 460, 560].map(function (x, k) {
+          var male = k === 1 || k === 4, s = rect(x - 5, 60, 10, 130, "#8D6E63", { rx: 4 });
+          [-1, 1].forEach(function (d) { s += "<path d='M" + x + " 64q" + d * 30 + " -30 " + d * 52 + " -18' stroke='#558B2F' stroke-width='4' fill='none'/><ellipse cx='" + (x + d * 52) + "' cy='44' rx='20' ry='9' fill='#7CB342'/>"; });
+          if (male) { [-1, 1].forEach(function (d) { s += seg(x + d * 8, 72, x + d * 22, 128, "#AED581", 2); s += [0, 1, 2, 3].map(function (j) { return "<circle cx='" + (x + d * (10 + j * 3.5)) + "' cy='" + (82 + j * 12) + "' r='3.5' fill='#FFF8E1' stroke='#FBC02D'/>"; }).join(""); }); }
+          else { s += "<ellipse cx='" + (x - 9) + "' cy='86' rx='8' ry='13' fill='#FFA726'/><ellipse cx='" + (x + 9) + "' cy='92' rx='8' ry='13' fill='#9CCC65'/><ellipse cx='" + (x - 2) + "' cy='108' rx='8' ry='13' fill='#FB8C00'/>"; }
+          return s + txt(x, 208, male ? "pas de fruit" : "fruits", { s: 10, c: male ? K.ROUGE : K.VERT });
+        }).join("")),
+      legende: "Six papayers semés le même jour, il y a deux ans, dans la cour de Mamie Ewodo à Mbalmayo.",
+      contexte: "<p>Il y a deux ans, Mamie Ewodo a semé des graines d'une même papaye et repiqué <strong>six papayers</strong> dans sa cour. Aujourd'hui, quatre portent des papayes ; deux n'ont jamais porté de fruit, mais se couvrent de <strong>longues grappes pendantes de petites fleurs</strong> blanches. Le voisin conseille de les couper. Tu observes les fleurs à la loupe.</p>",
+      documents: [{ t: "Ce que montre la loupe", html: tableau(["Papayers", "Fleurs", "Ce qu'on voit au centre de la fleur"], [["les 4 qui donnent des fruits", "grosses, isolées, collées au tronc", "un renflement vert (pistil) surmonté de 5 petites branches ; pas de poudre jaune"], ["les 2 sans fruits", "petites, en grappes pendantes", "10 petits filaments portant une poudre jaune (pollen) ; pas de renflement"]]) },
+        { t: "La papaye ouverte", html: "<p>Une papaye coupée en deux contient environ <strong>500 graines</strong> noires. Mamie Ewodo en a semé <strong>50</strong> en pépinière : <strong>40</strong> ont germé.</p>" }],
+      question: "Pourquoi deux papayers ne portent-ils jamais de fruits, et faut-il les couper ?",
+      tache: "Compare les fleurs des deux sortes de papayers, explique comment se forment les fruits et les graines, et conseille Mamie Ewodo.",
+      hypotheses: ["Le voisin : ces deux papayers sont malades ; il faut les couper.", "Mamie Ewodo : ils sont simplement en retard ; ils donneront des fruits plus tard.", "Toi : ce sont des papayers mâles ; leurs fleurs n'ont que des étamines, mais leur pollen permet aux papayers femelles de faire des fruits."]
+    },
+    parties: [
+      { t: "Les pièces de la fleur",
+        html: def("Fleur", "Organe de la <strong>reproduction sexuée</strong> des plantes à fleurs. De l'extérieur vers l'intérieur : les <strong>sépales</strong> (verts, protègent le bouton), les <strong>pétales</strong> (colorés, attirent les insectes), les <strong>étamines</strong> (organes mâles, produisent le <strong>pollen</strong>) et le <strong>pistil</strong> (organe femelle : ovaire contenant les <strong>ovules</strong>, style et stigmate).") +
+          tableau(["Pièce", "Sexe", "Rôle"], [["étamine (filet + anthère)", "mâle", "fabrique les grains de pollen"], ["pistil (stigmate, style, ovaire)", "femelle", "reçoit le pollen ; l'ovaire contient les ovules"], ["sépales, pétales", "—", "protéger, attirer les insectes pollinisateurs"]]) +
+          def("Fleur complète, fleur unisexuée", "Une fleur qui a des étamines et un pistil est <strong>hermaphrodite</strong> (hibiscus, haricot). Une fleur qui n'a que des étamines est <strong>mâle</strong> ; qui n'a qu'un pistil est <strong>femelle</strong> (papayer, maïs, palmier à huile).") +
+          methode("Disséquer une fleur", ["détacher les pièces de l'extérieur vers l'intérieur ;", "les coller sur une feuille, en cercles, dans l'ordre ;", "compter chaque sorte de pièces et les nommer."]),
+        planches: [A.pl3("Une fleur complète, pièce par pièce", "Fais tourner la fleur, puis écarte ses pièces : sépales verts, pétales orangés, étamines à pollen jaune, et au centre le pistil (ovaire, style, stigmate).",
+          { h: 340, rx: -34, ry: 24, echelle: 1.9, dy: 40, alt: "Fleur en relief avec sépales, pétales, étamines et pistil que l'on peut écarter", eclate: "Écarter les pièces", objets: fleur3D(),
+            etiquettes: [{ p: [70, 18, 0], t: "pétale", cote: "d", ec: [70, 0, 0] }, { p: [-36, 12, 0], t: "sépale", cote: "g", ec: [-30, -20, 0] }, { p: [12, 58, 0], t: "étamine (pollen)", cote: "d", ec: [48, 40, 0] }, { p: [0, 26, 0], t: "ovaire (ovules)", cote: "g", ec: [0, 70, 0] }, { p: [0, 70, 0], t: "stigmate", cote: "g", ec: [0, 70, 0] }] })],
+        fil: { html: "<p>Les fleurs des deux papayers sans fruits n'ont que des étamines chargées de pollen : ce sont des fleurs <strong>mâles</strong>. Celles des quatre autres n'ont qu'un pistil : ce sont des fleurs <strong>femelles</strong>. Les deux papayers ne sont ni malades ni en retard : ils sont d'une autre sorte.</p>", verdicts: [[1, "rejetee", "Leurs fleurs n'ont pas de pistil : ils ne porteront jamais de fruits, même plus tard."]] },
+        retenir: "Étamines = organes mâles (pollen) ; pistil = organe femelle (ovaire et ovules)." },
+      { t: "Pollinisation et fécondation",
+        html: def("Pollinisation", "Transport du pollen des étamines jusqu'au stigmate d'un pistil, par le <strong>vent</strong> ou par les <strong>animaux</strong> (abeilles, papillons, oiseaux, chauves-souris).") +
+          def("Fécondation", "Union d'un grain de pollen (cellule mâle) et d'un ovule (cellule femelle), à l'intérieur de l'ovaire.") +
+          formule("Ovule fécondé → graine &nbsp;·&nbsp; Ovaire → fruit") +
+          ex("La papaye", "La papaye est l'ovaire grossi d'une fleur femelle ; ses 500 graines viennent de 500 ovules fécondés par 500 grains de pollen apportés des fleurs mâles par les insectes.") +
+          attention("Sans pollinisation, pas de fécondation : la fleur femelle fane et tombe sans donner de fruit. Les papayers mâles sont donc indispensables."),
+        planches: [A.pl2("Du pollen à la papaye", "Un insecte transporte le pollen d'une fleur mâle au stigmate d'une fleur femelle ; chaque ovule fécondé devient une graine, et l'ovaire devient le fruit.", 640, 230, "Schéma en trois étapes : fleur mâle, insecte portant du pollen, fleur femelle, puis papaye ouverte remplie de graines",
+          (function () {
+            var s = "<circle cx='90' cy='110' r='42' fill='#FFF8E1' stroke='#FBC02D' stroke-width='2'/>" + [0, 1, 2, 3, 4].map(function (k) { var a = k * 1.256; return seg(90, 110, 90 + 26 * Math.cos(a), 110 + 26 * Math.sin(a), "#FBC02D", 2) + "<circle cx='" + (90 + 30 * Math.cos(a)).toFixed(1) + "' cy='" + (110 + 30 * Math.sin(a)).toFixed(1) + "' r='5' fill='#FBC02D'/>"; }).join("") + txt(90, 178, "fleur mâle", { s: 12 }) + txt(90, 194, "(étamines)", { s: 10.5, c: K.GRIS });
+            s += "<ellipse cx='220' cy='70' rx='14' ry='8' fill='#FFB300'/><ellipse cx='214' cy='62' rx='9' ry='6' fill='#E3F2FD' stroke='#90CAF9'/><circle cx='232' cy='70' r='3' fill='#FBC02D'/>" + A.fleche(140, 100, 200, 76, K.ORANGE) + A.fleche(240, 76, 300, 100, K.ORANGE) + txt(220, 44, "pollinisation", { s: 11, c: K.ORANGE });
+            s += "<ellipse cx='350' cy='120' rx='22' ry='32' fill='#AED581'/>" + [0, 1, 2, 3, 4].map(function (k) { return seg(350, 88, 338 + k * 6, 72, "#9CCC65", 2); }).join("") + txt(350, 178, "fleur femelle", { s: 12 }) + txt(350, 194, "(pistil)", { s: 10.5, c: K.GRIS });
+            s += A.fleche(390, 120, 450, 120, K.VERT) + txt(420, 108, "fécondation", { s: 10.5, c: K.VERT });
+            s += "<ellipse cx='540' cy='120' rx='60' ry='40' fill='#FB8C00'/><ellipse cx='540' cy='120' rx='42' ry='24' fill='#FFE0B2'/>" + [[-20, -6], [-8, 6], [6, -8], [18, 4], [0, 0], [-14, 8], [12, 10]].map(function (p) { return "<circle cx='" + (540 + p[0]) + "' cy='" + (120 + p[1]) + "' r='3.5' fill='#212121'/>"; }).join("") + txt(540, 178, "fruit (ovaire) et graines (ovules)", { s: 11 });
+            return s;
+          })())],
+        fil: { html: "<p>Les papayes des quatre papayers femelles se forment parce que les insectes y apportent le pollen des fleurs <strong>mâles</strong>. Couper les deux papayers mâles, ce serait priver les femelles de pollen : elles ne donneraient plus de fruits, ou très peu.</p>", verdicts: [[0, "rejetee", "Ils ne sont pas malades : leur pollen sert à faire les papayes des femelles."]] },
+        retenir: "Pollinisation puis fécondation : l'ovule devient graine, l'ovaire devient fruit." },
+      { t: "La graine et la germination",
+        html: def("Graine", "Organe formé à partir de l'ovule fécondé. Elle contient une <strong>plantule</strong> (future plante) et des <strong>réserves</strong> (dans les cotylédons ou l'albumen), protégées par une enveloppe : les <strong>téguments</strong>.") +
+          def("Germination", "Passage de la graine à la jeune plante. Elle a besoin d'<strong>eau</strong>, d'<strong>air</strong> et d'une <strong>température convenable</strong>.") +
+          formule("Taux de germination (%) = nombre de graines germées ÷ nombre de graines semées × 100") +
+          ex("La pépinière de Mamie Ewodo", "40 graines germées sur 50 semées : 40 ÷ 50 × 100 = <strong>80 %</strong>. Avec 500 graines par papaye, une seule papaye pourrait donner environ 500 × 80 ÷ 100 = <strong>400 jeunes papayers</strong>.") +
+          methode("Montrer les conditions de la germination", ["préparer plusieurs pots avec le même nombre de graines ;", "priver chaque pot d'une seule condition (sans eau, sous l'eau donc sans air, au froid) ;", "garder un pot témoin avec eau, air et chaleur ;", "compter les graines germées après une semaine et comparer."]) +
+          attention("Dans un semis de papayer, on ne sait pas à l'avance quels plants seront mâles : on repique plusieurs plants et l'on garde environ un mâle pour dix femelles."),
+        planches: [A.pl2("La graine de haricot ouverte", "Sous les téguments, deux cotylédons pleins de réserves entourent la plantule, avec sa future racine (radicule) et ses premières feuilles (gemmule).", 640, 210, "Graine de haricot ouverte montrant les téguments, deux cotylédons, la radicule et la gemmule",
+          "<ellipse cx='200' cy='105' rx='120' ry='72' fill='#EFEBE9' stroke='#8D6E63' stroke-width='4'/><path d='M200 35v140' stroke='#BCAAA4' stroke-width='2'/><ellipse cx='150' cy='105' rx='44' ry='58' fill='#FFF3E0' stroke='#D7CCC8'/><ellipse cx='250' cy='105' rx='44' ry='58' fill='#FFF3E0' stroke='#D7CCC8'/>" +
+          "<path d='M200 70q-6 30 0 60' stroke='#7CB342' stroke-width='6' fill='none'/><path d='M200 70q-14 -8 -20 -18M200 70q12 -8 18 -18' stroke='#9CCC65' stroke-width='4' fill='none'/>" +
+          A.fleche(380, 50, 222, 58, K.GRIS) + txt(390, 54, "gemmule (futures feuilles)", { s: 12, a: "start" }) + A.fleche(380, 105, 296, 105, K.GRIS) + txt(390, 109, "cotylédon (réserves)", { s: 12, a: "start" }) +
+          A.fleche(380, 150, 206, 132, K.GRIS) + txt(390, 154, "radicule (future racine)", { s: 12, a: "start" }) + A.fleche(380, 185, 300, 160, K.GRIS) + txt(390, 189, "téguments (enveloppe)", { s: 12, a: "start" }))],
+        fil: { html: "<p>Chaque papaye est pleine de graines : 500 ovules fécondés. Mamie Ewodo en a fait germer 40 sur 50, soit 80 %. Ses papayers se reproduisent bien… à condition de garder les mâles qui fournissent le pollen.</p>", verdicts: [[2, "validee", "Papayers mâles : étamines seules, pollen indispensable aux fleurs femelles."]] },
+        retenir: "Graine = plantule + réserves + téguments ; taux de germination = germées ÷ semées × 100." }
+    ],
+    denouement: {
+      titre: "Garder les deux papayers mâles",
+      etapes: ["Les fleurs des deux papayers n'ont que des étamines : ce sont des mâles (indice 1).", "Leur pollen, transporté par les insectes, permet la fécondation des fleurs femelles (indice 2).", "Chaque papaye contient environ 500 graines ; 80 % de celles semées ont germé (indice 3)."],
+      formules: [F("Formation du fruit", "ovaire de la fleur femelle", "papaye"), F("Formation des graines", "ovules fécondés", "≈ 500 graines par papaye"), F("Taux de germination", "40 ÷ 50 × 100", "80 %"), F("Jeunes plants possibles", "500 × 80 ÷ 100", "400 plants")],
+      reponse: "<p>Les deux papayers sans fruits ne sont ni malades ni en retard : ce sont des papayers <strong>mâles</strong>. Leurs fleurs, en grappes pendantes, n'ont que des étamines qui fabriquent du pollen ; elles n'ont pas de pistil, donc jamais d'ovaire pour faire un fruit. Les quatre autres sont des papayers femelles : quand les insectes leur apportent le pollen des fleurs mâles, les ovules sont fécondés et deviennent des graines (environ 500 par papaye), tandis que l'ovaire grossit et devient la papaye. Il ne faut donc <strong>pas couper</strong> les deux papayers mâles : sans leur pollen, les femelles ne donneraient plus de fruits.</p>",
+      transfert: "<p>Un agriculteur sème 60 graines de maïs ; 51 germent. Calcule le taux de germination. Le maïs porte en haut des fleurs mâles (panicule) et sur la tige des fleurs femelles (épis à soies) : comment le pollen arrive-t-il aux soies ? <em>(51 ÷ 60 × 100 = 85 % ; par le vent.)</em></p>"
+    },
+    apc: { situation: "Dans la cour de Mamie Ewodo, deux des six papayers ne portent jamais de fruits ; le voisin conseille de les couper.", tache: "Observe les fleurs, explique la formation des fruits et des graines et conseille Mamie Ewodo." },
+    revision: ["Fleur : sépales, pétales, étamines (mâles, pollen), pistil (femelle, ovaire, ovules).", "Fleurs hermaphrodites, mâles ou femelles ; papayer : pieds mâles et pieds femelles.", "Pollinisation (vent, animaux) puis fécondation.", "Ovule fécondé → graine ; ovaire → fruit.", "Germination : eau, air, chaleur ; taux = germées ÷ semées × 100."],
+    exo: "<p>Pour tester les conditions de la germination, on sème 20 graines de haricot dans chacun de trois pots : pot A arrosé, à 25 °C (18 graines germent) ; pot B sans eau (0) ; pot C arrosé, au réfrigérateur (1). Calcule les taux et conclus. <em>(90 %, 0 %, 5 % : il faut de l'eau et de la chaleur.)</em></p>",
+    quiz: A.qcm([
+      ["L'organe mâle de la fleur est :", "l'étamine", "le pistil", "le sépale", "Il produit le pollen."],
+      ["Les ovules se trouvent dans :", "l'ovaire", "l'anthère", "le pétale", "Partie du pistil."],
+      ["Une fleur qui n'a que des étamines est :", "mâle", "femelle", "hermaphrodite", "Pas de pistil."],
+      ["La pollinisation est :", "le transport du pollen jusqu'au stigmate", "la chute des pétales", "la germination de la graine", "Par le vent ou les animaux."],
+      ["Après la fécondation, l'ovaire devient :", "le fruit", "la graine", "la racine", "La papaye est un ovaire grossi."],
+      ["Après la fécondation, l'ovule devient :", "la graine", "le fruit", "la fleur", "Graine."],
+      ["Les papayers sans fruits de Mamie Ewodo sont :", "des papayers mâles", "des papayers malades", "des papayers trop jeunes", "Fleurs à étamines seules."],
+      ["40 graines germées sur 50 semées donnent un taux de :", "80 %", "40 %", "90 %", "40 ÷ 50 × 100."],
+      ["Pour germer, une graine a besoin :", "d'eau, d'air et de chaleur", "de lumière seulement", "d'engrais", "Conditions de la germination."],
+      ["Les réserves de la graine de haricot sont dans :", "les cotylédons", "les téguments", "la radicule", "Elles nourrissent la plantule."]
+    ])
+  });
+
+  /* ═══════════ 5e MATHÉMATIQUES r2 — DIVISIBILITÉ PAR 4 ET PAR 25 ═══════════ */
+  function centaine3D() {
+    var o = [], i, j;
+    for (i = 0; i < 4; i++) for (j = 0; j < 25; j++) o.push({ f: "boite", c: [-240 + j * 20, 8, -30 + i * 20], d: [16, 16, 16], coul: i % 2 ? "#FFA726" : "#FB8C00", dessus: "#FFCC80", ec: [0, i * 22, 0] });
+    o.push({ f: "boite", c: [0, -3, 0], d: [520, 6, 110], coul: "#8D6E63", dessus: "#A1887F" });
+    return o;
+  }
+  A.poser("5e-maths-divisibilite-4-25", {
+    c: "5e", m: "maths", rang: 2, titre: "Critères de divisibilité par 4 et par 25", duree: 35,
+    accroche: "2 316 mangues à vendre par tas de 4, 1 975 oranges par sacs de 25 : Maman Ngo veut savoir, sans poser la division, s'il restera des fruits.",
+    intro: "Le stand de Maman Ngo au marché de Mokolo, à Yaoundé, est ton fil rouge : trois façons de « voir » si un nombre se divise par 4 ou par 25.",
+    objectifs: ["énoncer les critères de divisibilité par 4 et par 25", "les justifier par 100 = 4 × 25", "trouver le reste d'une division par 4 ou par 25 sans la poser", "résoudre un problème de partage sans reste"],
+    enquete: {
+      titre: "Les tas et les sacs de Maman Ngo",
+      svg: A.svg(640, 200, "Un étal de marché avec des tas de quatre mangues et des sacs de vingt-cinq oranges ; une vendeuse, un garçon et une fille discutent",
+        rect(0, 0, 640, 200, "#FFF8E1") + rect(20, 120, 400, 18, "#8D6E63") + rect(30, 138, 10, 50, "#6D4C41") + rect(400, 138, 10, 50, "#6D4C41") +
+        [50, 110, 170, 230].map(function (x) { return "<ellipse cx='" + x + "' cy='112' rx='11' ry='8' fill='#FFB300'/><ellipse cx='" + (x + 18) + "' cy='112' rx='11' ry='8' fill='#FFA000'/><ellipse cx='" + (x + 9) + "' cy='101' rx='11' ry='8' fill='#FFCA28'/><ellipse cx='" + (x + 9) + "' cy='112' rx='4' ry='3' fill='#FFE082'/>"; }).join("") +
+        [300, 360].map(function (x) { return "<path d='M" + x + " 120q-24 -2 -22 -40q22 -14 44 0q2 38 -22 40Z' fill='#E65100' opacity='.85'/>" + txt(x, 100, "25", { s: 13, c: "#fff" }); }).join("") +
+        A.perso(470, 70, "#5A3A1E", "#C2185B") + A.perso(530, 82, "#6B4423", K.BLEU) + A.perso(590, 86, "#4A2E1A", K.VIOLET) +
+        A.bulle(430, 14, 120, "2 316 est pair…", "#F7C948") + A.bulle(540, 40, 96, "finit par 5 ?", "#9FC5E8")),
+      legende: "Au marché de Mokolo : les mangues se vendent par tas de 4, les oranges par sacs de 25.",
+      contexte: "<p>Maman Ngo a reçu <strong>2 316 mangues</strong>, qu'elle vend par <strong>tas de 4</strong>, et <strong>1 975 oranges</strong>, qu'elle met en <strong>sacs de 25</strong>. Elle voudrait savoir, avant de commencer, s'il restera des fruits isolés. Son fils Junior et sa nièce Brenda donnent chacun leur méthode, et toi tu en proposes une troisième.</p>",
+      documents: [{ t: "Le carnet de Maman Ngo", html: tableau(["Livraison", "Quantité", "Conditionnement"], [["mangues (lundi)", "2 316", "tas de 4"], ["mangues (mardi)", "2 318", "tas de 4"], ["oranges", "1 975", "sacs de 25"], ["citrons", "1 985", "sacs de 25"]]) }],
+      question: "Peut-on savoir, sans poser la division, si 2 316, 2 318, 1 975 et 1 985 se partagent exactement par 4 ou par 25 ?",
+      tache: "Trouve un critère sûr pour 4 et pour 25, applique-le aux quatre livraisons et calcule le nombre de tas ou de sacs.",
+      hypotheses: ["Junior : un nombre pair est toujours divisible par 4.", "Brenda : un nombre est divisible par 25 s'il se termine par 5.", "Toi : il suffit de regarder le nombre formé par les deux derniers chiffres."]
+    },
+    parties: [
+      { t: "Pourquoi les deux derniers chiffres ?",
+        html: def("Divisible par", "Un nombre entier a est <strong>divisible</strong> par b si la division de a par b tombe juste (reste 0) : a = b × q. On dit aussi que a est un <strong>multiple</strong> de b.") +
+          formule("100 = 4 × 25 &nbsp;·&nbsp; N = (nombre de centaines) × 100 + (nombre formé par les deux derniers chiffres)") +
+          ex("Décomposer 2 316", "2 316 = 23 × 100 + 16. Le bloc 23 × 100 est divisible par 4 (car 100 = 4 × 25) et par 25. Tout dépend donc du « reste » <strong>16</strong>.") +
+          methode("Utiliser la décomposition", ["séparer les centaines et les deux derniers chiffres : N = c × 100 + d ;", "c × 100 est toujours divisible par 4 et par 25 ;", "N est divisible par 4 (ou par 25) si et seulement si d l'est."]) +
+          astuce("Une centaine se range en 4 rangées de 25, ou en 25 rangées de 4 : c'est pour cela que les centaines « ne gênent jamais »."),
+        planches: [A.pl3("Une centaine = 4 rangées de 25", "Fais tourner le plateau : 100 cubes rangés en 4 rangées de 25. Écarte les rangées : 4 × 25 = 100, donc toute centaine se partage exactement en tas de 4 ou en sacs de 25.",
+          { h: 280, rx: -38, ry: 14, echelle: 0.95, dy: 10, alt: "Cent cubes orange rangés en quatre rangées de vingt-cinq sur un plateau", eclate: "Écarter les rangées", objets: centaine3D(),
+            etiquettes: [{ p: [-250, 16, -30], t: "rangée de 25", cote: "g" }, { p: [250, 16, 30], t: "4 rangées", cote: "d" }] })],
+        fil: { html: "<p>2 316 = 23 × 100 + 16 et 2 318 = 23 × 100 + 18. Les deux nombres sont pairs, mais seul le « reste » change : 16 = 4 × 4 se partage en tas de 4, 18 non (18 = 4 × 4 + 2). Être pair ne suffit pas.</p>", verdicts: [[0, "rejetee", "2 318 est pair mais 18 = 4 × 4 + 2 : il n'est pas divisible par 4."]] },
+        retenir: "100 = 4 × 25 : seuls les deux derniers chiffres décident de la divisibilité par 4 et par 25." },
+      { t: "Les deux critères",
+        html: def("Critère de divisibilité par 4", "Un nombre est divisible par 4 si le nombre formé par ses <strong>deux derniers chiffres</strong> est divisible par 4 (00, 04, 08, 12, …, 96).") +
+          def("Critère de divisibilité par 25", "Un nombre est divisible par 25 s'il se termine par <strong>00, 25, 50 ou 75</strong>.") +
+          formule("2 316 : 16 = 4 × 4 ✓ &nbsp;·&nbsp; 1 975 : 75 = 3 × 25 ✓ &nbsp;·&nbsp; 1 985 : 85 ✗") +
+          ex("Les livraisons", "2 316 (16) et 2 318 (18) : seul 2 316 est divisible par 4. 1 975 (75) est divisible par 25 ; 1 985 (85) ne l'est pas, bien qu'il se termine par 5.") +
+          attention("Ne confonds pas avec les critères par 2 et par 5, qui ne regardent que le dernier chiffre. Pour 4 et 25, il faut les <strong>deux</strong> derniers chiffres."),
+        planches: [A.pl2("Les terminaisons de 00 à 99", "En orange : les terminaisons divisibles par 4 (25 cases) ; entourées en bleu : celles divisibles par 25 (00, 25, 50, 75). 16 et 75 en font partie, 18 et 85 non.", 640, 300, "Grille de cent cases numérotées de 00 à 99, multiples de quatre en orange, multiples de vingt-cinq entourés de bleu",
+          (function () {
+            var s = "", n;
+            for (n = 0; n < 100; n++) {
+              var x = 120 + (n % 10) * 40, y = 20 + Math.floor(n / 10) * 26, t = (n < 10 ? "0" : "") + n;
+              s += rect(x, y, 38, 24, n % 4 === 0 ? "#FFCC80" : "#F5F5F5", { rx: 4, st: n % 25 === 0 ? K.BLEU : "#E0E0E0" }) + (n % 25 === 0 ? rect(x + 1, y + 1, 36, 22, "none", { rx: 4, st: K.BLEU }) : "") + txt(x + 19, y + 16, t, { s: 11, c: n === 16 || n === 75 ? K.VERT : n === 18 || n === 85 ? K.ROUGE : K.NUIT });
+            }
+            return s;
+          })())],
+        fil: { html: "<p>1 975 se termine par 75 : divisible par 25. Mais 1 985, qui se termine aussi par 5, ne l'est pas : 85 = 3 × 25 + 10. La règle de Brenda est fausse : ce sont les deux derniers chiffres qu'il faut regarder (00, 25, 50, 75).</p>", verdicts: [[1, "rejetee", "1 985 finit par 5 mais 85 n'est pas un multiple de 25."]] },
+        retenir: "Par 4 : deux derniers chiffres multiples de 4. Par 25 : terminaison 00, 25, 50 ou 75." },
+      { t: "Trouver le reste et résoudre un problème",
+        html: def("Reste", "Le reste de la division de N par 4 (ou par 25) est le même que le reste de la division du nombre formé par ses deux derniers chiffres.") +
+          formule("N ÷ 4 et (deux derniers chiffres) ÷ 4 ont le même reste") +
+          ex("2 318 mangues", "18 = 4 × 4 + 2 : le reste est <strong>2</strong>. Maman Ngo fera 2 318 ÷ 4 = 579 tas et il restera 2 mangues (579 × 4 + 2 = 2 318).") +
+          ex("1 985 citrons", "85 = 25 × 3 + 10 : le reste est <strong>10</strong>. 79 sacs (79 × 25 = 1 975) et 10 citrons isolés.") +
+          methode("Résoudre un problème de partage", ["appliquer le critère pour savoir si le partage tombe juste ;", "si oui, effectuer la division pour trouver le nombre de parts ;", "sinon, trouver le reste par les deux derniers chiffres ;", "vérifier : parts × diviseur + reste = nombre de départ."]),
+        planches: [A.pl2("Le bilan du stand", "Les deux derniers chiffres donnent la réponse avant toute division : 2 316 → 579 tas sans reste ; 1 975 → 79 sacs sans reste ; 2 318 et 1 985 laissent des fruits isolés.", 640, 210, "Tableau de quatre livraisons avec leurs deux derniers chiffres, le résultat du critère et le nombre de tas ou de sacs",
+          (function () {
+            var s = "", L = [["2 316", "16", "÷ 4", "oui", "579 tas"], ["2 318", "18", "÷ 4", "reste 2", "579 tas + 2"], ["1 975", "75", "÷ 25", "oui", "79 sacs"], ["1 985", "85", "÷ 25", "reste 10", "79 sacs + 10"]];
+            ["nombre", "2 derniers", "partage", "exact ?", "résultat"].forEach(function (t, k) { s += txt(90 + k * 115, 28, t, { s: 12, c: K.GRIS }); });
+            L.forEach(function (l, i) { var y = 50 + i * 38, ok = l[3] === "oui"; s += rect(30, y, 580, 32, ok ? "#E8F5E9" : "#FFEBEE", { rx: 6 }); l.forEach(function (t, k) { s += txt(90 + k * 115, y + 21, t, { s: 13, c: k === 3 ? (ok ? K.VERT : K.ROUGE) : K.NUIT }); }); });
+            return s;
+          })())],
+        fil: { html: "<p>En ne regardant que 16, 18, 75 et 85, on sait tout : 2 316 donne 579 tas exactement (579 × 4 = 2 316), 1 975 donne 79 sacs exactement (79 × 25 = 1 975), et les deux autres livraisons laissent 2 mangues et 10 citrons.</p>", verdicts: [[2, "validee", "Les deux derniers chiffres suffisent : 16 et 75 conviennent, 18 et 85 non."]] },
+        retenir: "Le reste par 4 ou par 25 se lit sur les deux derniers chiffres ; on vérifie toujours." }
+    ],
+    denouement: {
+      titre: "579 tas, 79 sacs, et quelques fruits isolés",
+      etapes: ["100 = 4 × 25 : seuls les deux derniers chiffres comptent ; 2 318 est pair mais 18 n'est pas multiple de 4 (indice 1).", "Par 25 : 00, 25, 50, 75 ; 1 985 finit par 5 mais 85 ne convient pas (indice 2).", "2 316 → 579 tas ; 1 975 → 79 sacs ; restes 2 et 10 pour les autres (indice 3)."],
+      formules: [F("Décomposition", "2 316 = 23 × 100 + 16", "16 = 4 × 4"), F("Tas de mangues", "2 316 ÷ 4", "579 tas"), F("Sacs d'oranges", "1 975 ÷ 25", "79 sacs"), F("Reste (mardi)", "18 = 4 × 4 + 2", "reste 2"), F("Reste (citrons)", "85 = 25 × 3 + 10", "reste 10"), F("Vérification", "579 × 4 = 2 316 ; 79 × 25 = 1 975", "exact")],
+      reponse: "<p>Comme 100 = 4 × 25, toute centaine se partage exactement en tas de 4 ou en sacs de 25 : seul compte le nombre formé par les deux derniers chiffres. 2 316 se termine par 16, multiple de 4 : Maman Ngo fera exactement <strong>579 tas</strong>. 2 318, bien que pair, se termine par 18 = 4 × 4 + 2 : 579 tas et 2 mangues restantes (Junior se trompait). 1 975 se termine par 75 : exactement <strong>79 sacs</strong>. 1 985, bien que terminé par 5, donne 85 = 3 × 25 + 10 : 79 sacs et 10 citrons isolés (Brenda se trompait).</p>",
+      transfert: "<p>Une école reçoit 3 450 cahiers. Peut-on les répartir exactement en paquets de 25 ? en paquets de 4 ? <em>(Par 25 : 50 convient, 3 450 ÷ 25 = 138 paquets ; par 4 : 50 = 4 × 12 + 2, il resterait 2 cahiers.)</em></p>"
+    },
+    apc: { situation: "Au marché de Mokolo, Maman Ngo veut vendre 2 316 mangues par tas de 4 et 1 975 oranges par sacs de 25 sans qu'il reste de fruits isolés.", tache: "Utilise les critères de divisibilité pour savoir si c'est possible et calcule le nombre de tas et de sacs." },
+    revision: ["a divisible par b : a = b × q, reste 0.", "100 = 4 × 25 : les centaines sont toujours divisibles par 4 et par 25.", "Par 4 : les deux derniers chiffres forment un multiple de 4.", "Par 25 : terminaison 00, 25, 50 ou 75.", "Le reste se lit sur les deux derniers chiffres ; vérifier : parts × diviseur + reste."],
+    exo: "<p>Parmi 1 236 ; 4 550 ; 7 325 ; 9 100 ; 3 418, lesquels sont divisibles par 4 ? par 25 ? par les deux ? <em>(Par 4 : 1 236 ; 9 100. Par 25 : 4 550 ; 7 325 ; 9 100. Par les deux : 9 100.)</em></p>",
+    quiz: A.qcm([
+      ["Pour la divisibilité par 4, on regarde :", "les deux derniers chiffres", "le dernier chiffre", "la somme des chiffres", "100 est divisible par 4."],
+      ["2 316 est divisible par 4 car :", "16 est un multiple de 4", "2 316 est pair", "2 + 3 + 1 + 6 = 12", "Critère par 4."],
+      ["2 318 est-il divisible par 4 ?", "non, reste 2", "oui, il est pair", "oui, reste 0", "18 = 4 × 4 + 2."],
+      ["Un nombre divisible par 25 se termine par :", "00, 25, 50 ou 75", "5 seulement", "0 seulement", "Multiples de 25 inférieurs à 100."],
+      ["1 985 est-il divisible par 25 ?", "non", "oui, il finit par 5", "oui, il finit par 85", "85 = 3 × 25 + 10."],
+      ["1 975 ÷ 25 =", "79", "75", "97", "79 × 25 = 1 975."],
+      ["Pourquoi les centaines ne comptent-elles pas ?", "car 100 = 4 × 25", "car 100 est pair", "car 100 finit par 0", "Toute centaine se partage en 4 ou en 25."],
+      ["Le reste de 1 985 ÷ 25 est :", "10", "5", "15", "85 − 75."],
+      ["Lequel est divisible par 4 et par 25 ?", "9 100", "4 550", "1 236", "00 est multiple de 4 et de 25."],
+      ["2 316 mangues en tas de 4 donnent :", "579 tas", "529 tas", "597 tas", "579 × 4 = 2 316."]
+    ])
   });
 })();
 
