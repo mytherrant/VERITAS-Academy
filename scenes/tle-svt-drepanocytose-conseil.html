@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avant le mariage de Linda — Scènes vivantes | VÉRITAS</title>
+<meta name="description" content="Scène animée de SVT (Tle C et D) : la drépanocytose, un exemple de monohybridisme. Allèles, génotype et phénotype, dominance et codominance, échiquier de croisement et conseil génétique.">
+<link rel="icon" href="../VERITAS_favicon_512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="scene.css?v=20261113a">
+<!-- scene-tete -->
+<link rel="canonical" href="https://veritas-school.com/scenes/tle-svt-drepanocytose-conseil.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Avant le mariage de Linda — Scènes vivantes | VÉRITAS">
+<meta property="og:description" content="Scène animée de SVT (Tle C et D) : la drépanocytose, un exemple de monohybridisme. Allèles, génotype et phénotype, dominance et codominance, échiquier de croisement et conseil génétique.">
+<meta property="og:url" content="https://veritas-school.com/scenes/tle-svt-drepanocytose-conseil.html">
+<meta property="og:image" content="https://veritas-school.com/og-image.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Avant le mariage de Linda","description":"Scène animée de SVT (Tle C et D) : la drépanocytose, un exemple de monohybridisme. Allèles, génotype et phénotype, dominance et codominance, échiquier de croisement et conseil génétique.","url":"https://veritas-school.com/scenes/tle-svt-drepanocytose-conseil.html","inLanguage":"fr","learningResourceType":"Simulation interactive","educationalLevel":"Terminale","about":"SVT","teaches":"Expliquer la drépanocytose comme une maladie héréditaire due à la mutation d’un gène, distinguer allèle, génotype et phénotype, dominance et codominance, construire un échiquier de croisement et en tirer des probabilités pour un conseil génétique.","isAccessibleForFree":true,"interactivityType":"active","provider":{"@type":"EducationalOrganization","name":"Centre VÉRITAS","url":"https://veritas-school.com/"},"isPartOf":{"@type":"CollectionPage","name":"Scènes vivantes","url":"https://veritas-school.com/scenes/"}}</script>
+<!-- /scene-tete -->
+</head>
+<body>
+<noscript>Cette scène a besoin de JavaScript pour se jouer.</noscript>
+<script>
+window.SCENE = {
+  id: 'tle-svt-drepanocytose',
+  discipline: 'SVT', niveau: 'Tle',
+  titre: 'Avant le mariage de Linda',
+  tableau: ['Monohybridisme', 'AS × AS → ¼ AA · ½ AS · ¼ SS'],
+  decor: 'ville', lieu: 'Le service de consultation génétique d’un hôpital de Yaoundé', moment: 'Un samedi matin, trois mois avant un mariage',
+  objectif: 'Expliquer la drépanocytose comme une maladie héréditaire due à la mutation d’un gène, distinguer allèle, génotype et phénotype, dominance et codominance, construire un échiquier de croisement et en tirer des probabilités pour un conseil génétique.',
+  programme: 'Progression harmonisée Tle C et D · SVT : transmission des caractères héréditaires, le monohybridisme avec dominance, dominance intermédiaire et codominance, les mutations et l’importance du brassage génétique',
+  jauges: [
+    { id: 'genetique', nom: 'Raisonnement génétique', val: 10, couleur: '#1E499B' },
+    { id: 'serenite', nom: 'Sérénité du couple', val: 30, couleur: '#0E7C86' }
+  ],
+  personnages: {
+    medecin: { nom: 'Dr Fotso, médecin généticien', couleur: '#2E5A7A', look: { metier: 'medecin', peau: 'fonce', cheveux: 'court' } },
+    linda: { nom: 'Linda, élève de Tle D', couleur: '#B03A6E', look: { metier: 'eleve', tenue: 'robe', peau: 'fonce', cheveux: 'tresses' } },
+    serge: { nom: 'Serge, son fiancé', couleur: '#1E499B', look: { tenue: 'costume', habit: '#2B3A55', peau: 'tresfonce', cheveux: 'ras' } },
+    mama: { nom: 'Mama Régine, la mère de Linda', couleur: '#C2551F', look: { tenue: 'robe', peau: 'fonce', coiffe: 'foulard', couleurCoiffe: '#C2551F', objet: 'sac' } }
+  },
+  etapes: [
+    { t: 'recit', entre: ['medecin', 'linda', 'serge', 'mama'], txt: 'Linda et Serge se marient dans trois mois. Le petit frère de Linda est drépanocytaire : il fait des crises douloureuses et a souvent été hospitalisé. Avant le mariage, la famille vient consulter. Chacun a fait une électrophorèse de l’hémoglobine.', objet: { i: 'document', lib: 'Résultats d’électrophorèse' } },
+    { t: 'dit', qui: 'mama', emo: 'peur', txt: 'Docteur, ni mon mari ni moi ne sommes malades. Comment notre fils peut-il l’être ?' },
+    { t: 'dit', qui: 'medecin', txt: 'C’est justement ce que la génétique explique. Commençons par la maladie elle-même.' },
+    { t: 'remarque', titre: 'Une mutation, une protéine modifiée', txt: 'La drépanocytose est due à la mutation d’un gène, celui de la chaîne bêta de l’hémoglobine. Un seul nucléotide change : le sixième codon GAG devient GTG, et l’acide glutamique est remplacé par la valine. L’hémoglobine S ainsi formée s’agrège quand le sang manque de dioxygène : les globules rouges se déforment en faucille, bouchent les petits vaisseaux et sont détruits trop vite.' },
+    { t: 'atelier', mode: 'tri', titre: 'Atelier · allèle, génotype ou phénotype ?', consigne: 'Range chaque élément dans la bonne catégorie.',
+      cats: ['Allèle', 'Génotype', 'Phénotype'],
+      items: [
+        { txt: 'A : version normale du gène de la bêta-globine', cat: 0 },
+        { txt: 'S : version mutée du même gène', cat: 0 },
+        { txt: 'AS : un allèle A et un allèle S', cat: 1 },
+        { txt: 'SS : deux allèles S', cat: 1 },
+        { txt: 'Globules rouges en faucille, crises douloureuses', cat: 2 },
+        { txt: 'Hémoglobines A et S visibles à l’électrophorèse', cat: 2 }
+      ],
+      bravo: 'Le génotype est la combinaison des deux allèles ; le phénotype est ce qu’on observe, à l’échelle de l’organisme comme à celle des molécules.', jauges: { genetique: 30 } },
+    { t: 'recit', txt: 'Le médecin pose les résultats sur la table. Les parents de Linda : AS et AS. Le petit frère : SS. Linda : AS. Serge : AS.', jauges: { genetique: 40 } },
+    { t: 'question', q: 'Les parents AS ne sont pas malades. Pour le phénotype « maladie », l’allèle S est donc…',
+      options: [
+        { txt: 'récessif : il ne s’exprime que chez les SS.', ok: true, retour: 'Un seul allèle A suffit à fabriquer assez d’hémoglobine normale pour éviter les crises.' },
+        { txt: 'dominant : il s’exprime dès qu’il est présent.', retour: 'Non : sinon les parents AS seraient malades.' }
+      ], jauges: { genetique: 50 } },
+    { t: 'dit', qui: 'linda', txt: 'Mais à l’électrophorèse, chez moi, on voit les deux hémoglobines, A et S. Alors S n’est pas vraiment caché ?' },
+    { t: 'remarque', titre: 'Récessif ou codominant ? Tout dépend du phénotype', txt: 'Au niveau de la maladie, S est récessif. Au niveau des molécules, A et S sont codominants : un individu AS fabrique les deux hémoglobines, et l’électrophorèse montre deux bandes. Les porteurs AS ont en général une vie normale, et ils résistent mieux aux formes graves du paludisme, ce qui explique que l’allèle S soit fréquent en Afrique centrale.' },
+    { t: 'atelier', mode: 'ordre', titre: 'Atelier · construire l’échiquier', consigne: 'Remets dans l’ordre la démarche pour prévoir les enfants de Linda (AS) et Serge (AS).',
+      items: [
+        'Écrire les génotypes des parents : AS × AS.',
+        'Écrire les gamètes de chaque parent : A (½) et S (½), car la méiose sépare les deux allèles.',
+        'Croiser les gamètes dans un échiquier de quatre cases.',
+        'Lire les génotypes possibles : AA, AS, SA, SS.',
+        'Conclure : ¼ AA, ½ AS, ¼ SS, soit un risque de ¼ d’avoir un enfant malade.'
+      ],
+      bravo: 'Chaque gamète ne porte qu’un allèle de chaque gène : c’est la disjonction des allèles pendant la méiose.', jauges: { genetique: 70 } },
+    { t: 'dit', qui: 'serge', emo: 'doute', txt: 'Un quart… Donc si on a quatre enfants, un seul sera malade ?' },
+    { t: 'question', q: 'Linda et Serge ont déjà un premier enfant AA. Quelle est la probabilité que le deuxième soit SS ?',
+      options: [
+        { txt: '¼, comme pour le premier.', ok: true, retour: 'Chaque fécondation est indépendante des précédentes : le risque reste ¼ à chaque grossesse.' },
+        { txt: '⅓, puisqu’il reste trois cases.', retour: 'Non : l’échiquier ne se « remplit » pas. Chaque enfant est un nouveau tirage.' },
+        { txt: '0, puisque le premier est sain.', retour: 'Non : la naissance d’un enfant AA ne change rien aux gamètes des parents.' }
+      ], jauges: { genetique: 85 } },
+    { t: 'dit', qui: 'mama', txt: 'Et si Linda avait épousé un garçon AA ?' },
+    { t: 'question', q: 'Croisement AS × AA. Proportion d’enfants SS ?',
+      options: [
+        { txt: '0 : aucun enfant malade, mais la moitié seront porteurs AS.', ok: true, retour: 'Le parent AA ne donne que des gamètes A : chaque enfant reçoit au moins un A.' },
+        { txt: '¼, comme pour AS × AS.', retour: 'Non : il faut un allèle S de chaque parent pour être SS.' }
+      ], jauges: { serenite: 45 } },
+    { t: 'choix', qui: 'medecin', q: 'Que retenir du conseil génétique pour Linda et Serge ?',
+      options: [
+        { txt: 'Le choix leur appartient, éclairé : connaître le risque de ¼ à chaque grossesse, et savoir qu’un dépistage précoce et un suivi médical changent beaucoup la vie d’un enfant drépanocytaire.', consequence: 'Le couple repart informé, sans peur ni reproche. Le conseil génétique éclaire une décision, il ne la prend pas à la place des personnes.', jauges: { serenite: 40, genetique: 10 } },
+        { txt: 'Le médecin doit interdire le mariage.', consequence: 'Non : le rôle du médecin est d’informer et d’accompagner, pas de décider à la place du couple.', jauges: { serenite: -15 } }
+      ],
+      oeuvre: 'La génétique donne des probabilités, jamais des certitudes sur un enfant précis. Le dépistage permet un choix libre et éclairé.' },
+    { t: 'dit', qui: 'linda', emo: 'joie', txt: 'Le chapitre du monohybridisme, je l’ai vécu en vrai aujourd’hui. Je vais l’expliquer à toute la classe.' },
+    { t: 'dit', qui: 'serge', txt: 'Et on fera dépister nos enfants dès la naissance. Savoir tôt, c’est déjà soigner mieux.' }
+  ],
+  labo: {
+    titre: 'Laboratoire · le risque pour un couple',
+    intro: 'Règle le statut de chaque parent : quelle est la part d’enfants malades, porteurs et non porteurs ?',
+    persos: ['medecin', 'linda', 'serge', 'mama'],
+    curseurs: [
+      { id: 'mere', nom: 'Statut de la mère', val: 50, bas: 'AA', haut: 'SS' },
+      { id: 'pere', nom: 'Statut du père', val: 50, bas: 'AA', haut: 'SS' },
+      { id: 'depistage', nom: 'Dépistage et suivi précoce', val: 30, bas: 'aucun', haut: 'dès la naissance' }
+    ],
+    scenarios: [
+      { nom: 'Linda et Serge', icone: 'groupe', valeurs: { mere: 50, pere: 50 } },
+      { nom: 'Un parent AA', icone: 'personne', valeurs: { mere: 50, pere: 0 } },
+      { nom: 'Suivi dès la naissance', icone: 'diplome', valeurs: { mere: 50, pere: 50, depistage: 90 } }
+    ],
+    liens: [
+      { a: 'medecin', b: 'linda', type: 'confiance', lib: 'informe', base: .5, poids: { depistage: .3 } },
+      { a: 'linda', b: 'serge', type: 'alliance', lib: 'décident ensemble', base: .6, poids: { depistage: .2 } },
+      { a: 'mama', b: 'linda', type: 'confiance', lib: 'soutient', base: .5, poids: {} }
+    ],
+    issue: function(v){
+      var g = function(x){ return x < 34 ? 'AA' : (x < 67 ? 'AS' : 'SS'); };
+      var m = g(v.mere), p = g(v.pere);
+      var s = function(x){ return x === 'AA' ? 0 : (x === 'AS' ? .5 : 1); };
+      var risque = s(m) * s(p);
+      var txt = m + ' × ' + p + ' : risque d’enfant SS = ' + (risque === 0 ? '0' : (risque === .25 ? '¼' : (risque === .5 ? '½' : '1'))) + ' à chaque grossesse.';
+      if(risque === 0){ return { niveau: 'ok', badge: 'Aucun enfant malade', recit: txt + ' Il faut un allèle S de chaque parent pour être malade.', apres: 'Un parent AA ne transmet que l’allèle A.', themes: ['monohybridisme'] }; }
+      if(v.depistage >= 60){ return { niveau: 'moyen', badge: 'Un risque, mais un suivi', recit: txt + ' Un enfant SS dépisté tôt et suivi régulièrement fait beaucoup moins de complications graves.', apres: 'Le dépistage ne change pas les génotypes, il change la prise en charge.', themes: ['conseil génétique'] }; }
+      return { niveau: risque >= .5 ? 'ko' : 'moyen', badge: 'Un risque à connaître', recit: txt + ' Sans dépistage, la maladie est souvent découverte lors d’une première crise grave.', apres: 'Chaque fécondation est un tirage indépendant.', themes: ['probabilités', 'monohybridisme'] };
+    }
+  },
+  quiz: [
+    { q: 'La drépanocytose est due…', options: [
+      { txt: 'à la mutation du gène de la chaîne bêta de l’hémoglobine.', ok: true, retour: 'Un nucléotide change : l’acide glutamique est remplacé par la valine.' },
+      { txt: 'à un microbe transmis par le moustique.', retour: 'Non : c’est le paludisme. La drépanocytose est héréditaire, pas contagieuse.' } ] },
+    { q: 'Deux parents AS. Probabilité d’un enfant AS ?', options: [
+      { txt: '½.', ok: true, retour: 'Les cases AS et SA de l’échiquier.' },
+      { txt: '¼.', retour: 'Non : ¼ correspond à AA, ou à SS.' } ] },
+    { q: 'À l’électrophorèse, un individu AS montre…', options: [
+      { txt: 'deux bandes, HbA et HbS : codominance au niveau moléculaire.', ok: true, retour: 'Les deux allèles s’expriment.' },
+      { txt: 'une seule bande, HbA.', retour: 'Non : c’est le cas d’un individu AA.' } ] },
+    { q: 'Un couple AS × AS a déjà un enfant SS. Le risque pour le suivant est…', options: [
+      { txt: '¼.', ok: true, retour: 'Chaque grossesse est indépendante.' },
+      { txt: 'nul.', retour: 'Non : le hasard n’a pas de mémoire.' } ] },
+    { q: 'Les gamètes d’un individu AS portent…', options: [
+      { txt: 'soit A, soit S, avec la même probabilité.', ok: true, retour: 'La méiose sépare les deux allèles.' },
+      { txt: 'A et S ensemble.', retour: 'Non : un gamète ne porte qu’un allèle de chaque gène.' } ] }
+  ],
+  bilan: {
+    retenir: [
+      'Un gène existe sous plusieurs versions, les allèles (A et S). Le génotype est la paire d’allèles ; le phénotype est ce qu’on observe.',
+      'Drépanocytose : mutation ponctuelle du gène de la bêta-globine. S est récessif pour la maladie, codominant avec A au niveau moléculaire.',
+      'La méiose sépare les allèles : un individu AS donne ½ de gamètes A et ½ de gamètes S. AS × AS → ¼ AA, ½ AS, ¼ SS.',
+      'Chaque fécondation est indépendante. Le conseil génétique informe un choix libre ; le dépistage précoce améliore le suivi des enfants malades.'
+    ],
+    ecrire: 'Rédigez, échiquier à l’appui, la lettre qu’un médecin pourrait adresser à un couple AS × AS : le risque à chaque grossesse, ce que signifient « porteur » et « malade », et l’intérêt du dépistage à la naissance.'
+  }
+};
+</script>
+<script src="decors.js?v=20261113c"></script>
+<script src="scene.js?v=20261221fx"></script>
+<!-- scene-texte -->
+<details id="scene-texte" style="max-width:860px;margin:28px auto 40px;padding:0 16px;font:15px/1.6 Poppins,system-ui,sans-serif;color:#0C2A6A">
+<summary style="cursor:pointer;font-weight:600;padding:12px 0">Lire la scène en texte</summary>
+<article lang="fr">
+<h1>Avant le mariage de Linda</h1>
+<p><b>SVT · Terminale</b></p>
+<p><i>Dialogue fictif écrit pour la leçon. Les faits et les dates cités sont exacts.</i></p>
+<h3>Objectif</h3><p>Expliquer la drépanocytose comme une maladie héréditaire due à la mutation d’un gène, distinguer allèle, génotype et phénotype, dominance et codominance, construire un échiquier de croisement et en tirer des probabilités pour un conseil génétique.</p>
+<p>Programme : Progression harmonisée Tle C et D · SVT : transmission des caractères héréditaires, le monohybridisme avec dominance, dominance intermédiaire et codominance, les mutations et l’importance du brassage génétique</p>
+<p>Lieu : Le service de consultation génétique d’un hôpital de Yaoundé · Un samedi matin, trois mois avant un mariage</p>
+<h3>Personnages</h3><ul><li>Dr Fotso, médecin généticien</li><li>Linda, élève de Tle D</li><li>Serge, son fiancé</li><li>Mama Régine, la mère de Linda</li></ul>
+<h3>La scène</h3>
+<p>Linda et Serge se marient dans trois mois. Le petit frère de Linda est drépanocytaire : il fait des crises douloureuses et a souvent été hospitalisé. Avant le mariage, la famille vient consulter. Chacun a fait une électrophorèse de l’hémoglobine.</p>
+<p><b>Mama Régine, la mère de Linda</b> : Docteur, ni mon mari ni moi ne sommes malades. Comment notre fils peut-il l’être ?</p>
+<p><b>Dr Fotso, médecin généticien</b> : C’est justement ce que la génétique explique. Commençons par la maladie elle-même.</p>
+<h4>Une mutation, une protéine modifiée</h4><p>La drépanocytose est due à la mutation d’un gène, celui de la chaîne bêta de l’hémoglobine. Un seul nucléotide change : le sixième codon GAG devient GTG, et l’acide glutamique est remplacé par la valine. L’hémoglobine S ainsi formée s’agrège quand le sang manque de dioxygène : les globules rouges se déforment en faucille, bouchent les petits vaisseaux et sont détruits trop vite.</p>
+<h4>Atelier · allèle, génotype ou phénotype ?</h4><p>Range chaque élément dans la bonne catégorie.</p>
+<ul><li><b>Allèle</b> : A : version normale du gène de la bêta-globine ; S : version mutée du même gène</li><li><b>Génotype</b> : AS : un allèle A et un allèle S ; SS : deux allèles S</li><li><b>Phénotype</b> : Globules rouges en faucille, crises douloureuses ; Hémoglobines A et S visibles à l’électrophorèse</li></ul>
+<p>Le génotype est la combinaison des deux allèles ; le phénotype est ce qu’on observe, à l’échelle de l’organisme comme à celle des molécules.</p>
+<p>Le médecin pose les résultats sur la table. Les parents de Linda : AS et AS. Le petit frère : SS. Linda : AS. Serge : AS.</p>
+<p><b>Question :</b> Les parents AS ne sont pas malades. Pour le phénotype « maladie », l’allèle S est donc…</p><ul><li>récessif : il ne s’exprime que chez les SS. <b>(bonne réponse)</b></li><li>dominant : il s’exprime dès qu’il est présent.</li></ul><p>Un seul allèle A suffit à fabriquer assez d’hémoglobine normale pour éviter les crises.</p>
+<p><b>Linda, élève de Tle D</b> : Mais à l’électrophorèse, chez moi, on voit les deux hémoglobines, A et S. Alors S n’est pas vraiment caché ?</p>
+<h4>Récessif ou codominant ? Tout dépend du phénotype</h4><p>Au niveau de la maladie, S est récessif. Au niveau des molécules, A et S sont codominants : un individu AS fabrique les deux hémoglobines, et l’électrophorèse montre deux bandes. Les porteurs AS ont en général une vie normale, et ils résistent mieux aux formes graves du paludisme, ce qui explique que l’allèle S soit fréquent en Afrique centrale.</p>
+<h4>Atelier · construire l’échiquier</h4><p>Remets dans l’ordre la démarche pour prévoir les enfants de Linda (AS) et Serge (AS).</p>
+<ol><li>Écrire les génotypes des parents : AS × AS.</li><li>Écrire les gamètes de chaque parent : A (½) et S (½), car la méiose sépare les deux allèles.</li><li>Croiser les gamètes dans un échiquier de quatre cases.</li><li>Lire les génotypes possibles : AA, AS, SA, SS.</li><li>Conclure : ¼ AA, ½ AS, ¼ SS, soit un risque de ¼ d’avoir un enfant malade.</li></ol>
+<p>Chaque gamète ne porte qu’un allèle de chaque gène : c’est la disjonction des allèles pendant la méiose.</p>
+<p><b>Serge, son fiancé</b> : Un quart… Donc si on a quatre enfants, un seul sera malade ?</p>
+<p><b>Question :</b> Linda et Serge ont déjà un premier enfant AA. Quelle est la probabilité que le deuxième soit SS ?</p><ul><li>¼, comme pour le premier. <b>(bonne réponse)</b></li><li>⅓, puisqu’il reste trois cases.</li><li>0, puisque le premier est sain.</li></ul><p>Chaque fécondation est indépendante des précédentes : le risque reste ¼ à chaque grossesse.</p>
+<p><b>Mama Régine, la mère de Linda</b> : Et si Linda avait épousé un garçon AA ?</p>
+<p><b>Question :</b> Croisement AS × AA. Proportion d’enfants SS ?</p><ul><li>0 : aucun enfant malade, mais la moitié seront porteurs AS. <b>(bonne réponse)</b></li><li>¼, comme pour AS × AS.</li></ul><p>Le parent AA ne donne que des gamètes A : chaque enfant reçoit au moins un A.</p>
+<p><b>À toi de décider :</b> Que retenir du conseil génétique pour Linda et Serge ?</p><ul><li>Le choix leur appartient, éclairé : connaître le risque de ¼ à chaque grossesse, et savoir qu’un dépistage précoce et un suivi médical changent beaucoup la vie d’un enfant drépanocytaire. — Le couple repart informé, sans peur ni reproche. Le conseil génétique éclaire une décision, il ne la prend pas à la place des personnes.</li><li>Le médecin doit interdire le mariage. — Non : le rôle du médecin est d’informer et d’accompagner, pas de décider à la place du couple.</li></ul>
+<p><b>Linda, élève de Tle D</b> : Le chapitre du monohybridisme, je l’ai vécu en vrai aujourd’hui. Je vais l’expliquer à toute la classe.</p>
+<p><b>Serge, son fiancé</b> : Et on fera dépister nos enfants dès la naissance. Savoir tôt, c’est déjà soigner mieux.</p>
+<h3>Quiz</h3><ol><li>La drépanocytose est due… — <b>à la mutation du gène de la chaîne bêta de l’hémoglobine.</b> Un nucléotide change : l’acide glutamique est remplacé par la valine.</li><li>Deux parents AS. Probabilité d’un enfant AS ? — <b>½.</b> Les cases AS et SA de l’échiquier.</li><li>À l’électrophorèse, un individu AS montre… — <b>deux bandes, HbA et HbS : codominance au niveau moléculaire.</b> Les deux allèles s’expriment.</li><li>Un couple AS × AS a déjà un enfant SS. Le risque pour le suivant est… — <b>¼.</b> Chaque grossesse est indépendante.</li><li>Les gamètes d’un individu AS portent… — <b>soit A, soit S, avec la même probabilité.</b> La méiose sépare les deux allèles.</li></ol>
+<h3>À retenir</h3><ul><li>Un gène existe sous plusieurs versions, les allèles (A et S). Le génotype est la paire d’allèles ; le phénotype est ce qu’on observe.</li><li>Drépanocytose : mutation ponctuelle du gène de la bêta-globine. S est récessif pour la maladie, codominant avec A au niveau moléculaire.</li><li>La méiose sépare les allèles : un individu AS donne ½ de gamètes A et ½ de gamètes S. AS × AS → ¼ AA, ½ AS, ¼ SS.</li><li>Chaque fécondation est indépendante. Le conseil génétique informe un choix libre ; le dépistage précoce améliore le suivi des enfants malades.</li></ul>
+<h3>À écrire</h3><p>Rédigez, échiquier à l’appui, la lettre qu’un médecin pourrait adresser à un couple AS × AS : le risque à chaque grossesse, ce que signifient « porteur » et « malade », et l’intérêt du dépistage à la naissance.</p>
+<p><a href="index.html">Toutes les Scènes vivantes</a> · <a href="tle-svt-drepanocytose-conseil.html">Jouer la scène</a></p>
+</article>
+<!-- /scene-texte -->
+</body>
+</html>

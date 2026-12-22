@@ -85,3 +85,11 @@
 .bt-bilan a{font-weight:600;color:var(--bleu)}
 .bt-carnet details{margin-top:4px}
 .bt-carnet summary{cursor:pointer;color:var(--bleu);font-weight:600;font-size:15px}
+
+/* 22/12/2026 — qui peut gagner : statut du compte, connexion, place primée. Sans encadré ni fond. */
+.bt-st{margin:0 0 16px;color:var(--nuit,#1B2A4A);line-height:1.5}
+.bt-st.ok b{color:#1F7A4D}
+.bt-st p{margin:0 0 8px}
+.bt-cx{margin:6px 0 0}
+.bt-cx form{max-width:420px}
+.bt-pr{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8A6300;margin-left:6px}
