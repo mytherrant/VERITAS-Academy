@@ -462,6 +462,29 @@
   }
   var ICO_ETAT = { cours: ["i-calendar", "#1E499B"], eval: ["i-clipboard-check", "#B03A6E"], vac: ["i-sparkle", "#0E7C86"], avant: ["i-school", "#1E499B"], apres: ["i-graduation", "#5B4FA8"] };
 
+  /* La séquence sur laquelle s'entraîner : celle de la semaine ; en vacances, la dernière évaluée. */
+  function seqEntrainement(s) {
+    if (s.etat === "avant") return 1;
+    if (s.etat === "vac") { for (var j = s.i; j >= 0; j--) if (SEMAINES[j].type === "eval") return SEMAINES[j].seq; return 1; }
+    return s.w ? s.w.seq : 0;
+  }
+  /* Par matière, une épreuve du catalogue : celle de la séquence (gratuite d'abord), sinon un sujet
+     officiel, sinon une autre épreuve. [{ m, it, n }] dans l'ordre des matières de l'élève. */
+  var RX_SEQ_EP = /s[ée]quence\s*(\d)|s[ée]q\.?\s*(\d)/i;
+  function epreuvesSemaine(c, mats, seq) {
+    var R0 = W.VRT_RES || { items: {} }, out = [];
+    if (!A.resDeMatiere) return out;
+    mats.forEach(function (m) {
+      var E = A.resDeMatiere(c, m.id).map(function (id) { return R0.items[id]; }).filter(function (it) { return it && it.t === "epreuve" && it.u; });
+      if (!E.length) return;
+      var num = function (it) { var x = RX_SEQ_EP.exec(it.ti || ""); return x ? +(x[1] || x[2]) : 0; };
+      var deSeq = E.filter(function (x) { return !x.an && num(x) === seq; });
+      var it = deSeq.filter(function (x) { return !x.ab; })[0] || deSeq[0] || E.filter(function (x) { return x.an; })[0] || E.filter(function (x) { return !x.ab; })[0] || E[0];
+      out.push({ m: m, it: it, n: E.length });
+    });
+    return out;
+  }
+
   /* ---------- 5. « MA SEMAINE » (accueil d'Apprendre) ---------- */
   function maSemaine(el, c, opts) {
     var integre = opts && opts.integre;
@@ -535,6 +558,25 @@
           : 'Quand tes leçons sont lues, teste-toi comme à l\'épreuve sur les <b>' + idsSem.length + ' leçon' + (idsSem.length > 1 ? 's' : '') + '</b> de la semaine : note sur 20 et correction. N\'attends pas la semaine d\'évaluation.') + '</p>' +
         '<a class="ms-go" href="evaluation.html?c=' + encodeURIComponent(c) + '&s=' + cleS + '&ids=' + encodeURIComponent(idsSem.join(",")) + '">' + (evN ? 'Refaire l\'évaluation' : 'Faire l\'évaluation') + '</a></div>';
     }
+
+    /* S'ENTRAÎNER SUR DE VRAIES ÉPREUVES (22/12/2026, Jacques : « les épreuves et évaluations ne
+       s'affichent pas pour les pousser à s'exercer »). Chaque semaine, vacances comprises : par matière,
+       l'épreuve de la séquence en cours (en vacances, celle qui vient d'être évaluée), sinon un sujet
+       officiel, choisie dans le catalogue réel (VRT_RES). Une classe sans épreuve n'en reçoit pas. */
+    var epBloc = "", eps = epreuvesSemaine(c, mats, seqEntrainement(s));
+    if (eps.length) {
+      var titreEp = s.etat === "vac" ? "Profite des vacances pour faire une épreuve" : s.etat === "eval" ? "Les épreuves de ta semaine d'évaluation"
+        : s.etat === "apres" ? "Les sujets de l'examen" : "Les épreuves qui t'attendent";
+      var sousEp = s.etat === "vac" ? "En temps limité, comme le jour du devoir, puis compare avec le corrigé." : "Fais-en une en temps limité, puis compare avec le corrigé : c'est là que tu progresses.";
+      var nbEp = A.resClasse(c).filter(function (id) { var it = (W.VRT_RES || { items: {} }).items[id]; return it && it.t === "epreuve"; }).length;
+      epBloc = '<div class="ms-ev ms-ep">' + entete("i-file-text", "#C24E00", "S'entraîner", titreEp, "", "h3") + '<p>' + esc(sousEp) + '</p><div class="ms-g">' +
+        eps.slice(0, 4).map(function (x) {
+          var st = 'style="--c:' + x.m.t[0] + ';--cp:' + x.m.t[1] + '"', ti = A.net ? A.net(x.it.ti) : x.it.ti;
+          return '<a class="ms-l" ' + st + ' href="' + esc(x.it.u) + '"><span class="ms-m">' + A.icoM(x.m, 26) + '</span><span class="ms-x"><small>' + esc(x.m.nom) + '</small><b>' + esc(ti) + '</b>' +
+            (x.n > 1 ? '<em>' + x.n + ' épreuves avec corrigé dans cette matière</em>' : '') + '</span><span class="ms-e' + (x.it.ab ? ' av">Avec le pack' : ' ok">Gratuite') + '</span></a>';
+        }).join("") + '</div>' + (nbEp ? '<a class="ms-go" href="ressources.html?c=' + encodeURIComponent(c) + '&f=epreuve">Voir les ' + nbEp + ' épreuves de ' + esc(c) + '</a>' : '') + '</div>';
+    }
+    evBloc += epBloc;
 
     var ie = ICO_ETAT[s.etat] || ICO_ETAT.cours;
     /* 08/12/2026 — mode intégré : « Ma semaine » n'affiche plus qu'UNE
