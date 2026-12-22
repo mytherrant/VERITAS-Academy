@@ -21489,6 +21489,1198 @@ VRT_PLUS("3e-en-articles", [
   });
 })();
 
+/* Leçons GRATUITES des classes intermédiaires — 5e, partie A (22/12/2026) : français, anglais, mathématiques,
+   histoire, géographie, ECM, informatique, langues nationales. Même gabarit que 65-inter-6e.js.
+   Rattachement par rang de la progression MINESEC 2026-2027 ; aucun texte d'auteur. */
+(function () {
+  "use strict";
+  function D(t, h) { return "<div class='def'><b>" + t + "</b>" + h + "</div>"; }
+  function EX(h, t) { return "<div class='ex'><b>" + (t || "Exemple") + "</b>" + h + "</div>"; }
+  function AT(h, t) { return "<div class='attention'><b>" + (t || "Attention") + "</b>" + h + "</div>"; }
+  function AS(h, t) { return "<div class='astuce'><b>" + (t || "Astuce") + "</b>" + h + "</div>"; }
+  function SV(h) { return "<div class='savais'><b>Le savais-tu ?</b>" + h + "</div>"; }
+  function UL(a) { return "<ul><li>" + a.join("</li><li>") + "</li></ul>"; }
+  function TB(tete, lignes) {
+    return "<div class='tab-scroll'><table><thead><tr><th>" + tete.join("</th><th>") + "</th></tr></thead><tbody>" +
+      lignes.map(function (l) { return "<tr><td>" + l.join("</td><td>") + "</td></tr>"; }).join("") + "</tbody></table></div>";
+  }
+  function L(id, c, m, rang, titre, o) {
+    VRT_L(id, {
+      c: c, m: m, rang: rang, titre: titre, duree: o.duree || 20, accroche: o.acc, intro: o.intro, objectifs: o.obj,
+      parties: o.p.map(function (p) { return { t: p[0], html: p[1], retenir: p[2] }; }),
+      revision: o.rev, exo: o.exo,
+      quiz: o.q.map(function (x, i) { var b = (i + rang) % 3, r = [x[2], x[3]]; r.splice(b, 0, x[1]); return { q: x[0], r: r, b: b, e: x[4] }; }),
+      apc: { situation: o.sit, tache: o.tache }
+    });
+  }
+
+  /* ═══════════ FRANÇAIS ═══════════ */
+  L("5e-fr-present-imparfait", "5e", "francais", 4, "Le présent et l'imparfait de l'indicatif", {
+    acc: "« Je mange » maintenant, « je mangeais » autrefois : deux temps, deux regards.",
+    intro: "Le présent situe une action au moment où l'on parle ; l'imparfait la situe dans le passé, souvent comme une habitude ou un décor. Savoir les former et les employer est indispensable pour raconter.",
+    obj: ["conjuguer les verbes des trois groupes au présent", "former l'imparfait à partir du radical de « nous »", "employer chaque temps à bon escient"],
+    sit: "Ta grand-mère raconte : « Quand j'étais petite, nous allions puiser l'eau à la source. » Ton petit frère ne comprend pas pourquoi elle ne dit pas « nous allons ».",
+    tache: "Explique-lui la valeur de l'imparfait et conjugue « aller » aux deux temps.",
+    p: [
+      ["Le présent de l'indicatif", TB(["Groupe", "Terminaisons", "Exemple"], [["1er groupe (-er)", "-e, -es, -e, -ons, -ez, -ent", "je chante, nous chantons"], ["2e groupe (-ir, -issons)", "-is, -is, -it, -issons, -issez, -issent", "je finis, nous finissons"], ["3e groupe", "-s, -s, -t (ou -d), -ons, -ez, -ent", "je pars, il prend, ils partent"]]) +
+        "<p>Verbes à connaître par cœur : <em>être</em> (je suis, nous sommes, ils sont), <em>avoir</em> (j'ai, nous avons, ils ont), <em>aller</em> (je vais, nous allons, ils vont), <em>faire</em> (je fais, vous faites, ils font).</p>",
+        "Présent : action en cours, habitude actuelle ou vérité générale."],
+      ["La formation de l'imparfait", "<p>On prend le radical de la 1re personne du pluriel du présent et on ajoute <strong>-ais, -ais, -ait, -ions, -iez, -aient</strong> pour tous les verbes.</p>" +
+        EX("nous <u>finiss</u>ons → je finissais ; nous <u>pren</u>ons → nous prenions ; nous <u>all</u>ons → ils allaient.") +
+        AT("Seul <strong>être</strong> fait exception : j'<strong>étais</strong>, nous étions. Et n'oublie pas le <em>i</em> de « nous criions », « vous étudiiez »."),
+        "Imparfait = radical de « nous » + -ais, -ais, -ait, -ions, -iez, -aient."],
+      ["Les valeurs des deux temps", TB(["Temps", "Valeur", "Exemple"], [["Présent", "action qui se passe maintenant", "Le taxi arrive."], ["Présent", "habitude ou vérité générale", "La Sanaga se jette dans l'océan."], ["Imparfait", "habitude dans le passé", "Chaque soir, nous écoutions des contes."], ["Imparfait", "description, décor d'un récit", "Le ciel était gris, le vent soufflait."]]),
+        "Imparfait : habitude passée ou description dans un récit."]
+    ],
+    rev: ["Présent : terminaisons selon le groupe du verbe.", "Imparfait : radical de « nous » + -ais, -ais, -ait, -ions, -iez, -aient.", "Exception : être → j'étais.", "Présent = maintenant ; imparfait = habitude passée ou décor."],
+    exo: "<p>Mets à l'imparfait : 1. Nous jouons au ballon. 2. Tu finis tes devoirs. 3. Ils font la vaisselle. 4. Je suis content. <em>(jouions ; finissais ; faisaient ; étais)</em></p>",
+    q: [
+      ["Imparfait de « nous prenons » :", "nous prenions", "nous prendions", "nous prenons", "Radical pren- + -ions."],
+      ["Imparfait du verbe être, 1re personne :", "j'étais", "j'être", "je suisais", "Être a un radical irrégulier ét-."],
+      ["« Autrefois, mon père ___ à pied. » (aller)", "allait", "va", "allera", "Habitude passée : imparfait."],
+      ["« La Terre ___ autour du Soleil. » La valeur du présent est…", "une vérité générale", "une habitude passée", "un décor", "C'est vrai en tout temps."]
+    ]
+  });
+
+  L("5e-fr-description-sentiments", "5e", "francais", 6, "La description enrichie de l'expression des sentiments", {
+    acc: "Décrire un lieu, c'est aussi dire ce qu'il nous fait ressentir.",
+    intro: "Une description devient vivante quand le narrateur exprime ses émotions : joie, peur, tristesse, admiration. On décrit ce que l'on voit, entend, sent, et ce que l'on éprouve.",
+    obj: ["organiser une description", "utiliser les cinq sens", "exprimer des sentiments avec un vocabulaire précis"],
+    sit: "Ton professeur demande : « Décris le marché de ton quartier un samedi matin et dis ce que tu ressens. »",
+    tache: "Rédige un paragraphe descriptif d'une dizaine de lignes qui mêle observations et sentiments.",
+    p: [
+      ["Organiser la description", UL(["Choisir un <strong>ordre</strong> : de loin à près, de gauche à droite, du général au détail.", "Utiliser des <strong>indicateurs de lieu</strong> : à l'entrée, au milieu, plus loin, au fond, à droite.", "Employer l'<strong>imparfait</strong> dans un récit au passé, le <strong>présent</strong> sinon."]),
+        "Un ordre clair guide le regard du lecteur."],
+      ["Décrire avec les cinq sens", TB(["Sens", "Exemples d'expressions"], [["La vue", "des tas de tomates rouges, des pagnes multicolores"], ["L'ouïe", "les cris des vendeuses, le klaxon des motos"], ["L'odorat", "l'odeur du poisson fumé, du soya grillé"], ["Le toucher", "la chaleur du soleil, la poussière sur les pieds"], ["Le goût", "le beignet sucré, la prune salée"]]),
+        "Plus on mobilise de sens, plus la description est vivante."],
+      ["Exprimer ses sentiments", TB(["Sentiment", "Vocabulaire"], [["Joie", "être ravi, enchanté, heureux, s'émerveiller"], ["Peur", "être inquiet, effrayé, frissonner"], ["Tristesse", "être mélancolique, avoir le cœur serré"], ["Admiration", "être fasciné, ébloui"]]) +
+        EX("Au milieu du marché, les étals de mangues dorées brillaient sous le soleil ; <u>j'en avais l'eau à la bouche et le cœur léger</u>.") +
+        AS("Varie les procédés : verbes de sentiment, adjectifs, comparaisons (« comme une ruche en fête »)."),
+        "Observation + émotion = description enrichie."]
+    ],
+    rev: ["Choisir un ordre de description.", "Utiliser des indicateurs de lieu.", "Mobiliser les cinq sens.", "Exprimer ses sentiments avec un vocabulaire précis et des comparaisons."],
+    exo: "<p>Complète chaque phrase par un sentiment : 1. Devant la mer pour la première fois, je… 2. Dans la forêt la nuit, je… 3. En quittant mon village, je… </p>",
+    q: [
+      ["« L'odeur du poisson fumé » fait appel à…", "l'odorat", "l'ouïe", "la vue", "On sent une odeur."],
+      ["Quel mot exprime la peur ?", "effrayé", "ravi", "ébloui", "Être effrayé, c'est avoir peur."],
+      ["« Au fond », « à droite » sont des…", "indicateurs de lieu", "verbes de sentiment", "adjectifs de couleur", "Ils situent les éléments."],
+      ["« Le marché bourdonnait comme une ruche » est…", "une comparaison", "une énumération", "un dialogue", "Le mot « comme » l'introduit."]
+    ]
+  });
+
+  /* ═══════════ ANGLAIS ═══════════ */
+  L("5e-en-meeting-people", "5e", "anglais", 1, "Meeting and introducing people", {
+    acc: "Let me introduce my cousin. — Pleased to meet you!",
+    intro: "In Form Two, you go beyond « my name is ». You learn to introduce people to each other, to use formal and informal expressions, and to respond politely.",
+    obj: ["introduce someone formally and informally", "respond to an introduction", "ask follow-up questions"],
+    sit: "Your aunt from Kribi visits your school and you meet your class teacher at the gate.",
+    tache: "Introduce your aunt to your teacher and keep the conversation going for four lines.",
+    p: [
+      ["Formal and informal introductions", TB(["Informal (friends)", "Formal (adults, teachers)"], [["This is my friend Tanyi.", "Let me introduce Mrs Ngo Bassa."], ["Meet my cousin Lum.", "May I introduce my aunt, Mrs Eyenga?"], ["Hi! / Hey!", "How do you do? / Pleased to meet you."]]),
+        "Use formal expressions with adults you do not know well."],
+      ["Responding", UL(["Nice to meet you. — Nice to meet you too.", "Pleased to meet you. — The pleasure is mine.", "How do you do? — How do you do?"]) +
+        AT("« How do you do? » is not a real question about health: you answer with the same words."),
+        "Answer an introduction with a polite formula."],
+      ["Keeping the conversation going", UL(["Where do you come from?", "What do you do? — I'm a nurse.", "How long have you been in Douala?", "Do you know my mother?"]) +
+        EX("<em>Me: Mr Fomba, let me introduce my aunt, Mrs Eyenga.<br>Teacher: Pleased to meet you, Mrs Eyenga.<br>Aunt: Pleased to meet you too. My nephew talks about you a lot!<br>Teacher: He is a good pupil.</em>", "Dialogue"),
+        "Ask questions to show interest."]
+    ],
+    rev: ["Informal: This is…, Meet…", "Formal: Let me introduce…, May I introduce…", "Answers: Nice to meet you (too); The pleasure is mine.", "How do you do? → How do you do?"],
+    exo: "<p>Write a short dialogue: you introduce your friend Bih to your father.</p>",
+    q: [
+      ["Which is formal?", "May I introduce Mr Atangana?", "Hey, meet Joe!", "This is Bob, OK?", "May I introduce is polite and formal."],
+      ["Answer to « How do you do? »", "How do you do?", "I'm fine, thanks.", "I do my homework.", "We repeat the same formula."],
+      ["« Pleased to meet you. » — « ___ »", "The pleasure is mine.", "Goodbye.", "I'm twelve.", "A polite answer."],
+      ["To introduce your friend, you say:", "This is my friend Ndi.", "These is my friend Ndi.", "He are my friend Ndi.", "One person: this is."]
+    ]
+  });
+
+  L("5e-en-simple-past", "5e", "anglais", 2, "The simple past tense: affirmative, negative and questions", {
+    acc: "Yesterday I played, I went, I did not sleep. Did you?",
+    intro: "The simple past tells finished actions at a definite time in the past. Regular verbs take -ed; irregular verbs have special forms that you must learn.",
+    obj: ["form the simple past of regular and irregular verbs", "make negative sentences with did not", "ask questions with did"],
+    sit: "On Monday, your friend asks you what you did during the weekend in your village.",
+    tache: "Write five sentences about your weekend and ask your friend two questions.",
+    p: [
+      ["Affirmative form", "<p><strong>Regular verbs</strong>: verb + <strong>-ed</strong> (play → played, visit → visited, live → lived, study → studied).</p>" +
+        TB(["Irregular verb", "Simple past"], [["go", "went"], ["see", "saw"], ["eat", "ate"], ["buy", "bought"], ["come", "came"], ["have", "had"], ["be", "was / were"]]),
+        "Same form for all persons (except be: was / were)."],
+      ["Negative form", "<p class='formule'>subject + did not (didn't) + base verb</p>" +
+        EX("<em>I didn't go to school. She didn't eat rice.</em>") +
+        AT("After did not, the verb returns to its base form: <em>didn't went</em> is wrong; say <em>didn't go</em>."),
+        "didn't + base verb."],
+      ["Questions", "<p class='formule'>Did + subject + base verb…?</p>" +
+        EX("<em>Did you visit your grandmother? — Yes, I did. / No, I didn't.<br>Where did you go? — I went to Mbalmayo.</em>") +
+        "<p>Time markers: <em>yesterday, last week, last year, two days ago, in 2020</em>.</p>",
+        "Did + subject + base verb?"]
+    ],
+    rev: ["Regular verbs: -ed.", "Irregular verbs: learn the list (went, saw, ate…).", "Negative: didn't + base verb.", "Question: Did + subject + base verb?", "Markers: yesterday, last…, …ago."],
+    exo: "<p>Put in the simple past: 1. I (watch) a film. 2. She (not / go) to church. 3. (you / buy) bread? 4. We (eat) fufu. <em>(watched; didn't go; Did you buy; ate)</em></p>",
+    q: [
+      ["Simple past of « go »:", "went", "goed", "gone", "Go is irregular."],
+      ["« She ___ to the market yesterday. »", "didn't go", "didn't went", "don't went", "didn't + base verb."],
+      ["« ___ you see the match? »", "Did", "Do", "Were", "Question in the simple past: did."],
+      ["Which word shows the past?", "yesterday", "tomorrow", "now", "Yesterday = the day before today."]
+    ]
+  });
+
+  L("5e-en-vocabulary-meeting", "5e", "anglais", 3, "Vocabulary: meeting and introducing people", {
+    acc: "Stranger, guest, host, acquaintance: words for new encounters.",
+    intro: "When we meet people, we need words to describe them and the situation: who they are, how we know them, and how we behave politely.",
+    obj: ["use words related to meeting people", "use polite expressions", "describe relationships"],
+    sit: "Your family receives visitors for a wedding. You must welcome the guests at the door.",
+    tache: "Use at least six words from the lesson to welcome and introduce the guests.",
+    p: [
+      ["People we meet", TB(["Word", "Meaning"], [["a stranger", "a person you do not know"], ["an acquaintance", "a person you know a little"], ["a guest / a visitor", "a person who comes to your home"], ["a host / a hostess", "the person who receives guests"], ["a relative", "a member of your family"], ["a pen friend", "a friend you write to"]]),
+        "A host receives a guest."],
+      ["Actions and expressions", UL(["to greet, to welcome, to shake hands, to hug, to bow", "Welcome to our home! Come in, please. Make yourself at home.", "Have a seat. Would you like something to drink?", "It was nice meeting you. Hope to see you again."]),
+        "Welcome! Come in! Have a seat!"],
+      ["Polite behaviour", UL(["Stand up when an adult enters.", "Use <em>please</em>, <em>thank you</em>, <em>excuse me</em>.", "Look at the person and smile.", "Use titles: Mr, Mrs, Miss, Dr, Chief."]) +
+        SV("In many Cameroonian cultures, you greet elders first and may bow or bend your knee as a sign of respect."),
+        "Please, thank you, excuse me: magic words."]
+    ],
+    rev: ["stranger, acquaintance, guest, host, relative.", "to greet, to welcome, to shake hands.", "Welcome! Come in. Have a seat.", "Titles: Mr, Mrs, Miss, Dr."],
+    exo: "<p>Complete: The ___ welcomed the ___ at the door and said: « Come ___, please. Make yourself at ___. » <em>(host; guests; in; home)</em></p>",
+    q: [
+      ["A person you do not know is a…", "stranger", "relative", "host", "Stranger = inconnu."],
+      ["The person who receives visitors is the…", "host", "guest", "stranger", "Host = hôte (qui reçoit)."],
+      ["« Make yourself at home » means…", "feel comfortable here", "go back home", "build a house", "It welcomes the guest."],
+      ["Your uncle is your…", "relative", "acquaintance", "stranger", "He is a family member."]
+    ]
+  });
+
+  /* ═══════════ MATHÉMATIQUES ═══════════ */
+  L("5e-maths-divisibilite-4-25", "5e", "maths", 2, "Critères de divisibilité par 4 et par 25", {
+    acc: "1 324 est-il divisible par 4 ? Regarde seulement ses deux derniers chiffres.",
+    intro: "Les critères de divisibilité permettent de savoir si un nombre est divisible par un autre sans faire la division. Après 2, 3, 5, 9 et 10, voici les critères par 4 et par 25.",
+    obj: ["énoncer les critères de divisibilité par 4 et par 25", "les appliquer rapidement", "résoudre un problème de partage"],
+    sit: "Le club de théâtre a vendu 1 350 tickets. La trésorière veut les ranger en paquets de 25, puis en paquets de 4, sans qu'il en reste.",
+    tache: "Dis, sans poser de division, si chaque rangement est possible.",
+    p: [
+      ["Rappel : divisible par", D("Divisibilité", "Un entier naturel <em>a</em> est divisible par <em>b</em> si le reste de la division euclidienne de <em>a</em> par <em>b</em> est nul : a = b × q.") +
+        EX("36 est divisible par 4 car 36 = 4 × 9 ; 38 ne l'est pas car 38 = 4 × 9 + 2."),
+        "Divisible = reste nul."],
+      ["Critère de divisibilité par 4", "<p class='formule'>Un nombre est divisible par 4 si le nombre formé par ses <strong>deux derniers chiffres</strong> est divisible par 4.</p>" +
+        EX("1 324 : 24 = 4 × 6, donc 1 324 est divisible par 4.<br>5 718 : 18 n'est pas divisible par 4, donc 5 718 ne l'est pas.<br>2 300 : 00 → divisible.") +
+        AS("Pourquoi ? 100 est divisible par 4 : seules les dizaines et les unités comptent."),
+        "Par 4 : on regarde les deux derniers chiffres."],
+      ["Critère de divisibilité par 25", "<p class='formule'>Un nombre est divisible par 25 s'il se termine par <strong>00, 25, 50 ou 75</strong>.</p>" +
+        EX("1 350 se termine par 50 : divisible par 25 (1 350 = 25 × 54).<br>1 350 se termine par 50 : 50 n'est pas divisible par 4, donc 1 350 n'est pas divisible par 4.") +
+        AT("Un nombre divisible par 25 n'est pas forcément divisible par 4, et inversement. Divisible par les deux ⇔ divisible par 100."),
+        "Par 25 : fin en 00, 25, 50 ou 75."]
+    ],
+    rev: ["a divisible par b : le reste de a ÷ b est nul.", "Par 4 : les deux derniers chiffres forment un multiple de 4.", "Par 25 : le nombre finit par 00, 25, 50 ou 75.", "Divisible par 4 et par 25 = divisible par 100."],
+    exo: "<p>Parmi 516, 875, 1 200, 2 034, 3 425, lesquels sont divisibles par 4 ? par 25 ? <em>(par 4 : 516, 1 200 ; par 25 : 875, 1 200, 3 425)</em></p>",
+    q: [
+      ["Lequel est divisible par 4 ?", "7 132", "7 130", "7 134", "32 = 4 × 8."],
+      ["Lequel est divisible par 25 ?", "4 175", "4 170", "4 155", "Il se termine par 75."],
+      ["1 350 tickets en paquets de 4 :", "impossible, il reste des tickets", "possible", "possible avec 25 paquets", "50 n'est pas divisible par 4."],
+      ["Un nombre divisible par 4 et par 25 est divisible par…", "100", "29", "50 seulement", "4 × 25 = 100."]
+    ]
+  });
+
+  /* ═══════════ HISTOIRE ═══════════ */
+  L("5e-hist-migrations", "5e", "histoire", 2, "Les vagues de migrations au Cameroun", {
+    acc: "Bantou, semi-Bantou, Soudanais : d'où viennent les peuples du Cameroun ?",
+    intro: "Après les Pygmées et les Sao, de nombreux peuples sont arrivés au Cameroun par vagues successives, du XVe au XIXe siècle. Leurs déplacements expliquent la carte actuelle du peuplement.",
+    obj: ["identifier les grands groupes de peuplement", "expliquer les causes des migrations", "situer quelques migrations célèbres"],
+    sit: "Ton grand-père affirme que ses ancêtres beti ont « traversé la Sanaga sur le dos d'un serpent ». Ton professeur parle plutôt de migrations.",
+    tache: "Explique ce que l'histoire sait de la migration des Beti et pourquoi les peuples se déplaçaient.",
+    p: [
+      ["Les grands groupes", TB(["Groupe", "Régions", "Exemples de peuples"], [["Soudanais", "Nord, Extrême-Nord, Adamaoua", "Peuls, Mafa, Tupuri, Massa, Kotoko"], ["Semi-Bantou", "Ouest, Nord-Ouest", "Bamiléké, Bamoun, Tikar"], ["Bantou", "Sud, Centre, Est, Littoral", "Beti-Fang, Bassa, Duala, Maka"]]) +
+        "<p>Les <strong>Pygmées</strong> (Baka, Bagyeli…) et les <strong>Sao</strong> au bord du lac Tchad sont considérés comme les plus anciens occupants.</p>",
+        "Trois grands groupes : Soudanais, semi-Bantou, Bantou."],
+      ["Les causes des migrations", UL(["<strong>guerres</strong> et razzias (jihad peul au XIXe siècle) ;", "recherche de <strong>terres fertiles</strong> et de pâturages ;", "<strong>conflits</strong> de succession dans les chefferies ;", "<strong>catastrophes</strong> : sécheresse, famines, épidémies ;", "recherche de <strong>lieux de commerce</strong> (vers la côte)."]),
+        "On migrait surtout pour fuir la guerre ou trouver de meilleures terres."],
+      ["Quelques migrations célèbres", UL(["Les <strong>Peuls</strong> arrivent progressivement au Nord ; au début du XIXe siècle, <strong>Modibo Adama</strong> mène le jihad et fonde l'émirat de l'Adamaoua.", "Les <strong>Beti-Fang</strong> descendent vers le sud au XVIIIe-XIXe siècle et franchissent la Sanaga, poussés notamment par les Vute et les Peuls.", "Les <strong>Duala</strong> s'installent sur l'estuaire du Wouri et deviennent intermédiaires du commerce avec les Européens.", "Les <strong>Bamoun</strong> sont fondés par <strong>Nchare Yen</strong>, venu du pays tikar."]) +
+        SV("Le récit du serpent qui aide les Beti à traverser la Sanaga est une légende de migration : elle garde le souvenir d'un passage réel du fleuve."),
+        "Les légendes gardent la mémoire de vraies migrations."]
+    ],
+    rev: ["Premiers occupants : Pygmées et Sao.", "Trois groupes : Soudanais (Nord), semi-Bantou (Ouest), Bantou (Sud).", "Causes : guerres, terres, conflits, catastrophes, commerce.", "Adama et le jihad peul ; traversée de la Sanaga par les Beti ; Nchare Yen fonde le royaume bamoun."],
+    exo: "<p>Classe ces peuples dans leur groupe : Bassa, Bamiléké, Tupuri, Duala, Bamoun, Peuls. <em>(Bantou : Bassa, Duala ; semi-Bantou : Bamiléké, Bamoun ; Soudanais : Tupuri, Peuls)</em></p>",
+    q: [
+      ["Les Bamiléké appartiennent au groupe…", "semi-Bantou", "soudanais", "pygmée", "Ils vivent dans les Grassfields de l'Ouest."],
+      ["Qui mène le jihad peul dans l'Adamaoua ?", "Modibo Adama", "Nchare Yen", "Rudolf Duala Manga Bell", "Il fonde l'émirat de l'Adamaoua."],
+      ["Quel fleuve les Beti-Fang ont-ils franchi ?", "la Sanaga", "le Logone", "la Bénoué", "La Sanaga sépare le Centre de l'Adamaoua."],
+      ["Une cause fréquente des migrations est…", "la guerre", "le tourisme", "l'école", "On fuyait les razzias et les conflits."]
+    ]
+  });
+
+  L("5e-hist-societes", "5e", "histoire", 4, "Les sociétés étatiques et les sociétés égalitaires du Cameroun", {
+    acc: "Un roi et sa cour, ou un conseil d'aînés : deux façons d'organiser le pouvoir.",
+    intro: "Avant la colonisation, les peuples du Cameroun s'organisaient de deux manières : certains avaient un pouvoir centralisé autour d'un chef puissant, d'autres partageaient l'autorité entre lignages et aînés.",
+    obj: ["définir société étatique et société égalitaire", "décrire leur organisation", "donner des exemples au Cameroun"],
+    sit: "Ton camarade bamiléké parle du « fo » de son village ; ton camarade bassa dit que chez lui, autrefois, « il n'y avait pas de roi ».",
+    tache: "Explique pourquoi les deux affirmations peuvent être vraies.",
+    p: [
+      ["La société étatique", D("Société étatique (centralisée)", "Société dirigée par un chef unique (roi, sultan, lamido, fo) qui détient l'essentiel du pouvoir sur un territoire, avec une administration, une armée et des impôts.") +
+        UL(["<strong>Exemples</strong> : royaume bamoun, chefferies bamiléké, lamidats peuls, sultanat du Mandara, royaumes kotoko.", "<strong>Organisation</strong> : le chef, des notables et ministres, des sociétés secrètes, des guerriers ; une hiérarchie stricte."]),
+        "Étatique = un chef central, une administration, une hiérarchie."],
+      ["La société égalitaire", D("Société égalitaire (lignagère, segmentaire)", "Société sans pouvoir central, où l'autorité est partagée entre chefs de lignage, aînés et conseils de village.") +
+        UL(["<strong>Exemples</strong> : Beti, Bassa, Maka, Bakweri, montagnards du Nord (Mafa, Mofou).", "<strong>Organisation</strong> : la famille élargie et le lignage ; décisions prises en palabre ; le chef de famille ou l'aîné règle les conflits."]),
+        "Égalitaire = pouvoir partagé entre aînés et lignages."],
+      ["Comparer", TB(["Critère", "Société étatique", "Société égalitaire"], [["Pouvoir", "centralisé", "dispersé"], ["Chef", "roi, sultan, lamido, fo", "aîné, chef de lignage"], ["Décision", "par le chef et sa cour", "en palabre"], ["Exemples", "Bamoun, lamidats", "Beti, Bassa"]]) +
+        AT("« Égalitaire » ne veut pas dire sans règle ni respect : l'âge et le mérite y comptent beaucoup."),
+        "Les deux modèles ont des règles, des valeurs et des sanctions."]
+    ],
+    rev: ["Société étatique : pouvoir centralisé autour d'un chef.", "Exemples : Bamoun, Bamiléké, lamidats, Mandara.", "Société égalitaire : autorité des aînés et lignages.", "Exemples : Beti, Bassa, Maka.", "Décision par le chef ou en palabre."],
+    exo: "<p>Pour chaque élément, indique le type de société : lamido, palabre, impôts, chef de lignage, armée royale. <em>(étatique : lamido, impôts, armée ; égalitaire : palabre, chef de lignage)</em></p>",
+    q: [
+      ["Le royaume bamoun est une société…", "étatique", "égalitaire", "nomade", "Il a un roi et une administration."],
+      ["Dans une société égalitaire, les décisions se prennent…", "en palabre", "par un roi seul", "par l'armée", "On discute entre aînés."],
+      ["Les Beti formaient une société…", "égalitaire", "étatique", "impériale", "L'autorité appartenait aux lignages."],
+      ["Le lamido dirige…", "un lamidat peul", "un lignage beti", "une chefferie bassa", "C'est un chef du Nord."]
+    ]
+  });
+
+  /* ═══════════ GÉOGRAPHIE ═══════════ */
+  L("5e-geo-indicateurs", "5e", "geo", 2, "TP : calculer les indicateurs démographiques", {
+    acc: "Naissances, décès, accroissement : trois calculs pour comprendre une population.",
+    intro: "Pour étudier la croissance d'une population, les géographes utilisent des indicateurs calculés à partir des naissances, des décès et du nombre d'habitants. Ce TP t'apprend à les calculer.",
+    obj: ["définir taux de natalité, de mortalité et d'accroissement naturel", "les calculer", "interpréter les résultats"],
+    sit: "Une commune de 50 000 habitants a enregistré dans l'année 1 800 naissances et 450 décès. Le maire veut savoir si sa population augmente vite.",
+    tache: "Calcule les taux de natalité, de mortalité et d'accroissement naturel, puis interprète-les.",
+    p: [
+      ["Les formules", TB(["Indicateur", "Formule", "Unité"], [["Taux de natalité", "(naissances ÷ population) × 1 000", "‰ (pour mille)"], ["Taux de mortalité", "(décès ÷ population) × 1 000", "‰"], ["Taux d'accroissement naturel", "taux de natalité − taux de mortalité", "‰ (ou ÷ 10 en %)"]]),
+        "Natalité et mortalité se calculent pour 1 000 habitants."],
+      ["Le calcul pas à pas", EX("Natalité = 1 800 ÷ 50 000 × 1 000 = <strong>36 ‰</strong>.<br>Mortalité = 450 ÷ 50 000 × 1 000 = <strong>9 ‰</strong>.<br>Accroissement naturel = 36 − 9 = <strong>27 ‰</strong>, soit <strong>2,7 %</strong> par an.", "La commune de la situation") +
+        AS("Pour passer de ‰ à %, on divise par 10."),
+        "Accroissement naturel = natalité − mortalité."],
+      ["Interpréter", "<p>Un accroissement naturel de 2,7 % par an signifie que la population gagne environ 1 350 habitants par an (2,7 % de 50 000). À ce rythme, elle double en une vingtaine d'années.</p>" +
+        TB(["Accroissement naturel", "Interprétation"], [["supérieur à 2 %", "croissance rapide (pays jeunes)"], ["entre 0,5 % et 2 %", "croissance modérée"], ["inférieur à 0,5 %", "croissance faible, voire baisse"]]) +
+        "<p>Une forte croissance exige plus d'écoles, de centres de santé, d'emplois et de logements.</p>",
+        "Une croissance rapide demande plus d'équipements."]
+    ],
+    rev: ["Taux de natalité = naissances ÷ population × 1 000.", "Taux de mortalité = décès ÷ population × 1 000.", "Accroissement naturel = natalité − mortalité.", "‰ ÷ 10 = %.", "Au-delà de 2 % : croissance rapide."],
+    exo: "<p>Un village de 8 000 habitants compte 280 naissances et 80 décès en un an. Calcule les trois taux. <em>(35 ‰ ; 10 ‰ ; 25 ‰ soit 2,5 %)</em></p>",
+    q: [
+      ["Taux de natalité pour 400 naissances et 10 000 habitants :", "40 ‰", "4 ‰", "400 ‰", "400 ÷ 10 000 × 1 000 = 40."],
+      ["Accroissement naturel si natalité 38 ‰ et mortalité 8 ‰ :", "30 ‰", "46 ‰", "4,75 ‰", "38 − 8 = 30."],
+      ["30 ‰ correspond à…", "3 %", "30 %", "0,3 %", "On divise par 10."],
+      ["Une croissance rapide demande surtout…", "plus d'écoles et de centres de santé", "moins de routes", "moins d'emplois", "La population jeune a des besoins."]
+    ]
+  });
+
+  L("5e-geo-repartition", "5e", "geo", 3, "L'inégale répartition de la population mondiale", {
+    acc: "Des villes surpeuplées, des déserts presque vides : pourquoi ?",
+    intro: "Les êtres humains ne sont pas répartis également sur la Terre. Certaines régions concentrent des centaines de millions d'habitants, d'autres sont presque vides. Des facteurs naturels et humains expliquent ces contrastes.",
+    obj: ["localiser les foyers de peuplement et les vides humains", "calculer une densité de population", "expliquer les causes de la répartition"],
+    sit: "Ton correspondant vit à Mokolo ; ta cousine, dans le désert du Sahara au Niger. Ils se demandent pourquoi il y a tant de monde chez l'un et si peu chez l'autre.",
+    tache: "Explique les facteurs qui attirent ou repoussent les populations.",
+    p: [
+      ["Foyers et vides", UL(["<strong>Grands foyers</strong> : Asie de l'Est (Chine), Asie du Sud (Inde, Bangladesh), Europe de l'Ouest ; foyers secondaires : golfe de Guinée, vallée du Nil, côte est des États-Unis.", "<strong>Vides humains</strong> : déserts chauds (Sahara) et froids (Sibérie, Antarctique), hautes montagnes, grandes forêts denses (Amazonie)."]),
+        "La population se concentre dans quelques grands foyers."],
+      ["La densité de population", D("Densité", "Nombre moyen d'habitants par kilomètre carré.") +
+        "<p class='formule'>densité = population ÷ superficie (hab./km²)</p>" +
+        EX("Un département de 600 000 habitants pour 4 000 km² : 600 000 ÷ 4 000 = <strong>150 hab./km²</strong>."),
+        "Densité = population ÷ superficie."],
+      ["Les facteurs de la répartition", TB(["Facteurs qui attirent", "Facteurs qui repoussent"], [["climat doux et pluies suffisantes", "froid extrême, aridité"], ["plaines, vallées fertiles, littoraux", "montagnes très élevées, marécages"], ["emplois, villes, routes, ports", "isolement, insécurité"], ["histoire ancienne du peuplement", "maladies (paludisme, trypanosomiase)"]]) +
+        SV("Au Cameroun aussi, la répartition est inégale : les hautes terres de l'Ouest et les grandes villes sont très peuplées, tandis que l'Est forestier l'est beaucoup moins."),
+        "Milieu naturel + activités humaines = répartition de la population."]
+    ],
+    rev: ["Foyers : Asie de l'Est, Asie du Sud, Europe de l'Ouest.", "Vides : déserts, pôles, hautes montagnes, forêts denses.", "Densité = population ÷ superficie.", "Facteurs naturels et humains expliquent la répartition."],
+    exo: "<p>Calcule la densité d'une région de 1 800 000 habitants pour 20 000 km². <em>(90 hab./km²)</em> Cite deux raisons qui expliquent un fort peuplement.</p>",
+    q: [
+      ["Le Sahara est…", "un vide humain", "un grand foyer de peuplement", "une région très densément peuplée", "Le climat aride repousse les populations."],
+      ["Densité de 2 000 habitants sur 50 km² :", "40 hab./km²", "100 hab./km²", "25 hab./km²", "2 000 ÷ 50 = 40."],
+      ["Un grand foyer de peuplement mondial :", "l'Asie du Sud", "l'Antarctique", "la Sibérie", "L'Inde et le Bangladesh y sont très peuplés."],
+      ["Un facteur qui attire la population :", "une vallée fertile", "un désert froid", "une haute montagne", "On y cultive facilement."]
+    ]
+  });
+
+  /* ═══════════ ECM ═══════════ */
+  L("5e-ecm-integration", "5e", "ecm", 1, "Les manifestations de l'intégration nationale au Cameroun", {
+    acc: "Un pays, plus de 250 peuples : comment vivre ensemble ?",
+    intro: "L'intégration nationale est le fait que des peuples différents se reconnaissent membres d'une même nation et vivent ensemble dans la paix. Au Cameroun, elle se voit dans la vie de tous les jours.",
+    obj: ["définir l'intégration nationale", "citer ses manifestations", "contribuer à l'intégration dans son milieu"],
+    sit: "Dans ta classe, il y a des élèves venus des dix régions. Le jour de la fête de l'Unité, le professeur demande ce qui montre que le Cameroun est uni.",
+    tache: "Relève au moins quatre manifestations de l'intégration nationale dans ton entourage.",
+    p: [
+      ["Définition", D("L'intégration nationale", "Processus par lequel les différentes composantes d'un pays (peuples, régions, religions, langues) s'unissent pour former une seule nation, dans le respect de leurs différences.") +
+        "<p>Devise du Cameroun : <strong>Paix – Travail – Patrie</strong>. La diversité est une richesse quand elle est vécue dans l'unité.</p>",
+        "Unité dans la diversité."],
+      ["Ses manifestations", UL(["les <strong>mariages</strong> entre personnes de régions différentes ;", "les <strong>écoles et lycées</strong> où se côtoient des élèves de toutes origines ;", "les <strong>langues officielles</strong> communes (français, anglais) et les langues véhiculaires ;", "la <strong>fête nationale</strong> du 20 mai et les symboles communs (drapeau, hymne, devise) ;", "le <strong>sport</strong> : tout le pays soutient les Lions indomptables ;", "l'<strong>affectation</strong> des fonctionnaires dans toutes les régions ;", "les <strong>cuisines et musiques</strong> partagées (ndolè, achu, bikutsi, makossa)."]),
+        "Mariages, écoles, sport, fêtes, symboles : l'intégration se vit au quotidien."],
+      ["Mon rôle", UL(["accepter et respecter les camarades d'autres régions ;", "refuser les moqueries tribales ;", "apprendre quelques mots d'autres langues ;", "participer aux activités communes."]) +
+        SV("Le 20 mai commémore le référendum de 1972 qui a créé l'État unitaire."),
+        "Chacun peut faire grandir l'intégration nationale."]
+    ],
+    rev: ["Intégration nationale : union des peuples dans une même nation.", "Devise : Paix – Travail – Patrie.", "Manifestations : mariages, écoles, langues, fête du 20 mai, sport, affectations.", "Chacun doit respecter les autres et refuser le tribalisme."],
+    exo: "<p>Cite trois actions concrètes que ta classe pourrait organiser pour renforcer l'intégration nationale.</p>",
+    q: [
+      ["La fête nationale du Cameroun est le…", "20 mai", "1er janvier", "11 février", "Elle célèbre l'unité nationale."],
+      ["La devise du Cameroun est…", "Paix – Travail – Patrie", "Union – Discipline – Travail", "Liberté – Égalité – Fraternité", "Elle figure sur les documents officiels."],
+      ["Une manifestation de l'intégration nationale :", "un mariage entre deux régions", "une moquerie tribale", "le refus des autres", "Il unit deux familles d'origines différentes."],
+      ["L'intégration nationale signifie…", "l'unité dans la diversité", "l'effacement des cultures", "la domination d'un peuple", "On reste différents mais unis."]
+    ]
+  });
+
+  L("5e-ecm-entraves", "5e", "ecm", 3, "Les entraves à l'intégration nationale", {
+    acc: "Tribalisme, népotisme, discours de haine : ce qui divise un pays.",
+    intro: "Certains comportements empêchent les Camerounais de vivre unis. On les appelle des entraves à l'intégration nationale. Les reconnaître permet de les combattre.",
+    obj: ["identifier les entraves à l'intégration nationale", "expliquer leurs conséquences", "proposer des solutions"],
+    sit: "Sur un réseau social, un message affirme que « les gens de telle région sont tous des voleurs ». Plusieurs camarades le partagent en riant.",
+    tache: "Montre en quoi ce message nuit à l'intégration nationale et dis comment réagir.",
+    p: [
+      ["Les principales entraves", TB(["Entrave", "Définition"], [["Tribalisme", "préférer et favoriser les gens de sa tribu, mépriser les autres"], ["Népotisme", "favoriser sa famille dans l'attribution des postes"], ["Régionalisme", "défendre les intérêts de sa région au détriment des autres"], ["Repli identitaire", "refuser tout contact avec les autres groupes"], ["Discours de haine", "paroles qui incitent au mépris ou à la violence contre un groupe"], ["Préjugés, stéréotypes", "idées toutes faites sur un peuple"]]),
+        "Tribalisme, népotisme, régionalisme, discours de haine."],
+      ["Les conséquences", UL(["méfiance et <strong>conflits</strong> entre communautés ;", "<strong>injustice</strong> : on ne récompense plus le mérite ;", "<strong>violences</strong>, parfois graves ;", "<strong>frein au développement</strong> du pays."]),
+        "Les divisions détruisent la paix et le développement."],
+      ["Les solutions", UL(["éduquer à la tolérance dès l'école ;", "récompenser le <strong>mérite</strong> et non l'origine ;", "appliquer la loi contre les discours de haine ;", "ne pas partager les messages qui insultent un groupe ;", "multiplier les échanges entre régions."]) +
+        SV("La loi camerounaise punit l'outrage tribal et les discours de haine, y compris sur internet."),
+        "Ne pas relayer la haine est déjà un acte citoyen."]
+    ],
+    rev: ["Entraves : tribalisme, népotisme, régionalisme, repli identitaire, discours de haine, préjugés.", "Conséquences : conflits, injustice, violences, retard.", "Solutions : tolérance, mérite, loi, refus de relayer la haine."],
+    exo: "<p>Réécris le message de la situation pour en faire un message d'unité.</p>",
+    q: [
+      ["Favoriser sa famille pour un emploi, c'est…", "du népotisme", "du civisme", "de l'intégration", "Népotisme = favoriser ses proches."],
+      ["Le tribalisme consiste à…", "favoriser sa tribu et mépriser les autres", "aimer son pays", "parler plusieurs langues", "Il divise les citoyens."],
+      ["Face à un message de haine, il faut…", "ne pas le partager", "le partager vite", "en écrire un autre", "Relayer la haine la propage."],
+      ["Une solution contre les entraves :", "récompenser le mérite", "réserver les postes à une région", "éviter les autres", "Le mérite est juste pour tous."]
+    ]
+  });
+
+  L("5e-ecm-minorites", "5e", "ecm", 4, "La protection des minorités", {
+    acc: "Les Baka, les Mbororo, les personnes handicapées : des citoyens à protéger.",
+    intro: "Dans un pays, certains groupes sont moins nombreux ou plus fragiles : on les appelle des minorités. La loi et chaque citoyen doivent les protéger pour qu'ils jouissent des mêmes droits que les autres.",
+    obj: ["définir une minorité", "citer des minorités au Cameroun", "connaître les moyens de leur protection"],
+    sit: "Une élève baka vient d'arriver dans ton collège. Certains se moquent de sa langue et de sa petite taille.",
+    tache: "Explique pourquoi ces moqueries sont injustes et propose trois gestes pour l'aider à s'intégrer.",
+    p: [
+      ["Qu'est-ce qu'une minorité ?", D("Minorité", "Groupe de personnes moins nombreux que le reste de la population, qui se distingue par sa langue, sa culture, son mode de vie ou sa situation, et qui risque d'être marginalisé.") +
+        UL(["<strong>Populations autochtones</strong> : Baka, Bagyeli, Bakola, Bedzang (dits « Pygmées ») ;", "<strong>Mbororo</strong>, éleveurs peuls nomades ;", "<strong>personnes vivant avec un handicap</strong> ;", "personnes âgées isolées, orphelins."]),
+        "Une minorité n'a pas moins de droits que la majorité."],
+      ["Ce que dit la loi", "<p>Le préambule de la Constitution du Cameroun affirme que « l'État assure la protection des minorités et préserve les droits des populations autochtones conformément à la loi ».</p>" +
+        UL(["accès gratuit à certains soins et documents ;", "programmes de scolarisation des enfants baka et mbororo ;", "loi de 2010 sur la protection des personnes handicapées ;", "journée internationale des peuples autochtones (9 août)."]),
+        "La Constitution protège les minorités."],
+      ["Le rôle de chacun", UL(["refuser les moqueries et les insultes ;", "inclure les camarades différents dans les jeux et les groupes de travail ;", "aider sans humilier ;", "s'intéresser à leur culture."]) +
+        AT("Les mots « nain », « sauvage » ou « handicapé » employés comme insultes sont des atteintes à la dignité."),
+        "Respecter la dignité de tous."]
+    ],
+    rev: ["Minorité : groupe moins nombreux, exposé à la marginalisation.", "Exemples : Baka, Bagyeli, Mbororo, personnes handicapées.", "La Constitution protège les minorités et les populations autochtones.", "Chacun doit respecter et inclure."],
+    exo: "<p>Écris trois règles pour une « charte du respect » de ta classe.</p>",
+    q: [
+      ["Les Baka sont…", "une population autochtone", "une région", "un parti politique", "Ils vivent surtout dans la forêt de l'Est et du Sud."],
+      ["Qui protège les minorités au Cameroun ?", "la Constitution et la loi", "personne", "seulement les ONG", "Le préambule de la Constitution le prévoit."],
+      ["Les Mbororo sont des…", "éleveurs peuls", "pêcheurs sawa", "chasseurs baka", "Ils pratiquent l'élevage nomade."],
+      ["Face à une moquerie contre une minorité, on doit…", "la refuser", "rire", "l'encourager", "La dignité de chacun doit être respectée."]
+    ]
+  });
+
+  /* ═══════════ INFORMATIQUE ═══════════ */
+  L("5e-info-ia-responsable", "5e", "info", 3, "Avantages, inconvénients et utilisation responsable de l'IA", {
+    acc: "Une IA peut t'aider à réviser… ou faire tes devoirs à ta place. Où est la limite ?",
+    intro: "L'intelligence artificielle rend de grands services, mais elle présente aussi des risques. L'utiliser de façon responsable, c'est profiter de ses avantages en évitant ses dangers.",
+    obj: ["citer des avantages de l'IA", "citer ses inconvénients et risques", "adopter des règles d'usage responsable"],
+    sit: "Ton camarade copie mot pour mot une réponse d'un assistant IA pour son devoir de SVT. Le professeur lui met 0 car la réponse contient une erreur.",
+    tache: "Explique ce que ton camarade aurait dû faire pour utiliser l'IA correctement.",
+    p: [
+      ["Les avantages", UL(["<strong>rapidité</strong> : réponses en quelques secondes ;", "<strong>disponibilité</strong> : jour et nuit ;", "<strong>aide personnalisée</strong> : explications adaptées, exercices ;", "<strong>accès</strong> à l'information et à la traduction."]),
+        "L'IA est rapide, disponible et peut s'adapter."],
+      ["Les inconvénients et les risques", TB(["Risque", "Explication"], [["Erreurs", "l'IA peut inventer des réponses fausses avec assurance"], ["Paresse", "faire faire ses devoirs empêche d'apprendre"], ["Vie privée", "les informations données peuvent être enregistrées"], ["Fausses informations", "images et voix truquées (hypertrucages)"], ["Dépendance", "ne plus savoir réfléchir seul"]]),
+        "L'IA peut se tromper et rendre dépendant."],
+      ["Règles d'usage responsable", UL(["utiliser l'IA pour <strong>comprendre</strong>, pas pour copier ;", "<strong>vérifier</strong> la réponse dans le cours ou un livre ;", "ne jamais donner son mot de passe, son adresse ou des photos personnelles ;", "dire quand on s'est aidé d'une IA ;", "respecter les autres : pas de fausses images de camarades."]) +
+        AS("Bonne pratique : demande à l'IA de t'expliquer, puis refais l'exercice seul."),
+        "Comprendre, vérifier, protéger ses données, être honnête."]
+    ],
+    rev: ["Avantages : rapidité, disponibilité, aide personnalisée.", "Risques : erreurs, paresse, vie privée, fausses informations, dépendance.", "Règles : comprendre, vérifier, protéger ses données, être honnête."],
+    exo: "<p>Rédige une charte de cinq règles pour l'usage de l'IA dans ta classe.</p>",
+    q: [
+      ["Une réponse d'IA doit être…", "vérifiée", "recopiée telle quelle", "ignorée", "L'IA peut se tromper."],
+      ["Un risque de l'IA :", "donner de fausses informations", "être toujours exacte", "remplacer le sommeil", "Elle peut inventer."],
+      ["On ne doit jamais donner à une IA…", "son mot de passe", "une question de cours", "un mot à traduire", "C'est une donnée personnelle secrète."],
+      ["Bon usage de l'IA :", "demander une explication puis refaire seul", "lui faire tout le devoir", "copier sans lire", "On apprend en comprenant."]
+    ]
+  });
+
+  L("5e-info-echanger-ia", "5e", "info", 4, "Apprendre à échanger avec une IA", {
+    acc: "Une bonne question donne une bonne réponse.",
+    intro: "Pour obtenir une réponse utile d'un assistant IA, il faut savoir formuler sa demande. La demande s'appelle une « requête » ou une « consigne ». Plus elle est claire, meilleure est la réponse.",
+    obj: ["formuler une requête claire", "préciser le contexte et le format attendu", "améliorer une réponse en reformulant"],
+    sit: "Ndongo demande à une IA : « Explique ». La réponse ne correspond pas du tout à sa leçon sur les fractions.",
+    tache: "Réécris sa demande pour obtenir une explication adaptée à un élève de 5e.",
+    p: [
+      ["Les éléments d'une bonne requête", TB(["Élément", "Exemple"], [["La tâche", "Explique-moi…"], ["Le sujet précis", "…l'addition de fractions de dénominateurs différents"], ["Le niveau", "…pour un élève de 5e"], ["Le format", "…en trois étapes avec un exemple"], ["Les limites", "…sans me donner la réponse de mon exercice"]]),
+        "Tâche + sujet + niveau + format."],
+      ["Avant et après", EX("Mauvaise requête : « Explique fractions. »<br>Bonne requête : « Explique-moi comment additionner 1/3 et 1/4 pour un élève de 5e, en trois étapes, puis donne-moi un exercice semblable à faire seul. »") +
+        AS("Si la réponse ne convient pas, précise : « Plus simple, s'il te plaît », « Donne un exemple avec de l'argent »."),
+        "On peut toujours reformuler pour améliorer."],
+      ["Les bonnes manières numériques", UL(["rester poli et précis ;", "une question à la fois ;", "relire la réponse avec esprit critique ;", "ne pas partager d'informations personnelles."]),
+        "Être clair, critique et prudent."]
+    ],
+    rev: ["Requête = consigne donnée à l'IA.", "Préciser tâche, sujet, niveau, format.", "Reformuler si la réponse ne convient pas.", "Rester critique et prudent."],
+    exo: "<p>Améliore cette requête : « Donne l'histoire. » <em>(Ex. : « Résume en cinq lignes, pour un élève de 5e, la fondation du royaume bamoun. »)</em></p>",
+    q: [
+      ["Une requête est…", "la consigne donnée à l'IA", "un virus", "un câble", "C'est la demande formulée."],
+      ["Quelle requête est la meilleure ?", "Explique l'imparfait à un élève de 5e avec deux exemples.", "Imparfait.", "Explique tout.", "Elle précise sujet, niveau et format."],
+      ["Si la réponse est trop difficile, on…", "demande plus simple", "abandonne", "éteint l'ordinateur", "On reformule."],
+      ["Préciser le niveau sert à…", "obtenir une réponse adaptée", "ralentir l'IA", "rien", "L'IA ajuste son explication."]
+    ]
+  });
+
+  L("5e-info-peripheriques", "5e", "info", 5, "La typologie des périphériques", {
+    acc: "Clavier, imprimante, clé USB, écran tactile : quel type de périphérique ?",
+    intro: "Les périphériques sont les appareils branchés à l'unité centrale. On les classe selon le sens dans lequel circule l'information : vers l'ordinateur, depuis l'ordinateur, ou dans les deux sens.",
+    obj: ["définir un périphérique", "classer les périphériques en entrée, sortie, entrée-sortie et stockage", "donner des exemples de chaque type"],
+    sit: "Le cybercafé du quartier achète un scanner, une imprimante multifonction, un casque avec micro et un disque dur externe. Le gérant veut les classer.",
+    tache: "Classe chaque appareil dans le bon type de périphérique en justifiant.",
+    p: [
+      ["Définition", D("Périphérique", "Appareil relié à l'unité centrale (par câble ou sans fil) qui permet d'entrer, de sortir ou de stocker des informations.") +
+        "<p>Connexions courantes : USB, HDMI, Bluetooth, Wi-Fi.</p>", "Un périphérique se branche à l'unité centrale."],
+      ["Les types de périphériques", TB(["Type", "Rôle", "Exemples"], [["Entrée", "envoie des données à l'ordinateur", "clavier, souris, scanner, micro, webcam"], ["Sortie", "reçoit des données de l'ordinateur", "écran, imprimante, haut-parleurs, vidéoprojecteur"], ["Entrée-sortie", "fait les deux", "écran tactile, imprimante multifonction, casque-micro, modem"], ["Stockage", "conserve les données", "clé USB, disque dur externe, carte mémoire"]]),
+        "Entrée, sortie, entrée-sortie, stockage."],
+      ["Classer sans se tromper", AS("Demande-toi : l'information va-t-elle <strong>vers</strong> l'ordinateur (entrée), <strong>vient-elle</strong> de lui (sortie), ou les deux ?") +
+        EX("L'imprimante multifonction imprime (sortie) et scanne (entrée) : périphérique d'entrée-sortie."),
+        "Le sens de circulation de l'information décide du type."]
+    ],
+    rev: ["Périphérique : appareil relié à l'unité centrale.", "Entrée : clavier, souris, scanner.", "Sortie : écran, imprimante, haut-parleurs.", "Entrée-sortie : écran tactile, multifonction.", "Stockage : clé USB, disque externe."],
+    exo: "<p>Classe : webcam, vidéoprojecteur, carte mémoire, écran tactile, micro. <em>(entrée : webcam, micro ; sortie : vidéoprojecteur ; entrée-sortie : écran tactile ; stockage : carte mémoire)</em></p>",
+    q: [
+      ["Le scanner est un périphérique…", "d'entrée", "de sortie", "de stockage", "Il envoie une image vers l'ordinateur."],
+      ["L'écran tactile est un périphérique…", "d'entrée-sortie", "d'entrée seulement", "de stockage", "Il affiche et reçoit les touchers."],
+      ["La clé USB sert à…", "stocker des données", "afficher des images", "imprimer", "C'est un support de stockage."],
+      ["Les haut-parleurs sont des périphériques…", "de sortie", "d'entrée", "d'entrée-sortie", "Ils émettent le son venant de l'ordinateur."]
+    ]
+  });
+
+  /* ═══════════ LANGUES NATIONALES ═══════════ */
+  L("5e-ln-syntagme-nominal", "5e", "ln", 1, "Les constituants du syntagme nominal complexe", {
+    acc: "« Ces trois grandes cases de mon oncle » : un nom et tout son cortège.",
+    intro: "Le syntagme nominal (ou groupe nominal) est organisé autour d'un nom. Dans un syntagme nominal complexe, ce nom est accompagné de plusieurs mots qui le précisent. Dans les langues camerounaises comme en français, ces constituants suivent un ordre précis.",
+    obj: ["identifier le nom noyau", "repérer déterminants, adjectifs et compléments", "observer l'ordre des constituants dans sa langue"],
+    sit: "Ton professeur te demande de traduire dans ta langue : « ces deux beaux pagnes de ma mère ».",
+    tache: "Repère le nom noyau et ses constituants, puis compare leur ordre dans ta langue et en français.",
+    p: [
+      ["Le nom noyau", D("Syntagme nominal", "Groupe de mots organisé autour d'un <strong>nom noyau</strong> ; les autres mots le complètent.") +
+        EX("Dans « ces deux beaux pagnes de ma mère », le noyau est <strong>pagnes</strong>."),
+        "On trouve d'abord le nom noyau."],
+      ["Les constituants", TB(["Constituant", "Rôle", "Exemple (français)"], [["Déterminant démonstratif", "montre", "ces"], ["Numéral", "compte", "deux"], ["Adjectif qualificatif", "qualifie", "beaux"], ["Possessif", "indique le possesseur", "ma"], ["Complément du nom", "précise", "de ma mère"]]),
+        "Démonstratif, numéral, adjectif, possessif, complément."],
+      ["L'ordre dans les langues camerounaises", "<p>Dans beaucoup de langues bantoues (ewondo, duala, basaá…), les déterminants et adjectifs se placent souvent <strong>après le nom</strong> et s'accordent avec lui par un préfixe ; en français, ils sont souvent <strong>avant</strong>.</p>" +
+        AS("Pour comparer, écris le groupe dans ta langue, puis numérote chaque constituant et note sa place par rapport au nom.") +
+        AT("Les règles changent d'une langue à l'autre : vérifie toujours avec ton enseignant de langue nationale."),
+        "Chaque langue a son ordre : on l'observe, on ne le devine pas."]
+    ],
+    rev: ["Syntagme nominal : nom noyau + constituants.", "Constituants : démonstratif, numéral, adjectif, possessif, complément du nom.", "Dans beaucoup de langues bantoues, ils suivent le nom et s'accordent avec lui.", "Comparer l'ordre avec le français."],
+    exo: "<p>Écris dans ta langue nationale « ce grand champ de mon père », souligne le nom noyau et numérote les constituants.</p>",
+    q: [
+      ["Dans « les trois gros régimes de plantain », le noyau est…", "régimes", "trois", "plantain", "Les autres mots le complètent."],
+      ["« de ma mère » est…", "un complément du nom", "un adjectif", "un démonstratif", "Il précise le nom par une préposition."],
+      ["Dans beaucoup de langues bantoues, l'adjectif se place souvent…", "après le nom", "toujours avant le nom", "à la fin du texte", "Il suit le nom et s'accorde avec lui."],
+      ["« ces » est un déterminant…", "démonstratif", "numéral", "possessif", "Il montre."]
+    ]
+  });
+
+  L("5e-ln-base-affixes", "5e", "ln", 2, "La base et les affixes nominaux", {
+    acc: "Un même radical, des préfixes différents : la magie des classes nominales.",
+    intro: "Dans les langues camerounaises, un nom est souvent formé d'une base (le radical, qui porte le sens) et d'affixes (préfixes ou suffixes) qui indiquent la classe, le nombre ou un sens dérivé.",
+    obj: ["distinguer base et affixe", "reconnaître préfixe et suffixe", "observer la formation des noms dans sa langue"],
+    sit: "Ton ami remarque qu'en ewondo, on dit <em>mod</em> pour « une personne » et <em>bod</em> pour « des personnes ».",
+    tache: "Explique quelle partie du mot reste et quelle partie change.",
+    p: [
+      ["Base et affixes", D("Base (radical)", "Partie du mot qui porte le sens principal et ne change pas.") + D("Affixe", "Élément ajouté à la base : <strong>préfixe</strong> (avant) ou <strong>suffixe</strong> (après).") +
+        EX("En français : <em>re-faire</em> (préfixe re-), <em>chant-eur</em> (suffixe -eur)."),
+        "Base = sens ; affixe = information ajoutée."],
+      ["Dans les langues bantoues", "<p>Les langues bantoues classent les noms en <strong>classes nominales</strong> marquées par des préfixes. Le changement de préfixe marque souvent le passage du singulier au pluriel.</p>" +
+        EX("Ewondo : <em>mod</em> « personne » → <em>bod</em> « personnes » : la consonne initiale (le préfixe) change, la base reste.") +
+        AT("Les exemples varient selon les langues : vérifie toujours la forme exacte dans ta langue avec ton enseignant."),
+        "En bantou, le préfixe change, la base reste."],
+      ["Dans les langues non bantoues", "<p>D'autres langues, comme le fulfulde, utilisent surtout des <strong>suffixes</strong> pour indiquer la classe.</p>" +
+        EX("Fulfulde : <em>gorko</em> « homme », <em>worɓe</em> « hommes » : la fin du mot change (et aussi sa première consonne).") +
+        AS("Pour analyser un nom, compare deux formes (singulier et pluriel) et entoure ce qui ne change pas : c'est la base."),
+        "Comparer deux formes révèle la base."]
+    ],
+    rev: ["Base : partie qui porte le sens.", "Affixe : préfixe (avant) ou suffixe (après).", "Langues bantoues : préfixes de classe nominale.", "Fulfulde : surtout des suffixes.", "Comparer singulier et pluriel pour trouver la base."],
+    exo: "<p>Donne trois noms de ta langue au singulier et au pluriel ; entoure la base et souligne l'affixe.</p>",
+    q: [
+      ["La partie du mot qui porte le sens est…", "la base", "le préfixe", "le suffixe", "Elle reste stable."],
+      ["Un affixe placé avant la base est…", "un préfixe", "un suffixe", "un radical", "Pré = avant."],
+      ["Dans les langues bantoues, le pluriel est souvent marqué par…", "un changement de préfixe", "un accent aigu", "la majuscule", "Les classes nominales utilisent des préfixes."],
+      ["Le fulfulde marque surtout la classe par…", "des suffixes", "des majuscules", "des chiffres", "La fin du mot change."]
+    ]
+  });
+
+  L("5e-ln-singulier-pluriel", "5e", "ln", 3, "Le singulier et le pluriel des noms", {
+    acc: "Un enfant, des enfants : chaque langue a sa façon de compter.",
+    intro: "Toutes les langues distinguent ce qui est seul (singulier) de ce qui est plusieurs (pluriel), mais pas de la même façon : préfixe, suffixe, ton, ou mot ajouté. Observer ces procédés aide à bien parler et bien écrire sa langue.",
+    obj: ["identifier les procédés de formation du pluriel", "former le pluriel de noms courants dans sa langue", "écrire correctement singulier et pluriel"],
+    sit: "Pour la journée des langues, ta classe prépare un petit lexique « un / plusieurs » des objets de la maison.",
+    tache: "Rédige dix paires singulier/pluriel dans ta langue et indique le procédé utilisé.",
+    p: [
+      ["Les procédés du pluriel", TB(["Procédé", "Description"], [["Changement de préfixe", "fréquent dans les langues bantoues (classes appariées)"], ["Changement de suffixe", "fréquent en fulfulde"], ["Changement de ton", "le ton du nom change (dans certaines langues tonales)"], ["Mot ajouté", "un mot signifiant « plusieurs » accompagne le nom"]]),
+        "Préfixe, suffixe, ton ou mot ajouté."],
+      ["Les paires de classes", "<p>Dans les langues bantoues, les classes vont souvent <strong>par paires</strong> : une classe du singulier correspond à une classe du pluriel (par exemple la classe des personnes au singulier et celle des personnes au pluriel).</p>" +
+        EX("Ewondo : <em>mod</em> (une personne) → <em>bod</em> (des personnes)."),
+        "Chaque classe du singulier a sa classe du pluriel."],
+      ["Écrire selon l'AGLC", "<p>L'<strong>Alphabet général des langues camerounaises</strong> (AGLC) fixe l'écriture : on note les voyelles et les consonnes propres à la langue et, si nécessaire, les tons.</p>" +
+        AT("Le pluriel entraîne souvent l'accord des mots qui accompagnent le nom (démonstratif, adjectif) : on l'étudiera dans les leçons suivantes."),
+        "Bien écrire le pluriel, c'est respecter l'AGLC."]
+    ],
+    rev: ["Pluriel par préfixe, suffixe, ton ou mot ajouté.", "Langues bantoues : classes en paires singulier/pluriel.", "Écriture selon l'AGLC.", "Le pluriel du nom entraîne des accords."],
+    exo: "<p>Trouve dans ta langue le pluriel de : enfant, case, arbre, chien, femme. Indique pour chacun le procédé utilisé.</p>",
+    q: [
+      ["Dans les langues bantoues, singulier et pluriel correspondent souvent à…", "deux classes appariées", "deux langues", "deux alphabets", "Les classes vont par paires."],
+      ["L'AGLC sert à…", "écrire les langues camerounaises", "compter les élèves", "traduire en anglais", "C'est un alphabet commun."],
+      ["Un procédé possible du pluriel :", "le changement de ton", "le changement de couleur", "la majuscule", "Dans les langues tonales, le ton peut changer."],
+      ["Le pluriel d'un nom entraîne souvent…", "l'accord des mots qui l'accompagnent", "la disparition du nom", "un changement de langue", "Démonstratifs et adjectifs s'accordent."]
+    ]
+  });
+})();
+
+/* Leçons GRATUITES des classes intermédiaires — 5e, partie B (22/12/2026) : cultures nationales, latin,
+   sciences, EPS, arts, travail manuel, ESF, orientation-conseil. Même gabarit que 65-inter-6e.js. */
+(function () {
+  "use strict";
+  function D(t, h) { return "<div class='def'><b>" + t + "</b>" + h + "</div>"; }
+  function EX(h, t) { return "<div class='ex'><b>" + (t || "Exemple") + "</b>" + h + "</div>"; }
+  function AT(h, t) { return "<div class='attention'><b>" + (t || "Attention") + "</b>" + h + "</div>"; }
+  function AS(h, t) { return "<div class='astuce'><b>" + (t || "Astuce") + "</b>" + h + "</div>"; }
+  function SV(h) { return "<div class='savais'><b>Le savais-tu ?</b>" + h + "</div>"; }
+  function UL(a) { return "<ul><li>" + a.join("</li><li>") + "</li></ul>"; }
+  function TB(tete, lignes) {
+    return "<div class='tab-scroll'><table><thead><tr><th>" + tete.join("</th><th>") + "</th></tr></thead><tbody>" +
+      lignes.map(function (l) { return "<tr><td>" + l.join("</td><td>") + "</td></tr>"; }).join("") + "</tbody></table></div>";
+  }
+  function L(id, c, m, rang, titre, o) {
+    VRT_L(id, {
+      c: c, m: m, rang: rang, titre: titre, duree: o.duree || 20, accroche: o.acc, intro: o.intro, objectifs: o.obj,
+      parties: o.p.map(function (p) { return { t: p[0], html: p[1], retenir: p[2] }; }),
+      revision: o.rev, exo: o.exo,
+      quiz: o.q.map(function (x, i) { var b = (i + rang) % 3, r = [x[2], x[3]]; r.splice(b, 0, x[1]); return { q: x[0], r: r, b: b, e: x[4] }; }),
+      apc: { situation: o.sit, tache: o.tache }
+    });
+  }
+
+  /* ═══════════ CULTURES NATIONALES ═══════════ */
+  L("5e-cultures-politesse", "5e", "cultures", 1, "La politesse dans la société traditionnelle", {
+    acc: "Saluer l'aîné le premier, recevoir à deux mains : la politesse se transmet.",
+    intro: "Dans les sociétés traditionnelles camerounaises, la politesse règle les relations entre les personnes selon l'âge, le rang et le sexe. Elle exprime le respect et maintient l'harmonie de la communauté.",
+    obj: ["définir la politesse traditionnelle", "décrire des gestes et paroles de politesse", "expliquer leur rôle social"],
+    sit: "Ton cousin venu de l'étranger serre la main d'un notable du village sans s'incliner et l'appelle par son prénom. Les anciens sont choqués.",
+    tache: "Explique-lui les règles de politesse qu'il aurait dû respecter.",
+    p: [
+      ["Qu'est-ce que la politesse traditionnelle ?", D("La politesse", "Ensemble de règles de comportement qui expriment le respect dû aux autres, en particulier aux aînés, aux parents, aux chefs et aux étrangers.") +
+        "<p>Elle s'apprend dès l'enfance, dans la famille et au village, par l'exemple des aînés.</p>",
+        "La politesse exprime le respect."],
+      ["Gestes et paroles", UL(["<strong>saluer le premier</strong> l'aîné ou le visiteur ;", "s'<strong>incliner</strong>, plier le genou ou baisser la tête devant un aîné ou un chef ;", "<strong>recevoir et donner à deux mains</strong> (ou main droite soutenue par la gauche) ;", "ne pas appeler un aîné par son prénom : on dit « papa », « maman », « tonton », « grand frère » ;", "ne pas couper la parole, attendre qu'on vous la donne ;", "offrir de l'eau ou de la nourriture au visiteur."]) +
+        SV("Chez les Peuls du Nord, la retenue et la pudeur (le <em>pulaaku</em>) sont des valeurs essentielles."),
+        "Saluer, s'incliner, recevoir à deux mains, ne pas couper la parole."],
+      ["Le rôle de la politesse", UL(["maintenir la <strong>paix</strong> et l'harmonie ;", "montrer sa <strong>bonne éducation</strong> et honorer sa famille ;", "créer la <strong>confiance</strong> avec les étrangers ;", "transmettre les valeurs d'une génération à l'autre."]) +
+        AT("Les règles varient selon les peuples : observer et demander, c'est déjà être poli."),
+        "Un enfant poli honore toute sa famille."]
+    ],
+    rev: ["Politesse : règles de respect envers les autres.", "Gestes : saluer le premier, s'incliner, deux mains.", "Paroles : titres de respect, ne pas couper la parole.", "Rôle : paix, confiance, honneur de la famille."],
+    exo: "<p>Décris trois gestes de politesse pratiqués dans ta culture et explique leur signification.</p>",
+    q: [
+      ["Devant un aîné, on salue…", "le premier", "le dernier", "jamais", "C'est une marque de respect."],
+      ["Recevoir un objet d'un aîné se fait…", "à deux mains", "de la main gauche seule", "en le jetant", "Les deux mains montrent le respect."],
+      ["Appeler un aîné par son prénom est…", "impoli", "recommandé", "obligatoire", "On utilise un titre : tonton, papa…"],
+      ["La politesse sert à…", "maintenir l'harmonie", "créer des conflits", "imiter l'étranger", "Elle favorise la paix sociale."]
+    ]
+  });
+
+  L("5e-cultures-droits", "5e", "cultures", 2, "Les droits des individus dans la société traditionnelle", {
+    acc: "Protection, terre, héritage, parole : ce que la communauté garantit à chacun.",
+    intro: "Dans la société traditionnelle, chaque personne bénéficie de droits que la communauté protège : être nourri et protégé, avoir une terre, hériter, être entendu. Ces droits dépendent souvent de l'âge, du sexe et du rang.",
+    obj: ["citer les droits reconnus aux individus", "expliquer comment la communauté les garantit", "comparer avec les droits modernes"],
+    sit: "Un orphelin de ton village a été recueilli par son oncle, qui lui a donné un champ. Ton camarade pense que c'est « de la charité ».",
+    tache: "Montre qu'il s'agit d'un droit reconnu par la société traditionnelle.",
+    p: [
+      ["Les droits reconnus", TB(["Droit", "Exemple"], [["Droit à la protection", "l'enfant, l'orphelin, la veuve sont pris en charge par la famille élargie"], ["Droit à la terre", "chaque membre du lignage reçoit une parcelle à cultiver"], ["Droit à l'héritage", "les biens sont transmis selon les règles du lignage"], ["Droit à la parole", "chacun peut s'exprimer au conseil, selon son rang"], ["Droit à la justice", "le conflit est jugé par les aînés ou le chef"]]),
+        "La communauté protège et partage."],
+      ["Qui garantit ces droits ?", UL(["la <strong>famille élargie</strong> : oncles, tantes, grands-parents ;", "le <strong>chef de famille</strong> ou de lignage ;", "le <strong>chef traditionnel</strong> et son conseil de notables ;", "les <strong>coutumes</strong> transmises oralement."]),
+        "La famille élargie et le chef garantissent les droits."],
+      ["Tradition et loi moderne", "<p>Certaines règles traditionnelles excluaient les femmes de l'héritage de la terre. Aujourd'hui, la loi camerounaise reconnaît l'égalité de tous les enfants devant l'héritage et protège les droits de la femme et de l'enfant.</p>" +
+        AT("Quand une coutume contredit la loi, c'est la loi qui s'applique."),
+        "Garder les valeurs de solidarité, corriger les injustices."]
+    ],
+    rev: ["Droits : protection, terre, héritage, parole, justice.", "Garants : famille élargie, chef de lignage, chef traditionnel, coutumes.", "La loi moderne corrige les inégalités (femmes, enfants)."],
+    exo: "<p>Cite deux droits traditionnels que tu juges positifs et un qui doit évoluer, en justifiant.</p>",
+    q: [
+      ["Qui recueille un orphelin dans la société traditionnelle ?", "la famille élargie", "personne", "un étranger", "La solidarité familiale protège l'enfant."],
+      ["Le droit à la terre permet…", "de cultiver une parcelle", "de vendre le village", "d'éviter le travail", "Chaque membre reçoit de quoi vivre."],
+      ["Un conflit entre familles est jugé par…", "les aînés ou le chef", "les enfants", "les visiteurs", "Ils rendent la justice traditionnelle."],
+      ["Si une coutume contredit la loi, on applique…", "la loi", "la coutume", "rien", "La loi est au-dessus des coutumes."]
+    ]
+  });
+
+  L("5e-cultures-devoirs", "5e", "cultures", 3, "Les devoirs des individus dans la société traditionnelle", {
+    acc: "Pas de droits sans devoirs : respect, travail, solidarité.",
+    intro: "En échange de la protection de la communauté, chaque individu a des devoirs : respecter les aînés, travailler, participer aux tâches communes, être solidaire. Ces devoirs assurent la survie et la cohésion du groupe.",
+    obj: ["citer les devoirs des individus", "expliquer leur importance", "relier droits et devoirs"],
+    sit: "Le chef du village convoque tous les jeunes pour débroussailler la route avant la saison des pluies. Ton voisin refuse : « Ce n'est pas mon travail. »",
+    tache: "Explique-lui pourquoi ce travail est un devoir et ce qu'il risque en refusant.",
+    p: [
+      ["Les principaux devoirs", UL(["<strong>respecter</strong> les aînés, les parents, le chef et les règles ;", "<strong>travailler</strong> pour nourrir la famille (champ, pêche, élevage) ;", "participer aux <strong>travaux communautaires</strong> : routes, puits, case du chef ;", "être <strong>solidaire</strong> : aider aux funérailles, aux mariages, aux récoltes ;", "<strong>garder les secrets</strong> et participer aux rites ;", "<strong>transmettre</strong> les valeurs aux plus jeunes."]),
+        "Respect, travail, solidarité, participation."],
+      ["Pourquoi ces devoirs ?", "<p>Le groupe ne peut survivre que si chacun apporte sa part. Les travaux communautaires profitent à tous ; la solidarité garantit qu'on sera aidé à son tour.</p>" +
+        SV("Le « travail en groupe » d'entraide, où les voisins cultivent ensemble le champ de chacun à tour de rôle, existe dans de nombreuses régions du Cameroun."),
+        "Ce que je donne au groupe me revient."],
+      ["Droits et devoirs sont liés", TB(["Droit", "Devoir correspondant"], [["être protégé", "protéger les plus faibles"], ["recevoir une terre", "la travailler et l'entretenir"], ["être entendu", "écouter les autres"], ["être aidé", "aider à son tour"]]) +
+        AT("Celui qui refuse ses devoirs peut recevoir une sanction : amende, réprimande publique, mise à l'écart."),
+        "Chaque droit a son devoir."]
+    ],
+    rev: ["Devoirs : respect, travail, travaux communautaires, solidarité, transmission.", "Ils assurent la survie du groupe.", "Droits et devoirs vont ensemble.", "Le refus des devoirs est sanctionné."],
+    exo: "<p>Associe à chaque devoir un exemple vécu dans ta famille ou ton quartier.</p>",
+    q: [
+      ["Débroussailler la route du village est…", "un travail communautaire", "un loisir", "une punition", "Il profite à toute la communauté."],
+      ["Aider aux funérailles d'un voisin relève de…", "la solidarité", "l'égoïsme", "la paresse", "On partage la peine."],
+      ["Au droit d'être aidé correspond le devoir…", "d'aider à son tour", "de ne rien faire", "de partir", "La solidarité est réciproque."],
+      ["Refuser ses devoirs peut entraîner…", "une sanction", "une récompense", "une fête", "La communauté sanctionne."]
+    ]
+  });
+
+  /* ═══════════ LATIN ═══════════ */
+  L("5e-latin-esse-infectum", "5e", "latin", 2, "Esse et ses composés aux temps de l'infectum de l'indicatif", {
+    acc: "Sum, es, est… le verbe « être », pilier de la phrase latine.",
+    intro: "Le verbe <em>esse</em> (être) est irrégulier et très fréquent. À l'indicatif, ses temps de l'<strong>infectum</strong> (action non achevée) sont le présent, l'imparfait et le futur. Ses composés se conjuguent comme lui.",
+    obj: ["conjuguer esse au présent, à l'imparfait et au futur", "reconnaître ses composés", "traduire des phrases simples"],
+    sit: "Dans une phrase latine, tu lis : « Romani in foro erant. » Tu reconnais « Romani » mais pas « erant ».",
+    tache: "Identifie le temps et la personne de « erant », puis traduis la phrase.",
+    p: [
+      ["Les trois temps de l'infectum", TB(["Personne", "Présent", "Imparfait", "Futur"], [["1re sg", "sum (je suis)", "eram", "ero"], ["2e sg", "es", "eras", "eris"], ["3e sg", "est", "erat", "erit"], ["1re pl", "sumus", "eramus", "erimus"], ["2e pl", "estis", "eratis", "eritis"], ["3e pl", "sunt", "erant", "erunt"]]) +
+        EX("Romani in foro <u>erant</u> : les Romains <strong>étaient</strong> sur le forum (imparfait, 3e pers. pl.)."),
+        "Imparfait en er-a-, futur en er-i- (sauf ero, erunt)."],
+      ["Les composés de esse", TB(["Composé", "Sens", "Exemple"], [["adsum", "être présent", "adsum : présent !"], ["absum", "être absent", "abest : il est absent"], ["desum", "manquer", "deest : il manque"], ["praesum", "être à la tête de", "praeest : il commande"], ["prosum", "être utile", "prodest : il est utile (prod- devant voyelle)"], ["possum", "pouvoir", "possum, potes, potest…"]]),
+        "Préfixe + esse : on conjugue esse."],
+      ["Traduire avec esse", UL(["<em>esse</em> relie le sujet à un attribut au <strong>nominatif</strong> : <em>Rosa pulchra est</em> = la rose est belle.", "Il peut signifier « il y a » : <em>Est puella in via</em> = il y a une jeune fille sur la route.", "Le verbe est souvent placé à la <strong>fin</strong> de la phrase latine."]) +
+        AS("Traduis d'abord le verbe (temps, personne), puis cherche le sujet au nominatif."),
+        "Attribut au nominatif ; verbe souvent en fin de phrase."]
+    ],
+    rev: ["Présent : sum, es, est, sumus, estis, sunt.", "Imparfait : eram, eras, erat, eramus, eratis, erant.", "Futur : ero, eris, erit, erimus, eritis, erunt.", "Composés : adsum, absum, desum, praesum, prosum, possum."],
+    exo: "<p>Traduis : 1. Magister in schola est. 2. Discipuli aberant. 3. Cras in agro erimus. <em>(Le maître est à l'école. Les élèves étaient absents. Demain nous serons au champ.)</em></p>",
+    q: [
+      ["« erant » est à…", "l'imparfait, 3e pers. pl.", "au présent, 3e pers. pl.", "au futur, 1re pers. sg.", "er-a-nt : imparfait, ils étaient."],
+      ["Futur de esse, 1re pers. sg. :", "ero", "eram", "sum", "Ero = je serai."],
+      ["« adsum » signifie…", "je suis présent", "je suis absent", "je peux", "Ad- + sum : être auprès."],
+      ["L'attribut du sujet avec esse est au…", "nominatif", "accusatif", "génitif", "Il s'accorde avec le sujet."]
+    ]
+  });
+
+  L("5e-latin-divinites", "5e", "latin", 3, "Les divinités romaines", {
+    acc: "Jupiter lance la foudre, Neptune soulève la mer : les dieux de Rome.",
+    intro: "Les Romains étaient polythéistes : ils honoraient de nombreux dieux, chacun responsable d'un domaine de la vie. Beaucoup de ces dieux correspondent à des dieux grecs.",
+    obj: ["nommer les principales divinités romaines", "associer chaque dieu à son domaine et à son attribut", "retrouver ces noms dans notre vocabulaire"],
+    sit: "En regardant le ciel, ton professeur montre les planètes Mars, Vénus, Jupiter et Mercure et dit qu'elles portent des noms de dieux romains.",
+    tache: "Retrouve le domaine de chacun de ces dieux.",
+    p: [
+      ["Les grands dieux", TB(["Dieu romain", "Domaine", "Attribut", "Équivalent grec"], [["Jupiter", "roi des dieux, ciel", "foudre, aigle", "Zeus"], ["Junon", "mariage, épouse de Jupiter", "paon", "Héra"], ["Neptune", "mer", "trident", "Poséidon"], ["Mars", "guerre", "lance, casque", "Arès"], ["Vénus", "amour, beauté", "colombe", "Aphrodite"], ["Minerve", "sagesse, artisans", "chouette", "Athéna"], ["Mercure", "messager, commerce", "sandales ailées", "Hermès"], ["Vulcain", "feu, forge", "marteau", "Héphaïstos"]]),
+        "Chaque dieu a un domaine et un attribut."],
+      ["Le culte des dieux", UL(["les Romains offraient des <strong>sacrifices</strong> et des prières dans les <strong>temples</strong> ;", "chaque maison honorait ses dieux protecteurs, les <strong>Lares</strong> et les <strong>Pénates</strong> ;", "<strong>Vesta</strong> protégeait le foyer ; ses prêtresses, les vestales, gardaient un feu toujours allumé."]),
+        "Temples publics et dieux de la maison."],
+      ["Les dieux dans notre langue", UL(["<strong>martial</strong> (art martial) vient de Mars ;", "<strong>volcan</strong> vient de Vulcain ;", "<strong>céréale</strong> vient de Cérès, déesse des moissons ;", "<strong>mercredi</strong> = jour de Mercure ; <strong>mardi</strong> = jour de Mars ; <strong>jeudi</strong> = jour de Jupiter ; <strong>vendredi</strong> = jour de Vénus."]) +
+        SV("Le mois de mars porte le nom du dieu Mars : c'était le début de la saison des campagnes militaires."),
+        "Les dieux romains vivent encore dans nos mots."]
+    ],
+    rev: ["Jupiter : roi des dieux, foudre.", "Neptune : mer, trident ; Mars : guerre ; Vénus : amour.", "Minerve : sagesse ; Mercure : messager ; Vulcain : forge.", "Mots dérivés : martial, volcan, céréale, mardi, mercredi."],
+    exo: "<p>Relie : trident, foudre, chouette, marteau → Minerve, Vulcain, Neptune, Jupiter. <em>(trident-Neptune ; foudre-Jupiter ; chouette-Minerve ; marteau-Vulcain)</em></p>",
+    q: [
+      ["Le dieu romain de la mer est…", "Neptune", "Mars", "Vulcain", "Son attribut est le trident."],
+      ["Le mot « volcan » vient de…", "Vulcain", "Vénus", "Junon", "Dieu du feu et de la forge."],
+      ["Jupiter correspond au dieu grec…", "Zeus", "Arès", "Hermès", "Tous deux sont rois des dieux."],
+      ["« Mardi » est le jour de…", "Mars", "Mercure", "Minerve", "Martis dies."]
+    ]
+  });
+
+  L("5e-latin-cas-fonctions", "5e", "latin", 4, "Les cas et les fonctions en latin", {
+    acc: "En latin, c'est la terminaison qui dit qui fait quoi.",
+    intro: "En français, l'ordre des mots indique leur fonction. En latin, c'est la terminaison du nom, appelée <strong>cas</strong>, qui indique sa fonction. Le latin a six cas.",
+    obj: ["nommer les six cas latins", "associer chaque cas à ses fonctions", "comprendre pourquoi l'ordre des mots est libre"],
+    sit: "Tu lis deux phrases : « Puella rosam amat » et « Rosam puella amat ». Ton camarade croit qu'elles ont des sens opposés.",
+    tache: "Montre, grâce aux cas, que les deux phrases veulent dire la même chose.",
+    p: [
+      ["Six cas", TB(["Cas", "Fonction principale", "Exemple (rosa)"], [["Nominatif", "sujet, attribut du sujet", "rosa"], ["Vocatif", "apostrophe (on appelle)", "rosa !"], ["Accusatif", "COD, direction", "rosam"], ["Génitif", "complément du nom", "rosae (de la rose)"], ["Datif", "complément d'attribution (à qui ?)", "rosae (à la rose)"], ["Ablatif", "compléments circonstanciels (moyen, manière, lieu, temps)", "rosa (avec la rose)"]]),
+        "Nominatif sujet, accusatif COD, génitif complément du nom."],
+      ["L'ordre des mots", EX("Puella rosam amat = Rosam puella amat = La jeune fille aime la rose.<br><em>puella</em> au nominatif est le sujet ; <em>rosam</em> à l'accusatif est le COD.") +
+        "<p>L'ordre le plus fréquent est : sujet – compléments – verbe.</p>",
+        "La terminaison, pas la place, indique la fonction."],
+      ["Méthode d'analyse", UL(["repérer le <strong>verbe</strong> (souvent à la fin) ;", "chercher le <strong>sujet</strong> au nominatif, accordé avec le verbe ;", "chercher le <strong>COD</strong> à l'accusatif ;", "identifier les autres cas et leurs fonctions."]) +
+        AT("Une même terminaison peut correspondre à plusieurs cas (rosae : génitif ou datif singulier, nominatif pluriel) : c'est le sens qui tranche."),
+        "Verbe, sujet, COD, puis le reste."]
+    ],
+    rev: ["Six cas : nominatif, vocatif, accusatif, génitif, datif, ablatif.", "Nominatif = sujet ; accusatif = COD ; génitif = complément du nom ; datif = attribution ; ablatif = circonstances.", "L'ordre des mots est libre.", "Méthode : verbe → sujet → COD."],
+    exo: "<p>Donne la fonction des mots soulignés : <u>Agricola</u> <u>terram</u> arat. Filia <u>reginae</u> cantat. <em>(sujet nominatif ; COD accusatif ; complément du nom génitif)</em></p>",
+    q: [
+      ["Le sujet est au…", "nominatif", "accusatif", "datif", "Nominatif = cas du sujet."],
+      ["Le COD est à…", "l'accusatif", "l'ablatif", "au vocatif", "Rosam est COD."],
+      ["Le complément du nom est au…", "génitif", "nominatif", "datif", "Rosae = de la rose."],
+      ["En latin, la fonction est indiquée par…", "la terminaison", "la place du mot", "la majuscule", "C'est le cas."]
+    ]
+  });
+
+  /* ═══════════ SCIENCES ═══════════ */
+  L("5e-sciences-espace-vital", "5e", "sciences", 1, "L'influence de l'espace vital sur la production animale", {
+    acc: "Trop de poulets dans un petit poulailler : moins d'œufs, plus de maladies.",
+    intro: "Chaque animal d'élevage a besoin d'un espace suffisant pour se déplacer, se nourrir et se reposer : c'est son espace vital. Quand il manque d'espace, sa croissance et sa production diminuent.",
+    obj: ["définir l'espace vital", "expliquer les effets du surpeuplement", "calculer une densité d'élevage"],
+    sit: "Ta tante a mis 150 poussins dans un poulailler de 10 m². Au bout de trois semaines, certains se piquent, d'autres sont malades et maigres.",
+    tache: "Explique la cause du problème et calcule la surface qu'il faudrait.",
+    p: [
+      ["L'espace vital", D("Espace vital", "Surface minimale dont un animal a besoin pour vivre normalement : se déplacer, manger, boire, se reposer.") +
+        TB(["Animal", "Densité conseillée (ordre de grandeur)"], [["Poulets de chair", "environ 10 par m²"], ["Poules pondeuses au sol", "environ 4 à 6 par m²"], ["Lapins", "une cage d'environ 0,5 m² par lapin adulte"], ["Porc à l'engrais", "environ 1 m² par porc"]]),
+        "Chaque espèce a son espace minimal."],
+      ["Les effets du surpeuplement", UL(["<strong>compétition</strong> pour la nourriture et l'eau : les plus faibles maigrissent ;", "<strong>stress</strong> et agressivité (picage chez les volailles) ;", "propagation rapide des <strong>maladies</strong> ;", "accumulation de déchets, odeurs, chaleur ;", "<strong>baisse de la production</strong> (croissance, œufs, lait)."]),
+        "Trop d'animaux = moins de production."],
+      ["Calculer une densité", "<p class='formule'>densité = nombre d'animaux ÷ surface (animaux/m²)</p>" +
+        EX("150 poussins sur 10 m² = 15 par m² : trop. Pour 10 par m², il faut 150 ÷ 10 = <strong>15 m²</strong>.") +
+        AS("Un bon poulailler est aussi aéré, propre et protégé du soleil direct."),
+        "Surface nécessaire = nombre d'animaux ÷ densité conseillée."]
+    ],
+    rev: ["Espace vital : surface minimale pour vivre normalement.", "Surpeuplement : compétition, stress, maladies, baisse de production.", "Densité = animaux ÷ surface.", "Surface nécessaire = animaux ÷ densité conseillée."],
+    exo: "<p>Un éleveur veut 300 poulets de chair à 10 par m². Quelle surface lui faut-il ? <em>(30 m²)</em></p>",
+    q: [
+      ["Densité de 80 poulets sur 10 m² :", "8 par m²", "80 par m²", "18 par m²", "80 ÷ 10 = 8."],
+      ["Un effet du surpeuplement :", "la propagation des maladies", "une meilleure croissance", "plus d'œufs", "Les animaux se contaminent."],
+      ["L'espace vital est…", "la surface minimale nécessaire à l'animal", "la taille de la ferme", "la quantité de nourriture", "C'est l'espace pour vivre normalement."],
+      ["Pour 200 poulets à 10 par m², il faut…", "20 m²", "2 000 m²", "10 m²", "200 ÷ 10 = 20."]
+    ]
+  });
+
+  L("5e-sciences-competition", "5e", "sciences", 2, "La compétition des animaux pour les ressources", {
+    acc: "Nourriture, partenaire, territoire : les animaux se disputent ce qui est rare.",
+    intro: "Quand des animaux partagent un même espace, ils entrent en compétition pour les ressources limitées : la nourriture, l'eau, les partenaires sexuels et le territoire. Cette compétition influence la production en élevage.",
+    obj: ["définir la compétition", "distinguer compétition alimentaire, sexuelle et territoriale", "proposer des solutions en élevage"],
+    sit: "Dans la porcherie de ton oncle, les gros porcs mangent la ration des petits, qui grandissent mal.",
+    tache: "Identifie le type de compétition et propose deux solutions.",
+    p: [
+      ["La compétition", D("Compétition", "Relation entre des êtres vivants qui recherchent une même ressource présente en quantité insuffisante.") +
+        UL(["entre animaux de la <strong>même espèce</strong> (deux coqs) ;", "entre animaux d'<strong>espèces différentes</strong> (chèvres et moutons sur un même pâturage)."]),
+        "Ressource rare = compétition."],
+      ["Les types de compétition", TB(["Type", "Exemple"], [["Alimentaire", "les gros porcs écartent les petits de la mangeoire"], ["Pour l'eau", "le bétail se bouscule au point d'eau en saison sèche"], ["Sexuelle", "deux coqs se battent pour les poules"], ["Territoriale", "un bouc chasse les autres de son espace"]]),
+        "Nourriture, eau, partenaire, territoire."],
+      ["Réduire la compétition en élevage", UL(["prévoir assez de <strong>mangeoires et d'abreuvoirs</strong> ;", "<strong>séparer</strong> les animaux par taille et par âge ;", "limiter le nombre de <strong>mâles</strong> (un coq pour une dizaine de poules) ;", "respecter l'<strong>espace vital</strong>."]) +
+        SV("Dans la nature, la compétition élimine les plus faibles ; en élevage, l'éleveur organise le partage pour que tous produisent."),
+        "Bien organiser l'élevage réduit les conflits."]
+    ],
+    rev: ["Compétition : recherche d'une ressource rare.", "Types : alimentaire, eau, sexuelle, territoriale.", "Solutions : mangeoires suffisantes, tri par taille, peu de mâles, espace vital."],
+    exo: "<p>Pourquoi met-on rarement deux coqs adultes dans le même poulailler ? Quel type de compétition évite-t-on ?</p>",
+    q: [
+      ["Deux coqs qui se battent pour les poules : compétition…", "sexuelle", "alimentaire", "pour l'eau", "Ils se disputent les partenaires."],
+      ["Pour réduire la compétition alimentaire, on…", "ajoute des mangeoires", "supprime l'eau", "ajoute des animaux", "Chacun accède à la nourriture."],
+      ["La compétition apparaît quand une ressource est…", "insuffisante", "abondante", "inutile", "On se dispute ce qui manque."],
+      ["Séparer les porcs par taille évite que…", "les gros privent les petits", "les petits grossissent", "les porcs dorment", "Les plus forts dominent la mangeoire."]
+    ]
+  });
+
+  L("5e-sciences-reproduction-poule", "5e", "sciences", 3, "La reproduction sexuée chez la poule", {
+    acc: "Du coq et de la poule à l'œuf, puis au poussin en 21 jours.",
+    intro: "La poule se reproduit de façon sexuée : un mâle (le coq) et une femelle (la poule) interviennent. La fécondation est interne et l'embryon se développe dans un œuf couvé.",
+    obj: ["décrire l'accouplement et la fécondation chez la poule", "nommer les parties d'un œuf", "expliquer l'incubation"],
+    sit: "Ta grand-mère garde les œufs d'une poule sans coq dans la cour. Elle s'étonne qu'aucun poussin n'éclose malgré la couvaison.",
+    tache: "Explique pourquoi ces œufs ne donnent pas de poussins.",
+    p: [
+      ["Accouplement et fécondation", UL(["Le coq produit des <strong>spermatozoïdes</strong>, la poule des <strong>ovules</strong> (le jaune).", "Lors de l'accouplement, le coq dépose ses spermatozoïdes dans le cloaque de la poule.", "La <strong>fécondation est interne</strong> : un spermatozoïde s'unit à l'ovule dans l'oviducte et forme une cellule-œuf."]) +
+        AT("Une poule pond même sans coq, mais ces œufs ne sont pas fécondés : ils ne donnent jamais de poussin."),
+        "Sans coq, pas de fécondation, pas de poussin."],
+      ["L'œuf", TB(["Partie", "Rôle"], [["Coquille", "protège, laisse passer l'air par des pores"], ["Membranes coquillières", "protègent contre les microbes"], ["Chambre à air", "réserve d'air pour le poussin"], ["Blanc (albumen)", "réserve d'eau et de protéines, amortit les chocs"], ["Jaune (vitellus)", "réserve de nourriture de l'embryon"], ["Germe (disque germinatif)", "donne l'embryon s'il est fécondé"], ["Chalazes", "maintiennent le jaune au centre"]]),
+        "Le jaune nourrit, le germe donne l'embryon."],
+      ["L'incubation", "<p>La poule <strong>couve</strong> ses œufs pendant <strong>21 jours</strong> à environ 37-38 °C en les retournant régulièrement. L'embryon se développe en utilisant les réserves de l'œuf, puis le poussin casse la coquille : c'est l'<strong>éclosion</strong>.</p>" +
+        SV("Les couveuses électriques des fermes avicoles reproduisent la chaleur et l'humidité de la couvaison."),
+        "21 jours de couvaison à environ 38 °C."]
+    ],
+    rev: ["Reproduction sexuée : coq (spermatozoïdes) + poule (ovule).", "Fécondation interne.", "Œuf : coquille, chambre à air, blanc, jaune, germe.", "Incubation : 21 jours à environ 38 °C, puis éclosion."],
+    exo: "<p>Range dans l'ordre : éclosion, accouplement, ponte, fécondation, couvaison. <em>(accouplement, fécondation, ponte, couvaison, éclosion)</em></p>",
+    q: [
+      ["La durée de couvaison d'un œuf de poule est d'environ…", "21 jours", "9 jours", "3 mois", "Trois semaines."],
+      ["Chez la poule, la fécondation est…", "interne", "externe", "inutile", "Elle a lieu dans l'oviducte."],
+      ["La réserve de nourriture de l'embryon est…", "le jaune", "la coquille", "la chambre à air", "Le vitellus nourrit l'embryon."],
+      ["Un œuf pondu sans coq…", "ne donne pas de poussin", "donne un poussin mâle", "éclot plus vite", "Il n'est pas fécondé."]
+    ]
+  });
+
+  /* ═══════════ EPS ═══════════ */
+  L("5e-eps-piste", "5e", "eps", 2, "La piste d'athlétisme : marquage et signalisations", {
+    acc: "Couloirs, lignes, départs décalés : lire la piste avant de courir.",
+    intro: "Une piste d'athlétisme est couverte de lignes et de repères. Chacun a une fonction précise : séparer les couloirs, indiquer les départs, les zones de passage du relais, l'arrivée. Les connaître évite disqualifications et accidents.",
+    obj: ["décrire une piste réglementaire", "lire les principaux marquages", "expliquer le départ décalé"],
+    sit: "Lors du cross du collège, un coureur du 200 m s'étonne de ne pas partir sur la même ligne que les autres.",
+    tache: "Explique-lui pourquoi les départs sont décalés en virage.",
+    p: [
+      ["La piste réglementaire", UL(["longueur : <strong>400 m</strong> à la corde (couloir 1) ;", "deux lignes droites et deux virages ;", "<strong>6 à 8 couloirs</strong> d'environ <strong>1,22 m</strong> de large ;", "on court dans le <strong>sens inverse des aiguilles d'une montre</strong> (la corde à gauche)."]),
+        "400 m, 8 couloirs, corde à gauche."],
+      ["Les marquages", TB(["Marquage", "Rôle"], [["Lignes de couloir", "séparent les couloirs"], ["Ligne d'arrivée", "commune à toutes les courses, devant la tribune"], ["Lignes de départ", "différentes selon la distance"], ["Zones de transmission", "espace où l'on passe le témoin du relais"], ["Repères des haies", "emplacement des haies"]]),
+        "Chaque ligne a une fonction."],
+      ["Le départ décalé", "<p>Dans un virage, un couloir extérieur est plus long qu'un couloir intérieur. Pour que tous les coureurs parcourent la même distance, on <strong>décale les départs</strong> : plus le couloir est extérieur, plus le départ est avancé.</p>" +
+        AT("Marcher ou empiéter sur la ligne de son couloir pendant une course en couloirs peut entraîner une disqualification."),
+        "Le décalage compense la longueur des virages."]
+    ],
+    rev: ["Piste de 400 m, 6 à 8 couloirs de 1,22 m.", "Course dans le sens inverse des aiguilles d'une montre.", "Ligne d'arrivée commune ; départs selon la distance.", "Départs décalés en virage pour égaliser les distances."],
+    exo: "<p>Combien de tours de piste de 400 m fait-on pour courir 1 200 m ? et 3 000 m ? <em>(3 ; 7,5)</em></p>",
+    q: [
+      ["Une piste standard mesure…", "400 m", "100 m", "1 000 m", "À la corde, couloir 1."],
+      ["Pourquoi décale-t-on les départs en virage ?", "pour que tous courent la même distance", "pour faire joli", "pour gêner les coureurs", "Les couloirs extérieurs sont plus longs."],
+      ["On court sur la piste…", "dans le sens inverse des aiguilles d'une montre", "dans les deux sens", "dans le sens des aiguilles d'une montre", "La corde est à gauche."],
+      ["La zone où l'on passe le témoin s'appelle…", "zone de transmission", "ligne d'arrivée", "corde", "Elle est réservée au relais."]
+    ]
+  });
+
+  L("5e-eps-locomotion", "5e", "eps", 3, "Les activités de locomotion", {
+    acc: "Se déplacer d'un point à un autre : la locomotion humaine.",
+    intro: "La locomotion désigne l'ensemble des moyens qu'a le corps pour se déplacer : marcher, courir, sauter, ramper, grimper, nager. En athlétisme, on étudie surtout la marche, la course et le saut.",
+    obj: ["définir la locomotion", "citer les formes de locomotion", "identifier les qualités physiques sollicitées"],
+    sit: "Un camarade pense que l'EPS ne sert qu'à courir. Le professeur lui répond que l'on travaille « la locomotion ».",
+    tache: "Explique ce qu'est la locomotion et cite les qualités physiques qu'elle développe.",
+    p: [
+      ["Définition", D("La locomotion", "Ensemble des mouvements qui permettent à un être vivant de se déplacer d'un endroit à un autre.") +
+        UL(["<strong>terrestre</strong> : marcher, courir, sauter, ramper, grimper ;", "<strong>aquatique</strong> : nager."]),
+        "Locomotion = se déplacer."],
+      ["Les activités de locomotion en athlétisme", TB(["Activité", "Caractéristique"], [["Marche", "un appui permanent au sol"], ["Course", "alternance appui et suspension"], ["Saut", "impulsion, suspension, réception"]]),
+        "Marche, course, saut."],
+      ["Les qualités physiques", UL(["<strong>vitesse</strong> : se déplacer vite (sprint) ;", "<strong>endurance</strong> : tenir longtemps (course de fond) ;", "<strong>force</strong> : impulsion des sauts ;", "<strong>souplesse</strong> et <strong>coordination</strong> : enchaîner les gestes."]) +
+        AS("Une bonne locomotion commence par une bonne posture : tête droite, regard loin, bras actifs."),
+        "Vitesse, endurance, force, souplesse, coordination."]
+    ],
+    rev: ["Locomotion : se déplacer d'un endroit à un autre.", "Terrestre ou aquatique.", "En athlétisme : marche, course, saut.", "Qualités : vitesse, endurance, force, souplesse, coordination."],
+    exo: "<p>Pour chaque épreuve, cite la qualité physique principale : 100 m, 1 500 m, saut en hauteur. <em>(vitesse ; endurance ; force/détente)</em></p>",
+    q: [
+      ["La locomotion est…", "l'action de se déplacer", "l'action de manger", "un sport collectif", "Loco = lieu, motion = mouvement."],
+      ["Le 100 m sollicite surtout…", "la vitesse", "l'endurance", "la souplesse", "C'est un sprint."],
+      ["Nager est une locomotion…", "aquatique", "terrestre", "aérienne", "Elle se fait dans l'eau."],
+      ["Courir longtemps demande…", "de l'endurance", "de la force maximale", "de la souplesse seulement", "L'endurance permet de durer."]
+    ]
+  });
+
+  L("5e-eps-appuis-marche", "5e", "eps", 4, "Les appuis fondamentaux : la marche", {
+    acc: "Talon, plante, pointe : le déroulé du pied dans la marche.",
+    intro: "La marche est le déplacement de base. Bien marcher, c'est poser correctement les pieds, garder une bonne posture et coordonner bras et jambes. Ces appuis préparent la course et la marche athlétique.",
+    obj: ["décrire le déroulé du pied", "identifier les phases de la marche", "corriger sa posture"],
+    sit: "Au cours d'EPS, le professeur fait remarquer à Ateba qu'il marche « en traînant les pieds et les épaules en avant ».",
+    tache: "Décris à Ateba la bonne technique de marche.",
+    p: [
+      ["Le déroulé du pied", "<p>À chaque pas, le pied se pose et se déroule :</p>" + UL(["attaque par le <strong>talon</strong> ;", "déroulé sur la <strong>plante</strong> du pied ;", "poussée par la <strong>pointe</strong> (les orteils)."]),
+        "Talon, plante, pointe."],
+      ["Les phases de la marche", TB(["Phase", "Description"], [["Simple appui", "un seul pied au sol, l'autre jambe avance"], ["Double appui", "les deux pieds touchent le sol un court instant"]]) +
+        "<p>Il n'y a <strong>jamais de suspension</strong> : c'est ce qui distingue la marche de la course.</p>",
+        "Simple appui, double appui, jamais de suspension."],
+      ["La bonne posture", UL(["tête droite, regard loin devant ;", "épaules relâchées, dos droit ;", "bras fléchis qui balancent en opposition avec les jambes (bras gauche avec jambe droite) ;", "pas réguliers, ni trop longs ni trop courts."]) +
+        AT("Traîner les pieds use les chaussures et fait trébucher."),
+        "Bras et jambes en opposition."]
+    ],
+    rev: ["Déroulé du pied : talon, plante, pointe.", "Phases : simple appui et double appui.", "Jamais de suspension dans la marche.", "Posture : tête droite, bras en opposition."],
+    exo: "<p>Marche 20 m en observant tes appuis, puis écris en deux phrases ce que tu as corrigé.</p>",
+    q: [
+      ["Dans la marche, le pied attaque le sol par…", "le talon", "la pointe", "le côté", "Puis il se déroule."],
+      ["La phase où les deux pieds sont au sol s'appelle…", "le double appui", "la suspension", "l'impulsion", "Elle existe seulement dans la marche."],
+      ["En marchant, le bras gauche avance avec…", "la jambe droite", "la jambe gauche", "les deux jambes", "Bras et jambes sont en opposition."],
+      ["La marche n'a jamais de…", "phase de suspension", "phase d'appui", "déroulé du pied", "Un pied reste au sol."]
+    ]
+  });
+
+  /* ═══════════ ARTS ═══════════ */
+  L("5e-arts-sceniques", "5e", "arts", 3, "Présentation des arts scéniques", {
+    acc: "Théâtre, danse, conte, mime : des arts qui se vivent sur scène.",
+    intro: "Les arts scéniques (ou arts du spectacle) sont les arts présentés en direct devant un public. Ils mêlent le corps, la voix, le mouvement et souvent la musique.",
+    obj: ["définir les arts scéniques", "citer leurs principales formes", "connaître le vocabulaire de la scène"],
+    sit: "Ta classe doit présenter un sketch sur la propreté à la journée portes ouvertes. Personne ne sait qui fait quoi.",
+    tache: "Répartis les rôles du spectacle en utilisant le vocabulaire de la leçon.",
+    p: [
+      ["Définition et formes", D("Les arts scéniques", "Arts qui se donnent en spectacle vivant, sur une scène, devant un public.") +
+        TB(["Forme", "Moyen d'expression"], [["Théâtre", "la parole et le jeu des acteurs"], ["Danse", "le mouvement du corps en rythme"], ["Conte", "le récit oral d'un conteur"], ["Mime", "les gestes sans paroles"], ["Marionnettes", "des personnages manipulés"]]),
+        "Théâtre, danse, conte, mime, marionnettes."],
+      ["Le vocabulaire de la scène", TB(["Mot", "Sens"], [["Scène", "espace où l'on joue"], ["Coulisses", "espace caché derrière la scène"], ["Comédien, acteur", "personne qui joue un rôle"], ["Metteur en scène", "dirige les acteurs et organise le spectacle"], ["Décor", "ce qui représente le lieu de l'action"], ["Costume", "vêtement du personnage"], ["Public, spectateurs", "ceux qui regardent"]]),
+        "Le metteur en scène dirige, le comédien joue."],
+      ["Les arts scéniques au Cameroun", "<p>Les contes au clair de lune, les danses traditionnelles (bikutsi, ben skin, danse des masques), le théâtre scolaire et les festivals de théâtre font vivre les arts scéniques.</p>" +
+        AS("Sur scène : parle fort, articule, ne tourne pas le dos au public."),
+        "Voix claire, corps expressif, face au public."]
+    ],
+    rev: ["Arts scéniques : spectacle vivant devant un public.", "Formes : théâtre, danse, conte, mime, marionnettes.", "Vocabulaire : scène, coulisses, comédien, metteur en scène, décor, costume.", "Parler fort, face au public."],
+    exo: "<p>Pour le sketch de la situation, nomme le metteur en scène, trois comédiens, le responsable du décor et celui des costumes, et donne une tâche à chacun.</p>",
+    q: [
+      ["Celui qui dirige les acteurs est…", "le metteur en scène", "le spectateur", "le costumier", "Il organise le spectacle."],
+      ["Le mime s'exprime par…", "des gestes sans paroles", "des chants", "des dessins", "Il ne parle pas."],
+      ["L'espace caché derrière la scène s'appelle…", "les coulisses", "le décor", "la salle", "Les acteurs y attendent."],
+      ["Lequel est un art scénique ?", "le conte", "la sculpture", "la poterie", "Il se raconte devant un public."]
+    ]
+  });
+
+  L("5e-arts-objets-domestiques", "5e", "arts", 5, "Dessiner les objets domestiques usuels", {
+    acc: "Une marmite, une calebasse, un tabouret : des formes simples à observer.",
+    intro: "Le dessin d'observation commence par des objets familiers de la maison. Chaque objet peut se ramener à des formes géométriques simples, que l'on affine ensuite.",
+    obj: ["observer un objet avant de le dessiner", "décomposer un objet en formes simples", "rendre le volume par les ombres"],
+    sit: "Le professeur pose sur la table une marmite, une cuillère en bois et un seau. Tu dois les dessiner en 30 minutes.",
+    tache: "Décris les étapes que tu vas suivre pour réussir ton dessin.",
+    p: [
+      ["Observer", UL(["regarder l'objet sous plusieurs angles ;", "comparer la hauteur et la largeur (proportions) ;", "repérer d'où vient la lumière."]) +
+        AS("Tends le bras, crayon à la verticale, et ferme un œil pour mesurer les proportions."),
+        "Bien observer, c'est déjà dessiner."],
+      ["Décomposer en formes simples", TB(["Objet", "Formes de base"], [["Marmite", "ellipse (ouverture) + demi-cercle (fond) + rectangles (anses)"], ["Seau", "trapèze + deux ellipses"], ["Calebasse", "cercles superposés"], ["Tabouret", "ellipse (assise) + rectangles (pieds)"]]) +
+        AT("Une ouverture ronde vue de côté devient une <strong>ellipse</strong>, pas un cercle."),
+        "Tout objet se ramène à des formes géométriques."],
+      ["Rendre le volume", UL(["esquisser légèrement les formes de base ;", "préciser les contours ;", "ombrer le côté opposé à la lumière par des hachures ou un estompage ;", "ajouter l'<strong>ombre portée</strong> sur la table."]),
+        "Les ombres donnent le volume."]
+    ],
+    rev: ["Observer : angles, proportions, lumière.", "Décomposer en formes simples (ellipse, rectangle, cercle).", "Une ouverture ronde vue de côté = ellipse.", "Ombres propres et ombre portée donnent le volume."],
+    exo: "<p>Dessine une tasse en trois étapes : formes de base, contours, ombres.</p>",
+    q: [
+      ["L'ouverture d'une marmite vue de côté se dessine comme…", "une ellipse", "un carré", "un triangle", "Le cercle vu en perspective devient une ellipse."],
+      ["La première étape d'un dessin d'observation est…", "observer", "colorier", "repasser au feutre", "On regarde avant de tracer."],
+      ["L'ombre projetée sur la table s'appelle…", "l'ombre portée", "l'ombre propre", "le contour", "Elle est portée par l'objet."],
+      ["On ombre le côté…", "opposé à la lumière", "éclairé", "qu'on veut", "La lumière n'y arrive pas."]
+    ]
+  });
+
+  L("5e-arts-paysage", "5e", "arts", 7, "Dessiner un paysage", {
+    acc: "Premier plan, arrière-plan, ligne d'horizon : construire la profondeur.",
+    intro: "Un paysage représente un espace naturel ou habité : collines, champs, rivière, village. Pour donner l'impression de profondeur, on organise le dessin en plans et on applique quelques règles de perspective.",
+    obj: ["situer la ligne d'horizon", "organiser un paysage en plans", "rendre la profondeur"],
+    sit: "Depuis la cour du collège, on voit les champs, des cases au loin et les collines à l'horizon. Le professeur demande de dessiner ce paysage.",
+    tache: "Organise ton dessin en trois plans et explique comment tu montres la distance.",
+    p: [
+      ["La ligne d'horizon", D("Ligne d'horizon", "Ligne imaginaire où le ciel semble toucher la terre ; elle est à la hauteur des yeux de celui qui regarde.") +
+        "<p>Placée bas, elle donne beaucoup de ciel ; placée haut, beaucoup de terre.</p>",
+        "L'horizon est à la hauteur de nos yeux."],
+      ["Les plans", TB(["Plan", "Position", "Caractéristiques"], [["Premier plan", "en bas, le plus proche", "grands éléments, détails nets, couleurs vives"], ["Second plan", "au milieu", "éléments moyens"], ["Arrière-plan", "en haut, près de l'horizon", "petits éléments, flous, couleurs pâles et bleutées"]]),
+        "Près = grand et net ; loin = petit et pâle."],
+      ["Rendre la profondeur", UL(["<strong>diminuer la taille</strong> des objets qui s'éloignent (arbres, cases) ;", "faire <strong>converger</strong> les routes et rivières vers l'horizon ;", "<strong>chevaucher</strong> les éléments : ce qui est devant cache ce qui est derrière ;", "<strong>pâlir</strong> les couleurs au loin (perspective atmosphérique)."]),
+        "Taille, convergence, chevauchement, couleurs."]
+    ],
+    rev: ["Ligne d'horizon : hauteur des yeux.", "Trois plans : premier plan, second plan, arrière-plan.", "Au loin : plus petit, plus pâle, moins détaillé.", "Routes qui convergent vers l'horizon."],
+    exo: "<p>Dessine une route qui part du premier plan et rejoint l'horizon, avec trois arbres de tailles décroissantes.</p>",
+    q: [
+      ["La ligne d'horizon est placée…", "à la hauteur des yeux", "toujours en haut de la feuille", "en bas obligatoirement", "Elle dépend du point de vue."],
+      ["Un arbre lointain se dessine…", "plus petit", "plus grand", "de la même taille", "La taille diminue avec la distance."],
+      ["Au premier plan, les détails sont…", "nets", "flous", "absents", "C'est la partie la plus proche."],
+      ["Une route vue en perspective…", "se rétrécit vers l'horizon", "s'élargit au loin", "reste de même largeur", "Ses bords convergent."]
+    ]
+  });
+
+  /* ═══════════ TRAVAIL MANUEL ═══════════ */
+  L("5e-tm-vocabulaire-arts", "5e", "tm", 2, "Le vocabulaire spécifique aux arts plastiques", {
+    acc: "Couleur primaire, complémentaire, texture, composition : les mots de l'atelier.",
+    intro: "Pour décrire un dessin ou une peinture, il faut des mots précis. Le vocabulaire des arts plastiques porte sur la ligne, la forme, la couleur, la texture et la composition.",
+    obj: ["employer le vocabulaire de la ligne et de la forme", "distinguer couleurs primaires, secondaires et complémentaires", "décrire une composition"],
+    sit: "Pour décorer la salle de classe, ton équipe doit choisir des couleurs qui « ressortent bien » sur un fond bleu.",
+    tache: "Utilise la notion de couleur complémentaire pour proposer la bonne couleur.",
+    p: [
+      ["Ligne et forme", TB(["Mot", "Sens"], [["Ligne", "trait continu : droite, courbe, brisée, ondulée"], ["Forme", "surface délimitée par un contour : géométrique ou libre"], ["Contour", "limite d'une forme"], ["Volume", "impression d'épaisseur (3 dimensions)"], ["Texture", "aspect de la surface : lisse, rugueux, granuleux"]]),
+        "Ligne, forme, volume, texture."],
+      ["Les couleurs", UL(["<strong>primaires</strong> : rouge (magenta), jaune, bleu (cyan) — on ne peut pas les obtenir par mélange ;", "<strong>secondaires</strong> : orange (rouge + jaune), vert (jaune + bleu), violet (bleu + rouge) ;", "<strong>complémentaires</strong> : couples qui se renforcent : rouge/vert, bleu/orange, jaune/violet ;", "<strong>chaudes</strong> (rouge, orange, jaune) et <strong>froides</strong> (bleu, vert, violet)."]) +
+        EX("Sur un fond bleu, l'orange ressort le mieux : c'est sa complémentaire."),
+        "Complémentaires : rouge-vert, bleu-orange, jaune-violet."],
+      ["La composition", D("Composition", "Organisation des éléments dans l'espace de la feuille.") +
+        UL(["<strong>équilibre</strong> : répartir les masses ;", "<strong>centre d'intérêt</strong> : élément qui attire le regard ;", "<strong>rythme</strong> : répétition de formes ou de couleurs."]),
+        "Équilibre, centre d'intérêt, rythme."]
+    ],
+    rev: ["Ligne, forme, contour, volume, texture.", "Primaires : rouge, jaune, bleu.", "Secondaires : orange, vert, violet.", "Complémentaires : rouge/vert, bleu/orange, jaune/violet.", "Composition : équilibre, centre d'intérêt, rythme."],
+    exo: "<p>Quel mélange donne le vert ? l'orange ? le violet ? Quelle est la complémentaire du jaune ? <em>(jaune + bleu ; rouge + jaune ; bleu + rouge ; violet)</em></p>",
+    q: [
+      ["Jaune + bleu donne…", "vert", "orange", "violet", "C'est une couleur secondaire."],
+      ["La complémentaire du bleu est…", "l'orange", "le vert", "le violet", "Bleu et orange se renforcent."],
+      ["Lequel est une couleur primaire ?", "le jaune", "le vert", "l'orange", "On ne l'obtient pas par mélange."],
+      ["L'aspect lisse ou rugueux d'une surface est…", "sa texture", "sa ligne", "sa couleur", "La texture se voit ou se touche."]
+    ]
+  });
+
+  L("5e-tm-notions-dessin", "5e", "tm", 3, "Les notions de dessin : traits, valeurs et hachures", {
+    acc: "Clair, moyen, foncé : jouer avec les valeurs au crayon.",
+    intro: "En 6e, tu as appris ce qu'est le dessin. En 5e, tu approfondis les moyens du dessinateur : la qualité du trait, les valeurs (du clair au foncé) et les hachures qui rendent les ombres et les matières.",
+    obj: ["varier l'épaisseur et la pression du trait", "réaliser une gamme de valeurs", "utiliser les hachures"],
+    sit: "Ton dessin de paysage paraît « plat ». Le professeur te conseille de « travailler les valeurs ».",
+    tache: "Explique ce que sont les valeurs et comment les obtenir au crayon.",
+    p: [
+      ["Le trait", UL(["<strong>trait fin ou épais</strong> selon la pression et la pointe ;", "<strong>trait continu</strong> pour les contours nets ;", "<strong>trait interrompu</strong> (pointillés) pour les éléments cachés ou en construction ;", "<strong>trait de construction</strong> : léger, effacé à la fin."]),
+        "Léger pour construire, appuyé pour finir."],
+      ["Les valeurs", D("Valeur", "Degré de clarté ou d'obscurité d'une teinte, du blanc au noir.") +
+        "<p>On réalise une <strong>gamme de valeurs</strong> en 5 cases, du plus clair (papier blanc) au plus foncé, en augmentant la pression ou en passant d'un crayon dur (H) à un crayon tendre (B).</p>" +
+        AS("Crayons : H = dur et clair ; HB = moyen ; 2B, 4B, 6B = de plus en plus tendre et foncé."),
+        "Valeur = du clair au foncé."],
+      ["Les hachures", TB(["Type", "Effet"], [["Hachures parallèles", "ombre légère"], ["Hachures croisées", "ombre plus foncée"], ["Hachures courbes", "suivent la forme d'un volume arrondi"], ["Pointillé", "ombre douce, texture granuleuse"]]) +
+        AT("Les hachures doivent être régulières et toutes dans le même sens pour une même zone."),
+        "Plus les hachures sont serrées ou croisées, plus c'est foncé."]
+    ],
+    rev: ["Trait léger pour construire, appuyé pour finir.", "Valeur : degré du clair au foncé.", "Crayons H durs et clairs, B tendres et foncés.", "Hachures parallèles, croisées, courbes, pointillé."],
+    exo: "<p>Réalise une gamme de cinq valeurs avec un seul crayon HB, puis la même avec des hachures croisées.</p>",
+    q: [
+      ["Un crayon 4B est…", "tendre et foncé", "dur et clair", "un feutre", "Plus le chiffre B est grand, plus il est tendre."],
+      ["Les hachures croisées donnent une ombre…", "plus foncée", "plus claire", "colorée", "Les traits se superposent."],
+      ["La valeur désigne…", "le degré de clair ou de foncé", "le prix du dessin", "la taille de la feuille", "Elle va du blanc au noir."],
+      ["Le trait de construction doit être…", "léger", "très appuyé", "au feutre", "On l'efface à la fin."]
+    ]
+  });
+
+  L("5e-tm-materiel-dessin", "5e", "tm", 5, "Le matériel de dessin : définition et présentation des outils", {
+    acc: "Règle, équerre, compas, gomme : chaque outil a son rôle.",
+    intro: "Un bon dessin demande un matériel adapté et bien entretenu. On distingue les outils de tracé, de mesure, de support et de finition.",
+    obj: ["nommer les outils de dessin", "connaître le rôle de chacun", "entretenir son matériel"],
+    sit: "Avant le premier travail pratique, le professeur demande à chaque élève de présenter son matériel. Certains n'ont qu'un stylo.",
+    tache: "Dresse la liste du matériel nécessaire et le rôle de chaque outil.",
+    p: [
+      ["Les outils de tracé", TB(["Outil", "Rôle"], [["Crayons graphite (H, HB, B)", "esquisser, tracer, ombrer"], ["Porte-mine", "trait fin et régulier"], ["Crayons de couleur, feutres", "colorier"], ["Fusain", "dessins expressifs et ombres profondes"]]),
+        "Le crayon graphite est l'outil de base."],
+      ["Les outils de mesure et de construction", TB(["Outil", "Rôle"], [["Règle graduée", "tracer des droites, mesurer"], ["Équerre", "tracer des angles droits et des perpendiculaires"], ["Compas", "tracer des cercles et des arcs"], ["Rapporteur", "mesurer et tracer des angles"], ["Té", "tracer des parallèles sur la planche"]]),
+        "Règle, équerre, compas, rapporteur."],
+      ["Supports, finition et entretien", UL(["<strong>supports</strong> : papier à dessin (Canson), carton, planche à dessin, punaises ou ruban adhésif ;", "<strong>finition</strong> : gomme blanche, taille-crayon, estompe, chiffon ;", "<strong>entretien</strong> : tailler les crayons, nettoyer la règle, ranger dans une trousse, ne pas tordre la pointe du compas."]) +
+        AT("Une pointe de compas est dangereuse : on la manipule avec précaution et on la range protégée."),
+        "Un matériel propre et rangé donne un dessin propre."]
+    ],
+    rev: ["Tracé : crayons H/HB/B, porte-mine, couleurs, fusain.", "Mesure : règle, équerre, compas, rapporteur, té.", "Supports : papier Canson, planche.", "Finition : gomme, taille-crayon, estompe."],
+    exo: "<p>Quel outil utiliser pour : tracer un cercle ; un angle droit ; mesurer 45° ; ombrer en douceur ? <em>(compas ; équerre ; rapporteur ; estompe ou crayon tendre)</em></p>",
+    q: [
+      ["Pour tracer un cercle, on utilise…", "le compas", "l'équerre", "la gomme", "Il trace cercles et arcs."],
+      ["L'équerre sert à tracer…", "des angles droits", "des cercles", "des courbes libres", "Elle a un angle de 90°."],
+      ["Le rapporteur mesure…", "les angles", "les longueurs", "les couleurs", "Il est gradué en degrés."],
+      ["Le papier à dessin épais s'appelle souvent…", "papier Canson", "papier journal", "papier calque", "C'est le papier des arts plastiques."]
+    ]
+  });
+
+  /* ═══════════ ESF ═══════════ */
+  L("5e-esf-notions", "5e", "esf", 1, "L'économie sociale et familiale et les besoins de la famille", {
+    acc: "Se nourrir, se loger, se vêtir, se soigner : les besoins de chaque famille.",
+    intro: "L'ESF aide la famille à satisfaire ses besoins avec les ressources dont elle dispose. En 5e, on revoit ses définitions et on étudie les besoins de la famille et la façon de les classer.",
+    obj: ["rappeler la définition de l'ESF", "classer les besoins de la famille", "distinguer besoins essentiels et secondaires"],
+    sit: "Avec un salaire modeste, la famille Abessolo doit payer le loyer, la nourriture, les frais de scolarité et souhaite acheter un téléviseur.",
+    tache: "Classe ces dépenses par ordre de priorité et justifie.",
+    p: [
+      ["Rappel", D("L'économie sociale et familiale", "Discipline qui apprend à gérer les ressources de la famille (argent, temps, énergie) pour satisfaire ses besoins et assurer le bien-être de chacun.") +
+        "<p>Ses domaines : alimentation, santé et hygiène, habitat, habillement, puériculture, budget.</p>",
+        "ESF = bien gérer pour bien vivre."],
+      ["Les besoins de la famille", TB(["Besoin", "Exemples"], [["Physiologiques", "manger, boire, dormir, se soigner"], ["Sécurité", "logement, vêtements, épargne"], ["Éducation", "scolarité, fournitures"], ["Sociaux", "fêtes, cotisations, visites"], ["Loisirs", "télévision, sorties, sport"]]),
+        "Les besoins vont du vital au confort."],
+      ["Établir des priorités", UL(["<strong>essentiels</strong> : nourriture, eau, santé, logement, scolarité ;", "<strong>secondaires</strong> : confort et loisirs (téléviseur, sorties)."]) +
+        AS("On satisfait d'abord les besoins essentiels, puis on épargne pour les besoins secondaires."),
+        "L'essentiel d'abord, le confort ensuite."]
+    ],
+    rev: ["ESF : gérer les ressources pour le bien-être familial.", "Besoins physiologiques, de sécurité, d'éducation, sociaux, de loisirs.", "Besoins essentiels avant besoins secondaires.", "Épargner pour le confort."],
+    exo: "<p>Classe : riz, téléviseur, médicaments, loyer, sortie au restaurant, cahiers. <em>(essentiels : riz, médicaments, loyer, cahiers ; secondaires : téléviseur, restaurant)</em></p>",
+    q: [
+      ["Un besoin essentiel :", "se nourrir", "acheter un téléviseur", "aller au cinéma", "Il est vital."],
+      ["Les frais de scolarité relèvent du besoin…", "d'éducation", "de loisirs", "de décoration", "Ils permettent d'aller à l'école."],
+      ["Avec peu d'argent, on paie d'abord…", "les besoins essentiels", "les loisirs", "les cadeaux", "La santé et la nourriture priment."],
+      ["L'ESF apprend à…", "gérer les ressources de la famille", "dépenser sans compter", "éviter l'école", "C'est son objectif."]
+    ]
+  });
+
+  L("5e-esf-appareil-feminin", "5e", "esf", 2, "L'anatomie de l'appareil génital féminin", {
+    acc: "Connaître son corps pour mieux en prendre soin.",
+    intro: "L'appareil génital féminin permet la reproduction. Connaître ses organes et leur rôle aide à comprendre la puberté, à pratiquer une bonne hygiène et à protéger sa santé.",
+    obj: ["définir l'appareil génital féminin", "nommer ses organes internes", "indiquer le rôle de chaque organe"],
+    sit: "En classe, une élève demande pourquoi les règles apparaissent à la puberté. Plusieurs camarades rient, d'autres donnent des explications fausses.",
+    tache: "Nomme les organes de l'appareil génital féminin et indique celui qui est concerné par les règles.",
+    p: [
+      ["Définition", D("Appareil génital féminin", "Ensemble des organes de la femme qui interviennent dans la reproduction : production des ovules, fécondation, développement du bébé.") +
+        "<p>Il devient fonctionnel à la <strong>puberté</strong> (vers 10-14 ans).</p>",
+        "L'appareil génital permet la reproduction."],
+      ["Les organes internes", TB(["Organe", "Rôle"], [["Ovaires (2)", "produisent les ovules et des hormones"], ["Trompes (2)", "conduisent l'ovule vers l'utérus ; lieu de la fécondation"], ["Utérus", "accueille et nourrit le bébé pendant la grossesse ; sa paroi se renouvelle chaque mois"], ["Col de l'utérus", "relie l'utérus au vagin"], ["Vagin", "conduit qui relie l'utérus à l'extérieur"]]),
+        "Ovaires, trompes, utérus, vagin."],
+      ["Comprendre les règles", "<p>Chaque mois, la paroi de l'utérus s'épaissit pour accueillir un éventuel embryon. S'il n'y a pas de fécondation, elle se détache et s'écoule avec un peu de sang : ce sont les <strong>règles</strong> (menstruations).</p>" +
+        AT("Les règles sont un phénomène naturel et sain : on ne se moque pas. En cas de douleurs fortes, on consulte un agent de santé."),
+        "Les règles viennent de l'utérus."]
+    ],
+    rev: ["Appareil génital féminin : organes de la reproduction.", "Ovaires : ovules et hormones.", "Trompes : fécondation ; utérus : grossesse.", "Règles : élimination de la paroi de l'utérus sans fécondation."],
+    exo: "<p>Recopie et complète : Les ___ produisent les ovules. La fécondation a lieu dans les ___. Le bébé se développe dans l' ___. <em>(ovaires ; trompes ; utérus)</em></p>",
+    q: [
+      ["Les ovules sont produits par…", "les ovaires", "l'utérus", "le vagin", "Les ovaires sont les glandes génitales femelles."],
+      ["La fécondation a lieu dans…", "les trompes", "les ovaires", "le col", "L'ovule y rencontre le spermatozoïde."],
+      ["Le bébé se développe dans…", "l'utérus", "les trompes", "les ovaires", "L'utérus l'accueille pendant la grossesse."],
+      ["Les règles sont…", "un phénomène naturel", "une maladie", "une honte", "Elles montrent le bon fonctionnement du corps."]
+    ]
+  });
+
+  L("5e-esf-hygiene-feminine", "5e", "esf", 4, "L'hygiène de l'appareil génital féminin et les cycles", {
+    acc: "Propreté, protections, calendrier : bien vivre ses règles.",
+    intro: "Une bonne hygiène intime protège contre les infections et permet de vivre ses règles sereinement. Connaître la durée de son cycle aide aussi à suivre sa santé.",
+    obj: ["appliquer les règles d'hygiène intime", "choisir et changer ses protections", "connaître la durée moyenne du cycle"],
+    sit: "Une élève de ta classe manque l'école à chaque période de règles parce qu'elle a honte et ne sait pas comment s'organiser.",
+    tache: "Donne-lui des conseils d'hygiène pratiques pour venir à l'école sereinement.",
+    p: [
+      ["Les règles d'hygiène intime", UL(["toilette quotidienne à l'<strong>eau propre</strong> et au savon doux, de l'avant vers l'arrière ;", "sous-vêtements en <strong>coton</strong>, propres, changés chaque jour ;", "éviter les produits parfumés et les douches vaginales ;", "se laver les mains avant et après la toilette."]),
+        "Eau propre, savon doux, coton, de l'avant vers l'arrière."],
+      ["Pendant les règles", TB(["Protection", "Conseils"], [["Serviette jetable", "la changer toutes les 4 à 6 heures, la jeter emballée dans la poubelle"], ["Serviette lavable", "la laver à l'eau et au savon, bien la sécher au soleil"], ["Coupe menstruelle", "la vider et la rincer régulièrement"]]) +
+        AS("Prévois dans ton sac une trousse : deux protections, un sachet, un sous-vêtement de rechange."),
+        "Changer de protection régulièrement."],
+      ["Le cycle menstruel", D("Cycle menstruel", "Période qui va du premier jour des règles au premier jour des règles suivantes.") +
+        "<p>Il dure en moyenne <strong>28 jours</strong>, mais il est normal qu'il varie entre environ 21 et 35 jours. Les règles durent en général 3 à 7 jours.</p>" +
+        AT("Noter ses dates de règles sur un calendrier aide à repérer une irrégularité ; en cas de doute, on consulte."),
+        "Cycle moyen : 28 jours."]
+    ],
+    rev: ["Toilette quotidienne à l'eau propre, de l'avant vers l'arrière.", "Sous-vêtements en coton changés chaque jour.", "Changer de protection toutes les 4 à 6 heures.", "Cycle moyen de 28 jours (21 à 35 jours)."],
+    exo: "<p>Les dernières règles de Mireille ont commencé le 3 mars ; son cycle dure 28 jours. À quelle date attend-elle les prochaines ? <em>(le 31 mars)</em></p>",
+    q: [
+      ["Le cycle menstruel moyen dure…", "28 jours", "7 jours", "3 mois", "Il varie autour de 28 jours."],
+      ["Une serviette jetable se change environ toutes les…", "4 à 6 heures", "24 heures", "semaines", "Pour éviter odeurs et infections."],
+      ["La toilette intime se fait…", "de l'avant vers l'arrière", "de l'arrière vers l'avant", "avec un parfum", "Pour ne pas amener de microbes."],
+      ["Le meilleur tissu pour les sous-vêtements est…", "le coton", "le plastique", "le nylon épais", "Il laisse respirer la peau."]
+    ]
+  });
+
+  /* ═══════════ ORIENTATION ═══════════ */
+  L("5e-orientation-service", "5e", "orientation", 1, "Présentation du service d'orientation : formation et services", {
+    acc: "Le conseiller d'orientation n'est pas seulement là pour les choix de série.",
+    intro: "En 5e, tu connais déjà le conseiller d'orientation. Tu découvres plus précisément ce que son service propose : des activités de formation pour tous et des services pour chacun.",
+    obj: ["présenter le service d'orientation-conseil", "distinguer activités de formation et services", "savoir solliciter le service"],
+    sit: "Un nouvel élève arrivé en 5e a des difficultés en mathématiques et des problèmes à la maison. Il ne sait pas à qui en parler.",
+    tache: "Explique-lui ce que le service d'orientation peut faire pour lui.",
+    p: [
+      ["Le service d'orientation-conseil", "<p>Il est animé par un ou plusieurs <strong>conseillers d'orientation</strong>, qui travaillent avec l'administration, les enseignants et les parents.</p>" +
+        UL(["accompagner les élèves dans leurs <strong>apprentissages</strong> ;", "les aider à <strong>se connaître</strong> ;", "les informer sur les <strong>études et les métiers</strong> ;", "les écouter dans leurs <strong>difficultés</strong>."]),
+        "Apprendre, se connaître, s'informer, être écouté."],
+      ["Les activités de formation", TB(["Activité", "Pour qui ?"], [["Cours d'orientation", "toute la classe"], ["Séances d'information", "groupes d'élèves (classes d'examen, filières)"], ["Causeries éducatives", "groupes, sur la santé, la discipline"], ["Tests", "élèves volontaires ou classes ciblées"]]),
+        "Des activités collectives pour tous."],
+      ["Les services", UL(["<strong>entretien individuel</strong> (difficultés scolaires, familiales, personnelles) ;", "<strong>suivi</strong> psychopédagogique ;", "<strong>conseil aux parents</strong> ;", "aide au <strong>choix d'orientation</strong>."]) +
+        AS("Pour obtenir un rendez-vous : passer au bureau du conseiller ou demander au professeur principal."),
+        "Le service est gratuit et confidentiel."]
+    ],
+    rev: ["Le service d'orientation accompagne, informe, écoute.", "Activités de formation : cours, informations, causeries, tests.", "Services : entretien, suivi, conseil aux parents, choix d'orientation.", "Gratuit et confidentiel."],
+    exo: "<p>Écris un petit message pour demander un rendez-vous au conseiller d'orientation en expliquant ton besoin.</p>",
+    q: [
+      ["L'entretien individuel est…", "un service", "un cours collectif", "une punition", "Il est personnel."],
+      ["Le service d'orientation est…", "gratuit et confidentiel", "payant", "réservé aux parents", "Tout élève peut y accéder."],
+      ["Une causerie éducative est une activité…", "de formation", "de sanction", "sportive", "Elle forme les élèves."],
+      ["Pour un rendez-vous, on peut passer par…", "le professeur principal", "le gardien", "un camarade seulement", "Il transmet la demande."]
+    ]
+  });
+
+  L("5e-orientation-structure", "5e", "orientation", 3, "La structure de l'établissement scolaire : services et responsables", {
+    acc: "Principal, censeur, surveillant général, intendant : qui dirige quoi ?",
+    intro: "Un établissement scolaire est organisé en services, chacun dirigé par un responsable. Connaître cette structure permet de s'adresser à la bonne personne.",
+    obj: ["identifier les responsables de l'établissement", "décrire le rôle de chacun", "s'adresser au bon service"],
+    sit: "Ton père veut se plaindre d'une erreur sur ton bulletin et payer un reste de frais, mais il ne sait pas à quel bureau aller.",
+    tache: "Indique-lui les responsables à rencontrer pour chaque démarche.",
+    p: [
+      ["La direction", TB(["Responsable", "Rôle"], [["Principal (CES, collège) ou proviseur (lycée)", "dirige l'établissement, représente l'État"], ["Censeur", "organise la pédagogie : emplois du temps, examens, bulletins"], ["Surveillant général", "discipline, assiduité, retards, absences"], ["Intendant ou économe", "gère les finances et le matériel"]]),
+        "Le chef d'établissement dirige, le censeur organise les cours."],
+      ["Les autres acteurs", UL(["<strong>enseignants</strong> et <strong>professeur principal</strong> (suivi de la classe) ;", "<strong>conseiller d'orientation</strong> ;", "<strong>animateur pédagogique</strong> par discipline ;", "<strong>infirmier</strong>, <strong>bibliothécaire</strong>, personnel d'appui (secrétaires, agents d'entretien, gardiens)."]),
+        "Chacun contribue à la vie de l'établissement."],
+      ["À qui s'adresser ?", TB(["Besoin", "Responsable"], [["Erreur de note, bulletin", "professeur concerné puis censeur"], ["Absence, retard, discipline", "surveillant général"], ["Paiement des frais", "intendance"], ["Difficulté personnelle", "conseiller d'orientation"], ["Problème grave", "chef d'établissement"]]),
+        "Le bon interlocuteur fait gagner du temps."]
+    ],
+    rev: ["Chef d'établissement : principal ou proviseur.", "Censeur : pédagogie ; surveillant général : discipline ; intendant : finances.", "Professeur principal : suivi de la classe.", "S'adresser au service compétent."],
+    exo: "<p>Dessine l'organigramme simplifié de ton établissement avec les noms des responsables.</p>",
+    q: [
+      ["Le responsable de la discipline est…", "le surveillant général", "l'intendant", "le bibliothécaire", "Il gère retards et absences."],
+      ["Le chef d'un lycée est…", "le proviseur", "le censeur", "l'intendant", "Au collège, on dit principal."],
+      ["Pour payer les frais, on va à…", "l'intendance", "la bibliothèque", "l'infirmerie", "L'intendant gère les finances."],
+      ["Le censeur s'occupe…", "de l'organisation pédagogique", "de la cantine", "du gardiennage", "Emplois du temps, bulletins, examens."]
+    ]
+  });
+
+  L("5e-orientation-reglement", "5e", "orientation", 7, "Quelques aspects du règlement intérieur", {
+    acc: "Des règles pour apprendre ensemble en sécurité.",
+    intro: "Le règlement intérieur fixe les droits et les devoirs des élèves dans l'établissement. Il est signé par l'élève et ses parents. Le respecter, c'est garantir de bonnes conditions de travail pour tous.",
+    obj: ["définir le règlement intérieur", "citer des droits et des devoirs de l'élève", "connaître les sanctions"],
+    sit: "Un élève arrive avec des écouteurs, en tenue non réglementaire, et répond insolemment au surveillant. Il dit qu'il « ne connaît pas le règlement ».",
+    tache: "Relève les fautes commises et explique pourquoi « je ne savais pas » n'est pas une excuse.",
+    p: [
+      ["Définition", D("Règlement intérieur", "Document officiel qui fixe les règles de vie dans l'établissement : horaires, tenue, comportement, droits, devoirs et sanctions.") +
+        "<p>Il est remis en début d'année ; l'élève et ses parents le signent : nul n'est censé l'ignorer.</p>",
+        "Signé, il engage l'élève et ses parents."],
+      ["Droits et devoirs", TB(["Droits de l'élève", "Devoirs de l'élève"], [["recevoir un enseignement de qualité", "être ponctuel et assidu"], ["être respecté", "respecter les adultes et les camarades"], ["être évalué équitablement", "faire ses devoirs, ne pas tricher"], ["s'exprimer, être délégué", "porter la tenue réglementaire"], ["être en sécurité", "protéger le matériel et l'environnement"]]),
+        "Chaque droit s'accompagne d'un devoir."],
+      ["Les sanctions", UL(["avertissement, blâme ;", "consigne, travaux d'intérêt général ;", "exclusion temporaire ;", "exclusion définitive (conseil de discipline) pour les fautes graves (violence, drogue, fraude)."]) +
+        AT("Drogue, alcool, armes, violence et harcèlement sont des fautes graves, sanctionnées sévèrement."),
+        "Les sanctions sont graduées selon la faute."]
+    ],
+    rev: ["Règlement intérieur : règles de vie de l'établissement.", "Signé par l'élève et les parents.", "Droits : enseignement, respect, sécurité.", "Devoirs : ponctualité, respect, tenue, travail.", "Sanctions graduées, conseil de discipline pour les fautes graves."],
+    exo: "<p>Cite trois articles de ton règlement intérieur que tu juges importants et explique pourquoi.</p>",
+    q: [
+      ["Le règlement intérieur est signé par…", "l'élève et ses parents", "seulement le principal", "personne", "Il engage la famille."],
+      ["Un devoir de l'élève :", "être ponctuel", "tricher", "arriver en retard", "La ponctualité est exigée."],
+      ["Une faute grave peut conduire à…", "l'exclusion définitive", "une récompense", "aucune sanction", "Le conseil de discipline décide."],
+      ["« Je ne connaissais pas le règlement » est…", "une excuse non valable", "une excuse valable", "une règle", "Il a été remis et signé."]
+    ]
+  });
+})();
+
 /* ENRICHISSEMENT des leçons de sciences (18/11/2026), consignes de Jacques :
    « Résoudre la situation-problème de départ en donnant des formules avec les étapes de la leçon ; illustrer par des
      exemples ; formules, détails précis, astuces pour mieux retenir ; planches 2D et 3D. »
