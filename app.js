@@ -770,13 +770,14 @@ function defaultDB(){return{
   // v1.2.2 : statistiques VITRINE groupées par examen (panneau d'accueil, éditable admin)
   // v1.2.6 FIX : les taux ci-dessous étaient des données de démo (94/92/91…)
   // jamais remplacées par l'admin — affichées comme "résultats officiels" à de
-  // vrais visiteurs. Remplacées par les vrais chiffres 2025-2026 communiqués par
-  // Jacques (BEPC 100%, Probatoire 69%, BAC 61%). Pas de séries/mentions inventées :
+  // vrais visiteurs. Remplacées par les vrais chiffres de la session de juin 2026
+  // communiqués par Jacques le 19/12/2026 : BEPC 40/40 (100%), Probatoire 54/70
+  // (77%), BAC 52/80 (65%). Pas de séries/mentions inventées :
   // on n'affiche que ce qui est confirmé (cf. règle "base vide = rien affiché").
   statsVitrine:[
-    {ex:'BEPC',       taux:100, series:[], mentions:{}},
-    {ex:'Probatoire', taux:69,  series:[], mentions:{}},
-    {ex:'BAC',        taux:61,  series:[], mentions:{}},
+    {ex:'BEPC',       taux:100, presentes:40, admis:40, series:[], mentions:{}},
+    {ex:'Probatoire', taux:77,  presentes:70, admis:54, series:[], mentions:{}},
+    {ex:'BAC',        taux:65,  presentes:80, admis:52, series:[], mentions:{}},
   ],
   /* ⚠️ AUCUN RÉSULTAT D'EXAMEN N'EST FOURNI PAR DÉFAUT.
      Ce tableau contenait TROIS années scolaires complètes — 2022-2023,
@@ -786,8 +787,8 @@ function defaultDB(){return{
      depuis l'entrée « Résultats aux examens » du menu, colonne Parent.
      Deux de ces années sont antérieures à la fondation du centre.
      Les seuls chiffres confirmés par Jacques sont dans `statsVitrine`
-     ci-dessus : BEPC 100 %, Probatoire 69 %, BAC 61 %. Ils n'ont ni détail
-     par classe ni effectif, et on n'en fabrique pas.
+     ci-dessus : session de juin 2026, BEPC 40/40, Probatoire 54/70, BAC 52/80.
+     Ils n'ont pas de détail par classe, et on n'en fabrique pas.
      Une base vide affiche donc les taux confirmés et rien d'autre.
      L'administration remplit ce tableau quand elle a de vrais chiffres. */
   examResults:[],
@@ -1651,11 +1652,18 @@ function _migrateDB(){
   if(DB.statsVitrine && DB.statsVitrine.length){
     var _svBepc=DB.statsVitrine.find(function(s){return s&&s.ex==='BEPC';});
     var _svCap=DB.statsVitrine.find(function(s){return s&&s.ex==='CAP';});
-    if(_svBepc && _svBepc.taux===94 && _svCap && _svCap.taux===88){
+    var _svProb=DB.statsVitrine.find(function(s){return s&&s.ex==='Probatoire';});
+    var _svBac=DB.statsVitrine.find(function(s){return s&&s.ex==='BAC';});
+    /* Démo (94/88) ou anciens taux sans effectif (69/61, remplacés le 19/12/2026
+       par la session de juin 2026). Une saisie de l'administration, qui ne
+       porte pas exactement ces valeurs, n'est pas touchée. */
+    var _svDemo=_svBepc && _svBepc.taux===94 && _svCap && _svCap.taux===88;
+    var _svAncien=_svProb && _svProb.taux===69 && !_svProb.presentes && _svBac && _svBac.taux===61 && !_svBac.presentes;
+    if(_svDemo || _svAncien){
       DB.statsVitrine=[
-        {ex:'BEPC',       taux:100, series:[], mentions:{}},
-        {ex:'Probatoire', taux:69,  series:[], mentions:{}},
-        {ex:'BAC',        taux:61,  series:[], mentions:{}},
+        {ex:'BEPC',       taux:100, presentes:40, admis:40, series:[], mentions:{}},
+        {ex:'Probatoire', taux:77,  presentes:70, admis:54, series:[], mentions:{}},
+        {ex:'BAC',        taux:65,  presentes:80, admis:52, series:[], mentions:{}},
       ];
     }
   }
@@ -6082,14 +6090,14 @@ function vShowSec(sec,btn,_boot){
       var _st=(DB.statsVitrine||[]).filter(function(s){return s&&typeof s.taux==='number';});
       if(!_st.length) return '';
       return '<div class="vcard exam-card mb16" style="--exam-acc:#6A8DC7">'
-        +'<div class="fl2 fic fsb mb12"><div class="exam-year-chip">\uD83D\uDCC5 Taux confirmes par le centre</div></div>'
+        +'<div class="fl2 fic fsb mb12"><div class="exam-year-chip">\uD83D\uDCC5 Taux confirmes par le centre \u00b7 session de juin 2026</div></div>'
         +_st.map(function(s){var _fc=s.taux>=80?'#3A8F73':s.taux>=60?'#F59E0B':'#C46F6F';
           return '<div class="exam-row">'
             +'<div style="min-width:80px;font-weight:700;font-size:13px">'+_esc(s.ex||'')+'</div>'
             +'<div class="exam-bar"><div class="exam-fill" style="width:'+s.taux+'%;--exam-fill-c:'+_fc+'"></div></div>'
-            +'<div style="min-width:90px;text-align:right"><span class="mono bold" style="color:'+_fc+'">'+s.taux+'%</span></div>'
+            +'<div style="min-width:90px;text-align:right"><span class="mono bold" style="color:'+_fc+'">'+s.taux+'%</span>'+(s.presentes?'<div style="font-size:11px;color:var(--ink4)">'+(s.admis|0)+' / '+(s.presentes|0)+' admis</div>':'')+'</div>'
           +'</div>';}).join('')
-        +'<div style="font-size:12px;color:var(--ink4);margin-top:10px">Le detail par classe et par effectif n\'est pas publie : le centre n\'annonce que les taux qu\'il peut justifier.</div>'
+        +'<div style="font-size:12px;color:var(--ink4);margin-top:10px">Le detail par classe n\'est pas publie : le centre n\'annonce que les chiffres qu\'il peut justifier.</div>'
       +'</div>';})():''}
     ${DB.examResults.map((er,ei)=>{var _xa=['#6A8DC7','#6C56A6','#059669','#D97706','#0891B2','#AE5353'][ei%6];return`<div class="vcard exam-card mb16" style="--exam-acc:${_xa}">
       <div class="fl2 fic fsb mb12">
