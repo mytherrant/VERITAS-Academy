@@ -40403,7 +40403,16 @@ window._generateBattleQuestions = function(){
    semaine, sous pseudo, classement de la semaine et du mois (api/battle.php).
    L'ancien défi (10 QCM au hasard, classement gardé dans ce navigateur) ne
    départageait personne. L'équipe garde ici la liste des gagnants à récompenser
-   et la vérification d'un code de gain ; tous les autres vont à la page. */
+   et la vérification d'un code de gain ; tous les autres vont à la page.
+   22/12/2026 — seul un compte CLIENT connecté prime (formule active ou achat
+   réglé) ; chaque gagnant arrive avec son compte, revérifié à l'instant : le
+   prix se remet SUR CE COMPTE. « client : non » = ne rien remettre. */
+window._btCompte = function(c){
+  if(!c) return '<span style="color:#AE5353">sans compte</span>';
+  return _esc(c.identifiant || '?') + (c.nom ? ' · ' + _esc(c.nom) : '') + (c.classe ? ' · ' + _esc(c.classe) : '')
+    + (c.client ? ' · <b style="color:#1F7A4D">client</b>' : ' · <b style="color:#AE5353">client : non</b>');
+};
+window._btPlace = function(r){ return r === 1 ? '1ʳᵉ place' : r + 'ᵉ place'; };
 window.mBattles = function(){
   if(typeof iA==='function' && iA()) return _btGagnants();
   location.href = '/apprendre/battle.html';
@@ -40419,15 +40428,15 @@ window._btGagnants = function(semaine){
     var h = _ge('btAdm'); if(!h) return;
     if(!j || !j.ok){ h.innerHTML = 'Liste indisponible (clé Cloud absente ou serveur injoignable).'; return; }
     var lun = function(s){ var m = /^(\d{4})-W(\d{2})$/.exec(s); return m ? 'semaine ' + (+m[2]) + ' de ' + m[1] : s; };
-    var html = '<div class="s mb8">Gagnants de la <b>' + _esc(lun(j.semaine)) + '</b>. L’élève envoie son code de gain sur WhatsApp : vérifiez-le ci-dessous, puis remettez le prix à la main.</div>'
+    var html = '<div class="s mb8">Gagnants de la <b>' + _esc(lun(j.semaine)) + '</b>. Seuls les comptes clients (formule active ou achat réglé) sont au podium. L’élève envoie son code de gain sur WhatsApp : vérifiez-le ci-dessous, contrôlez que le compte est toujours client, puis ajoutez le prix sur ce compte.</div>'
       + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px"><input id="btAdmCode" placeholder="Code de gain (10 caractères)" maxlength="12" style="flex:1;min-width:180px;text-transform:uppercase;letter-spacing:2px"><button class="btn bi" onclick="_btVerifier()">Vérifier le code</button></div><div id="btAdmV"></div>';
     if(!j.classes.length) html += '<div class="s mut">Aucune participation cette semaine-là.</div>';
     j.classes.forEach(function(c){
-      html += '<div class="card mt12"><div class="ct">' + _esc(c.classe) + ' · ' + c.participants + ' participant(s)</div>'
-        + (c.podium.length ? '<div class="tw"><table><thead><tr><th>Rang</th><th>Pseudo</th><th>Score</th><th>Temps</th><th>Prix</th></tr></thead><tbody>'
-          + c.podium.map(function(p){ return '<tr><td>' + p.rang + '</td><td>' + _esc(p.pseudo) + '</td><td>' + p.s + '/10</td><td>' + p.t + ' s</td><td>' + _esc(p.prix) + '</td></tr>'; }).join('') + '</tbody></table></div>'
+      html += '<div class="card mt12"><div class="ct">' + _esc(c.classe) + ' · ' + c.participants + ' participant(s), dont ' + (c.primables || 0) + ' pouvant primer</div>'
+        + (c.podium.length ? '<div class="tw"><table><thead><tr><th>Rang</th><th>Pseudo</th><th>Score</th><th>Temps</th><th>Prix</th><th>Compte à créditer</th></tr></thead><tbody>'
+          + c.podium.map(function(p){ return '<tr><td>' + p.rang + '</td><td>' + _esc(p.pseudo) + '</td><td>' + p.s + '/10</td><td>' + p.t + ' s</td><td>' + _esc(p.prix) + '</td><td>' + _btCompte(p.compte) + '</td></tr>'; }).join('') + '</tbody></table></div>'
           : '<div class="s mut">Personne n’a atteint le seuil du podium.</div>')
-        + (c.mois && c.mois.premier ? '<div class="s mt8">En tête de ' + _esc(c.mois.nom) + ' : <b>' + _esc(c.mois.premier.pseudo) + '</b> (' + c.mois.premier.pts + ' pts, ' + c.mois.premier.n + ' semaines) · prix du mois : ' + _esc(c.mois.premier.prix) + '</div>' : '')
+        + (c.mois && c.mois.premier ? '<div class="s mt8">En tête de ' + _esc(c.mois.nom) + ' : <b>' + _esc(c.mois.premier.pseudo) + '</b> (' + c.mois.premier.pts + ' pts, ' + c.mois.premier.n + ' semaines) · prix du mois : ' + _esc(c.mois.premier.prix) + ' · compte : ' + _btCompte(c.mois.premier.compte) + '</div>' : '')
         + '</div>';
     });
     h.innerHTML = html;
@@ -40440,7 +40449,7 @@ window._btVerifier = function(){
     if(!j || !j.ok){ o.innerHTML = '<div class="s" style="color:#AE5353">Vérification impossible.</div>'; return; }
     if(!j.trouve){ o.innerHTML = '<div class="s" style="color:#AE5353">Code inconnu.</div>'; return; }
     o.innerHTML = '<div class="card"><div class="s"><b>' + _esc(j.pseudo) + '</b> · ' + _esc(j.classe) + '</div>'
-      + (j.gains.length ? '<ul class="s" style="margin:6px 0 0 18px">' + j.gains.map(function(g){ return '<li>' + (g.type === 'mois' ? 'Mois de ' + _esc(g.periode) : _esc(g.periode)) + ' : ' + g.rang + (g.rang === 1 ? 'er' : 'e') + ' · ' + _esc(g.prix) + '</li>'; }).join('') + '</ul>'
+      + (j.gains.length ? '<ul class="s" style="margin:6px 0 0 18px">' + j.gains.map(function(g){ return '<li>' + (g.type === 'mois' ? 'Mois de ' + _esc(g.periode) : _esc(g.periode)) + ' : ' + _btPlace(g.rang) + ' · ' + _esc(g.prix) + ' · compte : ' + _btCompte(g.compte) + '</li>'; }).join('') + '</ul>'
         : '<div class="s mut">Aucun prix gagné avec ce code.</div>') + '</div>';
   });
 };

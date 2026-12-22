@@ -31,7 +31,7 @@
 @media (max-width:520px){.hero-nv a.nv-carte{flex-wrap:wrap}.hero-nv .nv-ct{flex-basis:calc(100% - 70px)}.hero-nv .nv-cb{flex:1 1 100%;text-align:center;padding:12px}}
 .hero-nv{margin:0 0 20px}
 /* Battle de la semaine, dans « Ma progression » (18/12/2026) */
-.prog-bt{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;margin:18px 0 0;padding:18px 0 0;border-top:1px solid #E6EAF2;color:#001136;text-decoration:none}
+.prog-bt{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;margin:4px 0 26px;padding:16px 0;border-top:1px solid #E6EAF2;border-bottom:1px solid #E6EAF2;color:#001136;text-decoration:none}
 .prog-bt[hidden]{display:none}
 .prog-bt img{width:64px;height:64px}
 .prog-bt small{display:block;font:700 12px var(--sans);letter-spacing:1px;text-transform:uppercase;color:#8A6300}
@@ -321,6 +321,10 @@ html:root body .aujourdhui div.objectif{background:none!important;padding:0!impo
     <div class="mosaique" aria-hidden="true" id="mosaique"></div>
   </section>
 
+  <!-- 22/12/2026 « c'est trop caché ici pour les apprenants, mets vers le haut » (Jacques) :
+       la battle quitte le bas de « Ma progression » pour le premier écran, sous le choix de la classe. -->
+  <a class="prog-bt" id="progBattle" href="battle.html" hidden></a>
+
   <!-- 08/12/2026 « Cette semaine, calendrier scolaire, ma semaine par heure, leçons du jour, reprendre,
        mon année… trop de redondance, restructure tout » (Jacques). Trois horizons, chacun à UN endroit :
          1. Aujourd'hui : objectif du jour et « Reprendre » (leçon du jour retirée le 17/12/2026) ;
@@ -369,7 +373,6 @@ html:root body .aujourdhui div.objectif{background:none!important;padding:0!impo
       <div class="prog-niv" id="progNiv"></div>
       <div class="prog-badges"><p class="prog-t" id="progBadgesT">Mes badges</p><div class="badges" id="progBadges"></div></div>
     </div>
-    <a class="prog-bt" id="progBattle" href="battle.html" hidden></a>
   </section>
 
   <div id="offreAccueil"></div>
@@ -566,17 +569,18 @@ html:root body .aujourdhui div.objectif{background:none!important;padding:0!impo
   /* ── Battle de la semaine : le podium de la classe, et ma place ── */
   function battle(){
     var el=$("#progBattle"); if(!el||!window.fetch) return;
-    var bm=A.lire("battle",{})||{};
-    fetch("/api/battle.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"resume",classe:classe,code:bm.code||""})})
+    var bm=A.lire("battle",{})||{}, tk=""; try{tk=localStorage.getItem("vrt_app_jeton")||sessionStorage.getItem("_vrtCT")||""}catch(e){}
+    fetch("/api/battle.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"resume",classe:classe,code:bm.code||"",token:tk})})
       .then(function(r){return r.json()}).then(function(r){
         if(!r||!r.ok){el.hidden=true;return;}
         var m=r.moi, rang=function(n){return n===1?"1ʳᵉ":n+"ᵉ"};
-        var st=m?("Tu as fait "+m.s+"/10 : "+rang(m.rang)+" sur "+r.participants+(m.podium?", sur le podium.":"."))
+        var cl=r.compte&&r.compte.client;
+        var st=m?("Tu as fait "+m.s+"/10 : "+rang(m.rang)+" sur "+r.participants+(m.podium?", dans les prix de la semaine.":"."))
           :r.enCours?"Ta battle est commencée : termine-la avant dimanche soir."
           :(r.participants?r.participants+(r.participants>1?" élèves de "+esc(classe)+" ont déjà joué cette semaine.":" élève de "+esc(classe)+" a déjà joué cette semaine."):"Personne n'a encore joué cette semaine : la 1ʳᵉ place est libre.")+" À gagner cette semaine : "+esc(r.prix.semaine[0].charAt(0).toLowerCase()+r.prix.semaine[0].slice(1))+".";
         el.href="battle.html?c="+encodeURIComponent(classe);
         el.innerHTML='<img src="/assets/3d/r-trophee.webp" alt="" width="64" height="64"><span><small>La battle de la semaine · '+esc(classe)+'</small>'+
-          '<b>10 questions sur tes leçons. Le podium gagne des livrets et des packs.</b><span class="st">'+st+'</span>'+
+          '<b>10 questions sur tes leçons. Les meilleurs élèves abonnés gagnent des livrets et des packs.</b><span class="st">'+st+(m?"":cl?" Ton compte est vérifié : tu peux gagner.":" Prix réservés aux comptes abonnés ou clients.")+'</span>'+
           (r.top.length?'<span class="pod">'+r.top.slice(0,3).map(function(x){return '<i'+(x.moi?' class="moi"':'')+'>'+x.rang+'. '+esc(x.pseudo)+' · '+x.s+'/10</i>'}).join("")+'</span>':'')+
           '</span><span class="go">'+(m?"Voir le classement":r.enCours?"Reprendre":"Jouer la battle")+'</span>';
         el.hidden=false;
