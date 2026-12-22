@@ -110,6 +110,11 @@ const lireSource = (t, nom) => {
   const bloc = k => { const b = t.match(new RegExp("<!--" + k + "-->([\\s\\S]*?)<!--/" + k + "-->")); return b ? b[1].trim() : ""; };
   return { meta, bloc };
 };
+// Tableaux d'épreuve : traits pleins et en-têtes grisés écrits dans chaque cellule, pour que le tableau
+// garde son quadrillage partout (page publique, suite chargée derrière le verrou, impression).
+const tableaux = h => h.replace(/<table>/g, '<table class="sq-tab" style="border-collapse:collapse;margin:10px auto 16px;max-width:100%">')
+  .replace(/<th>/g, '<th style="border:1px solid #333;padding:6px 10px;background:#EEF1F6;text-align:center;vertical-align:middle">')
+  .replace(/<td>([\s\S]*?)<\/td>/g, (m, c) => '<td style="border:1px solid #333;padding:6px 10px;vertical-align:middle;text-align:' + (c.replace(/<[^>]+>/g, "").length > 40 ? "left" : "center") + '">' + c + '</td>');
 const equilibre = (h, nom) => {
   const ouv = (h.match(/<(table|p|ul|ol|li|tr|td|th|strong|em|span|sup|sub|div)[\s>]/g) || []).length, fer = (h.match(/<\/(table|p|ul|ol|li|tr|td|th|strong|em|span|sup|sub|div)>/g) || []).length;
   if (ouv !== fer) err(nom + " : balises déséquilibrées (" + ouv + " ouvertes, " + fer + " fermées)");
@@ -154,10 +159,10 @@ if (PUBLIER) {
       const liste = parts.length > 1 ? parts.slice(0, -1).join(", ") + " et " + parts[parts.length - 1] : parts.join("");
       const reste = [nEx ? nEx + " autre" + (nEx > 1 ? "s exercices" : " exercice") : finA, liste].filter(Boolean).join(", ");
       if (!reste) err(nom + " : impossible de décrire la suite (ni « Exercice », ni « PARTIE »)");
-      const pub = "<!--meta " + JSON.stringify(Object.assign({}, meta, { reste })) + " -->\n<!--debut-->\n" + debut + "\n<!--/debut-->\n";
+      const pub = "<!--meta " + JSON.stringify(Object.assign({}, meta, { reste })) + " -->\n<!--debut-->\n" + tableaux(debut) + "\n<!--/debut-->\n";
       if (erreurs) continue;
       fs.writeFileSync(path.join(SRC, id + ".html"), pub);
-      fs.writeFileSync(path.join(dFtp, id + ".json"), JSON.stringify({ sujet: suite, corrige }));
+      fs.writeFileSync(path.join(dFtp, id + ".json"), JSON.stringify({ sujet: tableaux(suite), corrige: tableaux(corrige) }));
       n++;
     }
   }
