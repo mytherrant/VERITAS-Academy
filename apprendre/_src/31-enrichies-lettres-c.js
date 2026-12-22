@@ -161,16 +161,8 @@
   });
 
   /* ═══════════ 2nde A PHILOSOPHIE — DÉFINITIONS ═══════════ */
-  enrichir("2nde-a-philo-definitions", {
-    blocs: [[1, astuce("Face à une affirmation, pose les trois questions de Socrate : Qu'est-ce que cela veut dire ? Comment le sait-on ? Existe-t-il un contre-exemple ?") + attention("Philosopher n'est pas contredire tout le monde : c'est examiner avec méthode, puis accepter l'argument le plus solide, même s'il n'est pas le sien.")]],
-    formules: [F("Définir", "philosophie = philein (aimer) + sophia (sagesse)", "amour de la sagesse, réflexion critique et rationnelle"), F("Examiner l'opinion", "qui l'affirme ? sur quelles preuves ? contre-exemple ?", "« jamais de travail » : un contre-exemple suffit"), F("Situer", "la philosophie existe partout où l'on argumente", "palabre ; Towa, Njoh-Mouelle")]
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ 2nde C ECM — LA PRODUCTION ═══════════ */
-  enrichir("2nde-c-ecm-production", {
-    blocs: [[0, formule("production = biens (matériels) + services (immatériels)") + ex("Biens : chocolat, ciment, savon. Services : transport des tablettes, vente au supermarché, soins à l'hôpital.")],
-      [2, def("Valeur ajoutée", "Richesse créée par une entreprise : valeur de ce qu'elle produit moins la valeur de ce qu'elle a acheté pour produire.") + formule("valeur ajoutée = valeur de la production − consommations intermédiaires") + ex("Une tablette vendue 1 000 F, fabriquée avec 400 F de fèves, de sucre et d'emballage : valeur ajoutée = 600 F, gardée au Cameroun au lieu de partir à l'étranger.", "Exemple chiffré")]],
-    planches: [[2, { type: "2D", titre: "La valeur ajoutée, de la fève à la tablette", legende: "En exportant des fèves, la coopérative ne garde que la valeur du premier maillon ; en transformant elle-même, elle garde la valeur ajoutée de la chocolaterie et de la vente (exemple chiffré).", svg: barres("Valeur ajoutée par tablette (exemple)", [["Fèves, sucre, emballage", 400, "#8B5A2B", "400 F (achats)"], ["Tablette vendue", 1000, "#7A4A1E", "1 000 F"], ["Valeur ajoutée", 600, VERT, "600 F gardés sur place"]], "F", 170, "Barres : 400 F d’achats, tablette vendue 1 000 F, valeur ajoutée 600 F") }]],
-    formules: [F("Qu'est-ce que produire ?", "production = biens + services", "tablette = bien ; transport et vente = services"), F("Les facteurs", "nature + travail + capital + esprit d'entreprise", "fèves ; ouvriers ; torréfacteur, broyeuse ; plan d'affaires"), F("Ce que rapporte la transformation", "valeur ajoutée = production − consommations intermédiaires", "1 000 − 400 = 600 F par tablette")]
-  });
+  /* (leçon intermédiaire : source privée) */
 })();

@@ -187,12 +187,10 @@ a{color:var(--b)}
 <div class='def'><b>PGCD</b>Le plus grand commun diviseur de deux entiers naturels non nuls a et b, noté PGCD(a ; b), est le plus grand entier qui divise à la fois a et b.</div><div class='ex'><b>Exemple</b>Diviseurs de 12 : 1, 2, 3, 4, 6, 12. Diviseurs de 18 : 1, 2, 3, 6, 9, 18. Diviseurs communs : 1, 2, 3, 6. Donc PGCD(12 ; 18) = 6.</div>
 <div class="ap-retenir"><b>À retenir</b>PGCD = plus grand diviseur commun.</div>
 <h2>Méthode par décomposition</h2>
-<p>On décompose chaque nombre en produit de facteurs premiers, puis on prend les facteurs <strong>communs</strong> avec le <strong>plus petit exposant</strong>.</p><div class='ex'><b>Exemple</b>84 = 2² × 3 × 7 ; 60 = 2² × 3 × 5.<br>Facteurs communs : 2² et 3. PGCD(84 ; 60) = 2² × 3 = <strong>12</strong>.</div><p>Le club fait donc <strong>12 sachets</strong> de 84 ÷ 12 = 7 bonbons et 60 ÷ 12 = 5 biscuits.</p>
-<div class="ap-retenir"><b>À retenir</b>Facteurs communs, plus petits exposants.</div>
+
 <h2>L'algorithme d'Euclide</h2>
-<p>On divise le plus grand par le plus petit, puis le diviseur par le reste, jusqu'à un reste nul. Le PGCD est le <strong>dernier reste non nul</strong>.</p><div class='ex'><b>Exemple</b>84 = 60 × 1 + 24 ; 60 = 24 × 2 + 12 ; 24 = 12 × 2 + 0. Dernier reste non nul : <strong>12</strong>.</div><div class='astuce'><b>Astuce</b>Deux nombres dont le PGCD est 1 sont dits <strong>premiers entre eux</strong> : la fraction qu'ils forment est irréductible.</div>
-<div class="ap-retenir"><b>À retenir</b>Euclide : le dernier reste non nul est le PGCD.</div>
-<h2>Fiche de révision</h2><ul><li>PGCD(a ; b) : plus grand diviseur commun.</li><li>Décomposition : facteurs communs au plus petit exposant.</li><li>Euclide : dernier reste non nul.</li><li>PGCD = 1 : nombres premiers entre eux.</li></ul><h2>Exercice</h2><p>Calcule PGCD(126 ; 90) par les deux méthodes. <em>(126 = 2 × 3² × 7, 90 = 2 × 3² × 5 → 18 ; Euclide : 126 = 90 + 36, 90 = 2 × 36 + 18, 36 = 2 × 18 → 18)</em></p><h2>Quiz</h2><ol class="ap-quiz"><li>PGCD(12 ; 18) =<br><span class="bonne">Réponse : 6</span> — 6 est le plus grand diviseur commun.</li><li>Dans l'algorithme d'Euclide, le PGCD est…<br><span class="bonne">Réponse : le dernier reste non nul</span> — On s'arrête au reste nul.</li><li>Deux nombres dont le PGCD est 1 sont…<br><span class="bonne">Réponse : premiers entre eux</span> — Ils n'ont que 1 comme diviseur commun.</li><li>Avec 84 bonbons et 60 biscuits, on fait au plus…<br><span class="bonne">Réponse : 12 sachets</span> — PGCD(84 ; 60) = 12.</li></ol><p><a class="ap-cta" href="/apprendre/lecon.html?id=4e-maths-pgcd">Faire cette leçon dans Apprendre (quiz, schémas animés)</a></p><p><a href="/apprendre/programme/4e/maths.html">Tout le programme de Mathématiques 4ᵉ</a></p></div>
+
+<p><a class="ap-cta" href="/apprendre/lecon.html?id=4e-maths-pgcd">Faire cette leçon dans Apprendre (quiz, schémas animés)</a></p><p><a href="/apprendre/programme/4e/maths.html">Tout le programme de Mathématiques 4ᵉ</a></p></div>
 </main>
 <!--vrt-habillage:pied-->
 <footer style="background:#001136;color:rgba(255,255,255,.72);margin-top:48px" class="vrt-hab">

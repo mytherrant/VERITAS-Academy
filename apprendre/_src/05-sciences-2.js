@@ -1,60 +1,9 @@
 /* Leçons rédigées VÉRITAS — sciences, lot 2 (6e, 5e, 4e, Tle C, Tle D). Animations : 91-animations-2.js */
-VRT_L("6e-maths-divisibilite", {
-  c: "6e", m: "maths", cle: "Critères de divisibilité par 10, 100, 1000", titre: "Les critères de divisibilité", duree: 15,
-  accroche: "Savoir si un nombre se divise par 3 sans poser la division ? C'est possible.",
-  intro: "Partager 126 mangues entre 9 élèves sans reste, est-ce possible ? Les critères de divisibilité répondent en quelques secondes, sans poser la division.",
-  objectifs: ["appliquer les critères par 2, 5, 10, 100, 1 000", "appliquer les critères par 3 et par 9", "justifier une réponse"],
-  parties: [
-    { t: "Le vocabulaire", html: "<div class='def'><b>Définition</b>Un nombre entier est <strong>divisible</strong> par un autre si le reste de la division est 0. On dit aussi qu'il en est un <strong>multiple</strong>.</div><div class='ex'><b>Exemple</b>126 ÷ 9 = 14 reste 0 : 126 est divisible par 9 ; 126 est un multiple de 9.</div>", retenir: "Divisible = reste nul." },
-    { t: "Les critères", html: "<div class='tab-scroll'><table><thead><tr><th>Par</th><th>Un nombre est divisible s'il…</th><th>Exemple</th></tr></thead><tbody><tr><th>2</th><td>se termine par 0, 2, 4, 6 ou 8</td><td>358</td></tr><tr><th>5</th><td>se termine par 0 ou 5</td><td>1 235</td></tr><tr><th>10 / 100 / 1 000</th><td>se termine par 0 / 00 / 000</td><td>4 500</td></tr><tr><th>3</th><td>a une somme des chiffres divisible par 3</td><td>213 → 2+1+3 = 6</td></tr><tr><th>9</th><td>a une somme des chiffres divisible par 9</td><td>126 → 1+2+6 = 9</td></tr></tbody></table></div><div class='astuce'><b>Astuce</b>Si la somme des chiffres est encore grande, recommence : 98 766 → 36 → 3+6 = 9, donc divisible par 9 (et par 3).</div>", retenir: "2, 5, 10 : regarder le dernier chiffre. 3 et 9 : additionner les chiffres." },
-    { t: "Justifier", html: "<div class='ex'><b>Exemple de rédaction</b>« 2 745 est divisible par 5 car il se termine par 5. Il est divisible par 9 car 2 + 7 + 4 + 5 = 18 et 18 est divisible par 9. »</div><div class='attention'><b>Attention</b>Divisible par 9 entraîne divisible par 3, mais pas l'inverse : 12 est divisible par 3 et pas par 9.</div>", retenir: "Toujours écrire « car… » avec le critère utilisé." }
-  ],
-  revision: ["Divisible = reste nul.", "Par 2 : chiffre des unités pair ; par 5 : 0 ou 5 ; par 10 : 0.", "Par 3 / par 9 : somme des chiffres divisible par 3 / par 9.", "Divisible par 9 ⇒ divisible par 3."],
-  exo: "<p>Parmi 120, 315, 1 008, 2 222, lesquels sont divisibles par 2 ? par 3 ? par 5 ? par 9 ?</p>",
-  quiz: [
-    { q: "4 572 est-il divisible par 3 ?", r: ["Oui", "Non"], b: 0, e: "4+5+7+2 = 18, divisible par 3." },
-    { q: "Quel nombre est divisible par 5 ?", r: ["2 352", "1 405", "777"], b: 1, e: "Il se termine par 5." },
-    { q: "12 est divisible par 3. Est-il divisible par 9 ?", r: ["Oui", "Non"], b: 1, e: "1+2 = 3, pas un multiple de 9." }
-  ]
-});
+/* (leçon intermédiaire : source privée) */
 
-VRT_L("5e-maths-pgcd", {
-  c: "5e", m: "maths", cle: "PGCD de deux entiers naturels", titre: "Le PGCD de deux entiers naturels", duree: 20,
-  accroche: "Faire des lots identiques avec 24 cahiers et 36 stylos : le PGCD décide.",
-  intro: "Une association veut répartir 24 cahiers et 36 stylos en lots identiques, sans rien laisser. Combien de lots, au maximum ? La réponse est le PGCD de 24 et 36.",
-  objectifs: ["lister les diviseurs d'un nombre", "trouver les diviseurs communs", "déterminer le PGCD et l'utiliser"],
-  parties: [
-    { t: "Diviseurs communs", html: "<p>Diviseurs de 24 : 1, 2, 3, 4, 6, 8, 12, 24.<br>Diviseurs de 36 : 1, 2, 3, 4, 6, 9, 12, 18, 36.</p><p>Diviseurs <strong>communs</strong> : 1, 2, 3, 4, 6, 12.</p>", retenir: "On cherche les diviseurs par paires : 24 = 1×24 = 2×12 = 3×8 = 4×6." },
-    { t: "Le PGCD", html: "<div class='def'><b>Définition</b>Le PGCD de deux entiers est leur <strong>Plus Grand Commun Diviseur</strong>.</div><p class='formule'>PGCD(24 ; 36) = 12</p><p>Retour au problème : on peut faire <strong>12 lots</strong>, chacun de 2 cahiers et 3 stylos.</p>", retenir: "PGCD = le plus grand des diviseurs communs." },
-    { t: "Deux nombres premiers entre eux", html: "<p>Si PGCD(a ; b) = 1, on dit que a et b sont <strong>premiers entre eux</strong> : 8 et 15, par exemple.</p><div class='astuce'><b>Astuce</b>Pour simplifier une fraction au maximum, on divise numérateur et dénominateur par leur PGCD : 24/36 = 2/3.</div>", retenir: "PGCD = 1 : premiers entre eux, fraction irréductible." }
-  ],
-  revision: ["Lister les diviseurs par paires.", "Diviseurs communs = présents dans les deux listes.", "PGCD = le plus grand d'entre eux.", "PGCD = 1 : premiers entre eux.", "Fraction irréductible : diviser par le PGCD."],
-  exo: "<p>Un fleuriste a 48 roses et 60 tulipes. Combien de bouquets identiques au maximum ? Composition de chacun ? <em>(PGCD = 12 : 12 bouquets de 4 roses et 5 tulipes.)</em></p>",
-  quiz: [
-    { q: "PGCD(18 ; 24) = ?", r: ["3", "6", "72"], b: 1, e: "Diviseurs communs : 1, 2, 3, 6." },
-    { q: "8 et 15 sont…", r: ["premiers entre eux", "multiples", "égaux"], b: 0, e: "PGCD(8 ; 15) = 1." },
-    { q: "Simplifier 24/36 :", r: ["12/18", "2/3", "4/6"], b: 1, e: "On divise par le PGCD 12." }
-  ]
-});
+/* (leçon intermédiaire : source privée) */
 
-VRT_L("4e-pct-aimants", {
-  c: "4e", m: "pct", cle: "Les aimants et les pôles d", titre: "Les aimants et leurs pôles", duree: 15,
-  accroche: "Une boussole qui tourne toute seule : c'est le magnétisme.",
-  intro: "Un aimant attire les trombones, fait tourner l'aiguille d'une boussole et repousse parfois un autre aimant. Découvre ses deux pôles et leurs règles.",
-  objectifs: ["nommer les pôles d'un aimant", "énoncer les règles d'attraction et de répulsion", "citer les matériaux attirés"],
-  parties: [
-    { t: "Deux pôles", html: "<p>Tout aimant possède deux <strong>pôles</strong>, appelés <strong>pôle Nord</strong> et <strong>pôle Sud</strong>. C'est près des pôles que l'action de l'aimant est la plus forte. Si on casse un aimant, chaque morceau a à nouveau un pôle Nord et un pôle Sud.</p>", retenir: "Un aimant a toujours deux pôles, même cassé." },
-    { t: "Attraction et répulsion", html: "<ul><li>Deux pôles de <strong>même nom</strong> se <strong>repoussent</strong> (Nord-Nord, Sud-Sud).</li><li>Deux pôles de <strong>noms différents</strong> s'<strong>attirent</strong> (Nord-Sud).</li></ul><p>L'aiguille d'une boussole est un petit aimant : elle s'oriente selon le champ magnétique autour d'un aimant, ou celui de la Terre.</p>", retenir: "Contraires s'attirent, semblables se repoussent." },
-    { t: "Ce que l'aimant attire", html: "<p>Un aimant attire le <strong>fer</strong>, l'<strong>acier</strong>, le <strong>nickel</strong> et le <strong>cobalt</strong>. Il n'attire ni le cuivre, ni l'aluminium, ni le bois, ni le plastique.</p><div class='savais'><b>Le savais-tu ?</b>On utilise des électroaimants pour trier la ferraille et dans les haut-parleurs de ton téléphone.</div>", retenir: "Fer, acier, nickel, cobalt : attirés." }
-  ],
-  revision: ["Deux pôles : Nord et Sud.", "Même nom : répulsion ; noms différents : attraction.", "Boussole = petit aimant mobile.", "Attirés : fer, acier, nickel, cobalt."],
-  exo: "<p>Comment reconnaître le pôle Nord d'un aimant dont les marques sont effacées, à l'aide d'une boussole ? Explique.</p>",
-  quiz: [
-    { q: "Deux pôles Sud face à face…", r: ["s'attirent", "se repoussent", "ne font rien"], b: 1, e: "Même nom : répulsion." },
-    { q: "Lequel est attiré par un aimant ?", r: ["Une canette en aluminium", "Un clou en fer", "Une pièce en cuivre"], b: 1, e: "Le fer est attiré." },
-    { q: "On casse un aimant en deux. Chaque morceau a…", r: ["un seul pôle", "deux pôles", "aucun pôle"], b: 1, e: "On obtient deux aimants complets." }
-  ]
-});
+/* (leçon intermédiaire : source privée) */
 
 VRT_L("tle-maths-binaire", {
   c: "Tle C", m: "maths", cle: "Numération binaire et numération décimale", titre: "Numération binaire et numération décimale", duree: 20,

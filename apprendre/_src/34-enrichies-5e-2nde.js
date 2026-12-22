@@ -113,50 +113,23 @@
   function P2(titre, legende, s) { return { type: "2D", titre: titre, legende: legende, svg: s }; }
 
   /* ═══════════ 5e HISTOIRE — PYGMÉES ET SAO ═══════════ */
-  enrichir("5e-histoire-pygmees-sao", {
-    blocs: [[0, def("Chasseurs-cueilleurs semi-nomades", "Peuples qui vivent de la chasse, de la pêche et de la cueillette et déplacent leurs campements selon les ressources de la forêt.") + ex("Les Baka de l'Est récoltent le miel sauvage, chassent au filet et connaissent des centaines de plantes médicinales.")],
-      [1, def("Cire perdue", "Technique de fonderie : on modèle l'objet en cire, on l'enrobe d'argile, on chauffe pour faire fondre la cire, on coule le bronze dans le vide, puis on casse le moule.") + formule("modèle en cire → moule d'argile → cire fondue → bronze coulé → moule cassé") + ex("Les statuettes sao exposées au Musée national ont été coulées ainsi ; chaque pièce est unique, car le moule est détruit.")]],
-    planches: [[2, P2("Comment connaît-on les Sao ?", "Sans écrits, l'historien croise deux sources : l'archéologie (ce que l'on trouve dans le sol) et la tradition orale (ce que racontent les peuples voisins). La seconde exagère parfois : la première permet de la vérifier.", colonnes("Deux sources à croiser", [{ t: "Archéologie", c: "#8B5A2B", l: ["fouilles des buttes", "jarres funéraires", "bronzes à la cire perdue", "squelettes de taille ordinaire", "→ des agriculteurs et des artisans"] }, { t: "Tradition orale", c: "#7B3F99", l: ["récits des Kotoko, des voisins", "les Sao « géants », très forts", "fondateurs de villes", "souvenir de leur prestige", "→ une image à vérifier"] }], 250, "Tableau : ce que disent l’archéologie et la tradition orale sur les Sao"))]],
-    formules: [F("Situer", "peuples pygmées : forêt du Sud et de l'Est ; Sao : sud du lac Tchad", "plus de 1 000 km les séparent"), F("Décrire", "chasse, pêche, cueillette / agriculture, buttes, bronze", "deux modes de vie différents"), F("Critiquer les sources", "tradition orale confrontée à l'archéologie", "« géants » : non confirmé par les fouilles")]
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ 5e FRANÇAIS — LA RELATIVE ═══════════ */
-  enrichir("5e-francais-subordonnee-relative", {
-    blocs: [[1, def("Pronom relatif", "Mot qui reprend l'antécédent et introduit la relative ; sa forme dépend de sa fonction dans la relative.")]],
-    planches: [[2, P2("Les quatre pronoms relatifs simples", "Pour chaque pronom : sa fonction dans la relative, le test pour le trouver et un exemple tiré de la lettre de Junior.", colonnes("qui · que · dont · où", [{ t: "qui", c: BLEU, l: ["sujet", "« … qui fait l'action »", "le village qui s'appelle", "Bandjoun"] }, { t: "que", c: VERT, l: ["COD", "« on … quoi ? »", "les masques que nous", "portons"] }, { t: "dont", c: "#C2540A", l: ["complément avec « de »", "« parler de… »", "le chef dont je t'ai", "parlé"] }, { t: "où", c: "#7B3F99", l: ["lieu ou temps", "« aller où ? quand ? »", "le marché où vont", "les femmes"] }], 210, "Tableau des pronoms relatifs qui, que, dont, où avec leur fonction et un exemple"))]],
-    formules: [F("Relier sans répéter", "antécédent + pronom relatif + verbe", "le chef dont je t'ai parlé habite la chefferie"), F("Choisir le pronom", "remplacer par l'antécédent → fonction → pronom", "parler du chef → dont ; aller au marché → où"), F("Repérer un faux relatif", "pas d'antécédent → « que » conjonction", "Je pense que tu aimeras Bandjoun")]
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ 5e GÉOGRAPHIE — CROISSANCE DE LA POPULATION ═══════════ */
-  enrichir("5e-geo-croissance-population", {
-    planches: [[1, P2("Natalité, mortalité, accroissement à Garoua", "Les trois taux de la commune, en pour mille : l'accroissement naturel est la différence entre natalité et mortalité, et non leur somme.", barres("En ‰ par an", [["Natalité", 36, "#2E7D32", "36 ‰"], ["Mortalité", 9, "#C62828", "9 ‰"], ["Accroissement naturel", 27, BLEU, "36 − 9 = 27 ‰ = 2,7 %"]], "", 180, "Barres : natalité 36 pour mille, mortalité 9 pour mille, accroissement naturel 27 pour mille"))]],
-    formules: [F("Calculer l'accroissement", "accroissement naturel = natalité − mortalité", "36 − 9 = 27 ‰"), F("Convertir", "‰ ÷ 10 = %", "27 ‰ = 2,7 % par an"), F("Prévoir", "temps de doublement ≈ 70 ÷ taux en %", "70 ÷ 2,7 ≈ 26 ans : planifier écoles et enseignants")]
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ 2nde A HISTOIRE — LES DISCIPLINES ═══════════ */
-  enrichir("2nde-a-histoire-disciplines", {
-    blocs: [[0, def("Source historique", "Toute trace du passé qui renseigne l'historien : écrit, objet, parole, paysage, nom de lieu.") + def("Critique des sources", "Examen d'une source avant de l'utiliser : qui l'a produite, quand, pourquoi, et que disent les autres sources ?")],
-      [2, formule("âge ≈ 5 730 × log₂(100 ÷ pourcentage restant)") + def("Stratigraphie", "Étude de l'ordre des couches du sol : sauf bouleversement, la couche la plus basse est la plus ancienne.") + ex("88 % de carbone 14 restant : 5 730 × log₂(100 ÷ 88) ≈ 1 060 ans ; 25 % : deux demi-vies, ≈ 11 460 ans.")]],
-    planches: [[2, P2("Les couches de la tranchée et leur date", "Chaque couche est datée par ce qu'elle contient : objets récents en haut, perles de traite au milieu (XVIIIᵉ-XIXᵉ siècles), tessons et charbon en bas, datés au carbone 14.", colonnes("De haut en bas : du plus récent au plus ancien", [{ t: "Couche 1", c: "#3B2A1E", l: ["0 à 30 cm", "sachets plastique", "→ aujourd'hui"] }, { t: "Couche 2", c: "#B5651D", l: ["30 à 80 cm", "perles de traite", "→ XVIIIᵉ-XIXᵉ s."] }, { t: "Couche 3", c: "#6E6A63", l: ["80 à 140 cm", "tessons, charbon", "→ vers l'an 970"] }], 190, "Tableau : trois couches de la tranchée, leur contenu et leur date"))]],
-    formules: [F("Toute trace est une source", "vestiges + paroles + langues + noms de lieux", "tessons et charbon : à protéger"), F("Ordonner", "stratigraphie : la couche la plus basse est la plus ancienne", "tessons (couche 3) plus anciens que les perles (couche 2)"), F("Dater", "âge ≈ 5 730 × log₂(100 ÷ % restant)", "88 % → ≈ 1 060 ans → vers l'an 970")]
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ 2nde A FRANÇAIS — L'ÉNONCIATION ═══════════ */
-  enrichir("2nde-a-francais-enonciation", {
-    blocs: [[2, astuce("Pour transformer un énoncé ancré en énoncé coupé : je/tu → il/elle ; ici → là, à cet endroit ; demain → le lendemain ; hier → la veille ; présent ou passé composé → imparfait ou passé simple.")]],
-    planches: [[2, P2("Ancré ou coupé : le tableau de conversion", "Chaque marque de l'énoncé ancré a son équivalent dans l'énoncé coupé, qui ne dépend plus de la situation d'énonciation.", colonnes("Du billet au récit", [{ t: "Énoncé ancré", c: BLEU, l: ["je, tu, nous, vous", "ici", "aujourd'hui, maintenant", "demain / hier", "présent, passé composé"] }, { t: "Énoncé coupé", c: "#7B3F99", l: ["il, elle, ils, elles", "là, à cet endroit", "ce jour-là, alors", "le lendemain / la veille", "imparfait, passé simple"] }], 230, "Tableau de conversion des marques d’un énoncé ancré vers un énoncé coupé"))]],
-    formules: [F("Situation d'énonciation", "qui ? à qui ? où ? quand ?", "billet sans nom ni date : on ne peut pas répondre"), F("Marques explicites", "pronoms + déictiques + temps + modalisateurs + ponctuation", "Je, t', ici, demain, sans doute, !"), F("Réécrire en énoncé coupé", "je → il ; demain → le lendemain ; ici → la cour", "« Il lui avait donné rendez-vous le lendemain »")]
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ 2nde A GÉOGRAPHIE — LIRE UNE CARTE ═══════════ */
-  enrichir("2nde-a-geo-cartes", {
-    planches: [[1, P2("Grande ou petite échelle ?", "Plus le dénominateur est petit, plus la carte est à grande échelle : elle montre un petit espace avec beaucoup de détails. Quelques échelles courantes et ce que représente 1 cm.", colonnes("1 cm sur la carte représente…", [{ t: "1/10 000", c: VERT, l: ["100 m", "plan de quartier", "→ grande échelle"] }, { t: "1/50 000", c: BLEU, l: ["500 m", "carte topographique", "région de Douala"] }, { t: "1/200 000", c: "#C2540A", l: ["2 km", "carte routière", "d'une région"] }, { t: "1/50 000 000", c: "#7B3F99", l: ["500 km", "planisphère", "→ petite échelle"] }], 190, "Tableau : quatre échelles et la distance représentée par 1 centimètre"))]],
-    formules: [F("Compléter la carte", "TOLES : titre, orientation, légende, échelle, source", "le brouillon devient lisible"), F("Calculer la distance", "distance réelle = distance carte × dénominateur", "3,5 × 10 000 = 35 000 cm = 350 m"), F("S'orienter", "le Nord en haut, sauf indication de la flèche", "refuge au Nord-Est du marché")]
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ 2nde C FRANÇAIS — LE THÉÂTRE ═══════════ */
-  enrichir("2nde-c-francais-theatre", {
-    blocs: [[1, ex("Dans <em>Trois prétendants… un mari</em> de Guillaume Oyônô Mbia, les répliques vives entre le père et les prétendants font rire le public, qui comprend plus que les personnages.", "Un exemple camerounais")]],
-    formules: [F("Lire une page", "nom du personnage + réplique + didascalies", "les italiques ne se disent pas"), F("Identifier la parole", "tirade, stichomythie, monologue, aparté", "« Pas un franc… » au public : aparté"), F("Situer dans la pièce", "exposition → nœud → dénouement", "la répétition du club : mettre en scène la structure")]
-  });
+  /* (leçon intermédiaire : source privée) */
 })();

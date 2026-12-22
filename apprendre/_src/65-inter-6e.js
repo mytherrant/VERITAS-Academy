@@ -31,249 +31,30 @@
   /* ═══════════ ANGLAIS ═══════════ */
   /* ═══════════ INFORMATIQUE ═══════════ */
   /* ═══════════ LANGUES NATIONALES ═══════════ */
-  L("6e-ln-situation", "6e", "ln", 2, "La situation géographique de quelques langues camerounaises", {
-    acc: "Le duala sur la côte, le fulfulde au Nord, le ghomálá' à l'Ouest : chaque langue a sa terre.",
-    intro: "Les langues camerounaises sont liées aux régions où vivent leurs locuteurs. Savoir où l'on parle une langue aide à comprendre l'histoire et la culture de ses habitants.",
-    obj: ["situer des langues dans les régions du Cameroun", "associer une langue à un peuple", "comprendre le rôle des migrations"],
-    sit: "Pendant les vacances, ta famille voyage de Douala à Maroua en passant par Bafoussam et Ngaoundéré.",
-    tache: "Dis quelle langue tu pourrais entendre dans chaque ville traversée.",
-    p: [
-      ["Des langues et des régions", TB(["Région", "Quelques langues"], [["Littoral", "duala, basaá, bakoko"], ["Centre", "ewondo, eton, bafia"], ["Sud", "bulu, ntumu, mvae"], ["Ouest", "ghomálá', fe'efe'e, medumba, yemba"], ["Nord-Ouest", "lamnso', mungaka, kom"], ["Adamaoua", "fulfulde, mbum, gbaya"], ["Nord, Extrême-Nord", "fulfulde, mafa, tupuri, kanuri"], ["Est", "gbaya, maka, baka"]]),
-        "Chaque région a plusieurs langues, pas une seule."],
-      ["Les langues qui voyagent", "<p>Avec l'exode rural, des langues se parlent aussi en ville : à Douala ou à Yaoundé, on entend presque toutes les langues du pays. Certaines débordent les frontières : le fulfulde est parlé jusqu'au Sénégal, le kanuri au Nigeria et au Tchad.</p>",
-        "Les migrations répandent les langues hors de leur région d'origine."],
-      ["Lire une localisation", AS("Pour situer une langue, cherche d'abord le peuple qui la parle, puis la région où il vit. Ex. : les Bamiléké → Ouest → ghomálá', medumba…") +
-        EX("Le <strong>basaá</strong> est parlé dans le Centre et le Littoral (Édéa, Éséka) ; le <strong>tupuri</strong> dans le Mayo-Danay (Extrême-Nord)."),
-        "Peuple → région → langue."]
-    ],
-    rev: ["Littoral : duala, basaá.", "Centre et Sud : ewondo, bulu.", "Ouest : ghomálá', medumba, yemba.", "Nord : fulfulde, mafa, tupuri.", "Les migrations portent les langues dans les villes."],
-    exo: "<p>Relie : duala, fulfulde, bulu, lamnso' → Nord-Ouest, Littoral, Sud, Adamaoua. <em>(duala-Littoral ; fulfulde-Adamaoua ; bulu-Sud ; lamnso'-Nord-Ouest)</em></p>",
-    q: [
-      ["Le duala est surtout parlé dans la région…", "du Littoral", "de l'Extrême-Nord", "de l'Est", "Douala est sur la côte."],
-      ["Quelle langue est parlée à l'Ouest ?", "le ghomálá'", "le kanuri", "le bulu", "Le ghomálá' est une langue bamiléké."],
-      ["Le fulfulde est une langue du…", "Nord", "Littoral", "Sud-Ouest", "Il domine dans le Grand Nord."],
-      ["Pourquoi entend-on plusieurs langues à Yaoundé ?", "à cause des migrations", "parce qu'elles y sont nées", "à cause du climat", "Des gens de toutes les régions y vivent."]
-    ]
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ CULTURES NATIONALES ═══════════ */
   /* ═══════════ LATIN ═══════════ */
-  L("6e-latin-alphabet", "6e", "latin", 3, "L'alphabet latin, la prononciation et les formules de politesse", {
-    acc: "Salve, magister ! — Salvete, discipuli !",
-    intro: "Le latin s'écrit avec un alphabet très proche du nôtre. On le prononce aujourd'hui selon la prononciation dite « restituée », qui essaie de retrouver celle des Romains.",
-    obj: ["connaître l'alphabet latin", "prononcer correctement les lettres", "employer des formules de salutation"],
-    sit: "Le premier jour de latin, le professeur entre et dit « Salvete, discipuli ! ». Personne ne sait quoi répondre.",
-    tache: "Trouve la bonne réponse et apprends trois formules de politesse en latin.",
-    p: [
-      ["L'alphabet latin", "<p>L'alphabet classique compte <strong>23 lettres</strong> : A B C D E F G H I K L M N O P Q R S T V X Y Z.</p>" +
-        UL(["Pas de <strong>J</strong> ni de <strong>W</strong> ; le <strong>U</strong> et le <strong>V</strong> s'écrivaient avec la même lettre V.", "Le <strong>K</strong> est très rare ; <strong>Y</strong> et <strong>Z</strong> servent aux mots venus du grec."]),
-        "23 lettres, sans J ni W."],
-      ["La prononciation restituée", TB(["Lettre", "Se prononce", "Exemple"], [["c", "toujours [k]", "Cicero → « Kikéro »"], ["g", "toujours [g] dur", "gens → « guéns »"], ["u", "[ou]", "lupus → « loupous »"], ["ae", "[aï]", "rosae → « rosaï »"], ["v", "[w]", "vinum → « winoum »"], ["s", "toujours [s]", "rosa → « rossa »"]]) +
-        AS("Toutes les lettres se prononcent : <em>est</em> se dit « èst »."),
-        "En latin, c = k, u = ou, ae = aï."],
-      ["Les civilités d'usage", TB(["Latin", "Français"], [["Salve ! (à une personne)", "Bonjour !"], ["Salvete ! (à plusieurs)", "Bonjour à tous !"], ["Vale ! / Valete !", "Au revoir !"], ["Quid agis ?", "Comment vas-tu ?"], ["Bene, gratias.", "Bien, merci."], ["Quod nomen tibi est ?", "Comment t'appelles-tu ?"]]) +
-        EX("Au professeur : <em>Salve, magister !</em> (une professeure : <em>magistra</em>)."),
-        "Salve à une personne, Salvete à plusieurs."]
-    ],
-    rev: ["Alphabet latin : 23 lettres, sans J ni W.", "Prononciation restituée : c = [k], g dur, u = [ou], ae = [aï], v = [w].", "Salve / Salvete : bonjour ; Vale / Valete : au revoir.", "Magister : maître ; discipuli : élèves."],
-    exo: "<p>Que répondent les élèves à « Salvete, discipuli ! » ? <em>(Salve, magister ! ou Salve, magistra !)</em> Prononce à voix haute : Caesar, Cicero, vale.</p>",
-    q: [
-      ["« Caesar » se prononce…", "Kaïsar", "César", "Tchézar", "c = [k] et ae = [aï]."],
-      ["Pour saluer toute la classe :", "Salvete !", "Salve !", "Vale !", "Le pluriel de salve est salvete."],
-      ["Quelle lettre n'existe pas dans l'alphabet latin classique ?", "J", "Q", "X", "Le J n'est apparu que bien plus tard."],
-      ["« Vale ! » signifie…", "Au revoir !", "Bonjour !", "Merci !", "On le dit en partant."]
-    ]
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ SCIENCES ═══════════ */
   /* ═══════════ EPS ═══════════ */
-  L("6e-eps-marche-course-saut", "6e", "eps", 4, "Les activités de mobilité : marche, course et saut", {
-    acc: "Marcher, courir, sauter : trois façons de se déplacer, trois techniques.",
-    intro: "En athlétisme, on distingue la marche, la course et le saut selon la manière dont les pieds touchent le sol. Connaître ces différences aide à bien exécuter chaque mouvement.",
-    obj: ["définir la marche, la course et le saut", "distinguer phase d'appui et phase de suspension", "citer des épreuves d'athlétisme correspondantes"],
-    sit: "Pendant la séance, un camarade affirme que la marche athlétique, c'est « courir doucement ».",
-    tache: "Montre-lui la différence entre marche et course en observant le contact des pieds avec le sol.",
-    p: [
-      ["La marche", D("La marche", "Déplacement où <strong>un pied au moins touche toujours le sol</strong> : il y a un temps de double appui (les deux pieds au sol).") +
-        "<p>En marche athlétique, la jambe d'appui doit être tendue et il ne doit y avoir aucune perte de contact visible.</p>",
-        "Marche : toujours un pied au sol."],
-      ["La course", D("La course", "Déplacement où, entre deux appuis, <strong>aucun pied ne touche le sol</strong> : c'est la phase de suspension.") +
-        UL(["Course de vitesse : 50 m, 80 m, 100 m.", "Course de demi-fond : 600 m, 800 m, 1 000 m.", "Course de haies, de relais."]),
-        "Course : il existe un temps où le corps est en l'air."],
-      ["Le saut", D("Le saut", "Action de quitter le sol par une <strong>impulsion</strong> d'une ou deux jambes pour aller le plus loin ou le plus haut possible.") +
-        UL(["Saut en longueur, triple saut : aller loin.", "Saut en hauteur : aller haut."]) +
-        "<p>Un saut comprend quatre phases : <strong>course d'élan, impulsion, suspension, réception</strong>.</p>" +
-        AT("Échauffe-toi toujours avant de courir ou de sauter pour éviter les blessures."),
-        "Élan, impulsion, suspension, réception."]
-    ],
-    rev: ["Marche : un pied toujours au sol, double appui.", "Course : phase de suspension entre deux appuis.", "Saut : impulsion puis suspension.", "Quatre phases du saut : élan, impulsion, suspension, réception."],
-    exo: "<p>Classe ces épreuves : 100 m, saut en hauteur, 20 km marche, triple saut, 800 m. <em>(Marche : 20 km ; course : 100 m, 800 m ; saut : hauteur, triple saut)</em></p>",
-    q: [
-      ["Dans la marche, il y a toujours…", "un pied au sol", "une phase de suspension", "une impulsion à deux pieds", "C'est ce qui la distingue de la course."],
-      ["La phase où aucun pied ne touche le sol s'appelle…", "la suspension", "l'appui", "la réception", "Elle caractérise la course."],
-      ["Première phase d'un saut en longueur :", "la course d'élan", "la réception", "la suspension", "On prend de la vitesse avant l'impulsion."],
-      ["Le 800 m est une course de…", "demi-fond", "vitesse", "haies", "Distance moyenne."]
-    ]
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ ARTS ═══════════ */
-  L("6e-arts-plastiques", "6e", "arts", 1, "Présentation des arts plastiques", {
-    acc: "Dessiner, peindre, sculpter, modeler : c'est faire des arts plastiques.",
-    intro: "Les arts plastiques regroupent les activités où l'on crée des formes et des images avec ses mains et des matériaux. En 6e, tu découvres leur domaine et ce que tu vas apprendre.",
-    obj: ["définir les arts plastiques", "citer leurs principales branches", "connaître le programme de l'année"],
-    sit: "Ta mère pense que le cours d'arts plastiques sert seulement à « faire des dessins pour s'amuser ».",
-    tache: "Explique-lui ce que sont les arts plastiques et à quoi ils servent.",
-    p: [
-      ["Définition", D("Les arts plastiques", "Ce sont les arts qui produisent des œuvres visibles et souvent palpables en travaillant la forme, la couleur et la matière.") +
-        "<p>On les appelle aussi arts visuels. L'artiste s'appelle un plasticien.</p>",
-        "Arts plastiques = créer des formes et des images."],
-      ["Les grandes branches", TB(["Branche", "Ce qu'on fait", "Exemple camerounais"], [["Dessin", "tracer au crayon, au fusain", "croquis d'un marché"], ["Peinture", "appliquer des couleurs", "tableaux de rue à Douala"], ["Sculpture", "tailler le bois, la pierre", "masques et tabourets de l'Ouest"], ["Modelage, poterie", "façonner l'argile", "jarres de Foumban"], ["Arts appliqués", "décorer des objets utiles", "tissu ndop, vannerie, perlage"]]),
-        "Dessin, peinture, sculpture, modelage, arts appliqués."],
-      ["Le programme et le matériel", UL(["dessin d'observation et d'imagination ;", "couleurs et leur mélange ;", "graphisme et décoration ;", "découverte d'œuvres et d'artistes."]) +
-        "<p>Matériel de base : crayons HB et 2B, gomme, règle, feuilles à dessin, crayons de couleur ou gouache.</p>" +
-        SV("Les arts plastiques développent l'observation, la patience et la créativité, utiles dans beaucoup de métiers (architecte, styliste, publicitaire)."),
-        "Observer, imaginer, créer : les compétences des arts plastiques."]
-    ],
-    rev: ["Arts plastiques : créer avec forme, couleur et matière.", "Branches : dessin, peinture, sculpture, modelage, arts appliqués.", "Le plasticien est l'artiste.", "Ils développent observation et créativité."],
-    exo: "<p>Cite trois objets d'art de ta région et dis à quelle branche des arts plastiques chacun appartient.</p>",
-    q: [
-      ["Tailler un masque dans le bois relève de…", "la sculpture", "la musique", "la danse", "On enlève de la matière pour créer la forme."],
-      ["L'artiste des arts plastiques est un…", "plasticien", "musicien", "comédien", "Il travaille la forme et la matière."],
-      ["Façonner l'argile s'appelle…", "le modelage", "le dessin", "le chant", "On donne forme à une pâte."],
-      ["Lequel n'est pas un art plastique ?", "le chant", "la peinture", "la poterie", "Le chant relève des arts musicaux."]
-    ]
-  });
+  /* (leçon intermédiaire : source privée) */
 
-  L("6e-arts-musicaux", "6e", "arts", 2, "Présentation des arts musicaux", {
-    acc: "Du balafon au tam-tam, la musique raconte la vie des peuples.",
-    intro: "Les arts musicaux étudient la musique : les sons, les rythmes, les chants et les instruments. Au Cameroun, la musique accompagne les fêtes, les deuils, le travail et les cérémonies.",
-    obj: ["définir les arts musicaux", "distinguer chant et musique instrumentale", "classer les instruments par familles"],
-    sit: "Pour la fête de fin d'année, la classe prépare un chant accompagné d'instruments, mais personne ne sait comment les classer.",
-    tache: "Classe les instruments disponibles (tam-tam, balafon, flûte, guitare, maracas) dans leurs familles.",
-    p: [
-      ["Définition", D("Les arts musicaux", "Ce sont les arts qui organisent les sons dans le temps pour exprimer des émotions ou transmettre un message.") +
-        UL(["la <strong>musique vocale</strong> : le chant, seul ou en chœur ;", "la <strong>musique instrumentale</strong> : jouée avec des instruments."]),
-        "La musique organise les sons dans le temps."],
-      ["Les familles d'instruments", TB(["Famille", "Le son vient…", "Exemples"], [["Percussions", "d'un choc sur une peau ou un objet", "tam-tam, tambour, balafon, maracas"], ["Instruments à vent", "du souffle", "flûte, trompette, corne"], ["Instruments à cordes", "de cordes pincées, frottées ou frappées", "guitare, mvet, harpe, violon"]]),
-        "Percussions, vents, cordes."],
-      ["La musique au Cameroun", "<p>Chaque région a ses rythmes : <strong>bikutsi</strong> (Centre), <strong>makossa</strong> (Littoral), <strong>bend skin</strong> (Ouest), <strong>assiko</strong> (Sud et Littoral), <strong>gurna</strong> (Extrême-Nord).</p>" +
-        SV("Le <em>balafon</em> est un xylophone fait de lames de bois posées sur des calebasses qui amplifient le son."),
-        "La musique camerounaise est aussi variée que ses peuples."]
-    ],
-    rev: ["Arts musicaux : organiser les sons dans le temps.", "Musique vocale et musique instrumentale.", "Trois familles : percussions, vents, cordes.", "Rythmes camerounais : bikutsi, makossa, bend skin, assiko."],
-    exo: "<p>Classe : guitare, tam-tam, trompette, mvet, maracas, flûte. <em>(Cordes : guitare, mvet ; percussions : tam-tam, maracas ; vents : trompette, flûte)</em></p>",
-    q: [
-      ["Le balafon appartient à la famille des…", "percussions", "vents", "cordes", "On frappe ses lames."],
-      ["La flûte est un instrument…", "à vent", "à cordes", "à percussion", "Le son vient du souffle."],
-      ["Le makossa vient du…", "Littoral", "Nord", "Est", "C'est le rythme de Douala."],
-      ["Chanter en groupe, c'est chanter…", "en chœur", "en solo", "en canon seulement", "Un chœur réunit plusieurs voix."]
-    ]
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ TRAVAIL MANUEL ═══════════ */
-  L("6e-tm-notions-dessin", "6e", "tm", 4, "Les notions de dessin : définition et terminologie", {
-    acc: "Trait, croquis, esquisse, perspective : parler le langage du dessinateur.",
-    intro: "Avant de dessiner un kiosque ou un objet, il faut connaître les mots du dessin. Ils permettent de comprendre une consigne et de décrire son travail.",
-    obj: ["définir le dessin", "distinguer dessin d'observation, d'imagination et technique", "employer le vocabulaire du dessin"],
-    sit: "Le professeur demande « une esquisse du kiosque de la cour avant le dessin définitif ». Plusieurs élèves commencent directement au stylo.",
-    tache: "Explique ce qu'est une esquisse et pourquoi on la fait au crayon léger.",
-    p: [
-      ["Qu'est-ce que dessiner ?", D("Le dessin", "C'est la représentation d'un objet, d'une personne ou d'une idée sur une surface, à l'aide de traits et de formes.") +
-        TB(["Type de dessin", "Définition"], [["Dessin d'observation", "on reproduit ce que l'on voit (un pot, un arbre)"], ["Dessin d'imagination", "on représente ce que l'on invente"], ["Dessin technique", "on représente un objet avec précision et mesures, avec des instruments"]]),
-        "Observer, imaginer ou construire avec précision."],
-      ["Le vocabulaire du dessin", TB(["Mot", "Sens"], [["Croquis", "dessin rapide qui saisit l'essentiel"], ["Esquisse", "premier tracé léger qui prépare le dessin final"], ["Contour", "ligne qui entoure une forme"], ["Ombre", "partie moins éclairée, rendue plus foncée"], ["Proportion", "rapport de taille entre les parties"], ["Perspective", "technique pour donner l'impression de profondeur"], ["Format", "dimensions de la feuille (A4, A3)"]]),
-        "Esquisse d'abord, dessin final ensuite."],
-      ["Bien commencer un dessin", UL(["Observer longuement le modèle.", "Placer les grandes formes par une esquisse légère au crayon HB.", "Corriger les proportions.", "Repasser les contours, puis ajouter les détails et les ombres."]) +
-        AT("Appuyer fort dès le début rend les erreurs difficiles à effacer."),
-        "Du général au détail, du léger au foncé."]
-    ],
-    rev: ["Dessin : représenter par traits et formes.", "Trois types : observation, imagination, technique.", "Croquis rapide, esquisse légère, puis dessin final.", "Proportions, ombres et perspective donnent du réalisme."],
-    exo: "<p>Fais le croquis en deux minutes d'un objet de ta trousse, puis une esquisse soignée du même objet en dix minutes.</p>",
-    q: [
-      ["Le premier tracé léger s'appelle…", "l'esquisse", "le contour final", "la peinture", "Il prépare le dessin définitif."],
-      ["Reproduire ce que l'on voit, c'est le dessin…", "d'observation", "d'imagination", "abstrait", "On observe un modèle réel."],
-      ["La perspective sert à…", "donner l'impression de profondeur", "colorier", "mesurer la feuille", "Elle rend la troisième dimension."],
-      ["Un dessin technique se fait…", "avec des instruments et des mesures", "à main levée seulement", "sans règle", "Il doit être précis."]
-    ]
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ ÉCONOMIE SOCIALE ET FAMILIALE ═══════════ */
-  L("6e-esf-notions", "6e", "esf", 1, "Notions sur l'économie sociale et familiale", {
-    acc: "Gérer la maison, nourrir la famille, soigner les enfants : c'est l'ESF.",
-    intro: "L'économie sociale et familiale (ESF) étudie tout ce qui permet de bien vivre en famille : l'alimentation, l'hygiène, la santé, le budget, le logement, les vêtements, les soins aux enfants et aux personnes âgées.",
-    obj: ["définir économie, social et familial", "définir l'économie sociale et familiale", "citer ses domaines d'étude"],
-    sit: "Ton frère dit que l'ESF est une matière « pour les filles » qui ne sert à rien.",
-    tache: "Explique-lui ce qu'étudie l'ESF et pourquoi elle concerne tout le monde.",
-    p: [
-      ["Définir les mots", TB(["Mot", "Définition"], [["Économie", "bonne gestion des ressources (argent, temps, biens) pour satisfaire les besoins"], ["Social", "qui concerne la vie en société, les relations entre les personnes"], ["Familial", "qui concerne la famille, cellule de base de la société"]]),
-        "Économie = bien gérer ; social = société ; familial = famille."],
-      ["L'économie sociale et familiale", D("L'ESF", "C'est l'ensemble des connaissances et des savoir-faire qui permettent de bien gérer la vie quotidienne de la famille, pour le bien-être de chacun de ses membres.") +
-        "<p>Elle concerne les <strong>garçons comme les filles</strong> : chacun doit savoir se nourrir, s'entretenir, gérer son argent et prendre soin des autres.</p>",
-        "L'ESF vise le bien-être de toute la famille."],
-      ["Les domaines de l'ESF", UL(["<strong>Alimentation</strong> et nutrition ;", "<strong>hygiène</strong> et santé ;", "<strong>puériculture</strong> (soins aux enfants) et <strong>gérontologie</strong> (personnes âgées) ;", "<strong>habillement</strong> : couture, entretien du linge ;", "<strong>habitat</strong> : entretien et décoration du logement ;", "<strong>budget</strong> familial et consommation."]),
-        "Alimentation, hygiène, enfants, linge, logement, budget."]
-    ],
-    rev: ["Économie : bien gérer ses ressources.", "ESF : savoirs pour bien gérer la vie familiale.", "Elle concerne garçons et filles.", "Domaines : alimentation, hygiène, puériculture, habillement, habitat, budget."],
-    exo: "<p>Cite trois tâches de la maison et dis à quel domaine de l'ESF chacune appartient.</p>",
-    q: [
-      ["L'ESF concerne…", "les garçons et les filles", "seulement les filles", "seulement les adultes", "Tout le monde vit en famille."],
-      ["Gérer le budget familial relève du domaine…", "de la consommation et du budget", "de la couture", "de la puériculture", "Il s'agit de l'argent de la famille."],
-      ["La puériculture concerne…", "les soins aux jeunes enfants", "les personnes âgées", "la décoration", "Puer = enfant en latin."],
-      ["Le mot « économie » signifie…", "bonne gestion des ressources", "dépense sans compter", "vente au marché", "Économiser, c'est bien gérer."]
-    ]
-  });
+  /* (leçon intermédiaire : source privée) */
 
-  L("6e-esf-enseignement", "6e", "esf", 2, "L'ESF dans l'enseignement général", {
-    acc: "Une matière qui prépare à la vie de tous les jours.",
-    intro: "L'ESF est enseignée au collège pour donner à chaque élève des savoirs pratiques utiles toute sa vie. Elle a des objectifs précis et une place dans l'emploi du temps.",
-    obj: ["expliquer l'importance de l'ESF à l'école", "énoncer ses objectifs", "citer les qualités attendues en ESF"],
-    sit: "Ta camarade se demande pourquoi l'ESF a des notes au bulletin alors que « tout le monde sait déjà faire le ménage ».",
-    tache: "Donne trois raisons qui montrent l'utilité de l'ESF à l'école.",
-    p: [
-      ["Importance de l'ESF", UL(["Elle apprend à <strong>mieux se nourrir</strong> et à éviter les maladies.", "Elle développe l'<strong>autonomie</strong> : savoir s'occuper de soi et de son linge.", "Elle forme de futurs parents <strong>responsables</strong>.", "Elle apprend à <strong>gérer l'argent</strong> et à consommer intelligemment.", "Elle ouvre sur des métiers : couture, hôtellerie, puériculture, diététique."]),
-        "L'ESF prépare à la vie et à des métiers."],
-      ["Les objectifs", "<p>À la fin du cycle, l'élève doit être capable de :</p>" + UL(["appliquer les règles d'hygiène et de santé ;", "préparer des repas équilibrés ;", "entretenir son linge et son cadre de vie ;", "prendre soin d'un enfant ou d'une personne âgée ;", "établir un petit budget."]),
-        "Savoir, savoir-faire et savoir-être."],
-      ["Les qualités attendues", UL(["<strong>propreté</strong> : tenue et matériel propres ;", "<strong>ordre</strong> : chaque chose à sa place ;", "<strong>économie</strong> : ne rien gaspiller ;", "<strong>sécurité</strong> : attention aux couteaux, au feu, aux produits ;", "<strong>esprit d'équipe</strong> lors des travaux pratiques."]) +
-        AT("En TP de cuisine ou de couture, la sécurité passe avant la vitesse."),
-        "Propreté, ordre, économie, sécurité."]
-    ],
-    rev: ["L'ESF apprend à bien vivre au quotidien.", "Objectifs : hygiène, alimentation, linge, soins, budget.", "Elle ouvre sur des métiers.", "Qualités : propreté, ordre, économie, sécurité."],
-    exo: "<p>Cite deux métiers liés à l'ESF et explique en une phrase ce qu'ils apportent à la société.</p>",
-    q: [
-      ["Un objectif de l'ESF est de…", "préparer des repas équilibrés", "apprendre l'histoire", "calculer des aires", "C'est un savoir-faire pratique."],
-      ["Quel métier est lié à l'ESF ?", "diététicien", "géomètre", "mécanicien", "La diététique étudie l'alimentation."],
-      ["En TP de cuisine, la priorité est…", "la sécurité", "la vitesse", "le bruit", "Feu et couteaux exigent de la prudence."],
-      ["L'ESF développe surtout…", "l'autonomie", "la paresse", "la dépendance", "Savoir s'occuper de soi."]
-    ]
-  });
+  /* (leçon intermédiaire : source privée) */
 
-  L("6e-esf-puericulture", "6e", "esf", 3, "Notions sur la puériculture", {
-    acc: "Prendre soin d'un bébé, cela s'apprend.",
-    intro: "La puériculture est l'ensemble des soins donnés aux enfants pour qu'ils grandissent en bonne santé. Elle commence avant la naissance et continue pendant toute la petite enfance.",
-    obj: ["définir la puériculture", "énoncer son but", "expliquer son importance"],
-    sit: "Ta tante vient d'accoucher. La famille donne des conseils contradictoires : « il faut lui donner de l'eau dès le premier jour », « non, seulement le lait maternel ».",
-    tache: "Explique à quoi sert la puériculture et pourquoi il faut suivre les conseils des agents de santé.",
-    p: [
-      ["Définition", D("La puériculture", "C'est la science des soins à donner aux jeunes enfants, de la naissance à environ 6 ans, pour assurer leur développement physique, intellectuel et affectif.") +
-        "<p>Le mot vient du latin <em>puer</em> (enfant) et <em>cultura</em> (soin). La professionnelle s'appelle une puéricultrice.</p>",
-        "Puériculture = soins aux jeunes enfants."],
-      ["But de la puériculture", UL(["assurer la <strong>croissance</strong> normale de l'enfant ;", "le <strong>protéger des maladies</strong> (vaccination, hygiène) ;", "lui donner une <strong>alimentation adaptée</strong> (allaitement maternel exclusif jusqu'à 6 mois recommandé) ;", "favoriser son <strong>éveil</strong> et son affection."]),
-        "Grandir, être protégé, bien nourri, aimé."],
-      ["Importance", "<p>Les premières années sont décisives : un enfant bien soigné tombe moins malade, apprend mieux et devient un adulte en bonne santé. La puériculture contribue à réduire la <strong>mortalité infantile</strong>.</p>" +
-        SV("Au Cameroun, le Programme élargi de vaccination (PEV) protège gratuitement les enfants contre plusieurs maladies graves comme la rougeole et la poliomyélite.") +
-        AT("Les conseils de santé viennent du personnel de santé, pas des rumeurs."),
-        "Bien soigner l'enfant aujourd'hui, c'est préparer l'adulte de demain."]
-    ],
-    rev: ["Puériculture : soins aux enfants de 0 à 6 ans environ.", "Buts : croissance, protection, alimentation, éveil.", "Elle réduit la mortalité infantile.", "Vaccination et hygiène sont essentielles."],
-    exo: "<p>Cite trois gestes de puériculture qu'un grand frère ou une grande sœur peut faire pour aider ses parents.</p>",
-    q: [
-      ["La puériculture s'occupe des…", "jeunes enfants", "personnes âgées", "plantes", "Puer = enfant."],
-      ["Jusqu'à 6 mois, on recommande…", "l'allaitement maternel exclusif", "la bouillie de maïs", "l'eau sucrée", "Le lait maternel suffit au nourrisson."],
-      ["La vaccination sert à…", "protéger des maladies", "faire grandir plus vite", "nourrir l'enfant", "Elle prévient des maladies graves."],
-      ["Une professionnelle des soins aux bébés est une…", "puéricultrice", "couturière", "géologue", "Elle est formée à la puériculture."]
-    ]
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ ORIENTATION-CONSEIL ═══════════ */
 })();

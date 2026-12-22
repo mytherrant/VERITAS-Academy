@@ -105,78 +105,7 @@
     o.forEach(function (b) { b.c[1] -= 105; });
     return o;
   }
-  remplacer("6e-eps-bras-jambes", {
-    c: "6e", m: "eps", titre: "Courir mieux : la coordination bras-jambes", duree: 30,
-    accroche: "Au 60 m du lycée de Bafia, Samuel court les bras serrés contre le corps : « Les bras ne servent à rien ! » Son camarade balance le bras du même côté que la jambe. Et personne ne s'est échauffé…",
-    intro: "Une séance de vitesse au lycée de Bafia te sert de fil rouge : à chaque partie, un indice t'aide à trancher entre trois conseils.",
-    objectifs: ["décrire la coordination croisée bras-jambes", "expliquer pourquoi elle équilibre la course", "adopter une bonne posture de course", "s'échauffer et récupérer"],
-    enquete: {
-      titre: "La séance de vitesse de Bafia",
-      svg: svg(640, 220, "Trois élèves courent sur une piste : l’un bras collés au corps, l’un bras et jambe du même côté, l’un en coordination croisée", lin("bjC", ["#CFE3F2", "#F4F1EA"], true),
-        "<rect width='640' height='220' fill='url(#bjC)'/><rect y='150' width='640' height='70' fill='#B5442C'/><path d='M0 170H640M0 196H640' stroke='#F4F1EA' stroke-width='2'/>" +
-        [[120, "serrés", 0], [320, "même côté", 1], [520, "croisés", 2]].map(function (c) {
-          var x = c[0], s = "<g transform='translate(" + x + " 70)'><circle cx='0' cy='0' r='10' fill='#5A3A1E'/><path d='M0 10V52' stroke='#F4F1EA' stroke-width='12' stroke-linecap='round'/>";
-          s += "<path d='M0 52L16 72L12 96M0 52L-12 74L-26 90' stroke='#1E499B' stroke-width='7' fill='none' stroke-linecap='round'/>";
-          if (c[2] === 0) s += "<path d='M-4 16V44M4 16V44' stroke='#5A3A1E' stroke-width='5'/>";
-          if (c[2] === 1) s += "<path d='M0 18L14 30L22 20M0 18L-12 32L-6 44' stroke='#5A3A1E' stroke-width='5' fill='none'/>";
-          if (c[2] === 2) s += "<path d='M0 18L-14 32L-8 44M0 18L14 30L22 20' stroke='#5A3A1E' stroke-width='5' fill='none'/>";
-          return s + "</g>" + txt(x, 214, c[1], { s: 11, c: "#fff" });
-        }).join("") + bulle(30, 14, 190, "Les bras ? Inutiles !", "#F7C948") + bulle(420, 14, 200, "Qui va le plus droit ?", "#9FC5E8")),
-      legende: "Au lycée de Bafia, la classe de 6e prépare le 60 m de l'épreuve sportive.",
-      contexte: "<p>Samuel court les bras collés au corps : « Les bras ne servent à rien, ce sont les jambes qui courent. » Aboubakar balance le bras droit en même temps que la jambe droite et zigzague un peu. Christelle, elle, court fluide. À la deuxième course, deux élèves qui ne se sont pas échauffés se plaignent d'une crampe au mollet.</p>",
-      documents: [{ t: "Les temps du 60 m", html: "<table class='donnees'><tr><th>Élève</th><th>Bras</th><th>Temps</th></tr><tr><td>Samuel</td><td>collés au corps</td><td>10,4 s</td></tr><tr><td>Aboubakar</td><td>même côté que la jambe</td><td>10,9 s</td></tr><tr><td>Christelle</td><td>bras opposé à la jambe</td><td>9,6 s</td></tr></table>" }],
-      question: "Les bras servent-ils à courir, et comment doivent-ils bouger ?",
-      tache: "Explique à Samuel et Aboubakar comment coordonner bras et jambes, puis propose un échauffement.",
-      hypotheses: ["Les bras ne servent à rien : seules les jambes comptent.", "Il faut avancer le bras du même côté que la jambe.", "Coordination croisée (bras opposé à la jambe), coudes à 90°, regard devant ; et un échauffement avant l'effort."]
-    },
-    parties: [
-      { t: "La coordination croisée", html: partie(BJ_OLD, 0),
-        planches: [{ type: "2D", titre: "Une foulée décomposée", legende: "Quatre instants d'une foulée : à chaque fois, le bras qui avance (orange) est opposé à la jambe qui avance (orange). Les bras donnent le rythme et empêchent le buste de tourner.", svg: (function () {
-          var s = "<rect width='640' height='230' fill='#FBF8F2'/><rect y='196' width='640' height='34' fill='#B5442C'/>", k;
-          for (k = 0; k < 4; k++) {
-            var x = 80 + k * 160, ph = k % 2 ? -1 : 1, OR = "#E8A33D", BL = "#2F6DB5", g = "<g transform='translate(" + x + " 60)'>";
-            g += "<circle cx='6' cy='0' r='12' fill='#6B4423'/><path d='M2 12L0 74' stroke='#F4F1EA' stroke-width='14' stroke-linecap='round'/>";
-            g += "<path d='M0 74L" + (24 * ph) + " 100L" + (30 * ph) + " 134' stroke='" + (ph > 0 ? OR : BL) + "' stroke-width='8' fill='none' stroke-linecap='round'/>";
-            g += "<path d='M0 74L" + (-10 * ph) + " 110L" + (-34 * ph) + " 128' stroke='" + (ph > 0 ? BL : OR) + "' stroke-width='8' fill='none' stroke-linecap='round'/>";
-            g += "<path d='M0 20L" + (-18 * ph) + " 40L" + (-10 * ph) + " 58' stroke='" + (ph > 0 ? BL : OR) + "' stroke-width='6' fill='none' stroke-linecap='round'/>";
-            g += "<path d='M0 20L" + (16 * ph) + " 40L" + (30 * ph) + " 26' stroke='" + (ph > 0 ? OR : BL) + "' stroke-width='6' fill='none' stroke-linecap='round'/></g>";
-            s += g + txt(x, 222, ["jambe A devant", "jambe B devant", "jambe A devant", "jambe B devant"][k], { s: 11, c: "#fff" });
-          }
-          return svg(640, 230, "Quatre silhouettes de coureur : chaque fois, le bras orange et la jambe orange opposés avancent ensemble", "", s);
-        })() }],
-        fil: { html: "<p>Christelle, la plus rapide, utilise ses bras : quand sa jambe droite avance, son bras gauche avance. Ce mouvement <strong>croisé</strong> équilibre la rotation du bassin par celle des épaules et donne le rythme. Les bras collés de Samuel freinent la course : ils servent bien à courir.</p>", verdicts: [[0, "rejetee", "Les bras équilibrent et rythment la course."]] },
-        retenir: "Bras et jambe opposés avancent ensemble." },
-      { t: "La bonne posture", html: partie(BJ_OLD, 1),
-        planches: [{ type: "3d", titre: "Le coureur en pleine foulée", legende: "Tourne le coureur : la jambe droite (orange, côté proche) monte devant pendant que le bras gauche (orange, côté éloigné) avance, coude plié à 90° ; la jambe gauche et le bras droit (bleus) sont en arrière. Regard devant, buste droit, appui sur l'avant du pied.",
-          modele: { h: 360, rx: -8, ry: 32, echelle: 1.2, alt: "Coureur articulé en pleine foulée sur une piste, membres opposés de même couleur", objets: coureur3D(),
-            etiquettes: [{ p: [30, 47, 14], t: "bras gauche devant (coude 90°)", cote: "d" }, { p: [24, -27, -8], t: "jambe droite devant", cote: "d" }, { p: [-18, 31, -14], t: "bras droit en arrière", cote: "g" }, { p: [-8, -41, 8], t: "jambe gauche en arrière", cote: "g" }] } }],
-        fil: { html: "<p>Avec le bras droit et la jambe droite ensemble, Aboubakar fait tourner tout son corps du même côté à chaque pas : il zigzague et perd du temps (simulation ci-dessus). La règle est inverse : bras <strong>opposé</strong> à la jambe, coudes à 90°, mains d'avant en arrière.</p>", verdicts: [[1, "rejetee", "Bras du même côté : le buste tourne ; il faut le bras opposé."]] },
-        retenir: "Coudes à 90°, épaules relâchées, regard devant." },
-      { t: "S'échauffer et récupérer", html: partie(BJ_OLD, 2),
-        fil: { html: "<p>Les crampes viennent souvent de muscles froids sollicités brutalement. Un échauffement progressif (footing, montées de genoux, talons-fesses, rotations) prépare les muscles et le cœur. Coordination croisée, bonne posture, échauffement : les trois conseils de Christelle.</p>", verdicts: [[2, "validee", "Coordination croisée, posture et échauffement."]] },
-        retenir: "Un corps échauffé se blesse moins." }
-    ],
-    denouement: {
-      titre: "Les conseils du professeur",
-      etapes: ["Les bras équilibrent et rythment (indice 1).", "Bras opposé à la jambe, coudes à 90° (indice 2).", "S'échauffer avant, récupérer après (indice 3)."],
-      reponse: "<p>Les bras servent à courir : en avançant en même temps que la jambe opposée, ils compensent la rotation du bassin et gardent le buste face à la course ; ils donnent aussi le rythme, et pour accélérer on accélère d'abord les bras. Samuel, bras collés, se prive de cet équilibre ; Aboubakar, bras et jambe du même côté, fait tourner son corps à chaque pas et zigzague. La bonne technique est celle de Christelle : coordination croisée, coudes pliés à environ 90°, épaules relâchées, mains qui vont d'avant en arrière sans traverser devant la poitrine, regard loin devant, appuis sur l'avant du pied. Enfin, on s'échauffe avant de courir (footing, montées de genoux, talons-fesses) et on récupère après (marche, étirements doux, eau) pour éviter crampes et blessures.</p>",
-      transfert: "<p>Observe un camarade sur 30 m : ses bras sont-ils croisés avec ses jambes ? Ses mains traversent-elles devant sa poitrine ? Donne-lui un conseil.</p>"
-    },
-    revision: (BJ_OLD ? BJ_OLD.revision : []).concat(["Bras du même côté que la jambe : le buste tourne, on zigzague."]),
-    exo: BJ_OLD ? BJ_OLD.exo : "",
-    quiz: [
-      q("Quand la jambe droite avance, quel bras avance ?", "Le gauche", "Le droit", "Aucun", "Coordination croisée."),
-      q("Angle conseillé des coudes :", "environ 90°", "bras tendus", "45°", "Les bras pliés donnent le rythme."),
-      q("Pour accélérer, on peut…", "accélérer les bras", "regarder ses pieds", "serrer les épaules", "Les jambes suivent le rythme des bras."),
-      q("Courir les bras collés au corps…", "freine la course", "fait gagner du temps", "est obligatoire", "On perd l'équilibre et le rythme."),
-      q("Bras et jambe du même côté ensemble…", "font tourner le buste", "aident à aller droit", "sont conseillés", "Le corps zigzague."),
-      q("Le regard du coureur se porte…", "loin devant", "sur ses pieds", "sur le côté", "Tête dans l'axe du corps."),
-      q("Les mains doivent…", "aller d'avant en arrière", "traverser devant la poitrine", "rester sur les hanches", "Sans croiser devant le corps."),
-      q("L'appui se fait sur…", "l'avant du pied", "le talon seulement", "le bord du pied", "Pour une foulée dynamique."),
-      q("Avant l'effort, on…", "s'échauffe progressivement", "court tout de suite à fond", "s'étire longuement à froid", "Footing, montées de genoux, talons-fesses."),
-      q("Après l'effort, on…", "marche, s'étire doucement et boit", "s'arrête net et s'assoit", "refait un sprint", "C'est la récupération.")
-    ]
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════════════════ 6e TECHNOLOGIE — LE MATÉRIEL DE DESSIN ═══════════════════════ */
   var MD_OLD = ancien("6e-tm-materiel-dessin");
@@ -203,58 +132,7 @@
     return o;
   }
   var DURETE = [["4H", 0.18, 0.7, "très gris, très fin : traits de construction"], ["2H", 0.3, 0.9, "gris fin : construction"], ["HB", 0.55, 1.3, "moyen : écriture, traits courants"], ["2B", 0.75, 1.7, "foncé : traits définitifs"], ["4B", 0.9, 2.2, "très foncé et épais : ombres, croquis"]];
-  remplacer("6e-tm-materiel-dessin", {
-    c: "6e", m: "tm", titre: "Le matériel de dessin", duree: 30,
-    accroche: "Pour dessiner le kiosque du lycée, Jordan prend un crayon 4B, appuie fort, trace le toit rond avec un couvercle et les angles « à l'œil ». Résultat : un plan sale et faux. Que faut-il changer ?",
-    intro: "Le plan du kiosque à construire au lycée de Bafoussam te sert de fil rouge : à chaque partie, un indice t'aide à trancher entre trois idées sur le matériel de dessin.",
-    objectifs: ["nommer les instruments de dessin et leur rôle", "choisir la dureté du crayon (H, HB, B)", "tracer cercles, angles droits et angles avec le bon instrument", "entretenir et ranger son matériel"],
-    enquete: {
-      titre: "Le plan raté du kiosque",
-      svg: svg(640, 220, "Une feuille de plan aux traits épais et salis, un couvercle utilisé comme gabarit de cercle ; un élève perplexe", lin("mdC", ["#F4EDE1", "#E9DFCF"], true),
-        "<rect width='640' height='220' fill='url(#mdC)'/><rect x='170' y='20' width='300' height='180' fill='#FBF8F2' stroke='#C9B28A'/><path d='M210 170H430M210 170V90L320 46L430 90V170' stroke='#2B2F36' stroke-width='5' fill='none' stroke-linejoin='round'/><path d='M216 168l-8 8M300 52l6 -10' stroke='#6E6A63' stroke-width='3'/><ellipse cx='320' cy='120' rx='34' ry='30' fill='none' stroke='#2B2F36' stroke-width='4'/><path d='M230 186q40 -10 80 4q30 8 70 -2' stroke='#9AA3AF' stroke-width='10' opacity='.35' fill='none'/>" +
-        "<circle cx='520' cy='160' r='30' fill='#C9CED6' stroke='#8E96A6' stroke-width='4'/>" + txt(520, 204, "couvercle", { s: 10, c: GRIS }) + perso(90, 90, "#5A3A1E", "#7B3F99", "#2E3445") + "<path d='M108 110l40 -6' stroke='#C62828' stroke-width='5'/>" + bulle(20, 30, 170, "Un crayon, c'est un crayon !", "#F7C948") + bulle(470, 24, 160, "Angles « à l'œil »…", "#9FC5E8")),
-      legende: "Au lycée de Bafoussam, chaque élève de 6e doit dessiner le plan du kiosque que l'atelier va construire.",
-      contexte: "<p>Jordan a tracé ses traits de construction avec un crayon 4B en appuyant fort : impossible de les gommer, la feuille est grise. Il a dessiné le toit rond en suivant un couvercle et les angles droits « à l'œil » avec sa règle. Le professeur rend le plan : « Les angles ne sont pas droits, le cercle n'a pas le bon rayon, et on ne voit plus les traits définitifs. » Jordan répond : « Un crayon, c'est un crayon ; et une règle suffit pour tout. »</p>",
-      documents: [{ t: "La consigne", html: "<p>« Plan du kiosque au 1/50 : murs perpendiculaires, toit circulaire de 4 cm de rayon, porte inclinée à 60°. Traits de construction légers, traits définitifs foncés. »</p>" }],
-      question: "Quel matériel fallait-il utiliser, et comment ?",
-      tache: "Pour chaque élément du plan, indique l'instrument et le crayon à utiliser, puis donne deux règles d'entretien.",
-      hypotheses: ["Tous les crayons se valent : un 4B convient pour les traits de construction.", "Une règle suffit : on peut tracer cercles et angles droits à main levée.", "Chaque outil a son rôle : H léger pour construire, B pour repasser ; compas pour le cercle, équerre pour l'angle droit, rapporteur pour 60° ; et on entretient le matériel."]
-    },
-    parties: [
-      { t: "Pour tracer", html: partie(MD_OLD, 0), illus: ill(MD_OLD, 0),
-        planches: [{ type: "3d", titre: "La table à dessin", legende: "Tourne la planche à dessin : la règle graduée, l'équerre transparente (angle droit dans le coin), le rapporteur (demi-cercle gradué), le compas ouvert et trois crayons de dureté différente (H, HB, 4B), avec la gomme. Chaque instrument a son rôle.",
-          modele: { h: 360, rx: -44, ry: 12, echelle: 0.9, alt: "Table à dessin avec une feuille, une règle, une équerre, un rapporteur, un compas, trois crayons et une gomme", objets: table3D(),
-            etiquettes: [{ p: [-10, 2, -70], t: "règle graduée", cote: "g" }, { p: [44, 3, -36], t: "équerre : angle droit", cote: "d" }, { p: [-120, 2, 60], t: "rapporteur : angles", cote: "g" }, { p: [-40, 50, 20], t: "compas : cercles", cote: "g" }, { p: [130, 6, 76], t: "crayons H, HB, 4B", cote: "d" }, { p: [150, 7, 30], t: "gomme", cote: "d" }] } }],
-        fil: { html: "<p>La règle trace des droites et mesure ; mais l'<strong>angle droit</strong> se trace avec l'<strong>équerre</strong>, le <strong>cercle</strong> de 4 cm de rayon avec le <strong>compas</strong> ouvert à 4 cm, et l'angle de 60° avec le <strong>rapporteur</strong>. Un couvercle ne donne pas le bon rayon, et l'œil se trompe de quelques degrés.</p>", verdicts: [[1, "rejetee", "Équerre, compas et rapporteur sont indispensables."]] },
-        retenir: "Règle : droites ; équerre : angle droit ; compas : cercle ; rapporteur : angle." },
-      { t: "Pour corriger et colorier", html: partie(MD_OLD, 1),
-        fil: { html: "<p>Un crayon <strong>H</strong> (dur) laisse un trait fin et clair qui se gomme facilement : parfait pour les traits de construction. Un crayon <strong>B</strong> (tendre) laisse un trait foncé et épais, presque impossible à effacer : il sert à repasser les traits définitifs (simulation ci-dessus). Le 4B de Jordan était le pire choix pour construire.</p>", verdicts: [[0, "rejetee", "Construire au H, repasser au B : les crayons ne se valent pas."]] },
-        retenir: "H = dur et clair ; B = tendre et foncé." },
-      { t: "Entretenir son matériel", html: partie(MD_OLD, 2),
-        fil: { html: "<p>Une mine bien taillée, une règle et une équerre propres, un compas rangé pointe protégée : un outil propre fait un dessin propre. Avec le bon instrument et le bon crayon, le plan du kiosque sera juste et net.</p>", verdicts: [[2, "validee", "Le bon outil et le bon crayon pour chaque trait ; matériel entretenu."]] },
-        retenir: "Un outil propre fait un dessin propre." }
-    ],
-    denouement: {
-      titre: "Le plan refait",
-      etapes: ["Équerre, compas, rapporteur pour angles et cercles (indice 1).", "H pour construire, B pour repasser (indice 2).", "Mine taillée, outils propres, compas protégé (indice 3)."],
-      reponse: "<p>Jordan doit choisir un outil pour chaque tâche. Les traits de construction se font au crayon H (dur), en appuyant peu : ils sont fins, clairs et se gomment facilement ; les traits définitifs sont ensuite repassés au crayon HB ou B (tendre, foncé). Les murs se tracent à la règle graduée, les angles droits avec l'équerre, le toit circulaire avec le compas ouvert à 4 cm (le rayon demandé), la porte inclinée à 60° avec le rapporteur. Le couvercle et le tracé « à l'œil » donnent des mesures fausses. Enfin, il garde une mine bien taillée, nettoie règle et équerre pour ne pas salir la feuille, et range son compas pointe protégée. Son nouveau plan sera juste et propre.</p>",
-      transfert: "<p>Dresse la liste du matériel pour dessiner un carré de 6 cm, son cercle inscrit et une diagonale ; pour chaque trait, indique l'instrument et le crayon.</p>"
-    },
-    revision: (MD_OLD ? MD_OLD.revision : []).concat(["Construire au H (léger), repasser au B (foncé)."]),
-    exo: MD_OLD ? MD_OLD.exo : "",
-    quiz: [
-      q("Pour tracer un cercle, on utilise…", "le compas", "l'équerre", "le rapporteur", "Le compas trace cercles et arcs."),
-      q("Un crayon 4B donne un trait…", "foncé et tendre", "clair et dur", "coloré", "B = tendre, foncé."),
-      q("Pour un angle droit, on utilise…", "l'équerre", "la gomme", "le calque", "Elle a un angle de 90°."),
-      q("Pour mesurer un angle de 60°, on utilise…", "le rapporteur", "le compas", "la règle seule", "Un demi-cercle gradué en degrés."),
-      q("Les traits de construction se font…", "au crayon H, en appuyant peu", "au 4B, en appuyant fort", "au feutre", "Fins, clairs, faciles à gommer."),
-      q("Un crayon H est…", "dur", "tendre", "en couleur", "H pour hard : dur."),
-      q("Pour un cercle de 4 cm de rayon, on ouvre le compas de…", "4 cm", "8 cm", "2 cm", "L'écartement = le rayon."),
-      q("Pourquoi nettoyer la règle ?", "La mine salit la feuille", "Pour qu'elle brille", "Pour la rendre plus longue", "Un outil propre fait un dessin propre."),
-      q("On range le compas…", "pointe protégée", "pointe en l'air dans la trousse", "ouvert au maximum", "C'est un outil piquant."),
-      q("La règle graduée sert à…", "tracer des droites et mesurer", "tracer des cercles", "mesurer des angles", "Graduée en centimètres et millimètres.")
-    ]
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════════════════ 6e TECHNOLOGIE — LE SITE D'UNE PÉPINIÈRE ═══════════════════════ */
   var SP_OLD = ancien("6e-tm-site-pepiniere");
@@ -276,60 +154,7 @@
     o.push({ f: "boite", c: [0, -3.5, -210], d: [520, 1, 40], coul: "#B88A5A", dessus: "#C9A06E", div: false });
     return o;
   }
-  remplacer("6e-tm-site-pepiniere", {
-    c: "6e", m: "tm", titre: "Choisir le site d'une pépinière", duree: 30,
-    accroche: "Le club agricole veut une pépinière de cacaoyers : « Sous le grand fromager, l'ombre est gratuite ! » « Non, près du forage ! » « Ou à côté de la classe, c'est plus pratique. » Comment décider ?",
-    intro: "Le projet de pépinière du club agricole d'un lycée de Mbalmayo te sert de fil rouge : à chaque partie, un indice t'aide à trancher entre trois avis.",
-    objectifs: ["définir une pépinière et son rôle", "énumérer les six critères de choix du site", "repérer les pièges (zone inondable, grand arbre)", "justifier un choix avec une grille notée"],
-    enquete: {
-      titre: "Où installer la pépinière du club agricole ?",
-      svg: svg(640, 220, "Deux terrains : l’un sous un immense arbre près d’un bas-fond humide, l’autre plat et ensoleillé près d’un forage", lin("spC", ["#CFE3F2", "#F4F1EA"], true),
-        "<rect width='640' height='220' fill='url(#spC)'/><rect y='140' width='640' height='80' fill='#6E9B45'/><path d='M0 170Q120 150 240 175V220H0Z' fill='#5B8FB0' opacity='.7'/>" +
-        "<path d='M130 140V60' stroke='#8C8577' stroke-width='22'/><path d='M130 140l-30 10M130 140l30 10' stroke='#8C8577' stroke-width='10'/><ellipse cx='130' cy='50' rx='110' ry='40' fill='#2E6B2A'/><ellipse cx='70' cy='60' rx='50' ry='26' fill='#3E7D32'/>" + txt(130, 210, "Terrain A", { s: 12, c: "#fff" }) +
-        "<path d='M330 140h220' stroke='#C9A06E' stroke-width='4'/><rect x='520' y='96' width='14' height='44' fill='#5C6478'/><path d='M534 102h20' stroke='#3A3F47' stroke-width='4'/><circle cx='580' cy='40' r='16' fill='#F7C948'/>" + txt(440, 210, "Terrain B", { s: 12, c: "#fff" }) +
-        perso(300, 70, "#5A3A1E", "#2E7D32", "#2E3445") + perso(400, 70, "#6B4423", "#E8A33D", "#2E3445") + bulle(200, 14, 180, "L'ombre est gratuite !", "#F7C948") + bulle(400, 14, 170, "Près du forage !", "#9FC5E8")),
-      legende: "À Mbalmayo, le club agricole du lycée veut produire 300 plants de cacaoyers pour les familles des élèves.",
-      contexte: "<p>Deux terrains sont possibles. Le terrain A est sous un immense fromager, au bord d'un bas-fond où l'eau stagne en saison des pluies. Le terrain B est plat, en plein soleil, à 20 m du forage et au bord de la piste ; il faudra le clôturer et y construire une ombrière. Paul préfère A : « L'ombre et l'humidité sont gratuites. » Rose propose de choisir le terrain le plus proche de la salle de classe, « parce que c'est plus pratique ».</p>",
-      documents: [{ t: "Les observations du club", html: "<table class='donnees'><tr><th>Critère</th><th>Terrain A</th><th>Terrain B</th></tr><tr><td>Eau</td><td>bas-fond tout proche</td><td>forage à 20 m</td></tr><tr><td>Sol</td><td>gorgé d'eau en saison des pluies</td><td>meuble, bien drainé</td></tr><tr><td>Relief</td><td>cuvette</td><td>plat</td></tr><tr><td>Lumière</td><td>ombre épaisse toute la journée</td><td>plein soleil (ombrière à prévoir)</td></tr><tr><td>Accès</td><td>sentier boueux</td><td>bord de piste</td></tr><tr><td>Protection</td><td>racines et branches mortes</td><td>chèvres du quartier (clôture à prévoir)</td></tr></table>" }],
-      question: "Quel terrain choisir, et comment justifier ce choix ?",
-      tache: "Compare les deux terrains avec une grille de six critères notés de 0 à 2 et justifie le choix du club.",
-      hypotheses: ["Le terrain sous le grand arbre est idéal : ombre et humidité gratuites.", "On choisit le terrain le plus proche de la salle de classe, c'est plus pratique.", "On note les six critères (eau, sol, relief, lumière, accès, protection) et on retient le meilleur total : le terrain B, avec ombrière et clôture."]
-    },
-    parties: [
-      { t: "Qu'est-ce qu'une pépinière ?", html: partie(SP_OLD, 0),
-        planches: [{ type: "3d", titre: "Une pépinière bien installée", legende: "Tourne la pépinière : des rangées de sachets noirs portant chacun un jeune cacaoyer, sous une ombrière de palmes qui filtre le soleil ; un forage à pompe et un fût pour l'arrosage ; une clôture de piquets et de fil contre les chèvres ; la piste pour sortir les plants.",
-          modele: { h: 380, rx: -36, ry: 24, echelle: 0.78, alt: "Pépinière : sachets noirs avec jeunes plants sous une ombrière de palmes, clôture, forage et fût d’eau", objets: pepiniere3D(),
-            etiquettes: [{ p: [0, 114, 0], t: "ombrière (palmes)", cote: "g" }, { p: [-120, 26, -70], t: "jeunes plants en sachets", cote: "g" }, { p: [230, 40, -100], t: "forage (eau)", cote: "d" }, { p: [200, 30, 60], t: "clôture", cote: "d" }, { p: [0, -3, -210], t: "piste (accès)", cote: "d" }] } }],
-        fil: { html: "<p>Une pépinière est le <strong>berceau</strong> des jeunes plants : ils y germent et grandissent, protégés, avant d'être plantés au champ. Pendant plusieurs mois, il faut donc les arroser chaque jour, leur donner une lumière douce et les protéger des animaux.</p>", verdicts: [] },
-        retenir: "Pépinière = berceau des jeunes plants." },
-      { t: "Les critères du bon site", html: partie(SP_OLD, 1), illus: ill(SP_OLD, 1),
-        fil: { html: "<p>Le terrain A cumule les pièges : le bas-fond est <strong>inondable</strong> (les racines pourrissent dans l'eau stagnante), l'ombre du fromager est trop épaisse et permanente, ses racines prennent l'eau et l'engrais, ses branches mortes peuvent tomber et ses feuilles porter des maladies. L'ombre et l'humidité « gratuites » coûtent en réalité les plants.</p>", verdicts: [[0, "rejetee", "Bas-fond inondable, ombre trop épaisse, racines et branches : terrain à éviter."]] },
-        retenir: "Eau ; sol ; relief ; lumière ; accès ; protection." },
-      { t: "Sur le terrain", html: partie(SP_OLD, 2),
-        fil: { html: "<p>La proximité de la classe n'est pas un critère : ce qui compte, ce sont l'eau, le sol, le relief, la lumière, l'accès et la protection. Avec la grille (simulation ci-dessus), le terrain A obtient 5 sur 12 et le terrain B 11 sur 12 : on choisit B, en y ajoutant une ombrière et une clôture.</p>", verdicts: [[1, "rejetee", "« Plus pratique » n'est pas un critère : on note les six critères."], [2, "validee", "Grille notée : terrain B (11/12), avec ombrière et clôture."]] },
-        retenir: "Un choix se justifie par des critères notés." }
-    ],
-    denouement: {
-      titre: "Le choix du club agricole",
-      etapes: ["Pépinière : berceau des plants, à arroser et protéger (indice 1).", "Terrain A : inondable, trop ombragé, sous un grand arbre (indice 2).", "Grille : A = 5/12, B = 11/12 (indice 3)."],
-      reponse: "<p>Une pépinière doit offrir aux jeunes cacaoyers de l'eau toute l'année, un sol meuble et bien drainé, un terrain plat, une lumière filtrée, un accès facile et une protection contre les animaux. Le terrain A semble pratique, mais il est en bas-fond inondable (les racines pourriraient), sous une ombre trop épaisse, et le grand fromager vole l'eau, laisse tomber des branches et peut transmettre des maladies. Choisir le terrain le plus proche de la classe n'est pas un critère. Avec une grille notée de 0 à 2 sur les six critères, le terrain A obtient 5 sur 12 et le terrain B 11 sur 12 : le club retient le terrain B, près du forage et de la piste, en construisant une ombrière de palmes et une clôture contre les chèvres.</p>",
-      transfert: "<p>Repère deux terrains autour de ton établissement, remplis la grille des six critères et présente ton choix à la classe.</p>"
-    },
-    revision: (SP_OLD ? SP_OLD.revision : []).concat(["Éviter le pied d'un grand arbre : racines, branches, maladies."]),
-    exo: SP_OLD ? SP_OLD.exo : "",
-    quiz: [
-      q("Le critère le plus important pour arroser :", "un point d'eau proche", "un grand arbre", "une route goudronnée", "Les jeunes plants ont besoin d'arrosage régulier."),
-      q("Une zone inondable est…", "à éviter", "idéale", "obligatoire", "Les racines pourrissent dans l'eau stagnante."),
-      q("Pourquoi une clôture ?", "Pour protéger des animaux", "Pour décorer", "Pour faire de l'ombre", "Les chèvres adorent les jeunes plants !"),
-      q("Une pépinière est…", "un lieu où l'on fait grandir de jeunes plants", "un champ de cacao adulte", "un marché aux fleurs", "Le berceau des plants."),
-      q("Le relief idéal est…", "plat ou en légère pente", "une cuvette", "une forte pente", "Pas d'eau stagnante, pas d'érosion."),
-      q("Une ombrière sert à…", "filtrer le soleil", "arroser", "clôturer", "Lumière douce pour les jeunes plants."),
-      q("Le sol doit être…", "meuble, fertile et bien drainé", "dur et compact", "toujours gorgé d'eau", "Les racines respirent."),
-      q("Pourquoi éviter le pied d'un grand arbre ?", "ses racines prennent l'eau et ses branches peuvent tomber", "il fait trop chaud", "il attire le soleil", "Et ses feuilles portent des maladies."),
-      q("Pour justifier un choix de site, on…", "note chaque critère et on compare les totaux", "tire au sort", "prend le plus proche de la classe", "Une grille notée."),
-      q("Combien de critères dans la grille ?", "six", "trois", "dix", "Eau, sol, relief, lumière, accès, protection.")
-    ]
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════════════════ SIMULATIONS ═══════════════════════ */
   VRT_A("6e-eps-bras-jambes", 1, "Change la façon de bouger les bras et observe le buste", function (el) {
