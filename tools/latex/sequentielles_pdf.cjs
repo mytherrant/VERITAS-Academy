@@ -90,15 +90,17 @@ const decoder = s => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (t, e) =>
 const texteDe = n => n.texte !== undefined ? decoder(n.texte) : n.enfants.map(texteDe).join('');
 
 /* ── Texte → LaTeX ── */
-const EXP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁺': '+', '⁻': '\\sym{−}', 'ᵉ': 'e', 'ʳ': 'r', 'ᵈ': 'd', 'ˢ': 's', 'ᵗ': 't', 'ⁿ': 'n', 'ᵒ': 'o' };
-const IND = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', '₊': '+', '₋': '\\sym{−}', 'ᵢ': 'i' };
-const SYM = /[√−≈≠≤≥∈∉∩∪⊂ℝℕℤℚ∅πα-ωΔΩΣΦ∞⊥∥∠⇔⇒⇐→←↔↦∀∃∑∫∂∆·≡∘]/;
+const EXP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁺': '+', '⁻': '\\sym{−}', 'ᵉ': 'e', 'ʳ': 'r', 'ᵈ': 'd', 'ˢ': 's', 'ᵗ': 't', 'ⁿ': 'n', 'ᵒ': 'o', 'ˣ': 'x' };
+const IND = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', '₊': '+', '₋': '\\sym{−}', 'ᵢ': 'i', 'ₙ': 'n', 'ₘ': 'm', 'ₑ': 'e' };
+const SYM = /[√−≈≠≤≥∈∉∩∪⊂ℝℕℤℚ∅πα-ωΔΩΣΦ∞⊥∥∠⇔⇒⇐→←↔↦∀∃∑∫∂∆·≡∘⇌ℂ∧≫⟂↗↘▲●■♦]/;
 function latex(s) {
   s = s.replace(/[\\{}$&#%_^~]/g, c => ({ '\\': '\\textbackslash{}', '{': '\\{', '}': '\\}', '$': '\\$', '&': '\\&', '#': '\\#', '%': '\\%', '_': '\\_', '^': '\\^{}', '~': '\\textasciitilde{}' })[c]);
   // Accent circonflexe combinant (angle B̂) posé sur la lettre qui précède.
   s = s.replace(/(\p{L})\u0302/gu, '\\^{$1}');
-  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᵉʳᵈˢᵗⁿᵒ]+/g, r => '\\textsuperscript{' + [...r].map(c => EXP[c]).join('') + '}');
-  s = s.replace(/[₀-₉₊₋ᵢ]+/g, r => '\\textsubscript{' + [...r].map(c => IND[c]).join('') + '}');
+  s = s.replace(/◆/g, '♦');
+  s = s.replace(/ȳ/g, '\\={y}').replace(/ẍ/g, '\\"{x}');
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᵉʳᵈˢᵗⁿᵒˣ]+/g, r => '\\textsuperscript{' + [...r].map(c => EXP[c]).join('') + '}');
+  s = s.replace(/[₀-₉₊₋ᵢₙₘₑ]+/g, r => '\\textsubscript{' + [...r].map(c => IND[c]).join('') + '}');
   s = [...s].map(c => c === '·' ? c : SYM.test(c) ? '\\sym{' + c + '}' : c).join('');
   // Milliers (\u00ab 1 071 \u00bb, \u00ab 45 500 \u00bb) : espace fine ins\u00e9cable, le nombre ne se coupe plus.
   s = s.replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, '$1\\,');
