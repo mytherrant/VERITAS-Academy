@@ -88,7 +88,10 @@ e = ent('3e', 'maths', 3);
 v(e.seq && !e.seq.it.ab, 'à numéro égal, l\'épreuve gratuite passe devant');
 v(e.packSeq > 0 && e.packSeq <= e.nSeq && e.packBlanc <= e.nBlanc, 'le pack ne compte que les épreuves réservées');
 e = ent('Tle D', 'svt', 3);
-v(!e.seq && !e.blanc && e.annale, 'Terminale sans épreuve de séquence : seulement le sujet officiel, rien d\'inventé');
+/* Jusqu'à la PR 605 (22/12/2026) la Terminale n'avait aucune épreuve de séquence :
+   le banc exigeait alors le seul sujet officiel. Elle a désormais les siennes. */
+v(e.seq && /séquence 3/i.test(e.seq.it.ti) && e.blanc && /fin d'année/i.test(e.blanc.it.ti) && e.annale && e.annale.it.an,
+  'Tle D SVT, séquence 3 : épreuve de la séquence 3, examen blanc de fin d\'année et sujet officiel du BAC');
 e = ent('6e', 'francais', 3);
 v(!e.seq && !e.blanc && !e.annale, '6e : aucune épreuve proposée quand le catalogue n\'en a pas');
 let liens = 0, morts = [];
@@ -139,4 +142,4 @@ v(/nonTestees\(R\)/.test(bil) && /n\\'a encore ni leçon, ni livret, ni épreuve
 
 console.log('\n' + ok + ' réussis, ' + ko + ' échoués');
 process.exit(ko ? 1 : 0);
-
+
