@@ -12,123 +12,125 @@ Classes : 3e, 1re A, 1re C, 1re D, Tle A, Tle C, Tle D. Rangs du programme : **5
 | lecture | 105 | lecture méthodique ou suivie numérotée (« texte 3 ») : le texte est choisi par le professeur |
 | manquante | 1810 | vraie leçon du programme sans cours |
 
+Parmi les 2838 rangs rédigés, **1857 sont à aligner** : leur leçon n'a pas encore la structure des leçons approfondies (situation-problème résolue par indices, planches 2D/3D, dénouement chiffré).
+
 ## Tableau par classe et par matière
 
-| Classe | Matière | Rangs | Rédigées | Non-leçons | Doublons | Lectures | **Manquantes** |
-|---|---|---:|---:|---:|---:|---:|---:|
-| 3e | Français | 115 | 53 | 38 | 1 | 16 | **7** |
-| 3e | Anglais | 130 | 38 | 10 | 37 | 0 | **45** |
-| 3e | Mathématiques | 56 | 56 | 0 | 0 | 0 | **0** |
-| 3e | Physique-chimie-techno | 33 | 33 | 0 | 0 | 0 | **0** |
-| 3e | SVT | 55 | 55 | 0 | 0 | 0 | **0** |
-| 3e | Histoire | 22 | 22 | 0 | 0 | 0 | **0** |
-| 3e | Géographie | 25 | 25 | 0 | 0 | 0 | **0** |
-| 3e | ECM | 21 | 21 | 0 | 0 | 0 | **0** |
-| 3e | Informatique | 29 | 29 | 0 | 0 | 0 | **0** |
-| 3e | Allemand | 54 | 53 | 0 | 1 | 0 | **0** |
-| 3e | Espagnol | 16 | 16 | 0 | 0 | 0 | **0** |
-| 3e | Italien | 59 | 0 | 0 | 0 | 0 | **59** |
-| 3e | Chinois | 41 | 0 | 0 | 0 | 0 | **41** |
-| 3e | Arabe | 60 | 0 | 0 | 0 | 0 | **60** |
-| 3e | Langues nationales | 23 | 0 | 0 | 0 | 0 | **23** |
-| 3e | Cultures nationales | 23 | 18 | 0 | 0 | 0 | **5** |
-| 3e | Latin | 21 | 0 | 0 | 0 | 0 | **21** |
-| 3e | Grec | 33 | 1 | 0 | 0 | 0 | **32** |
-| 3e | EPS | 21 | 0 | 1 | 0 | 0 | **20** |
-| 3e | Arts | 24 | 1 | 0 | 0 | 0 | **23** |
-| 3e | Travail manuel | 81 | 0 | 3 | 0 | 0 | **78** |
-| 3e | Orientation-conseil | 34 | 34 | 0 | 0 | 0 | **0** |
-| 1re A | Français | 138 | 85 | 23 | 1 | 26 | **3** |
-| 1re A | Anglais | 65 | 37 | 5 | 0 | 0 | **23** |
-| 1re A | Mathématiques | 49 | 49 | 0 | 0 | 0 | **0** |
-| 1re A | Histoire | 26 | 26 | 0 | 0 | 0 | **0** |
-| 1re A | Géographie | 20 | 20 | 0 | 0 | 0 | **0** |
-| 1re A | ECM | 18 | 18 | 0 | 0 | 0 | **0** |
-| 1re A | Philosophie | 34 | 34 | 0 | 0 | 0 | **0** |
-| 1re A | Informatique | 32 | 32 | 0 | 0 | 0 | **0** |
-| 1re A | Allemand | 27 | 27 | 0 | 0 | 0 | **0** |
-| 1re A | Espagnol | 18 | 18 | 0 | 0 | 0 | **0** |
-| 1re A | Italien | 76 | 2 | 0 | 0 | 0 | **74** |
-| 1re A | Chinois | 43 | 2 | 0 | 2 | 0 | **39** |
-| 1re A | Arabe | 60 | 0 | 0 | 0 | 0 | **60** |
-| 1re A | Langues nationales | 24 | 0 | 0 | 0 | 0 | **24** |
-| 1re A | Cultures nationales | 24 | 0 | 0 | 0 | 0 | **24** |
-| 1re A | Latin | 40 | 0 | 0 | 0 | 0 | **40** |
-| 1re A | Grec | 35 | 0 | 0 | 0 | 0 | **35** |
-| 1re A | Arts | 24 | 0 | 0 | 0 | 0 | **24** |
-| 1re A | Travail manuel | 73 | 0 | 3 | 0 | 0 | **70** |
-| 1re A | Économie sociale et familiale | 21 | 2 | 0 | 0 | 0 | **19** |
-| 1re A | Orientation-conseil | 31 | 25 | 0 | 0 | 0 | **6** |
-| 1re C | Français | 84 | 56 | 16 | 1 | 9 | **2** |
-| 1re C | Anglais | 65 | 35 | 5 | 0 | 0 | **25** |
-| 1re C | Mathématiques | 95 | 95 | 0 | 0 | 0 | **0** |
-| 1re C | Physique | 24 | 24 | 0 | 0 | 0 | **0** |
-| 1re C | Chimie | 18 | 18 | 0 | 0 | 0 | **0** |
-| 1re C | SVT | 84 | 84 | 0 | 0 | 0 | **0** |
-| 1re C | Histoire | 26 | 26 | 0 | 0 | 0 | **0** |
-| 1re C | ECM | 18 | 18 | 0 | 0 | 0 | **0** |
-| 1re C | Philosophie | 22 | 22 | 0 | 0 | 0 | **0** |
-| 1re C | Informatique | 41 | 41 | 0 | 0 | 0 | **0** |
-| 1re C | Travail manuel | 73 | 0 | 3 | 0 | 0 | **70** |
-| 1re C | Orientation-conseil | 31 | 25 | 0 | 0 | 0 | **6** |
-| 1re D | Français | 84 | 56 | 16 | 1 | 9 | **2** |
-| 1re D | Anglais | 65 | 35 | 5 | 0 | 0 | **25** |
-| 1re D | Mathématiques | 50 | 50 | 0 | 0 | 0 | **0** |
-| 1re D | Physique | 24 | 24 | 0 | 0 | 0 | **0** |
-| 1re D | Chimie | 18 | 18 | 0 | 0 | 0 | **0** |
-| 1re D | SVT | 93 | 93 | 0 | 0 | 0 | **0** |
-| 1re D | Histoire | 26 | 26 | 0 | 0 | 0 | **0** |
-| 1re D | ECM | 18 | 18 | 0 | 0 | 0 | **0** |
-| 1re D | Philosophie | 22 | 22 | 0 | 0 | 0 | **0** |
-| 1re D | Informatique | 41 | 41 | 0 | 0 | 0 | **0** |
-| 1re D | Travail manuel | 73 | 0 | 3 | 0 | 0 | **70** |
-| 1re D | Orientation-conseil | 31 | 25 | 0 | 0 | 0 | **6** |
-| Tle A | Français | 142 | 90 | 23 | 1 | 25 | **3** |
-| Tle A | Anglais | 66 | 32 | 5 | 0 | 0 | **29** |
-| Tle A | Mathématiques | 43 | 43 | 0 | 0 | 0 | **0** |
-| Tle A | Histoire | 28 | 28 | 0 | 0 | 0 | **0** |
-| Tle A | Géographie | 25 | 25 | 0 | 0 | 0 | **0** |
-| Tle A | ECM | 17 | 17 | 0 | 0 | 0 | **0** |
-| Tle A | Philosophie | 37 | 37 | 0 | 0 | 0 | **0** |
-| Tle A | Informatique | 31 | 31 | 0 | 0 | 0 | **0** |
-| Tle A | Allemand | 30 | 30 | 0 | 0 | 0 | **0** |
-| Tle A | Espagnol | 29 | 29 | 0 | 0 | 0 | **0** |
-| Tle A | Italien | 100 | 0 | 0 | 0 | 0 | **100** |
-| Tle A | Chinois | 40 | 0 | 0 | 0 | 0 | **40** |
-| Tle A | Arabe | 60 | 2 | 0 | 0 | 0 | **58** |
-| Tle A | Langues nationales | 24 | 0 | 0 | 0 | 0 | **24** |
-| Tle A | Cultures nationales | 24 | 2 | 0 | 0 | 0 | **22** |
-| Tle A | Latin | 39 | 0 | 0 | 0 | 0 | **39** |
-| Tle A | Grec | 32 | 0 | 0 | 0 | 0 | **32** |
-| Tle A | Sciences | 39 | 39 | 0 | 0 | 0 | **0** |
-| Tle A | Arts | 24 | 0 | 1 | 0 | 0 | **23** |
-| Tle A | Travail manuel | 68 | 0 | 3 | 0 | 0 | **65** |
-| Tle A | Économie sociale et familiale | 21 | 6 | 0 | 0 | 0 | **15** |
-| Tle A | Orientation-conseil | 36 | 2 | 0 | 0 | 0 | **34** |
-| Tle C | Français | 86 | 56 | 17 | 1 | 10 | **2** |
-| Tle C | Anglais | 66 | 32 | 5 | 0 | 0 | **29** |
-| Tle C | Mathématiques | 62 | 62 | 0 | 0 | 0 | **0** |
-| Tle C | Physique | 38 | 38 | 0 | 0 | 0 | **0** |
-| Tle C | Chimie | 25 | 25 | 0 | 0 | 0 | **0** |
-| Tle C | SVT | 45 | 45 | 0 | 0 | 0 | **0** |
-| Tle C | Géographie | 25 | 25 | 0 | 0 | 0 | **0** |
-| Tle C | ECM | 17 | 17 | 0 | 0 | 0 | **0** |
-| Tle C | Philosophie | 31 | 31 | 0 | 0 | 0 | **0** |
-| Tle C | Informatique | 28 | 28 | 0 | 0 | 0 | **0** |
-| Tle C | Travail manuel | 69 | 0 | 3 | 0 | 0 | **66** |
-| Tle C | Orientation-conseil | 36 | 0 | 0 | 0 | 0 | **36** |
-| Tle D | Français | 86 | 56 | 17 | 1 | 10 | **2** |
-| Tle D | Anglais | 66 | 32 | 5 | 0 | 0 | **29** |
-| Tle D | Mathématiques | 41 | 41 | 0 | 0 | 0 | **0** |
-| Tle D | Physique | 29 | 29 | 0 | 0 | 0 | **0** |
-| Tle D | Chimie | 25 | 25 | 0 | 0 | 0 | **0** |
-| Tle D | SVT | 98 | 98 | 0 | 0 | 0 | **0** |
-| Tle D | Géographie | 25 | 25 | 0 | 0 | 0 | **0** |
-| Tle D | ECM | 17 | 17 | 0 | 0 | 0 | **0** |
-| Tle D | Philosophie | 31 | 31 | 0 | 0 | 0 | **0** |
-| Tle D | Informatique | 28 | 28 | 0 | 0 | 0 | **0** |
-| Tle D | Travail manuel | 68 | 0 | 3 | 0 | 0 | **65** |
-| Tle D | Orientation-conseil | 36 | 0 | 0 | 0 | 0 | **36** |
+| Classe | Matière | Rangs | Rédigées | Non-leçons | Doublons | Lectures | **Manquantes** | **À aligner** |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 3e | Français | 115 | 53 | 38 | 1 | 16 | **7** | **37** |
+| 3e | Anglais | 130 | 38 | 10 | 37 | 0 | **45** | **3** |
+| 3e | Mathématiques | 56 | 56 | 0 | 0 | 0 | **0** | **36** |
+| 3e | Physique-chimie-techno | 33 | 33 | 0 | 0 | 0 | **0** | **13** |
+| 3e | SVT | 55 | 55 | 0 | 0 | 0 | **0** | **36** |
+| 3e | Histoire | 22 | 22 | 0 | 0 | 0 | **0** | **20** |
+| 3e | Géographie | 25 | 25 | 0 | 0 | 0 | **0** | **23** |
+| 3e | ECM | 21 | 21 | 0 | 0 | 0 | **0** | **19** |
+| 3e | Informatique | 29 | 29 | 0 | 0 | 0 | **0** | **29** |
+| 3e | Allemand | 54 | 53 | 0 | 1 | 0 | **0** | **51** |
+| 3e | Espagnol | 16 | 16 | 0 | 0 | 0 | **0** | **14** |
+| 3e | Italien | 59 | 0 | 0 | 0 | 0 | **59** | **0** |
+| 3e | Chinois | 41 | 0 | 0 | 0 | 0 | **41** | **0** |
+| 3e | Arabe | 60 | 0 | 0 | 0 | 0 | **60** | **0** |
+| 3e | Langues nationales | 23 | 0 | 0 | 0 | 0 | **23** | **0** |
+| 3e | Cultures nationales | 23 | 18 | 0 | 0 | 0 | **5** | **0** |
+| 3e | Latin | 21 | 0 | 0 | 0 | 0 | **21** | **0** |
+| 3e | Grec | 33 | 1 | 0 | 0 | 0 | **32** | **0** |
+| 3e | EPS | 21 | 0 | 1 | 0 | 0 | **20** | **0** |
+| 3e | Arts | 24 | 1 | 0 | 0 | 0 | **23** | **0** |
+| 3e | Travail manuel | 81 | 0 | 3 | 0 | 0 | **78** | **0** |
+| 3e | Orientation-conseil | 34 | 34 | 0 | 0 | 0 | **0** | **0** |
+| 1re A | Français | 138 | 85 | 23 | 1 | 26 | **3** | **82** |
+| 1re A | Anglais | 65 | 37 | 5 | 0 | 0 | **23** | **9** |
+| 1re A | Mathématiques | 49 | 49 | 0 | 0 | 0 | **0** | **39** |
+| 1re A | Histoire | 26 | 26 | 0 | 0 | 0 | **0** | **26** |
+| 1re A | Géographie | 20 | 20 | 0 | 0 | 0 | **0** | **20** |
+| 1re A | ECM | 18 | 18 | 0 | 0 | 0 | **0** | **18** |
+| 1re A | Philosophie | 34 | 34 | 0 | 0 | 0 | **0** | **11** |
+| 1re A | Informatique | 32 | 32 | 0 | 0 | 0 | **0** | **32** |
+| 1re A | Allemand | 27 | 27 | 0 | 0 | 0 | **0** | **27** |
+| 1re A | Espagnol | 18 | 18 | 0 | 0 | 0 | **0** | **18** |
+| 1re A | Italien | 76 | 2 | 0 | 0 | 0 | **74** | **0** |
+| 1re A | Chinois | 43 | 2 | 0 | 2 | 0 | **39** | **0** |
+| 1re A | Arabe | 60 | 0 | 0 | 0 | 0 | **60** | **0** |
+| 1re A | Langues nationales | 24 | 0 | 0 | 0 | 0 | **24** | **0** |
+| 1re A | Cultures nationales | 24 | 0 | 0 | 0 | 0 | **24** | **0** |
+| 1re A | Latin | 40 | 0 | 0 | 0 | 0 | **40** | **0** |
+| 1re A | Grec | 35 | 0 | 0 | 0 | 0 | **35** | **0** |
+| 1re A | Arts | 24 | 0 | 0 | 0 | 0 | **24** | **0** |
+| 1re A | Travail manuel | 73 | 0 | 3 | 0 | 0 | **70** | **0** |
+| 1re A | Économie sociale et familiale | 21 | 2 | 0 | 0 | 0 | **19** | **0** |
+| 1re A | Orientation-conseil | 31 | 25 | 0 | 0 | 0 | **6** | **0** |
+| 1re C | Français | 84 | 56 | 16 | 1 | 9 | **2** | **56** |
+| 1re C | Anglais | 65 | 35 | 5 | 0 | 0 | **25** | **9** |
+| 1re C | Mathématiques | 95 | 95 | 0 | 0 | 0 | **0** | **84** |
+| 1re C | Physique | 24 | 24 | 0 | 0 | 0 | **0** | **6** |
+| 1re C | Chimie | 18 | 18 | 0 | 0 | 0 | **0** | **5** |
+| 1re C | SVT | 84 | 84 | 0 | 0 | 0 | **0** | **82** |
+| 1re C | Histoire | 26 | 26 | 0 | 0 | 0 | **0** | **26** |
+| 1re C | ECM | 18 | 18 | 0 | 0 | 0 | **0** | **18** |
+| 1re C | Philosophie | 22 | 22 | 0 | 0 | 0 | **0** | **11** |
+| 1re C | Informatique | 41 | 41 | 0 | 0 | 0 | **0** | **41** |
+| 1re C | Travail manuel | 73 | 0 | 3 | 0 | 0 | **70** | **0** |
+| 1re C | Orientation-conseil | 31 | 25 | 0 | 0 | 0 | **6** | **0** |
+| 1re D | Français | 84 | 56 | 16 | 1 | 9 | **2** | **56** |
+| 1re D | Anglais | 65 | 35 | 5 | 0 | 0 | **25** | **9** |
+| 1re D | Mathématiques | 50 | 50 | 0 | 0 | 0 | **0** | **40** |
+| 1re D | Physique | 24 | 24 | 0 | 0 | 0 | **0** | **6** |
+| 1re D | Chimie | 18 | 18 | 0 | 0 | 0 | **0** | **5** |
+| 1re D | SVT | 93 | 93 | 0 | 0 | 0 | **0** | **84** |
+| 1re D | Histoire | 26 | 26 | 0 | 0 | 0 | **0** | **26** |
+| 1re D | ECM | 18 | 18 | 0 | 0 | 0 | **0** | **18** |
+| 1re D | Philosophie | 22 | 22 | 0 | 0 | 0 | **0** | **11** |
+| 1re D | Informatique | 41 | 41 | 0 | 0 | 0 | **0** | **41** |
+| 1re D | Travail manuel | 73 | 0 | 3 | 0 | 0 | **70** | **0** |
+| 1re D | Orientation-conseil | 31 | 25 | 0 | 0 | 0 | **6** | **0** |
+| Tle A | Français | 142 | 90 | 23 | 1 | 25 | **3** | **85** |
+| Tle A | Anglais | 66 | 32 | 5 | 0 | 0 | **29** | **9** |
+| Tle A | Mathématiques | 43 | 43 | 0 | 0 | 0 | **0** | **43** |
+| Tle A | Histoire | 28 | 28 | 0 | 0 | 0 | **0** | **28** |
+| Tle A | Géographie | 25 | 25 | 0 | 0 | 0 | **0** | **25** |
+| Tle A | ECM | 17 | 17 | 0 | 0 | 0 | **0** | **17** |
+| Tle A | Philosophie | 37 | 37 | 0 | 0 | 0 | **0** | **4** |
+| Tle A | Informatique | 31 | 31 | 0 | 0 | 0 | **0** | **31** |
+| Tle A | Allemand | 30 | 30 | 0 | 0 | 0 | **0** | **30** |
+| Tle A | Espagnol | 29 | 29 | 0 | 0 | 0 | **0** | **29** |
+| Tle A | Italien | 100 | 0 | 0 | 0 | 0 | **100** | **0** |
+| Tle A | Chinois | 40 | 0 | 0 | 0 | 0 | **40** | **0** |
+| Tle A | Arabe | 60 | 2 | 0 | 0 | 0 | **58** | **0** |
+| Tle A | Langues nationales | 24 | 0 | 0 | 0 | 0 | **24** | **0** |
+| Tle A | Cultures nationales | 24 | 2 | 0 | 0 | 0 | **22** | **0** |
+| Tle A | Latin | 39 | 0 | 0 | 0 | 0 | **39** | **0** |
+| Tle A | Grec | 32 | 0 | 0 | 0 | 0 | **32** | **0** |
+| Tle A | Sciences | 39 | 39 | 0 | 0 | 0 | **0** | **37** |
+| Tle A | Arts | 24 | 0 | 1 | 0 | 0 | **23** | **0** |
+| Tle A | Travail manuel | 68 | 0 | 3 | 0 | 0 | **65** | **0** |
+| Tle A | Économie sociale et familiale | 21 | 6 | 0 | 0 | 0 | **15** | **0** |
+| Tle A | Orientation-conseil | 36 | 2 | 0 | 0 | 0 | **34** | **0** |
+| Tle C | Français | 86 | 56 | 17 | 1 | 10 | **2** | **52** |
+| Tle C | Anglais | 66 | 32 | 5 | 0 | 0 | **29** | **9** |
+| Tle C | Mathématiques | 62 | 62 | 0 | 0 | 0 | **0** | **16** |
+| Tle C | Physique | 38 | 38 | 0 | 0 | 0 | **0** | **7** |
+| Tle C | Chimie | 25 | 25 | 0 | 0 | 0 | **0** | **0** |
+| Tle C | SVT | 45 | 45 | 0 | 0 | 0 | **0** | **9** |
+| Tle C | Géographie | 25 | 25 | 0 | 0 | 0 | **0** | **25** |
+| Tle C | ECM | 17 | 17 | 0 | 0 | 0 | **0** | **17** |
+| Tle C | Philosophie | 31 | 31 | 0 | 0 | 0 | **0** | **11** |
+| Tle C | Informatique | 28 | 28 | 0 | 0 | 0 | **0** | **28** |
+| Tle C | Travail manuel | 69 | 0 | 3 | 0 | 0 | **66** | **0** |
+| Tle C | Orientation-conseil | 36 | 0 | 0 | 0 | 0 | **36** | **0** |
+| Tle D | Français | 86 | 56 | 17 | 1 | 10 | **2** | **52** |
+| Tle D | Anglais | 66 | 32 | 5 | 0 | 0 | **29** | **9** |
+| Tle D | Mathématiques | 41 | 41 | 0 | 0 | 0 | **0** | **2** |
+| Tle D | Physique | 29 | 29 | 0 | 0 | 0 | **0** | **1** |
+| Tle D | Chimie | 25 | 25 | 0 | 0 | 0 | **0** | **0** |
+| Tle D | SVT | 98 | 98 | 0 | 0 | 0 | **0** | **3** |
+| Tle D | Géographie | 25 | 25 | 0 | 0 | 0 | **0** | **25** |
+| Tle D | ECM | 17 | 17 | 0 | 0 | 0 | **0** | **17** |
+| Tle D | Philosophie | 31 | 31 | 0 | 0 | 0 | **0** | **11** |
+| Tle D | Informatique | 28 | 28 | 0 | 0 | 0 | **0** | **28** |
+| Tle D | Travail manuel | 68 | 0 | 3 | 0 | 0 | **65** | **0** |
+| Tle D | Orientation-conseil | 36 | 0 | 0 | 0 | 0 | **36** | **0** |
 
 ## Détail, rang par rang
 
@@ -142,32 +144,32 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 |---:|---|---|---|
 | 1 | Lecture méthodique : texte 5 | lecture |  |
 | 2 | Grammaire: La subordonnée relative | rédigée | 3e-fr-relative (L) |
-| 3 | 0rthographe : L’accord du participe passé employé seul, avec l’auxiliaire être … | rédigée | 3e-francais-participe-passe (V) |
-| 4 | Expression écrite : L’argumentation : analyser la structure d’un texte argument… | rédigée | 3e-francais-argumentation (V) |
+| 3 | 0rthographe : L’accord du participe passé employé seul, avec l’auxiliaire être … | rédigée, à aligner | 3e-francais-participe-passe (V) |
+| 4 | Expression écrite : L’argumentation : analyser la structure d’un texte argument… | rédigée, à aligner | 3e-francais-argumentation (V) |
 | 5 | Titres des leçons | non-leçon |  |
 | 6 | Lecture Méthodique : texte 1 | lecture |  |
-| 7 | Grammaire : Les types de phrases obligatoires | rédigée | 3e-francais-types-phrases (V) |
+| 7 | Grammaire : Les types de phrases obligatoires | rédigée, à aligner | 3e-francais-types-phrases (V) |
 | 8 | LA VIE QUOTIDIENNE : produire, à l’écrit comme à l’oral, un texte narratif enri… | manquante |  |
-| 9 | Orthographe : Les accords complexes dans la phrase : sujet inversé/éloigné, gro… | rédigée | 3e-francais-accords-complexes (V) |
-| 10 | Expression écrite : Le texte narratif : produire un texte narratif enrichi de s… | rédigée | 3e-francais-narratif-enrichi (V) |
+| 9 | Orthographe : Les accords complexes dans la phrase : sujet inversé/éloigné, gro… | rédigée, à aligner | 3e-francais-accords-complexes (V) |
+| 10 | Expression écrite : Le texte narratif : produire un texte narratif enrichi de s… | rédigée, à aligner | 3e-francais-narratif-enrichi (V) |
 | 11 | Lecture suivie : Ville Cruelle d’Eza Boto | rédigée | 3e-fr-ville-cruelle (L) |
-| 12 | Conjugaison : Emploi des temps simples de l’indicatif : le présent et le futur … | rédigée | 3e-francais-present-futur (V) |
+| 12 | Conjugaison : Emploi des temps simples de l’indicatif : le présent et le futur … | rédigée, à aligner | 3e-francais-present-futur (V) |
 | 13 | Lecture suivie : La marmite de Koka Mballa de Guy Menga | lecture |  |
-| 14 | Conjugaison : le mode subjonctif : formation et valeurs | rédigée | 3e-francais-subjonctif (V) |
+| 14 | Conjugaison : le mode subjonctif : formation et valeurs | rédigée, à aligner | 3e-francais-subjonctif (V) |
 | 15 | Expression orale : Le débat : réfuter un point de vue (convaincre ou persuader) | rédigée | 3e-francais-debat-refuter (V) |
-| 16 | Expression écrite : Le texte argumentatif : | rédigée | 3e-francais-expression-argumentative (V) |
+| 16 | Expression écrite : Le texte argumentatif : | rédigée, à aligner | 3e-francais-expression-argumentative (V) |
 | 17 | Organiser un texte argumentatif | manquante |  |
 | 18 | Expression orale : Le compte rendu oral : | rédigée | 3e-francais-compte-rendu-oral (V) |
 | 19 | prendre des notes, organiser et présenter oralement un compte rendu | non-leçon |  |
 | 20 | Expression écrite : Le texte narratif : produire un texte narratif enrichi de d… | rédigée | 3e-francais-narratif-dialogues (V) |
 | 21 | Lecture méthodique : texte 2 | lecture |  |
 | 22 | Lecture méthodique : texte 6 | lecture |  |
-| 23 | Grammaire : La subordonnée complétive | rédigée | 3e-francais-subordonnee-completive (V) |
-| 24 | Vocabulaire : vocabulaire lié à la citoyenneté et à l’environnement : la dériva… | rédigée | 3e-francais-derivation (V) |
+| 23 | Grammaire : La subordonnée complétive | rédigée, à aligner | 3e-francais-subordonnee-completive (V) |
+| 24 | Vocabulaire : vocabulaire lié à la citoyenneté et à l’environnement : la dériva… | rédigée, à aligner | 3e-francais-derivation (V) |
 | 25 | Expression écrite : Le texte argumentatif : | rédigée | 3e-francais-devoir-argumentatif (V) |
 | 26 | Produire un texte argumentatif | manquante |  |
-| 27 | Grammaire : Le style direct et le style indirect | rédigée | 3e-francais-style-direct-indirect (V) |
-| 28 | Vocabulaire: Le vocabulaire des sentiments relatif à la vie quotidienne | rédigée | 3e-francais-vocabulaire-sentiments (V) |
+| 27 | Grammaire : Le style direct et le style indirect | rédigée, à aligner | 3e-francais-style-direct-indirect (V) |
+| 28 | Vocabulaire: Le vocabulaire des sentiments relatif à la vie quotidienne | rédigée, à aligner | 3e-francais-vocabulaire-sentiments (V) |
 | 29 | Expression écrite : Produire un texte narratif enrichi de séquences descriptive… | manquante |  |
 | 30 | Expression orale : Analyse de la tâche, Mobilisation des ressources et producti… | non-leçon |  |
 | 31 | Expression orale : Confrontation des productions | non-leçon |  |
@@ -177,18 +179,18 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 35 | Compte rendu et remédiation : remédiation | non-leçon |  |
 | 36 | Lecture méthodique : texte 3 | lecture |  |
 | 37 | LA VIE SOCIOCULTURELLE : produire, à l’oral un exposé, et à l’écrit un texte ex… | manquante |  |
-| 38 | Grammaire : La ponctuation : le point-virgule, les deux points, les parenthèses | rédigée | 3e-francais-ponctuation-point-virgule (V) |
-| 39 | Orthographe : Les homophones lexicaux | rédigée | 3e-francais-homophones-lexicaux (V) |
-| 40 | Expression écrite : Texte explicatif : présenter les éléments constitutifs du t… | rédigée | 3e-francais-texte-explicatif (V) |
+| 38 | Grammaire : La ponctuation : le point-virgule, les deux points, les parenthèses | rédigée, à aligner | 3e-francais-ponctuation-point-virgule (V) |
+| 39 | Orthographe : Les homophones lexicaux | rédigée, à aligner | 3e-francais-homophones-lexicaux (V) |
+| 40 | Expression écrite : Texte explicatif : présenter les éléments constitutifs du t… | rédigée, à aligner | 3e-francais-texte-explicatif (V) |
 | 41 | Lecture suivie: Ville cruelle d’Eza Boto | doublon (rang 11) |  |
-| 42 | Conjugaison : Les valeurs du présent de l’indicatif | rédigée | 3e-francais-valeurs-present (V) |
+| 42 | Conjugaison : Les valeurs du présent de l’indicatif | rédigée, à aligner | 3e-francais-valeurs-present (V) |
 | 43 | Expression orale : L’exposé oral : | manquante |  |
-| 44 | préparer un exposé (analyser le thème, élaborer un plan et rédiger un exposé) e… | rédigée | 3e-francais-expose-oral (V) |
+| 44 | préparer un exposé (analyser le thème, élaborer un plan et rédiger un exposé) e… | rédigée, à aligner | 3e-francais-expose-oral (V) |
 | 45 | Expression écrite : Le texte explicatif : | rédigée | 3e-francais-organiser-explicatif (V) |
 | 46 | organiser un texte explicatif | manquante |  |
 | 47 | Lecture méthodique : texte 4 | lecture |  |
 | 48 | Grammaire: Les niveaux de langue | rédigée | 3e-francais-niveaux-langue (V) |
-| 49 | Vocabulaire : Le vocabulaire de la vie socioculturelle : les synonymes et les a… | rédigée | 3e-francais-synonymes-antonymes (V) |
+| 49 | Vocabulaire : Le vocabulaire de la vie socioculturelle : les synonymes et les a… | rédigée, à aligner | 3e-francais-synonymes-antonymes (V) |
 | 50 | Expression écrite : Le texte explicatif : produire un texte explicatif | rédigée | 3e-francais-produire-explicatif (V) |
 | 51 | Expression orale : Analyse de la tâche, Mobilisation des ressources et producti… | non-leçon |  |
 | 52 | Expression orale : Confrontation des productions | non-leçon |  |
@@ -202,7 +204,7 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 60 | Expression écrite: Confrontation des productions | non-leçon |  |
 | 61 | Compte rendu et remédiation : compte rendu | non-leçon |  |
 | 62 | Compte rendu et remédiation : remédiation | non-leçon |  |
-| 63 | Expression écrite : Le texte argumentatif : rédiger un paragraphe du corps du d… | rédigée | 3e-francais-paragraphe-argumentatif (V) |
+| 63 | Expression écrite : Le texte argumentatif : rédiger un paragraphe du corps du d… | rédigée, à aligner | 3e-francais-paragraphe-argumentatif (V) |
 | 64 | Expression orale : Analyse de la tâche, Mobilisation des ressources et producti… | non-leçon |  |
 | 65 | Expression orale : Confrontation des productions | non-leçon |  |
 | 66 | Expression écrite: Analyse de la tâche, Mobilisation des ressources et producti… | non-leçon |  |
@@ -210,27 +212,27 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 68 | Compte rendu et remédiation : compte rendu | non-leçon |  |
 | 69 | Compte rendu et remédiation : remédiation | non-leçon |  |
 | 70 | Lecture suivie : La marmite de Koka Mballa | lecture |  |
-| 71 | Grammaire : La structure de la phrase | rédigée | 3e-francais-structure-phrase (V) |
-| 72 | Orthographe : L’accord du participe passé des verbes pronominaux | rédigée | 3e-francais-pp-pronominaux (V) |
-| 73 | Expression écrite : Le texte argumentatif : produire une introduction | rédigée | 3e-francais-introduction-argumentative (V) |
+| 71 | Grammaire : La structure de la phrase | rédigée, à aligner | 3e-francais-structure-phrase (V) |
+| 72 | Orthographe : L’accord du participe passé des verbes pronominaux | rédigée, à aligner | 3e-francais-pp-pronominaux (V) |
+| 73 | Expression écrite : Le texte argumentatif : produire une introduction | rédigée, à aligner | 3e-francais-introduction-argumentative (V) |
 | 74 | Lecture méthodique : texte 7 | lecture |  |
-| 75 | Conjugaison : Le mode conditionnel : formation, valeurs d’emploi | rédigée | 3e-francais-conditionnel-3e (V) |
-| 76 | Expression orale : L’entretien d’embauche : écouter l’interlocuteur, répondre a… | rédigée | 3e-francais-entretien-embauche (V) |
+| 75 | Conjugaison : Le mode conditionnel : formation, valeurs d’emploi | rédigée, à aligner | 3e-francais-conditionnel-3e (V) |
+| 76 | Expression orale : L’entretien d’embauche : écouter l’interlocuteur, répondre a… | rédigée, à aligner | 3e-francais-entretien-embauche (V) |
 | 77 | Lecture méthodique : texte 8 | lecture |  |
 | 78 | Grammaire : Les subordonnées circonstancielles de cause et de conséquence | rédigée | 3e-francais-cause-consequence (V) |
-| 79 | Vocabulaire : Le vocabulaire relatif à la vie économique : dénotation et connot… | rédigée | 3e-francais-denotation-connotation (V) |
-| 80 | Expression écrite Le texte argumentatif : rédiger une conclusion | rédigée | 3e-francais-conclusion-argumentative (V) |
+| 79 | Vocabulaire : Le vocabulaire relatif à la vie économique : dénotation et connot… | rédigée, à aligner | 3e-francais-denotation-connotation (V) |
+| 80 | Expression écrite Le texte argumentatif : rédiger une conclusion | rédigée, à aligner | 3e-francais-conclusion-argumentative (V) |
 | 81 | Lecture méthodique : texte 9 | lecture |  |
 | 82 | Grammaire : La subordonnée de condition et de but | rédigée | 3e-francais-condition-but (V) |
-| 83 | Orthographe : L’accord du participe passé suivi d’un infinitif | rédigée | 3e-francais-participe-passe-infinitif (V) |
-| 84 | Expression écrite : Le texte injonctif : analyser la structure du texte injonct… | rédigée | 3e-francais-texte-injonctif (V) |
+| 83 | Orthographe : L’accord du participe passé suivi d’un infinitif | rédigée, à aligner | 3e-francais-participe-passe-infinitif (V) |
+| 84 | Expression écrite : Le texte injonctif : analyser la structure du texte injonct… | rédigée, à aligner | 3e-francais-texte-injonctif (V) |
 | 85 | Lecture suivie : Petites gouttes de chants pour créer l’homme | lecture |  |
-| 86 | Conjugaison : Le mode impératif : formation et valeurs | rédigée | 3e-francais-imperatif (V) |
-| 87 | Expression orale : Le commentaire de l’image : décrire, analyser et interpréter… | rédigée | 3e-francais-commentaire-image (V) |
+| 86 | Conjugaison : Le mode impératif : formation et valeurs | rédigée, à aligner | 3e-francais-imperatif (V) |
+| 87 | Expression orale : Le commentaire de l’image : décrire, analyser et interpréter… | rédigée, à aligner | 3e-francais-commentaire-image (V) |
 | 88 | Expression écrite : Le texte injonctif : organiser un texte injonctif | rédigée | 3e-francais-organiser-injonctif (V) |
 | 89 | Lecture méthodique : texte 10 | lecture |  |
 | 90 | Grammaire : Les figures de style : la comparaison, la métaphore et l’hyperbole | rédigée | 3e-francais-figures-style (V) |
-| 91 | Vocabulaire : vocabulaire relatif au bien- être et à la santé : formation des a… | rédigée | 3e-francais-adverbes-maniere (V) |
+| 91 | Vocabulaire : vocabulaire relatif au bien- être et à la santé : formation des a… | rédigée, à aligner | 3e-francais-adverbes-maniere (V) |
 | 92 | Expression écrite : Le texte injonctif : produire un texte injonctif | rédigée | 3e-francais-produire-injonctif (V) |
 | 93 | Expression orale : Analyse de la tâche, Mobilisation des ressources et producti… | non-leçon |  |
 | 94 | Expression orale : Confrontation des productions | non-leçon |  |
@@ -239,15 +241,15 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 97 | Compte rendu et remédiation : compte rendu | non-leçon |  |
 | 98 | Compte rendu et remédiation : remédiation | non-leçon |  |
 | 99 | Lecture méthodique : texte 11 | lecture |  |
-| 100 | Grammaire : Les subordonnées infinitives et participiales | rédigée | 3e-francais-subordonnees-infinitives-participiales (V) |
-| 101 | Orthographe : Le pluriel des adjectifs de couleurs | rédigée | 3e-francais-adjectifs-couleur (V) |
-| 102 | Expression écrite : L’article de journal : présenter les éléments constitutifs … | rédigée | 3e-francais-article-journal (V) |
+| 100 | Grammaire : Les subordonnées infinitives et participiales | rédigée, à aligner | 3e-francais-subordonnees-infinitives-participiales (V) |
+| 101 | Orthographe : Le pluriel des adjectifs de couleurs | rédigée, à aligner | 3e-francais-adjectifs-couleur (V) |
+| 102 | Expression écrite : L’article de journal : présenter les éléments constitutifs … | rédigée, à aligner | 3e-francais-article-journal (V) |
 | 103 | Lecture suivie : Petites gouttes de chants pour créer l’homme | lecture |  |
-| 104 | Conjugaison : Les modes impersonnels : l’infinitif et le participe (formation e… | rédigée | 3e-francais-modes-impersonnels (V) |
+| 104 | Conjugaison : Les modes impersonnels : l’infinitif et le participe (formation e… | rédigée, à aligner | 3e-francais-modes-impersonnels (V) |
 | 105 | Expression orale : Faire un reportage : préciser les circonstances de l’évèneme… | rédigée | 3e-francais-reportage (V) |
 | 106 | Lecture méthodique : texte 12 | lecture |  |
-| 107 | Grammaire : Les figures de style : la gradation et l’énumération | rédigée | 3e-francais-gradation-enumeration (V) |
-| 108 | Vocabulaire : vocabulaire relatif aux médias et à la communication : formation … | rédigée | 3e-francais-sigles-acronymes (V) |
+| 107 | Grammaire : Les figures de style : la gradation et l’énumération | rédigée, à aligner | 3e-francais-gradation-enumeration (V) |
+| 108 | Vocabulaire : vocabulaire relatif aux médias et à la communication : formation … | rédigée, à aligner | 3e-francais-sigles-acronymes (V) |
 | 109 | Expression écrite : L’article du journal : rédiger l’article | rédigée | 3e-francais-rediger-article (V) |
 | 110 | Expression orale : Analyse de la tâche, Mobilisation des ressources et producti… | non-leçon |  |
 | 111 | Expression orale : Confrontation des productions | non-leçon |  |
@@ -264,12 +266,12 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 |---:|---|---|---|
 | 1 | Speaking: Exchanges information about interacting with peers from other tribes/… | rédigée | 3e-anglais-speaking-other-cultures (V) |
 | 2 | Grammar: Revise the present tenses. | rédigée | 3e-en-present (L) |
-| 3 | Vocabulary: Words and expressions related to tribes/cultures in Cameroon. | rédigée | 3e-anglais-tribes-cultures (V) |
+| 3 | Vocabulary: Words and expressions related to tribes/cultures in Cameroon. | rédigée, à aligner | 3e-anglais-tribes-cultures (V) |
 | 4 | Listening: Texts on socialising with friends and neighbours of other religions. | rédigée | 3e-anglais-listening-neighbours-religions (V) |
-| 5 | Grammar: Adjuncts: 'while', 'for', 'neither…nor', 'either…or', 'only', 'also', … | rédigée | 3e-anglais-adjuncts (V) |
+| 5 | Grammar: Adjuncts: 'while', 'for', 'neither…nor', 'either…or', 'only', 'also', … | rédigée, à aligner | 3e-anglais-adjuncts (V) |
 | 6 | Vocabulary: Words and expressions related to socialising with neighbours of oth… | manquante |  |
 | 7 | Reading: Texts on tolerating and accepting others. | rédigée | 3e-anglais-reading-tolerance (V) |
-| 8 | Grammar: Ellipsis, e.g., Ndongo loves Ngum, and so does Ekwalla. | rédigée | 3e-anglais-ellipsis (V) |
+| 8 | Grammar: Ellipsis, e.g., Ndongo loves Ngum, and so does Ekwalla. | rédigée, à aligner | 3e-anglais-ellipsis (V) |
 | 9 | Vocabulary: Words and expressions related to tolerating and accepting others. | manquante |  |
 | 10 | Grammar: Definite and indefinite articles. (a/and/the) | rédigée | 3e-en-articles (L) |
 | 11 | Vocabulary: Words and expressions related to taking part in cross-national cele… | manquante |  |
@@ -399,62 +401,62 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | PGCD - algorithme des soustractions | rédigée | 3e-maths-r01 (V) |
+| 1 | PGCD - algorithme des soustractions | rédigée, à aligner | 3e-maths-r01 (V) |
 | 2 | PGDC- algorithme d’Euclide | rédigée | 3e-maths-r02 (V) |
 | 3 | Relation entre le PPCM et PGCD de deux entiers naturels | rédigée | 3e-maths-r03 (V) |
 | 4 | Propriété directe de Thalès | rédigée | 3e-maths-thales (L) |
 | 5 | Propriété réciproque de Thalès | rédigée | 3e-maths-r05 (V) |
 | 6 | Racines carrées d’un réel positif | rédigée | 3e-maths-racines (L) |
-| 7 | Ensemble des nombres réels | rédigée | 3e-maths-r07 (V) |
-| 8 | Activités d'intégration | rédigée | 3e-maths-r08 (V) |
+| 7 | Ensemble des nombres réels | rédigée, à aligner | 3e-maths-r07 (V) |
+| 8 | Activités d'intégration | rédigée, à aligner | 3e-maths-r08 (V) |
 | 9 | Somme et produit des nombres réels comportant un radical | rédigée | 3e-maths-r09 (V) |
 | 10 | Quotient des nombres réels comportant un radical | rédigée | 3e-maths-r10 (V) |
-| 11 | Puissances entières d'un nombre réel | rédigée | 3e-maths-r11 (V) |
-| 12 | Comparaison de deux nombres réels comportant un radical | rédigée | 3e-maths-r12 (V) |
-| 13 | Activités d'intégration | rédigée | 3e-maths-r13 (V) |
-| 14 | Encadrement d'un nombre réel | rédigée | 3e-maths-r14 (V) |
-| 15 | Intervalles de IR | rédigée | 3e-maths-r15 (V) |
+| 11 | Puissances entières d'un nombre réel | rédigée, à aligner | 3e-maths-r11 (V) |
+| 12 | Comparaison de deux nombres réels comportant un radical | rédigée, à aligner | 3e-maths-r12 (V) |
+| 13 | Activités d'intégration | rédigée, à aligner | 3e-maths-r13 (V) |
+| 14 | Encadrement d'un nombre réel | rédigée, à aligner | 3e-maths-r14 (V) |
+| 15 | Intervalles de IR | rédigée, à aligner | 3e-maths-r15 (V) |
 | 16 | Sinus, cosinus et tangente d’un angle aigu dans un triangle rectangle | rédigée | 3e-maths-r16 (V) |
 | 17 | Mesure d'un angle aigu et longueur d'un côté dans un triangle rectangle | rédigée | 3e-maths-r17 (V) |
-| 18 | Activités d'intégration | rédigée | 3e-maths-r18 (V) |
-| 19 | Expression littérale | rédigée | 3e-maths-r19 (V) |
-| 20 | Monômes et polynômes | rédigée | 3e-maths-r20 (V) |
+| 18 | Activités d'intégration | rédigée, à aligner | 3e-maths-r18 (V) |
+| 19 | Expression littérale | rédigée, à aligner | 3e-maths-r19 (V) |
+| 20 | Monômes et polynômes | rédigée, à aligner | 3e-maths-r20 (V) |
 | 21 | Développement et réduction d’une expression littérale | rédigée | 3e-maths-r21 (V) |
 | 22 | Factorisation d’une expression littérale | rédigée | 3e-maths-r22 (V) |
-| 23 | Fractions rationnelles | rédigée | 3e-maths-r23 (V) |
+| 23 | Fractions rationnelles | rédigée, à aligner | 3e-maths-r23 (V) |
 | 24 | Section d’un cône et éléments métriques | rédigée | 3e-maths-r24 (V) |
 | 25 | Section d’une pyramide et éléments métriques | rédigée | 3e-maths-r25 (V) |
-| 26 | Activités d'intégration | rédigée | 3e-maths-r26 (V) |
-| 27 | Produit d’un vecteur par un nombre réel | rédigée | 3e-maths-r27 (V) |
-| 28 | Vecteurs colinéaires ; vecteurs directeurs d’une droite. | rédigée | 3e-maths-r28 (V) |
-| 29 | Coordonnées d’un vecteur AB | rédigée | 3e-maths-r29 (V) |
+| 26 | Activités d'intégration | rédigée, à aligner | 3e-maths-r26 (V) |
+| 27 | Produit d’un vecteur par un nombre réel | rédigée, à aligner | 3e-maths-r27 (V) |
+| 28 | Vecteurs colinéaires ; vecteurs directeurs d’une droite. | rédigée, à aligner | 3e-maths-r28 (V) |
+| 29 | Coordonnées d’un vecteur AB | rédigée, à aligner | 3e-maths-r29 (V) |
 | 30 | Distance de deux points. | rédigée | 3e-maths-r30 (V) |
-| 31 | Condition de colinéarité | rédigée | 3e-maths-r31 (V) |
-| 32 | Condition d’orthogonalité | rédigée | 3e-maths-r32 (V) |
+| 31 | Condition de colinéarité | rédigée, à aligner | 3e-maths-r31 (V) |
+| 32 | Condition d’orthogonalité | rédigée, à aligner | 3e-maths-r32 (V) |
 | 33 | Equations de la forme ax+b=0 | rédigée | 3e-maths-r33 (V) |
-| 34 | Equations se ramenant à une équation du 1er degré à une inconnue dans IR | rédigée | 3e-maths-r34 (V) |
-| 35 | Inéquations de la forme ax+b supérieur à 0 | rédigée | 3e-maths-r35 (V) |
-| 36 | Activités d'intégration | rédigée | 3e-maths-r36 (V) |
+| 34 | Equations se ramenant à une équation du 1er degré à une inconnue dans IR | rédigée, à aligner | 3e-maths-r34 (V) |
+| 35 | Inéquations de la forme ax+b supérieur à 0 | rédigée, à aligner | 3e-maths-r35 (V) |
+| 36 | Activités d'intégration | rédigée, à aligner | 3e-maths-r36 (V) |
 | 37 | Équations cartésiennes d’une droite passant par deux points | rédigée | 3e-maths-r37 (V) |
-| 38 | Équations cartésiennes d’une droite de vecteur directeur donné. | rédigée | 3e-maths-r38 (V) |
-| 39 | Équations cartésiennes d’une droite de coefficient directeur donné. | rédigée | 3e-maths-r39 (V) |
-| 40 | Positions relatives de deux droites | rédigée | 3e-maths-r40 (V) |
-| 41 | Équations du premier degré dans ℝ × ℝ | rédigée | 3e-maths-r41 (V) |
+| 38 | Équations cartésiennes d’une droite de vecteur directeur donné. | rédigée, à aligner | 3e-maths-r38 (V) |
+| 39 | Équations cartésiennes d’une droite de coefficient directeur donné. | rédigée, à aligner | 3e-maths-r39 (V) |
+| 40 | Positions relatives de deux droites | rédigée, à aligner | 3e-maths-r40 (V) |
+| 41 | Équations du premier degré dans ℝ × ℝ | rédigée, à aligner | 3e-maths-r41 (V) |
 | 42 | Systèmes de deux équations du premier degré dans ℝ × ℝ | rédigée | 3e-maths-r42 (V) |
 | 43 | Angles inscrits et angles au centre associés | rédigée | 3e-maths-r43 (V) |
-| 44 | Angles inscrits interceptant le même arc | rédigée | 3e-maths-r44 (V) |
-| 45 | Polygones réguliers particulier : triangle équilatéral ; hexagone régulier | rédigée | 3e-maths-r45 (V) |
-| 46 | Polygones réguliers particulier : carré ; octogone régulier | rédigée | 3e-maths-r46 (V) |
-| 47 | Activités d'intégration | rédigée | 3e-maths-r47 (V) |
-| 48 | Regroupement en classe : classe modale ; fréquence d’une classe | rédigée | 3e-maths-r48 (V) |
+| 44 | Angles inscrits interceptant le même arc | rédigée, à aligner | 3e-maths-r44 (V) |
+| 45 | Polygones réguliers particulier : triangle équilatéral ; hexagone régulier | rédigée, à aligner | 3e-maths-r45 (V) |
+| 46 | Polygones réguliers particulier : carré ; octogone régulier | rédigée, à aligner | 3e-maths-r46 (V) |
+| 47 | Activités d'intégration | rédigée, à aligner | 3e-maths-r47 (V) |
+| 48 | Regroupement en classe : classe modale ; fréquence d’une classe | rédigée, à aligner | 3e-maths-r48 (V) |
 | 49 | Regroupement en classe : moyenne d’une série statistique | rédigée | 3e-maths-r49 (V) |
-| 50 | Représentations graphiques d’une série statistique regroupée en classes | rédigée | 3e-maths-r50 (V) |
-| 51 | Image d’un point par une homothétie | rédigée | 3e-maths-r51 (V) |
-| 52 | Agrandissement ; réduction | rédigée | 3e-maths-r52 (V) |
+| 50 | Représentations graphiques d’une série statistique regroupée en classes | rédigée, à aligner | 3e-maths-r50 (V) |
+| 51 | Image d’un point par une homothétie | rédigée, à aligner | 3e-maths-r51 (V) |
+| 52 | Agrandissement ; réduction | rédigée, à aligner | 3e-maths-r52 (V) |
 | 53 | Applications affines : images et antécédents ; sens de variation | rédigée | 3e-maths-r53 (V) |
-| 54 | Représentation graphique d’une application affine | rédigée | 3e-maths-r54 (V) |
-| 55 | Applications affines par intervalles | rédigée | 3e-maths-r55 (V) |
-| 56 | Activités d'intégration | rédigée | 3e-maths-r56 (V) |
+| 54 | Représentation graphique d’une application affine | rédigée, à aligner | 3e-maths-r54 (V) |
+| 55 | Applications affines par intervalles | rédigée, à aligner | 3e-maths-r55 (V) |
+| 56 | Activités d'intégration | rédigée, à aligner | 3e-maths-r56 (V) |
 
 </details>
 
@@ -467,33 +469,33 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 3 | Séance 3: Tableau de classification de Mendeleïev | rédigée | 3e-pct-r03 (V) |
 | 4 | Séance 4 : La mole | rédigée | 3e-pct-r04 (V) |
 | 5 | Séance 5 : réactions chimiques | rédigée | 3e-pct-r05 (V) |
-| 6 | Séance 6 : Les dangers des combustions | rédigée | 3e-pct-r06 (V) |
+| 6 | Séance 6 : Les dangers des combustions | rédigée, à aligner | 3e-pct-r06 (V) |
 | 7 | Séance 7 : Electrolyse et synthèse de l’eau | rédigée | 3e-pct-r07 (V) |
 | 8 | Séance 8 : Généralités sur les solutions aqueuses | rédigée | 3e-pct-r08 (V) |
 | 9 | Séance 9 : Notions de concentration molaire et de pH | rédigée | 3e-pct-ph (L) |
-| 10 | Séance 10 : Coupe simple d’un objet et étapes d’exécution | rédigée | 3e-pct-r10 (V) |
-| 11 | Séance 11 : Définitions des notions | rédigée | 3e-pct-r11 (V) |
-| 12 | Séance 12 : Quelques systèmes de transmission de mouvement | rédigée | 3e-pct-r12 (V) |
+| 10 | Séance 10 : Coupe simple d’un objet et étapes d’exécution | rédigée, à aligner | 3e-pct-r10 (V) |
+| 11 | Séance 11 : Définitions des notions | rédigée, à aligner | 3e-pct-r11 (V) |
+| 12 | Séance 12 : Quelques systèmes de transmission de mouvement | rédigée, à aligner | 3e-pct-r12 (V) |
 | 13 | Séance 13 : Définitions, avantages et inconvénients du système, méthodes de cor… | rédigée | 3e-pct-r13 (V) |
 | 14 | Séance 14 : Définitions, avantages et inconvénients des engrenages. | rédigée | 3e-pct-r14 (V) |
 | 15 | Séance 15 : Définitions des notions-Quelques machines simples | rédigée | 3e-pct-r15 (V) |
-| 16 | Séance 16 : Avantages et inconvénients des machines simples | rédigée | 3e-pct-r16 (V) |
+| 16 | Séance 16 : Avantages et inconvénients des machines simples | rédigée, à aligner | 3e-pct-r16 (V) |
 | 17 | Séance 17 : Définitions des notions-Description des modes de production et de t… | rédigée | 3e-pct-r17 (V) |
 | 18 | Séance 18 : Définitions des notions-Les dispositifs de visualisation | rédigée | 3e-pct-r18 (V) |
 | 19 | Séance 19 : Définitions et unités des notions- Instruments de mesure | rédigée | 3e-pct-r19 (V) |
 | 20 | Séance 20 : Expression de la puissance électrique pour un résistor | rédigée | 3e-pct-r20 (V) |
-| 21 | Séance 21 : Fonction d’un adaptateur-Fonction de transformation | rédigée | 3e-pct-r21 (V) |
+| 21 | Séance 21 : Fonction d’un adaptateur-Fonction de transformation | rédigée, à aligner | 3e-pct-r21 (V) |
 | 22 | Séance 22 : Définitions, composition et étapes de raffinage | rédigée | 3e-pct-r22 (V) |
-| 23 | Séance 23 : Principales utilisation- Lutte contre la pollution | rédigée | 3e-pct-r23 (V) |
-| 24 | Séance 24 : Définitions et classifications- Utilisation et gestion. | rédigée | 3e-pct-r24 (V) |
+| 23 | Séance 23 : Principales utilisation- Lutte contre la pollution | rédigée, à aligner | 3e-pct-r23 (V) |
+| 24 | Séance 24 : Définitions et classifications- Utilisation et gestion. | rédigée, à aligner | 3e-pct-r24 (V) |
 | 25 | Séance 25 : Définitions, classements | rédigée | 3e-pct-r25 (V) |
-| 26 | Séance 26 : Les éléments d’un moteur et leurs rôles | rédigée | 3e-pct-r26 (V) |
-| 27 | Séance 27 :Définitions- Différence entre un moteur diésel et un moteur à essence | rédigée | 3e-pct-r27 (V) |
+| 26 | Séance 26 : Les éléments d’un moteur et leurs rôles | rédigée, à aligner | 3e-pct-r26 (V) |
+| 27 | Séance 27 :Définitions- Différence entre un moteur diésel et un moteur à essence | rédigée, à aligner | 3e-pct-r27 (V) |
 | 28 | Séance 28 : Etude théorique et étude technique-Principe de fonctionnement | rédigée | 3e-pct-r28 (V) |
-| 29 | Séance 29 : Eléments essentiels, les parties d’une installation | rédigée | 3e-pct-r29 (V) |
-| 30 | Séance 30 : Bornes d’une prise et fonctionnement d’un tournevis testeur. | rédigée | 3e-pct-r30 (V) |
+| 29 | Séance 29 : Eléments essentiels, les parties d’une installation | rédigée, à aligner | 3e-pct-r29 (V) |
+| 30 | Séance 30 : Bornes d’une prise et fonctionnement d’un tournevis testeur. | rédigée, à aligner | 3e-pct-r30 (V) |
 | 31 | Séance 31 : Fonctions et reconnaissance des schémas. | rédigée | 3e-pct-r31 (V) |
-| 32 | Séance 32 : Définitions et dangers | rédigée | 3e-pct-r32 (V) |
+| 32 | Séance 32 : Définitions et dangers | rédigée, à aligner | 3e-pct-r32 (V) |
 | 33 | Séance 33 : Risques et dispositifs de sécurité. | rédigée | 3e-pct-r33 (V) |
 
 </details>
@@ -502,61 +504,61 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Prise de contact, présentation générale du programme annuel et évaluation diagn… | rédigée | 3e-svt-r01 (V) |
+| 1 | Prise de contact, présentation générale du programme annuel et évaluation diagn… | rédigée, à aligner | 3e-svt-r01 (V) |
 | 2 | Séance 1 : Ressemblances entre les individus : les caractères de l’espèce humai… | rédigée | 3e-svt-ressemblances (L) |
-| 3 | Séance 2 : Différences entre les individus : caractères héréditaires et caractè… | rédigée | 3e-svt-r03 (V) |
+| 3 | Séance 2 : Différences entre les individus : caractères héréditaires et caractè… | rédigée, à aligner | 3e-svt-r03 (V) |
 | 4 | Séance 3 : Localisation de l’information génétique : résultats d’expériences de… | rédigée | 3e-svt-r04 (V) |
 | 5 | Séance 4 : Nature de l’information génétique : notions de chromosome et d’ADN. | rédigée | 3e-svt-adn (L) |
-| 6 | TP N°1 : Mise en évidence du matériel génétique d’une cellule. | rédigée | 3e-svt-r06 (V) |
-| 7 | TP N°2 : Conception des maquettes des paires de chromosomes homologues (monochr… | rédigée | 3e-svt-r07 (V) |
+| 6 | TP N°1 : Mise en évidence du matériel génétique d’une cellule. | rédigée, à aligner | 3e-svt-r06 (V) |
+| 7 | TP N°2 : Conception des maquettes des paires de chromosomes homologues (monochr… | rédigée, à aligner | 3e-svt-r07 (V) |
 | 8 | Séance 5 : Nature de l’information génétique : chromosomes de l’espèce humaine. | rédigée | 3e-svt-r08 (V) |
-| 9 | TP N°3 : Conception de maquette d’un caryotype humain. | rédigée | 3e-svt-r09 (V) |
+| 9 | TP N°3 : Conception de maquette d’un caryotype humain. | rédigée, à aligner | 3e-svt-r09 (V) |
 | 10 | Séance 6 : Les gènes humains. | rédigée | 3e-svt-r10 (V) |
 | 11 | Séance 7 : Gènes et diversité humaine : étude d’un caractère : le groupe sangui… | rédigée | 3e-svt-r11 (V) |
-| 12 | TP N°4 : recherche des groupes sanguins du système ABO et du facteur rhésus. | rédigée | 3e-svt-r12 (V) |
-| 13 | Séance 8 : Apprentissage de l’intégration. | rédigée | 3e-svt-r13 (V) |
+| 12 | TP N°4 : recherche des groupes sanguins du système ABO et du facteur rhésus. | rédigée, à aligner | 3e-svt-r12 (V) |
+| 13 | Séance 8 : Apprentissage de l’intégration. | rédigée, à aligner | 3e-svt-r13 (V) |
 | 14 | Séance 9 : Différents groupes de microorganismes (bactéries, virus, champignons… | rédigée | 3e-svt-r14 (V) |
-| 15 | TP N°5 : Observation des microbes au microscope optique. | rédigée | 3e-svt-r15 (V) |
+| 15 | TP N°5 : Observation des microbes au microscope optique. | rédigée, à aligner | 3e-svt-r15 (V) |
 | 16 | Séance 10 : Mode de vie des microbes : reproduction. | rédigée | 3e-svt-r16 (V) |
-| 17 | Séance 11 : Mode de vie des microbes : nutrition et respiration. | rédigée | 3e-svt-r17 (V) |
-| 18 | Séance 12 : Contamination par les microorganismes : différentes voies de pénétr… | rédigée | 3e-svt-r18 (V) |
-| 19 | Séance 13 : Des pratiques pour éviter la contamination : asepsie, antisepsie et… | rédigée | 3e-svt-r19 (V) |
-| 20 | TP N°6 : pratique de l’asepsie et de l’antisepsie. | rédigée | 3e-svt-r20 (V) |
-| 21 | Séance 14 : La réponse immunitaire non spécifique : la peau, les muqueuses et l… | rédigée | 3e-svt-r21 (V) |
+| 17 | Séance 11 : Mode de vie des microbes : nutrition et respiration. | rédigée, à aligner | 3e-svt-r17 (V) |
+| 18 | Séance 12 : Contamination par les microorganismes : différentes voies de pénétr… | rédigée, à aligner | 3e-svt-r18 (V) |
+| 19 | Séance 13 : Des pratiques pour éviter la contamination : asepsie, antisepsie et… | rédigée, à aligner | 3e-svt-r19 (V) |
+| 20 | TP N°6 : pratique de l’asepsie et de l’antisepsie. | rédigée, à aligner | 3e-svt-r20 (V) |
+| 21 | Séance 14 : La réponse immunitaire non spécifique : la peau, les muqueuses et l… | rédigée, à aligner | 3e-svt-r21 (V) |
 | 22 | Séance 15 : La réponse immunitaire non spécifique : la réaction inflammatoire e… | rédigée | 3e-svt-r22 (V) |
 | 23 | Séance 16 : La réponse immunitaire spécifique : les différents types de lymphoc… | rédigée | 3e-svt-r23 (V) |
-| 24 | Séance 17 : Apprentissage de l’intégration | rédigée | 3e-svt-r24 (V) |
+| 24 | Séance 17 : Apprentissage de l’intégration | rédigée, à aligner | 3e-svt-r24 (V) |
 | 25 | Séance 18 : La multiplication du VIH dans l’organisme : les étapes du mécanisme… | rédigée | 3e-svt-r25 (V) |
-| 26 | Séance 19 : VIH/SIDA : différentes phases de la maladie, prévention et traiteme… | rédigée | 3e-svt-r26 (V) |
-| 27 | Séance 20 : Apprentissage de l’intégration | rédigée | 3e-svt-r27 (V) |
-| 28 | Séance 21 : Antibiothérapie et Sérothérapie : principe et définition. | rédigée | 3e-svt-r28 (V) |
+| 26 | Séance 19 : VIH/SIDA : différentes phases de la maladie, prévention et traiteme… | rédigée, à aligner | 3e-svt-r26 (V) |
+| 27 | Séance 20 : Apprentissage de l’intégration | rédigée, à aligner | 3e-svt-r27 (V) |
+| 28 | Séance 21 : Antibiothérapie et Sérothérapie : principe et définition. | rédigée, à aligner | 3e-svt-r28 (V) |
 | 29 | Séance 22 : Vaccinothérapie et Séro – Vaccinothérapie : principe et définition. | rédigée | 3e-svt-r29 (V) |
-| 30 | Séance 23 : Apprentissage de l’intégration | rédigée | 3e-svt-r30 (V) |
+| 30 | Séance 23 : Apprentissage de l’intégration | rédigée, à aligner | 3e-svt-r30 (V) |
 | 31 | Séance 24 : Siège de la circulation sanguine : les vaisseaux sanguins. | rédigée | 3e-svt-r31 (V) |
 | 32 | Séance 25 : Siège de la circulation sanguine : le cœur. | rédigée | 3e-svt-r32 (V) |
-| 33 | TP N°7 : Dissection d’un cœur de mammifère. | rédigée | 3e-svt-r33 (V) |
-| 34 | Séance 26 : Hygiène de la circulation : les accidents de la circulation du sang… | rédigée | 3e-svt-r34 (V) |
+| 33 | TP N°7 : Dissection d’un cœur de mammifère. | rédigée, à aligner | 3e-svt-r33 (V) |
+| 34 | Séance 26 : Hygiène de la circulation : les accidents de la circulation du sang… | rédigée, à aligner | 3e-svt-r34 (V) |
 | 35 | Séance 27 : Hygiène de la circulation: les accidents de l’appareil circulatoire… | rédigée | 3e-svt-r35 (V) |
-| 36 | Séance 28 : Hygiène de la circulation : les accidents de l’appareil circulatoir… | rédigée | 3e-svt-r36 (V) |
-| 37 | TP N°8 : pratique les soins de premiers secours en cas d’ACV, en cas d’une hémo… | rédigée | 3e-svt-r37 (V) |
+| 36 | Séance 28 : Hygiène de la circulation : les accidents de l’appareil circulatoir… | rédigée, à aligner | 3e-svt-r36 (V) |
+| 37 | TP N°8 : pratique les soins de premiers secours en cas d’ACV, en cas d’une hémo… | rédigée, à aligner | 3e-svt-r37 (V) |
 | 38 | Séance 29 : Anatomie de l’œil, anomalies et maladies de la vision (myopie, hype… | rédigée | 3e-svt-r38 (V) |
-| 39 | Séance 30 : Hygiène de la vision. | rédigée | 3e-svt-r39 (V) |
-| 40 | Séance 31 : Apprentissage de l’intégration | rédigée | 3e-svt-r40 (V) |
+| 39 | Séance 30 : Hygiène de la vision. | rédigée, à aligner | 3e-svt-r39 (V) |
+| 40 | Séance 31 : Apprentissage de l’intégration | rédigée, à aligner | 3e-svt-r40 (V) |
 | 41 | Séance 32 : Un exemple d’endémie : le paludisme (causes, manifestations et moye… | rédigée | 3e-svt-r41 (V) |
-| 42 | TP N°9 : utilisation de moustiquaires imprégnées. | rédigée | 3e-svt-r42 (V) |
-| 43 | Séance 33 : Quelques exemples d’épidémies : la fièvre EBOLA, COVID 19, le cholé… | rédigée | 3e-svt-r43 (V) |
-| 44 | Séance 34 : Apprentissage de l’intégration. | rédigée | 3e-svt-r44 (V) |
+| 42 | TP N°9 : utilisation de moustiquaires imprégnées. | rédigée, à aligner | 3e-svt-r42 (V) |
+| 43 | Séance 33 : Quelques exemples d’épidémies : la fièvre EBOLA, COVID 19, le cholé… | rédigée, à aligner | 3e-svt-r43 (V) |
+| 44 | Séance 34 : Apprentissage de l’intégration. | rédigée, à aligner | 3e-svt-r44 (V) |
 | 45 | Séance 35 : Manifestations, origine des séismes et méthodes d’évaluation de l’i… | rédigée | 3e-svt-r45 (V) |
-| 46 | Séance 36 : Localisation des séismes à l’échelle mondiale et prévision des séis… | rédigée | 3e-svt-r46 (V) |
-| 47 | Séance 37 : Les causes des risques liés aux mouvements de terrains : les déform… | rédigée | 3e-svt-r47 (V) |
-| 48 | Séance 38 : Les causes des risques liés aux mouvements de terrains : L’action m… | rédigée | 3e-svt-r48 (V) |
-| 49 | Séance 39 : Les techniques de prévention et de protection des accidents liés au… | rédigée | 3e-svt-r49 (V) |
-| 50 | Séance 40 : Apprentissage de l’intégration. | rédigée | 3e-svt-r50 (V) |
+| 46 | Séance 36 : Localisation des séismes à l’échelle mondiale et prévision des séis… | rédigée, à aligner | 3e-svt-r46 (V) |
+| 47 | Séance 37 : Les causes des risques liés aux mouvements de terrains : les déform… | rédigée, à aligner | 3e-svt-r47 (V) |
+| 48 | Séance 38 : Les causes des risques liés aux mouvements de terrains : L’action m… | rédigée, à aligner | 3e-svt-r48 (V) |
+| 49 | Séance 39 : Les techniques de prévention et de protection des accidents liés au… | rédigée, à aligner | 3e-svt-r49 (V) |
+| 50 | Séance 40 : Apprentissage de l’intégration. | rédigée, à aligner | 3e-svt-r50 (V) |
 | 51 | Séance 41 : Biodiversité dans les écosystèmes (forêt et savane) et interdépenda… | rédigée | 3e-svt-r51 (V) |
-| 52 | Séance 42 : Activités humaines détruisant les écosystèmes (feu de brousse, défo… | rédigée | 3e-svt-r52 (V) |
-| 53 | Séance 43 : Restauration et conservation de la biodiversité d’un écosystème. | rédigée | 3e-svt-r53 (V) |
-| 54 | TP N°10 : Pratique du reboisement. | rédigée | 3e-svt-r54 (V) |
-| 55 | Séance 44 : Apprentissage de l’intégration. | rédigée | 3e-svt-r55 (V) |
+| 52 | Séance 42 : Activités humaines détruisant les écosystèmes (feu de brousse, défo… | rédigée, à aligner | 3e-svt-r52 (V) |
+| 53 | Séance 43 : Restauration et conservation de la biodiversité d’un écosystème. | rédigée, à aligner | 3e-svt-r53 (V) |
+| 54 | TP N°10 : Pratique du reboisement. | rédigée, à aligner | 3e-svt-r54 (V) |
+| 55 | Séance 44 : Apprentissage de l’intégration. | rédigée, à aligner | 3e-svt-r55 (V) |
 
 </details>
 
@@ -565,27 +567,27 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
 | 1 | Conquête et partage de l’Afrique par les Européens | rédigée | 3e-hist-partage (L) |
-| 2 | Les résistances en Afrique | rédigée | 3e-histoire-resistances (V) |
-| 3 | L’Ethiopie et le Libéria : La survie de deux Etats africains | rédigée | 3e-histoire-ethiopie-liberia (V) |
-| 4 | L’exploitation des colonies d’Afrique | rédigée | 3e-histoire-exploitation-colonies (V) |
-| 5 | Dossier 1 : Les massacres de masses de la période coloniale : le cas des Herero… | rédigée | 3e-histoire-herero (V) |
-| 6 | La Première Guerre mondiale | rédigée | 3e-histoire-premiere-guerre (V) |
-| 7 | La crise de 1929 | rédigée | 3e-histoire-crise-1929 (V) |
-| 8 | La Deuxième Guerre mondiale | rédigée | 3e-histoire-deuxieme-guerre (V) |
-| 9 | Le génocide des Juifs | rédigée | 3e-histoire-genocide-juifs (V) |
-| 10 | Le règlement de la Deuxième Guerre mondiale | rédigée | 3e-histoire-reglement-deuxieme-guerre (V) |
-| 11 | Les facteurs de la décolonisation | rédigée | 3e-histoire-facteurs-decolonisation (V) |
-| 12 | La décolonisation de l’Afrique Noire francophone | rédigée | 3e-histoire-decolonisation-francophone (V) |
-| 13 | La décolonisation de l’Afrique Noire anglophone et lusophone | rédigée | 3e-histoire-decolonisation-anglophone-lusophone (V) |
+| 2 | Les résistances en Afrique | rédigée, à aligner | 3e-histoire-resistances (V) |
+| 3 | L’Ethiopie et le Libéria : La survie de deux Etats africains | rédigée, à aligner | 3e-histoire-ethiopie-liberia (V) |
+| 4 | L’exploitation des colonies d’Afrique | rédigée, à aligner | 3e-histoire-exploitation-colonies (V) |
+| 5 | Dossier 1 : Les massacres de masses de la période coloniale : le cas des Herero… | rédigée, à aligner | 3e-histoire-herero (V) |
+| 6 | La Première Guerre mondiale | rédigée, à aligner | 3e-histoire-premiere-guerre (V) |
+| 7 | La crise de 1929 | rédigée, à aligner | 3e-histoire-crise-1929 (V) |
+| 8 | La Deuxième Guerre mondiale | rédigée, à aligner | 3e-histoire-deuxieme-guerre (V) |
+| 9 | Le génocide des Juifs | rédigée, à aligner | 3e-histoire-genocide-juifs (V) |
+| 10 | Le règlement de la Deuxième Guerre mondiale | rédigée, à aligner | 3e-histoire-reglement-deuxieme-guerre (V) |
+| 11 | Les facteurs de la décolonisation | rédigée, à aligner | 3e-histoire-facteurs-decolonisation (V) |
+| 12 | La décolonisation de l’Afrique Noire francophone | rédigée, à aligner | 3e-histoire-decolonisation-francophone (V) |
+| 13 | La décolonisation de l’Afrique Noire anglophone et lusophone | rédigée, à aligner | 3e-histoire-decolonisation-anglophone-lusophone (V) |
 | 14 | Le Cameroun allemand | rédigée | 3e-hist-kamerun (L) |
-| 15 | La première guerre mondiale au Cameroun | rédigée | 3e-histoire-premiere-guerre-cameroun (V) |
-| 16 | Le Cameroun sous mandat (1922 - 1945) | rédigée | 3e-histoire-cameroun-mandat (V) |
-| 17 | TD1 : Le système de l’indigénat au Cameroun | rédigée | 3e-histoire-indigenat (V) |
-| 18 | L’évolution politique du Cameroun sous tutelle française (1945-1960) | rédigée | 3e-histoire-tutelle-francaise (V) |
-| 19 | Dossier 2 : Um Nyobe | rédigée | 3e-histoire-um-nyobe (V) |
-| 20 | L’évolution politique du Cameroun sous tutelle anglaise (1945-1961) | rédigée | 3e-histoire-tutelle-anglaise (V) |
-| 21 | Le Cameroun : de l’Etat fédéral à nos jours | rédigée | 3e-histoire-etat-federal-nos-jours (V) |
-| 22 | TD2 : La Conférence de Foumban | rédigée | 3e-histoire-conference-foumban (V) |
+| 15 | La première guerre mondiale au Cameroun | rédigée, à aligner | 3e-histoire-premiere-guerre-cameroun (V) |
+| 16 | Le Cameroun sous mandat (1922 - 1945) | rédigée, à aligner | 3e-histoire-cameroun-mandat (V) |
+| 17 | TD1 : Le système de l’indigénat au Cameroun | rédigée, à aligner | 3e-histoire-indigenat (V) |
+| 18 | L’évolution politique du Cameroun sous tutelle française (1945-1960) | rédigée, à aligner | 3e-histoire-tutelle-francaise (V) |
+| 19 | Dossier 2 : Um Nyobe | rédigée, à aligner | 3e-histoire-um-nyobe (V) |
+| 20 | L’évolution politique du Cameroun sous tutelle anglaise (1945-1961) | rédigée, à aligner | 3e-histoire-tutelle-anglaise (V) |
+| 21 | Le Cameroun : de l’Etat fédéral à nos jours | rédigée, à aligner | 3e-histoire-etat-federal-nos-jours (V) |
+| 22 | TD2 : La Conférence de Foumban | rédigée, à aligner | 3e-histoire-conference-foumban (V) |
 
 </details>
 
@@ -594,30 +596,30 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
 | 1 | Présentation générale du Cameroun | rédigée | 3e-geo-cameroun (L) |
-| 2 | Le plateau sud camerounais | rédigée | 3e-geo-plateau-sud (V) |
-| 3 | Les hautes terres de l’Ouest | rédigée | 3e-geo-hautes-terres-ouest (V) |
-| 4 | Le plateau de l’Adamaoua | rédigée | 3e-geo-adamaoua (V) |
-| 5 | Les basses terres du nord et les monts Mandara | rédigée | 3e-geo-nord-mandara (V) |
-| 6 | La plaine côtière | rédigée | 3e-geo-plaine-cotiere (V) |
+| 2 | Le plateau sud camerounais | rédigée, à aligner | 3e-geo-plateau-sud (V) |
+| 3 | Les hautes terres de l’Ouest | rédigée, à aligner | 3e-geo-hautes-terres-ouest (V) |
+| 4 | Le plateau de l’Adamaoua | rédigée, à aligner | 3e-geo-adamaoua (V) |
+| 5 | Les basses terres du nord et les monts Mandara | rédigée, à aligner | 3e-geo-nord-mandara (V) |
+| 6 | La plaine côtière | rédigée, à aligner | 3e-geo-plaine-cotiere (V) |
 | 7 | Dossier 1: La mangrove | rédigée | 3e-geo-mangrove (L) |
-| 8 | Le peuplement du Cameroun | rédigée | 3e-geo-peuplement (V) |
-| 9 | La population du Cameroun | rédigée | 3e-geo-population-cameroun (V) |
-| 10 | TP1 : La pyramide des âges du Cameroun | rédigée | 3e-geo-pyramide-ages (V) |
-| 11 | L’agriculture camerounaise | rédigée | 3e-geo-agriculture (V) |
-| 12 | L’élevage | rédigée | 3e-geo-elevage (V) |
-| 13 | Dossier 2: Les conflits agriculteurs-éleveurs | rédigée | 3e-geo-conflits-agriculteurs-eleveurs (V) |
-| 14 | La pêche | rédigée | 3e-geo-peche (V) |
-| 15 | L’artisanat au Cameroun | rédigée | 3e-geo-artisanat (V) |
-| 16 | L’industrie au Cameroun | rédigée | 3e-geo-industrie (V) |
-| 17 | Les transports au Cameroun | rédigée | 3e-geo-transports (V) |
-| 18 | Les échanges | rédigée | 3e-geo-echanges (V) |
-| 19 | Le tourisme au Cameroun | rédigée | 3e-geo-tourisme (V) |
-| 20 | Les facteurs du sous-développement | rédigée | 3e-geo-facteurs-sous-developpement (V) |
-| 21 | Les manifestations du sous-développement | rédigée | 3e-geo-manifestations-sous-developpement (V) |
-| 22 | Dossier 3: Les migrations clandestines et l'exode des cerveaux | rédigée | 3e-geo-migrations-clandestines (V) |
-| 23 | Les stratégies de lutte contre le sous-développement | rédigée | 3e-geo-strategies-developpement (V) |
-| 24 | La libéralisation des échanges mondiaux | rédigée | 3e-geo-liberalisation-echanges (V) |
-| 25 | L’Afrique dans la mondialisation | rédigée | 3e-geo-afrique-mondialisation (V) |
+| 8 | Le peuplement du Cameroun | rédigée, à aligner | 3e-geo-peuplement (V) |
+| 9 | La population du Cameroun | rédigée, à aligner | 3e-geo-population-cameroun (V) |
+| 10 | TP1 : La pyramide des âges du Cameroun | rédigée, à aligner | 3e-geo-pyramide-ages (V) |
+| 11 | L’agriculture camerounaise | rédigée, à aligner | 3e-geo-agriculture (V) |
+| 12 | L’élevage | rédigée, à aligner | 3e-geo-elevage (V) |
+| 13 | Dossier 2: Les conflits agriculteurs-éleveurs | rédigée, à aligner | 3e-geo-conflits-agriculteurs-eleveurs (V) |
+| 14 | La pêche | rédigée, à aligner | 3e-geo-peche (V) |
+| 15 | L’artisanat au Cameroun | rédigée, à aligner | 3e-geo-artisanat (V) |
+| 16 | L’industrie au Cameroun | rédigée, à aligner | 3e-geo-industrie (V) |
+| 17 | Les transports au Cameroun | rédigée, à aligner | 3e-geo-transports (V) |
+| 18 | Les échanges | rédigée, à aligner | 3e-geo-echanges (V) |
+| 19 | Le tourisme au Cameroun | rédigée, à aligner | 3e-geo-tourisme (V) |
+| 20 | Les facteurs du sous-développement | rédigée, à aligner | 3e-geo-facteurs-sous-developpement (V) |
+| 21 | Les manifestations du sous-développement | rédigée, à aligner | 3e-geo-manifestations-sous-developpement (V) |
+| 22 | Dossier 3: Les migrations clandestines et l'exode des cerveaux | rédigée, à aligner | 3e-geo-migrations-clandestines (V) |
+| 23 | Les stratégies de lutte contre le sous-développement | rédigée, à aligner | 3e-geo-strategies-developpement (V) |
+| 24 | La libéralisation des échanges mondiaux | rédigée, à aligner | 3e-geo-liberalisation-echanges (V) |
+| 25 | L’Afrique dans la mondialisation | rédigée, à aligner | 3e-geo-afrique-mondialisation (V) |
 
 </details>
 
@@ -626,26 +628,26 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
 | 1 | Les Fondements de la Démocratie | rédigée | 3e-ecm-democratie (L) |
-| 2 | Les Formes de Démocratie | rédigée | 3e-ecm-r02 (V) |
-| 3 | TD1 : Les manifestations de la Démocratie dans le Monde | rédigée | 3e-ecm-r03 (V) |
-| 4 | Les Elections au Cameroun | rédigée | 3e-ecm-r04 (V) |
+| 2 | Les Formes de Démocratie | rédigée, à aligner | 3e-ecm-r02 (V) |
+| 3 | TD1 : Les manifestations de la Démocratie dans le Monde | rédigée, à aligner | 3e-ecm-r03 (V) |
+| 4 | Les Elections au Cameroun | rédigée, à aligner | 3e-ecm-r04 (V) |
 | 5 | TP1 : Calcul des sièges à l’issue d’un scrutin proportionnel | rédigée | 3e-ecm-sieges (L) |
-| 6 | Le Processus électoral au Cameroun | rédigée | 3e-ecm-r06 (V) |
-| 7 | TD2 : La simulation des phases de l’élection municipale | rédigée | 3e-ecm-r07 (V) |
-| 8 | les Partis Politiques | rédigée | 3e-ecm-r08 (V) |
-| 9 | Dossier 1: Les problèmes des partis politiques au Cameroun | rédigée | 3e-ecm-r09 (V) |
-| 10 | Les syndicats | rédigée | 3e-ecm-r10 (V) |
-| 11 | Les syndicats (suite et fin ) | rédigée | 3e-ecm-r11 (V) |
-| 12 | Dossier 2 : Les Problèmes des syndicats au Cameroun | rédigée | 3e-ecm-r12 (V) |
-| 13 | Dossier 2 : Les Problèmes des syndicats au Cameroun (suite et fin ) | rédigée | 3e-ecm-r13 (V) |
-| 14 | Les Tontines | rédigée | 3e-ecm-r14 (V) |
-| 15 | Les Coopératives | rédigée | 3e-ecm-r15 (V) |
-| 16 | TD3 : Etude d’une Coopérative : UCCAO | rédigée | 3e-ecm-r16 (V) |
-| 17 | Généralités sur l’Economie | rédigée | 3e-ecm-r17 (V) |
-| 18 | Les Entreprises | rédigée | 3e-ecm-r18 (V) |
-| 19 | Le Fonctionnement d’une Entreprise | rédigée | 3e-ecm-r19 (V) |
-| 20 | Les Petits Métiers | rédigée | 3e-ecm-r20 (V) |
-| 21 | TD4 : Le Montage d’un Micro-Projet | rédigée | 3e-ecm-r21 (V) |
+| 6 | Le Processus électoral au Cameroun | rédigée, à aligner | 3e-ecm-r06 (V) |
+| 7 | TD2 : La simulation des phases de l’élection municipale | rédigée, à aligner | 3e-ecm-r07 (V) |
+| 8 | les Partis Politiques | rédigée, à aligner | 3e-ecm-r08 (V) |
+| 9 | Dossier 1: Les problèmes des partis politiques au Cameroun | rédigée, à aligner | 3e-ecm-r09 (V) |
+| 10 | Les syndicats | rédigée, à aligner | 3e-ecm-r10 (V) |
+| 11 | Les syndicats (suite et fin ) | rédigée, à aligner | 3e-ecm-r11 (V) |
+| 12 | Dossier 2 : Les Problèmes des syndicats au Cameroun | rédigée, à aligner | 3e-ecm-r12 (V) |
+| 13 | Dossier 2 : Les Problèmes des syndicats au Cameroun (suite et fin ) | rédigée, à aligner | 3e-ecm-r13 (V) |
+| 14 | Les Tontines | rédigée, à aligner | 3e-ecm-r14 (V) |
+| 15 | Les Coopératives | rédigée, à aligner | 3e-ecm-r15 (V) |
+| 16 | TD3 : Etude d’une Coopérative : UCCAO | rédigée, à aligner | 3e-ecm-r16 (V) |
+| 17 | Généralités sur l’Economie | rédigée, à aligner | 3e-ecm-r17 (V) |
+| 18 | Les Entreprises | rédigée, à aligner | 3e-ecm-r18 (V) |
+| 19 | Le Fonctionnement d’une Entreprise | rédigée, à aligner | 3e-ecm-r19 (V) |
+| 20 | Les Petits Métiers | rédigée, à aligner | 3e-ecm-r20 (V) |
+| 21 | TD4 : Le Montage d’un Micro-Projet | rédigée, à aligner | 3e-ecm-r21 (V) |
 
 </details>
 
@@ -653,35 +655,35 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Généralités sur l’Intelligence Artificielle | rédigée | 3e-info-r01 (V) |
-| 2 | Importance et usages de l’IA | rédigée | 3e-info-r02 (V) |
-| 3 | Avantages, inconvénients et utilisation responsable de l’IA | rédigée | 3e-info-r03 (V) |
-| 4 | Apprendre à échanger avec une IA | rédigée | 3e-info-r04 (V) |
-| 5 | Présentation de l’architecture d’un ordinateur | rédigée | 3e-info-r05 (V) |
-| 6 | Architectures RISC et CISC | rédigée | 3e-info-r06 (V) |
-| 7 | Notions de base sur la maintenance informatique | rédigée | 3e-info-r07 (V) |
-| 8 | Installation et mise à jour les applications simples | rédigée | 3e-info-r08 (V) |
-| 9 | Organisation structurée des données | rédigée | 3e-info-r09 (V) |
-| 10 | Représentation des données dans l’ordinateur | rédigée | 3e-info-r10 (V) |
-| 11 | Codification des données | rédigée | 3e-info-r11 (V) |
-| 12 | Utilisation des fonctions de mise en forme et de mise en page | rédigée | 3e-info-r12 (V) |
-| 13 | Utilisation des fonctions d’insertions | rédigée | 3e-info-r13 (V) |
-| 14 | Génération automatique d’une table de matière ou d’une liste d’éléments | rédigée | 3e-info-r14 (V) |
-| 15 | Utilisation des formules et des fonctions mathématiques et logiques dans un cla… | rédigée | 3e-info-r15 (V) |
-| 16 | Mise en forme et mise en page d’un classeur | rédigée | 3e-info-r16 (V) |
-| 17 | Notions de base sur l’Infographie | rédigée | 3e-info-r17 (V) |
-| 18 | Présentation de l’interface d’un logiciel de PAO | rédigée | 3e-info-r18 (V) |
-| 19 | Production d’un objet de Publication Assisté par Ordinateur | rédigée | 3e-info-r19 (V) |
-| 20 | Critères d’une bonne information | rédigée | 3e-info-r20 (V) |
-| 21 | Sanctions au niveau national et international | rédigée | 3e-info-r21 (V) |
-| 22 | Adoption d’une attitude citoyennes vis-à-vis d’autrui | rédigée | 3e-info-r22 (V) |
-| 23 | Hygiène du numérique | rédigée | 3e-info-r23 (V) |
-| 24 | Structure de base d’un algorithme | rédigée | 3e-info-r24 (V) |
-| 25 | Ecriture d’un algorithme simple | rédigée | 3e-info-r25 (V) |
-| 26 | Utilisation des structures alternatives et itératives dans un algorithme | rédigée | 3e-info-r26 (V) |
-| 27 | Représentation d’un algorithme par un algorigramme | rédigée | 3e-info-r27 (V) |
-| 28 | Notions de base sur le développement logiciel | rédigée | 3e-info-r28 (V) |
-| 29 | Notions de base sur le cycle de développement des logiciels | rédigée | 3e-info-r29 (V) |
+| 1 | Généralités sur l’Intelligence Artificielle | rédigée, à aligner | 3e-info-r01 (V) |
+| 2 | Importance et usages de l’IA | rédigée, à aligner | 3e-info-r02 (V) |
+| 3 | Avantages, inconvénients et utilisation responsable de l’IA | rédigée, à aligner | 3e-info-r03 (V) |
+| 4 | Apprendre à échanger avec une IA | rédigée, à aligner | 3e-info-r04 (V) |
+| 5 | Présentation de l’architecture d’un ordinateur | rédigée, à aligner | 3e-info-r05 (V) |
+| 6 | Architectures RISC et CISC | rédigée, à aligner | 3e-info-r06 (V) |
+| 7 | Notions de base sur la maintenance informatique | rédigée, à aligner | 3e-info-r07 (V) |
+| 8 | Installation et mise à jour les applications simples | rédigée, à aligner | 3e-info-r08 (V) |
+| 9 | Organisation structurée des données | rédigée, à aligner | 3e-info-r09 (V) |
+| 10 | Représentation des données dans l’ordinateur | rédigée, à aligner | 3e-info-r10 (V) |
+| 11 | Codification des données | rédigée, à aligner | 3e-info-r11 (V) |
+| 12 | Utilisation des fonctions de mise en forme et de mise en page | rédigée, à aligner | 3e-info-r12 (V) |
+| 13 | Utilisation des fonctions d’insertions | rédigée, à aligner | 3e-info-r13 (V) |
+| 14 | Génération automatique d’une table de matière ou d’une liste d’éléments | rédigée, à aligner | 3e-info-r14 (V) |
+| 15 | Utilisation des formules et des fonctions mathématiques et logiques dans un cla… | rédigée, à aligner | 3e-info-r15 (V) |
+| 16 | Mise en forme et mise en page d’un classeur | rédigée, à aligner | 3e-info-r16 (V) |
+| 17 | Notions de base sur l’Infographie | rédigée, à aligner | 3e-info-r17 (V) |
+| 18 | Présentation de l’interface d’un logiciel de PAO | rédigée, à aligner | 3e-info-r18 (V) |
+| 19 | Production d’un objet de Publication Assisté par Ordinateur | rédigée, à aligner | 3e-info-r19 (V) |
+| 20 | Critères d’une bonne information | rédigée, à aligner | 3e-info-r20 (V) |
+| 21 | Sanctions au niveau national et international | rédigée, à aligner | 3e-info-r21 (V) |
+| 22 | Adoption d’une attitude citoyennes vis-à-vis d’autrui | rédigée, à aligner | 3e-info-r22 (V) |
+| 23 | Hygiène du numérique | rédigée, à aligner | 3e-info-r23 (V) |
+| 24 | Structure de base d’un algorithme | rédigée, à aligner | 3e-info-r24 (V) |
+| 25 | Ecriture d’un algorithme simple | rédigée, à aligner | 3e-info-r25 (V) |
+| 26 | Utilisation des structures alternatives et itératives dans un algorithme | rédigée, à aligner | 3e-info-r26 (V) |
+| 27 | Représentation d’un algorithme par un algorigramme | rédigée, à aligner | 3e-info-r27 (V) |
+| 28 | Notions de base sur le développement logiciel | rédigée, à aligner | 3e-info-r28 (V) |
+| 29 | Notions de base sur le cycle de développement des logiciels | rédigée, à aligner | 3e-info-r29 (V) |
 
 </details>
 
@@ -689,60 +691,60 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Lire un texte /dialogue sur le départ pour l’école et répondre aux questions | rédigée | 3e-allemand-r01 (V) |
-| 2 | Donner les degrés de gradation d’un objet ou d’une personne | rédigée | 3e-allemand-r02 (V) |
+| 1 | Lire un texte /dialogue sur le départ pour l’école et répondre aux questions | rédigée, à aligner | 3e-allemand-r01 (V) |
+| 2 | Donner les degrés de gradation d’un objet ou d’une personne | rédigée, à aligner | 3e-allemand-r02 (V) |
 | 3 | Conjuguer les verbes faibles /réguliers | rédigée | 3e-de-verbes (L) |
-| 4 | Répondre aux questions d’un texte relatif à la vie dans une famille et à l’amit… | rédigée | 3e-allemand-r04 (V) |
-| 5 | Nommer les fonctions d’un adjectif qualificatif | rédigée | 3e-allemand-r05 (V) |
-| 6 | Découvrir des phrases avec des pronoms relatifs | rédigée | 3e-allemand-r06 (V) |
-| 7 | Lire et répondre aux questions d’un texte/dialogue relatif aux loisirs et renco… | rédigée | 3e-allemand-r07 (V) |
+| 4 | Répondre aux questions d’un texte relatif à la vie dans une famille et à l’amit… | rédigée, à aligner | 3e-allemand-r04 (V) |
+| 5 | Nommer les fonctions d’un adjectif qualificatif | rédigée, à aligner | 3e-allemand-r05 (V) |
+| 6 | Découvrir des phrases avec des pronoms relatifs | rédigée, à aligner | 3e-allemand-r06 (V) |
+| 7 | Lire et répondre aux questions d’un texte/dialogue relatif aux loisirs et renco… | rédigée, à aligner | 3e-allemand-r07 (V) |
 | 8 | Reconnaître les prépositions exprimant la direction et la position | rédigée | 3e-de-prepositions (L) |
-| 9 | Lire un texte /dialogue sur la ville et ses problèmes et répondre aux questions | rédigée | 3e-allemand-r09 (V) |
-| 10 | Traiter une épreuve sur les situations étudiées | rédigée | 3e-allemand-r10 (V) |
-| 11 | Lire un texte /dialogue sur les métiers, les transports et répondre aux questio… | rédigée | 3e-allemand-r11 (V) |
-| 12 | Poser des questions sur la provenance, le lieu de résidence et la direction | rédigée | 3e-allemand-r12 (V) |
-| 13 | Conjuguer les verbes au futur | rédigée | 3e-allemand-r13 (V) |
-| 14 | Répondre aux questions d’un texte relatif à la maison d’habitation | rédigée | 3e-allemand-r14 (V) |
-| 15 | Nommer les fonctions d’un adjectif qualificatif | rédigée | 3e-allemand-r15 (V) |
-| 16 | Découvrir des phrases avec des pronoms relatifs | rédigée | 3e-allemand-r16 (V) |
-| 17 | Lire et répondre aux questions d’un texte/dialogue relatif aux loisirs et renco… | rédigée | 3e-allemand-r17 (V) |
+| 9 | Lire un texte /dialogue sur la ville et ses problèmes et répondre aux questions | rédigée, à aligner | 3e-allemand-r09 (V) |
+| 10 | Traiter une épreuve sur les situations étudiées | rédigée, à aligner | 3e-allemand-r10 (V) |
+| 11 | Lire un texte /dialogue sur les métiers, les transports et répondre aux questio… | rédigée, à aligner | 3e-allemand-r11 (V) |
+| 12 | Poser des questions sur la provenance, le lieu de résidence et la direction | rédigée, à aligner | 3e-allemand-r12 (V) |
+| 13 | Conjuguer les verbes au futur | rédigée, à aligner | 3e-allemand-r13 (V) |
+| 14 | Répondre aux questions d’un texte relatif à la maison d’habitation | rédigée, à aligner | 3e-allemand-r14 (V) |
+| 15 | Nommer les fonctions d’un adjectif qualificatif | rédigée, à aligner | 3e-allemand-r15 (V) |
+| 16 | Découvrir des phrases avec des pronoms relatifs | rédigée, à aligner | 3e-allemand-r16 (V) |
+| 17 | Lire et répondre aux questions d’un texte/dialogue relatif aux loisirs et renco… | rédigée, à aligner | 3e-allemand-r17 (V) |
 | 18 | Reconnaître les prépositions exprimant la direction et la position | doublon (rang 8) |  |
-| 19 | Lire un texte /dialogue sur la ville et ses problèmes et répondre aux questions | rédigée | 3e-allemand-r19 (V) |
-| 20 | Produire un texte descriptif | rédigée | 3e-allemand-r20 (V) |
-| 21 | Traiter une épreuve sur les situations étudiées | rédigée | 3e-allemand-r21 (V) |
-| 22 | Lire et répondre aux questions d’un texte sur les aliments, les poids et les me… | rédigée | 3e-allemand-r22 (V) |
-| 23 | Décliner les masculins faibles et des adjectifs substantivés | rédigée | 3e-allemand-r23 (V) |
-| 24 | Nommer les aliments, Répondre aux questions après lecture d’un texte/dialogue s… | rédigée | 3e-allemand-r24 (V) |
-| 25 | Reconnaitre une subordonnée relative, mettre des phrases à la forme impérative | rédigée | 3e-allemand-r25 (V) |
-| 26 | Lire un texte / dialogue relatif à l’environnement et traiter des questions | rédigée | 3e-allemand-r26 (V) |
-| 27 | Désigner deux compléments (COD et COI) dans une phrase | rédigée | 3e-allemand-r27 (V) |
-| 28 | Revenir à la conjugaison des verbes pronominaux | rédigée | 3e-allemand-r28 (V) |
-| 29 | Lire et répondre aux questions sur les saisons et les semailles | rédigée | 3e-allemand-r29 (V) |
-| 30 | Former des phrases à double complément, former les mots | rédigée | 3e-allemand-r30 (V) |
-| 31 | Produire un dialogue ou une narration, Traiter une épreuve sur le module étudié | rédigée | 3e-allemand-r31 (V) |
-| 32 | Lire et répondre aux questions d’un texte sur les moyens de transport | rédigée | 3e-allemand-r32 (V) |
-| 33 | Exprimer l’appartenance, former des phrases avec des locutions infinitives | rédigée | 3e-allemand-r33 (V) |
-| 34 | Lire un texte / dialogue relatif à la gestion d’un budget et traiter des questi… | rédigée | 3e-allemand-r34 (V) |
-| 35 | Transformer des adjectifs en substantifs, Conjuguer des verbes à l’impératif | rédigée | 3e-allemand-r35 (V) |
-| 36 | Lire et répondre aux questions sur les activités liées à l’agriculture et l’éle… | rédigée | 3e-allemand-r36 (V) |
-| 37 | Désigner l’appartenance, former les mots | rédigée | 3e-allemand-r37 (V) |
-| 38 | Produire un dialogue ou une narration | rédigée | 3e-allemand-r38 (V) |
-| 39 | Traiter une épreuve sur le module étudié | rédigée | 3e-allemand-r39 (V) |
-| 40 | Lire et répondre aux questions d’un texte sur le règlement intérieur | rédigée | 3e-allemand-r40 (V) |
-| 41 | Poser des questions indirectes, utiliser les verbes de modalité | rédigée | 3e-allemand-r41 (V) |
-| 42 | Répondre aux questions après lecture d’un texte sur le code de la route et les … | rédigée | 3e-allemand-r42 (V) |
-| 43 | Mettre les verbes de modalité au prétérit, reconnaître les compléments du nom | rédigée | 3e-allemand-r43 (V) |
-| 44 | Lire un texte / dialogue relatif à l’histoire germano-camerounaise | rédigée | 3e-allemand-r44 (V) |
-| 45 | Relier les phrases avec le pronom relatif, Conjuguer des verbes au prétérit | rédigée | 3e-allemand-r45 (V) |
-| 46 | Lire et répondre aux questions sur les divisions administratives, mettre des ph… | rédigée | 3e-allemand-r46 (V) |
-| 47 | Produire un dialogue ou une narration, traiter une épreuve sur le module étudié | rédigée | 3e-allemand-r47 (V) |
-| 48 | Lire et répondre aux questions d’un texte sur l’utilisation des NTIC | rédigée | 3e-allemand-r48 (V) |
-| 49 | Former des subordonnées relatives précédées de prépositions, Conjuguer les verb… | rédigée | 3e-allemand-r49 (V) |
-| 50 | Répondre aux questions après lecture d’un texte sur les textes électroniques | rédigée | 3e-allemand-r50 (V) |
-| 51 | Conjuguer les verbes au futur, Accorder les verbes suivis d’une préposition | rédigée | 3e-allemand-r51 (V) |
-| 52 | Lire un texte / dialogue relatif à l’internet et aux réseaux sociaux, mettre le… | rédigée | 3e-allemand-r52 (V) |
-| 53 | Lire un texte et répondre aux questions sur les métiers de l’information, conju… | rédigée | 3e-allemand-r53 (V) |
-| 54 | Produire un dialogue ou une narration, traiter une épreuve sur le module étudié | rédigée | 3e-allemand-r54 (V) |
+| 19 | Lire un texte /dialogue sur la ville et ses problèmes et répondre aux questions | rédigée, à aligner | 3e-allemand-r19 (V) |
+| 20 | Produire un texte descriptif | rédigée, à aligner | 3e-allemand-r20 (V) |
+| 21 | Traiter une épreuve sur les situations étudiées | rédigée, à aligner | 3e-allemand-r21 (V) |
+| 22 | Lire et répondre aux questions d’un texte sur les aliments, les poids et les me… | rédigée, à aligner | 3e-allemand-r22 (V) |
+| 23 | Décliner les masculins faibles et des adjectifs substantivés | rédigée, à aligner | 3e-allemand-r23 (V) |
+| 24 | Nommer les aliments, Répondre aux questions après lecture d’un texte/dialogue s… | rédigée, à aligner | 3e-allemand-r24 (V) |
+| 25 | Reconnaitre une subordonnée relative, mettre des phrases à la forme impérative | rédigée, à aligner | 3e-allemand-r25 (V) |
+| 26 | Lire un texte / dialogue relatif à l’environnement et traiter des questions | rédigée, à aligner | 3e-allemand-r26 (V) |
+| 27 | Désigner deux compléments (COD et COI) dans une phrase | rédigée, à aligner | 3e-allemand-r27 (V) |
+| 28 | Revenir à la conjugaison des verbes pronominaux | rédigée, à aligner | 3e-allemand-r28 (V) |
+| 29 | Lire et répondre aux questions sur les saisons et les semailles | rédigée, à aligner | 3e-allemand-r29 (V) |
+| 30 | Former des phrases à double complément, former les mots | rédigée, à aligner | 3e-allemand-r30 (V) |
+| 31 | Produire un dialogue ou une narration, Traiter une épreuve sur le module étudié | rédigée, à aligner | 3e-allemand-r31 (V) |
+| 32 | Lire et répondre aux questions d’un texte sur les moyens de transport | rédigée, à aligner | 3e-allemand-r32 (V) |
+| 33 | Exprimer l’appartenance, former des phrases avec des locutions infinitives | rédigée, à aligner | 3e-allemand-r33 (V) |
+| 34 | Lire un texte / dialogue relatif à la gestion d’un budget et traiter des questi… | rédigée, à aligner | 3e-allemand-r34 (V) |
+| 35 | Transformer des adjectifs en substantifs, Conjuguer des verbes à l’impératif | rédigée, à aligner | 3e-allemand-r35 (V) |
+| 36 | Lire et répondre aux questions sur les activités liées à l’agriculture et l’éle… | rédigée, à aligner | 3e-allemand-r36 (V) |
+| 37 | Désigner l’appartenance, former les mots | rédigée, à aligner | 3e-allemand-r37 (V) |
+| 38 | Produire un dialogue ou une narration | rédigée, à aligner | 3e-allemand-r38 (V) |
+| 39 | Traiter une épreuve sur le module étudié | rédigée, à aligner | 3e-allemand-r39 (V) |
+| 40 | Lire et répondre aux questions d’un texte sur le règlement intérieur | rédigée, à aligner | 3e-allemand-r40 (V) |
+| 41 | Poser des questions indirectes, utiliser les verbes de modalité | rédigée, à aligner | 3e-allemand-r41 (V) |
+| 42 | Répondre aux questions après lecture d’un texte sur le code de la route et les … | rédigée, à aligner | 3e-allemand-r42 (V) |
+| 43 | Mettre les verbes de modalité au prétérit, reconnaître les compléments du nom | rédigée, à aligner | 3e-allemand-r43 (V) |
+| 44 | Lire un texte / dialogue relatif à l’histoire germano-camerounaise | rédigée, à aligner | 3e-allemand-r44 (V) |
+| 45 | Relier les phrases avec le pronom relatif, Conjuguer des verbes au prétérit | rédigée, à aligner | 3e-allemand-r45 (V) |
+| 46 | Lire et répondre aux questions sur les divisions administratives, mettre des ph… | rédigée, à aligner | 3e-allemand-r46 (V) |
+| 47 | Produire un dialogue ou une narration, traiter une épreuve sur le module étudié | rédigée, à aligner | 3e-allemand-r47 (V) |
+| 48 | Lire et répondre aux questions d’un texte sur l’utilisation des NTIC | rédigée, à aligner | 3e-allemand-r48 (V) |
+| 49 | Former des subordonnées relatives précédées de prépositions, Conjuguer les verb… | rédigée, à aligner | 3e-allemand-r49 (V) |
+| 50 | Répondre aux questions après lecture d’un texte sur les textes électroniques | rédigée, à aligner | 3e-allemand-r50 (V) |
+| 51 | Conjuguer les verbes au futur, Accorder les verbes suivis d’une préposition | rédigée, à aligner | 3e-allemand-r51 (V) |
+| 52 | Lire un texte / dialogue relatif à l’internet et aux réseaux sociaux, mettre le… | rédigée, à aligner | 3e-allemand-r52 (V) |
+| 53 | Lire un texte et répondre aux questions sur les métiers de l’information, conju… | rédigée, à aligner | 3e-allemand-r53 (V) |
+| 54 | Produire un dialogue ou une narration, traiter une épreuve sur le module étudié | rédigée, à aligner | 3e-allemand-r54 (V) |
 
 </details>
 
@@ -751,21 +753,21 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
 | 1 | Arbre généalogique : Présentation de la famille à un proche ou à une tierce per… | rédigée | 3e-es-familia (L) |
-| 2 | Explication de texte: (au choix de l’enseignant) Grammaire : les types de phras… | rédigée | 3e-espagnol-r02 (V) |
-| 3 | Célébration d’une fête en famille et entre amis. Explication de texte: (au choi… | rédigée | 3e-espagnol-r03 (V) |
-| 4 | Contacts dans la rue, participation à la vie en milieu scolaire Explication de … | rédigée | 3e-espagnol-r04 (V) |
+| 2 | Explication de texte: (au choix de l’enseignant) Grammaire : les types de phras… | rédigée, à aligner | 3e-espagnol-r02 (V) |
+| 3 | Célébration d’une fête en famille et entre amis. Explication de texte: (au choi… | rédigée, à aligner | 3e-espagnol-r03 (V) |
+| 4 | Contacts dans la rue, participation à la vie en milieu scolaire Explication de … | rédigée, à aligner | 3e-espagnol-r04 (V) |
 | 5 | Consultations médicales. Explication de texte: (au choix de l’enseignant) Gramm… | rédigée | 3e-es-medico (L) |
-| 6 | Hygiène de vie, alimentation, santé et sport. Explication de texte: (au choix d… | rédigée | 3e-espagnol-r06 (V) |
-| 7 | Préservation de l’environnement et gestion des ordures ménagères. Explication d… | rédigée | 3e-espagnol-r07 (V) |
-| 8 | Respect des emblèmes et vivre ensemble (convivencia) Explication de texte: (au … | rédigée | 3e-espagnol-r08 (V) |
-| 9 | Construire et entretenir les relations (relacionarse) Explication de texte: (au… | rédigée | 3e-espagnol-r09 (V) |
-| 10 | Découverte du Cameroun et de l’Espagne à travers leurs cultures. Explication de… | rédigée | 3e-espagnol-r10 (V) |
-| 11 | Achat dans les magasins et les supermarchés Explication de texte: (au choix de … | rédigée | 3e-espagnol-r11 (V) |
-| 12 | Gestion du budget familial Explication de texte: (au choix de l’enseignant) Gra… | rédigée | 3e-espagnol-r12 (V) |
-| 13 | Tourisme Explication de texte: (au choix de l’enseignant) Grammaire : Adverbes … | rédigée | 3e-espagnol-r13 (V) |
-| 14 | L'impact des jeux videos et des series sur les jeunes. Explication de texte: (a… | rédigée | 3e-espagnol-r14 (V) |
-| 15 | Utilisation responsable des mass medias. Explication de texte: (au choix de l’e… | rédigée | 3e-espagnol-r15 (V) |
-| 16 | Utilisation responsable des mass medias. Explication de texte: (au choix de l’e… | rédigée | 3e-espagnol-r16 (V) |
+| 6 | Hygiène de vie, alimentation, santé et sport. Explication de texte: (au choix d… | rédigée, à aligner | 3e-espagnol-r06 (V) |
+| 7 | Préservation de l’environnement et gestion des ordures ménagères. Explication d… | rédigée, à aligner | 3e-espagnol-r07 (V) |
+| 8 | Respect des emblèmes et vivre ensemble (convivencia) Explication de texte: (au … | rédigée, à aligner | 3e-espagnol-r08 (V) |
+| 9 | Construire et entretenir les relations (relacionarse) Explication de texte: (au… | rédigée, à aligner | 3e-espagnol-r09 (V) |
+| 10 | Découverte du Cameroun et de l’Espagne à travers leurs cultures. Explication de… | rédigée, à aligner | 3e-espagnol-r10 (V) |
+| 11 | Achat dans les magasins et les supermarchés Explication de texte: (au choix de … | rédigée, à aligner | 3e-espagnol-r11 (V) |
+| 12 | Gestion du budget familial Explication de texte: (au choix de l’enseignant) Gra… | rédigée, à aligner | 3e-espagnol-r12 (V) |
+| 13 | Tourisme Explication de texte: (au choix de l’enseignant) Grammaire : Adverbes … | rédigée, à aligner | 3e-espagnol-r13 (V) |
+| 14 | L'impact des jeux videos et des series sur les jeunes. Explication de texte: (a… | rédigée, à aligner | 3e-espagnol-r14 (V) |
+| 15 | Utilisation responsable des mass medias. Explication de texte: (au choix de l’e… | rédigée, à aligner | 3e-espagnol-r15 (V) |
+| 16 | Utilisation responsable des mass medias. Explication de texte: (au choix de l’e… | rédigée, à aligner | 3e-espagnol-r16 (V) |
 
 </details>
 
@@ -1272,142 +1274,142 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Réception des textes : Balafon : Etude des paratextes. | rédigée | 1re-a-francais-balafon-paratextes (V) |
-| 2 | Réception des textes : Balafon : Poème ouvroir/fermoir. | rédigée | 1re-a-francais-balafon-poeme-ouvroir-fermoir (V) |
-| 3 | Langue française : le texte poétique (éléments de métrique). | rédigée | 1re-a-francais-metrique (V) |
-| 4 | Production des textes : commentaire composé (analyse de la consigne) | rédigée | 1re-a-francais-commentaire-consigne (V) |
-| 5 | Production des textes : commentaire composé (lecture méthodique du texte). | rédigée | 1re-a-francais-lecture-methodique (V) |
+| 1 | Réception des textes : Balafon : Etude des paratextes. | rédigée, à aligner | 1re-a-francais-balafon-paratextes (V) |
+| 2 | Réception des textes : Balafon : Poème ouvroir/fermoir. | rédigée, à aligner | 1re-a-francais-balafon-poeme-ouvroir-fermoir (V) |
+| 3 | Langue française : le texte poétique (éléments de métrique). | rédigée, à aligner | 1re-a-francais-metrique (V) |
+| 4 | Production des textes : commentaire composé (analyse de la consigne) | rédigée, à aligner | 1re-a-francais-commentaire-consigne (V) |
+| 5 | Production des textes : commentaire composé (lecture méthodique du texte). | rédigée, à aligner | 1re-a-francais-lecture-methodique (V) |
 | 6 | Réception des textes : Balafon ( lecture méthodique du texte n°5) | lecture |  |
 | 7 | Réception des textes : Balafon ( lecture méthodique du texte n°6) | lecture |  |
-| 8 | Langue française : Le texte injonctif (caractéristiques) | rédigée | 1re-a-francais-texte-injonctif (V) |
-| 9 | Production des textes : Commentaire composé (rédaction d’une introduction) | rédigée | 1re-a-francais-introduction-commentaire (V) |
-| 10 | Production des textes : Commentaire composé ( rédaction d’un paragraphe : allia… | rédigée | 1re-a-francais-paragraphe-commentaire (V) |
-| 11 | Réception des textes : Au cœur des ténèbres (étude des paratextes) | rédigée | 1re-a-francais-coeur-tenebres-paratextes (V) |
-| 12 | Réception des textes : Au cœur des ténèbres (étude du texte ouvroir) | rédigée | 1re-a-francais-coeur-tenebres-texte-ouvroir (V) |
-| 13 | Langue française : la communication par l’image | rédigée | 1re-a-francais-communication-image (V) |
-| 14 | Production des textes : Dissertation (Analyse d’un sujet à plan analytique) | rédigée | 1re-a-francais-dissertation-analyse (V) |
-| 15 | Production des textes : Dissertation (analyse d’un sujet à plan dialectique) | rédigée | 1re-a-francais-dissertation-analyse-sujet-dialectique (V) |
-| 16 | Langue française : La valeur des modes et des temps (le conditionnel) | rédigée | 1re-a-francais-conditionnel (V) |
-| 17 | Langue française : Les procédés de formation des mots (néologie et emprunt) | rédigée | 1re-a-francais-formation-mots (V) |
-| 18 | Langue française : Les figures de construction (le parallélisme et l’ellipse) | rédigée | 1re-a-francais-figures-construction (V) |
-| 19 | Production des textes : Commentaire composé ( formulation de l’idée générale et… | rédigée | 1re-a-francais-commentaire-centres (V) |
-| 20 | Production des textes : Commentaire composé : ( combinaison des idées et des pr… | rédigée | 1re-a-francais-commentaire-idees-procedes (V) |
-| 21 | Réception des textes : Balafon : (Inscription de l’œuvre dans son contexte) | rédigée | 1re-a-francais-balafon-contexte (V) |
+| 8 | Langue française : Le texte injonctif (caractéristiques) | rédigée, à aligner | 1re-a-francais-texte-injonctif (V) |
+| 9 | Production des textes : Commentaire composé (rédaction d’une introduction) | rédigée, à aligner | 1re-a-francais-introduction-commentaire (V) |
+| 10 | Production des textes : Commentaire composé ( rédaction d’un paragraphe : allia… | rédigée, à aligner | 1re-a-francais-paragraphe-commentaire (V) |
+| 11 | Réception des textes : Au cœur des ténèbres (étude des paratextes) | rédigée, à aligner | 1re-a-francais-coeur-tenebres-paratextes (V) |
+| 12 | Réception des textes : Au cœur des ténèbres (étude du texte ouvroir) | rédigée, à aligner | 1re-a-francais-coeur-tenebres-texte-ouvroir (V) |
+| 13 | Langue française : la communication par l’image | rédigée, à aligner | 1re-a-francais-communication-image (V) |
+| 14 | Production des textes : Dissertation (Analyse d’un sujet à plan analytique) | rédigée, à aligner | 1re-a-francais-dissertation-analyse (V) |
+| 15 | Production des textes : Dissertation (analyse d’un sujet à plan dialectique) | rédigée, à aligner | 1re-a-francais-dissertation-analyse-sujet-dialectique (V) |
+| 16 | Langue française : La valeur des modes et des temps (le conditionnel) | rédigée, à aligner | 1re-a-francais-conditionnel (V) |
+| 17 | Langue française : Les procédés de formation des mots (néologie et emprunt) | rédigée, à aligner | 1re-a-francais-formation-mots (V) |
+| 18 | Langue française : Les figures de construction (le parallélisme et l’ellipse) | rédigée, à aligner | 1re-a-francais-figures-construction (V) |
+| 19 | Production des textes : Commentaire composé ( formulation de l’idée générale et… | rédigée, à aligner | 1re-a-francais-commentaire-centres (V) |
+| 20 | Production des textes : Commentaire composé : ( combinaison des idées et des pr… | rédigée, à aligner | 1re-a-francais-commentaire-idees-procedes (V) |
+| 21 | Réception des textes : Balafon : (Inscription de l’œuvre dans son contexte) | rédigée, à aligner | 1re-a-francais-balafon-contexte (V) |
 | 22 | Réception des textes : Balafon : (Evaluation de l’étude de l’œuvre) | non-leçon |  |
-| 23 | Langue française : Les figures de construction (asyndète, polysyndète) | rédigée | 1re-a-francais-asyndete-polysyndete (V) |
-| 24 | Production des textes : Commentaire composé (amélioration de la production d’un… | rédigée | 1re-a-francais-commentaire-ameliorer-paragraphe (V) |
-| 25 | Production des textes : Commentaire composé ( rédaction d’une conclusion) | rédigée | 1re-a-francais-commentaire-conclusion (V) |
-| 26 | Langue française : Les situations de communication | rédigée | 1re-a-francais-situations-communication (V) |
-| 27 | Langue française : La ponctuation. | rédigée | 1re-a-francais-ponctuation (V) |
-| 28 | Langue française : Le texte narratif (caractéristiques). | rédigée | 1re-a-francais-texte-narratif (V) |
-| 29 | Production des textes : Dissertation (plan analytique) : recherche des idées. | rédigée | 1re-a-francais-dissertation-recherche-idees-analytique (V) |
-| 30 | Production des textes : Dissertation (recherche des idées sur un sujet à plan d… | rédigée | 1re-a-francais-dissertation-recherche-idees-dialectique (V) |
-| 31 | Langue française : L’énonciation | rédigée | 1re-a-francais-enonciation (V) |
-| 32 | Langue française : Le sens des mots (dénotation, connotation) | rédigée | 1re-a-francais-denotation-connotation (V) |
-| 33 | Langue française : Les structures de phrase. | rédigée | 1re-a-francais-structures-phrase (V) |
-| 34 | Langue française : Les relations lexicales (hypéronymie/hyponymie). | rédigée | 1re-a-francais-hyperonymie (V) |
-| 35 | Production des textes : Commentaire composé ( élaboration du plan détaillé). | rédigée | 1re-a-francais-commentaire-plan-detaille (V) |
-| 36 | Production des textes : Commentaire composé ( amélioration de l’élaboration du … | rédigée | 1re-a-francais-commentaire-ameliorer-plan-detaille (V) |
+| 23 | Langue française : Les figures de construction (asyndète, polysyndète) | rédigée, à aligner | 1re-a-francais-asyndete-polysyndete (V) |
+| 24 | Production des textes : Commentaire composé (amélioration de la production d’un… | rédigée, à aligner | 1re-a-francais-commentaire-ameliorer-paragraphe (V) |
+| 25 | Production des textes : Commentaire composé ( rédaction d’une conclusion) | rédigée, à aligner | 1re-a-francais-commentaire-conclusion (V) |
+| 26 | Langue française : Les situations de communication | rédigée, à aligner | 1re-a-francais-situations-communication (V) |
+| 27 | Langue française : La ponctuation. | rédigée, à aligner | 1re-a-francais-ponctuation (V) |
+| 28 | Langue française : Le texte narratif (caractéristiques). | rédigée, à aligner | 1re-a-francais-texte-narratif (V) |
+| 29 | Production des textes : Dissertation (plan analytique) : recherche des idées. | rédigée, à aligner | 1re-a-francais-dissertation-recherche-idees-analytique (V) |
+| 30 | Production des textes : Dissertation (recherche des idées sur un sujet à plan d… | rédigée, à aligner | 1re-a-francais-dissertation-recherche-idees-dialectique (V) |
+| 31 | Langue française : L’énonciation | rédigée, à aligner | 1re-a-francais-enonciation (V) |
+| 32 | Langue française : Le sens des mots (dénotation, connotation) | rédigée, à aligner | 1re-a-francais-denotation-connotation (V) |
+| 33 | Langue française : Les structures de phrase. | rédigée, à aligner | 1re-a-francais-structures-phrase (V) |
+| 34 | Langue française : Les relations lexicales (hypéronymie/hyponymie). | rédigée, à aligner | 1re-a-francais-hyperonymie (V) |
+| 35 | Production des textes : Commentaire composé ( élaboration du plan détaillé). | rédigée, à aligner | 1re-a-francais-commentaire-plan-detaille (V) |
+| 36 | Production des textes : Commentaire composé ( amélioration de l’élaboration du … | rédigée, à aligner | 1re-a-francais-commentaire-ameliorer-plan-detaille (V) |
 | 37 | Réception des textes : Groupement de textes (lecture méthodique du texte n° 1) | lecture |  |
 | 38 | Réception des textes : Groupement de textes (lecture méthodique du texte n° 2) | lecture |  |
-| 39 | Production des textes : Activités d’intégration sur la rédaction de l’introduct… | rédigée | 1re-a-francais-integration-commentaire-introduction (V) |
-| 40 | Production des textes : Activités d’intégration sur la rédaction d’un paragraph… | rédigée | 1re-a-francais-integration-commentaire-paragraphe (V) |
-| 41 | Production des textes : Activités d’intégration sur la rédaction de la conclusi… | rédigée | 1re-a-francais-integration-commentaire-conclusion (V) |
-| 42 | Langue française : Le texte narratif (focalisation) | rédigée | 1re-a-francais-focalisation (V) |
-| 43 | Production des textes : Dissertation (plan analytique) : | rédigée | 1re-a-francais-dissertation-plan-analytique (V) |
+| 39 | Production des textes : Activités d’intégration sur la rédaction de l’introduct… | rédigée, à aligner | 1re-a-francais-integration-commentaire-introduction (V) |
+| 40 | Production des textes : Activités d’intégration sur la rédaction d’un paragraph… | rédigée, à aligner | 1re-a-francais-integration-commentaire-paragraphe (V) |
+| 41 | Production des textes : Activités d’intégration sur la rédaction de la conclusi… | rédigée, à aligner | 1re-a-francais-integration-commentaire-conclusion (V) |
+| 42 | Langue française : Le texte narratif (focalisation) | rédigée, à aligner | 1re-a-francais-focalisation (V) |
+| 43 | Production des textes : Dissertation (plan analytique) : | rédigée, à aligner | 1re-a-francais-dissertation-plan-analytique (V) |
 | 44 | Elaboration du plan détaillé du sujet | manquante |  |
 | 45 | Production des textes : Dissertation (plan dialectique) : | rédigée | 1re-a-francais-plan-dialectique (V) |
-| 46 | Elaboration d’un plan détaillé | rédigée | 1re-a-francais-dissertation-plan-detaille-dialectique (V) |
+| 46 | Elaboration d’un plan détaillé | rédigée, à aligner | 1re-a-francais-dissertation-plan-detaille-dialectique (V) |
 | 47 | Réception des textes : Au cœur des ténèbres : Contrôle de lecture et Compte-ren… | non-leçon |  |
 | 48 | Réception des textes : Au cœur des ténèbres : négociation du projet d’étude de … | non-leçon |  |
-| 49 | Production des textes : Activités d’intégration sur l’analyse d’un sujet de dis… | rédigée | 1re-a-francais-integration-dissertation-analyse-sujet (V) |
-| 50 | Production des textes : Activités d’intégration sur la recherche des idées | rédigée | 1re-a-francais-integration-dissertation-recherche-idees (V) |
-| 51 | Production des textes : Activités d’intégration sur l’élaboration du plan détai… | rédigée | 1re-a-francais-integration-dissertation-plan-detaille (V) |
+| 49 | Production des textes : Activités d’intégration sur l’analyse d’un sujet de dis… | rédigée, à aligner | 1re-a-francais-integration-dissertation-analyse-sujet (V) |
+| 50 | Production des textes : Activités d’intégration sur la recherche des idées | rédigée, à aligner | 1re-a-francais-integration-dissertation-recherche-idees (V) |
+| 51 | Production des textes : Activités d’intégration sur l’élaboration du plan détai… | rédigée, à aligner | 1re-a-francais-integration-dissertation-plan-detaille (V) |
 | 52 | Réception des textes : Au cœur des ténèbres : Lecture méthodique, texte 1 | lecture |  |
 | 53 | Réception des textes : Au cœur des ténèbres : Lecture méthodique, texte2 | lecture |  |
 | 54 | Compte-rendu | non-leçon |  |
 | 55 | Remédiation | non-leçon |  |
 | 56 | Réception des textes : Au cœur des ténèbres : Lecture méthodique N° 3 | lecture |  |
 | 57 | Réception des textes : Au cœur des ténèbres : Lecture méthodique N° 4 | lecture |  |
-| 58 | Langue française : Le texte argumentatif (caractéristiques). | rédigée | 1re-a-francais-texte-argumentatif (V) |
-| 59 | Production des textes : Dissertation (Rédaction de l’introduction) | rédigée | 1re-a-francais-dissertation-introduction (V) |
-| 60 | Production des textes : Dissertation : (amélioration de la rédaction de l’intro… | rédigée | 1re-a-francais-dissertation-amelioration-introduction (V) |
+| 58 | Langue française : Le texte argumentatif (caractéristiques). | rédigée, à aligner | 1re-a-francais-texte-argumentatif (V) |
+| 59 | Production des textes : Dissertation (Rédaction de l’introduction) | rédigée, à aligner | 1re-a-francais-dissertation-introduction (V) |
+| 60 | Production des textes : Dissertation : (amélioration de la rédaction de l’intro… | rédigée, à aligner | 1re-a-francais-dissertation-amelioration-introduction (V) |
 | 61 | Réception des textes : Au cœur des ténèbres : Lecture méthodique N° 5 | lecture |  |
-| 62 | Réception des textes : Au cœur des ténèbres : inscription de l’œuvre dans son c… | rédigée | 1re-a-francais-coeur-tenebres-contexte (V) |
-| 63 | Langue française : Les types de phrase | rédigée | 1re-a-francais-types-phrase (V) |
-| 64 | Production des textes : Dissertation (Rédaction d’un paragraphe : idée, argumen… | rédigée | 1re-a-francais-dissertation-paragraphe (V) |
-| 65 | Production des textes : Dissertation (Rédaction d’un paragraphe : insertion des… | rédigée | 1re-a-francais-dissertation-citations-transitions (V) |
+| 62 | Réception des textes : Au cœur des ténèbres : inscription de l’œuvre dans son c… | rédigée, à aligner | 1re-a-francais-coeur-tenebres-contexte (V) |
+| 63 | Langue française : Les types de phrase | rédigée, à aligner | 1re-a-francais-types-phrase (V) |
+| 64 | Production des textes : Dissertation (Rédaction d’un paragraphe : idée, argumen… | rédigée, à aligner | 1re-a-francais-dissertation-paragraphe (V) |
+| 65 | Production des textes : Dissertation (Rédaction d’un paragraphe : insertion des… | rédigée, à aligner | 1re-a-francais-dissertation-citations-transitions (V) |
 | 66 | Réception des textes : Au cœur des ténèbres (Evaluation de l’étude de l’œuvre) | non-leçon |  |
 | 67 | Réception des textes : Groupement de textes : présentation et lecture méthodiqu… | lecture |  |
-| 68 | Langue française: Les notions de progression, de cohésion et de cohérence du te… | rédigée | 1re-a-francais-coherence-progression (V) |
-| 69 | Langue française : Le texte argumentatif (stratégies). | rédigée | 1re-a-francais-strategies-argumentatives (V) |
-| 70 | Production des textes : Dissertation ( rédaction de la conclusion) | rédigée | 1re-a-francais-dissertation-conclusion (V) |
-| 71 | Production des textes : Dissertation (amélioration de la rédaction de la conclu… | rédigée | 1re-a-francais-dissertation-amelioration-conclusion (V) |
+| 68 | Langue française: Les notions de progression, de cohésion et de cohérence du te… | rédigée, à aligner | 1re-a-francais-coherence-progression (V) |
+| 69 | Langue française : Le texte argumentatif (stratégies). | rédigée, à aligner | 1re-a-francais-strategies-argumentatives (V) |
+| 70 | Production des textes : Dissertation ( rédaction de la conclusion) | rédigée, à aligner | 1re-a-francais-dissertation-conclusion (V) |
+| 71 | Production des textes : Dissertation (amélioration de la rédaction de la conclu… | rédigée, à aligner | 1re-a-francais-dissertation-amelioration-conclusion (V) |
 | 72 | Réception des textes : Groupement de textes : lecture méthodique n°2 | lecture |  |
 | 73 | Réception des textes : Groupement de textes : lecture méthodique n°3 | lecture |  |
-| 74 | Production des textes : Activités d’intégration sur la rédaction de l’introduct… | rédigée | 1re-a-francais-integration-dissertation-introduction (V) |
-| 75 | Production des textes : Activités d’intégration sur la production d’un paragrap… | rédigée | 1re-a-francais-integration-dissertation-paragraphe (V) |
-| 76 | Production des textes : Activités d’intégration sur la rédaction de la conclusi… | rédigée | 1re-a-francais-integration-dissertation-conclusion (V) |
+| 74 | Production des textes : Activités d’intégration sur la rédaction de l’introduct… | rédigée, à aligner | 1re-a-francais-integration-dissertation-introduction (V) |
+| 75 | Production des textes : Activités d’intégration sur la production d’un paragrap… | rédigée, à aligner | 1re-a-francais-integration-dissertation-paragraphe (V) |
+| 76 | Production des textes : Activités d’intégration sur la rédaction de la conclusi… | rédigée, à aligner | 1re-a-francais-integration-dissertation-conclusion (V) |
 | 77 | Réception des textes : Groupement de textes : lecture méthodique n°4 | lecture |  |
 | 78 | Réception des textes : Groupement de textes : Bilan du groupement de textes. | non-leçon |  |
-| 79 | Langue française : la phonétique combinatoire (variations phoniques) | rédigée | 1re-a-francais-phonetique-combinatoire (V) |
+| 79 | Langue française : la phonétique combinatoire (variations phoniques) | rédigée, à aligner | 1re-a-francais-phonetique-combinatoire (V) |
 | 80 | Compte-rendu | non-leçon |  |
 | 81 | Remédiation. | non-leçon |  |
 | 82 | Réception des textes : Balafon ( contrôle de lecture et compte rendu) | non-leçon |  |
 | 83 | Réception des textes : Balafon ( Négociation du projet d’étude de l’œuvre) | non-leçon |  |
-| 84 | Production des textes : Activités d’intégration sur l’analyse de la consigne et… | rédigée | 1re-a-francais-integration-commentaire-analyse-texte (V) |
-| 85 | Production des textes : Activités d’intégration sur la formulation de l’idée gé… | rédigée | 1re-a-francais-integration-commentaire-idee-generale (V) |
-| 86 | Production des textes : Activités d’intégration sur l’élaboration du plan détai… | rédigée | 1re-a-francais-integration-commentaire-plan-detaille (V) |
+| 84 | Production des textes : Activités d’intégration sur l’analyse de la consigne et… | rédigée, à aligner | 1re-a-francais-integration-commentaire-analyse-texte (V) |
+| 85 | Production des textes : Activités d’intégration sur la formulation de l’idée gé… | rédigée, à aligner | 1re-a-francais-integration-commentaire-idee-generale (V) |
+| 86 | Production des textes : Activités d’intégration sur l’élaboration du plan détai… | rédigée, à aligner | 1re-a-francais-integration-commentaire-plan-detaille (V) |
 | 87 | Réception des textes : Balafon ( lecture méthodique du texte n°1) | lecture |  |
 | 88 | Réception des textes : Balafon ( lecture méthodique du texte n°2) | lecture |  |
-| 89 | Langue française : Les figures d’amplification et d’atténuation ( hyperbole, li… | rédigée | 1re-a-francais-amplification-attenuation (V) |
+| 89 | Langue française : Les figures d’amplification et d’atténuation ( hyperbole, li… | rédigée, à aligner | 1re-a-francais-amplification-attenuation (V) |
 | 90 | Compte rendu | non-leçon |  |
 | 91 | Remédiation | non-leçon |  |
 | 92 | Réception des textes : Balafon (lecture méthodique du texte n°3) | lecture |  |
 | 93 | Réception des textes : Balafon (lecture méthodique du texte n°4) | lecture |  |
-| 94 | Langue française : Le lexique commun, le lexique spécialisé. | rédigée | 1re-a-francais-lexique-specialise (V) |
-| 95 | Production des textes : compte rendu oral (préparation). | rédigée | 1re-a-francais-compte-rendu-oral-preparation (V) |
-| 96 | Production des textes : compte rendu oral (production). | rédigée | 1re-a-francais-compte-rendu-oral-production (V) |
+| 94 | Langue française : Le lexique commun, le lexique spécialisé. | rédigée, à aligner | 1re-a-francais-lexique-specialise (V) |
+| 95 | Production des textes : compte rendu oral (préparation). | rédigée, à aligner | 1re-a-francais-compte-rendu-oral-preparation (V) |
+| 96 | Production des textes : compte rendu oral (production). | rédigée, à aligner | 1re-a-francais-compte-rendu-oral-production (V) |
 | 97 | Réception des textes : Groupement de textes (lecture méthodique du texte n° 3) | lecture |  |
 | 98 | Réception des textes : Groupement de textes (bilan de l’étude du groupement de … | non-leçon |  |
 | 99 | Compte rendu | non-leçon |  |
 | 100 | Remédiation | non-leçon |  |
 | 101 | Réception des textes : Le Lion et la perle (Activités augurales) | non-leçon |  |
 | 102 | Réception des textes : Le lion et la perle (texte ouvroir) | lecture |  |
-| 103 | Langue française : Le texte théâtral (dialogue, monologue et tirade) | rédigée | 1re-a-francais-texte-theatral (V) |
-| 104 | Production des textes : Exposé oral (préparation et présentation) | rédigée | 1re-a-francais-expose-oral (V) |
-| 105 | Production des textes : Contraction de texte (structure argumentative du texte) | rédigée | 1re-a-francais-contraction-structure-argumentative (V) |
-| 106 | Langue française : Les tonalités dramatique et satirique | rédigée | 1re-a-francais-tonalites-dramatique-satirique (V) |
+| 103 | Langue française : Le texte théâtral (dialogue, monologue et tirade) | rédigée, à aligner | 1re-a-francais-texte-theatral (V) |
+| 104 | Production des textes : Exposé oral (préparation et présentation) | rédigée, à aligner | 1re-a-francais-expose-oral (V) |
+| 105 | Production des textes : Contraction de texte (structure argumentative du texte) | rédigée, à aligner | 1re-a-francais-contraction-structure-argumentative (V) |
+| 106 | Langue française : Les tonalités dramatique et satirique | rédigée, à aligner | 1re-a-francais-tonalites-dramatique-satirique (V) |
 | 107 | Production des textes : Contraction de texte ( les techniques de réduction) | rédigée | 1re-a-francais-contraction-resume (V) |
-| 108 | Production des textes : Contraction de texte ( techniques de rédaction du résum… | rédigée | 1re-a-francais-contraction-techniques-redaction-resume (V) |
+| 108 | Production des textes : Contraction de texte ( techniques de rédaction du résum… | rédigée, à aligner | 1re-a-francais-contraction-techniques-redaction-resume (V) |
 | 109 | Réception des textes : Le Lion et la perle (Contrôle de lecture et compte rendu) | non-leçon |  |
 | 110 | Réception des textes : Le Lion et la perle (lecture méthodique n°1) | lecture |  |
 | 111 | Langue française : Les tonalités lyrique, pathétique et ironique | rédigée | 1re-a-francais-tonalites (V) |
-| 112 | Production des textes : Contraction de texte ( rédaction du résumé) | rédigée | 1re-a-francais-contraction-redaction-resume (V) |
-| 113 | Production des textes : Contraction de texte ( amélioration de la production du… | rédigée | 1re-a-francais-contraction-amelioration-resume (V) |
+| 112 | Production des textes : Contraction de texte ( rédaction du résumé) | rédigée, à aligner | 1re-a-francais-contraction-redaction-resume (V) |
+| 113 | Production des textes : Contraction de texte ( amélioration de la production du… | rédigée, à aligner | 1re-a-francais-contraction-amelioration-resume (V) |
 | 114 | Réception des textes : Le Lion et la perle (lecture méthodique n°2) | lecture |  |
 | 115 | Réception des textes : Le Lion et la perle (lecture méthodique n°3) | lecture |  |
-| 116 | Production des textes : Activités d’intégration sur la structure argumentative … | rédigée | 1re-a-francais-integration-contraction-structure-resume (V) |
-| 117 | Production des textes : Activités d’intégration sur les techniques de reformula… | rédigée | 1re-a-francais-integration-contraction-reformulation (V) |
-| 118 | Production des textes : Activités d’intégration sur la rédaction du résumé | rédigée | 1re-a-francais-integration-contraction-redaction-resume (V) |
+| 116 | Production des textes : Activités d’intégration sur la structure argumentative … | rédigée, à aligner | 1re-a-francais-integration-contraction-structure-resume (V) |
+| 117 | Production des textes : Activités d’intégration sur les techniques de reformula… | rédigée, à aligner | 1re-a-francais-integration-contraction-reformulation (V) |
+| 118 | Production des textes : Activités d’intégration sur la rédaction du résumé | rédigée, à aligner | 1re-a-francais-integration-contraction-redaction-resume (V) |
 | 119 | Réception des textes : Le lion et la perle (Exposé n°1) | lecture |  |
 | 120 | Réception des textes : Le Lion et la perle (Exposé n°2) | lecture |  |
-| 121 | Langue française : Le texte descriptif (caractéristiques et fonctions) | rédigée | 1re-a-francais-texte-descriptif (V) |
+| 121 | Langue française : Le texte descriptif (caractéristiques et fonctions) | rédigée, à aligner | 1re-a-francais-texte-descriptif (V) |
 | 122 | Compte rendu | non-leçon |  |
 | 123 | Remédiation | non-leçon |  |
 | 124 | Réception des textes : Le Lion et la perle (lecture méthodique n°4) | lecture |  |
 | 125 | Réception des textes : Le Lion et la perle (lecture méthodique n°5) | lecture |  |
-| 126 | Langue française : Le texte explicatif (caractéristiques) | rédigée | 1re-a-francais-texte-explicatif-visees (V) |
+| 126 | Langue française : Le texte explicatif (caractéristiques) | rédigée, à aligner | 1re-a-francais-texte-explicatif-visees (V) |
 | 127 | Production des textes : Contraction de texte (structure argumentative du texte) | doublon (rang 105) |  |
 | 128 | Production des textes : Contraction de texte (technique de réduction) | manquante |  |
 | 129 | Réception des textes : Le Lion et la perle (inscription de l’œuvre dans son con… | manquante |  |
 | 130 | Réception des textes : Le Lion et la perle (évaluation de l’étude de l’œuvre) | non-leçon |  |
-| 131 | Production des textes : Contraction de texte (technique de rédaction de l’analy… | rédigée | 1re-a-francais-contraction-technique-analyse (V) |
-| 132 | Production des textes : Contraction de texte (rédaction de l’analyse) | rédigée | 1re-a-francais-contraction-redaction-analyse (V) |
-| 133 | Production des textes : Contraction de texte (amélioration de la rédaction de l… | rédigée | 1re-a-francais-contraction-amelioration-analyse (V) |
-| 134 | Production des textes : Activités d’intégration sur la structure argumentative … | rédigée | 1re-a-francais-integration-contraction-structure-analyse (V) |
-| 135 | Production des textes : Activités d’intégration sur la technique de rédaction d… | rédigée | 1re-a-francais-integration-contraction-technique-analyse (V) |
-| 136 | Production des textes : Activités d’intégration sur la rédaction de l’analyse d… | rédigée | 1re-a-francais-integration-contraction-redaction-analyse (V) |
+| 131 | Production des textes : Contraction de texte (technique de rédaction de l’analy… | rédigée, à aligner | 1re-a-francais-contraction-technique-analyse (V) |
+| 132 | Production des textes : Contraction de texte (rédaction de l’analyse) | rédigée, à aligner | 1re-a-francais-contraction-redaction-analyse (V) |
+| 133 | Production des textes : Contraction de texte (amélioration de la rédaction de l… | rédigée, à aligner | 1re-a-francais-contraction-amelioration-analyse (V) |
+| 134 | Production des textes : Activités d’intégration sur la structure argumentative … | rédigée, à aligner | 1re-a-francais-integration-contraction-structure-analyse (V) |
+| 135 | Production des textes : Activités d’intégration sur la technique de rédaction d… | rédigée, à aligner | 1re-a-francais-integration-contraction-technique-analyse (V) |
+| 136 | Production des textes : Activités d’intégration sur la rédaction de l’analyse d… | rédigée, à aligner | 1re-a-francais-integration-contraction-redaction-analyse (V) |
 | 137 | Compte rendu | non-leçon |  |
 | 138 | remédiation | non-leçon |  |
 
@@ -1418,23 +1420,23 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
 | 1 | Speaking: Exchanges information about interacting with mates, neighbours, adult… | manquante |  |
-| 2 | Grammar: Modals: can/may (permission), can/could (possibility), ought to/ought … | rédigée | 1re-a-anglais-modals (V) |
-| 3 | Vocabulary: Words and expressions related to interacting with mates, neighbours… | rédigée | 1re-a-anglais-community-celebrations (V) |
+| 2 | Grammar: Modals: can/may (permission), can/could (possibility), ought to/ought … | rédigée, à aligner | 1re-a-anglais-modals (V) |
+| 3 | Vocabulary: Words and expressions related to interacting with mates, neighbours… | rédigée, à aligner | 1re-a-anglais-community-celebrations (V) |
 | 4 | Listening: Texts about taking part in communal work. | rédigée | 1re-a-anglais-listening-communal-work (V) |
-| 5 | Grammar: Expressing purpose/result/obligation/preference, etc., let's/let's not… | rédigée | 1re-a-anglais-purpose-result (V) |
+| 5 | Grammar: Expressing purpose/result/obligation/preference, etc., let's/let's not… | rédigée, à aligner | 1re-a-anglais-purpose-result (V) |
 | 6 | Vocabulary: Words and expressions related to taking part in communal work. | manquante |  |
-| 7 | Reading: Texts about settling community disputes. | rédigée | 1re-a-anglais-reading-disputes (V) |
-| 8 | Grammar: Prepositions and prepositional phrases (place, time, manner, and direc… | rédigée | 1re-a-anglais-prepositions (V) |
+| 7 | Reading: Texts about settling community disputes. | rédigée, à aligner | 1re-a-anglais-reading-disputes (V) |
+| 8 | Grammar: Prepositions and prepositional phrases (place, time, manner, and direc… | rédigée, à aligner | 1re-a-anglais-prepositions (V) |
 | 9 | Vocabulary: Words and expressions related to settling community disputes. | manquante |  |
-| 10 | Grammar: Conditionals (1,2,3) | rédigée | 1re-a-anglais-conditionals (V) |
+| 10 | Grammar: Conditionals (1,2,3) | rédigée, à aligner | 1re-a-anglais-conditionals (V) |
 | 11 | Vocabulary: Words and expressions related to taking part in recreational activi… | manquante |  |
 | 12 | Writing: Compositions about taking part in recreational activities. | rédigée | 1re-a-anglais-writing-recreational-activities (V) |
 | 13 | INTEGRATION ACTIVITIES, EVALUATION,REMEDIATION | non-leçon |  |
 | 14 | Speaking: Exchanges information about buying and selling articles/foodstuff at … | manquante |  |
-| 15 | Grammar: Polite requests/suggestions: let me+bare infintive, please/could you (… | rédigée | 1re-a-anglais-polite-requests (V) |
-| 16 | Vocabulary: Words and expressions related to buying and selling articles/foodst… | rédigée | 1re-a-anglais-buying-selling (V) |
+| 15 | Grammar: Polite requests/suggestions: let me+bare infintive, please/could you (… | rédigée, à aligner | 1re-a-anglais-polite-requests (V) |
+| 16 | Vocabulary: Words and expressions related to buying and selling articles/foodst… | rédigée, à aligner | 1re-a-anglais-buying-selling (V) |
 | 17 | Listening: Texts about requesting for services. | rédigée | 1re-a-anglais-listening-requesting-services (V) |
-| 18 | Grammar: Determiners and quantifiers: some (of), any (of), much, all (of), both… | rédigée | 1re-a-anglais-quantifiers (V) |
+| 18 | Grammar: Determiners and quantifiers: some (of), any (of), much, all (of), both… | rédigée, à aligner | 1re-a-anglais-quantifiers (V) |
 | 19 | Vocabulary: Words and expression requesting for services. | manquante |  |
 | 20 | Reading: Texts on managing personal finances. | rédigée | 1re-a-anglais-reading-personal-finances (V) |
 | 21 | Grammar: Adjectives as nouns: "So do I", "neither did he". | rédigée | 1re-a-anglais-so-neither (V) |
@@ -1489,13 +1491,13 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Équations et inéquations associées aux fonctions homographiques. | rédigée | 1re-a-maths-r01 (V) |
-| 2 | Tableau des signes d’un quotient | rédigée | 1re-a-maths-r02 (V) |
-| 3 | Équations du second degré dans IR. | rédigée | 1re-a-maths-r03 (V) |
-| 4 | Signes d’un polynôme ax²+bx+c . | rédigée | 1re-a-maths-r04 (V) |
-| 5 | Inéquations du second degré dans IR. | rédigée | 1re-a-maths-r05 (V) |
-| 6 | Système d’équations du premier degré dans IR² | rédigée | 1re-a-maths-r06 (V) |
-| 7 | Activités d'intégration | rédigée | 1re-a-maths-r07 (V) |
+| 1 | Équations et inéquations associées aux fonctions homographiques. | rédigée, à aligner | 1re-a-maths-r01 (V) |
+| 2 | Tableau des signes d’un quotient | rédigée, à aligner | 1re-a-maths-r02 (V) |
+| 3 | Équations du second degré dans IR. | rédigée, à aligner | 1re-a-maths-r03 (V) |
+| 4 | Signes d’un polynôme ax²+bx+c . | rédigée, à aligner | 1re-a-maths-r04 (V) |
+| 5 | Inéquations du second degré dans IR. | rédigée, à aligner | 1re-a-maths-r05 (V) |
+| 6 | Système d’équations du premier degré dans IR² | rédigée, à aligner | 1re-a-maths-r06 (V) |
+| 7 | Activités d'intégration | rédigée, à aligner | 1re-a-maths-r07 (V) |
 | 8 | Compléments sur les ensembles finis : | rédigée | 1re-a-maths-r08 (V) |
 | 9 | p- listes d’éléments d’un ensemble (p-uplets). | rédigée | 1re-a-maths-r09 (V) |
 | 10 | Arrangements. | rédigée | 1re-a-maths-r10 (V) |
@@ -1506,38 +1508,38 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 15 | Permutations. | rédigée | 1re-a-maths-r15 (V) |
 | 16 | Combinaisons | rédigée | 1re-a-maths-r16 (V) |
 | 17 | Activités d'intégration | rédigée | 1re-a-maths-r17 (V) |
-| 18 | Parité d’une fonction, | rédigée | 1re-a-maths-r18 (V) |
-| 19 | Éléments de symétrie de la courbe d’une fonction sur un domaine borné. | rédigée | 1re-a-maths-r19 (V) |
-| 20 | Activités d'intégration | rédigée | 1re-a-maths-r20 (V) |
-| 21 | Caractères Statistiques discrets. | rédigée | 1re-a-maths-r21 (V) |
-| 22 | Caractères Statistiques regroupés en classes d’égales amplitudes | rédigée | 1re-a-maths-r22 (V) |
-| 23 | Approche intuitive des notions de limite | rédigée | 1re-a-maths-r23 (V) |
-| 24 | Continuité | rédigée | 1re-a-maths-r24 (V) |
-| 25 | Caractères Statistiques discrets. | rédigée | 1re-a-maths-r25 (V) |
-| 26 | Caractères Statistiques regroupés en classes d’égales amplitudes | rédigée | 1re-a-maths-r26 (V) |
-| 27 | Caractères Statistiques discrets. | rédigée | 1re-a-maths-r27 (V) |
-| 28 | Caractères Statistiques regroupés en classes d’égales amplitudes | rédigée | 1re-a-maths-r28 (V) |
-| 29 | Activités d'intégration | rédigée | 1re-a-maths-r29 (V) |
-| 30 | Caractéristiques de positions : Moyenne et Médiane. | rédigée | 1re-a-maths-r30 (V) |
-| 31 | Caractéristiques de dispersion : Variance et écart type. | rédigée | 1re-a-maths-r31 (V) |
-| 32 | Caractéristiques de positions : Moyenne et Médiane. | rédigée | 1re-a-maths-r32 (V) |
-| 33 | Caractéristiques de dispersion : Variance et écart type. | rédigée | 1re-a-maths-r33 (V) |
-| 34 | Tableaux des effectifs cumulés croissants et tableaux des effectifs cumulés déc… | rédigée | 1re-a-maths-r34 (V) |
-| 35 | Tableaux des Fréquences cumulées croissantes et tableau des fréquences cumulées… | rédigée | 1re-a-maths-r35 (V) |
-| 36 | Tableaux des effectifs cumulés croissants et tableaux des effectifs cumulés déc… | rédigée | 1re-a-maths-r36 (V) |
-| 37 | Tableaux des Fréquences cumulées croissantes et tableau des fréquences cumulées… | rédigée | 1re-a-maths-r37 (V) |
-| 38 | Activités d'intégration | rédigée | 1re-a-maths-r38 (V) |
-| 39 | Représentations graphiques : | rédigée | 1re-a-maths-r39 (V) |
-| 40 | Activités d'intégration | rédigée | 1re-a-maths-r40 (V) |
-| 41 | Dérivation : Nombre dérivé ; Équation de la tangente | rédigée | 1re-a-maths-r41 (V) |
-| 42 | Fonctions dérivées: Définition ; Dérivées des fonctions élémentaires | rédigée | 1re-a-maths-r42 (V) |
-| 43 | Dérivation : Nombre dérivé ; Équation de la tangente | rédigée | 1re-a-maths-r43 (V) |
-| 44 | Fonctions dérivées: Définition ; Dérivées des fonctions élémentaires | rédigée | 1re-a-maths-r44 (V) |
-| 45 | Dérivées et opérations sur les fonctions. | rédigée | 1re-a-maths-r45 (V) |
-| 46 | Activités d'intégration | rédigée | 1re-a-maths-r46 (V) |
-| 47 | Étude de fonctions polynômes et homographiques définies sur un intervalle borné. | rédigée | 1re-a-maths-r47 (V) |
-| 48 | Fonctions et transformations usuelles. | rédigée | 1re-a-maths-r48 (V) |
-| 49 | Activités d'intégration | rédigée | 1re-a-maths-r49 (V) |
+| 18 | Parité d’une fonction, | rédigée, à aligner | 1re-a-maths-r18 (V) |
+| 19 | Éléments de symétrie de la courbe d’une fonction sur un domaine borné. | rédigée, à aligner | 1re-a-maths-r19 (V) |
+| 20 | Activités d'intégration | rédigée, à aligner | 1re-a-maths-r20 (V) |
+| 21 | Caractères Statistiques discrets. | rédigée, à aligner | 1re-a-maths-r21 (V) |
+| 22 | Caractères Statistiques regroupés en classes d’égales amplitudes | rédigée, à aligner | 1re-a-maths-r22 (V) |
+| 23 | Approche intuitive des notions de limite | rédigée, à aligner | 1re-a-maths-r23 (V) |
+| 24 | Continuité | rédigée, à aligner | 1re-a-maths-r24 (V) |
+| 25 | Caractères Statistiques discrets. | rédigée, à aligner | 1re-a-maths-r25 (V) |
+| 26 | Caractères Statistiques regroupés en classes d’égales amplitudes | rédigée, à aligner | 1re-a-maths-r26 (V) |
+| 27 | Caractères Statistiques discrets. | rédigée, à aligner | 1re-a-maths-r27 (V) |
+| 28 | Caractères Statistiques regroupés en classes d’égales amplitudes | rédigée, à aligner | 1re-a-maths-r28 (V) |
+| 29 | Activités d'intégration | rédigée, à aligner | 1re-a-maths-r29 (V) |
+| 30 | Caractéristiques de positions : Moyenne et Médiane. | rédigée, à aligner | 1re-a-maths-r30 (V) |
+| 31 | Caractéristiques de dispersion : Variance et écart type. | rédigée, à aligner | 1re-a-maths-r31 (V) |
+| 32 | Caractéristiques de positions : Moyenne et Médiane. | rédigée, à aligner | 1re-a-maths-r32 (V) |
+| 33 | Caractéristiques de dispersion : Variance et écart type. | rédigée, à aligner | 1re-a-maths-r33 (V) |
+| 34 | Tableaux des effectifs cumulés croissants et tableaux des effectifs cumulés déc… | rédigée, à aligner | 1re-a-maths-r34 (V) |
+| 35 | Tableaux des Fréquences cumulées croissantes et tableau des fréquences cumulées… | rédigée, à aligner | 1re-a-maths-r35 (V) |
+| 36 | Tableaux des effectifs cumulés croissants et tableaux des effectifs cumulés déc… | rédigée, à aligner | 1re-a-maths-r36 (V) |
+| 37 | Tableaux des Fréquences cumulées croissantes et tableau des fréquences cumulées… | rédigée, à aligner | 1re-a-maths-r37 (V) |
+| 38 | Activités d'intégration | rédigée, à aligner | 1re-a-maths-r38 (V) |
+| 39 | Représentations graphiques : | rédigée, à aligner | 1re-a-maths-r39 (V) |
+| 40 | Activités d'intégration | rédigée, à aligner | 1re-a-maths-r40 (V) |
+| 41 | Dérivation : Nombre dérivé ; Équation de la tangente | rédigée, à aligner | 1re-a-maths-r41 (V) |
+| 42 | Fonctions dérivées: Définition ; Dérivées des fonctions élémentaires | rédigée, à aligner | 1re-a-maths-r42 (V) |
+| 43 | Dérivation : Nombre dérivé ; Équation de la tangente | rédigée, à aligner | 1re-a-maths-r43 (V) |
+| 44 | Fonctions dérivées: Définition ; Dérivées des fonctions élémentaires | rédigée, à aligner | 1re-a-maths-r44 (V) |
+| 45 | Dérivées et opérations sur les fonctions. | rédigée, à aligner | 1re-a-maths-r45 (V) |
+| 46 | Activités d'intégration | rédigée, à aligner | 1re-a-maths-r46 (V) |
+| 47 | Étude de fonctions polynômes et homographiques définies sur un intervalle borné. | rédigée, à aligner | 1re-a-maths-r47 (V) |
+| 48 | Fonctions et transformations usuelles. | rédigée, à aligner | 1re-a-maths-r48 (V) |
+| 49 | Activités d'intégration | rédigée, à aligner | 1re-a-maths-r49 (V) |
 
 </details>
 
@@ -1545,32 +1547,32 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | L’Europe de la renaissance | rédigée | 1re-a-histoire-renaissance (V) |
-| 2 | L’industrialisation de l’Europe | rédigée | 1re-a-histoire-industrialisation (V) |
-| 3 | Les fondements de l’impérialisme européen | rédigée | 1re-a-histoire-imperialisme (V) |
-| 4 | Dossier 1 : La deuxième conférence de Berlin | rédigée | 1re-a-histoire-deuxieme-conference-berlin (V) |
-| 5 | Les conquêtes françaises | rédigée | 1re-a-histoire-conquetes-francaises (V) |
-| 6 | Les conquêtes anglaises | rédigée | 1re-a-histoire-conquetes-anglaises (V) |
-| 7 | Les conquêtes des autres puissances | rédigée | 1re-a-histoire-conquetes-autres-puissances (V) |
-| 8 | Les réactions africaines face aux agressions européennes : résistances et colla… | rédigée | 1re-a-histoire-reactions-africaines (V) |
-| 9 | L’exploitation économique des colonies | rédigée | 1re-a-histoire-exploitation-colonies (V) |
-| 10 | La Chine : des traités inégaux à l’éveil du nationalisme | rédigée | 1re-a-histoire-chine-traites (V) |
-| 11 | L’impérialisme européen en Inde et en Indochine | rédigée | 1re-a-histoire-inde-indochine (V) |
-| 12 | La Première Guerre mondiale | rédigée | 1re-a-histoire-premiere-guerre (V) |
-| 13 | Dossier 2 : L’Afrique dans la Première Guerre mondiale | rédigée | 1re-a-histoire-afrique-premiere-guerre (V) |
-| 14 | Le règlement de la Première Guerre mondiale | rédigée | 1re-a-histoire-reglement-premiere-guerre (V) |
-| 15 | La crise économique de 1929 | rédigée | 1re-a-histoire-crise-1929 (V) |
-| 16 | Dossier 3 : La résolution de la crise économique de 1929 | rédigée | 1re-a-histoire-resolution-crise-1929 (V) |
-| 17 | Les mouvements migratoires des peuples | rédigée | 1re-a-histoire-migrations-peuples (V) |
-| 18 | La constitution des premières entités politiques | rédigée | 1re-a-histoire-premieres-entites-politiques (V) |
-| 19 | TD1 : L’organisation d’une chefferie de la localité où se trouve l’établissement | rédigée | 1re-a-histoire-td-chefferie (V) |
-| 20 | TD2 : Le patrimoine culturel du terroir de l’apprenant | rédigée | 1re-a-histoire-td-patrimoine (V) |
-| 21 | Le Cameroun au centre des intérêts européens | rédigée | 1re-a-histoire-cameroun-interets-europeens (V) |
-| 22 | La constitution de l’entité territoriale « Cameroun » au XIXe siècle | rédigée | 1re-a-histoire-entite-territoriale-cameroun (V) |
-| 23 | Les Camerounais face à une administration étrangère | rédigée | 1re-a-histoire-face-administration-etrangere (V) |
-| 24 | La partition du Cameroun : une conséquence de la Première Guerre mondiale | rédigée | 1re-a-histoire-partition-cameroun (V) |
-| 25 | La vie des Camerounais dans le territoire sous administration française | rédigée | 1re-a-histoire-vie-administration-francaise (V) |
-| 26 | La vie des Camerounais dans le territoire sous administration anglaise | rédigée | 1re-a-histoire-vie-administration-anglaise (V) |
+| 1 | L’Europe de la renaissance | rédigée, à aligner | 1re-a-histoire-renaissance (V) |
+| 2 | L’industrialisation de l’Europe | rédigée, à aligner | 1re-a-histoire-industrialisation (V) |
+| 3 | Les fondements de l’impérialisme européen | rédigée, à aligner | 1re-a-histoire-imperialisme (V) |
+| 4 | Dossier 1 : La deuxième conférence de Berlin | rédigée, à aligner | 1re-a-histoire-deuxieme-conference-berlin (V) |
+| 5 | Les conquêtes françaises | rédigée, à aligner | 1re-a-histoire-conquetes-francaises (V) |
+| 6 | Les conquêtes anglaises | rédigée, à aligner | 1re-a-histoire-conquetes-anglaises (V) |
+| 7 | Les conquêtes des autres puissances | rédigée, à aligner | 1re-a-histoire-conquetes-autres-puissances (V) |
+| 8 | Les réactions africaines face aux agressions européennes : résistances et colla… | rédigée, à aligner | 1re-a-histoire-reactions-africaines (V) |
+| 9 | L’exploitation économique des colonies | rédigée, à aligner | 1re-a-histoire-exploitation-colonies (V) |
+| 10 | La Chine : des traités inégaux à l’éveil du nationalisme | rédigée, à aligner | 1re-a-histoire-chine-traites (V) |
+| 11 | L’impérialisme européen en Inde et en Indochine | rédigée, à aligner | 1re-a-histoire-inde-indochine (V) |
+| 12 | La Première Guerre mondiale | rédigée, à aligner | 1re-a-histoire-premiere-guerre (V) |
+| 13 | Dossier 2 : L’Afrique dans la Première Guerre mondiale | rédigée, à aligner | 1re-a-histoire-afrique-premiere-guerre (V) |
+| 14 | Le règlement de la Première Guerre mondiale | rédigée, à aligner | 1re-a-histoire-reglement-premiere-guerre (V) |
+| 15 | La crise économique de 1929 | rédigée, à aligner | 1re-a-histoire-crise-1929 (V) |
+| 16 | Dossier 3 : La résolution de la crise économique de 1929 | rédigée, à aligner | 1re-a-histoire-resolution-crise-1929 (V) |
+| 17 | Les mouvements migratoires des peuples | rédigée, à aligner | 1re-a-histoire-migrations-peuples (V) |
+| 18 | La constitution des premières entités politiques | rédigée, à aligner | 1re-a-histoire-premieres-entites-politiques (V) |
+| 19 | TD1 : L’organisation d’une chefferie de la localité où se trouve l’établissement | rédigée, à aligner | 1re-a-histoire-td-chefferie (V) |
+| 20 | TD2 : Le patrimoine culturel du terroir de l’apprenant | rédigée, à aligner | 1re-a-histoire-td-patrimoine (V) |
+| 21 | Le Cameroun au centre des intérêts européens | rédigée, à aligner | 1re-a-histoire-cameroun-interets-europeens (V) |
+| 22 | La constitution de l’entité territoriale « Cameroun » au XIXe siècle | rédigée, à aligner | 1re-a-histoire-entite-territoriale-cameroun (V) |
+| 23 | Les Camerounais face à une administration étrangère | rédigée, à aligner | 1re-a-histoire-face-administration-etrangere (V) |
+| 24 | La partition du Cameroun : une conséquence de la Première Guerre mondiale | rédigée, à aligner | 1re-a-histoire-partition-cameroun (V) |
+| 25 | La vie des Camerounais dans le territoire sous administration française | rédigée, à aligner | 1re-a-histoire-vie-administration-francaise (V) |
+| 26 | La vie des Camerounais dans le territoire sous administration anglaise | rédigée, à aligner | 1re-a-histoire-vie-administration-anglaise (V) |
 
 </details>
 
@@ -1578,26 +1580,26 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | La croissance démographique | rédigée | 1re-a-geo-croissance-demographique (V) |
-| 2 | TP1 : La carte des inégalités de la répartition de la population | rédigée | 1re-a-geo-tp-carte-repartition-population (V) |
-| 3 | Les problèmes démographiques dans le monde | rédigée | 1re-a-geo-problemes-demographiques (V) |
-| 4 | Dossier 1: les politiques démographiques | rédigée | 1re-a-geo-politiques-demographiques (V) |
-| 5 | Les migrations | rédigée | 1re-a-geo-migrations (V) |
-| 6 | Problèmes et incidence socioéconomiques des migrations | rédigée | 1re-a-geo-incidences-migrations (V) |
-| 7 | Les tentatives de règlement des problèmes migratoires | rédigée | 1re-a-geo-reglement-migrations (V) |
-| 8 | La ville et expansion urbaine | rédigée | 1re-a-geo-ville-expansion (V) |
-| 9 | Les problèmes urbains | rédigée | 1re-a-geo-problemes-urbains (V) |
-| 10 | Dossier 2: les relations villes campagnes | rédigée | 1re-a-geo-relations-villes-campagnes (V) |
-| 11 | L’agriculture | rédigée | 1re-a-geo-agriculture-monde (V) |
-| 12 | L’élevage | rédigée | 1re-a-geo-elevage (V) |
-| 13 | La pêche | rédigée | 1re-a-geo-peche (V) |
-| 14 | TD1 : Quelques problèmes agropastoraux et piscicoles | rédigée | 1re-a-geo-td-problemes-agropastoraux (V) |
-| 15 | Dossier 3: La question fonciere dans la pratique des activités agropastorales e… | rédigée | 1re-a-geo-question-fonciere (V) |
-| 16 | Dossier 4: la commercialisation des produits agricoles et tropicaux | rédigée | 1re-a-geo-commercialisation-produits-agricoles (V) |
-| 17 | L’artisanat | rédigée | 1re-a-geo-artisanat-monde (V) |
-| 18 | TD2 : Les solutions aux problèmes de l’artisanat | rédigée | 1re-a-geo-td-solutions-artisanat (V) |
-| 19 | L’industrie | rédigée | 1re-a-geo-industrie-monde (V) |
-| 20 | TD3 : Les solutions aux problèmes de l’industrie / | rédigée | 1re-a-geo-td-solutions-industrie (V) |
+| 1 | La croissance démographique | rédigée, à aligner | 1re-a-geo-croissance-demographique (V) |
+| 2 | TP1 : La carte des inégalités de la répartition de la population | rédigée, à aligner | 1re-a-geo-tp-carte-repartition-population (V) |
+| 3 | Les problèmes démographiques dans le monde | rédigée, à aligner | 1re-a-geo-problemes-demographiques (V) |
+| 4 | Dossier 1: les politiques démographiques | rédigée, à aligner | 1re-a-geo-politiques-demographiques (V) |
+| 5 | Les migrations | rédigée, à aligner | 1re-a-geo-migrations (V) |
+| 6 | Problèmes et incidence socioéconomiques des migrations | rédigée, à aligner | 1re-a-geo-incidences-migrations (V) |
+| 7 | Les tentatives de règlement des problèmes migratoires | rédigée, à aligner | 1re-a-geo-reglement-migrations (V) |
+| 8 | La ville et expansion urbaine | rédigée, à aligner | 1re-a-geo-ville-expansion (V) |
+| 9 | Les problèmes urbains | rédigée, à aligner | 1re-a-geo-problemes-urbains (V) |
+| 10 | Dossier 2: les relations villes campagnes | rédigée, à aligner | 1re-a-geo-relations-villes-campagnes (V) |
+| 11 | L’agriculture | rédigée, à aligner | 1re-a-geo-agriculture-monde (V) |
+| 12 | L’élevage | rédigée, à aligner | 1re-a-geo-elevage (V) |
+| 13 | La pêche | rédigée, à aligner | 1re-a-geo-peche (V) |
+| 14 | TD1 : Quelques problèmes agropastoraux et piscicoles | rédigée, à aligner | 1re-a-geo-td-problemes-agropastoraux (V) |
+| 15 | Dossier 3: La question fonciere dans la pratique des activités agropastorales e… | rédigée, à aligner | 1re-a-geo-question-fonciere (V) |
+| 16 | Dossier 4: la commercialisation des produits agricoles et tropicaux | rédigée, à aligner | 1re-a-geo-commercialisation-produits-agricoles (V) |
+| 17 | L’artisanat | rédigée, à aligner | 1re-a-geo-artisanat-monde (V) |
+| 18 | TD2 : Les solutions aux problèmes de l’artisanat | rédigée, à aligner | 1re-a-geo-td-solutions-artisanat (V) |
+| 19 | L’industrie | rédigée, à aligner | 1re-a-geo-industrie-monde (V) |
+| 20 | TD3 : Les solutions aux problèmes de l’industrie / | rédigée, à aligner | 1re-a-geo-td-solutions-industrie (V) |
 
 </details>
 
@@ -1605,24 +1607,24 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Les droits de l’homme | rédigée | 1re-a-ecm-r01 (V) |
-| 2 | Les institutions de protection des droits de l’homme | rédigée | 1re-a-ecm-r02 (V) |
-| 3 | TD1 : Etude d’une structure locale de promotion des droits de l’homme. | rédigée | 1re-a-ecm-r03 (V) |
-| 4 | Le concept d’intégrité morale | rédigée | 1re-a-ecm-r04 (V) |
-| 5 | Les institutions de promotion et de préservation de l’intégrité morale au Camer… | rédigée | 1re-a-ecm-r05 (V) |
-| 6 | TD2 : l’intégrité morale en milieu scolaire | rédigée | 1re-a-ecm-r06 (V) |
-| 7 | Les médias et leur impact sur l’opinion publique | rédigée | 1re-a-ecm-r07 (V) |
-| 8 | La protection de l’opinion publique au Cameroun | rédigée | 1re-a-ecm-r08 (V) |
-| 9 | TD3 : La publicité dans les médias | rédigée | 1re-a-ecm-r09 (V) |
-| 10 | Les atteintes à l’intégrité physique, morale, et au patrimoine | rédigée | 1re-a-ecm-r10 (V) |
-| 11 | L’Extrémisme violent | rédigée | 1re-a-ecm-r11 (V) |
-| 12 | La notion de paix | rédigée | 1re-a-ecm-r12 (V) |
-| 13 | TD4 : Les symboles de la paix au Cameroun (enquêtes) | rédigée | 1re-a-ecm-r13 (V) |
-| 14 | Les stratégies de promotion de la paix | rédigée | 1re-a-ecm-r14 (V) |
-| 15 | Le règlement pacifique des différends | rédigée | 1re-a-ecm-r15 (V) |
-| 16 | Dossier 2 : La lutte contre l’extrémisme violent et l’extrémisme au Cameroun | rédigée | 1re-a-ecm-r16 (V) |
-| 17 | L’importance du vivre ensemble au Cameroun | rédigée | 1re-a-ecm-r17 (V) |
-| 18 | Dossier3 : La commission nationale pour la promotion du bilinguisme et du multi… | rédigée | 1re-a-ecm-r18 (V) |
+| 1 | Les droits de l’homme | rédigée, à aligner | 1re-a-ecm-r01 (V) |
+| 2 | Les institutions de protection des droits de l’homme | rédigée, à aligner | 1re-a-ecm-r02 (V) |
+| 3 | TD1 : Etude d’une structure locale de promotion des droits de l’homme. | rédigée, à aligner | 1re-a-ecm-r03 (V) |
+| 4 | Le concept d’intégrité morale | rédigée, à aligner | 1re-a-ecm-r04 (V) |
+| 5 | Les institutions de promotion et de préservation de l’intégrité morale au Camer… | rédigée, à aligner | 1re-a-ecm-r05 (V) |
+| 6 | TD2 : l’intégrité morale en milieu scolaire | rédigée, à aligner | 1re-a-ecm-r06 (V) |
+| 7 | Les médias et leur impact sur l’opinion publique | rédigée, à aligner | 1re-a-ecm-r07 (V) |
+| 8 | La protection de l’opinion publique au Cameroun | rédigée, à aligner | 1re-a-ecm-r08 (V) |
+| 9 | TD3 : La publicité dans les médias | rédigée, à aligner | 1re-a-ecm-r09 (V) |
+| 10 | Les atteintes à l’intégrité physique, morale, et au patrimoine | rédigée, à aligner | 1re-a-ecm-r10 (V) |
+| 11 | L’Extrémisme violent | rédigée, à aligner | 1re-a-ecm-r11 (V) |
+| 12 | La notion de paix | rédigée, à aligner | 1re-a-ecm-r12 (V) |
+| 13 | TD4 : Les symboles de la paix au Cameroun (enquêtes) | rédigée, à aligner | 1re-a-ecm-r13 (V) |
+| 14 | Les stratégies de promotion de la paix | rédigée, à aligner | 1re-a-ecm-r14 (V) |
+| 15 | Le règlement pacifique des différends | rédigée, à aligner | 1re-a-ecm-r15 (V) |
+| 16 | Dossier 2 : La lutte contre l’extrémisme violent et l’extrémisme au Cameroun | rédigée, à aligner | 1re-a-ecm-r16 (V) |
+| 17 | L’importance du vivre ensemble au Cameroun | rédigée, à aligner | 1re-a-ecm-r17 (V) |
+| 18 | Dossier3 : La commission nationale pour la promotion du bilinguisme et du multi… | rédigée, à aligner | 1re-a-ecm-r18 (V) |
 
 </details>
 
@@ -1630,23 +1632,23 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Thèses ethnocentristes occidentales | rédigée | 1re-a-philo-ethnocentrisme (V) |
-| 2 | Les tendances de la Philosophie Africaine | rédigée | 1re-a-philo-tendances-africaine (V) |
-| 3 | La réorientation actuelle du débat philosophique africain | rédigée | 1re-a-philo-reorientation (V) |
-| 4 | Rappel des principes théoriques de la dissertation philosophique | rédigée | 1re-a-philo-dissertation (V) |
+| 1 | Thèses ethnocentristes occidentales | rédigée, à aligner | 1re-a-philo-ethnocentrisme (V) |
+| 2 | Les tendances de la Philosophie Africaine | rédigée, à aligner | 1re-a-philo-tendances-africaine (V) |
+| 3 | La réorientation actuelle du débat philosophique africain | rédigée, à aligner | 1re-a-philo-reorientation (V) |
+| 4 | Rappel des principes théoriques de la dissertation philosophique | rédigée, à aligner | 1re-a-philo-dissertation (V) |
 | 5 | Travaux pratiques de consolidation sur la dissertation philosophique | rédigée | 1re-a-philo-tp-dissertation (V) |
-| 6 | Rappels des principes méthodologiques du commentaire philosophique. | rédigée | 1re-a-philo-commentaire (V) |
+| 6 | Rappels des principes méthodologiques du commentaire philosophique. | rédigée, à aligner | 1re-a-philo-commentaire (V) |
 | 7 | Travaux pratiques de consolidation sur le commentaire philosophique de texte | rédigée | 1re-a-philo-tp-commentaire (V) |
-| 8 | La Conscience (types, caractéristiques, valeur et limites) | rédigée | 1re-a-philo-conscience (V) |
-| 9 | L’Inconscient (découverte de l’Inconscient, types d’inconscient, la théorie de … | rédigée | 1re-a-philo-inconscient (V) |
-| 10 | Définitions (Personnalité, Personnage, Personne,) | rédigée | 1re-a-philo-personne (V) |
+| 8 | La Conscience (types, caractéristiques, valeur et limites) | rédigée, à aligner | 1re-a-philo-conscience (V) |
+| 9 | L’Inconscient (découverte de l’Inconscient, types d’inconscient, la théorie de … | rédigée, à aligner | 1re-a-philo-inconscient (V) |
+| 10 | Définitions (Personnalité, Personnage, Personne,) | rédigée, à aligner | 1re-a-philo-personne (V) |
 | 11 | Facteurs d’édification de la Personnalité | rédigée | 1re-a-philo-personnalite-facteurs (V) |
 | 12 | Valeur de la Personne et perspectives philosophiques (Kant et Mounier) | rédigée | 1re-a-philo-personne-valeur (V) |
-| 13 | Les modes de connaissance d’Autrui | rédigée | 1re-a-philo-connaissance-autrui (V) |
+| 13 | Les modes de connaissance d’Autrui | rédigée, à aligner | 1re-a-philo-connaissance-autrui (V) |
 | 14 | L’intersubjectivité ou la question des rapports avec Autrui | rédigée | 1re-a-philo-intersubjectivite (V) |
 | 15 | Définition et fondement de la Morale | rédigée | 1re-a-philo-morale-fondement (V) |
-| 16 | Les morales de l’intérêt : Epicurisme, Eudémonisme, Utilitarisme | rédigée | 1re-a-philo-morales-interet (V) |
-| 17 | La Morale du devoir | rédigée | 1re-a-philo-morale-devoir (V) |
+| 16 | Les morales de l’intérêt : Epicurisme, Eudémonisme, Utilitarisme | rédigée, à aligner | 1re-a-philo-morales-interet (V) |
+| 17 | La Morale du devoir | rédigée, à aligner | 1re-a-philo-morale-devoir (V) |
 | 18 | Définitions des concepts de Droit et Justice | rédigée | 1re-a-philo-droit-justice (V) |
 | 19 | Fondements du Droit | rédigée | 1re-a-philo-fondements-droit (V) |
 | 20 | Droit et Force | rédigée | 1re-a-philo-droit-force (V) |
@@ -1671,38 +1673,38 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | L'IA dans les métiers et les filières professionnelles | rédigée | 1re-a-info-r01 (V) |
-| 2 | Réalisation d’un projet scolaire assisté par l'IA | rédigée | 1re-a-info-r02 (V) |
-| 3 | Cadre juridique et protection des données face à l'IA | rédigée | 1re-a-info-r03 (V) |
-| 4 | Biais algorithmiques et équité de l'IA | rédigée | 1re-a-info-r04 (V) |
-| 5 | Principes de la sécurité informatique | rédigée | 1re-a-info-r05 (V) |
-| 6 | Protection des données | rédigée | 1re-a-info-r06 (V) |
-| 7 | Protection de l’espace de travail | rédigée | 1re-a-info-r07 (V) |
-| 8 | Utilisation de quelques périphériques | rédigée | 1re-a-info-r08 (V) |
-| 9 | Optimisation des organes de stockage | rédigée | 1re-a-info-r09 (V) |
-| 10 | Saisie et calculs simples dans un tableur | rédigée | 1re-a-info-r10 (V) |
-| 11 | Utilisation des fonctions dans un tableur | rédigée | 1re-a-info-r11 (V) |
-| 12 | Insertion des graphiques et impression | rédigée | 1re-a-info-r12 (V) |
-| 13 | Création d’une diapositive | rédigée | 1re-a-info-r13 (V) |
-| 14 | Enrichissement d’une diapositive | rédigée | 1re-a-info-r14 (V) |
-| 15 | Eléments d’un algorihthme | rédigée | 1re-a-info-r15 (V) |
-| 16 | Structures de contrôle | rédigée | 1re-a-info-r16 (V) |
-| 17 | Exécution d’un algorithme | rédigée | 1re-a-info-r17 (V) |
-| 18 | Organigrammes | rédigée | 1re-a-info-r18 (V) |
-| 19 | Généralités sur le HTML | rédigée | 1re-a-info-r19 (V) |
-| 20 | Mise en forme d'un document HTML | rédigée | 1re-a-info-r20 (V) |
-| 21 | Insertion des images, liens et listes dans une page web | rédigée | 1re-a-info-r21 (V) |
-| 22 | Insertion d’un formulaire dans une page web | rédigée | 1re-a-info-r22 (V) |
-| 23 | Généralités sur l'infographie | rédigée | 1re-a-info-r23 (V) |
-| 24 | Besoins matériels et logiciels en infographie | rédigée | 1re-a-info-r24 (V) |
-| 25 | Introduction au traitement d’images | rédigée | 1re-a-info-r25 (V) |
-| 26 | Manipulation des images | rédigée | 1re-a-info-r26 (V) |
-| 27 | Introduction au traitement de sons et vidéos | rédigée | 1re-a-info-r27 (V) |
-| 28 | Traitement des sons et vidéos | rédigée | 1re-a-info-r28 (V) |
-| 29 | Exemples et services des réseaux sociaux | rédigée | 1re-a-info-r29 (V) |
-| 30 | Exploitation des réseaux sociaux | rédigée | 1re-a-info-r30 (V) |
-| 31 | Initiation au Cloud computing | rédigée | 1re-a-info-r31 (V) |
-| 32 | Notions de base sur la virtualisation | rédigée | 1re-a-info-r32 (V) |
+| 1 | L'IA dans les métiers et les filières professionnelles | rédigée, à aligner | 1re-a-info-r01 (V) |
+| 2 | Réalisation d’un projet scolaire assisté par l'IA | rédigée, à aligner | 1re-a-info-r02 (V) |
+| 3 | Cadre juridique et protection des données face à l'IA | rédigée, à aligner | 1re-a-info-r03 (V) |
+| 4 | Biais algorithmiques et équité de l'IA | rédigée, à aligner | 1re-a-info-r04 (V) |
+| 5 | Principes de la sécurité informatique | rédigée, à aligner | 1re-a-info-r05 (V) |
+| 6 | Protection des données | rédigée, à aligner | 1re-a-info-r06 (V) |
+| 7 | Protection de l’espace de travail | rédigée, à aligner | 1re-a-info-r07 (V) |
+| 8 | Utilisation de quelques périphériques | rédigée, à aligner | 1re-a-info-r08 (V) |
+| 9 | Optimisation des organes de stockage | rédigée, à aligner | 1re-a-info-r09 (V) |
+| 10 | Saisie et calculs simples dans un tableur | rédigée, à aligner | 1re-a-info-r10 (V) |
+| 11 | Utilisation des fonctions dans un tableur | rédigée, à aligner | 1re-a-info-r11 (V) |
+| 12 | Insertion des graphiques et impression | rédigée, à aligner | 1re-a-info-r12 (V) |
+| 13 | Création d’une diapositive | rédigée, à aligner | 1re-a-info-r13 (V) |
+| 14 | Enrichissement d’une diapositive | rédigée, à aligner | 1re-a-info-r14 (V) |
+| 15 | Eléments d’un algorihthme | rédigée, à aligner | 1re-a-info-r15 (V) |
+| 16 | Structures de contrôle | rédigée, à aligner | 1re-a-info-r16 (V) |
+| 17 | Exécution d’un algorithme | rédigée, à aligner | 1re-a-info-r17 (V) |
+| 18 | Organigrammes | rédigée, à aligner | 1re-a-info-r18 (V) |
+| 19 | Généralités sur le HTML | rédigée, à aligner | 1re-a-info-r19 (V) |
+| 20 | Mise en forme d'un document HTML | rédigée, à aligner | 1re-a-info-r20 (V) |
+| 21 | Insertion des images, liens et listes dans une page web | rédigée, à aligner | 1re-a-info-r21 (V) |
+| 22 | Insertion d’un formulaire dans une page web | rédigée, à aligner | 1re-a-info-r22 (V) |
+| 23 | Généralités sur l'infographie | rédigée, à aligner | 1re-a-info-r23 (V) |
+| 24 | Besoins matériels et logiciels en infographie | rédigée, à aligner | 1re-a-info-r24 (V) |
+| 25 | Introduction au traitement d’images | rédigée, à aligner | 1re-a-info-r25 (V) |
+| 26 | Manipulation des images | rédigée, à aligner | 1re-a-info-r26 (V) |
+| 27 | Introduction au traitement de sons et vidéos | rédigée, à aligner | 1re-a-info-r27 (V) |
+| 28 | Traitement des sons et vidéos | rédigée, à aligner | 1re-a-info-r28 (V) |
+| 29 | Exemples et services des réseaux sociaux | rédigée, à aligner | 1re-a-info-r29 (V) |
+| 30 | Exploitation des réseaux sociaux | rédigée, à aligner | 1re-a-info-r30 (V) |
+| 31 | Initiation au Cloud computing | rédigée, à aligner | 1re-a-info-r31 (V) |
+| 32 | Notions de base sur la virtualisation | rédigée, à aligner | 1re-a-info-r32 (V) |
 
 </details>
 
@@ -1710,33 +1712,33 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | les types de familles; Compréhension de texte, grammaire, conjugaison et vocabu… | rédigée | 1re-a-allemand-r01 (V) |
-| 2 | Les types de mariages: compréhension de texte, vocabulaire, grammaire et conjug… | rédigée | 1re-a-allemand-r02 (V) |
-| 3 | Les fléaux sociaux et les conséquences: compréhension de texte, lexique et gram… | rédigée | 1re-a-allemand-r03 (V) |
-| 4 | Production et traduction de textes liés à la vie en famille et société | rédigée | 1re-a-allemand-r04 (V) |
-| 5 | les types de tourisme et leurs problèmes: compréhension de texte, vocabulaire, … | rédigée | 1re-a-allemand-r05 (V) |
-| 6 | Consommation de biens et services: compréhension orale et écrite, vocabulaire, … | rédigée | 1re-a-allemand-r06 (V) |
-| 7 | Secteurs d'activités: Compréhension de texte, vocabulaire et grammaire | rédigée | 1re-a-allemand-r07 (V) |
-| 8 | Création d'une activité agropastotale: Compréhension de texte, vocabulaire, gra… | rédigée | 1re-a-allemand-r08 (V) |
-| 9 | production et traduction de textes liés à la vie économique | rédigée | 1re-a-allemand-r09 (V) |
-| 10 | Reboisement et écotourisme: Compréhension de texte, lexique, grammaire | rédigée | 1re-a-allemand-r10 (V) |
-| 11 | Gestion de l'énérgie: compréhension de texte, vocabulaire, grammaire | rédigée | 1re-a-allemand-r11 (V) |
-| 12 | Les maladies et l'importance de la pratique du sport: Compréhension de texte, v… | rédigée | 1re-a-allemand-r12 (V) |
-| 13 | Les bruits et les nuisances sonores; compréhension de texte, vocabulaire, gramm… | rédigée | 1re-a-allemand-r13 (V) |
-| 14 | Production et traduction de textes divers liés à l'environnement et la santé | rédigée | 1re-a-allemand-r14 (V) |
-| 15 | Smartphones et cybercafés( avantages et inconvéniets des médias): compréhension… | rédigée | 1re-a-allemand-r15 (V) |
-| 16 | La presse écrite et le journal télévisé: Compréhension de texte, vocabulaire, c… | rédigée | 1re-a-allemand-r16 (V) |
-| 17 | Le communiqué - radio: Compréhension de texte, vocabulaire et grammaire | rédigée | 1re-a-allemand-r17 (V) |
-| 18 | L'article du journal: compréhension de texte, vocabulaire et grammaire | rédigée | 1re-a-allemand-r18 (V) |
-| 19 | Les lettres de motivation et d'encouragement: forme et contenu | rédigée | 1re-a-allemand-r19 (V) |
-| 20 | Traduction et production des articles de journaux scolaires, des textes de pres… | rédigée | 1re-a-allemand-r20 (V) |
-| 21 | Les fêtes tradituonnelles: Compréhension de texte, vocabulaire et grammaire | rédigée | 1re-a-allemand-r21 (V) |
-| 22 | Les fêtes religieuses ou nationales: compréhensin de texte, vocabulaire et gram… | rédigée | 1re-a-allemand-r22 (V) |
-| 23 | Exode rural : compréhension de texte, vocabulaire et grammaire | rédigée | 1re-a-allemand-r23 (V) |
-| 24 | L'émigration: Compréhension de texte, voabulaire et grammaire | rédigée | 1re-a-allemand-r24 (V) |
-| 25 | Le vandalisme et le terrorisme: compréhension de texte, vocabulaire et grammaire | rédigée | 1re-a-allemand-r25 (V) |
-| 26 | La promotion de la culture de la paix: compréhension de texte, vocabulaire, con… | rédigée | 1re-a-allemand-r26 (V) |
-| 27 | Traduction et production de textes liés à la citoyenneté et d'interviews divers | rédigée | 1re-a-allemand-r27 (V) |
+| 1 | les types de familles; Compréhension de texte, grammaire, conjugaison et vocabu… | rédigée, à aligner | 1re-a-allemand-r01 (V) |
+| 2 | Les types de mariages: compréhension de texte, vocabulaire, grammaire et conjug… | rédigée, à aligner | 1re-a-allemand-r02 (V) |
+| 3 | Les fléaux sociaux et les conséquences: compréhension de texte, lexique et gram… | rédigée, à aligner | 1re-a-allemand-r03 (V) |
+| 4 | Production et traduction de textes liés à la vie en famille et société | rédigée, à aligner | 1re-a-allemand-r04 (V) |
+| 5 | les types de tourisme et leurs problèmes: compréhension de texte, vocabulaire, … | rédigée, à aligner | 1re-a-allemand-r05 (V) |
+| 6 | Consommation de biens et services: compréhension orale et écrite, vocabulaire, … | rédigée, à aligner | 1re-a-allemand-r06 (V) |
+| 7 | Secteurs d'activités: Compréhension de texte, vocabulaire et grammaire | rédigée, à aligner | 1re-a-allemand-r07 (V) |
+| 8 | Création d'une activité agropastotale: Compréhension de texte, vocabulaire, gra… | rédigée, à aligner | 1re-a-allemand-r08 (V) |
+| 9 | production et traduction de textes liés à la vie économique | rédigée, à aligner | 1re-a-allemand-r09 (V) |
+| 10 | Reboisement et écotourisme: Compréhension de texte, lexique, grammaire | rédigée, à aligner | 1re-a-allemand-r10 (V) |
+| 11 | Gestion de l'énérgie: compréhension de texte, vocabulaire, grammaire | rédigée, à aligner | 1re-a-allemand-r11 (V) |
+| 12 | Les maladies et l'importance de la pratique du sport: Compréhension de texte, v… | rédigée, à aligner | 1re-a-allemand-r12 (V) |
+| 13 | Les bruits et les nuisances sonores; compréhension de texte, vocabulaire, gramm… | rédigée, à aligner | 1re-a-allemand-r13 (V) |
+| 14 | Production et traduction de textes divers liés à l'environnement et la santé | rédigée, à aligner | 1re-a-allemand-r14 (V) |
+| 15 | Smartphones et cybercafés( avantages et inconvéniets des médias): compréhension… | rédigée, à aligner | 1re-a-allemand-r15 (V) |
+| 16 | La presse écrite et le journal télévisé: Compréhension de texte, vocabulaire, c… | rédigée, à aligner | 1re-a-allemand-r16 (V) |
+| 17 | Le communiqué - radio: Compréhension de texte, vocabulaire et grammaire | rédigée, à aligner | 1re-a-allemand-r17 (V) |
+| 18 | L'article du journal: compréhension de texte, vocabulaire et grammaire | rédigée, à aligner | 1re-a-allemand-r18 (V) |
+| 19 | Les lettres de motivation et d'encouragement: forme et contenu | rédigée, à aligner | 1re-a-allemand-r19 (V) |
+| 20 | Traduction et production des articles de journaux scolaires, des textes de pres… | rédigée, à aligner | 1re-a-allemand-r20 (V) |
+| 21 | Les fêtes tradituonnelles: Compréhension de texte, vocabulaire et grammaire | rédigée, à aligner | 1re-a-allemand-r21 (V) |
+| 22 | Les fêtes religieuses ou nationales: compréhensin de texte, vocabulaire et gram… | rédigée, à aligner | 1re-a-allemand-r22 (V) |
+| 23 | Exode rural : compréhension de texte, vocabulaire et grammaire | rédigée, à aligner | 1re-a-allemand-r23 (V) |
+| 24 | L'émigration: Compréhension de texte, voabulaire et grammaire | rédigée, à aligner | 1re-a-allemand-r24 (V) |
+| 25 | Le vandalisme et le terrorisme: compréhension de texte, vocabulaire et grammaire | rédigée, à aligner | 1re-a-allemand-r25 (V) |
+| 26 | La promotion de la culture de la paix: compréhension de texte, vocabulaire, con… | rédigée, à aligner | 1re-a-allemand-r26 (V) |
+| 27 | Traduction et production de textes liés à la citoyenneté et d'interviews divers | rédigée, à aligner | 1re-a-allemand-r27 (V) |
 
 </details>
 
@@ -1744,24 +1746,24 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | La famille: évolution et conflits intergénérationnels./ Analyse des mutations d… | rédigée | 1re-a-espagnol-r01 (V) |
-| 2 | Le statut de la femme et les droits de l'enfant. | rédigée | 1re-a-espagnol-r02 (V) |
-| 3 | Les comportements à risque chez les jeunes: identifier les comportements à risq… | rédigée | 1re-a-espagnol-r03 (V) |
-| 4 | Les comportements à risques chez les jeunes: sensibilisation à adopter des comp… | rédigée | 1re-a-espagnol-r04 (V) |
-| 5 | La protection de l'environnement et les changements climatiques. | rédigée | 1re-a-espagnol-r05 (V) |
-| 6 | La santé et la prévention des maladies: analyse des habitudes de vie favorables… | rédigée | 1re-a-espagnol-r06 (V) |
-| 7 | Le sport, les loisirs et le bien-être: évaluation de l'importance du sport et d… | rédigée | 1re-a-espagnol-r07 (V) |
-| 8 | Le sport, les loisirs et le bien-être. | rédigée | 1re-a-espagnol-r08 (V) |
-| 9 | Le patriotisme et la diversité culturelle: découverte du patriotisme culturel d… | rédigée | 1re-a-espagnol-r09 (V) |
-| 10 | Le monde rural, la mobilité et le développement local. | rédigée | 1re-a-espagnol-r10 (V) |
-| 11 | L'identité, la tolérance et le vivre-ensemble. | rédigée | 1re-a-espagnol-r11 (V) |
-| 12 | L'identité, la tolérance et le vivre-ensemble (suite). | rédigée | 1re-a-espagnol-r12 (V) |
-| 13 | Le tourisme et le développement économique: analyse potentiel touristique du Ca… | rédigée | 1re-a-espagnol-r13 (V) |
-| 14 | L'entrepreneuriat et les échanges commerciaux: conception projet entrepreneuria… | rédigée | 1re-a-espagnol-r14 (V) |
-| 15 | La consommation responsable et l'éthique professionnelle. | rédigée | 1re-a-espagnol-r15 (V) |
-| 16 | Les média et l'information responsable: analyse des informations de la presse e… | rédigée | 1re-a-espagnol-r16 (V) |
-| 17 | Les technologies numériques et la communication: évaluation des risques des tec… | rédigée | 1re-a-espagnol-r17 (V) |
-| 18 | La correspondance et les échanges écrits: rédaction des différents types de cor… | rédigée | 1re-a-espagnol-r18 (V) |
+| 1 | La famille: évolution et conflits intergénérationnels./ Analyse des mutations d… | rédigée, à aligner | 1re-a-espagnol-r01 (V) |
+| 2 | Le statut de la femme et les droits de l'enfant. | rédigée, à aligner | 1re-a-espagnol-r02 (V) |
+| 3 | Les comportements à risque chez les jeunes: identifier les comportements à risq… | rédigée, à aligner | 1re-a-espagnol-r03 (V) |
+| 4 | Les comportements à risques chez les jeunes: sensibilisation à adopter des comp… | rédigée, à aligner | 1re-a-espagnol-r04 (V) |
+| 5 | La protection de l'environnement et les changements climatiques. | rédigée, à aligner | 1re-a-espagnol-r05 (V) |
+| 6 | La santé et la prévention des maladies: analyse des habitudes de vie favorables… | rédigée, à aligner | 1re-a-espagnol-r06 (V) |
+| 7 | Le sport, les loisirs et le bien-être: évaluation de l'importance du sport et d… | rédigée, à aligner | 1re-a-espagnol-r07 (V) |
+| 8 | Le sport, les loisirs et le bien-être. | rédigée, à aligner | 1re-a-espagnol-r08 (V) |
+| 9 | Le patriotisme et la diversité culturelle: découverte du patriotisme culturel d… | rédigée, à aligner | 1re-a-espagnol-r09 (V) |
+| 10 | Le monde rural, la mobilité et le développement local. | rédigée, à aligner | 1re-a-espagnol-r10 (V) |
+| 11 | L'identité, la tolérance et le vivre-ensemble. | rédigée, à aligner | 1re-a-espagnol-r11 (V) |
+| 12 | L'identité, la tolérance et le vivre-ensemble (suite). | rédigée, à aligner | 1re-a-espagnol-r12 (V) |
+| 13 | Le tourisme et le développement économique: analyse potentiel touristique du Ca… | rédigée, à aligner | 1re-a-espagnol-r13 (V) |
+| 14 | L'entrepreneuriat et les échanges commerciaux: conception projet entrepreneuria… | rédigée, à aligner | 1re-a-espagnol-r14 (V) |
+| 15 | La consommation responsable et l'éthique professionnelle. | rédigée, à aligner | 1re-a-espagnol-r15 (V) |
+| 16 | Les média et l'information responsable: analyse des informations de la presse e… | rédigée, à aligner | 1re-a-espagnol-r16 (V) |
+| 17 | Les technologies numériques et la communication: évaluation des risques des tec… | rédigée, à aligner | 1re-a-espagnol-r17 (V) |
+| 18 | La correspondance et les échanges écrits: rédaction des différents types de cor… | rédigée, à aligner | 1re-a-espagnol-r18 (V) |
 
 </details>
 
@@ -2300,87 +2302,87 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
 | 1 | Réception des textes : Etude des paratextes et lecture du texte ouvroir de Au C… | lecture |  |
-| 2 | Langue française : Communication : Les conditions de la communication | rédigée | 1re-c-francais-communication (V) |
-| 3 | Production des textes : Dissertation : Analyse d’un sujet de dissertation | rédigée | 1re-c-francais-dissertation (V) |
-| 4 | Langue française : Morphosyntaxe : La ponctuation | rédigée | 1re-c-francais-ponctuation (V) |
-| 5 | Langue française : Stylistique/Rhétorique : Le texte narratif : caractéristiques | rédigée | 1re-c-francais-narratif (V) |
-| 6 | Production des textes : la dissertation : recherche des idées | rédigée | 1re-c-francais-recherche-idees (V) |
-| 7 | Langue française : Communication : L’énonciation : les marques explicites et im… | rédigée | 1re-c-francais-enonciation (V) |
-| 8 | Langue française : Sémantique/Lexicologie : Le sens des mots (dénotation, conno… | rédigée | 1re-c-francais-denotation-connotation (V) |
-| 9 | Production des textes : Elaboration d’un plan détaillé de dissertation | rédigée | 1re-c-francais-plan-detaille (V) |
+| 2 | Langue française : Communication : Les conditions de la communication | rédigée, à aligner | 1re-c-francais-communication (V) |
+| 3 | Production des textes : Dissertation : Analyse d’un sujet de dissertation | rédigée, à aligner | 1re-c-francais-dissertation (V) |
+| 4 | Langue française : Morphosyntaxe : La ponctuation | rédigée, à aligner | 1re-c-francais-ponctuation (V) |
+| 5 | Langue française : Stylistique/Rhétorique : Le texte narratif : caractéristiques | rédigée, à aligner | 1re-c-francais-narratif (V) |
+| 6 | Production des textes : la dissertation : recherche des idées | rédigée, à aligner | 1re-c-francais-recherche-idees (V) |
+| 7 | Langue française : Communication : L’énonciation : les marques explicites et im… | rédigée, à aligner | 1re-c-francais-enonciation (V) |
+| 8 | Langue française : Sémantique/Lexicologie : Le sens des mots (dénotation, conno… | rédigée, à aligner | 1re-c-francais-denotation-connotation (V) |
+| 9 | Production des textes : Elaboration d’un plan détaillé de dissertation | rédigée, à aligner | 1re-c-francais-plan-detaille (V) |
 | 10 | Réception des textes : Contrôle de lecture, compte rendu de l’œuvre Au Cœur des… | non-leçon |  |
-| 11 | Production des textes : Activités d’intégration sur la dissertation (Analyse d’… | rédigée | 1re-c-francais-integration-dissertation-analyse-sujet (V) |
-| 12 | Production des textes : Activités d’intégration sur la dissertation (Recherche … | rédigée | 1re-c-francais-integration-dissertation-idees-plan (V) |
-| 13 | Langue française : Stylistique/Rhétorique : le texte descriptif : caractéristiq… | rédigée | 1re-c-francais-texte-descriptif (V) |
+| 11 | Production des textes : Activités d’intégration sur la dissertation (Analyse d’… | rédigée, à aligner | 1re-c-francais-integration-dissertation-analyse-sujet (V) |
+| 12 | Production des textes : Activités d’intégration sur la dissertation (Recherche … | rédigée, à aligner | 1re-c-francais-integration-dissertation-idees-plan (V) |
+| 13 | Langue française : Stylistique/Rhétorique : le texte descriptif : caractéristiq… | rédigée, à aligner | 1re-c-francais-texte-descriptif (V) |
 | 14 | Remédiation | non-leçon |  |
 | 15 | Réception des textes : Négociation du projet d’étude de Au Cœur des ténèbres | non-leçon |  |
-| 16 | Langue française : Stylistique/Rhétorique : Le texte argumentatif : caractérist… | rédigée | 1re-c-francais-texte-argumentatif (V) |
-| 17 | Production des textes : Dissertation : Rédaction de l’introduction | rédigée | 1re-c-francais-introduction-dissertation (V) |
+| 16 | Langue française : Stylistique/Rhétorique : Le texte argumentatif : caractérist… | rédigée, à aligner | 1re-c-francais-texte-argumentatif (V) |
+| 17 | Production des textes : Dissertation : Rédaction de l’introduction | rédigée, à aligner | 1re-c-francais-introduction-dissertation (V) |
 | 18 | Réception des textes : Au Cœur des ténèbres : Lecture méthodique n°1 | lecture |  |
-| 19 | Langue française : Structures de phrase (phrase simple, phrase composée, phrase… | rédigée | 1re-c-francais-structures-phrase (V) |
-| 20 | Production des textes : Dissertation : Rédaction d’un paragraphe | rédigée | 1re-c-francais-paragraphe-dissertation (V) |
+| 19 | Langue française : Structures de phrase (phrase simple, phrase composée, phrase… | rédigée, à aligner | 1re-c-francais-structures-phrase (V) |
+| 20 | Production des textes : Dissertation : Rédaction d’un paragraphe | rédigée, à aligner | 1re-c-francais-paragraphe-dissertation (V) |
 | 21 | Réception des textes : Au Cœur des ténèbres : Lecture méthodique n°2 | lecture |  |
-| 22 | Langue française : Communication : Les fonctions du langage | rédigée | 1re-c-francais-fonctions-langage (V) |
-| 23 | Production des textes : Dissertation : rédaction de la conclusion de dissertati… | rédigée | 1re-c-francais-conclusion-dissertation (V) |
-| 24 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée | 1re-c-francais-integration-dissertation-introduction (V) |
-| 25 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée | 1re-c-francais-integration-dissertation-paragraphe (V) |
-| 26 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée | 1re-c-francais-integration-dissertation-conclusion (V) |
-| 27 | Langue française : Stylistique/Rhétorique : Le texte argumentatif (stratégies) | rédigée | 1re-c-francais-strategies-argumentatives (V) |
+| 22 | Langue française : Communication : Les fonctions du langage | rédigée, à aligner | 1re-c-francais-fonctions-langage (V) |
+| 23 | Production des textes : Dissertation : rédaction de la conclusion de dissertati… | rédigée, à aligner | 1re-c-francais-conclusion-dissertation (V) |
+| 24 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée, à aligner | 1re-c-francais-integration-dissertation-introduction (V) |
+| 25 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée, à aligner | 1re-c-francais-integration-dissertation-paragraphe (V) |
+| 26 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée, à aligner | 1re-c-francais-integration-dissertation-conclusion (V) |
+| 27 | Langue française : Stylistique/Rhétorique : Le texte argumentatif (stratégies) | rédigée, à aligner | 1re-c-francais-strategies-argumentatives (V) |
 | 28 | Compte rendu et remédiation | non-leçon |  |
 | 29 | Remédiation | non-leçon |  |
 | 30 | Réception des textes : Au Cœur des ténèbres Lecture méthodique n°3 | lecture |  |
-| 31 | Langue française : Stylistique/Rhétorique : Les figures de construction (parall… | rédigée | 1re-c-francais-figures-construction (V) |
-| 32 | Production des textes : Contraction de texte : Structure argumentative du texte | rédigée | 1re-c-francais-contraction-structure-argumentative (V) |
+| 31 | Langue française : Stylistique/Rhétorique : Les figures de construction (parall… | rédigée, à aligner | 1re-c-francais-figures-construction (V) |
+| 32 | Production des textes : Contraction de texte : Structure argumentative du texte | rédigée, à aligner | 1re-c-francais-contraction-structure-argumentative (V) |
 | 33 | Réception des textes : Au Cœur des ténèbres : Lecture méthodique n°4 | lecture |  |
-| 34 | Langue française : Sémantique/Lexicologie : Les procédés de formation des mots … | rédigée | 1re-c-francais-formation-mots (V) |
-| 35 | Production des textes : Contraction de texte : Technique de réduction | rédigée | 1re-c-francais-contraction-techniques-reduction (V) |
+| 34 | Langue française : Sémantique/Lexicologie : Les procédés de formation des mots … | rédigée, à aligner | 1re-c-francais-formation-mots (V) |
+| 35 | Production des textes : Contraction de texte : Technique de réduction | rédigée, à aligner | 1re-c-francais-contraction-techniques-reduction (V) |
 | 36 | Réception des textes : Au Cœur des ténèbres : Inscription de l’œuvre dans son c… | manquante |  |
-| 37 | Langue française : Morphosyntaxe : Les notions de progression, de cohésion et d… | rédigée | 1re-c-francais-coherence-progression (V) |
-| 38 | Production des textes : Contraction de texte : Rédaction du résumé | rédigée | 1re-c-francais-contraction-redaction-resume (V) |
+| 37 | Langue française : Morphosyntaxe : Les notions de progression, de cohésion et d… | rédigée, à aligner | 1re-c-francais-coherence-progression (V) |
+| 38 | Production des textes : Contraction de texte : Rédaction du résumé | rédigée, à aligner | 1re-c-francais-contraction-redaction-resume (V) |
 | 39 | Réception des textes : Bilan de l’étude de l’oeuvre | non-leçon |  |
-| 40 | Production des textes : Activités d’intégration sur la contraction de texte (St… | rédigée | 1re-c-francais-integration-contraction-structure-resume (V) |
-| 41 | Production des textes : Activités d’intégration sur la contraction de texte (Ré… | rédigée | 1re-c-francais-integration-contraction-resume (V) |
+| 40 | Production des textes : Activités d’intégration sur la contraction de texte (St… | rédigée, à aligner | 1re-c-francais-integration-contraction-structure-resume (V) |
+| 41 | Production des textes : Activités d’intégration sur la contraction de texte (Ré… | rédigée, à aligner | 1re-c-francais-integration-contraction-resume (V) |
 | 42 | Compte rendu et remédiation | non-leçon |  |
 | 43 | Remédiation | non-leçon |  |
 | 44 | Réception des textes : Etude des paratextes lecture du texte ouvroir du Lion et… | lecture |  |
-| 45 | Langue française : Communication : La communication par l’image | rédigée | 1re-c-francais-communication-image (V) |
+| 45 | Langue française : Communication : La communication par l’image | rédigée, à aligner | 1re-c-francais-communication-image (V) |
 | 46 | Production des textes : contraction de texte : structure argumentative du texte | doublon (rang 32) |  |
-| 47 | Langue française : Morphosyntaxe : Le mode conditionnel : temps et valeur | rédigée | 1re-c-francais-conditionnel (V) |
-| 48 | Langue française : Stylistique/Rhétorique : Le texte théâtral : dialogue, monol… | rédigée | 1re-c-francais-texte-theatral (V) |
-| 49 | Production des textes : Contraction de texte : technique de l’analyse | rédigée | 1re-c-francais-contraction-technique-analyse (V) |
-| 50 | Langue française : Sémantique/Lexicologie : Le lexique commun et le lexique spé… | rédigée | 1re-c-francais-lexique-specialise (V) |
-| 51 | Langue française : Stylistique/Rhétorique : Les tonalités comique, lyrique et s… | rédigée | 1re-c-francais-tonalites-lyrique-satirique (V) |
-| 52 | Production des textes : Contraction de texte : Rédaction de l’analyse | rédigée | 1re-c-francais-contraction-redaction-analyse (V) |
+| 47 | Langue française : Morphosyntaxe : Le mode conditionnel : temps et valeur | rédigée, à aligner | 1re-c-francais-conditionnel (V) |
+| 48 | Langue française : Stylistique/Rhétorique : Le texte théâtral : dialogue, monol… | rédigée, à aligner | 1re-c-francais-texte-theatral (V) |
+| 49 | Production des textes : Contraction de texte : technique de l’analyse | rédigée, à aligner | 1re-c-francais-contraction-technique-analyse (V) |
+| 50 | Langue française : Sémantique/Lexicologie : Le lexique commun et le lexique spé… | rédigée, à aligner | 1re-c-francais-lexique-specialise (V) |
+| 51 | Langue française : Stylistique/Rhétorique : Les tonalités comique, lyrique et s… | rédigée, à aligner | 1re-c-francais-tonalites-lyrique-satirique (V) |
+| 52 | Production des textes : Contraction de texte : Rédaction de l’analyse | rédigée, à aligner | 1re-c-francais-contraction-redaction-analyse (V) |
 | 53 | Réception des textes : Le lion et la perle : Contrôle de lecture et compte rendu | non-leçon |  |
-| 54 | Production des textes : Activités d’intégration sur la contraction de texte (St… | rédigée | 1re-c-francais-integration-contraction-structure-analyse (V) |
-| 55 | Production des textes : Activités d’intégration sur la contraction de texte (Ré… | rédigée | 1re-c-francais-integration-contraction-analyse (V) |
+| 54 | Production des textes : Activités d’intégration sur la contraction de texte (St… | rédigée, à aligner | 1re-c-francais-integration-contraction-structure-analyse (V) |
+| 55 | Production des textes : Activités d’intégration sur la contraction de texte (Ré… | rédigée, à aligner | 1re-c-francais-integration-contraction-analyse (V) |
 | 56 | Compte rendu et remédiation | non-leçon |  |
 | 57 | Remédiation | non-leçon |  |
 | 58 | Réception des textes : Négociation du projet d’étude du Lion et la perle | non-leçon |  |
-| 59 | Langue française : Sémantique/Lexicologie : Les relations lexicales (hypéronymi… | rédigée | 1re-c-francais-hyperonymie (V) |
-| 60 | Production des textes : Analyse d’un sujet de discussion | rédigée | 1re-c-francais-discussion-analyse-sujet (V) |
+| 59 | Langue française : Sémantique/Lexicologie : Les relations lexicales (hypéronymi… | rédigée, à aligner | 1re-c-francais-hyperonymie (V) |
+| 60 | Production des textes : Analyse d’un sujet de discussion | rédigée, à aligner | 1re-c-francais-discussion-analyse-sujet (V) |
 | 61 | Réception des textes : Le lion et la perle : Lecture méthodique n°1 | lecture |  |
-| 62 | Langue française : Stylistique/Rhétorique : Les tonalités dramatique, polémique… | rédigée | 1re-c-francais-tonalites-dramatique-polemique (V) |
-| 63 | Production des textes : Discussion : Recherche des idées | rédigée | 1re-c-francais-discussion-recherche-idees (V) |
+| 62 | Langue française : Stylistique/Rhétorique : Les tonalités dramatique, polémique… | rédigée, à aligner | 1re-c-francais-tonalites-dramatique-polemique (V) |
+| 63 | Production des textes : Discussion : Recherche des idées | rédigée, à aligner | 1re-c-francais-discussion-recherche-idees (V) |
 | 64 | Réception des textes : Le lion et la perle : Lecture méthodique n°2 | lecture |  |
-| 65 | Langue française : Stylistique/Rhétorique : Les figures d’amplification et d’at… | rédigée | 1re-c-francais-amplification-attenuation (V) |
-| 66 | Production des textes : Elaboration d’un plan détaillé d’un sujet de discussion | rédigée | 1re-c-francais-discussion-plan-detaille (V) |
-| 67 | Production des textes : Activités d’intégration (Analyse d’un sujet de discussi… | rédigée | 1re-c-francais-integration-discussion-analyse-sujet (V) |
-| 68 | Production des textes : Activités d’intégration (Recherche des idées) | rédigée | 1re-c-francais-integration-discussion-recherche-idees (V) |
-| 69 | Production des textes : Activités d’intégration (Elaboration du plan détaillé) | rédigée | 1re-c-francais-integration-discussion-plan-detaille (V) |
+| 65 | Langue française : Stylistique/Rhétorique : Les figures d’amplification et d’at… | rédigée, à aligner | 1re-c-francais-amplification-attenuation (V) |
+| 66 | Production des textes : Elaboration d’un plan détaillé d’un sujet de discussion | rédigée, à aligner | 1re-c-francais-discussion-plan-detaille (V) |
+| 67 | Production des textes : Activités d’intégration (Analyse d’un sujet de discussi… | rédigée, à aligner | 1re-c-francais-integration-discussion-analyse-sujet (V) |
+| 68 | Production des textes : Activités d’intégration (Recherche des idées) | rédigée, à aligner | 1re-c-francais-integration-discussion-recherche-idees (V) |
+| 69 | Production des textes : Activités d’intégration (Elaboration du plan détaillé) | rédigée, à aligner | 1re-c-francais-integration-discussion-plan-detaille (V) |
 | 70 | Remédiation | non-leçon |  |
 | 71 | Réception des textes : Le lion et la perle : Lecture méthodique n°3 | lecture |  |
-| 72 | Langue française : Sémantique/Lexicologie : Les emprunts | rédigée | 1re-c-francais-emprunts (V) |
-| 73 | Production des textes : Discussion : Rédaction de l’introduction | rédigée | 1re-c-francais-discussion-introduction (V) |
+| 72 | Langue française : Sémantique/Lexicologie : Les emprunts | rédigée, à aligner | 1re-c-francais-emprunts (V) |
+| 73 | Production des textes : Discussion : Rédaction de l’introduction | rédigée, à aligner | 1re-c-francais-discussion-introduction (V) |
 | 74 | Réception des textes : Le lion et la perle : Inscription de l’œuvre dans son co… | manquante |  |
-| 75 | Langue française : Stylistique/Rhétorique : Le texte injonctif | rédigée | 1re-c-francais-texte-injonctif (V) |
-| 76 | Production des textes : Discussion : Rédaction du paragraphe | rédigée | 1re-c-francais-discussion-paragraphe-argumentatif (V) |
+| 75 | Langue française : Stylistique/Rhétorique : Le texte injonctif | rédigée, à aligner | 1re-c-francais-texte-injonctif (V) |
+| 76 | Production des textes : Discussion : Rédaction du paragraphe | rédigée, à aligner | 1re-c-francais-discussion-paragraphe-argumentatif (V) |
 | 77 | Réception des textes : Le lion et la perle : Bilan de l’étude de l’œuvre | non-leçon |  |
-| 78 | Langue française : Stylistique/Rhétorique : Le texte explicatif | rédigée | 1re-c-francais-texte-explicatif-visees (V) |
-| 79 | Production des textes : Rédaction de la conclusion d’un sujet de discussion | rédigée | 1re-c-francais-discussion-conclusion (V) |
-| 80 | Production des textes : Activités d’intégration (Introduction d’un sujet de dis… | rédigée | 1re-c-francais-integration-discussion-introduction (V) |
-| 81 | : Production des textes : Activités d’intégration (Rédaction du paragraphe) | rédigée | 1re-c-francais-integration-discussion-paragraphe (V) |
-| 82 | Production des textes : Activités d’intégration (Rédaction de la conclusion) | rédigée | 1re-c-francais-integration-discussion-conclusion (V) |
+| 78 | Langue française : Stylistique/Rhétorique : Le texte explicatif | rédigée, à aligner | 1re-c-francais-texte-explicatif-visees (V) |
+| 79 | Production des textes : Rédaction de la conclusion d’un sujet de discussion | rédigée, à aligner | 1re-c-francais-discussion-conclusion (V) |
+| 80 | Production des textes : Activités d’intégration (Introduction d’un sujet de dis… | rédigée, à aligner | 1re-c-francais-integration-discussion-introduction (V) |
+| 81 | : Production des textes : Activités d’intégration (Rédaction du paragraphe) | rédigée, à aligner | 1re-c-francais-integration-discussion-paragraphe (V) |
+| 82 | Production des textes : Activités d’intégration (Rédaction de la conclusion) | rédigée, à aligner | 1re-c-francais-integration-discussion-conclusion (V) |
 | 83 | Compte rendu et remédiation | non-leçon |  |
 | 84 | Remédiation | non-leçon |  |
 
@@ -2391,23 +2393,23 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
 | 1 | Speaking: Exchanges information about interacting with mates, neighbours, adult… | manquante |  |
-| 2 | Grammar: Modals: can/may (permission), can/could (possibility), ought to/ought … | rédigée | 1re-c-anglais-modals (V) |
-| 3 | Vocabulary: Words and expressions related to interacting with mates, neighbours… | rédigée | 1re-c-anglais-community-celebrations (V) |
+| 2 | Grammar: Modals: can/may (permission), can/could (possibility), ought to/ought … | rédigée, à aligner | 1re-c-anglais-modals (V) |
+| 3 | Vocabulary: Words and expressions related to interacting with mates, neighbours… | rédigée, à aligner | 1re-c-anglais-community-celebrations (V) |
 | 4 | Listening: Texts about taking part in communal work. | rédigée | 1re-c-anglais-listening-communal-work (V) |
-| 5 | Grammar: Expressing purpose/result/obligation/preference, etc., let's/let's not… | rédigée | 1re-c-anglais-purpose-result (V) |
+| 5 | Grammar: Expressing purpose/result/obligation/preference, etc., let's/let's not… | rédigée, à aligner | 1re-c-anglais-purpose-result (V) |
 | 6 | Vocabulary: Words and expressions related to taking part in communal work. | manquante |  |
-| 7 | Reading: Texts about settling community disputes. | rédigée | 1re-c-anglais-reading-disputes (V) |
-| 8 | Grammar: Prepositions and prepositional phrases (place, time, manner, and direc… | rédigée | 1re-c-anglais-prepositions (V) |
+| 7 | Reading: Texts about settling community disputes. | rédigée, à aligner | 1re-c-anglais-reading-disputes (V) |
+| 8 | Grammar: Prepositions and prepositional phrases (place, time, manner, and direc… | rédigée, à aligner | 1re-c-anglais-prepositions (V) |
 | 9 | Vocabulary: Words and expressions related to settling community disputes. | manquante |  |
-| 10 | Grammar: Conditionals (1,2,3) | rédigée | 1re-c-anglais-conditionals (V) |
+| 10 | Grammar: Conditionals (1,2,3) | rédigée, à aligner | 1re-c-anglais-conditionals (V) |
 | 11 | Vocabulary: Words and expressions related to taking part in recreational activi… | manquante |  |
 | 12 | Writing: Compositions about taking part in recreational activities. | rédigée | 1re-c-anglais-writing-recreational-activities (V) |
 | 13 | INTEGRATION ACTIVITIES, EVALUATION,REMEDIATION | non-leçon |  |
 | 14 | Speaking: Exchanges information about buying and selling articles/foodstuff at … | manquante |  |
-| 15 | Grammar: Polite requests/suggestions: let me+bare infintive, please/could you (… | rédigée | 1re-c-anglais-polite-requests (V) |
-| 16 | Vocabulary: Words and expressions related to buying and selling articles/foodst… | rédigée | 1re-c-anglais-buying-selling (V) |
+| 15 | Grammar: Polite requests/suggestions: let me+bare infintive, please/could you (… | rédigée, à aligner | 1re-c-anglais-polite-requests (V) |
+| 16 | Vocabulary: Words and expressions related to buying and selling articles/foodst… | rédigée, à aligner | 1re-c-anglais-buying-selling (V) |
 | 17 | Listening: Texts about requesting for services. | rédigée | 1re-c-anglais-listening-requesting-services (V) |
-| 18 | Grammar: Determiners and quantifiers: some (of), any (of), much, all (of), both… | rédigée | 1re-c-anglais-quantifiers (V) |
+| 18 | Grammar: Determiners and quantifiers: some (of), any (of), much, all (of), both… | rédigée, à aligner | 1re-c-anglais-quantifiers (V) |
 | 19 | Vocabulary: Words and expression requesting for services. | manquante |  |
 | 20 | Reading: Texts on managing personal finances. | rédigée | 1re-c-anglais-reading-personal-finances (V) |
 | 21 | Grammar: Adjectives as nouns: "So do I", "neither did he". | rédigée | 1re-c-anglais-so-neither (V) |
@@ -2462,101 +2464,101 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Équations et inéquations de degré deux dans ℝ | rédigée | 1re-c-maths-r01 (V) |
+| 1 | Équations et inéquations de degré deux dans ℝ | rédigée, à aligner | 1re-c-maths-r01 (V) |
 | 2 | Systèmes d’équations à deux inconnues se ramenant à une équationdu second degré… | rédigée | 1re-c-maths-r02 (V) |
-| 3 | Polynômes de degré 3 ; Zéro ou racine d’un polynôme ; Factorisation, divisibili… | rédigée | 1re-c-maths-r03 (V) |
-| 4 | Activités d'intégration | rédigée | 1re-c-maths-r04 (V) |
-| 5 | Signe d’un polynôme de degré 3 | rédigée | 1re-c-maths-r05 (V) |
-| 6 | Équations irrationnelles | rédigée | 1re-c-maths-r06 (V) |
-| 7 | Inéquations irrationnelles | rédigée | 1re-c-maths-r07 (V) |
-| 8 | Systèmes d’équations linéaires à deux inconnues. | rédigée | 1re-c-maths-r08 (V) |
-| 9 | Systèmes d’équations linéaires à trois inconnues | rédigée | 1re-c-maths-r09 (V) |
-| 10 | Droites et distance d’un point à une droite | rédigée | 1re-c-maths-r10 (V) |
-| 11 | Cercles | rédigée | 1re-c-maths-r11 (V) |
-| 12 | Activités d'intégration | rédigée | 1re-c-maths-r12 (V) |
+| 3 | Polynômes de degré 3 ; Zéro ou racine d’un polynôme ; Factorisation, divisibili… | rédigée, à aligner | 1re-c-maths-r03 (V) |
+| 4 | Activités d'intégration | rédigée, à aligner | 1re-c-maths-r04 (V) |
+| 5 | Signe d’un polynôme de degré 3 | rédigée, à aligner | 1re-c-maths-r05 (V) |
+| 6 | Équations irrationnelles | rédigée, à aligner | 1re-c-maths-r06 (V) |
+| 7 | Inéquations irrationnelles | rédigée, à aligner | 1re-c-maths-r07 (V) |
+| 8 | Systèmes d’équations linéaires à deux inconnues. | rédigée, à aligner | 1re-c-maths-r08 (V) |
+| 9 | Systèmes d’équations linéaires à trois inconnues | rédigée, à aligner | 1re-c-maths-r09 (V) |
+| 10 | Droites et distance d’un point à une droite | rédigée, à aligner | 1re-c-maths-r10 (V) |
+| 11 | Cercles | rédigée, à aligner | 1re-c-maths-r11 (V) |
+| 12 | Activités d'intégration | rédigée, à aligner | 1re-c-maths-r12 (V) |
 | 13 | Formules de transformation | rédigée | 1re-c-maths-r13 (V) |
 | 14 | Équations et inéquations trigonométriques | rédigée | 1re-c-maths-r14 (V) |
-| 15 | Droites et distance d’un point à une droite | rédigée | 1re-c-maths-r15 (V) |
-| 16 | Cercles | rédigée | 1re-c-maths-r16 (V) |
-| 17 | Activités d'intégration | rédigée | 1re-c-maths-r17 (V) |
+| 15 | Droites et distance d’un point à une droite | rédigée, à aligner | 1re-c-maths-r15 (V) |
+| 16 | Cercles | rédigée, à aligner | 1re-c-maths-r16 (V) |
+| 17 | Activités d'intégration | rédigée, à aligner | 1re-c-maths-r17 (V) |
 | 18 | Premiers outils dénombrement | rédigée | 1re-c-maths-r18 (V) |
 | 19 | Les p-listes, arrangements et combinaisons : p- listes d’éléments d’un ensemble… | rédigée | 1re-c-maths-r19 (V) |
-| 20 | Formules de transformation | rédigée | 1re-c-maths-r20 (V) |
-| 21 | Équations et inéquations trigonométriques | rédigée | 1re-c-maths-r21 (V) |
+| 20 | Formules de transformation | rédigée, à aligner | 1re-c-maths-r20 (V) |
+| 21 | Équations et inéquations trigonométriques | rédigée, à aligner | 1re-c-maths-r21 (V) |
 | 22 | Barycentre | rédigée | 1re-c-maths-r22 (V) |
-| 23 | Ligne de niveau - Arcs capables | rédigée | 1re-c-maths-r23 (V) |
+| 23 | Ligne de niveau - Arcs capables | rédigée, à aligner | 1re-c-maths-r23 (V) |
 | 24 | Premiers outils dénombrement | rédigée | 1re-c-maths-r24 (V) |
 | 25 | Les p-listes, arrangements et combinaisons : p- listes d’éléments d’un ensemble… | rédigée | 1re-c-maths-r25 (V) |
-| 26 | Notion de fonctions et d’applications | rédigée | 1re-c-maths-r26 (V) |
-| 27 | Barycentre | rédigée | 1re-c-maths-r27 (V) |
-| 28 | Ligne de niveau - Arcs capables | rédigée | 1re-c-maths-r28 (V) |
-| 29 | Symétries et translations dans la construction des courbes | rédigée | 1re-c-maths-r29 (V) |
-| 30 | Notion de fonctions et d’applications | rédigée | 1re-c-maths-r30 (V) |
-| 31 | Activités d'intégration | rédigée | 1re-c-maths-r31 (V) |
+| 26 | Notion de fonctions et d’applications | rédigée, à aligner | 1re-c-maths-r26 (V) |
+| 27 | Barycentre | rédigée, à aligner | 1re-c-maths-r27 (V) |
+| 28 | Ligne de niveau - Arcs capables | rédigée, à aligner | 1re-c-maths-r28 (V) |
+| 29 | Symétries et translations dans la construction des courbes | rédigée, à aligner | 1re-c-maths-r29 (V) |
+| 30 | Notion de fonctions et d’applications | rédigée, à aligner | 1re-c-maths-r30 (V) |
+| 31 | Activités d'intégration | rédigée, à aligner | 1re-c-maths-r31 (V) |
 | 32 | limites | rédigée | 1re-c-maths-r32 (V) |
-| 33 | Symétries et translations dans la construction des courbes | rédigée | 1re-c-maths-r33 (V) |
-| 34 | Continuité dérivée | rédigée | 1re-c-maths-r34 (V) |
-| 35 | limites | rédigée | 1re-c-maths-r35 (V) |
+| 33 | Symétries et translations dans la construction des courbes | rédigée, à aligner | 1re-c-maths-r33 (V) |
+| 34 | Continuité dérivée | rédigée, à aligner | 1re-c-maths-r34 (V) |
+| 35 | limites | rédigée, à aligner | 1re-c-maths-r35 (V) |
 | 36 | Nombre dérivé et fonction | rédigée | 1re-c-maths-r36 (V) |
-| 37 | Continuité dérivée | rédigée | 1re-c-maths-r37 (V) |
-| 38 | Utilisation de la fonction dérivée | rédigée | 1re-c-maths-r38 (V) |
-| 39 | Nombre dérivé et fonction | rédigée | 1re-c-maths-r39 (V) |
-| 40 | Activités d'intégration | rédigée | 1re-c-maths-r40 (V) |
-| 41 | Composée de certaines isométries du plan | rédigée | 1re-c-maths-r41 (V) |
-| 42 | Homothéties et composition avec les rotations, translations et réflexions | rédigée | 1re-c-maths-r42 (V) |
-| 43 | Utilisation de la fonction dérivée | rédigée | 1re-c-maths-r43 (V) |
-| 44 | Transformation du plan et étude analytique | rédigée | 1re-c-maths-r44 (V) |
-| 45 | Composée de certaines isométries du plan | rédigée | 1re-c-maths-r45 (V) |
-| 46 | Homothéties et composition avec les rotations, translations et réflexions | rédigée | 1re-c-maths-r46 (V) |
-| 47 | Représentation des fonctions polynômes | rédigée | 1re-c-maths-r47 (V) |
-| 48 | Transformation du plan et étude analytique | rédigée | 1re-c-maths-r48 (V) |
-| 49 | Représentation des fonctions rationnelles (4) | rédigée | 1re-c-maths-r49 (V) |
-| 50 | Représentation des fonctions polynômes | rédigée | 1re-c-maths-r50 (V) |
-| 51 | Espaces et sous espaces vectoriels | rédigée | 1re-c-maths-r51 (V) |
-| 52 | Applications linéaires | rédigée | 1re-c-maths-r52 (V) |
-| 53 | Représentation des fonctions rationnelles (4) | rédigée | 1re-c-maths-r53 (V) |
-| 54 | Leçon : 30 Matrices et applications linéaires | rédigée | 1re-c-maths-r54 (V) |
-| 55 | Espaces et sous espaces vectoriels | rédigée | 1re-c-maths-r55 (V) |
-| 56 | Applications linéaires | rédigée | 1re-c-maths-r56 (V) |
-| 57 | Activités d'intégration | rédigée | 1re-c-maths-r57 (V) |
-| 58 | Généralités sur les suites numériques | rédigée | 1re-c-maths-r58 (V) |
-| 59 | Leçon : 30 Matrices et applications linéaires | rédigée | 1re-c-maths-r59 (V) |
+| 37 | Continuité dérivée | rédigée, à aligner | 1re-c-maths-r37 (V) |
+| 38 | Utilisation de la fonction dérivée | rédigée, à aligner | 1re-c-maths-r38 (V) |
+| 39 | Nombre dérivé et fonction | rédigée, à aligner | 1re-c-maths-r39 (V) |
+| 40 | Activités d'intégration | rédigée, à aligner | 1re-c-maths-r40 (V) |
+| 41 | Composée de certaines isométries du plan | rédigée, à aligner | 1re-c-maths-r41 (V) |
+| 42 | Homothéties et composition avec les rotations, translations et réflexions | rédigée, à aligner | 1re-c-maths-r42 (V) |
+| 43 | Utilisation de la fonction dérivée | rédigée, à aligner | 1re-c-maths-r43 (V) |
+| 44 | Transformation du plan et étude analytique | rédigée, à aligner | 1re-c-maths-r44 (V) |
+| 45 | Composée de certaines isométries du plan | rédigée, à aligner | 1re-c-maths-r45 (V) |
+| 46 | Homothéties et composition avec les rotations, translations et réflexions | rédigée, à aligner | 1re-c-maths-r46 (V) |
+| 47 | Représentation des fonctions polynômes | rédigée, à aligner | 1re-c-maths-r47 (V) |
+| 48 | Transformation du plan et étude analytique | rédigée, à aligner | 1re-c-maths-r48 (V) |
+| 49 | Représentation des fonctions rationnelles (4) | rédigée, à aligner | 1re-c-maths-r49 (V) |
+| 50 | Représentation des fonctions polynômes | rédigée, à aligner | 1re-c-maths-r50 (V) |
+| 51 | Espaces et sous espaces vectoriels | rédigée, à aligner | 1re-c-maths-r51 (V) |
+| 52 | Applications linéaires | rédigée, à aligner | 1re-c-maths-r52 (V) |
+| 53 | Représentation des fonctions rationnelles (4) | rédigée, à aligner | 1re-c-maths-r53 (V) |
+| 54 | Leçon : 30 Matrices et applications linéaires | rédigée, à aligner | 1re-c-maths-r54 (V) |
+| 55 | Espaces et sous espaces vectoriels | rédigée, à aligner | 1re-c-maths-r55 (V) |
+| 56 | Applications linéaires | rédigée, à aligner | 1re-c-maths-r56 (V) |
+| 57 | Activités d'intégration | rédigée, à aligner | 1re-c-maths-r57 (V) |
+| 58 | Généralités sur les suites numériques | rédigée, à aligner | 1re-c-maths-r58 (V) |
+| 59 | Leçon : 30 Matrices et applications linéaires | rédigée, à aligner | 1re-c-maths-r59 (V) |
 | 60 | Suites arithmétiques et suites géométriques | rédigée | 1re-c-maths-r60 (V) |
-| 61 | Généralités sur les suites numériques | rédigée | 1re-c-maths-r61 (V) |
-| 62 | Caractéristiques de positions et de dispersions | rédigée | 1re-c-maths-r62 (V) |
-| 63 | Regroupement en classe : représentation graphique | rédigée | 1re-c-maths-r63 (V) |
-| 64 | Suites arithmétiques et suites géométriques | rédigée | 1re-c-maths-r64 (V) |
-| 65 | Droites orthogonales | rédigée | 1re-c-maths-r65 (V) |
-| 66 | Plans orthogonaux | rédigée | 1re-c-maths-r66 (V) |
-| 67 | Droites et plans orthogonaux | rédigée | 1re-c-maths-r67 (V) |
-| 68 | Caractéristiques de positions et de dispersions | rédigée | 1re-c-maths-r68 (V) |
-| 69 | Regroupement en classe : représentation graphique | rédigée | 1re-c-maths-r69 (V) |
-| 70 | Activités d'intégration | rédigée | 1re-c-maths-r70 (V) |
-| 71 | Présentation du concept de graphe Leçon 39 : Nombre d’arêtes et somme des degré… | rédigée | 1re-c-maths-r71 (V) |
-| 72 | Nombre d’arêtes et somme des degrés d’un graphe | rédigée | 1re-c-maths-r72 (V) |
-| 73 | Droites orthogonales | rédigée | 1re-c-maths-r73 (V) |
-| 74 | Plans orthogonaux | rédigée | 1re-c-maths-r74 (V) |
-| 75 | Droites et plans orthogonaux | rédigée | 1re-c-maths-r75 (V) |
-| 76 | Repères de l’espace | rédigée | 1re-c-maths-r76 (V) |
-| 77 | Représentations paramétriques et cartésiennes des droites et des plans | rédigée | 1re-c-maths-r77 (V) |
-| 78 | Présentation du concept de graphe Leçon 39 : Nombre d’arêtes et somme des degré… | rédigée | 1re-c-maths-r78 (V) |
-| 79 | Positions relatives de deux droites, de deux plans, d’une droite et d’un plan | rédigée | 1re-c-maths-r79 (V) |
-| 80 | Distance d’un point à une droite ou à un plan | rédigée | 1re-c-maths-r80 (V) |
-| 81 | Repères de l’espace | rédigée | 1re-c-maths-r81 (V) |
-| 82 | Représentations paramétriques et cartésiennes des droites et des plans | rédigée | 1re-c-maths-r82 (V) |
-| 83 | Activités d'intégration | rédigée | 1re-c-maths-r83 (V) |
-| 84 | Équations cartésiennes d’une sphère | rédigée | 1re-c-maths-r84 (V) |
-| 85 | Intersection d’une sphère et d’un plan | rédigée | 1re-c-maths-r85 (V) |
-| 86 | Positions relatives de deux droites, de deux plans, d’une droite et d’un plan | rédigée | 1re-c-maths-r86 (V) |
-| 87 | Distance d’un point à une droite ou à un plan | rédigée | 1re-c-maths-r87 (V) |
-| 88 | Ensemble des points M tels que Mes(AMG) = a ; a pris dans [0;pi] ) ⃗⃗⃗ | rédigée | 1re-c-maths-r88 (V) |
-| 89 | Ensemble des points M tels que Mes(MA,MB) = a + 2kpi | rédigée | 1re-c-maths-r89 (V) |
-| 90 | Ensemble des points M tels que Mes(MA,MB) = a + kpi ⃗⃗ | rédigée | 1re-c-maths-r90 (V) |
-| 91 | Équations cartésiennes d’une sphère | rédigée | 1re-c-maths-r91 (V) |
-| 92 | Intersection d’une sphère et d’un plan | rédigée | 1re-c-maths-r92 (V) |
-| 93 | Ensemble des points M tels que Mes(AMG) = a ; a pris dans [0;pi] ) ⃗⃗⃗ | rédigée | 1re-c-maths-r93 (V) |
-| 94 | Ensemble des points M tels que Mes(MA,MB) = a + kpi ⃗⃗ | rédigée | 1re-c-maths-r94 (V) |
-| 95 | Nombre d’arêtes et somme des degrés d’un graphe | rédigée | 1re-c-maths-r95 (V) |
+| 61 | Généralités sur les suites numériques | rédigée, à aligner | 1re-c-maths-r61 (V) |
+| 62 | Caractéristiques de positions et de dispersions | rédigée, à aligner | 1re-c-maths-r62 (V) |
+| 63 | Regroupement en classe : représentation graphique | rédigée, à aligner | 1re-c-maths-r63 (V) |
+| 64 | Suites arithmétiques et suites géométriques | rédigée, à aligner | 1re-c-maths-r64 (V) |
+| 65 | Droites orthogonales | rédigée, à aligner | 1re-c-maths-r65 (V) |
+| 66 | Plans orthogonaux | rédigée, à aligner | 1re-c-maths-r66 (V) |
+| 67 | Droites et plans orthogonaux | rédigée, à aligner | 1re-c-maths-r67 (V) |
+| 68 | Caractéristiques de positions et de dispersions | rédigée, à aligner | 1re-c-maths-r68 (V) |
+| 69 | Regroupement en classe : représentation graphique | rédigée, à aligner | 1re-c-maths-r69 (V) |
+| 70 | Activités d'intégration | rédigée, à aligner | 1re-c-maths-r70 (V) |
+| 71 | Présentation du concept de graphe Leçon 39 : Nombre d’arêtes et somme des degré… | rédigée, à aligner | 1re-c-maths-r71 (V) |
+| 72 | Nombre d’arêtes et somme des degrés d’un graphe | rédigée, à aligner | 1re-c-maths-r72 (V) |
+| 73 | Droites orthogonales | rédigée, à aligner | 1re-c-maths-r73 (V) |
+| 74 | Plans orthogonaux | rédigée, à aligner | 1re-c-maths-r74 (V) |
+| 75 | Droites et plans orthogonaux | rédigée, à aligner | 1re-c-maths-r75 (V) |
+| 76 | Repères de l’espace | rédigée, à aligner | 1re-c-maths-r76 (V) |
+| 77 | Représentations paramétriques et cartésiennes des droites et des plans | rédigée, à aligner | 1re-c-maths-r77 (V) |
+| 78 | Présentation du concept de graphe Leçon 39 : Nombre d’arêtes et somme des degré… | rédigée, à aligner | 1re-c-maths-r78 (V) |
+| 79 | Positions relatives de deux droites, de deux plans, d’une droite et d’un plan | rédigée, à aligner | 1re-c-maths-r79 (V) |
+| 80 | Distance d’un point à une droite ou à un plan | rédigée, à aligner | 1re-c-maths-r80 (V) |
+| 81 | Repères de l’espace | rédigée, à aligner | 1re-c-maths-r81 (V) |
+| 82 | Représentations paramétriques et cartésiennes des droites et des plans | rédigée, à aligner | 1re-c-maths-r82 (V) |
+| 83 | Activités d'intégration | rédigée, à aligner | 1re-c-maths-r83 (V) |
+| 84 | Équations cartésiennes d’une sphère | rédigée, à aligner | 1re-c-maths-r84 (V) |
+| 85 | Intersection d’une sphère et d’un plan | rédigée, à aligner | 1re-c-maths-r85 (V) |
+| 86 | Positions relatives de deux droites, de deux plans, d’une droite et d’un plan | rédigée, à aligner | 1re-c-maths-r86 (V) |
+| 87 | Distance d’un point à une droite ou à un plan | rédigée, à aligner | 1re-c-maths-r87 (V) |
+| 88 | Ensemble des points M tels que Mes(AMG) = a ; a pris dans [0;pi] ) ⃗⃗⃗ | rédigée, à aligner | 1re-c-maths-r88 (V) |
+| 89 | Ensemble des points M tels que Mes(MA,MB) = a + 2kpi | rédigée, à aligner | 1re-c-maths-r89 (V) |
+| 90 | Ensemble des points M tels que Mes(MA,MB) = a + kpi ⃗⃗ | rédigée, à aligner | 1re-c-maths-r90 (V) |
+| 91 | Équations cartésiennes d’une sphère | rédigée, à aligner | 1re-c-maths-r91 (V) |
+| 92 | Intersection d’une sphère et d’un plan | rédigée, à aligner | 1re-c-maths-r92 (V) |
+| 93 | Ensemble des points M tels que Mes(AMG) = a ; a pris dans [0;pi] ) ⃗⃗⃗ | rédigée, à aligner | 1re-c-maths-r93 (V) |
+| 94 | Ensemble des points M tels que Mes(MA,MB) = a + kpi ⃗⃗ | rédigée, à aligner | 1re-c-maths-r94 (V) |
+| 95 | Nombre d’arêtes et somme des degrés d’un graphe | rédigée, à aligner | 1re-c-maths-r95 (V) |
 
 </details>
 
@@ -2564,8 +2566,8 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | -Mesures des grandeurs physiques et chimiques du programme d’étude - Notion d’i… | rédigée | 1re-c-physique-r01 (V) |
-| 2 | -Notion de modèle -Exemples de modèles utilisés en sciences physiques | rédigée | 1re-c-physique-r02 (V) |
+| 1 | -Mesures des grandeurs physiques et chimiques du programme d’étude - Notion d’i… | rédigée, à aligner | 1re-c-physique-r01 (V) |
+| 2 | -Notion de modèle -Exemples de modèles utilisés en sciences physiques | rédigée, à aligner | 1re-c-physique-r02 (V) |
 | 3 | -Travail d’une force constante - Travail de la tension d’un ressort à réponse l… | rédigée | 1re-c-physique-r03 (V) |
 | 4 | -Puissance d’une force constante - Puissance d’un couple de force de moment con… | rédigée | 1re-c-physique-r04 (V) |
 | 5 | -Notion d’énergie cinétique -Théorème de l’énergie cinétique | rédigée | 1re-c-physique-r05 (V) |
@@ -2573,13 +2575,13 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 7 | -Notion d’énergie mécanique -Conservation de l’énergie mécanique | rédigée | 1re-c-physique-r07 (V) |
 | 8 | - Notion de chaleur - Mode de propagation de la chaleur | rédigée | 1re-c-physique-r08 (V) |
 | 9 | - Calorimètre - Mesure de la quantité de chaleur | rédigée | 1re-c-physique-r09 (V) |
-| 10 | -Notion de lentille mince -Caractéristiques d’une lentille mince -Distance foca… | rédigée | 1re-c-physique-r10 (V) |
+| 10 | -Notion de lentille mince -Caractéristiques d’une lentille mince -Distance foca… | rédigée, à aligner | 1re-c-physique-r10 (V) |
 | 11 | -Construction de l’image de l’objet à travers les lentilles minces -Relation de… | rédigée | 1re-c-physique-r11 (V) |
 | 12 | -L’œil humain L’œil réduit -Défauts d’accommodation de l’œil | rédigée | 1re-c-physique-r12 (V) |
 | 13 | -La loupe -Description - Principe de fonctionnement | rédigée | 1re-c-physique-r13 (V) |
-| 14 | -Description - Principe de fonctionnement | rédigée | 1re-c-physique-r14 (V) |
-| 15 | -Puissance - Grossissement | rédigée | 1re-c-physique-r15 (V) |
-| 16 | -Spectre d’absorption et émission -Spectre de la lumière blanche - Domaine des … | rédigée | 1re-c-physique-r16 (V) |
+| 14 | -Description - Principe de fonctionnement | rédigée, à aligner | 1re-c-physique-r14 (V) |
+| 15 | -Puissance - Grossissement | rédigée, à aligner | 1re-c-physique-r15 (V) |
+| 16 | -Spectre d’absorption et émission -Spectre de la lumière blanche - Domaine des … | rédigée, à aligner | 1re-c-physique-r16 (V) |
 | 17 | -Emission, absorption, diffusion -Energie d’un photon. | rédigée | 1re-c-physique-r17 (V) |
 | 18 | -Définition et schéma normalisé d’un générateur - Caractéristiques des dipôles … | rédigée | 1re-c-physique-r18 (V) |
 | 19 | normalisé d’un récepteur - Caractéristiques des dipôles récepteur | rédigée | 1re-c-physique-r19 (V) |
@@ -2603,16 +2605,16 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 6 | Propriétés physiques et Test d’identification des aldéhydes et cétones | rédigée | 1re-c-chimie-r06 (V) |
 | 7 | Généralités | rédigée | 1re-c-chimie-r07 (V) |
 | 8 | Propriétés chimiques | rédigée | 1re-c-chimie-r08 (V) |
-| 9 | Action d'un acide sur un métal, Réaction métal - ion métallique et Concepts clé… | rédigée | 1re-c-chimie-r09 (V) |
+| 9 | Action d'un acide sur un métal, Réaction métal - ion métallique et Concepts clé… | rédigée, à aligner | 1re-c-chimie-r09 (V) |
 | 10 | Notion de couple oxydant - réducteur | rédigée | 1re-c-chimie-r10 (V) |
-| 11 | Classification électrochimique | rédigée | 1re-c-chimie-r11 (V) |
+| 11 | Classification électrochimique | rédigée, à aligner | 1re-c-chimie-r11 (V) |
 | 12 | La pile Daniell (Caractéristiques, notation conventionnelle et schéma) | rédigée | 1re-c-chimie-r12 (V) |
 | 13 | La pile Daniell (classifications et potentiels) | rédigée | 1re-c-chimie-r13 (V) |
-| 14 | Étude des couples autres que les couples ion métallique/métal | rédigée | 1re-c-chimie-r14 (V) |
+| 14 | Étude des couples autres que les couples ion métallique/métal | rédigée, à aligner | 1re-c-chimie-r14 (V) |
 | 15 | Dosages d'oxydoréduction | rédigée | 1re-c-chimie-r15 (V) |
 | 16 | Électrolyse, Corrosion et protection des métaux | rédigée | 1re-c-chimie-r16 (V) |
-| 17 | Notion de nombre d'oxydation | rédigée | 1re-c-chimie-r17 (V) |
-| 18 | Utilisation de nombre d'oxydation | rédigée | 1re-c-chimie-r18 (V) |
+| 17 | Notion de nombre d'oxydation | rédigée, à aligner | 1re-c-chimie-r17 (V) |
+| 18 | Utilisation de nombre d'oxydation | rédigée, à aligner | 1re-c-chimie-r18 (V) |
 
 </details>
 
@@ -2620,90 +2622,90 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Prise de contact, présentation générale du programme, évaluation diagnostique. | rédigée | 1re-c-svt-r01 (V) |
-| 2 | Séance 1 : Rappels sur les rôles des aliments et de la digestion | rédigée | 1re-c-svt-r02 (V) |
-| 3 | Séance 2 : Rappel sur les rôles de l’absorption intestinale et de la circulatio… | rédigée | 1re-c-svt-r03 (V) |
-| 4 | Séance 3 : La respiration cellulaire : Les étapes de la dégradation du métaboli… | rédigée | 1re-c-svt-r04 (V) |
-| 5 | Séance 4 : La respiration cellulaire : Rôle des transporteurs et rendement éner… | rédigée | 1re-c-svt-r05 (V) |
-| 6 | Séance 5 : Quelques exemples de fermentation | rédigée | 1re-c-svt-r06 (V) |
-| 7 | Séance 6 : comparaison respiration- fermentation | rédigée | 1re-c-svt-r07 (V) |
-| 8 | Séance 7 : apprentissage de l’intégration | rédigée | 1re-c-svt-r08 (V) |
+| 1 | Prise de contact, présentation générale du programme, évaluation diagnostique. | rédigée, à aligner | 1re-c-svt-r01 (V) |
+| 2 | Séance 1 : Rappels sur les rôles des aliments et de la digestion | rédigée, à aligner | 1re-c-svt-r02 (V) |
+| 3 | Séance 2 : Rappel sur les rôles de l’absorption intestinale et de la circulatio… | rédigée, à aligner | 1re-c-svt-r03 (V) |
+| 4 | Séance 3 : La respiration cellulaire : Les étapes de la dégradation du métaboli… | rédigée, à aligner | 1re-c-svt-r04 (V) |
+| 5 | Séance 4 : La respiration cellulaire : Rôle des transporteurs et rendement éner… | rédigée, à aligner | 1re-c-svt-r05 (V) |
+| 6 | Séance 5 : Quelques exemples de fermentation | rédigée, à aligner | 1re-c-svt-r06 (V) |
+| 7 | Séance 6 : comparaison respiration- fermentation | rédigée, à aligner | 1re-c-svt-r07 (V) |
+| 8 | Séance 7 : apprentissage de l’intégration | rédigée, à aligner | 1re-c-svt-r08 (V) |
 | 9 | Séance 8 : Evaluation de la dépense énergétique chez l’Homme | rédigée | 1re-c-svt-r09 (V) |
-| 10 | Séance 9 : les facteurs de variation de la dépense énergétique et le métabolism… | rédigée | 1re-c-svt-r10 (V) |
+| 10 | Séance 9 : les facteurs de variation de la dépense énergétique et le métabolism… | rédigée, à aligner | 1re-c-svt-r10 (V) |
 | 11 | Séance 10 : Apports énergétiques des repas | rédigée | 1re-c-svt-r11 (V) |
-| 12 | Séance 11 : Crise cardiaque et accident vasculaire cérébral (AVC) | rédigée | 1re-c-svt-r12 (V) |
-| 13 | Séance 12 : Les moyens de lutte contre l’AVC et la crise cardiaque | rédigée | 1re-c-svt-r13 (V) |
-| 14 | Séance 13 : Apprentissage de l’intégration | rédigée | 1re-c-svt-r14 (V) |
-| 15 | Séance 14 : Le soi et le non-soi | rédigée | 1re-c-svt-r15 (V) |
-| 16 | Séance 15 : Les principales cellules immunitaires | rédigée | 1re-c-svt-r16 (V) |
-| 17 | Séance 16 : La contamination par le VIH (différentes voies, dépistage du VIH) e… | rédigée | 1re-c-svt-r17 (V) |
-| 18 | Séance 17 : Les différentes phases de la maladie | rédigée | 1re-c-svt-r18 (V) |
-| 19 | Séance 18 : La prévention et le traitement | rédigée | 1re-c-svt-r19 (V) |
-| 20 | Séance 19 : Les causes et les conséquences (IVG, alcoolisme, toxicomanie, mutil… | rédigée | 1re-c-svt-r20 (V) |
-| 21 | Séance 20 : les moyens de lutte | rédigée | 1re-c-svt-r21 (V) |
-| 22 | Séance 21 : Les différents groupes d’aliments simples et leurs rôles, L’aliment… | rédigée | 1re-c-svt-r22 (V) |
-| 23 | Séance 22 : apprentissage de l’intégration | rédigée | 1re-c-svt-r23 (V) |
-| 24 | Séance 23 : Les mouvements atmosphériques | rédigée | 1re-c-svt-r24 (V) |
-| 25 | Séance 24 : Les mouvements océaniques | rédigée | 1re-c-svt-r25 (V) |
-| 26 | Séance 25 : Altération et érosion des roches | rédigée | 1re-c-svt-r26 (V) |
-| 27 | Séance 26 : Transport des produits d’altération et d’érosion | rédigée | 1re-c-svt-r27 (V) |
-| 28 | Séance 27 : Sédimentation et diagénèse | rédigée | 1re-c-svt-r28 (V) |
-| 29 | Séance 28 : Les roches sédimentaires et leur importance géologique ; Les moyens… | rédigée | 1re-c-svt-r29 (V) |
-| 30 | Séance 25 : Apprentissage de l’intégration | rédigée | 1re-c-svt-r30 (V) |
-| 31 | Séance 30 : La propagation des ondes sismiques | rédigée | 1re-c-svt-r31 (V) |
-| 32 | Séance 31 : Les enveloppes internes du globe terrestre | rédigée | 1re-c-svt-r32 (V) |
-| 33 | Séance 32 : Les propriétés physicochimiques des différentes enveloppes du globe… | rédigée | 1re-c-svt-r33 (V) |
-| 34 | Séance 33 : Origine de l’énergie interne du globe terrestre et sa dissipation | rédigée | 1re-c-svt-r34 (V) |
-| 35 | Séance 34 : Apprentissage de l’intégration | rédigée | 1re-c-svt-r35 (V) |
-| 36 | Séance 35 : La dérive des continents : les preuves de la dérive des continents | rédigée | 1re-c-svt-r36 (V) |
-| 37 | Séance 36 : La plaque lithosphérique | rédigée | 1re-c-svt-r37 (V) |
-| 38 | Séance 37 : Les mouvements des plaques | rédigée | 1re-c-svt-r38 (V) |
-| 39 | Séance 37 : La dissipation de l’énergie des écosystèmes | rédigée | 1re-c-svt-r39 (V) |
-| 40 | Séance 38 : Les modifications du réservoir de carbone, le cycle du carbone et l… | rédigée | 1re-c-svt-r40 (V) |
-| 41 | Séance 39 : apprentissage de l’intégration | rédigée | 1re-c-svt-r41 (V) |
-| 42 | Séance 40 : L’effet de serre (définition et importance) et ses conséquences | rédigée | 1re-c-svt-r42 (V) |
-| 43 | Séance 41 : Rôle de la couche d’ozone | rédigée | 1re-c-svt-r43 (V) |
-| 44 | Séance 42 : Les moyens de lutte contre le réchauffement climatique | rédigée | 1re-c-svt-r44 (V) |
-| 45 | Séance 43 : Définition et applications de la biotechnologie | rédigée | 1re-c-svt-r45 (V) |
-| 46 | Séance 44 : apprentissage de l’intégration | rédigée | 1re-c-svt-r46 (V) |
-| 47 | Séance 8 : Evaluation de la dépense énergétique chez l’Homme | rédigée | 1re-c-svt-r47 (V) |
-| 48 | Séance 9 : les facteurs de variation de la dépense énergétique et le métabolism… | rédigée | 1re-c-svt-r48 (V) |
-| 49 | Séance 10 : Apports énergétiques des repas | rédigée | 1re-c-svt-r49 (V) |
-| 50 | Séance 11 : Crise cardiaque et accident vasculaire cérébral (AVC) | rédigée | 1re-c-svt-r50 (V) |
-| 51 | Séance 12 : Les moyens de lutte contre l’AVC et la crise cardiaque | rédigée | 1re-c-svt-r51 (V) |
-| 52 | Séance 13 : Apprentissage de l’intégration | rédigée | 1re-c-svt-r52 (V) |
-| 53 | Séance 14 : Le soi et le non-soi | rédigée | 1re-c-svt-r53 (V) |
-| 54 | Séance 15 : Les principales cellules immunitaires | rédigée | 1re-c-svt-r54 (V) |
-| 55 | Séance 16 : La contamination par le VIH (différentes voies, dépistage du VIH) e… | rédigée | 1re-c-svt-r55 (V) |
-| 56 | Séance 17 : Les différentes phases de la maladie | rédigée | 1re-c-svt-r56 (V) |
-| 57 | Séance 18 : La prévention et le traitement | rédigée | 1re-c-svt-r57 (V) |
-| 58 | Séance 21 : Les différents groupes d’aliments simples et leurs rôles, L’aliment… | rédigée | 1re-c-svt-r58 (V) |
-| 59 | Séance 22 : apprentissage de l’intégration | rédigée | 1re-c-svt-r59 (V) |
-| 60 | Séance 19 : Les causes et les conséquences (IVG, alcoolisme, toxicomanie, mutil… | rédigée | 1re-c-svt-r60 (V) |
-| 61 | Séance 20 : les moyens de lutte | rédigée | 1re-c-svt-r61 (V) |
-| 62 | Séance 23 : Les mouvements atmosphériques | rédigée | 1re-c-svt-r62 (V) |
-| 63 | Séance 24 : Les mouvements océaniques | rédigée | 1re-c-svt-r63 (V) |
-| 64 | Séance 25 : Altération et érosion des roches | rédigée | 1re-c-svt-r64 (V) |
-| 65 | Séance 26 : Transport des produits d’altération et d’érosion | rédigée | 1re-c-svt-r65 (V) |
-| 66 | Séance 27 : Sédimentation et diagénèse | rédigée | 1re-c-svt-r66 (V) |
-| 67 | Séance 28 : Les roches sédimentaires et leur importance géologique ; Les moyens… | rédigée | 1re-c-svt-r67 (V) |
-| 68 | Séance 25 : Apprentissage de l’intégration | rédigée | 1re-c-svt-r68 (V) |
-| 69 | Séance 30 : La propagation des ondes sismiques | rédigée | 1re-c-svt-r69 (V) |
-| 70 | Séance 31 : Les enveloppes internes du globe terrestre | rédigée | 1re-c-svt-r70 (V) |
-| 71 | Séance 32 : Les propriétés physicochimiques des différentes enveloppes du globe… | rédigée | 1re-c-svt-r71 (V) |
-| 72 | Séance 33 : Origine de l’énergie interne du globe terrestre et sa dissipation | rédigée | 1re-c-svt-r72 (V) |
-| 73 | Séance 34 : Apprentissage de l’intégration | rédigée | 1re-c-svt-r73 (V) |
-| 74 | Séance 35 : La dérive des continents : les preuves de la dérive des continents | rédigée | 1re-c-svt-r74 (V) |
-| 75 | Séance 36 : La plaque lithosphérique | rédigée | 1re-c-svt-r75 (V) |
-| 76 | Séance 37 : Les mouvements des plaques | rédigée | 1re-c-svt-r76 (V) |
-| 77 | Séance 37 : La dissipation de l’énergie des écosystèmes | rédigée | 1re-c-svt-r77 (V) |
-| 78 | Séance 38 : Les modifications du réservoir de carbone, le cycle du carbone et l… | rédigée | 1re-c-svt-r78 (V) |
-| 79 | Séance 39 : apprentissage de l’intégration | rédigée | 1re-c-svt-r79 (V) |
-| 80 | Séance 40 : L’effet de serre (définition et importance) et ses conséquences | rédigée | 1re-c-svt-r80 (V) |
-| 81 | Séance 41 : Rôle de la couche d’ozone | rédigée | 1re-c-svt-r81 (V) |
-| 82 | Séance 42 : Les moyens de lutte contre le réchauffement climatique | rédigée | 1re-c-svt-r82 (V) |
-| 83 | Séance 43 : Définition et applications de la biotechnologie | rédigée | 1re-c-svt-r83 (V) |
-| 84 | Séance 44 : apprentissage de l’intégration | rédigée | 1re-c-svt-r84 (V) |
+| 12 | Séance 11 : Crise cardiaque et accident vasculaire cérébral (AVC) | rédigée, à aligner | 1re-c-svt-r12 (V) |
+| 13 | Séance 12 : Les moyens de lutte contre l’AVC et la crise cardiaque | rédigée, à aligner | 1re-c-svt-r13 (V) |
+| 14 | Séance 13 : Apprentissage de l’intégration | rédigée, à aligner | 1re-c-svt-r14 (V) |
+| 15 | Séance 14 : Le soi et le non-soi | rédigée, à aligner | 1re-c-svt-r15 (V) |
+| 16 | Séance 15 : Les principales cellules immunitaires | rédigée, à aligner | 1re-c-svt-r16 (V) |
+| 17 | Séance 16 : La contamination par le VIH (différentes voies, dépistage du VIH) e… | rédigée, à aligner | 1re-c-svt-r17 (V) |
+| 18 | Séance 17 : Les différentes phases de la maladie | rédigée, à aligner | 1re-c-svt-r18 (V) |
+| 19 | Séance 18 : La prévention et le traitement | rédigée, à aligner | 1re-c-svt-r19 (V) |
+| 20 | Séance 19 : Les causes et les conséquences (IVG, alcoolisme, toxicomanie, mutil… | rédigée, à aligner | 1re-c-svt-r20 (V) |
+| 21 | Séance 20 : les moyens de lutte | rédigée, à aligner | 1re-c-svt-r21 (V) |
+| 22 | Séance 21 : Les différents groupes d’aliments simples et leurs rôles, L’aliment… | rédigée, à aligner | 1re-c-svt-r22 (V) |
+| 23 | Séance 22 : apprentissage de l’intégration | rédigée, à aligner | 1re-c-svt-r23 (V) |
+| 24 | Séance 23 : Les mouvements atmosphériques | rédigée, à aligner | 1re-c-svt-r24 (V) |
+| 25 | Séance 24 : Les mouvements océaniques | rédigée, à aligner | 1re-c-svt-r25 (V) |
+| 26 | Séance 25 : Altération et érosion des roches | rédigée, à aligner | 1re-c-svt-r26 (V) |
+| 27 | Séance 26 : Transport des produits d’altération et d’érosion | rédigée, à aligner | 1re-c-svt-r27 (V) |
+| 28 | Séance 27 : Sédimentation et diagénèse | rédigée, à aligner | 1re-c-svt-r28 (V) |
+| 29 | Séance 28 : Les roches sédimentaires et leur importance géologique ; Les moyens… | rédigée, à aligner | 1re-c-svt-r29 (V) |
+| 30 | Séance 25 : Apprentissage de l’intégration | rédigée, à aligner | 1re-c-svt-r30 (V) |
+| 31 | Séance 30 : La propagation des ondes sismiques | rédigée, à aligner | 1re-c-svt-r31 (V) |
+| 32 | Séance 31 : Les enveloppes internes du globe terrestre | rédigée, à aligner | 1re-c-svt-r32 (V) |
+| 33 | Séance 32 : Les propriétés physicochimiques des différentes enveloppes du globe… | rédigée, à aligner | 1re-c-svt-r33 (V) |
+| 34 | Séance 33 : Origine de l’énergie interne du globe terrestre et sa dissipation | rédigée, à aligner | 1re-c-svt-r34 (V) |
+| 35 | Séance 34 : Apprentissage de l’intégration | rédigée, à aligner | 1re-c-svt-r35 (V) |
+| 36 | Séance 35 : La dérive des continents : les preuves de la dérive des continents | rédigée, à aligner | 1re-c-svt-r36 (V) |
+| 37 | Séance 36 : La plaque lithosphérique | rédigée, à aligner | 1re-c-svt-r37 (V) |
+| 38 | Séance 37 : Les mouvements des plaques | rédigée, à aligner | 1re-c-svt-r38 (V) |
+| 39 | Séance 37 : La dissipation de l’énergie des écosystèmes | rédigée, à aligner | 1re-c-svt-r39 (V) |
+| 40 | Séance 38 : Les modifications du réservoir de carbone, le cycle du carbone et l… | rédigée, à aligner | 1re-c-svt-r40 (V) |
+| 41 | Séance 39 : apprentissage de l’intégration | rédigée, à aligner | 1re-c-svt-r41 (V) |
+| 42 | Séance 40 : L’effet de serre (définition et importance) et ses conséquences | rédigée, à aligner | 1re-c-svt-r42 (V) |
+| 43 | Séance 41 : Rôle de la couche d’ozone | rédigée, à aligner | 1re-c-svt-r43 (V) |
+| 44 | Séance 42 : Les moyens de lutte contre le réchauffement climatique | rédigée, à aligner | 1re-c-svt-r44 (V) |
+| 45 | Séance 43 : Définition et applications de la biotechnologie | rédigée, à aligner | 1re-c-svt-r45 (V) |
+| 46 | Séance 44 : apprentissage de l’intégration | rédigée, à aligner | 1re-c-svt-r46 (V) |
+| 47 | Séance 8 : Evaluation de la dépense énergétique chez l’Homme | rédigée, à aligner | 1re-c-svt-r47 (V) |
+| 48 | Séance 9 : les facteurs de variation de la dépense énergétique et le métabolism… | rédigée, à aligner | 1re-c-svt-r48 (V) |
+| 49 | Séance 10 : Apports énergétiques des repas | rédigée, à aligner | 1re-c-svt-r49 (V) |
+| 50 | Séance 11 : Crise cardiaque et accident vasculaire cérébral (AVC) | rédigée, à aligner | 1re-c-svt-r50 (V) |
+| 51 | Séance 12 : Les moyens de lutte contre l’AVC et la crise cardiaque | rédigée, à aligner | 1re-c-svt-r51 (V) |
+| 52 | Séance 13 : Apprentissage de l’intégration | rédigée, à aligner | 1re-c-svt-r52 (V) |
+| 53 | Séance 14 : Le soi et le non-soi | rédigée, à aligner | 1re-c-svt-r53 (V) |
+| 54 | Séance 15 : Les principales cellules immunitaires | rédigée, à aligner | 1re-c-svt-r54 (V) |
+| 55 | Séance 16 : La contamination par le VIH (différentes voies, dépistage du VIH) e… | rédigée, à aligner | 1re-c-svt-r55 (V) |
+| 56 | Séance 17 : Les différentes phases de la maladie | rédigée, à aligner | 1re-c-svt-r56 (V) |
+| 57 | Séance 18 : La prévention et le traitement | rédigée, à aligner | 1re-c-svt-r57 (V) |
+| 58 | Séance 21 : Les différents groupes d’aliments simples et leurs rôles, L’aliment… | rédigée, à aligner | 1re-c-svt-r58 (V) |
+| 59 | Séance 22 : apprentissage de l’intégration | rédigée, à aligner | 1re-c-svt-r59 (V) |
+| 60 | Séance 19 : Les causes et les conséquences (IVG, alcoolisme, toxicomanie, mutil… | rédigée, à aligner | 1re-c-svt-r60 (V) |
+| 61 | Séance 20 : les moyens de lutte | rédigée, à aligner | 1re-c-svt-r61 (V) |
+| 62 | Séance 23 : Les mouvements atmosphériques | rédigée, à aligner | 1re-c-svt-r62 (V) |
+| 63 | Séance 24 : Les mouvements océaniques | rédigée, à aligner | 1re-c-svt-r63 (V) |
+| 64 | Séance 25 : Altération et érosion des roches | rédigée, à aligner | 1re-c-svt-r64 (V) |
+| 65 | Séance 26 : Transport des produits d’altération et d’érosion | rédigée, à aligner | 1re-c-svt-r65 (V) |
+| 66 | Séance 27 : Sédimentation et diagénèse | rédigée, à aligner | 1re-c-svt-r66 (V) |
+| 67 | Séance 28 : Les roches sédimentaires et leur importance géologique ; Les moyens… | rédigée, à aligner | 1re-c-svt-r67 (V) |
+| 68 | Séance 25 : Apprentissage de l’intégration | rédigée, à aligner | 1re-c-svt-r68 (V) |
+| 69 | Séance 30 : La propagation des ondes sismiques | rédigée, à aligner | 1re-c-svt-r69 (V) |
+| 70 | Séance 31 : Les enveloppes internes du globe terrestre | rédigée, à aligner | 1re-c-svt-r70 (V) |
+| 71 | Séance 32 : Les propriétés physicochimiques des différentes enveloppes du globe… | rédigée, à aligner | 1re-c-svt-r71 (V) |
+| 72 | Séance 33 : Origine de l’énergie interne du globe terrestre et sa dissipation | rédigée, à aligner | 1re-c-svt-r72 (V) |
+| 73 | Séance 34 : Apprentissage de l’intégration | rédigée, à aligner | 1re-c-svt-r73 (V) |
+| 74 | Séance 35 : La dérive des continents : les preuves de la dérive des continents | rédigée, à aligner | 1re-c-svt-r74 (V) |
+| 75 | Séance 36 : La plaque lithosphérique | rédigée, à aligner | 1re-c-svt-r75 (V) |
+| 76 | Séance 37 : Les mouvements des plaques | rédigée, à aligner | 1re-c-svt-r76 (V) |
+| 77 | Séance 37 : La dissipation de l’énergie des écosystèmes | rédigée, à aligner | 1re-c-svt-r77 (V) |
+| 78 | Séance 38 : Les modifications du réservoir de carbone, le cycle du carbone et l… | rédigée, à aligner | 1re-c-svt-r78 (V) |
+| 79 | Séance 39 : apprentissage de l’intégration | rédigée, à aligner | 1re-c-svt-r79 (V) |
+| 80 | Séance 40 : L’effet de serre (définition et importance) et ses conséquences | rédigée, à aligner | 1re-c-svt-r80 (V) |
+| 81 | Séance 41 : Rôle de la couche d’ozone | rédigée, à aligner | 1re-c-svt-r81 (V) |
+| 82 | Séance 42 : Les moyens de lutte contre le réchauffement climatique | rédigée, à aligner | 1re-c-svt-r82 (V) |
+| 83 | Séance 43 : Définition et applications de la biotechnologie | rédigée, à aligner | 1re-c-svt-r83 (V) |
+| 84 | Séance 44 : apprentissage de l’intégration | rédigée, à aligner | 1re-c-svt-r84 (V) |
 
 </details>
 
@@ -2711,32 +2713,32 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | L’Europe de la renaissance | rédigée | 1re-c-histoire-renaissance (V) |
-| 2 | L’industrialisation de l’Europe | rédigée | 1re-c-histoire-industrialisation (V) |
-| 3 | Les fondements de l’impérialisme européen | rédigée | 1re-c-histoire-imperialisme (V) |
-| 4 | Dossier 1 : La deuxième conférence de Berlin | rédigée | 1re-c-histoire-deuxieme-conference-berlin (V) |
-| 5 | Les conquêtes françaises | rédigée | 1re-c-histoire-conquetes-francaises (V) |
-| 6 | Les conquêtes anglaises | rédigée | 1re-c-histoire-conquetes-anglaises (V) |
-| 7 | Les conquêtes des autres puissances | rédigée | 1re-c-histoire-conquetes-autres-puissances (V) |
-| 8 | Les réactions africaines face aux agressions européennes : résistances et colla… | rédigée | 1re-c-histoire-reactions-africaines (V) |
-| 9 | L’exploitation économique des colonies | rédigée | 1re-c-histoire-exploitation-colonies (V) |
-| 10 | La Chine : des traités inégaux à l’éveil du nationalisme | rédigée | 1re-c-histoire-chine-traites (V) |
-| 11 | L’impérialisme européen en Inde et en Indochine | rédigée | 1re-c-histoire-inde-indochine (V) |
-| 12 | La Première Guerre mondiale | rédigée | 1re-c-histoire-premiere-guerre (V) |
-| 13 | Dossier 2 : L’Afrique dans la Première Guerre mondiale | rédigée | 1re-c-histoire-afrique-premiere-guerre (V) |
-| 14 | Le règlement de la Première Guerre mondiale | rédigée | 1re-c-histoire-reglement-premiere-guerre (V) |
-| 15 | La crise économique de 1929 | rédigée | 1re-c-histoire-crise-1929 (V) |
-| 16 | Dossier 3 : La résolution de la crise économique de 1929 | rédigée | 1re-c-histoire-resolution-crise-1929 (V) |
-| 17 | Les mouvements migratoires des peuples | rédigée | 1re-c-histoire-migrations-peuples (V) |
-| 18 | La constitution des premières entités politiques | rédigée | 1re-c-histoire-premieres-entites-politiques (V) |
-| 19 | TD1 : L’organisation d’une chefferie de la localité où se trouve l’établissement | rédigée | 1re-c-histoire-td-chefferie (V) |
-| 20 | TD2 : Le patrimoine culturel du terroir de l’apprenant | rédigée | 1re-c-histoire-td-patrimoine (V) |
-| 21 | Le Cameroun au centre des intérêts européens | rédigée | 1re-c-histoire-cameroun-interets-europeens (V) |
-| 22 | La constitution de l’entité territoriale « Cameroun » au XIXe siècle | rédigée | 1re-c-histoire-entite-territoriale-cameroun (V) |
-| 23 | Les Camerounais face à une administration étrangère | rédigée | 1re-c-histoire-face-administration-etrangere (V) |
-| 24 | La partition du Cameroun : une conséquence de la Première Guerre mondiale | rédigée | 1re-c-histoire-partition-cameroun (V) |
-| 25 | La vie des Camerounais dans le territoire sous administration française | rédigée | 1re-c-histoire-vie-administration-francaise (V) |
-| 26 | La vie des Camerounais dans le territoire sous administration anglaise | rédigée | 1re-c-histoire-vie-administration-anglaise (V) |
+| 1 | L’Europe de la renaissance | rédigée, à aligner | 1re-c-histoire-renaissance (V) |
+| 2 | L’industrialisation de l’Europe | rédigée, à aligner | 1re-c-histoire-industrialisation (V) |
+| 3 | Les fondements de l’impérialisme européen | rédigée, à aligner | 1re-c-histoire-imperialisme (V) |
+| 4 | Dossier 1 : La deuxième conférence de Berlin | rédigée, à aligner | 1re-c-histoire-deuxieme-conference-berlin (V) |
+| 5 | Les conquêtes françaises | rédigée, à aligner | 1re-c-histoire-conquetes-francaises (V) |
+| 6 | Les conquêtes anglaises | rédigée, à aligner | 1re-c-histoire-conquetes-anglaises (V) |
+| 7 | Les conquêtes des autres puissances | rédigée, à aligner | 1re-c-histoire-conquetes-autres-puissances (V) |
+| 8 | Les réactions africaines face aux agressions européennes : résistances et colla… | rédigée, à aligner | 1re-c-histoire-reactions-africaines (V) |
+| 9 | L’exploitation économique des colonies | rédigée, à aligner | 1re-c-histoire-exploitation-colonies (V) |
+| 10 | La Chine : des traités inégaux à l’éveil du nationalisme | rédigée, à aligner | 1re-c-histoire-chine-traites (V) |
+| 11 | L’impérialisme européen en Inde et en Indochine | rédigée, à aligner | 1re-c-histoire-inde-indochine (V) |
+| 12 | La Première Guerre mondiale | rédigée, à aligner | 1re-c-histoire-premiere-guerre (V) |
+| 13 | Dossier 2 : L’Afrique dans la Première Guerre mondiale | rédigée, à aligner | 1re-c-histoire-afrique-premiere-guerre (V) |
+| 14 | Le règlement de la Première Guerre mondiale | rédigée, à aligner | 1re-c-histoire-reglement-premiere-guerre (V) |
+| 15 | La crise économique de 1929 | rédigée, à aligner | 1re-c-histoire-crise-1929 (V) |
+| 16 | Dossier 3 : La résolution de la crise économique de 1929 | rédigée, à aligner | 1re-c-histoire-resolution-crise-1929 (V) |
+| 17 | Les mouvements migratoires des peuples | rédigée, à aligner | 1re-c-histoire-migrations-peuples (V) |
+| 18 | La constitution des premières entités politiques | rédigée, à aligner | 1re-c-histoire-premieres-entites-politiques (V) |
+| 19 | TD1 : L’organisation d’une chefferie de la localité où se trouve l’établissement | rédigée, à aligner | 1re-c-histoire-td-chefferie (V) |
+| 20 | TD2 : Le patrimoine culturel du terroir de l’apprenant | rédigée, à aligner | 1re-c-histoire-td-patrimoine (V) |
+| 21 | Le Cameroun au centre des intérêts européens | rédigée, à aligner | 1re-c-histoire-cameroun-interets-europeens (V) |
+| 22 | La constitution de l’entité territoriale « Cameroun » au XIXe siècle | rédigée, à aligner | 1re-c-histoire-entite-territoriale-cameroun (V) |
+| 23 | Les Camerounais face à une administration étrangère | rédigée, à aligner | 1re-c-histoire-face-administration-etrangere (V) |
+| 24 | La partition du Cameroun : une conséquence de la Première Guerre mondiale | rédigée, à aligner | 1re-c-histoire-partition-cameroun (V) |
+| 25 | La vie des Camerounais dans le territoire sous administration française | rédigée, à aligner | 1re-c-histoire-vie-administration-francaise (V) |
+| 26 | La vie des Camerounais dans le territoire sous administration anglaise | rédigée, à aligner | 1re-c-histoire-vie-administration-anglaise (V) |
 
 </details>
 
@@ -2744,24 +2746,24 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Les droits de l’homme | rédigée | 1re-c-ecm-r01 (V) |
-| 2 | Les institutions de protection des droits de l’homme | rédigée | 1re-c-ecm-r02 (V) |
-| 3 | TD1 : Etude d’une structure locale de promotion des droits de l’homme. | rédigée | 1re-c-ecm-r03 (V) |
-| 4 | Le concept d’intégrité morale | rédigée | 1re-c-ecm-r04 (V) |
-| 5 | Les institutions de promotion et de préservation de l’intégrité morale au Camer… | rédigée | 1re-c-ecm-r05 (V) |
-| 6 | TD2 : l’intégrité morale en milieu scolaire | rédigée | 1re-c-ecm-r06 (V) |
-| 7 | Les médias et leur impact sur l’opinion publique | rédigée | 1re-c-ecm-r07 (V) |
-| 8 | La protection de l’opinion publique au Cameroun | rédigée | 1re-c-ecm-r08 (V) |
-| 9 | TD3 : La publicité dans les médias | rédigée | 1re-c-ecm-r09 (V) |
-| 10 | Les atteintes à l’intégrité physique, morale, et au patrimoine | rédigée | 1re-c-ecm-r10 (V) |
-| 11 | L’Extrémisme violent | rédigée | 1re-c-ecm-r11 (V) |
-| 12 | La notion de paix | rédigée | 1re-c-ecm-r12 (V) |
-| 13 | TD4 : Les symboles de la paix au Cameroun (enquêtes) | rédigée | 1re-c-ecm-r13 (V) |
-| 14 | Les stratégies de promotion de la paix | rédigée | 1re-c-ecm-r14 (V) |
-| 15 | Le règlement pacifique des différends | rédigée | 1re-c-ecm-r15 (V) |
-| 16 | Dossier 2 : La lutte contre l’extrémisme violent et l’extrémisme au Cameroun | rédigée | 1re-c-ecm-r16 (V) |
-| 17 | L’importance du vivre ensemble au Cameroun | rédigée | 1re-c-ecm-r17 (V) |
-| 18 | Dossier3 : La commission nationale pour la promotion du bilinguisme et du multi… | rédigée | 1re-c-ecm-r18 (V) |
+| 1 | Les droits de l’homme | rédigée, à aligner | 1re-c-ecm-r01 (V) |
+| 2 | Les institutions de protection des droits de l’homme | rédigée, à aligner | 1re-c-ecm-r02 (V) |
+| 3 | TD1 : Etude d’une structure locale de promotion des droits de l’homme. | rédigée, à aligner | 1re-c-ecm-r03 (V) |
+| 4 | Le concept d’intégrité morale | rédigée, à aligner | 1re-c-ecm-r04 (V) |
+| 5 | Les institutions de promotion et de préservation de l’intégrité morale au Camer… | rédigée, à aligner | 1re-c-ecm-r05 (V) |
+| 6 | TD2 : l’intégrité morale en milieu scolaire | rédigée, à aligner | 1re-c-ecm-r06 (V) |
+| 7 | Les médias et leur impact sur l’opinion publique | rédigée, à aligner | 1re-c-ecm-r07 (V) |
+| 8 | La protection de l’opinion publique au Cameroun | rédigée, à aligner | 1re-c-ecm-r08 (V) |
+| 9 | TD3 : La publicité dans les médias | rédigée, à aligner | 1re-c-ecm-r09 (V) |
+| 10 | Les atteintes à l’intégrité physique, morale, et au patrimoine | rédigée, à aligner | 1re-c-ecm-r10 (V) |
+| 11 | L’Extrémisme violent | rédigée, à aligner | 1re-c-ecm-r11 (V) |
+| 12 | La notion de paix | rédigée, à aligner | 1re-c-ecm-r12 (V) |
+| 13 | TD4 : Les symboles de la paix au Cameroun (enquêtes) | rédigée, à aligner | 1re-c-ecm-r13 (V) |
+| 14 | Les stratégies de promotion de la paix | rédigée, à aligner | 1re-c-ecm-r14 (V) |
+| 15 | Le règlement pacifique des différends | rédigée, à aligner | 1re-c-ecm-r15 (V) |
+| 16 | Dossier 2 : La lutte contre l’extrémisme violent et l’extrémisme au Cameroun | rédigée, à aligner | 1re-c-ecm-r16 (V) |
+| 17 | L’importance du vivre ensemble au Cameroun | rédigée, à aligner | 1re-c-ecm-r17 (V) |
+| 18 | Dossier3 : La commission nationale pour la promotion du bilinguisme et du multi… | rédigée, à aligner | 1re-c-ecm-r18 (V) |
 
 </details>
 
@@ -2769,19 +2771,19 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Définitions de la Philosophie | rédigée | 1re-c-philo-definitions (V) |
-| 2 | Origine et objet de la Philosophie | rédigée | 1re-c-philo-origine-objet (V) |
-| 3 | La méthode de la Philosophie | rédigée | 1re-c-philo-methode (V) |
-| 4 | Importance de la Philosophie | rédigée | 1re-c-philo-importance (V) |
-| 5 | Rapport entre la Philosophie et la Science | rédigée | 1re-c-philo-science (V) |
-| 6 | La Philosophie de la période pharaonique | rédigée | 1re-c-philo-pharaonique (V) |
-| 7 | Les présocratiques : Héraclite et Parménide | rédigée | 1re-c-philo-presocratiques (V) |
-| 8 | Socrate et Platon | rédigée | 1re-c-philo-socrate-platon (V) |
+| 1 | Définitions de la Philosophie | rédigée, à aligner | 1re-c-philo-definitions (V) |
+| 2 | Origine et objet de la Philosophie | rédigée, à aligner | 1re-c-philo-origine-objet (V) |
+| 3 | La méthode de la Philosophie | rédigée, à aligner | 1re-c-philo-methode (V) |
+| 4 | Importance de la Philosophie | rédigée, à aligner | 1re-c-philo-importance (V) |
+| 5 | Rapport entre la Philosophie et la Science | rédigée, à aligner | 1re-c-philo-science (V) |
+| 6 | La Philosophie de la période pharaonique | rédigée, à aligner | 1re-c-philo-pharaonique (V) |
+| 7 | Les présocratiques : Héraclite et Parménide | rédigée, à aligner | 1re-c-philo-presocratiques (V) |
+| 8 | Socrate et Platon | rédigée, à aligner | 1re-c-philo-socrate-platon (V) |
 | 9 | Définition | rédigée | 1re-c-philo-definir-logique (V) |
-| 10 | Importance de la logique | rédigée | 1re-c-philo-logique (V) |
+| 10 | Importance de la logique | rédigée, à aligner | 1re-c-philo-logique (V) |
 | 11 | Le concept, | rédigée | 1re-c-philo-concept (V) |
-| 12 | Le jugement | rédigée | 1re-c-philo-jugement (V) |
-| 13 | Le raisonnement | rédigée | 1re-c-philo-raisonnement (V) |
+| 12 | Le jugement | rédigée, à aligner | 1re-c-philo-jugement (V) |
+| 13 | Le raisonnement | rédigée, à aligner | 1re-c-philo-raisonnement (V) |
 | 14 | les principes logiques de la pensée | rédigée | 1re-c-philo-principes-logiques (V) |
 | 15 | Généralités | rédigée | 1re-c-philo-dissertation (V) |
 | 16 | Introduction | rédigée | 1re-c-philo-introduction (V) |
@@ -2798,47 +2800,47 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | L'IA dans les métiers et les filières professionnelles | rédigée | 1re-c-info-r01 (V) |
-| 2 | Réalisation d’un projet scolaire assisté par l'IA | rédigée | 1re-c-info-r02 (V) |
-| 3 | Cadre juridique et protection des données face à l'IA | rédigée | 1re-c-info-r03 (V) |
-| 4 | Biais algorithmiques et équité de l'IA | rédigée | 1re-c-info-r04 (V) |
-| 5 | Ecriture des algorithmes simples | rédigée | 1re-c-info-r05 (V) |
-| 6 | Structures itératives | rédigée | 1re-c-info-r06 (V) |
-| 7 | Structures de données | rédigée | 1re-c-info-r07 (V) |
-| 8 | Operations sur les tableaux | rédigée | 1re-c-info-r08 (V) |
-| 9 | Exécution d’un algorithme utilisant les tableaux | rédigée | 1re-c-info-r09 (V) |
-| 10 | Fonctions et procédures | rédigée | 1re-c-info-r10 (V) |
-| 11 | Modes de passage des paramètres d’un sous algorithme | rédigée | 1re-c-info-r11 (V) |
-| 12 | Exécution d’un algorithme intégrant les fonctions et les procédures | rédigée | 1re-c-info-r12 (V) |
-| 13 | Installation d’un compilateur | rédigée | 1re-c-info-r13 (V) |
-| 14 | Notion de bibliothèque et de fonctions d’entrée/sortie | rédigée | 1re-c-info-r14 (V) |
-| 15 | Structures itératives | rédigée | 1re-c-info-r15 (V) |
-| 16 | Insertion des tableaux et des fichiers multimédias dans une page web | rédigée | 1re-c-info-r16 (V) |
-| 17 | Création des formulaires | rédigée | 1re-c-info-r17 (V) |
-| 18 | Mise en forme d’une page web avec le css | rédigée | 1re-c-info-r18 (V) |
-| 19 | Organisation des dossiers d’un site web | rédigée | 1re-c-info-r19 (V) |
-| 20 | Introduction au JavaScript | rédigée | 1re-c-info-r20 (V) |
-| 21 | Variables et Instructions d’entrée/sortie en JavaScript | rédigée | 1re-c-info-r21 (V) |
-| 22 | Opérations de base en JavaScript | rédigée | 1re-c-info-r22 (V) |
-| 23 | Traduction des algorithmes en JavaScript | rédigée | 1re-c-info-r23 (V) |
-| 24 | Fonctions et évènements en JS | rédigée | 1re-c-info-r24 (V) |
-| 25 | Programmation d’un convertisseur | rédigée | 1re-c-info-r25 (V) |
-| 26 | Besoins matériels pour l’installation d’un SE | rédigée | 1re-c-info-r26 (V) |
-| 27 | Installation d’un SE | rédigée | 1re-c-info-r27 (V) |
-| 28 | Configuration d’un SE | rédigée | 1re-c-info-r28 (V) |
-| 29 | Introduction à l’invite de commandes | rédigée | 1re-c-info-r29 (V) |
-| 30 | Utilisation de l’invite de commandes | rédigée | 1re-c-info-r30 (V) |
-| 31 | Concepts fondamentaux de la sécurité Informatique | rédigée | 1re-c-info-r31 (V) |
-| 32 | Introduction à la cybercriminalité et la cybersécurité | rédigée | 1re-c-info-r32 (V) |
-| 33 | Techniques de protection des données | rédigée | 1re-c-info-r33 (V) |
-| 34 | Notions sur les images numériques | rédigée | 1re-c-info-r34 (V) |
-| 35 | Calcul de la résolution et de la taille des fichiers multimédias | rédigée | 1re-c-info-r35 (V) |
-| 36 | Notion d’entreprise | rédigée | 1re-c-info-r36 (V) |
-| 37 | Introduction au SI (1) | rédigée | 1re-c-info-r37 (V) |
-| 38 | Introduction au SI (2) | rédigée | 1re-c-info-r38 (V) |
-| 39 | Notion de base de données | rédigée | 1re-c-info-r39 (V) |
-| 40 | Notion de table | rédigée | 1re-c-info-r40 (V) |
-| 41 | Notion de SGBD | rédigée | 1re-c-info-r41 (V) |
+| 1 | L'IA dans les métiers et les filières professionnelles | rédigée, à aligner | 1re-c-info-r01 (V) |
+| 2 | Réalisation d’un projet scolaire assisté par l'IA | rédigée, à aligner | 1re-c-info-r02 (V) |
+| 3 | Cadre juridique et protection des données face à l'IA | rédigée, à aligner | 1re-c-info-r03 (V) |
+| 4 | Biais algorithmiques et équité de l'IA | rédigée, à aligner | 1re-c-info-r04 (V) |
+| 5 | Ecriture des algorithmes simples | rédigée, à aligner | 1re-c-info-r05 (V) |
+| 6 | Structures itératives | rédigée, à aligner | 1re-c-info-r06 (V) |
+| 7 | Structures de données | rédigée, à aligner | 1re-c-info-r07 (V) |
+| 8 | Operations sur les tableaux | rédigée, à aligner | 1re-c-info-r08 (V) |
+| 9 | Exécution d’un algorithme utilisant les tableaux | rédigée, à aligner | 1re-c-info-r09 (V) |
+| 10 | Fonctions et procédures | rédigée, à aligner | 1re-c-info-r10 (V) |
+| 11 | Modes de passage des paramètres d’un sous algorithme | rédigée, à aligner | 1re-c-info-r11 (V) |
+| 12 | Exécution d’un algorithme intégrant les fonctions et les procédures | rédigée, à aligner | 1re-c-info-r12 (V) |
+| 13 | Installation d’un compilateur | rédigée, à aligner | 1re-c-info-r13 (V) |
+| 14 | Notion de bibliothèque et de fonctions d’entrée/sortie | rédigée, à aligner | 1re-c-info-r14 (V) |
+| 15 | Structures itératives | rédigée, à aligner | 1re-c-info-r15 (V) |
+| 16 | Insertion des tableaux et des fichiers multimédias dans une page web | rédigée, à aligner | 1re-c-info-r16 (V) |
+| 17 | Création des formulaires | rédigée, à aligner | 1re-c-info-r17 (V) |
+| 18 | Mise en forme d’une page web avec le css | rédigée, à aligner | 1re-c-info-r18 (V) |
+| 19 | Organisation des dossiers d’un site web | rédigée, à aligner | 1re-c-info-r19 (V) |
+| 20 | Introduction au JavaScript | rédigée, à aligner | 1re-c-info-r20 (V) |
+| 21 | Variables et Instructions d’entrée/sortie en JavaScript | rédigée, à aligner | 1re-c-info-r21 (V) |
+| 22 | Opérations de base en JavaScript | rédigée, à aligner | 1re-c-info-r22 (V) |
+| 23 | Traduction des algorithmes en JavaScript | rédigée, à aligner | 1re-c-info-r23 (V) |
+| 24 | Fonctions et évènements en JS | rédigée, à aligner | 1re-c-info-r24 (V) |
+| 25 | Programmation d’un convertisseur | rédigée, à aligner | 1re-c-info-r25 (V) |
+| 26 | Besoins matériels pour l’installation d’un SE | rédigée, à aligner | 1re-c-info-r26 (V) |
+| 27 | Installation d’un SE | rédigée, à aligner | 1re-c-info-r27 (V) |
+| 28 | Configuration d’un SE | rédigée, à aligner | 1re-c-info-r28 (V) |
+| 29 | Introduction à l’invite de commandes | rédigée, à aligner | 1re-c-info-r29 (V) |
+| 30 | Utilisation de l’invite de commandes | rédigée, à aligner | 1re-c-info-r30 (V) |
+| 31 | Concepts fondamentaux de la sécurité Informatique | rédigée, à aligner | 1re-c-info-r31 (V) |
+| 32 | Introduction à la cybercriminalité et la cybersécurité | rédigée, à aligner | 1re-c-info-r32 (V) |
+| 33 | Techniques de protection des données | rédigée, à aligner | 1re-c-info-r33 (V) |
+| 34 | Notions sur les images numériques | rédigée, à aligner | 1re-c-info-r34 (V) |
+| 35 | Calcul de la résolution et de la taille des fichiers multimédias | rédigée, à aligner | 1re-c-info-r35 (V) |
+| 36 | Notion d’entreprise | rédigée, à aligner | 1re-c-info-r36 (V) |
+| 37 | Introduction au SI (1) | rédigée, à aligner | 1re-c-info-r37 (V) |
+| 38 | Introduction au SI (2) | rédigée, à aligner | 1re-c-info-r38 (V) |
+| 39 | Notion de base de données | rédigée, à aligner | 1re-c-info-r39 (V) |
+| 40 | Notion de table | rédigée, à aligner | 1re-c-info-r40 (V) |
+| 41 | Notion de SGBD | rédigée, à aligner | 1re-c-info-r41 (V) |
 
 </details>
 
@@ -2967,87 +2969,87 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
 | 1 | Réception des textes : Etude des paratextes et lecture du texte ouvroir de Au C… | lecture |  |
-| 2 | Langue française : Communication : Les conditions de la communication | rédigée | 1re-d-francais-communication (V) |
-| 3 | Production des textes : Dissertation : Analyse d’un sujet de dissertation | rédigée | 1re-d-francais-dissertation (V) |
-| 4 | Langue française : Morphosyntaxe : La ponctuation | rédigée | 1re-d-francais-ponctuation (V) |
-| 5 | Langue française : Stylistique/Rhétorique : Le texte narratif : caractéristiques | rédigée | 1re-d-francais-narratif (V) |
-| 6 | Production des textes : la dissertation : recherche des idées | rédigée | 1re-d-francais-recherche-idees (V) |
-| 7 | Langue française : Communication : L’énonciation : les marques explicites et im… | rédigée | 1re-d-francais-enonciation (V) |
-| 8 | Langue française : Sémantique/Lexicologie : Le sens des mots (dénotation, conno… | rédigée | 1re-d-francais-denotation-connotation (V) |
-| 9 | Production des textes : Elaboration d’un plan détaillé de dissertation | rédigée | 1re-d-francais-plan-detaille (V) |
+| 2 | Langue française : Communication : Les conditions de la communication | rédigée, à aligner | 1re-d-francais-communication (V) |
+| 3 | Production des textes : Dissertation : Analyse d’un sujet de dissertation | rédigée, à aligner | 1re-d-francais-dissertation (V) |
+| 4 | Langue française : Morphosyntaxe : La ponctuation | rédigée, à aligner | 1re-d-francais-ponctuation (V) |
+| 5 | Langue française : Stylistique/Rhétorique : Le texte narratif : caractéristiques | rédigée, à aligner | 1re-d-francais-narratif (V) |
+| 6 | Production des textes : la dissertation : recherche des idées | rédigée, à aligner | 1re-d-francais-recherche-idees (V) |
+| 7 | Langue française : Communication : L’énonciation : les marques explicites et im… | rédigée, à aligner | 1re-d-francais-enonciation (V) |
+| 8 | Langue française : Sémantique/Lexicologie : Le sens des mots (dénotation, conno… | rédigée, à aligner | 1re-d-francais-denotation-connotation (V) |
+| 9 | Production des textes : Elaboration d’un plan détaillé de dissertation | rédigée, à aligner | 1re-d-francais-plan-detaille (V) |
 | 10 | Réception des textes : Contrôle de lecture, compte rendu de l’œuvre Au Cœur des… | non-leçon |  |
-| 11 | Production des textes : Activités d’intégration sur la dissertation (Analyse d’… | rédigée | 1re-d-francais-integration-dissertation-analyse-sujet (V) |
-| 12 | Production des textes : Activités d’intégration sur la dissertation (Recherche … | rédigée | 1re-d-francais-integration-dissertation-idees-plan (V) |
-| 13 | Langue française : Stylistique/Rhétorique : le texte descriptif : caractéristiq… | rédigée | 1re-d-francais-texte-descriptif (V) |
+| 11 | Production des textes : Activités d’intégration sur la dissertation (Analyse d’… | rédigée, à aligner | 1re-d-francais-integration-dissertation-analyse-sujet (V) |
+| 12 | Production des textes : Activités d’intégration sur la dissertation (Recherche … | rédigée, à aligner | 1re-d-francais-integration-dissertation-idees-plan (V) |
+| 13 | Langue française : Stylistique/Rhétorique : le texte descriptif : caractéristiq… | rédigée, à aligner | 1re-d-francais-texte-descriptif (V) |
 | 14 | Remédiation | non-leçon |  |
 | 15 | Réception des textes : Négociation du projet d’étude de Au Cœur des ténèbres | non-leçon |  |
-| 16 | Langue française : Stylistique/Rhétorique : Le texte argumentatif : caractérist… | rédigée | 1re-d-francais-texte-argumentatif (V) |
-| 17 | Production des textes : Dissertation : Rédaction de l’introduction | rédigée | 1re-d-francais-introduction-dissertation (V) |
+| 16 | Langue française : Stylistique/Rhétorique : Le texte argumentatif : caractérist… | rédigée, à aligner | 1re-d-francais-texte-argumentatif (V) |
+| 17 | Production des textes : Dissertation : Rédaction de l’introduction | rédigée, à aligner | 1re-d-francais-introduction-dissertation (V) |
 | 18 | Réception des textes : Au Cœur des ténèbres : Lecture méthodique n°1 | lecture |  |
-| 19 | Langue française : Structures de phrase (phrase simple, phrase composée, phrase… | rédigée | 1re-d-francais-structures-phrase (V) |
-| 20 | Production des textes : Dissertation : Rédaction d’un paragraphe | rédigée | 1re-d-francais-paragraphe-dissertation (V) |
+| 19 | Langue française : Structures de phrase (phrase simple, phrase composée, phrase… | rédigée, à aligner | 1re-d-francais-structures-phrase (V) |
+| 20 | Production des textes : Dissertation : Rédaction d’un paragraphe | rédigée, à aligner | 1re-d-francais-paragraphe-dissertation (V) |
 | 21 | Réception des textes : Au Cœur des ténèbres : Lecture méthodique n°2 | lecture |  |
-| 22 | Langue française : Communication : Les fonctions du langage | rédigée | 1re-d-francais-fonctions-langage (V) |
-| 23 | Production des textes : Dissertation : rédaction de la conclusion de dissertati… | rédigée | 1re-d-francais-conclusion-dissertation (V) |
-| 24 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée | 1re-d-francais-integration-dissertation-introduction (V) |
-| 25 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée | 1re-d-francais-integration-dissertation-paragraphe (V) |
-| 26 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée | 1re-d-francais-integration-dissertation-conclusion (V) |
-| 27 | Langue française : Stylistique/Rhétorique : Le texte argumentatif (stratégies) | rédigée | 1re-d-francais-strategies-argumentatives (V) |
+| 22 | Langue française : Communication : Les fonctions du langage | rédigée, à aligner | 1re-d-francais-fonctions-langage (V) |
+| 23 | Production des textes : Dissertation : rédaction de la conclusion de dissertati… | rédigée, à aligner | 1re-d-francais-conclusion-dissertation (V) |
+| 24 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée, à aligner | 1re-d-francais-integration-dissertation-introduction (V) |
+| 25 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée, à aligner | 1re-d-francais-integration-dissertation-paragraphe (V) |
+| 26 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée, à aligner | 1re-d-francais-integration-dissertation-conclusion (V) |
+| 27 | Langue française : Stylistique/Rhétorique : Le texte argumentatif (stratégies) | rédigée, à aligner | 1re-d-francais-strategies-argumentatives (V) |
 | 28 | Compte rendu et remédiation | non-leçon |  |
 | 29 | Remédiation | non-leçon |  |
 | 30 | Réception des textes : Au Cœur des ténèbres Lecture méthodique n°3 | lecture |  |
-| 31 | Langue française : Stylistique/Rhétorique : Les figures de construction (parall… | rédigée | 1re-d-francais-figures-construction (V) |
-| 32 | Production des textes : Contraction de texte : Structure argumentative du texte | rédigée | 1re-d-francais-contraction-structure-argumentative (V) |
+| 31 | Langue française : Stylistique/Rhétorique : Les figures de construction (parall… | rédigée, à aligner | 1re-d-francais-figures-construction (V) |
+| 32 | Production des textes : Contraction de texte : Structure argumentative du texte | rédigée, à aligner | 1re-d-francais-contraction-structure-argumentative (V) |
 | 33 | Réception des textes : Au Cœur des ténèbres : Lecture méthodique n°4 | lecture |  |
-| 34 | Langue française : Sémantique/Lexicologie : Les procédés de formation des mots … | rédigée | 1re-d-francais-formation-mots (V) |
-| 35 | Production des textes : Contraction de texte : Technique de réduction | rédigée | 1re-d-francais-contraction-techniques-reduction (V) |
+| 34 | Langue française : Sémantique/Lexicologie : Les procédés de formation des mots … | rédigée, à aligner | 1re-d-francais-formation-mots (V) |
+| 35 | Production des textes : Contraction de texte : Technique de réduction | rédigée, à aligner | 1re-d-francais-contraction-techniques-reduction (V) |
 | 36 | Réception des textes : Au Cœur des ténèbres : Inscription de l’œuvre dans son c… | manquante |  |
-| 37 | Langue française : Morphosyntaxe : Les notions de progression, de cohésion et d… | rédigée | 1re-d-francais-coherence-progression (V) |
-| 38 | Production des textes : Contraction de texte : Rédaction du résumé | rédigée | 1re-d-francais-contraction-redaction-resume (V) |
+| 37 | Langue française : Morphosyntaxe : Les notions de progression, de cohésion et d… | rédigée, à aligner | 1re-d-francais-coherence-progression (V) |
+| 38 | Production des textes : Contraction de texte : Rédaction du résumé | rédigée, à aligner | 1re-d-francais-contraction-redaction-resume (V) |
 | 39 | Réception des textes : Bilan de l’étude de l’oeuvre | non-leçon |  |
-| 40 | Production des textes : Activités d’intégration sur la contraction de texte (St… | rédigée | 1re-d-francais-integration-contraction-structure-resume (V) |
-| 41 | Production des textes : Activités d’intégration sur la contraction de texte (Ré… | rédigée | 1re-d-francais-integration-contraction-resume (V) |
+| 40 | Production des textes : Activités d’intégration sur la contraction de texte (St… | rédigée, à aligner | 1re-d-francais-integration-contraction-structure-resume (V) |
+| 41 | Production des textes : Activités d’intégration sur la contraction de texte (Ré… | rédigée, à aligner | 1re-d-francais-integration-contraction-resume (V) |
 | 42 | Compte rendu et remédiation | non-leçon |  |
 | 43 | Remédiation | non-leçon |  |
 | 44 | Réception des textes : Etude des paratextes lecture du texte ouvroir du Lion et… | lecture |  |
-| 45 | Langue française : Communication : La communication par l’image | rédigée | 1re-d-francais-communication-image (V) |
+| 45 | Langue française : Communication : La communication par l’image | rédigée, à aligner | 1re-d-francais-communication-image (V) |
 | 46 | Production des textes : contraction de texte : structure argumentative du texte | doublon (rang 32) |  |
-| 47 | Langue française : Morphosyntaxe : Le mode conditionnel : temps et valeur | rédigée | 1re-d-francais-conditionnel (V) |
-| 48 | Langue française : Stylistique/Rhétorique : Le texte théâtral : dialogue, monol… | rédigée | 1re-d-francais-texte-theatral (V) |
-| 49 | Production des textes : Contraction de texte : technique de l’analyse | rédigée | 1re-d-francais-contraction-technique-analyse (V) |
-| 50 | Langue française : Sémantique/Lexicologie : Le lexique commun et le lexique spé… | rédigée | 1re-d-francais-lexique-specialise (V) |
-| 51 | Langue française : Stylistique/Rhétorique : Les tonalités comique, lyrique et s… | rédigée | 1re-d-francais-tonalites-lyrique-satirique (V) |
-| 52 | Production des textes : Contraction de texte : Rédaction de l’analyse | rédigée | 1re-d-francais-contraction-redaction-analyse (V) |
+| 47 | Langue française : Morphosyntaxe : Le mode conditionnel : temps et valeur | rédigée, à aligner | 1re-d-francais-conditionnel (V) |
+| 48 | Langue française : Stylistique/Rhétorique : Le texte théâtral : dialogue, monol… | rédigée, à aligner | 1re-d-francais-texte-theatral (V) |
+| 49 | Production des textes : Contraction de texte : technique de l’analyse | rédigée, à aligner | 1re-d-francais-contraction-technique-analyse (V) |
+| 50 | Langue française : Sémantique/Lexicologie : Le lexique commun et le lexique spé… | rédigée, à aligner | 1re-d-francais-lexique-specialise (V) |
+| 51 | Langue française : Stylistique/Rhétorique : Les tonalités comique, lyrique et s… | rédigée, à aligner | 1re-d-francais-tonalites-lyrique-satirique (V) |
+| 52 | Production des textes : Contraction de texte : Rédaction de l’analyse | rédigée, à aligner | 1re-d-francais-contraction-redaction-analyse (V) |
 | 53 | Réception des textes : Le lion et la perle : Contrôle de lecture et compte rendu | non-leçon |  |
-| 54 | Production des textes : Activités d’intégration sur la contraction de texte (St… | rédigée | 1re-d-francais-integration-contraction-structure-analyse (V) |
-| 55 | Production des textes : Activités d’intégration sur la contraction de texte (Ré… | rédigée | 1re-d-francais-integration-contraction-analyse (V) |
+| 54 | Production des textes : Activités d’intégration sur la contraction de texte (St… | rédigée, à aligner | 1re-d-francais-integration-contraction-structure-analyse (V) |
+| 55 | Production des textes : Activités d’intégration sur la contraction de texte (Ré… | rédigée, à aligner | 1re-d-francais-integration-contraction-analyse (V) |
 | 56 | Compte rendu et remédiation | non-leçon |  |
 | 57 | Remédiation | non-leçon |  |
 | 58 | Réception des textes : Négociation du projet d’étude du Lion et la perle | non-leçon |  |
-| 59 | Langue française : Sémantique/Lexicologie : Les relations lexicales (hypéronymi… | rédigée | 1re-d-francais-hyperonymie (V) |
-| 60 | Production des textes : Analyse d’un sujet de discussion | rédigée | 1re-d-francais-discussion-analyse-sujet (V) |
+| 59 | Langue française : Sémantique/Lexicologie : Les relations lexicales (hypéronymi… | rédigée, à aligner | 1re-d-francais-hyperonymie (V) |
+| 60 | Production des textes : Analyse d’un sujet de discussion | rédigée, à aligner | 1re-d-francais-discussion-analyse-sujet (V) |
 | 61 | Réception des textes : Le lion et la perle : Lecture méthodique n°1 | lecture |  |
-| 62 | Langue française : Stylistique/Rhétorique : Les tonalités dramatique, polémique… | rédigée | 1re-d-francais-tonalites-dramatique-polemique (V) |
-| 63 | Production des textes : Discussion : Recherche des idées | rédigée | 1re-d-francais-discussion-recherche-idees (V) |
+| 62 | Langue française : Stylistique/Rhétorique : Les tonalités dramatique, polémique… | rédigée, à aligner | 1re-d-francais-tonalites-dramatique-polemique (V) |
+| 63 | Production des textes : Discussion : Recherche des idées | rédigée, à aligner | 1re-d-francais-discussion-recherche-idees (V) |
 | 64 | Réception des textes : Le lion et la perle : Lecture méthodique n°2 | lecture |  |
-| 65 | Langue française : Stylistique/Rhétorique : Les figures d’amplification et d’at… | rédigée | 1re-d-francais-amplification-attenuation (V) |
-| 66 | Production des textes : Elaboration d’un plan détaillé d’un sujet de discussion | rédigée | 1re-d-francais-discussion-plan-detaille (V) |
-| 67 | Production des textes : Activités d’intégration (Analyse d’un sujet de discussi… | rédigée | 1re-d-francais-integration-discussion-analyse-sujet (V) |
-| 68 | Production des textes : Activités d’intégration (Recherche des idées) | rédigée | 1re-d-francais-integration-discussion-recherche-idees (V) |
-| 69 | Production des textes : Activités d’intégration (Elaboration du plan détaillé) | rédigée | 1re-d-francais-integration-discussion-plan-detaille (V) |
+| 65 | Langue française : Stylistique/Rhétorique : Les figures d’amplification et d’at… | rédigée, à aligner | 1re-d-francais-amplification-attenuation (V) |
+| 66 | Production des textes : Elaboration d’un plan détaillé d’un sujet de discussion | rédigée, à aligner | 1re-d-francais-discussion-plan-detaille (V) |
+| 67 | Production des textes : Activités d’intégration (Analyse d’un sujet de discussi… | rédigée, à aligner | 1re-d-francais-integration-discussion-analyse-sujet (V) |
+| 68 | Production des textes : Activités d’intégration (Recherche des idées) | rédigée, à aligner | 1re-d-francais-integration-discussion-recherche-idees (V) |
+| 69 | Production des textes : Activités d’intégration (Elaboration du plan détaillé) | rédigée, à aligner | 1re-d-francais-integration-discussion-plan-detaille (V) |
 | 70 | Remédiation | non-leçon |  |
 | 71 | Réception des textes : Le lion et la perle : Lecture méthodique n°3 | lecture |  |
-| 72 | Langue française : Sémantique/Lexicologie : Les emprunts | rédigée | 1re-d-francais-emprunts (V) |
-| 73 | Production des textes : Discussion : Rédaction de l’introduction | rédigée | 1re-d-francais-discussion-introduction (V) |
+| 72 | Langue française : Sémantique/Lexicologie : Les emprunts | rédigée, à aligner | 1re-d-francais-emprunts (V) |
+| 73 | Production des textes : Discussion : Rédaction de l’introduction | rédigée, à aligner | 1re-d-francais-discussion-introduction (V) |
 | 74 | Réception des textes : Le lion et la perle : Inscription de l’œuvre dans son co… | manquante |  |
-| 75 | Langue française : Stylistique/Rhétorique : Le texte injonctif | rédigée | 1re-d-francais-texte-injonctif (V) |
-| 76 | Production des textes : Discussion : Rédaction du paragraphe | rédigée | 1re-d-francais-discussion-paragraphe-argumentatif (V) |
+| 75 | Langue française : Stylistique/Rhétorique : Le texte injonctif | rédigée, à aligner | 1re-d-francais-texte-injonctif (V) |
+| 76 | Production des textes : Discussion : Rédaction du paragraphe | rédigée, à aligner | 1re-d-francais-discussion-paragraphe-argumentatif (V) |
 | 77 | Réception des textes : Le lion et la perle : Bilan de l’étude de l’œuvre | non-leçon |  |
-| 78 | Langue française : Stylistique/Rhétorique : Le texte explicatif | rédigée | 1re-d-francais-texte-explicatif-visees (V) |
-| 79 | Production des textes : Rédaction de la conclusion d’un sujet de discussion | rédigée | 1re-d-francais-discussion-conclusion (V) |
-| 80 | Production des textes : Activités d’intégration (Introduction d’un sujet de dis… | rédigée | 1re-d-francais-integration-discussion-introduction (V) |
-| 81 | : Production des textes : Activités d’intégration (Rédaction du paragraphe) | rédigée | 1re-d-francais-integration-discussion-paragraphe (V) |
-| 82 | Production des textes : Activités d’intégration (Rédaction de la conclusion) | rédigée | 1re-d-francais-integration-discussion-conclusion (V) |
+| 78 | Langue française : Stylistique/Rhétorique : Le texte explicatif | rédigée, à aligner | 1re-d-francais-texte-explicatif-visees (V) |
+| 79 | Production des textes : Rédaction de la conclusion d’un sujet de discussion | rédigée, à aligner | 1re-d-francais-discussion-conclusion (V) |
+| 80 | Production des textes : Activités d’intégration (Introduction d’un sujet de dis… | rédigée, à aligner | 1re-d-francais-integration-discussion-introduction (V) |
+| 81 | : Production des textes : Activités d’intégration (Rédaction du paragraphe) | rédigée, à aligner | 1re-d-francais-integration-discussion-paragraphe (V) |
+| 82 | Production des textes : Activités d’intégration (Rédaction de la conclusion) | rédigée, à aligner | 1re-d-francais-integration-discussion-conclusion (V) |
 | 83 | Compte rendu et remédiation | non-leçon |  |
 | 84 | Remédiation | non-leçon |  |
 
@@ -3058,23 +3060,23 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
 | 1 | Speaking: Exchanges information about interacting with mates, neighbours, adult… | manquante |  |
-| 2 | Grammar: Modals: can/may (permission), can/could (possibility), ought to/ought … | rédigée | 1re-d-anglais-modals (V) |
-| 3 | Vocabulary: Words and expressions related to interacting with mates, neighbours… | rédigée | 1re-d-anglais-community-celebrations (V) |
+| 2 | Grammar: Modals: can/may (permission), can/could (possibility), ought to/ought … | rédigée, à aligner | 1re-d-anglais-modals (V) |
+| 3 | Vocabulary: Words and expressions related to interacting with mates, neighbours… | rédigée, à aligner | 1re-d-anglais-community-celebrations (V) |
 | 4 | Listening: Texts about taking part in communal work. | rédigée | 1re-d-anglais-listening-communal-work (V) |
-| 5 | Grammar: Expressing purpose/result/obligation/preference, etc., let's/let's not… | rédigée | 1re-d-anglais-purpose-result (V) |
+| 5 | Grammar: Expressing purpose/result/obligation/preference, etc., let's/let's not… | rédigée, à aligner | 1re-d-anglais-purpose-result (V) |
 | 6 | Vocabulary: Words and expressions related to taking part in communal work. | manquante |  |
-| 7 | Reading: Texts about settling community disputes. | rédigée | 1re-d-anglais-reading-disputes (V) |
-| 8 | Grammar: Prepositions and prepositional phrases (place, time, manner, and direc… | rédigée | 1re-d-anglais-prepositions (V) |
+| 7 | Reading: Texts about settling community disputes. | rédigée, à aligner | 1re-d-anglais-reading-disputes (V) |
+| 8 | Grammar: Prepositions and prepositional phrases (place, time, manner, and direc… | rédigée, à aligner | 1re-d-anglais-prepositions (V) |
 | 9 | Vocabulary: Words and expressions related to settling community disputes. | manquante |  |
-| 10 | Grammar: Conditionals (1,2,3) | rédigée | 1re-d-anglais-conditionals (V) |
+| 10 | Grammar: Conditionals (1,2,3) | rédigée, à aligner | 1re-d-anglais-conditionals (V) |
 | 11 | Vocabulary: Words and expressions related to taking part in recreational activi… | manquante |  |
 | 12 | Writing: Compositions about taking part in recreational activities. | rédigée | 1re-d-anglais-writing-recreational-activities (V) |
 | 13 | INTEGRATION ACTIVITIES, EVALUATION,REMEDIATION | non-leçon |  |
 | 14 | Speaking: Exchanges information about buying and selling articles/foodstuff at … | manquante |  |
-| 15 | Grammar: Polite requests/suggestions: let me+bare infintive, please/could you (… | rédigée | 1re-d-anglais-polite-requests (V) |
-| 16 | Vocabulary: Words and expressions related to buying and selling articles/foodst… | rédigée | 1re-d-anglais-buying-selling (V) |
+| 15 | Grammar: Polite requests/suggestions: let me+bare infintive, please/could you (… | rédigée, à aligner | 1re-d-anglais-polite-requests (V) |
+| 16 | Vocabulary: Words and expressions related to buying and selling articles/foodst… | rédigée, à aligner | 1re-d-anglais-buying-selling (V) |
 | 17 | Listening: Texts about requesting for services. | rédigée | 1re-d-anglais-listening-requesting-services (V) |
-| 18 | Grammar: Determiners and quantifiers: some (of), any (of), much, all (of), both… | rédigée | 1re-d-anglais-quantifiers (V) |
+| 18 | Grammar: Determiners and quantifiers: some (of), any (of), much, all (of), both… | rédigée, à aligner | 1re-d-anglais-quantifiers (V) |
 | 19 | Vocabulary: Words and expression requesting for services. | manquante |  |
 | 20 | Reading: Texts on managing personal finances. | rédigée | 1re-d-anglais-reading-personal-finances (V) |
 | 21 | Grammar: Adjectives as nouns: "So do I", "neither did he". | rédigée | 1re-d-anglais-so-neither (V) |
@@ -3129,56 +3131,56 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Équations et inéquations de degré deux dans ℝ | rédigée | 1re-d-maths-r01 (V) |
+| 1 | Équations et inéquations de degré deux dans ℝ | rédigée, à aligner | 1re-d-maths-r01 (V) |
 | 2 | Systèmes d’équations à deux inconnues se ramenant à une équationdu second degré… | rédigée | 1re-d-maths-r02 (V) |
-| 3 | Polynômes de degré 3 ; Zéro ou racine d’un polynôme ; Factorisation, divisibili… | rédigée | 1re-d-maths-r03 (V) |
-| 4 | Signe d’un polynôme de degré 3 | rédigée | 1re-d-maths-r04 (V) |
-| 5 | Équations irrationnelles | rédigée | 1re-d-maths-r05 (V) |
-| 6 | Inéquations irrationnelles | rédigée | 1re-d-maths-r06 (V) |
-| 7 | Systèmes d’équations linéaires à deux inconnues. | rédigée | 1re-d-maths-r07 (V) |
-| 8 | Systèmes d’équations linéaires à trois inconnues | rédigée | 1re-d-maths-r08 (V) |
+| 3 | Polynômes de degré 3 ; Zéro ou racine d’un polynôme ; Factorisation, divisibili… | rédigée, à aligner | 1re-d-maths-r03 (V) |
+| 4 | Signe d’un polynôme de degré 3 | rédigée, à aligner | 1re-d-maths-r04 (V) |
+| 5 | Équations irrationnelles | rédigée, à aligner | 1re-d-maths-r05 (V) |
+| 6 | Inéquations irrationnelles | rédigée, à aligner | 1re-d-maths-r06 (V) |
+| 7 | Systèmes d’équations linéaires à deux inconnues. | rédigée, à aligner | 1re-d-maths-r07 (V) |
+| 8 | Systèmes d’équations linéaires à trois inconnues | rédigée, à aligner | 1re-d-maths-r08 (V) |
 | 9 | Formules de transformation | rédigée | 1re-d-maths-r09 (V) |
 | 10 | Équations et inéquations trigonométriques | rédigée | 1re-d-maths-r10 (V) |
 | 11 | Premiers outils dénombrement | rédigée | 1re-d-maths-r11 (V) |
 | 12 | Activités d'intégration | rédigée | 1re-d-maths-r12 (V) |
 | 13 | Les p-listes, arrangements et combinaisons : p- listes d’éléments d’un ensemble… | rédigée | 1re-d-maths-r13 (V) |
 | 14 | Barycentre | rédigée | 1re-d-maths-r14 (V) |
-| 15 | Ligne de niveau | rédigée | 1re-d-maths-r15 (V) |
-| 16 | Notion de fonctions et d’applications | rédigée | 1re-d-maths-r16 (V) |
-| 17 | Symétries et translations dans la construction des courbes | rédigée | 1re-d-maths-r17 (V) |
-| 18 | Activités d'intégration | rédigée | 1re-d-maths-r18 (V) |
-| 19 | Notion de fonctions et d’applications | rédigée | 1re-d-maths-r19 (V) |
-| 20 | Symétries et translations dans la construction des courbes | rédigée | 1re-d-maths-r20 (V) |
+| 15 | Ligne de niveau | rédigée, à aligner | 1re-d-maths-r15 (V) |
+| 16 | Notion de fonctions et d’applications | rédigée, à aligner | 1re-d-maths-r16 (V) |
+| 17 | Symétries et translations dans la construction des courbes | rédigée, à aligner | 1re-d-maths-r17 (V) |
+| 18 | Activités d'intégration | rédigée, à aligner | 1re-d-maths-r18 (V) |
+| 19 | Notion de fonctions et d’applications | rédigée, à aligner | 1re-d-maths-r19 (V) |
+| 20 | Symétries et translations dans la construction des courbes | rédigée, à aligner | 1re-d-maths-r20 (V) |
 | 21 | limites | rédigée | 1re-d-maths-r21 (V) |
-| 22 | Continuité | rédigée | 1re-d-maths-r22 (V) |
+| 22 | Continuité | rédigée, à aligner | 1re-d-maths-r22 (V) |
 | 23 | Nombre dérivé et fonction dérivée | rédigée | 1re-d-maths-r23 (V) |
-| 24 | Utilisation de la fonction dérivée | rédigée | 1re-d-maths-r24 (V) |
-| 25 | Activités d'intégration | rédigée | 1re-d-maths-r25 (V) |
-| 26 | Utilisation de la fonction dérivée | rédigée | 1re-d-maths-r26 (V) |
-| 27 | Composée de deux symétries orthogonales | rédigée | 1re-d-maths-r27 (V) |
-| 28 | Composée de deux rotations de même centre | rédigée | 1re-d-maths-r28 (V) |
-| 29 | Composée de deux symétries orthogonales | rédigée | 1re-d-maths-r29 (V) |
-| 30 | Composée de deux rotations de même centre | rédigée | 1re-d-maths-r30 (V) |
-| 31 | Composée de deux homothéties de même centre ; d’une homothétie et d’une transla… | rédigée | 1re-d-maths-r31 (V) |
-| 32 | Représentation des fonctions polynômes | rédigée | 1re-d-maths-r32 (V) |
-| 33 | Représentation des fonctions rationnelles (4) | rédigée | 1re-d-maths-r33 (V) |
-| 34 | Activités d'intégration | rédigée | 1re-d-maths-r34 (V) |
-| 35 | Représentation des fonctions rationnelles (4) | rédigée | 1re-d-maths-r35 (V) |
-| 36 | Généralités sur les suites numériques | rédigée | 1re-d-maths-r36 (V) |
+| 24 | Utilisation de la fonction dérivée | rédigée, à aligner | 1re-d-maths-r24 (V) |
+| 25 | Activités d'intégration | rédigée, à aligner | 1re-d-maths-r25 (V) |
+| 26 | Utilisation de la fonction dérivée | rédigée, à aligner | 1re-d-maths-r26 (V) |
+| 27 | Composée de deux symétries orthogonales | rédigée, à aligner | 1re-d-maths-r27 (V) |
+| 28 | Composée de deux rotations de même centre | rédigée, à aligner | 1re-d-maths-r28 (V) |
+| 29 | Composée de deux symétries orthogonales | rédigée, à aligner | 1re-d-maths-r29 (V) |
+| 30 | Composée de deux rotations de même centre | rédigée, à aligner | 1re-d-maths-r30 (V) |
+| 31 | Composée de deux homothéties de même centre ; d’une homothétie et d’une transla… | rédigée, à aligner | 1re-d-maths-r31 (V) |
+| 32 | Représentation des fonctions polynômes | rédigée, à aligner | 1re-d-maths-r32 (V) |
+| 33 | Représentation des fonctions rationnelles (4) | rédigée, à aligner | 1re-d-maths-r33 (V) |
+| 34 | Activités d'intégration | rédigée, à aligner | 1re-d-maths-r34 (V) |
+| 35 | Représentation des fonctions rationnelles (4) | rédigée, à aligner | 1re-d-maths-r35 (V) |
+| 36 | Généralités sur les suites numériques | rédigée, à aligner | 1re-d-maths-r36 (V) |
 | 37 | Suites arithmétiques et suites géométriques | rédigée | 1re-d-maths-r37 (V) |
-| 38 | Caractéristiques de positions et de dispersions | rédigée | 1re-d-maths-r38 (V) |
-| 39 | Regroupement en classe : représentation graphique | rédigée | 1re-d-maths-r39 (V) |
-| 40 | Activités d'intégration | rédigée | 1re-d-maths-r40 (V) |
-| 41 | Regroupement en classe : représentation graphique | rédigée | 1re-d-maths-r41 (V) |
-| 42 | Droites orthogonales | rédigée | 1re-d-maths-r42 (V) |
-| 43 | Plans orthogonaux | rédigée | 1re-d-maths-r43 (V) |
-| 44 | Droites et plans orthogonaux | rédigée | 1re-d-maths-r44 (V) |
-| 45 | Droites orthogonales | rédigée | 1re-d-maths-r45 (V) |
-| 46 | Plans orthogonaux | rédigée | 1re-d-maths-r46 (V) |
-| 47 | Droites et plans orthogonaux | rédigée | 1re-d-maths-r47 (V) |
-| 48 | Présentation du concept de graphe | rédigée | 1re-d-maths-r48 (V) |
-| 49 | Nombre d’arêtes et somme des degrés d’un graph | rédigée | 1re-d-maths-r49 (V) |
-| 50 | Activités d'intégration | rédigée | 1re-d-maths-r50 (V) |
+| 38 | Caractéristiques de positions et de dispersions | rédigée, à aligner | 1re-d-maths-r38 (V) |
+| 39 | Regroupement en classe : représentation graphique | rédigée, à aligner | 1re-d-maths-r39 (V) |
+| 40 | Activités d'intégration | rédigée, à aligner | 1re-d-maths-r40 (V) |
+| 41 | Regroupement en classe : représentation graphique | rédigée, à aligner | 1re-d-maths-r41 (V) |
+| 42 | Droites orthogonales | rédigée, à aligner | 1re-d-maths-r42 (V) |
+| 43 | Plans orthogonaux | rédigée, à aligner | 1re-d-maths-r43 (V) |
+| 44 | Droites et plans orthogonaux | rédigée, à aligner | 1re-d-maths-r44 (V) |
+| 45 | Droites orthogonales | rédigée, à aligner | 1re-d-maths-r45 (V) |
+| 46 | Plans orthogonaux | rédigée, à aligner | 1re-d-maths-r46 (V) |
+| 47 | Droites et plans orthogonaux | rédigée, à aligner | 1re-d-maths-r47 (V) |
+| 48 | Présentation du concept de graphe | rédigée, à aligner | 1re-d-maths-r48 (V) |
+| 49 | Nombre d’arêtes et somme des degrés d’un graph | rédigée, à aligner | 1re-d-maths-r49 (V) |
+| 50 | Activités d'intégration | rédigée, à aligner | 1re-d-maths-r50 (V) |
 
 </details>
 
@@ -3186,8 +3188,8 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | -Mesures des grandeurs physiques et chimiques du programme d’étude - Notion d’i… | rédigée | 1re-d-physique-r01 (V) |
-| 2 | -Notion de modèle -Exemples de modèles utilisés en sciences physiques | rédigée | 1re-d-physique-r02 (V) |
+| 1 | -Mesures des grandeurs physiques et chimiques du programme d’étude - Notion d’i… | rédigée, à aligner | 1re-d-physique-r01 (V) |
+| 2 | -Notion de modèle -Exemples de modèles utilisés en sciences physiques | rédigée, à aligner | 1re-d-physique-r02 (V) |
 | 3 | -Travail d’une force constante - Travail de la tension d’un ressort à réponse l… | rédigée | 1re-d-physique-r03 (V) |
 | 4 | -Puissance d’une force constante - Puissance d’un couple de force de moment con… | rédigée | 1re-d-physique-r04 (V) |
 | 5 | -Notion d’énergie cinétique -Théorème de l’énergie cinétique | rédigée | 1re-d-physique-r05 (V) |
@@ -3195,13 +3197,13 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 7 | -Notion d’énergie mécanique -Conservation de l’énergie mécanique | rédigée | 1re-d-physique-r07 (V) |
 | 8 | - Notion de chaleur - Mode de propagation de la chaleur | rédigée | 1re-d-physique-r08 (V) |
 | 9 | - Calorimètre - Mesure de la quantité de chaleur | rédigée | 1re-d-physique-r09 (V) |
-| 10 | -Notion de lentille mince -Caractéristiques d’une lentille mince -Distance foca… | rédigée | 1re-d-physique-r10 (V) |
+| 10 | -Notion de lentille mince -Caractéristiques d’une lentille mince -Distance foca… | rédigée, à aligner | 1re-d-physique-r10 (V) |
 | 11 | -Construction de l’image de l’objet à travers les lentilles minces -Relation de… | rédigée | 1re-d-physique-r11 (V) |
 | 12 | -L’œil humain L’œil réduit -Défauts d’accommodation de l’œil | rédigée | 1re-d-physique-r12 (V) |
 | 13 | -La loupe -Description - Principe de fonctionnement | rédigée | 1re-d-physique-r13 (V) |
-| 14 | -Description - Principe de fonctionnement | rédigée | 1re-d-physique-r14 (V) |
-| 15 | -Puissance - Grossissement | rédigée | 1re-d-physique-r15 (V) |
-| 16 | -Spectre d’absorption et émission -Spectre de la lumière blanche - Domaine des … | rédigée | 1re-d-physique-r16 (V) |
+| 14 | -Description - Principe de fonctionnement | rédigée, à aligner | 1re-d-physique-r14 (V) |
+| 15 | -Puissance - Grossissement | rédigée, à aligner | 1re-d-physique-r15 (V) |
+| 16 | -Spectre d’absorption et émission -Spectre de la lumière blanche - Domaine des … | rédigée, à aligner | 1re-d-physique-r16 (V) |
 | 17 | -Emission, absorption, diffusion -Energie d’un photon. | rédigée | 1re-d-physique-r17 (V) |
 | 18 | -Définition et schéma normalisé d’un générateur - Caractéristiques des dipôles … | rédigée | 1re-d-physique-r18 (V) |
 | 19 | normalisé d’un récepteur - Caractéristiques des dipôles récepteur | rédigée | 1re-d-physique-r19 (V) |
@@ -3225,16 +3227,16 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 6 | Propriétés physiques - Test d’identification des aldéhydes et cétones | rédigée | 1re-d-chimie-r06 (V) |
 | 7 | Généralités | rédigée | 1re-d-chimie-r07 (V) |
 | 8 | Propriétés chimiques | rédigée | 1re-d-chimie-r08 (V) |
-| 9 | Action d'un acide sur un métal, Réaction métal - ion métallique et Concepts clé… | rédigée | 1re-d-chimie-r09 (V) |
+| 9 | Action d'un acide sur un métal, Réaction métal - ion métallique et Concepts clé… | rédigée, à aligner | 1re-d-chimie-r09 (V) |
 | 10 | Notion de couple oxydant - réducteur | rédigée | 1re-d-chimie-r10 (V) |
-| 11 | Classification électrochimique | rédigée | 1re-d-chimie-r11 (V) |
+| 11 | Classification électrochimique | rédigée, à aligner | 1re-d-chimie-r11 (V) |
 | 12 | La pile Daniell (Caractéristiques, notation conventionnelle et schéma) | rédigée | 1re-d-chimie-r12 (V) |
 | 13 | La pile Daniell (Classifications et potentiels) | rédigée | 1re-d-chimie-r13 (V) |
-| 14 | Étude des couples autres que les couples ion métallique/métal | rédigée | 1re-d-chimie-r14 (V) |
+| 14 | Étude des couples autres que les couples ion métallique/métal | rédigée, à aligner | 1re-d-chimie-r14 (V) |
 | 15 | Dosages d'oxydoréduction | rédigée | 1re-d-chimie-r15 (V) |
 | 16 | Électrolyse, Corrosion et protection des métaux | rédigée | 1re-d-chimie-r16 (V) |
-| 17 | Notion de nombre d'oxydation | rédigée | 1re-d-chimie-r17 (V) |
-| 18 | Utilisation du nombre d'oxydation | rédigée | 1re-d-chimie-r18 (V) |
+| 17 | Notion de nombre d'oxydation | rédigée, à aligner | 1re-d-chimie-r17 (V) |
+| 18 | Utilisation du nombre d'oxydation | rédigée, à aligner | 1re-d-chimie-r18 (V) |
 
 </details>
 
@@ -3242,99 +3244,99 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Séance 1 : Cellules animale et végétale vues au microscope optique | rédigée | 1re-d-svt-r01 (V) |
-| 2 | (TP1 : Réalisation des préparations microscopiques et identification des cellul… | rédigée | 1re-d-svt-r02 (V) |
-| 3 | Séance 2 : Ultrastructures et rôles des organites cellulaires | rédigée | 1re-d-svt-r03 (V) |
-| 4 | (TP2 virtuel : Observation des électronographies ou des images tridimensionnell… | rédigée | 1re-d-svt-r04 (V) |
-| 5 | Séance 3 : Structure et composition chimique d’un chromosome) | rédigée | 1re-d-svt-r05 (V) |
-| 6 | Séance 4 : L’ADN, support de l’information génétique | rédigée | 1re-d-svt-r06 (V) |
-| 7 | (TP3 : Réalisation de la maquette de l’ADN) | rédigée | 1re-d-svt-r07 (V) |
+| 1 | Séance 1 : Cellules animale et végétale vues au microscope optique | rédigée, à aligner | 1re-d-svt-r01 (V) |
+| 2 | (TP1 : Réalisation des préparations microscopiques et identification des cellul… | rédigée, à aligner | 1re-d-svt-r02 (V) |
+| 3 | Séance 2 : Ultrastructures et rôles des organites cellulaires | rédigée, à aligner | 1re-d-svt-r03 (V) |
+| 4 | (TP2 virtuel : Observation des électronographies ou des images tridimensionnell… | rédigée, à aligner | 1re-d-svt-r04 (V) |
+| 5 | Séance 3 : Structure et composition chimique d’un chromosome) | rédigée, à aligner | 1re-d-svt-r05 (V) |
+| 6 | Séance 4 : L’ADN, support de l’information génétique | rédigée, à aligner | 1re-d-svt-r06 (V) |
+| 7 | (TP3 : Réalisation de la maquette de l’ADN) | rédigée, à aligner | 1re-d-svt-r07 (V) |
 | 8 | Séance 5 : Division cellulaire | rédigée | 1re-d-svt-r08 (V) |
-| 9 | (TP4 : virtuel : Observation des électronographies ou des images tridimensionne… | rédigée | 1re-d-svt-r09 (V) |
-| 10 | Séance 6 : Cycle cellulaire et rôles de la mitose | rédigée | 1re-d-svt-r10 (V) |
-| 11 | Séance 7 : Apprentissage de l’intégration | rédigée | 1re-d-svt-r11 (V) |
-| 12 | Séance 8 : Le renouvellement permanent des molécules des cellules | rédigée | 1re-d-svt-r12 (V) |
-| 13 | (TP5 : Tests caractéristiques des molécules organiques des cellules) | rédigée | 1re-d-svt-r13 (V) |
+| 9 | (TP4 : virtuel : Observation des électronographies ou des images tridimensionne… | rédigée, à aligner | 1re-d-svt-r09 (V) |
+| 10 | Séance 6 : Cycle cellulaire et rôles de la mitose | rédigée, à aligner | 1re-d-svt-r10 (V) |
+| 11 | Séance 7 : Apprentissage de l’intégration | rédigée, à aligner | 1re-d-svt-r11 (V) |
+| 12 | Séance 8 : Le renouvellement permanent des molécules des cellules | rédigée, à aligner | 1re-d-svt-r12 (V) |
+| 13 | (TP5 : Tests caractéristiques des molécules organiques des cellules) | rédigée, à aligner | 1re-d-svt-r13 (V) |
 | 14 | Séance 9 : La biosynthèse des protéines : la transcription | rédigée | 1re-d-svt-r14 (V) |
-| 15 | (TP6 : Réalisation de la maquette du mécanisme de la transcription de l’ADN en … | rédigée | 1re-d-svt-r15 (V) |
+| 15 | (TP6 : Réalisation de la maquette du mécanisme de la transcription de l’ADN en … | rédigée, à aligner | 1re-d-svt-r15 (V) |
 | 16 | Séance 10 : Biosynthèse des protéines : la traduction | rédigée | 1re-d-svt-r16 (V) |
-| 17 | (TP7 : Réalisation de la maquette du mécanisme de la traduction) | rédigée | 1re-d-svt-r17 (V) |
-| 18 | Séance 11 : Biosynthèse des protéines : le devenir des protéines synthétisées | rédigée | 1re-d-svt-r18 (V) |
-| 19 | Séance 12 : Apprentissage de l’intégration | rédigée | 1re-d-svt-r19 (V) |
-| 20 | Séance 13 : Génie génétique et l’amélioration des caractéristiques des organism… | rédigée | 1re-d-svt-r20 (V) |
-| 21 | Séance 14 : Génie génétique et l’amélioration des caractéristiques des organism… | rédigée | 1re-d-svt-r21 (V) |
-| 22 | (TP8 : virtuel : Technique d’obtention des plantes transgéniques | rédigée | 1re-d-svt-r22 (V) |
-| 23 | Séance 15 : Apprentissage de l’intégration | rédigée | 1re-d-svt-r23 (V) |
-| 24 | Séance 16 : Relation entre l’équipement enzymatique d’une cellule et ses réacti… | rédigée | 1re-d-svt-r24 (V) |
+| 17 | (TP7 : Réalisation de la maquette du mécanisme de la traduction) | rédigée, à aligner | 1re-d-svt-r17 (V) |
+| 18 | Séance 11 : Biosynthèse des protéines : le devenir des protéines synthétisées | rédigée, à aligner | 1re-d-svt-r18 (V) |
+| 19 | Séance 12 : Apprentissage de l’intégration | rédigée, à aligner | 1re-d-svt-r19 (V) |
+| 20 | Séance 13 : Génie génétique et l’amélioration des caractéristiques des organism… | rédigée, à aligner | 1re-d-svt-r20 (V) |
+| 21 | Séance 14 : Génie génétique et l’amélioration des caractéristiques des organism… | rédigée, à aligner | 1re-d-svt-r21 (V) |
+| 22 | (TP8 : virtuel : Technique d’obtention des plantes transgéniques | rédigée, à aligner | 1re-d-svt-r22 (V) |
+| 23 | Séance 15 : Apprentissage de l’intégration | rédigée, à aligner | 1re-d-svt-r23 (V) |
+| 24 | Séance 16 : Relation entre l’équipement enzymatique d’une cellule et ses réacti… | rédigée, à aligner | 1re-d-svt-r24 (V) |
 | 25 | Séance 17 : Caractéristiques de l’activité enzymatique | rédigée | 1re-d-svt-r25 (V) |
-| 26 | (TP9 : réalisation des expériences mettant en exergue la catalyse enzymatique) | rédigée | 1re-d-svt-r26 (V) |
-| 27 | Séance 18 : Relation entre structure et fonction de la protéine | rédigée | 1re-d-svt-r27 (V) |
-| 28 | (TP10 : réalisation de la maquette du complexe enzyme-substrat) | rédigée | 1re-d-svt-r28 (V) |
-| 29 | Séance 19 : Quelques applications de la catalyse enzymatique dans l’agro-alimen… | rédigée | 1re-d-svt-r29 (V) |
-| 30 | Séance 20 : Apprentissage de l’intégration | rédigée | 1re-d-svt-r30 (V) |
+| 26 | (TP9 : réalisation des expériences mettant en exergue la catalyse enzymatique) | rédigée, à aligner | 1re-d-svt-r26 (V) |
+| 27 | Séance 18 : Relation entre structure et fonction de la protéine | rédigée, à aligner | 1re-d-svt-r27 (V) |
+| 28 | (TP10 : réalisation de la maquette du complexe enzyme-substrat) | rédigée, à aligner | 1re-d-svt-r28 (V) |
+| 29 | Séance 19 : Quelques applications de la catalyse enzymatique dans l’agro-alimen… | rédigée, à aligner | 1re-d-svt-r29 (V) |
+| 30 | Séance 20 : Apprentissage de l’intégration | rédigée, à aligner | 1re-d-svt-r30 (V) |
 | 31 | Séance 21 : Evaluation de la dépense énergétique d’un animal | rédigée | 1re-d-svt-r31 (V) |
-| 32 | (TP13 : Détermination de l’intensité respiratoire d’un mammifère) | rédigée | 1re-d-svt-r32 (V) |
-| 33 | Séance 22 : Facteurs de variation de la dépense énergétique | rédigée | 1re-d-svt-r33 (V) |
-| 34 | Séance 23 : Le métabolisme de base | rédigée | 1re-d-svt-r34 (V) |
+| 32 | (TP13 : Détermination de l’intensité respiratoire d’un mammifère) | rédigée, à aligner | 1re-d-svt-r32 (V) |
+| 33 | Séance 22 : Facteurs de variation de la dépense énergétique | rédigée, à aligner | 1re-d-svt-r33 (V) |
+| 34 | Séance 23 : Le métabolisme de base | rédigée, à aligner | 1re-d-svt-r34 (V) |
 | 35 | Séance 24 : Les apports énergétiques. | rédigée | 1re-d-svt-r35 (V) |
 | 36 | Séance 25 : Dépenses énergétiques produites par la respiration | rédigée | 1re-d-svt-r36 (V) |
-| 37 | (TP14 : Mise en évidence de la respiration) | rédigée | 1re-d-svt-r37 (V) |
-| 38 | Séance 26 : Le mécanisme de la respiration et localisation cellulaire | rédigée | 1re-d-svt-r38 (V) |
+| 37 | (TP14 : Mise en évidence de la respiration) | rédigée, à aligner | 1re-d-svt-r37 (V) |
+| 38 | Séance 26 : Le mécanisme de la respiration et localisation cellulaire | rédigée, à aligner | 1re-d-svt-r38 (V) |
 | 39 | Séance 27 : Dépenses énergétiques produites par la fermentation | rédigée | 1re-d-svt-r39 (V) |
-| 40 | (TP15 : Mise en évidence des fermentations alcoolique, acétique…) | rédigée | 1re-d-svt-r40 (V) |
-| 41 | (TP 13 : Fabrication des boissons alcoolisées, des vinaigres, du biogaz) | rédigée | 1re-d-svt-r41 (V) |
-| 42 | Séance 28 : Les mécanismes de la fermentation et localisation cellulaire | rédigée | 1re-d-svt-r42 (V) |
-| 43 | Séance 29 : Rendement énergétique de la respiration et de la fermentation et co… | rédigée | 1re-d-svt-r43 (V) |
-| 44 | Séance 30 : Apprentissage de l’intégration | rédigée | 1re-d-svt-r44 (V) |
+| 40 | (TP15 : Mise en évidence des fermentations alcoolique, acétique…) | rédigée, à aligner | 1re-d-svt-r40 (V) |
+| 41 | (TP 13 : Fabrication des boissons alcoolisées, des vinaigres, du biogaz) | rédigée, à aligner | 1re-d-svt-r41 (V) |
+| 42 | Séance 28 : Les mécanismes de la fermentation et localisation cellulaire | rédigée, à aligner | 1re-d-svt-r42 (V) |
+| 43 | Séance 29 : Rendement énergétique de la respiration et de la fermentation et co… | rédigée, à aligner | 1re-d-svt-r43 (V) |
+| 44 | Séance 30 : Apprentissage de l’intégration | rédigée, à aligner | 1re-d-svt-r44 (V) |
 | 45 | Séance 31 : Le captage de l’énergie lumineuse par les végétaux verts. TP 14 : E… | rédigée | 1re-d-svt-r45 (V) |
-| 46 | Séance 32 : Mécanisme de la photosynthèse : la phase chimique | rédigée | 1re-d-svt-r46 (V) |
-| 47 | Séance 33 : Mécanisme de la photosynthèse : la phase photochimique | rédigée | 1re-d-svt-r47 (V) |
-| 48 | Séance 34 : Importance de la photosynthèse, les réactions de la photosynthèse e… | rédigée | 1re-d-svt-r48 (V) |
-| 49 | Séance 35 : Apprentissage de l’intégration | rédigée | 1re-d-svt-r49 (V) |
-| 50 | Séance 36 : Organisation d’un écosystème | rédigée | 1re-d-svt-r50 (V) |
-| 51 | Séance 37 : Le flux et la dissipation de l’énergie dans un écosystème | rédigée | 1re-d-svt-r51 (V) |
-| 52 | Séance 38 : Le cycle biogéochimique du carbone : principaux réservoirs et cycle… | rédigée | 1re-d-svt-r52 (V) |
-| 53 | Séance 39 : Le cycle biogéochimique du carbone : les modifications du cycle de … | rédigée | 1re-d-svt-r53 (V) |
-| 54 | Séance 40 : Le cycle biogéochimique de l’azote | rédigée | 1re-d-svt-r54 (V) |
-| 55 | Séance 41 : Apprentissage de l’intégration | rédigée | 1re-d-svt-r55 (V) |
-| 56 | Séance 42 : Le soi | rédigée | 1re-d-svt-r56 (V) |
-| 57 | Séance 43 : Le non-soi | rédigée | 1re-d-svt-r57 (V) |
-| 58 | Séance 44 : Les principales cellules immunitaires | rédigée | 1re-d-svt-r58 (V) |
-| 59 | Séance 45 : Le virus et son mode d’action | rédigée | 1re-d-svt-r59 (V) |
-| 60 | Séance 46 : La multiplication du virus dans l’organisme ses conséquences et les… | rédigée | 1re-d-svt-r60 (V) |
-| 61 | Séance 47 : Apprentissage de l’intégration | rédigée | 1re-d-svt-r61 (V) |
-| 62 | Séance 48 : La sexualité précoce et ses conséquences | rédigée | 1re-d-svt-r62 (V) |
-| 63 | Séance 49 : Les mutilations génitales et leurs conséquences sur la santé | rédigée | 1re-d-svt-r63 (V) |
-| 64 | Séance 50 : La prise des stupéfiants et ses conséquences sur la santé reproduct… | rédigée | 1re-d-svt-r64 (V) |
-| 65 | Séance 51 : Apprentissage de l’intégration | rédigée | 1re-d-svt-r65 (V) |
-| 66 | Séance 52 : L’alimentation équilibrée : définition et la répartition de l’appor… | rédigée | 1re-d-svt-r66 (V) |
-| 67 | Séance 53 : L’alimentation équilibrée : Un menu équilibré | rédigée | 1re-d-svt-r67 (V) |
-| 68 | (TP 16 : choix et composition des menus équilibrés) | rédigée | 1re-d-svt-r68 (V) |
-| 69 | Séance 54 : Les conséquences de la mauvaise alimentation et de l’inactivité phy… | rédigée | 1re-d-svt-r69 (V) |
-| 70 | Séance 55 : Apprentissage de l’intégration | rédigée | 1re-d-svt-r70 (V) |
-| 71 | Séance 56 : L’origine de l’énergie reçue par la planète Terre | rédigée | 1re-d-svt-r71 (V) |
-| 72 | Séance 57 : Le devenir du rayonnement solaire à la surface de la planète Terre … | rédigée | 1re-d-svt-r72 (V) |
-| 73 | Séance 58 : Le devenir du rayonnement solaire à la surface de la planète Terre … | rédigée | 1re-d-svt-r73 (V) |
-| 74 | Séance 59 : L’effet de serre | rédigée | 1re-d-svt-r74 (V) |
-| 75 | Séance 60 : Apprentissage de l’intégration | rédigée | 1re-d-svt-r75 (V) |
-| 76 | Séance 61 : Les causes de l’inégale répartition de l’énergie solaire | rédigée | 1re-d-svt-r76 (V) |
-| 77 | Séance 62 : Les mouvements atmosphériques | rédigée | 1re-d-svt-r77 (V) |
-| 78 | Séance 63 : Les mouvements océaniques | rédigée | 1re-d-svt-r78 (V) |
-| 79 | Séance 64 : Apprentissage de l’intégration | rédigée | 1re-d-svt-r79 (V) |
-| 80 | Séance 73 : Les éléments de sismologie : origine et différents types d’ondes si… | rédigée | 1re-d-svt-r80 (V) |
-| 81 | Séance 74 : Les éléments de sismologie : comportement des ondes sismiques à l’i… | rédigée | 1re-d-svt-r81 (V) |
-| 82 | Séance 75 : La structure interne de la Terre : Les discontinuités et les envelo… | rédigée | 1re-d-svt-r82 (V) |
-| 83 | Séance 76 : La structure interne de la Terre : la composition chimique des enve… | rédigée | 1re-d-svt-r83 (V) |
-| 84 | Séance 77 : L’énergie interne de la Terre | rédigée | 1re-d-svt-r84 (V) |
-| 85 | Séance 78 : Apprentissage de l’intégration | rédigée | 1re-d-svt-r85 (V) |
-| 86 | Séance 65 : L’altération des roches | rédigée | 1re-d-svt-r86 (V) |
-| 87 | Séance 66 : Le devenir des produits d’altération | rédigée | 1re-d-svt-r87 (V) |
-| 88 | Séance 67 : Sédimentation | rédigée | 1re-d-svt-r88 (V) |
-| 89 | Séance 68 : Diagénèse et roches sédimentaires | rédigée | 1re-d-svt-r89 (V) |
-| 90 | Séance 69 : Séries et cycles sédimentaires | rédigée | 1re-d-svt-r90 (V) |
-| 91 | Séance 70 : La chronologie relative et ses principes | rédigée | 1re-d-svt-r91 (V) |
-| 92 | Séance 71 : La reconstitution des milieux sédimentaires | rédigée | 1re-d-svt-r92 (V) |
-| 93 | Séance 72 : Apprentissage de l’intégration | rédigée | 1re-d-svt-r93 (V) |
+| 46 | Séance 32 : Mécanisme de la photosynthèse : la phase chimique | rédigée, à aligner | 1re-d-svt-r46 (V) |
+| 47 | Séance 33 : Mécanisme de la photosynthèse : la phase photochimique | rédigée, à aligner | 1re-d-svt-r47 (V) |
+| 48 | Séance 34 : Importance de la photosynthèse, les réactions de la photosynthèse e… | rédigée, à aligner | 1re-d-svt-r48 (V) |
+| 49 | Séance 35 : Apprentissage de l’intégration | rédigée, à aligner | 1re-d-svt-r49 (V) |
+| 50 | Séance 36 : Organisation d’un écosystème | rédigée, à aligner | 1re-d-svt-r50 (V) |
+| 51 | Séance 37 : Le flux et la dissipation de l’énergie dans un écosystème | rédigée, à aligner | 1re-d-svt-r51 (V) |
+| 52 | Séance 38 : Le cycle biogéochimique du carbone : principaux réservoirs et cycle… | rédigée, à aligner | 1re-d-svt-r52 (V) |
+| 53 | Séance 39 : Le cycle biogéochimique du carbone : les modifications du cycle de … | rédigée, à aligner | 1re-d-svt-r53 (V) |
+| 54 | Séance 40 : Le cycle biogéochimique de l’azote | rédigée, à aligner | 1re-d-svt-r54 (V) |
+| 55 | Séance 41 : Apprentissage de l’intégration | rédigée, à aligner | 1re-d-svt-r55 (V) |
+| 56 | Séance 42 : Le soi | rédigée, à aligner | 1re-d-svt-r56 (V) |
+| 57 | Séance 43 : Le non-soi | rédigée, à aligner | 1re-d-svt-r57 (V) |
+| 58 | Séance 44 : Les principales cellules immunitaires | rédigée, à aligner | 1re-d-svt-r58 (V) |
+| 59 | Séance 45 : Le virus et son mode d’action | rédigée, à aligner | 1re-d-svt-r59 (V) |
+| 60 | Séance 46 : La multiplication du virus dans l’organisme ses conséquences et les… | rédigée, à aligner | 1re-d-svt-r60 (V) |
+| 61 | Séance 47 : Apprentissage de l’intégration | rédigée, à aligner | 1re-d-svt-r61 (V) |
+| 62 | Séance 48 : La sexualité précoce et ses conséquences | rédigée, à aligner | 1re-d-svt-r62 (V) |
+| 63 | Séance 49 : Les mutilations génitales et leurs conséquences sur la santé | rédigée, à aligner | 1re-d-svt-r63 (V) |
+| 64 | Séance 50 : La prise des stupéfiants et ses conséquences sur la santé reproduct… | rédigée, à aligner | 1re-d-svt-r64 (V) |
+| 65 | Séance 51 : Apprentissage de l’intégration | rédigée, à aligner | 1re-d-svt-r65 (V) |
+| 66 | Séance 52 : L’alimentation équilibrée : définition et la répartition de l’appor… | rédigée, à aligner | 1re-d-svt-r66 (V) |
+| 67 | Séance 53 : L’alimentation équilibrée : Un menu équilibré | rédigée, à aligner | 1re-d-svt-r67 (V) |
+| 68 | (TP 16 : choix et composition des menus équilibrés) | rédigée, à aligner | 1re-d-svt-r68 (V) |
+| 69 | Séance 54 : Les conséquences de la mauvaise alimentation et de l’inactivité phy… | rédigée, à aligner | 1re-d-svt-r69 (V) |
+| 70 | Séance 55 : Apprentissage de l’intégration | rédigée, à aligner | 1re-d-svt-r70 (V) |
+| 71 | Séance 56 : L’origine de l’énergie reçue par la planète Terre | rédigée, à aligner | 1re-d-svt-r71 (V) |
+| 72 | Séance 57 : Le devenir du rayonnement solaire à la surface de la planète Terre … | rédigée, à aligner | 1re-d-svt-r72 (V) |
+| 73 | Séance 58 : Le devenir du rayonnement solaire à la surface de la planète Terre … | rédigée, à aligner | 1re-d-svt-r73 (V) |
+| 74 | Séance 59 : L’effet de serre | rédigée, à aligner | 1re-d-svt-r74 (V) |
+| 75 | Séance 60 : Apprentissage de l’intégration | rédigée, à aligner | 1re-d-svt-r75 (V) |
+| 76 | Séance 61 : Les causes de l’inégale répartition de l’énergie solaire | rédigée, à aligner | 1re-d-svt-r76 (V) |
+| 77 | Séance 62 : Les mouvements atmosphériques | rédigée, à aligner | 1re-d-svt-r77 (V) |
+| 78 | Séance 63 : Les mouvements océaniques | rédigée, à aligner | 1re-d-svt-r78 (V) |
+| 79 | Séance 64 : Apprentissage de l’intégration | rédigée, à aligner | 1re-d-svt-r79 (V) |
+| 80 | Séance 73 : Les éléments de sismologie : origine et différents types d’ondes si… | rédigée, à aligner | 1re-d-svt-r80 (V) |
+| 81 | Séance 74 : Les éléments de sismologie : comportement des ondes sismiques à l’i… | rédigée, à aligner | 1re-d-svt-r81 (V) |
+| 82 | Séance 75 : La structure interne de la Terre : Les discontinuités et les envelo… | rédigée, à aligner | 1re-d-svt-r82 (V) |
+| 83 | Séance 76 : La structure interne de la Terre : la composition chimique des enve… | rédigée, à aligner | 1re-d-svt-r83 (V) |
+| 84 | Séance 77 : L’énergie interne de la Terre | rédigée, à aligner | 1re-d-svt-r84 (V) |
+| 85 | Séance 78 : Apprentissage de l’intégration | rédigée, à aligner | 1re-d-svt-r85 (V) |
+| 86 | Séance 65 : L’altération des roches | rédigée, à aligner | 1re-d-svt-r86 (V) |
+| 87 | Séance 66 : Le devenir des produits d’altération | rédigée, à aligner | 1re-d-svt-r87 (V) |
+| 88 | Séance 67 : Sédimentation | rédigée, à aligner | 1re-d-svt-r88 (V) |
+| 89 | Séance 68 : Diagénèse et roches sédimentaires | rédigée, à aligner | 1re-d-svt-r89 (V) |
+| 90 | Séance 69 : Séries et cycles sédimentaires | rédigée, à aligner | 1re-d-svt-r90 (V) |
+| 91 | Séance 70 : La chronologie relative et ses principes | rédigée, à aligner | 1re-d-svt-r91 (V) |
+| 92 | Séance 71 : La reconstitution des milieux sédimentaires | rédigée, à aligner | 1re-d-svt-r92 (V) |
+| 93 | Séance 72 : Apprentissage de l’intégration | rédigée, à aligner | 1re-d-svt-r93 (V) |
 
 </details>
 
@@ -3342,32 +3344,32 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | L’Europe de la renaissance | rédigée | 1re-d-histoire-renaissance (V) |
-| 2 | L’industrialisation de l’Europe | rédigée | 1re-d-histoire-industrialisation (V) |
-| 3 | Les fondements de l’impérialisme européen | rédigée | 1re-d-histoire-imperialisme (V) |
-| 4 | Dossier 1 : La deuxième conférence de Berlin | rédigée | 1re-d-histoire-deuxieme-conference-berlin (V) |
-| 5 | Les conquêtes françaises | rédigée | 1re-d-histoire-conquetes-francaises (V) |
-| 6 | Les conquêtes anglaises | rédigée | 1re-d-histoire-conquetes-anglaises (V) |
-| 7 | Les conquêtes des autres puissances | rédigée | 1re-d-histoire-conquetes-autres-puissances (V) |
-| 8 | Les réactions africaines face aux agressions européennes : résistances et colla… | rédigée | 1re-d-histoire-reactions-africaines (V) |
-| 9 | L’exploitation économique des colonies | rédigée | 1re-d-histoire-exploitation-colonies (V) |
-| 10 | La Chine : des traités inégaux à l’éveil du nationalisme | rédigée | 1re-d-histoire-chine-traites (V) |
-| 11 | L’impérialisme européen en Inde et en Indochine | rédigée | 1re-d-histoire-inde-indochine (V) |
-| 12 | La Première Guerre mondiale | rédigée | 1re-d-histoire-premiere-guerre (V) |
-| 13 | Dossier 2 : L’Afrique dans la Première Guerre mondiale | rédigée | 1re-d-histoire-afrique-premiere-guerre (V) |
-| 14 | Le règlement de la Première Guerre mondiale | rédigée | 1re-d-histoire-reglement-premiere-guerre (V) |
-| 15 | La crise économique de 1929 | rédigée | 1re-d-histoire-crise-1929 (V) |
-| 16 | Dossier 3 : La résolution de la crise économique de 1929 | rédigée | 1re-d-histoire-resolution-crise-1929 (V) |
-| 17 | Les mouvements migratoires des peuples | rédigée | 1re-d-histoire-migrations-peuples (V) |
-| 18 | La constitution des premières entités politiques | rédigée | 1re-d-histoire-premieres-entites-politiques (V) |
-| 19 | TD1 : L’organisation d’une chefferie de la localité où se trouve l’établissement | rédigée | 1re-d-histoire-td-chefferie (V) |
-| 20 | TD2 : Le patrimoine culturel du terroir de l’apprenant | rédigée | 1re-d-histoire-td-patrimoine (V) |
-| 21 | Le Cameroun au centre des intérêts européens | rédigée | 1re-d-histoire-cameroun-interets-europeens (V) |
-| 22 | La constitution de l’entité territoriale « Cameroun » au XIXe siècle | rédigée | 1re-d-histoire-entite-territoriale-cameroun (V) |
-| 23 | Les Camerounais face à une administration étrangère | rédigée | 1re-d-histoire-face-administration-etrangere (V) |
-| 24 | La partition du Cameroun : une conséquence de la Première Guerre mondiale | rédigée | 1re-d-histoire-partition-cameroun (V) |
-| 25 | La vie des Camerounais dans le territoire sous administration française | rédigée | 1re-d-histoire-vie-administration-francaise (V) |
-| 26 | La vie des Camerounais dans le territoire sous administration anglaise | rédigée | 1re-d-histoire-vie-administration-anglaise (V) |
+| 1 | L’Europe de la renaissance | rédigée, à aligner | 1re-d-histoire-renaissance (V) |
+| 2 | L’industrialisation de l’Europe | rédigée, à aligner | 1re-d-histoire-industrialisation (V) |
+| 3 | Les fondements de l’impérialisme européen | rédigée, à aligner | 1re-d-histoire-imperialisme (V) |
+| 4 | Dossier 1 : La deuxième conférence de Berlin | rédigée, à aligner | 1re-d-histoire-deuxieme-conference-berlin (V) |
+| 5 | Les conquêtes françaises | rédigée, à aligner | 1re-d-histoire-conquetes-francaises (V) |
+| 6 | Les conquêtes anglaises | rédigée, à aligner | 1re-d-histoire-conquetes-anglaises (V) |
+| 7 | Les conquêtes des autres puissances | rédigée, à aligner | 1re-d-histoire-conquetes-autres-puissances (V) |
+| 8 | Les réactions africaines face aux agressions européennes : résistances et colla… | rédigée, à aligner | 1re-d-histoire-reactions-africaines (V) |
+| 9 | L’exploitation économique des colonies | rédigée, à aligner | 1re-d-histoire-exploitation-colonies (V) |
+| 10 | La Chine : des traités inégaux à l’éveil du nationalisme | rédigée, à aligner | 1re-d-histoire-chine-traites (V) |
+| 11 | L’impérialisme européen en Inde et en Indochine | rédigée, à aligner | 1re-d-histoire-inde-indochine (V) |
+| 12 | La Première Guerre mondiale | rédigée, à aligner | 1re-d-histoire-premiere-guerre (V) |
+| 13 | Dossier 2 : L’Afrique dans la Première Guerre mondiale | rédigée, à aligner | 1re-d-histoire-afrique-premiere-guerre (V) |
+| 14 | Le règlement de la Première Guerre mondiale | rédigée, à aligner | 1re-d-histoire-reglement-premiere-guerre (V) |
+| 15 | La crise économique de 1929 | rédigée, à aligner | 1re-d-histoire-crise-1929 (V) |
+| 16 | Dossier 3 : La résolution de la crise économique de 1929 | rédigée, à aligner | 1re-d-histoire-resolution-crise-1929 (V) |
+| 17 | Les mouvements migratoires des peuples | rédigée, à aligner | 1re-d-histoire-migrations-peuples (V) |
+| 18 | La constitution des premières entités politiques | rédigée, à aligner | 1re-d-histoire-premieres-entites-politiques (V) |
+| 19 | TD1 : L’organisation d’une chefferie de la localité où se trouve l’établissement | rédigée, à aligner | 1re-d-histoire-td-chefferie (V) |
+| 20 | TD2 : Le patrimoine culturel du terroir de l’apprenant | rédigée, à aligner | 1re-d-histoire-td-patrimoine (V) |
+| 21 | Le Cameroun au centre des intérêts européens | rédigée, à aligner | 1re-d-histoire-cameroun-interets-europeens (V) |
+| 22 | La constitution de l’entité territoriale « Cameroun » au XIXe siècle | rédigée, à aligner | 1re-d-histoire-entite-territoriale-cameroun (V) |
+| 23 | Les Camerounais face à une administration étrangère | rédigée, à aligner | 1re-d-histoire-face-administration-etrangere (V) |
+| 24 | La partition du Cameroun : une conséquence de la Première Guerre mondiale | rédigée, à aligner | 1re-d-histoire-partition-cameroun (V) |
+| 25 | La vie des Camerounais dans le territoire sous administration française | rédigée, à aligner | 1re-d-histoire-vie-administration-francaise (V) |
+| 26 | La vie des Camerounais dans le territoire sous administration anglaise | rédigée, à aligner | 1re-d-histoire-vie-administration-anglaise (V) |
 
 </details>
 
@@ -3375,24 +3377,24 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Les droits de l’homme | rédigée | 1re-d-ecm-r01 (V) |
-| 2 | Les institutions de protection des droits de l’homme | rédigée | 1re-d-ecm-r02 (V) |
-| 3 | TD1 : Etude d’une structure locale de promotion des droits de l’homme. | rédigée | 1re-d-ecm-r03 (V) |
-| 4 | Le concept d’intégrité morale | rédigée | 1re-d-ecm-r04 (V) |
-| 5 | Les institutions de promotion et de préservation de l’intégrité morale au Camer… | rédigée | 1re-d-ecm-r05 (V) |
-| 6 | TD2 : l’intégrité morale en milieu scolaire | rédigée | 1re-d-ecm-r06 (V) |
-| 7 | Les médias et leur impact sur l’opinion publique | rédigée | 1re-d-ecm-r07 (V) |
-| 8 | La protection de l’opinion publique au Cameroun | rédigée | 1re-d-ecm-r08 (V) |
-| 9 | TD3 : La publicité dans les médias | rédigée | 1re-d-ecm-r09 (V) |
-| 10 | Les atteintes à l’intégrité physique, morale, et au patrimoine | rédigée | 1re-d-ecm-r10 (V) |
-| 11 | L’Extrémisme violent | rédigée | 1re-d-ecm-r11 (V) |
-| 12 | La notion de paix | rédigée | 1re-d-ecm-r12 (V) |
-| 13 | TD4 : Les symboles de la paix au Cameroun (enquêtes) | rédigée | 1re-d-ecm-r13 (V) |
-| 14 | Les stratégies de promotion de la paix | rédigée | 1re-d-ecm-r14 (V) |
-| 15 | Le règlement pacifique des différends | rédigée | 1re-d-ecm-r15 (V) |
-| 16 | Dossier 2 : La lutte contre l’extrémisme violent et l’extrémisme au Cameroun | rédigée | 1re-d-ecm-r16 (V) |
-| 17 | L’importance du vivre ensemble au Cameroun | rédigée | 1re-d-ecm-r17 (V) |
-| 18 | Dossier3 : La commission nationale pour la promotion du bilinguisme et du multi… | rédigée | 1re-d-ecm-r18 (V) |
+| 1 | Les droits de l’homme | rédigée, à aligner | 1re-d-ecm-r01 (V) |
+| 2 | Les institutions de protection des droits de l’homme | rédigée, à aligner | 1re-d-ecm-r02 (V) |
+| 3 | TD1 : Etude d’une structure locale de promotion des droits de l’homme. | rédigée, à aligner | 1re-d-ecm-r03 (V) |
+| 4 | Le concept d’intégrité morale | rédigée, à aligner | 1re-d-ecm-r04 (V) |
+| 5 | Les institutions de promotion et de préservation de l’intégrité morale au Camer… | rédigée, à aligner | 1re-d-ecm-r05 (V) |
+| 6 | TD2 : l’intégrité morale en milieu scolaire | rédigée, à aligner | 1re-d-ecm-r06 (V) |
+| 7 | Les médias et leur impact sur l’opinion publique | rédigée, à aligner | 1re-d-ecm-r07 (V) |
+| 8 | La protection de l’opinion publique au Cameroun | rédigée, à aligner | 1re-d-ecm-r08 (V) |
+| 9 | TD3 : La publicité dans les médias | rédigée, à aligner | 1re-d-ecm-r09 (V) |
+| 10 | Les atteintes à l’intégrité physique, morale, et au patrimoine | rédigée, à aligner | 1re-d-ecm-r10 (V) |
+| 11 | L’Extrémisme violent | rédigée, à aligner | 1re-d-ecm-r11 (V) |
+| 12 | La notion de paix | rédigée, à aligner | 1re-d-ecm-r12 (V) |
+| 13 | TD4 : Les symboles de la paix au Cameroun (enquêtes) | rédigée, à aligner | 1re-d-ecm-r13 (V) |
+| 14 | Les stratégies de promotion de la paix | rédigée, à aligner | 1re-d-ecm-r14 (V) |
+| 15 | Le règlement pacifique des différends | rédigée, à aligner | 1re-d-ecm-r15 (V) |
+| 16 | Dossier 2 : La lutte contre l’extrémisme violent et l’extrémisme au Cameroun | rédigée, à aligner | 1re-d-ecm-r16 (V) |
+| 17 | L’importance du vivre ensemble au Cameroun | rédigée, à aligner | 1re-d-ecm-r17 (V) |
+| 18 | Dossier3 : La commission nationale pour la promotion du bilinguisme et du multi… | rédigée, à aligner | 1re-d-ecm-r18 (V) |
 
 </details>
 
@@ -3400,19 +3402,19 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Définitions de la Philosophie | rédigée | 1re-d-philo-definitions (V) |
-| 2 | Origine et objet de la Philosophie | rédigée | 1re-d-philo-origine-objet (V) |
-| 3 | La méthode de la Philosophie | rédigée | 1re-d-philo-methode (V) |
-| 4 | Importance de la Philosophie | rédigée | 1re-d-philo-importance (V) |
-| 5 | Rapport entre la Philosophie et la Science | rédigée | 1re-d-philo-science (V) |
-| 6 | La Philosophie de la période pharaonique | rédigée | 1re-d-philo-pharaonique (V) |
-| 7 | Les présocratiques : Héraclite et Parménide | rédigée | 1re-d-philo-presocratiques (V) |
-| 8 | Socrate et Platon | rédigée | 1re-d-philo-socrate-platon (V) |
+| 1 | Définitions de la Philosophie | rédigée, à aligner | 1re-d-philo-definitions (V) |
+| 2 | Origine et objet de la Philosophie | rédigée, à aligner | 1re-d-philo-origine-objet (V) |
+| 3 | La méthode de la Philosophie | rédigée, à aligner | 1re-d-philo-methode (V) |
+| 4 | Importance de la Philosophie | rédigée, à aligner | 1re-d-philo-importance (V) |
+| 5 | Rapport entre la Philosophie et la Science | rédigée, à aligner | 1re-d-philo-science (V) |
+| 6 | La Philosophie de la période pharaonique | rédigée, à aligner | 1re-d-philo-pharaonique (V) |
+| 7 | Les présocratiques : Héraclite et Parménide | rédigée, à aligner | 1re-d-philo-presocratiques (V) |
+| 8 | Socrate et Platon | rédigée, à aligner | 1re-d-philo-socrate-platon (V) |
 | 9 | Définition | rédigée | 1re-d-philo-definir-logique (V) |
-| 10 | Importance de la logique | rédigée | 1re-d-philo-logique (V) |
+| 10 | Importance de la logique | rédigée, à aligner | 1re-d-philo-logique (V) |
 | 11 | Le concept | rédigée | 1re-d-philo-concept (V) |
-| 12 | Le jugement | rédigée | 1re-d-philo-jugement (V) |
-| 13 | Le raisonnement | rédigée | 1re-d-philo-raisonnement (V) |
+| 12 | Le jugement | rédigée, à aligner | 1re-d-philo-jugement (V) |
+| 13 | Le raisonnement | rédigée, à aligner | 1re-d-philo-raisonnement (V) |
 | 14 | les principes logiques de la pensée | rédigée | 1re-d-philo-principes-logiques (V) |
 | 15 | Généralités | rédigée | 1re-d-philo-dissertation (V) |
 | 16 | Introduction | rédigée | 1re-d-philo-introduction (V) |
@@ -3429,47 +3431,47 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | L'IA dans les métiers et les filières professionnelles | rédigée | 1re-d-info-r01 (V) |
-| 2 | Réalisation d’un projet scolaire assisté par l'IA | rédigée | 1re-d-info-r02 (V) |
-| 3 | Cadre juridique et protection des données face à l'IA | rédigée | 1re-d-info-r03 (V) |
-| 4 | Biais algorithmiques et équité de l'IA | rédigée | 1re-d-info-r04 (V) |
-| 5 | Ecriture des algorithmes simples | rédigée | 1re-d-info-r05 (V) |
-| 6 | Structures itératives | rédigée | 1re-d-info-r06 (V) |
-| 7 | Structures de données | rédigée | 1re-d-info-r07 (V) |
-| 8 | Operations sur les tableaux | rédigée | 1re-d-info-r08 (V) |
-| 9 | Exécution d’un algorithme utilisant les tableaux | rédigée | 1re-d-info-r09 (V) |
-| 10 | Fonctions et procédures | rédigée | 1re-d-info-r10 (V) |
-| 11 | Modes de passage des paramètres d’un sous algorithme | rédigée | 1re-d-info-r11 (V) |
-| 12 | Exécution d’un algorithme intégrant les fonctions et les procédures | rédigée | 1re-d-info-r12 (V) |
-| 13 | Installation d’un compilateur | rédigée | 1re-d-info-r13 (V) |
-| 14 | Notion de bibliothèque et de fonctions d’entrée/sortie | rédigée | 1re-d-info-r14 (V) |
-| 15 | Structures itératives | rédigée | 1re-d-info-r15 (V) |
-| 16 | Insertion des tableaux et des fichiers multimédias dans une page web | rédigée | 1re-d-info-r16 (V) |
-| 17 | Création des formulaires | rédigée | 1re-d-info-r17 (V) |
-| 18 | Mise en forme d’une page web avec le css | rédigée | 1re-d-info-r18 (V) |
-| 19 | Organisation des dossiers d’un site web | rédigée | 1re-d-info-r19 (V) |
-| 20 | Introduction au JavaScript | rédigée | 1re-d-info-r20 (V) |
-| 21 | Variables et Instructions d’entrée/sortie en JavaScript | rédigée | 1re-d-info-r21 (V) |
-| 22 | Opérations de base en JavaScript | rédigée | 1re-d-info-r22 (V) |
-| 23 | Traduction des algorithmes en JavaScript | rédigée | 1re-d-info-r23 (V) |
-| 24 | Fonctions et évènements en JS | rédigée | 1re-d-info-r24 (V) |
-| 25 | Programmation d’un convertisseur | rédigée | 1re-d-info-r25 (V) |
-| 26 | Besoins matériels pour l’installation d’un SE | rédigée | 1re-d-info-r26 (V) |
-| 27 | Installation d’un SE | rédigée | 1re-d-info-r27 (V) |
-| 28 | Configuration d’un SE | rédigée | 1re-d-info-r28 (V) |
-| 29 | Introduction à l’invite de commandes | rédigée | 1re-d-info-r29 (V) |
-| 30 | Utilisation de l’invite de commandes | rédigée | 1re-d-info-r30 (V) |
-| 31 | Concepts fondamentaux de la sécurité Informatique | rédigée | 1re-d-info-r31 (V) |
-| 32 | Introduction à la cybercriminalité et la cybersécurité | rédigée | 1re-d-info-r32 (V) |
-| 33 | Techniques de protection des données | rédigée | 1re-d-info-r33 (V) |
-| 34 | Notions sur les images numériques | rédigée | 1re-d-info-r34 (V) |
-| 35 | Calcul de la résolution et de la taille des fichiers multimédias | rédigée | 1re-d-info-r35 (V) |
-| 36 | Notion d’entreprise | rédigée | 1re-d-info-r36 (V) |
-| 37 | Introduction au SI (1) | rédigée | 1re-d-info-r37 (V) |
-| 38 | Introduction au SI (2) | rédigée | 1re-d-info-r38 (V) |
-| 39 | Notion de base de données | rédigée | 1re-d-info-r39 (V) |
-| 40 | Notion de table | rédigée | 1re-d-info-r40 (V) |
-| 41 | Notion de SGBD | rédigée | 1re-d-info-r41 (V) |
+| 1 | L'IA dans les métiers et les filières professionnelles | rédigée, à aligner | 1re-d-info-r01 (V) |
+| 2 | Réalisation d’un projet scolaire assisté par l'IA | rédigée, à aligner | 1re-d-info-r02 (V) |
+| 3 | Cadre juridique et protection des données face à l'IA | rédigée, à aligner | 1re-d-info-r03 (V) |
+| 4 | Biais algorithmiques et équité de l'IA | rédigée, à aligner | 1re-d-info-r04 (V) |
+| 5 | Ecriture des algorithmes simples | rédigée, à aligner | 1re-d-info-r05 (V) |
+| 6 | Structures itératives | rédigée, à aligner | 1re-d-info-r06 (V) |
+| 7 | Structures de données | rédigée, à aligner | 1re-d-info-r07 (V) |
+| 8 | Operations sur les tableaux | rédigée, à aligner | 1re-d-info-r08 (V) |
+| 9 | Exécution d’un algorithme utilisant les tableaux | rédigée, à aligner | 1re-d-info-r09 (V) |
+| 10 | Fonctions et procédures | rédigée, à aligner | 1re-d-info-r10 (V) |
+| 11 | Modes de passage des paramètres d’un sous algorithme | rédigée, à aligner | 1re-d-info-r11 (V) |
+| 12 | Exécution d’un algorithme intégrant les fonctions et les procédures | rédigée, à aligner | 1re-d-info-r12 (V) |
+| 13 | Installation d’un compilateur | rédigée, à aligner | 1re-d-info-r13 (V) |
+| 14 | Notion de bibliothèque et de fonctions d’entrée/sortie | rédigée, à aligner | 1re-d-info-r14 (V) |
+| 15 | Structures itératives | rédigée, à aligner | 1re-d-info-r15 (V) |
+| 16 | Insertion des tableaux et des fichiers multimédias dans une page web | rédigée, à aligner | 1re-d-info-r16 (V) |
+| 17 | Création des formulaires | rédigée, à aligner | 1re-d-info-r17 (V) |
+| 18 | Mise en forme d’une page web avec le css | rédigée, à aligner | 1re-d-info-r18 (V) |
+| 19 | Organisation des dossiers d’un site web | rédigée, à aligner | 1re-d-info-r19 (V) |
+| 20 | Introduction au JavaScript | rédigée, à aligner | 1re-d-info-r20 (V) |
+| 21 | Variables et Instructions d’entrée/sortie en JavaScript | rédigée, à aligner | 1re-d-info-r21 (V) |
+| 22 | Opérations de base en JavaScript | rédigée, à aligner | 1re-d-info-r22 (V) |
+| 23 | Traduction des algorithmes en JavaScript | rédigée, à aligner | 1re-d-info-r23 (V) |
+| 24 | Fonctions et évènements en JS | rédigée, à aligner | 1re-d-info-r24 (V) |
+| 25 | Programmation d’un convertisseur | rédigée, à aligner | 1re-d-info-r25 (V) |
+| 26 | Besoins matériels pour l’installation d’un SE | rédigée, à aligner | 1re-d-info-r26 (V) |
+| 27 | Installation d’un SE | rédigée, à aligner | 1re-d-info-r27 (V) |
+| 28 | Configuration d’un SE | rédigée, à aligner | 1re-d-info-r28 (V) |
+| 29 | Introduction à l’invite de commandes | rédigée, à aligner | 1re-d-info-r29 (V) |
+| 30 | Utilisation de l’invite de commandes | rédigée, à aligner | 1re-d-info-r30 (V) |
+| 31 | Concepts fondamentaux de la sécurité Informatique | rédigée, à aligner | 1re-d-info-r31 (V) |
+| 32 | Introduction à la cybercriminalité et la cybersécurité | rédigée, à aligner | 1re-d-info-r32 (V) |
+| 33 | Techniques de protection des données | rédigée, à aligner | 1re-d-info-r33 (V) |
+| 34 | Notions sur les images numériques | rédigée, à aligner | 1re-d-info-r34 (V) |
+| 35 | Calcul de la résolution et de la taille des fichiers multimédias | rédigée, à aligner | 1re-d-info-r35 (V) |
+| 36 | Notion d’entreprise | rédigée, à aligner | 1re-d-info-r36 (V) |
+| 37 | Introduction au SI (1) | rédigée, à aligner | 1re-d-info-r37 (V) |
+| 38 | Introduction au SI (2) | rédigée, à aligner | 1re-d-info-r38 (V) |
+| 39 | Notion de base de données | rédigée, à aligner | 1re-d-info-r39 (V) |
+| 40 | Notion de table | rédigée, à aligner | 1re-d-info-r40 (V) |
+| 41 | Notion de SGBD | rédigée, à aligner | 1re-d-info-r41 (V) |
 
 </details>
 
@@ -3597,81 +3599,81 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Réception des textes: Stances et poèmes (étude des paratextes) | rédigée | tle-a-francais-stances-poemes-paratextes (V) |
-| 2 | Réception des textes : Stances et poèmes (Poème ouvroir/fermoir) | rédigée | tle-a-francais-stances-poemes-ouvroir-fermoir (V) |
-| 3 | Langue française : Le texte poétique (éléments de métrique) | rédigée | tle-a-francais-metrique (V) |
-| 4 | Production des textes : Commentaire composé (analyse de la consigne) | rédigée | tle-a-francais-commentaire-consigne (V) |
-| 5 | Production des textes : Commentaire composé (lecture méthodique du texte) | rédigée | tle-a-francais-lecture-methodique (V) |
+| 1 | Réception des textes: Stances et poèmes (étude des paratextes) | rédigée, à aligner | tle-a-francais-stances-poemes-paratextes (V) |
+| 2 | Réception des textes : Stances et poèmes (Poème ouvroir/fermoir) | rédigée, à aligner | tle-a-francais-stances-poemes-ouvroir-fermoir (V) |
+| 3 | Langue française : Le texte poétique (éléments de métrique) | rédigée, à aligner | tle-a-francais-metrique (V) |
+| 4 | Production des textes : Commentaire composé (analyse de la consigne) | rédigée, à aligner | tle-a-francais-commentaire-consigne (V) |
+| 5 | Production des textes : Commentaire composé (lecture méthodique du texte) | rédigée, à aligner | tle-a-francais-lecture-methodique (V) |
 | 6 | Réception des textes : Stances et poèmes (lecture méthodique du texte n°5) | lecture |  |
-| 7 | Réception des textes : Stances et poèmes (inscription de l’œuvre dans son conte… | rédigée | tle-a-francais-stances-poemes-contexte (V) |
-| 8 | Langue française : Les liaisons dans la phrase ( conjonctions de coordination, … | rédigée | tle-a-francais-liaisons (V) |
-| 9 | Production des textes : Commentaire composé ( rédaction de l’introduction) | rédigée | tle-a-francais-introduction-commentaire (V) |
-| 10 | Production des textes : Commentaire composé ( rédaction d’un paragraphe) | rédigée | tle-a-francais-paragraphe-commentaire (V) |
-| 11 | Réception des textes : Le Vieux nègre et la médaille ( étude des paratextes) | rédigée | tle-a-francais-vieux-negre-medaille-paratextes (V) |
-| 12 | Réception des textes : Le Vieux nègre et la médaille ( étude d’un texte ouvroir) | rédigée | tle-a-francais-vieux-negre-medaille-texte-ouvroir (V) |
-| 13 | Langue française : Le référent et ses substituts | rédigée | tle-a-francais-referent-substituts (V) |
-| 14 | Production des textes : Dissertation (plan analytique) : Analyse d’un sujet de … | rédigée | tle-a-francais-dissertation-analyse-sujet-analytique (V) |
-| 15 | Production des textes : Dissertation (plan dialectique) : Analyse d’un sujet de… | rédigée | tle-a-francais-dissertation-analyse-sujet-dialectique (V) |
-| 16 | Langue française : Les variétés du français (variations phoniques) | rédigée | tle-a-francais-variations-phoniques (V) |
-| 17 | Langue française : Les variétés du français (variations syntaxiques ) | rédigée | tle-a-francais-variations-syntaxiques (V) |
-| 18 | Langue française : Les variétés du français (variations lexicales) | rédigée | tle-a-francais-variations-lexicales (V) |
-| 19 | Production des textes : Commentaire composé ( formulation de l’idée générale et… | rédigée | tle-a-francais-commentaire-idee-generale-centres (V) |
-| 20 | Production des textes : Commentaire composé ( combinaison des éléments du fond … | rédigée | tle-a-francais-commentaire-idees-procedes (V) |
+| 7 | Réception des textes : Stances et poèmes (inscription de l’œuvre dans son conte… | rédigée, à aligner | tle-a-francais-stances-poemes-contexte (V) |
+| 8 | Langue française : Les liaisons dans la phrase ( conjonctions de coordination, … | rédigée, à aligner | tle-a-francais-liaisons (V) |
+| 9 | Production des textes : Commentaire composé ( rédaction de l’introduction) | rédigée, à aligner | tle-a-francais-introduction-commentaire (V) |
+| 10 | Production des textes : Commentaire composé ( rédaction d’un paragraphe) | rédigée, à aligner | tle-a-francais-paragraphe-commentaire (V) |
+| 11 | Réception des textes : Le Vieux nègre et la médaille ( étude des paratextes) | rédigée, à aligner | tle-a-francais-vieux-negre-medaille-paratextes (V) |
+| 12 | Réception des textes : Le Vieux nègre et la médaille ( étude d’un texte ouvroir) | rédigée, à aligner | tle-a-francais-vieux-negre-medaille-texte-ouvroir (V) |
+| 13 | Langue française : Le référent et ses substituts | rédigée, à aligner | tle-a-francais-referent-substituts (V) |
+| 14 | Production des textes : Dissertation (plan analytique) : Analyse d’un sujet de … | rédigée, à aligner | tle-a-francais-dissertation-analyse-sujet-analytique (V) |
+| 15 | Production des textes : Dissertation (plan dialectique) : Analyse d’un sujet de… | rédigée, à aligner | tle-a-francais-dissertation-analyse-sujet-dialectique (V) |
+| 16 | Langue française : Les variétés du français (variations phoniques) | rédigée, à aligner | tle-a-francais-variations-phoniques (V) |
+| 17 | Langue française : Les variétés du français (variations syntaxiques ) | rédigée, à aligner | tle-a-francais-variations-syntaxiques (V) |
+| 18 | Langue française : Les variétés du français (variations lexicales) | rédigée, à aligner | tle-a-francais-variations-lexicales (V) |
+| 19 | Production des textes : Commentaire composé ( formulation de l’idée générale et… | rédigée, à aligner | tle-a-francais-commentaire-idee-generale-centres (V) |
+| 20 | Production des textes : Commentaire composé ( combinaison des éléments du fond … | rédigée, à aligner | tle-a-francais-commentaire-idees-procedes (V) |
 | 21 | Réception des textes : Stances et poèmes (évaluation de l’étude de l’œuvre) | non-leçon |  |
 | 22 | Réception des textes : Groupement de textes (présentation et lecture méthodique… | lecture |  |
-| 23 | Langue française : Le texte narratif (caractéristiques et fonctions) | rédigée | tle-a-francais-texte-narratif (V) |
-| 24 | Production des textes : Commentaire composé ( amélioration de la production d’u… | rédigée | tle-a-francais-commentaire-ameliorer-paragraphe (V) |
-| 25 | Production des textes : Commentaire composé ( rédaction de la conclusion) | rédigée | tle-a-francais-commentaire-conclusion (V) |
-| 26 | Langue française : Les énoncés constatifs et les énoncés performatifs | rédigée | tle-a-francais-constatifs-performatifs (V) |
-| 27 | Langue française : La valeur des modes et des temps ( l’impératif) | rédigée | tle-a-francais-valeurs-imperatif (V) |
-| 28 | Langue française : Les éléments de phraséologie | rédigée | tle-a-francais-phraseologie (V) |
-| 29 | Production des textes : Dissertation (plan analytique) : recherche des idées. | rédigée | tle-a-francais-dissertation-recherche-idees-analytique (V) |
-| 30 | Production des textes : Dissertation (plan dialectique) : recherche des idées | rédigée | tle-a-francais-dissertation-recherche-idees-dialectique (V) |
-| 31 | Langue française : Les actes locutoire, illocutoire et perlocutoire | rédigée | tle-a-francais-actes-de-langage (V) |
-| 32 | Langue française : L’hypéronymie, l’hyponymie | rédigée | tle-a-francais-hyperonymie (V) |
-| 33 | Langue française : La valeur des modes et des temps ( le subjonctif) | rédigée | tle-a-francais-valeurs-subjonctif (V) |
-| 34 | Langue française : Néologie de sens | rédigée | tle-a-francais-neologie-sens (V) |
-| 35 | Production des textes : Commentaire composé (élaboration du plan détaillé) | rédigée | tle-a-francais-commentaire-plan-detaille (V) |
-| 36 | Production des textes : Commentaire composé (amélioration de l’élaboration du p… | rédigée | tle-a-francais-commentaire-ameliorer-plan-detaille (V) |
+| 23 | Langue française : Le texte narratif (caractéristiques et fonctions) | rédigée, à aligner | tle-a-francais-texte-narratif (V) |
+| 24 | Production des textes : Commentaire composé ( amélioration de la production d’u… | rédigée, à aligner | tle-a-francais-commentaire-ameliorer-paragraphe (V) |
+| 25 | Production des textes : Commentaire composé ( rédaction de la conclusion) | rédigée, à aligner | tle-a-francais-commentaire-conclusion (V) |
+| 26 | Langue française : Les énoncés constatifs et les énoncés performatifs | rédigée, à aligner | tle-a-francais-constatifs-performatifs (V) |
+| 27 | Langue française : La valeur des modes et des temps ( l’impératif) | rédigée, à aligner | tle-a-francais-valeurs-imperatif (V) |
+| 28 | Langue française : Les éléments de phraséologie | rédigée, à aligner | tle-a-francais-phraseologie (V) |
+| 29 | Production des textes : Dissertation (plan analytique) : recherche des idées. | rédigée, à aligner | tle-a-francais-dissertation-recherche-idees-analytique (V) |
+| 30 | Production des textes : Dissertation (plan dialectique) : recherche des idées | rédigée, à aligner | tle-a-francais-dissertation-recherche-idees-dialectique (V) |
+| 31 | Langue française : Les actes locutoire, illocutoire et perlocutoire | rédigée, à aligner | tle-a-francais-actes-de-langage (V) |
+| 32 | Langue française : L’hypéronymie, l’hyponymie | rédigée, à aligner | tle-a-francais-hyperonymie (V) |
+| 33 | Langue française : La valeur des modes et des temps ( le subjonctif) | rédigée, à aligner | tle-a-francais-valeurs-subjonctif (V) |
+| 34 | Langue française : Néologie de sens | rédigée, à aligner | tle-a-francais-neologie-sens (V) |
+| 35 | Production des textes : Commentaire composé (élaboration du plan détaillé) | rédigée, à aligner | tle-a-francais-commentaire-plan-detaille (V) |
+| 36 | Production des textes : Commentaire composé (amélioration de l’élaboration du p… | rédigée, à aligner | tle-a-francais-commentaire-ameliorer-plan-detaille (V) |
 | 37 | Réception des textes : Groupement de textes (lecture méthodique du texte n° 2) | lecture |  |
 | 38 | Réception des textes : Groupement de textes (lecture méthodique du texte n° 3) | lecture |  |
-| 39 | Production des textes : Activités d’intégration sur la rédaction de l’introduct… | rédigée | tle-a-francais-integration-commentaire-introduction (V) |
-| 40 | Production des textes : Activités d’intégration sur la rédaction d’un paragraph… | rédigée | tle-a-francais-integration-commentaire-paragraphe (V) |
-| 41 | Production des textes : Activités d’intégration sur la conclusion de commentair… | rédigée | tle-a-francais-integration-commentaire-conclusion (V) |
-| 42 | Langue française : Le texte descriptif (caractéristiques et fonctions) | rédigée | tle-a-francais-texte-descriptif (V) |
-| 43 | Production des textes : Dissertation (plan analytique) : | rédigée | tle-a-francais-dissertation-plan-analytique (V) |
-| 44 | Elaboration d’un plan détaillé | rédigée | tle-a-francais-dissertation-plan-detaille-dialectique (V) |
+| 39 | Production des textes : Activités d’intégration sur la rédaction de l’introduct… | rédigée, à aligner | tle-a-francais-integration-commentaire-introduction (V) |
+| 40 | Production des textes : Activités d’intégration sur la rédaction d’un paragraph… | rédigée, à aligner | tle-a-francais-integration-commentaire-paragraphe (V) |
+| 41 | Production des textes : Activités d’intégration sur la conclusion de commentair… | rédigée, à aligner | tle-a-francais-integration-commentaire-conclusion (V) |
+| 42 | Langue française : Le texte descriptif (caractéristiques et fonctions) | rédigée, à aligner | tle-a-francais-texte-descriptif (V) |
+| 43 | Production des textes : Dissertation (plan analytique) : | rédigée, à aligner | tle-a-francais-dissertation-plan-analytique (V) |
+| 44 | Elaboration d’un plan détaillé | rédigée, à aligner | tle-a-francais-dissertation-plan-detaille-dialectique (V) |
 | 45 | Production des textes : Dissertation (plan dialectique) : | rédigée | tle-a-francais-plan-dialectique (V) |
 | 46 | Réception des textes : Le Vieux nègre et la médaille (contrôle de lecture et co… | non-leçon |  |
 | 47 | Réception des textes : Le Vieux nègre et la médaille ( négociation du projet d’… | non-leçon |  |
-| 48 | Production des textes : Activités d’intégration sur l’analyse d’un sujet de dis… | rédigée | tle-a-francais-integration-dissertation-analyse-sujet (V) |
-| 49 | Production des textes : Activités d’intégration sur la recherche des idées | rédigée | tle-a-francais-integration-dissertation-recherche-idees (V) |
-| 50 | Production des textes : Activités d’intégration sur la production du plan détai… | rédigée | tle-a-francais-integration-dissertation-plan-detaille (V) |
+| 48 | Production des textes : Activités d’intégration sur l’analyse d’un sujet de dis… | rédigée, à aligner | tle-a-francais-integration-dissertation-analyse-sujet (V) |
+| 49 | Production des textes : Activités d’intégration sur la recherche des idées | rédigée, à aligner | tle-a-francais-integration-dissertation-recherche-idees (V) |
+| 50 | Production des textes : Activités d’intégration sur la production du plan détai… | rédigée, à aligner | tle-a-francais-integration-dissertation-plan-detaille (V) |
 | 51 | Réception des textes : Le Vieux nègre et la médaille ( Lecture méthodique 1) | lecture |  |
 | 52 | Réception des textes : Le Vieux nègre et la médaille ( Lecture méthodique 2) | lecture |  |
-| 53 | Langue française : Le texte argumentatif (caractéristiques) | rédigée | tle-a-francais-texte-argumentatif (V) |
+| 53 | Langue française : Le texte argumentatif (caractéristiques) | rédigée, à aligner | tle-a-francais-texte-argumentatif (V) |
 | 54 | Compte-rendu | non-leçon |  |
 | 55 | Remédiation | non-leçon |  |
 | 56 | Réception des textes : Le Vieux nègre et la médaille ( Lecture méthodique 3) | lecture |  |
 | 57 | Réception des textes : Le Vieux nègre et la médaille ( Lecture méthodique 4) | lecture |  |
-| 58 | Langue française : La synonymie, l’antonymie | rédigée | tle-a-francais-synonymie-antonymie (V) |
-| 59 | Production des textes : Dissertation (Rédaction de l’introduction) | rédigée | tle-a-francais-dissertation-introduction (V) |
-| 60 | Production des textes : Dissertation (amélioration de la rédaction de l’introdu… | rédigée | tle-a-francais-dissertation-amelioration-introduction (V) |
+| 58 | Langue française : La synonymie, l’antonymie | rédigée, à aligner | tle-a-francais-synonymie-antonymie (V) |
+| 59 | Production des textes : Dissertation (Rédaction de l’introduction) | rédigée, à aligner | tle-a-francais-dissertation-introduction (V) |
+| 60 | Production des textes : Dissertation (amélioration de la rédaction de l’introdu… | rédigée, à aligner | tle-a-francais-dissertation-amelioration-introduction (V) |
 | 61 | Réception des textes : Le Vieux nègre et la médaille (Lecture méthodique 5) | lecture |  |
 | 62 | Réception des textes : Le Vieux nègre et la médaille (Lecture méthodique 6) | lecture |  |
-| 63 | Langue française : Le texte argumentatif (stratégies) | rédigée | tle-a-francais-strategies-argumentatives (V) |
-| 64 | Production des textes : Dissertation ( Rédaction d’un paragraphe : idée, argume… | rédigée | tle-a-francais-dissertation-paragraphe (V) |
-| 65 | Production des textes : Dissertation (Rédaction d’un paragraphe : insertion des… | rédigée | tle-a-francais-dissertation-citations-transitions (V) |
-| 66 | Réception des textes (inscription de l’œuvre dans son contexte) | rédigée | tle-a-francais-vieux-negre-medaille-contexte (V) |
+| 63 | Langue française : Le texte argumentatif (stratégies) | rédigée, à aligner | tle-a-francais-strategies-argumentatives (V) |
+| 64 | Production des textes : Dissertation ( Rédaction d’un paragraphe : idée, argume… | rédigée, à aligner | tle-a-francais-dissertation-paragraphe (V) |
+| 65 | Production des textes : Dissertation (Rédaction d’un paragraphe : insertion des… | rédigée, à aligner | tle-a-francais-dissertation-citations-transitions (V) |
+| 66 | Réception des textes (inscription de l’œuvre dans son contexte) | rédigée, à aligner | tle-a-francais-vieux-negre-medaille-contexte (V) |
 | 67 | Réception des textes : Evaluation de l’étude de l’œuvre | non-leçon |  |
 | 68 | Langue française : Les emprunts | rédigée | tle-a-francais-emprunts (V) |
-| 69 | Production des textes : rédaction de la conclusion d’un sujet de dissertation | rédigée | tle-a-francais-dissertation-conclusion (V) |
-| 70 | Production des textes : Amélioration de la rédaction de la conclusion d’un suje… | rédigée | tle-a-francais-dissertation-amelioration-conclusion (V) |
+| 69 | Production des textes : rédaction de la conclusion d’un sujet de dissertation | rédigée, à aligner | tle-a-francais-dissertation-conclusion (V) |
+| 70 | Production des textes : Amélioration de la rédaction de la conclusion d’un suje… | rédigée, à aligner | tle-a-francais-dissertation-amelioration-conclusion (V) |
 | 71 | Réception des textes : Groupement de textes (présentation et lecture méthodique… | lecture |  |
 | 72 | Réception des textes : Groupement de textes (lecture méthodique n°2) | lecture |  |
-| 73 | Production des textes : Activités d’intégration sur la rédaction de l’introduct… | rédigée | tle-a-francais-integration-dissertation-introduction (V) |
-| 74 | Production des textes : Activités d’intégration sur la production d’un paragrap… | rédigée | tle-a-francais-integration-dissertation-paragraphe (V) |
-| 75 | Production des textes : Activités d’intégration sur la production d’une conclus… | rédigée | tle-a-francais-integration-dissertation-conclusion (V) |
+| 73 | Production des textes : Activités d’intégration sur la rédaction de l’introduct… | rédigée, à aligner | tle-a-francais-integration-dissertation-introduction (V) |
+| 74 | Production des textes : Activités d’intégration sur la production d’un paragrap… | rédigée, à aligner | tle-a-francais-integration-dissertation-paragraphe (V) |
+| 75 | Production des textes : Activités d’intégration sur la production d’une conclus… | rédigée, à aligner | tle-a-francais-integration-dissertation-conclusion (V) |
 | 76 | Réception des textes : Groupement de textes (lecture méthodique n°3) | lecture |  |
 | 77 | Réception des textes : Groupement de textes (lecture méthodique n°4) | lecture |  |
 | 78 | Réception des textes : Groupement de textes (Bilan de l’étude) | non-leçon |  |
@@ -3679,64 +3681,64 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 80 | Remédiation | non-leçon |  |
 | 81 | Réception des textes : Stances et poèmes (contrôle de lecture et compte-rendu) | non-leçon |  |
 | 82 | Réception des textes : Stances et poèmes (Négociation du projet d’étude) | non-leçon |  |
-| 83 | Production des textes : Activités d’intégration sur l’analyse de la consigne et… | rédigée | tle-a-francais-integration-commentaire-analyse-texte (V) |
-| 84 | Production des textes : Activités d’intégration sur la formulation de l’idée gé… | rédigée | tle-a-francais-integration-commentaire-idee-generale (V) |
-| 85 | Production des textes : Activités d’intégration sur l’ élaboration du plan déta… | rédigée | tle-a-francais-integration-commentaire-plan-detaille (V) |
-| 86 | Réception des textes : Stances et poèmes (lecture méthodique du texte n°1) | rédigée | tle-a-francais-stances-poemes-lecture-methodique-vase-brise (V) |
+| 83 | Production des textes : Activités d’intégration sur l’analyse de la consigne et… | rédigée, à aligner | tle-a-francais-integration-commentaire-analyse-texte (V) |
+| 84 | Production des textes : Activités d’intégration sur la formulation de l’idée gé… | rédigée, à aligner | tle-a-francais-integration-commentaire-idee-generale (V) |
+| 85 | Production des textes : Activités d’intégration sur l’ élaboration du plan déta… | rédigée, à aligner | tle-a-francais-integration-commentaire-plan-detaille (V) |
+| 86 | Réception des textes : Stances et poèmes (lecture méthodique du texte n°1) | rédigée, à aligner | tle-a-francais-stances-poemes-lecture-methodique-vase-brise (V) |
 | 87 | Réception des textes : Stances et poèmes (lecture méthodique du texte n°2) | lecture |  |
-| 88 | Langue française : Les tonalités lyrique et satirique | rédigée | tle-a-francais-tonalites-lyrique-satirique (V) |
+| 88 | Langue française : Les tonalités lyrique et satirique | rédigée, à aligner | tle-a-francais-tonalites-lyrique-satirique (V) |
 | 89 | Compte rendu | non-leçon |  |
 | 90 | Remédiation | non-leçon |  |
 | 91 | Réception des textes : Stances et poèmes (lecture méthodique du texte n°3) | lecture |  |
 | 92 | Réception des textes : Stances et poèmes (lecture méthodique du texte n°4) | lecture |  |
-| 93 | Langue française : Les actes de parole (contenus manifestes et contenus latents) | rédigée | tle-a-francais-actes-de-parole-implicite (V) |
-| 94 | Production des textes : Exposé oral (préparation) | rédigée | tle-a-francais-expose-oral-preparation (V) |
-| 95 | Production des textes : Exposé oral (présentation) | rédigée | tle-a-francais-expose-oral-presentation (V) |
+| 93 | Langue française : Les actes de parole (contenus manifestes et contenus latents) | rédigée, à aligner | tle-a-francais-actes-de-parole-implicite (V) |
+| 94 | Production des textes : Exposé oral (préparation) | rédigée, à aligner | tle-a-francais-expose-oral-preparation (V) |
+| 95 | Production des textes : Exposé oral (présentation) | rédigée, à aligner | tle-a-francais-expose-oral-presentation (V) |
 | 96 | Réception des textes : Groupement de textes (lecture méthodique du texte n° 4) | lecture |  |
 | 97 | Réception des textes : Groupement de textes (bilan du groupement de textes) | non-leçon |  |
-| 98 | Langue française : Le texte narratif (les types de focalisation) | rédigée | tle-a-francais-focalisation (V) |
+| 98 | Langue française : Le texte narratif (les types de focalisation) | rédigée, à aligner | tle-a-francais-focalisation (V) |
 | 99 | Compte rendu | non-leçon |  |
 | 100 | Remédiation | non-leçon |  |
-| 101 | Réception des textes : Ngum a Jemea (activités augurales) | rédigée | tle-a-francais-ngum-a-jemea-activites-augurales (V) |
+| 101 | Réception des textes : Ngum a Jemea (activités augurales) | rédigée, à aligner | tle-a-francais-ngum-a-jemea-activites-augurales (V) |
 | 102 | Réception des textes : Ngum a Jemea (texte ouvroir) | lecture |  |
-| 103 | Langue française : Le texte théâtral (dialogue, monologue et tirade) | rédigée | tle-a-francais-texte-theatral (V) |
-| 104 | Production des textes : Contraction de texte (structure argumentative du texte) | rédigée | tle-a-francais-contraction-structure-argumentative (V) |
+| 103 | Langue française : Le texte théâtral (dialogue, monologue et tirade) | rédigée, à aligner | tle-a-francais-texte-theatral (V) |
+| 104 | Production des textes : Contraction de texte (structure argumentative du texte) | rédigée, à aligner | tle-a-francais-contraction-structure-argumentative (V) |
 | 105 | Production des textes : Contraction de texte (techniques de réduction) | rédigée | tle-a-francais-contraction-resume (V) |
-| 106 | Langue française : Les liaisons dans la phrase (adverbes de liaison, locutions … | rédigée | tle-a-francais-liaisons-adverbes (V) |
-| 107 | Langue française : Les abréviations (troncation, abréviations) | rédigée | tle-a-francais-abreviations (V) |
-| 108 | Langue française : Les tonalités dramatique, tragique, polémique, épique | rédigée | tle-a-francais-tonalites-epique-polemique (V) |
-| 109 | Production des textes : Contraction de texte (techniques de rédaction du résumé) | rédigée | tle-a-francais-contraction-techniques-redaction-resume (V) |
-| 110 | Production des textes : Contraction de texte ( rédaction du résumé) | rédigée | tle-a-francais-contraction-redaction-resume (V) |
+| 106 | Langue française : Les liaisons dans la phrase (adverbes de liaison, locutions … | rédigée, à aligner | tle-a-francais-liaisons-adverbes (V) |
+| 107 | Langue française : Les abréviations (troncation, abréviations) | rédigée, à aligner | tle-a-francais-abreviations (V) |
+| 108 | Langue française : Les tonalités dramatique, tragique, polémique, épique | rédigée, à aligner | tle-a-francais-tonalites-epique-polemique (V) |
+| 109 | Production des textes : Contraction de texte (techniques de rédaction du résumé) | rédigée, à aligner | tle-a-francais-contraction-techniques-redaction-resume (V) |
+| 110 | Production des textes : Contraction de texte ( rédaction du résumé) | rédigée, à aligner | tle-a-francais-contraction-redaction-resume (V) |
 | 111 | Réception des textes : Ngum a Jemea (contrôle de lecture et compte-rendu) | non-leçon |  |
 | 112 | Réception des textes : Ngum a Jemea (négociation du projet d’étude) | non-leçon |  |
 | 113 | Langue française : Les tonalités pathétique et ironique | rédigée | tle-a-francais-tonalites (V) |
-| 114 | Production des textes : Contraction de texte (amélioration de la rédaction du r… | rédigée | tle-a-francais-contraction-amelioration-resume (V) |
+| 114 | Production des textes : Contraction de texte (amélioration de la rédaction du r… | rédigée, à aligner | tle-a-francais-contraction-amelioration-resume (V) |
 | 115 | Réception des textes : Ngum a Jemea (lecture méthodique n°1) | lecture |  |
 | 116 | Réception des textes : Ngum a Jemea (lecture méthodique n°2) | lecture |  |
-| 117 | Production des textes : Activités d’intégration sur la structure argumentative … | rédigée | tle-a-francais-integration-contraction-structure-resume (V) |
-| 118 | Production des textes : Activités d’intégration sur la reformulation des idées … | rédigée | tle-a-francais-integration-contraction-reformulation (V) |
-| 119 | Production des textes : Activités d’intégration sur la rédaction du résumé | rédigée | tle-a-francais-integration-contraction-redaction-resume (V) |
+| 117 | Production des textes : Activités d’intégration sur la structure argumentative … | rédigée, à aligner | tle-a-francais-integration-contraction-structure-resume (V) |
+| 118 | Production des textes : Activités d’intégration sur la reformulation des idées … | rédigée, à aligner | tle-a-francais-integration-contraction-reformulation (V) |
+| 119 | Production des textes : Activités d’intégration sur la rédaction du résumé | rédigée, à aligner | tle-a-francais-integration-contraction-redaction-resume (V) |
 | 120 | Réception des textes : Ngum a Jemea (lecture méthodique n°3) | lecture |  |
 | 121 | Réception des textes : Ngum a Jemea (lecture méthodique n°4) | lecture |  |
-| 122 | Langue française : Le texte explicatif (caractéristiques et visées) | rédigée | tle-a-francais-texte-explicatif-visees (V) |
+| 122 | Langue française : Le texte explicatif (caractéristiques et visées) | rédigée, à aligner | tle-a-francais-texte-explicatif-visees (V) |
 | 123 | Compte rendu | non-leçon |  |
 | 124 | Remédiation | non-leçon |  |
 | 125 | Réception des textes : Ngum a Jemea (lecture méthodique n°5) | lecture |  |
 | 126 | Réception des textes : Ngum a Jemea (lecture méthodique n°6) | lecture |  |
 | 127 | Langue française : Les abréviations (siglaison, apocope, aphérèse) | manquante |  |
 | 128 | Production des textes : Contraction de texte (structure argumentative du texte) | doublon (rang 104) |  |
-| 129 | Production des textes : Contraction de texte (technique de réduction) | rédigée | tle-a-francais-contraction-techniques-reduction (V) |
+| 129 | Production des textes : Contraction de texte (technique de réduction) | rédigée, à aligner | tle-a-francais-contraction-techniques-reduction (V) |
 | 130 | Réception des textes : Ngum a Jemea (exposé 1) | manquante |  |
 | 131 | Réception des textes : Ngum a Jemea (exposé 2) | manquante |  |
-| 132 | Production des textes : Contraction de texte ( technique de rédaction de l’anal… | rédigée | tle-a-francais-contraction-technique-analyse (V) |
+| 132 | Production des textes : Contraction de texte ( technique de rédaction de l’anal… | rédigée, à aligner | tle-a-francais-contraction-technique-analyse (V) |
 | 133 | Production des textes : Contraction de texte ( Rédaction de l’analyse) | rédigée | tle-a-francais-contraction-analyse (V) |
-| 134 | : Réception des textes : Ngum a Jemea (inscription de l’œuvre dans son contexte) | rédigée | tle-a-francais-ngum-a-jemea-contexte (V) |
+| 134 | : Réception des textes : Ngum a Jemea (inscription de l’œuvre dans son contexte) | rédigée, à aligner | tle-a-francais-ngum-a-jemea-contexte (V) |
 | 135 | Réception des textes : Ngum a Jemea (évaluation de l’étude de l’œuvre) | non-leçon |  |
-| 136 | Production des textes : Contraction de texte (rédaction de l’analyse) | rédigée | tle-a-francais-contraction-redaction-analyse (V) |
-| 137 | Production des textes : Contraction de texte (amélioration de la rédaction de l… | rédigée | tle-a-francais-contraction-amelioration-analyse (V) |
-| 138 | Production des textes : Activités d’intégration sur la structure argumentative … | rédigée | tle-a-francais-integration-contraction-structure-analyse (V) |
-| 139 | Production des textes : Activités d’intégration sur la reformulation des idées … | rédigée | tle-a-francais-integration-contraction-technique-analyse (V) |
-| 140 | Production des textes : Activités d’intégration sur la rédaction d’une analyse … | rédigée | tle-a-francais-integration-contraction-redaction-analyse (V) |
+| 136 | Production des textes : Contraction de texte (rédaction de l’analyse) | rédigée, à aligner | tle-a-francais-contraction-redaction-analyse (V) |
+| 137 | Production des textes : Contraction de texte (amélioration de la rédaction de l… | rédigée, à aligner | tle-a-francais-contraction-amelioration-analyse (V) |
+| 138 | Production des textes : Activités d’intégration sur la structure argumentative … | rédigée, à aligner | tle-a-francais-integration-contraction-structure-analyse (V) |
+| 139 | Production des textes : Activités d’intégration sur la reformulation des idées … | rédigée, à aligner | tle-a-francais-integration-contraction-technique-analyse (V) |
+| 140 | Production des textes : Activités d’intégration sur la rédaction d’une analyse … | rédigée, à aligner | tle-a-francais-integration-contraction-redaction-analyse (V) |
 | 141 | Compte rendu | non-leçon |  |
 | 142 | Remédiation | non-leçon |  |
 
@@ -3748,21 +3750,21 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 |---:|---|---|---|
 | 1 | Listening: Texts about undergoing a job interview. | manquante |  |
 | 2 | Grammar: Revise the problem areas in grammar. | manquante |  |
-| 3 | Vocabulary: Words and expressions related to undergoing a job interview. | rédigée | tle-a-anglais-job-interview (V) |
+| 3 | Vocabulary: Words and expressions related to undergoing a job interview. | rédigée, à aligner | tle-a-anglais-job-interview (V) |
 | 4 | Speaking: Exchanges information about applying for a passport. | manquante |  |
-| 5 | Grammar: Review tenses in the previous years + present perfect continuous and f… | rédigée | tle-a-anglais-tenses (V) |
-| 6 | Vocabulary: Words and expressions related to applying for a passport. | rédigée | tle-a-anglais-passport (V) |
-| 7 | Reading: Texts on recreational activities. | rédigée | tle-a-anglais-reading-recreation (V) |
-| 8 | Grammar: Revise question tags. | rédigée | tle-a-anglais-question-tags (V) |
+| 5 | Grammar: Review tenses in the previous years + present perfect continuous and f… | rédigée, à aligner | tle-a-anglais-tenses (V) |
+| 6 | Vocabulary: Words and expressions related to applying for a passport. | rédigée, à aligner | tle-a-anglais-passport (V) |
+| 7 | Reading: Texts on recreational activities. | rédigée, à aligner | tle-a-anglais-reading-recreation (V) |
+| 8 | Grammar: Revise question tags. | rédigée, à aligner | tle-a-anglais-question-tags (V) |
 | 9 | Vocabulary: Words and expressions related to recreational activities. | manquante |  |
-| 10 | Grammar: Phrasal verbs and prepositional phrases. | rédigée | tle-a-anglais-phrasal-verbs (V) |
+| 10 | Grammar: Phrasal verbs and prepositional phrases. | rédigée, à aligner | tle-a-anglais-phrasal-verbs (V) |
 | 11 | Words and expressions related to anticipating one's second language needs at wo… | manquante |  |
 | 12 | Writing: Writes compositions about anticipating one's second language needs at … | rédigée | tle-a-anglais-writing-second-language-work (V) |
 | 13 | INTEGRATION ACTIVITIES/ EVALUATION /REMEDIATION | non-leçon |  |
 | 14 | Listening: Texts on comparing prices or quality to determine the best buys for … | manquante |  |
-| 15 | Grammar: Adverbs (for, since, ago, after, afterwards, etc.). | rédigée | tle-a-anglais-adverbs-time (V) |
-| 16 | Vocabulary: Words and expressions related to comparing prices or quality to det… | rédigée | tle-a-anglais-best-buys (V) |
-| 17 | Speaking: Exchanges information about using banking services. | rédigée | tle-a-anglais-banking (V) |
+| 15 | Grammar: Adverbs (for, since, ago, after, afterwards, etc.). | rédigée, à aligner | tle-a-anglais-adverbs-time (V) |
+| 16 | Vocabulary: Words and expressions related to comparing prices or quality to det… | rédigée, à aligner | tle-a-anglais-best-buys (V) |
+| 17 | Speaking: Exchanges information about using banking services. | rédigée, à aligner | tle-a-anglais-banking (V) |
 | 18 | Grammar: Construct complex sentences: coordination, subordination. | rédigée | tle-a-anglais-complex-sentences (V) |
 | 19 | Vocabulary: Words and expressions related to banking services. | manquante |  |
 | 20 | Reading: Texts on helping with fund-raising activities/support groups in the ac… | rédigée | tle-a-anglais-reading-fund-raising (V) |
@@ -3819,49 +3821,49 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Équations et inéquations de degré 3 dans IR. | rédigée | tle-a-maths-r01 (V) |
-| 2 | Équations et inéquations faisant intervenir des inconnues auxiliaires. | rédigée | tle-a-maths-r02 (V) |
-| 3 | Systèmes linéaires d’équations dans IR² | rédigée | tle-a-maths-r03 (V) |
-| 4 | Systèmes linéaires d’équations dans IR3 | rédigée | tle-a-maths-r04 (V) |
-| 5 | Activités d'intégration | rédigée | tle-a-maths-r05 (V) |
-| 6 | Limite d’une fonction en l’infini | rédigée | tle-a-maths-r06 (V) |
-| 7 | Limite d’une fonction en un réel | rédigée | tle-a-maths-r07 (V) |
-| 8 | Limite d’une fonction à droite et à gauche d’un réel | rédigée | tle-a-maths-r08 (V) |
-| 9 | Limites et opérations | rédigée | tle-a-maths-r09 (V) |
-| 10 | Continuité | rédigée | tle-a-maths-r10 (V) |
-| 11 | Types de représentations graphiques d’une série statistique | rédigée | tle-a-maths-r11 (V) |
-| 12 | Caractéristiques de position: mode, médiane, moyenne, quartile, décile | rédigée | tle-a-maths-r12 (V) |
-| 13 | Série statistique à deux caractères. | rédigée | tle-a-maths-r13 (V) |
-| 14 | Ajustement linéaire. | rédigée | tle-a-maths-r14 (V) |
-| 15 | Dérivées usuelles. | rédigée | tle-a-maths-r15 (V) |
-| 16 | Dérivées des fonctions composées. | rédigée | tle-a-maths-r16 (V) |
-| 17 | Activités d'intégration | rédigée | tle-a-maths-r17 (V) |
-| 18 | Dérivée et sens de variation | rédigée | tle-a-maths-r18 (V) |
-| 19 | Centre de symétrie, axe de symétrie | rédigée | tle-a-maths-r19 (V) |
-| 20 | Asymptotes | rédigée | tle-a-maths-r20 (V) |
-| 21 | Primitives des fonctions usuelles | rédigée | tle-a-maths-r21 (V) |
-| 22 | Activités d'intégration | rédigée | tle-a-maths-r22 (V) |
-| 23 | Définition : ensemble de définition; propriétés algébriques | rédigée | tle-a-maths-r23 (V) |
-| 24 | Équations, inéquations et systèmes ayant pour inconnue auxiliaire ln. | rédigée | tle-a-maths-r24 (V) |
-| 25 | Limites usuelles. | rédigée | tle-a-maths-r25 (V) |
-| 26 | Dérivée et primitives | rédigée | tle-a-maths-r26 (V) |
-| 27 | Définition : ensemble de définition; propriétés algébriques | rédigée | tle-a-maths-r27 (V) |
-| 28 | Équations du type 𝑙𝑛𝑥 = 𝑦 ou 𝑒x =𝑦 | rédigée | tle-a-maths-r28 (V) |
-| 29 | Équations, inéquations et systèmes ayant pour inconnue auxiliaire ex | rédigée | tle-a-maths-r29 (V) |
-| 30 | Définition : ensemble de définition; propriétés algébriques | rédigée | tle-a-maths-r30 (V) |
-| 31 | Équations du type 𝑙𝑛𝑥 = 𝑦 ou 𝑒x =𝑦 | rédigée | tle-a-maths-r31 (V) |
-| 32 | Équations, inéquations et systèmes ayant pour inconnue auxiliaire ex | rédigée | tle-a-maths-r32 (V) |
-| 33 | Dérivées et primitives | rédigée | tle-a-maths-r33 (V) |
-| 34 | Limites usuelles | rédigée | tle-a-maths-r34 (V) |
-| 35 | Dérivées et primitives | rédigée | tle-a-maths-r35 (V) |
-| 36 | Limites usuelles | rédigée | tle-a-maths-r36 (V) |
-| 37 | Activités d'intégration | rédigée | tle-a-maths-r37 (V) |
-| 38 | Vocabulaire des événements. | rédigée | tle-a-maths-r38 (V) |
-| 39 | Propriétés des probabilités | rédigée | tle-a-maths-r39 (V) |
-| 40 | Fonctions polynômes. | rédigée | tle-a-maths-r40 (V) |
-| 41 | Fonctions rationnelles. | rédigée | tle-a-maths-r41 (V) |
-| 42 | Fonctions logarithmes népériens et exponentielles. | rédigée | tle-a-maths-r42 (V) |
-| 43 | Activités d'intégration | rédigée | tle-a-maths-r43 (V) |
+| 1 | Équations et inéquations de degré 3 dans IR. | rédigée, à aligner | tle-a-maths-r01 (V) |
+| 2 | Équations et inéquations faisant intervenir des inconnues auxiliaires. | rédigée, à aligner | tle-a-maths-r02 (V) |
+| 3 | Systèmes linéaires d’équations dans IR² | rédigée, à aligner | tle-a-maths-r03 (V) |
+| 4 | Systèmes linéaires d’équations dans IR3 | rédigée, à aligner | tle-a-maths-r04 (V) |
+| 5 | Activités d'intégration | rédigée, à aligner | tle-a-maths-r05 (V) |
+| 6 | Limite d’une fonction en l’infini | rédigée, à aligner | tle-a-maths-r06 (V) |
+| 7 | Limite d’une fonction en un réel | rédigée, à aligner | tle-a-maths-r07 (V) |
+| 8 | Limite d’une fonction à droite et à gauche d’un réel | rédigée, à aligner | tle-a-maths-r08 (V) |
+| 9 | Limites et opérations | rédigée, à aligner | tle-a-maths-r09 (V) |
+| 10 | Continuité | rédigée, à aligner | tle-a-maths-r10 (V) |
+| 11 | Types de représentations graphiques d’une série statistique | rédigée, à aligner | tle-a-maths-r11 (V) |
+| 12 | Caractéristiques de position: mode, médiane, moyenne, quartile, décile | rédigée, à aligner | tle-a-maths-r12 (V) |
+| 13 | Série statistique à deux caractères. | rédigée, à aligner | tle-a-maths-r13 (V) |
+| 14 | Ajustement linéaire. | rédigée, à aligner | tle-a-maths-r14 (V) |
+| 15 | Dérivées usuelles. | rédigée, à aligner | tle-a-maths-r15 (V) |
+| 16 | Dérivées des fonctions composées. | rédigée, à aligner | tle-a-maths-r16 (V) |
+| 17 | Activités d'intégration | rédigée, à aligner | tle-a-maths-r17 (V) |
+| 18 | Dérivée et sens de variation | rédigée, à aligner | tle-a-maths-r18 (V) |
+| 19 | Centre de symétrie, axe de symétrie | rédigée, à aligner | tle-a-maths-r19 (V) |
+| 20 | Asymptotes | rédigée, à aligner | tle-a-maths-r20 (V) |
+| 21 | Primitives des fonctions usuelles | rédigée, à aligner | tle-a-maths-r21 (V) |
+| 22 | Activités d'intégration | rédigée, à aligner | tle-a-maths-r22 (V) |
+| 23 | Définition : ensemble de définition; propriétés algébriques | rédigée, à aligner | tle-a-maths-r23 (V) |
+| 24 | Équations, inéquations et systèmes ayant pour inconnue auxiliaire ln. | rédigée, à aligner | tle-a-maths-r24 (V) |
+| 25 | Limites usuelles. | rédigée, à aligner | tle-a-maths-r25 (V) |
+| 26 | Dérivée et primitives | rédigée, à aligner | tle-a-maths-r26 (V) |
+| 27 | Définition : ensemble de définition; propriétés algébriques | rédigée, à aligner | tle-a-maths-r27 (V) |
+| 28 | Équations du type 𝑙𝑛𝑥 = 𝑦 ou 𝑒x =𝑦 | rédigée, à aligner | tle-a-maths-r28 (V) |
+| 29 | Équations, inéquations et systèmes ayant pour inconnue auxiliaire ex | rédigée, à aligner | tle-a-maths-r29 (V) |
+| 30 | Définition : ensemble de définition; propriétés algébriques | rédigée, à aligner | tle-a-maths-r30 (V) |
+| 31 | Équations du type 𝑙𝑛𝑥 = 𝑦 ou 𝑒x =𝑦 | rédigée, à aligner | tle-a-maths-r31 (V) |
+| 32 | Équations, inéquations et systèmes ayant pour inconnue auxiliaire ex | rédigée, à aligner | tle-a-maths-r32 (V) |
+| 33 | Dérivées et primitives | rédigée, à aligner | tle-a-maths-r33 (V) |
+| 34 | Limites usuelles | rédigée, à aligner | tle-a-maths-r34 (V) |
+| 35 | Dérivées et primitives | rédigée, à aligner | tle-a-maths-r35 (V) |
+| 36 | Limites usuelles | rédigée, à aligner | tle-a-maths-r36 (V) |
+| 37 | Activités d'intégration | rédigée, à aligner | tle-a-maths-r37 (V) |
+| 38 | Vocabulaire des événements. | rédigée, à aligner | tle-a-maths-r38 (V) |
+| 39 | Propriétés des probabilités | rédigée, à aligner | tle-a-maths-r39 (V) |
+| 40 | Fonctions polynômes. | rédigée, à aligner | tle-a-maths-r40 (V) |
+| 41 | Fonctions rationnelles. | rédigée, à aligner | tle-a-maths-r41 (V) |
+| 42 | Fonctions logarithmes népériens et exponentielles. | rédigée, à aligner | tle-a-maths-r42 (V) |
+| 43 | Activités d'intégration | rédigée, à aligner | tle-a-maths-r43 (V) |
 
 </details>
 
@@ -3869,34 +3871,34 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | La Deuxième Guerre mondiale | rédigée | tle-a-histoire-seconde-guerre (V) |
-| 2 | Les conséquences de la Deuxième Guerre mondiale et la naissance de l’ONU | rédigée | tle-a-histoire-consequences-onu (V) |
-| 3 | TD 1 : L’Afrique dans la Deuxième Guerre mondiale | rédigée | tle-a-histoire-afrique-deuxieme-guerre (V) |
-| 4 | Dossier 1 : Le rôle du Cameroun dans la Deuxième Guerre mondiale | rédigée | tle-a-histoire-cameroun-deuxieme-guerre (V) |
-| 5 | L’Europe sous l’influence des deux supergrands | rédigée | tle-a-histoire-supergrands (V) |
-| 6 | L’Europe sous l’influence du vent de l’Est | rédigée | tle-a-histoire-vent-est (V) |
-| 7 | La Chine de la révolution culturelle à l’émergence économique | rédigée | tle-a-histoire-chine (V) |
-| 8 | Dossier 2 : Les grandes figures de la Chine moderne | rédigée | tle-a-histoire-figures-chine (V) |
-| 9 | La décolonisation de l’Asie du Sud-est | rédigée | tle-a-histoire-decolonisation-asie (V) |
-| 10 | Le problème israélo-palestinien : une poudrière au Proche-Orient | rédigée | tle-a-histoire-israelo-palestinien (V) |
-| 11 | Les conflits du Moyen-Orient et du Golfe Persique | rédigée | tle-a-histoire-moyen-orient-golfe (V) |
-| 12 | L’Amérique des révolutions marxistes | rédigée | tle-a-histoire-amerique-revolutions (V) |
-| 13 | L’émancipation des territoires britanniques : cas du Ghana et du Kenya | rédigée | tle-a-histoire-ghana-kenya (V) |
-| 14 | L’émancipation des territoires français : cas de l’Algérie et du Congo Brazzavi… | rédigée | tle-a-histoire-algerie-congo (V) |
-| 15 | Dossier 3 : L’indépendance de la Guinée Conakry | rédigée | tle-a-histoire-guinee-conakry (V) |
-| 16 | L’émancipation des autres territoires : cas de l’Angola et de la Guinée Equator… | rédigée | tle-a-histoire-angola-guinee-equatoriale (V) |
-| 17 | Dossier 4 : Le Congo Belge : de l’émancipation aux problèmes postindépendance | rédigée | tle-a-histoire-congo-belge (V) |
-| 18 | L’Afrique sous l’emprise du néocolonialisme | rédigée | tle-a-histoire-neocolonialisme (V) |
-| 19 | Dossier 5 : Le terrorisme et les replis identitaires | rédigée | tle-a-histoire-terrorisme-replis-identitaires (V) |
-| 20 | Les grandes découvertes scientifiques | rédigée | tle-a-histoire-grandes-decouvertes (V) |
-| 21 | Les grandes innovations techniques | rédigée | tle-a-histoire-innovations-techniques (V) |
-| 22 | La tutelle de l’ONU sur le Cameroun | rédigée | tle-a-histoire-tutelle-onu (V) |
-| 23 | Le nationalisme camerounais après la Deuxième Guerre mondiale | rédigée | tle-a-histoire-nationalisme-camerounais (V) |
-| 24 | Dossier 6 : Les grandes figures du nationalisme camerounais | rédigée | tle-a-histoire-figures-nationalisme (V) |
-| 25 | Le Cameroun de 1960 à 1982 | rédigée | tle-a-histoire-cameroun-1960-1982 (V) |
-| 26 | Dossier 7. Ahmadou Ahidjo : l’homme et l’œuvre | rédigée | tle-a-histoire-ahidjo (V) |
-| 27 | Le Cameroun de 1982 à nos jours | rédigée | tle-a-histoire-cameroun-1982-nos-jours (V) |
-| 28 | Dossier 8 : Paul Biya : l’homme et l’œuvre | rédigée | tle-a-histoire-paul-biya (V) |
+| 1 | La Deuxième Guerre mondiale | rédigée, à aligner | tle-a-histoire-seconde-guerre (V) |
+| 2 | Les conséquences de la Deuxième Guerre mondiale et la naissance de l’ONU | rédigée, à aligner | tle-a-histoire-consequences-onu (V) |
+| 3 | TD 1 : L’Afrique dans la Deuxième Guerre mondiale | rédigée, à aligner | tle-a-histoire-afrique-deuxieme-guerre (V) |
+| 4 | Dossier 1 : Le rôle du Cameroun dans la Deuxième Guerre mondiale | rédigée, à aligner | tle-a-histoire-cameroun-deuxieme-guerre (V) |
+| 5 | L’Europe sous l’influence des deux supergrands | rédigée, à aligner | tle-a-histoire-supergrands (V) |
+| 6 | L’Europe sous l’influence du vent de l’Est | rédigée, à aligner | tle-a-histoire-vent-est (V) |
+| 7 | La Chine de la révolution culturelle à l’émergence économique | rédigée, à aligner | tle-a-histoire-chine (V) |
+| 8 | Dossier 2 : Les grandes figures de la Chine moderne | rédigée, à aligner | tle-a-histoire-figures-chine (V) |
+| 9 | La décolonisation de l’Asie du Sud-est | rédigée, à aligner | tle-a-histoire-decolonisation-asie (V) |
+| 10 | Le problème israélo-palestinien : une poudrière au Proche-Orient | rédigée, à aligner | tle-a-histoire-israelo-palestinien (V) |
+| 11 | Les conflits du Moyen-Orient et du Golfe Persique | rédigée, à aligner | tle-a-histoire-moyen-orient-golfe (V) |
+| 12 | L’Amérique des révolutions marxistes | rédigée, à aligner | tle-a-histoire-amerique-revolutions (V) |
+| 13 | L’émancipation des territoires britanniques : cas du Ghana et du Kenya | rédigée, à aligner | tle-a-histoire-ghana-kenya (V) |
+| 14 | L’émancipation des territoires français : cas de l’Algérie et du Congo Brazzavi… | rédigée, à aligner | tle-a-histoire-algerie-congo (V) |
+| 15 | Dossier 3 : L’indépendance de la Guinée Conakry | rédigée, à aligner | tle-a-histoire-guinee-conakry (V) |
+| 16 | L’émancipation des autres territoires : cas de l’Angola et de la Guinée Equator… | rédigée, à aligner | tle-a-histoire-angola-guinee-equatoriale (V) |
+| 17 | Dossier 4 : Le Congo Belge : de l’émancipation aux problèmes postindépendance | rédigée, à aligner | tle-a-histoire-congo-belge (V) |
+| 18 | L’Afrique sous l’emprise du néocolonialisme | rédigée, à aligner | tle-a-histoire-neocolonialisme (V) |
+| 19 | Dossier 5 : Le terrorisme et les replis identitaires | rédigée, à aligner | tle-a-histoire-terrorisme-replis-identitaires (V) |
+| 20 | Les grandes découvertes scientifiques | rédigée, à aligner | tle-a-histoire-grandes-decouvertes (V) |
+| 21 | Les grandes innovations techniques | rédigée, à aligner | tle-a-histoire-innovations-techniques (V) |
+| 22 | La tutelle de l’ONU sur le Cameroun | rédigée, à aligner | tle-a-histoire-tutelle-onu (V) |
+| 23 | Le nationalisme camerounais après la Deuxième Guerre mondiale | rédigée, à aligner | tle-a-histoire-nationalisme-camerounais (V) |
+| 24 | Dossier 6 : Les grandes figures du nationalisme camerounais | rédigée, à aligner | tle-a-histoire-figures-nationalisme (V) |
+| 25 | Le Cameroun de 1960 à 1982 | rédigée, à aligner | tle-a-histoire-cameroun-1960-1982 (V) |
+| 26 | Dossier 7. Ahmadou Ahidjo : l’homme et l’œuvre | rédigée, à aligner | tle-a-histoire-ahidjo (V) |
+| 27 | Le Cameroun de 1982 à nos jours | rédigée, à aligner | tle-a-histoire-cameroun-1982-nos-jours (V) |
+| 28 | Dossier 8 : Paul Biya : l’homme et l’œuvre | rédigée, à aligner | tle-a-histoire-paul-biya (V) |
 
 </details>
 
@@ -3904,31 +3906,31 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | La diversité physique du Cameroun | rédigée | tle-a-geo-diversite-physique (V) |
-| 2 | TP1 : Construction d’une carte physique duCameroun | rédigée | tle-a-geo-tp-carte-physique (V) |
-| 3 | Les grands groupes humains | rédigée | tle-a-geo-groupes-humains (V) |
-| 4 | TP2 : Construction et lecture de la carte de la répartition de la population du… | rédigée | tle-a-geo-tp-carte-population (V) |
-| 5 | Les villes du Cameroun | rédigée | tle-a-geo-villes (V) |
-| 6 | L’agriculture traditionnelle : De grandes améliorations | rédigée | tle-a-geo-agriculture-traditionnelle (V) |
-| 7 | Les transformations de l’élevage et de la pêche traditionnelle | rédigée | tle-a-geo-elevage-peche (V) |
-| 8 | Dossier 1: Le role de l'Etat dans le développement des activités agropastorales… | rédigée | tle-a-geo-role-etat-agropastoral (V) |
-| 9 | L’évolution de l’artisanat | rédigée | tle-a-geo-artisanat (V) |
-| 10 | L’agriculture des grandes plantations | rédigée | tle-a-geo-grandes-plantations (V) |
-| 11 | Dossier 2 : La main d’œuvre dans les grandes plantations | rédigée | tle-a-geo-main-oeuvre-plantations (V) |
-| 12 | L’industrie | rédigée | tle-a-geo-industrie (V) |
-| 13 | TP3 : Construction d’un cercle | rédigée | tle-a-geo-tp-diagramme-circulaire (V) |
-| 14 | Les échanges inter-régionaux au Cameroun | rédigée | tle-a-geo-echanges-interregionaux (V) |
-| 15 | TP4 : Carte des flux inter-régionaux au Cameroun | rédigée | tle-a-geo-tp-carte-flux (V) |
-| 16 | Les facteurs de la mondialisation | rédigée | tle-a-geo-facteurs-mondialisation (V) |
-| 17 | Le fonctionnement de la mondialisation | rédigée | tle-a-geo-fonctionnement-mondialisation (V) |
-| 18 | Dossier 3 : Le commerce équitable | rédigée | tle-a-geo-commerce-equitable (V) |
-| 19 | Dossier 4 : Les problèmes liés à la mondialisation | rédigée | tle-a-geo-problemes-mondialisation (V) |
-| 20 | Les foyers moteurs de l’économie mondiale | rédigée | tle-a-geo-foyers-moteurs (V) |
-| 21 | Les foyers économiques en expansion | rédigée | tle-a-geo-foyers-expansion (V) |
-| 22 | Les pays au décollage économique difficile | rédigée | tle-a-geo-pays-decollage-difficile (V) |
-| 23 | TP5 : Les foyers de la mondialisation | rédigée | tle-a-geo-tp-foyers-mondialisation (V) |
-| 24 | Les échanges du Cameroun avec l’extérieur | rédigée | tle-a-geo-echanges-exterieurs (V) |
-| 25 | Dossier 5 : Les marchés frontaliers du Cameroun | rédigée | tle-a-geo-marches-frontaliers (V) |
+| 1 | La diversité physique du Cameroun | rédigée, à aligner | tle-a-geo-diversite-physique (V) |
+| 2 | TP1 : Construction d’une carte physique duCameroun | rédigée, à aligner | tle-a-geo-tp-carte-physique (V) |
+| 3 | Les grands groupes humains | rédigée, à aligner | tle-a-geo-groupes-humains (V) |
+| 4 | TP2 : Construction et lecture de la carte de la répartition de la population du… | rédigée, à aligner | tle-a-geo-tp-carte-population (V) |
+| 5 | Les villes du Cameroun | rédigée, à aligner | tle-a-geo-villes (V) |
+| 6 | L’agriculture traditionnelle : De grandes améliorations | rédigée, à aligner | tle-a-geo-agriculture-traditionnelle (V) |
+| 7 | Les transformations de l’élevage et de la pêche traditionnelle | rédigée, à aligner | tle-a-geo-elevage-peche (V) |
+| 8 | Dossier 1: Le role de l'Etat dans le développement des activités agropastorales… | rédigée, à aligner | tle-a-geo-role-etat-agropastoral (V) |
+| 9 | L’évolution de l’artisanat | rédigée, à aligner | tle-a-geo-artisanat (V) |
+| 10 | L’agriculture des grandes plantations | rédigée, à aligner | tle-a-geo-grandes-plantations (V) |
+| 11 | Dossier 2 : La main d’œuvre dans les grandes plantations | rédigée, à aligner | tle-a-geo-main-oeuvre-plantations (V) |
+| 12 | L’industrie | rédigée, à aligner | tle-a-geo-industrie (V) |
+| 13 | TP3 : Construction d’un cercle | rédigée, à aligner | tle-a-geo-tp-diagramme-circulaire (V) |
+| 14 | Les échanges inter-régionaux au Cameroun | rédigée, à aligner | tle-a-geo-echanges-interregionaux (V) |
+| 15 | TP4 : Carte des flux inter-régionaux au Cameroun | rédigée, à aligner | tle-a-geo-tp-carte-flux (V) |
+| 16 | Les facteurs de la mondialisation | rédigée, à aligner | tle-a-geo-facteurs-mondialisation (V) |
+| 17 | Le fonctionnement de la mondialisation | rédigée, à aligner | tle-a-geo-fonctionnement-mondialisation (V) |
+| 18 | Dossier 3 : Le commerce équitable | rédigée, à aligner | tle-a-geo-commerce-equitable (V) |
+| 19 | Dossier 4 : Les problèmes liés à la mondialisation | rédigée, à aligner | tle-a-geo-problemes-mondialisation (V) |
+| 20 | Les foyers moteurs de l’économie mondiale | rédigée, à aligner | tle-a-geo-foyers-moteurs (V) |
+| 21 | Les foyers économiques en expansion | rédigée, à aligner | tle-a-geo-foyers-expansion (V) |
+| 22 | Les pays au décollage économique difficile | rédigée, à aligner | tle-a-geo-pays-decollage-difficile (V) |
+| 23 | TP5 : Les foyers de la mondialisation | rédigée, à aligner | tle-a-geo-tp-foyers-mondialisation (V) |
+| 24 | Les échanges du Cameroun avec l’extérieur | rédigée, à aligner | tle-a-geo-echanges-exterieurs (V) |
+| 25 | Dossier 5 : Les marchés frontaliers du Cameroun | rédigée, à aligner | tle-a-geo-marches-frontaliers (V) |
 
 </details>
 
@@ -3936,23 +3938,23 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Le concept de Relations Internationales | rédigée | tle-a-ecm-r01 (V) |
-| 2 | Les Aspects et les formes de la coopération internationales | rédigée | tle-a-ecm-r02 (V) |
-| 3 | Dossier 1 : L’assistance humanitaire. | rédigée | tle-a-ecm-r03 (V) |
-| 4 | Les principes de la diplomatie camerounaise | rédigée | tle-a-ecm-r04 (V) |
-| 5 | le Cameroun et l’Organisation des nations unies | rédigée | tle-a-ecm-r05 (V) |
-| 6 | Dossier 2 : La participation du Cameroun dans les missions des Nations Unies | rédigée | tle-a-ecm-r06 (V) |
-| 7 | Le Cameroun et l’Union Européenne | rédigée | tle-a-ecm-r07 (V) |
-| 8 | Le Cameroun et l’organisation Internationale de la Francophonie, le Commonwealt… | rédigée | tle-a-ecm-r08 (V) |
-| 9 | Le Cameroun et la France, le Cameroun et la Grande Bretagne. | rédigée | tle-a-ecm-r09 (V) |
-| 10 | Le Cameroun et les pays asiatiques : la Chine, le Japon | rédigée | tle-a-ecm-r10 (V) |
-| 11 | Le Cameroun et les pays d’Amérique : USA, Brésil | rédigée | tle-a-ecm-r11 (V) |
-| 12 | Dossier 3 : L’aide au développement | rédigée | tle-a-ecm-r12 (V) |
-| 13 | Le Cameroun et l’Union Africaine | rédigée | tle-a-ecm-r13 (V) |
-| 14 | Le Cameroun dans sa sous- région | rédigée | tle-a-ecm-r14 (V) |
-| 15 | Dossier 4 : Le COPAX (Conseil de paix et sécurité de l’Afrique Centrale) | rédigée | tle-a-ecm-r15 (V) |
-| 16 | TD2 : La contribution du Cameroun dans la gestion des conflits en Afrique | rédigée | tle-a-ecm-r16 (V) |
-| 17 | Dossier 5 : Les problèmes du Cameroun dans les Relations Internationales | rédigée | tle-a-ecm-r17 (V) |
+| 1 | Le concept de Relations Internationales | rédigée, à aligner | tle-a-ecm-r01 (V) |
+| 2 | Les Aspects et les formes de la coopération internationales | rédigée, à aligner | tle-a-ecm-r02 (V) |
+| 3 | Dossier 1 : L’assistance humanitaire. | rédigée, à aligner | tle-a-ecm-r03 (V) |
+| 4 | Les principes de la diplomatie camerounaise | rédigée, à aligner | tle-a-ecm-r04 (V) |
+| 5 | le Cameroun et l’Organisation des nations unies | rédigée, à aligner | tle-a-ecm-r05 (V) |
+| 6 | Dossier 2 : La participation du Cameroun dans les missions des Nations Unies | rédigée, à aligner | tle-a-ecm-r06 (V) |
+| 7 | Le Cameroun et l’Union Européenne | rédigée, à aligner | tle-a-ecm-r07 (V) |
+| 8 | Le Cameroun et l’organisation Internationale de la Francophonie, le Commonwealt… | rédigée, à aligner | tle-a-ecm-r08 (V) |
+| 9 | Le Cameroun et la France, le Cameroun et la Grande Bretagne. | rédigée, à aligner | tle-a-ecm-r09 (V) |
+| 10 | Le Cameroun et les pays asiatiques : la Chine, le Japon | rédigée, à aligner | tle-a-ecm-r10 (V) |
+| 11 | Le Cameroun et les pays d’Amérique : USA, Brésil | rédigée, à aligner | tle-a-ecm-r11 (V) |
+| 12 | Dossier 3 : L’aide au développement | rédigée, à aligner | tle-a-ecm-r12 (V) |
+| 13 | Le Cameroun et l’Union Africaine | rédigée, à aligner | tle-a-ecm-r13 (V) |
+| 14 | Le Cameroun dans sa sous- région | rédigée, à aligner | tle-a-ecm-r14 (V) |
+| 15 | Dossier 4 : Le COPAX (Conseil de paix et sécurité de l’Afrique Centrale) | rédigée, à aligner | tle-a-ecm-r15 (V) |
+| 16 | TD2 : La contribution du Cameroun dans la gestion des conflits en Afrique | rédigée, à aligner | tle-a-ecm-r16 (V) |
+| 17 | Dossier 5 : Les problèmes du Cameroun dans les Relations Internationales | rédigée, à aligner | tle-a-ecm-r17 (V) |
 
 </details>
 
@@ -3960,8 +3962,8 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | La période patristique et médiévale : Dieu, la foi, la raison | rédigée | tle-a-philo-patristique-medievale (V) |
-| 2 | La période moderne : rationalisme, empirisme et existentialisme | rédigée | tle-a-philo-periode-moderne (V) |
+| 1 | La période patristique et médiévale : Dieu, la foi, la raison | rédigée, à aligner | tle-a-philo-patristique-medievale (V) |
+| 2 | La période moderne : rationalisme, empirisme et existentialisme | rédigée, à aligner | tle-a-philo-periode-moderne (V) |
 | 3 | Eléments biobibliographiques de l’auteur | rédigée | tle-a-philo-towa-auteur (V) |
 | 4 | Etude des thématiques et problématiques | rédigée | tle-a-philo-towa-themes (V) |
 | 5 | Exposés des élèves, critique et valeur didactique de l’œuvre | rédigée | tle-a-philo-towa-critique (V) |
@@ -3969,9 +3971,9 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 7 | Etude des thématiques et problématiques | rédigée | tle-a-philo-njoh-mouelle-thematiques (V) |
 | 8 | Exposés des élèves, critique et valeur didactique de l’œuvre | rédigée | tle-a-philo-njoh-mouelle-critique (V) |
 | 9 | Définition, structure et exemples d’argumentation | rédigée | tle-a-philo-argumentation (V) |
-| 10 | Types d’ arguments | rédigée | tle-a-philo-types-arguments (V) |
+| 10 | Types d’ arguments | rédigée, à aligner | tle-a-philo-types-arguments (V) |
 | 11 | La démonstration | rédigée | tle-a-philo-demonstration (V) |
-| 12 | La méthode cartésienne | rédigée | tle-a-philo-methode-cartesienne (V) |
+| 12 | La méthode cartésienne | rédigée, à aligner | tle-a-philo-methode-cartesienne (V) |
 | 13 | Travaux dirigés de consolidation de la dissertation philosophique | rédigée | tle-a-philo-td-dissertation (V) |
 | 14 | Travaux dirigés de consolidation du commentaire philosophique de texte | rédigée | tle-a-philo-td-commentaire (V) |
 | 15 | Les passions : définition et manifestations | rédigée | tle-philo-passions (L) |
@@ -4004,37 +4006,37 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Principes des modèles d'apprentissage automatique | rédigée | tle-a-info-r01 (V) |
-| 2 | IA générative — opportunités pour les études supérieures et le monde profession… | rédigée | tle-a-info-r02 (V) |
-| 3 | Cadre éthique, réglementaire et sécurité de l'IA | rédigée | tle-a-info-r03 (V) |
-| 4 | Projet de synthèse — concevoir une solution intégrant l'IA | rédigée | tle-a-info-r04 (V) |
-| 5 | Architecture matérielle d'un système informatique | rédigée | tle-a-info-r05 (V) |
-| 6 | Architecture logicielle d'un système informatique | rédigée | tle-a-info-r06 (V) |
-| 7 | Dysfonctionnements matériels et logiciels | rédigée | tle-a-info-r07 (V) |
-| 8 | Protection d’un ordinateur | rédigée | tle-a-info-r08 (V) |
-| 9 | Communication électronique | rédigée | tle-a-info-r09 (V) |
-| 10 | Partage et sauvegarde des ressources numériques en ligne | rédigée | tle-a-info-r10 (V) |
-| 11 | Généralités sur les réseaux informatiques | rédigée | tle-a-info-r11 (V) |
-| 12 | Topologies réseaux | rédigée | tle-a-info-r12 (V) |
-| 13 | Architectures réseaux | rédigée | tle-a-info-r13 (V) |
-| 14 | Supports de transmissions et équipements réseaux | rédigée | tle-a-info-r14 (V) |
-| 15 | Notion d’adressage | rédigée | tle-a-info-r15 (V) |
-| 16 | Généralités sur les systèmes d’une entreprise | rédigée | tle-a-info-r16 (V) |
-| 17 | Composants d’un système d’information | rédigée | tle-a-info-r17 (V) |
-| 18 | Fonctions d’un système d’information | rédigée | tle-a-info-r18 (V) |
-| 19 | Généralités sur les bases de données | rédigée | tle-a-info-r19 (V) |
-| 20 | Notion de SGBD | rédigée | tle-a-info-r20 (V) |
-| 21 | Opérations de définition et de manipulations des données | rédigée | tle-a-info-r21 (V) |
-| 22 | Création d’une base de données en mode graphique | rédigée | tle-a-info-r22 (V) |
-| 23 | Ecriture/exécution des requêtes SQL | rédigée | tle-a-info-r23 (V) |
-| 24 | Notion de tableur | rédigée | tle-a-info-r24 (V) |
-| 25 | Mises en forme d’une feuille de calcul | rédigée | tle-a-info-r25 (V) |
-| 26 | Utilisation de quelques fonctions d’un tableur | rédigée | tle-a-info-r26 (V) |
-| 27 | Production d’une facture/devis | rédigée | tle-a-info-r27 (V) |
-| 28 | Mise en forme dans un document | rédigée | tle-a-info-r28 (V) |
-| 29 | Insertions d’objets dans un document | rédigée | tle-a-info-r29 (V) |
-| 30 | Insertion automatique d’un sommaire | rédigée | tle-a-info-r30 (V) |
-| 31 | Production d’un rapport/expose | rédigée | tle-a-info-r31 (V) |
+| 1 | Principes des modèles d'apprentissage automatique | rédigée, à aligner | tle-a-info-r01 (V) |
+| 2 | IA générative — opportunités pour les études supérieures et le monde profession… | rédigée, à aligner | tle-a-info-r02 (V) |
+| 3 | Cadre éthique, réglementaire et sécurité de l'IA | rédigée, à aligner | tle-a-info-r03 (V) |
+| 4 | Projet de synthèse — concevoir une solution intégrant l'IA | rédigée, à aligner | tle-a-info-r04 (V) |
+| 5 | Architecture matérielle d'un système informatique | rédigée, à aligner | tle-a-info-r05 (V) |
+| 6 | Architecture logicielle d'un système informatique | rédigée, à aligner | tle-a-info-r06 (V) |
+| 7 | Dysfonctionnements matériels et logiciels | rédigée, à aligner | tle-a-info-r07 (V) |
+| 8 | Protection d’un ordinateur | rédigée, à aligner | tle-a-info-r08 (V) |
+| 9 | Communication électronique | rédigée, à aligner | tle-a-info-r09 (V) |
+| 10 | Partage et sauvegarde des ressources numériques en ligne | rédigée, à aligner | tle-a-info-r10 (V) |
+| 11 | Généralités sur les réseaux informatiques | rédigée, à aligner | tle-a-info-r11 (V) |
+| 12 | Topologies réseaux | rédigée, à aligner | tle-a-info-r12 (V) |
+| 13 | Architectures réseaux | rédigée, à aligner | tle-a-info-r13 (V) |
+| 14 | Supports de transmissions et équipements réseaux | rédigée, à aligner | tle-a-info-r14 (V) |
+| 15 | Notion d’adressage | rédigée, à aligner | tle-a-info-r15 (V) |
+| 16 | Généralités sur les systèmes d’une entreprise | rédigée, à aligner | tle-a-info-r16 (V) |
+| 17 | Composants d’un système d’information | rédigée, à aligner | tle-a-info-r17 (V) |
+| 18 | Fonctions d’un système d’information | rédigée, à aligner | tle-a-info-r18 (V) |
+| 19 | Généralités sur les bases de données | rédigée, à aligner | tle-a-info-r19 (V) |
+| 20 | Notion de SGBD | rédigée, à aligner | tle-a-info-r20 (V) |
+| 21 | Opérations de définition et de manipulations des données | rédigée, à aligner | tle-a-info-r21 (V) |
+| 22 | Création d’une base de données en mode graphique | rédigée, à aligner | tle-a-info-r22 (V) |
+| 23 | Ecriture/exécution des requêtes SQL | rédigée, à aligner | tle-a-info-r23 (V) |
+| 24 | Notion de tableur | rédigée, à aligner | tle-a-info-r24 (V) |
+| 25 | Mises en forme d’une feuille de calcul | rédigée, à aligner | tle-a-info-r25 (V) |
+| 26 | Utilisation de quelques fonctions d’un tableur | rédigée, à aligner | tle-a-info-r26 (V) |
+| 27 | Production d’une facture/devis | rédigée, à aligner | tle-a-info-r27 (V) |
+| 28 | Mise en forme dans un document | rédigée, à aligner | tle-a-info-r28 (V) |
+| 29 | Insertions d’objets dans un document | rédigée, à aligner | tle-a-info-r29 (V) |
+| 30 | Insertion automatique d’un sommaire | rédigée, à aligner | tle-a-info-r30 (V) |
+| 31 | Production d’un rapport/expose | rédigée, à aligner | tle-a-info-r31 (V) |
 
 </details>
 
@@ -4042,36 +4044,36 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | la situation de la femme (en ville et au village): compréhension orale et écrit… | rédigée | tle-a-allemand-r01 (V) |
-| 2 | les problème d'héritage; compréhension de texte, vocabulaire et conjugaison | rédigée | tle-a-allemand-r02 (V) |
-| 3 | les rites de veuvage: Compréhension de texte, vocabulaire et conjugaison | rédigée | tle-a-allemand-r03 (V) |
-| 4 | le problème des minorités: compréhension de texte, vocabulaire, grammaire et co… | rédigée | tle-a-allemand-r04 (V) |
-| 5 | Production et traduction des textes relatifs à la situation de la femme et les … | rédigée | tle-a-allemand-r05 (V) |
-| 6 | La gestion du budget et des projets: comprehension; vocabulaire et grammaire | rédigée | tle-a-allemand-r06 (V) |
-| 7 | Marketing et publicité: compréhension de texte, vocabulaire, grammaire et conju… | rédigée | tle-a-allemand-r07 (V) |
-| 8 | Les marchés publics ( corruption, contrebande et falsification des produits): C… | rédigée | tle-a-allemand-r08 (V) |
-| 9 | L'aide au développement, les échanges commerciaux et la bourse de valeurs: comp… | rédigée | tle-a-allemand-r09 (V) |
-| 10 | Leçon: 10: Production et traduction de textes liés à la vie économique | rédigée | tle-a-allemand-r10 (V) |
-| 11 | La gestion des déchets ( tri des ordures): compréhension de texte, vocabulaire,… | rédigée | tle-a-allemand-r11 (V) |
-| 12 | Extraction des minerais: compréhension de texte, vocabulaire, grammaire et conj… | rédigée | tle-a-allemand-r12 (V) |
-| 13 | La Pollution et le rechauffement climatique: compréhension de tete, vocabulaire… | rédigée | tle-a-allemand-r13 (V) |
-| 14 | Les maladies:la crise sanitaire et la médecine traditionnelle: compréhension de… | rédigée | tle-a-allemand-r14 (V) |
-| 15 | Traduction et production de textes informatifs sur l'environnement, la santé et… | rédigée | tle-a-allemand-r15 (V) |
-| 16 | la gestion de l'information: compréhénsion de texte, vocabulaire, grammaire con… | rédigée | tle-a-allemand-r16 (V) |
-| 17 | La cybercriminalité 1: les fake news: compréhension de texte, grammaire, vocabu… | rédigée | tle-a-allemand-r17 (V) |
-| 18 | La cybercriminalité 2: le harcèlement numérique: compréhension de texte, vocabu… | rédigée | tle-a-allemand-r18 (V) |
-| 19 | Les outils numériques pédagogiques et l'Intelligence Artificielle: compréhensio… | rédigée | tle-a-allemand-r19 (V) |
-| 20 | Les cours à distance: les problèmes liés à l'utilisation du numérique: compréhe… | rédigée | tle-a-allemand-r20 (V) |
-| 21 | Traduction et production de textes injonctifs liés aux média et communication | rédigée | tle-a-allemand-r21 (V) |
-| 22 | La vie culturelle 1 ( les arts et la littérature): compréhension de texte, voca… | rédigée | tle-a-allemand-r22 (V) |
-| 23 | La vie culturelle 2 ( la musique et la danse): compréhension de texte, vocabula… | rédigée | tle-a-allemand-r23 (V) |
-| 24 | Les systèmes politiques: compréhension de texte, vocabulaire, grammaire et conj… | rédigée | tle-a-allemand-r24 (V) |
-| 25 | Les libertés: compréhension de texte, vocabulaire et grammaire | rédigée | tle-a-allemand-r25 (V) |
-| 26 | Les ingérences en politique: compréhension de texte, vocabulaire, grammaire et … | rédigée | tle-a-allemand-r26 (V) |
-| 27 | Le néocolonialisme: compréhension, vocabulaire et grammaire | rédigée | tle-a-allemand-r27 (V) |
-| 28 | Les problèmes d'émigration: comprehension de texte, vocabulaire, grammaire et c… | rédigée | tle-a-allemand-r28 (V) |
-| 29 | Lettres de réclamations et Curriculum vitae: Forme et contenu | rédigée | tle-a-allemand-r29 (V) |
-| 30 | Traduction et production de textes divers liés à la citoyenneté | rédigée | tle-a-allemand-r30 (V) |
+| 1 | la situation de la femme (en ville et au village): compréhension orale et écrit… | rédigée, à aligner | tle-a-allemand-r01 (V) |
+| 2 | les problème d'héritage; compréhension de texte, vocabulaire et conjugaison | rédigée, à aligner | tle-a-allemand-r02 (V) |
+| 3 | les rites de veuvage: Compréhension de texte, vocabulaire et conjugaison | rédigée, à aligner | tle-a-allemand-r03 (V) |
+| 4 | le problème des minorités: compréhension de texte, vocabulaire, grammaire et co… | rédigée, à aligner | tle-a-allemand-r04 (V) |
+| 5 | Production et traduction des textes relatifs à la situation de la femme et les … | rédigée, à aligner | tle-a-allemand-r05 (V) |
+| 6 | La gestion du budget et des projets: comprehension; vocabulaire et grammaire | rédigée, à aligner | tle-a-allemand-r06 (V) |
+| 7 | Marketing et publicité: compréhension de texte, vocabulaire, grammaire et conju… | rédigée, à aligner | tle-a-allemand-r07 (V) |
+| 8 | Les marchés publics ( corruption, contrebande et falsification des produits): C… | rédigée, à aligner | tle-a-allemand-r08 (V) |
+| 9 | L'aide au développement, les échanges commerciaux et la bourse de valeurs: comp… | rédigée, à aligner | tle-a-allemand-r09 (V) |
+| 10 | Leçon: 10: Production et traduction de textes liés à la vie économique | rédigée, à aligner | tle-a-allemand-r10 (V) |
+| 11 | La gestion des déchets ( tri des ordures): compréhension de texte, vocabulaire,… | rédigée, à aligner | tle-a-allemand-r11 (V) |
+| 12 | Extraction des minerais: compréhension de texte, vocabulaire, grammaire et conj… | rédigée, à aligner | tle-a-allemand-r12 (V) |
+| 13 | La Pollution et le rechauffement climatique: compréhension de tete, vocabulaire… | rédigée, à aligner | tle-a-allemand-r13 (V) |
+| 14 | Les maladies:la crise sanitaire et la médecine traditionnelle: compréhension de… | rédigée, à aligner | tle-a-allemand-r14 (V) |
+| 15 | Traduction et production de textes informatifs sur l'environnement, la santé et… | rédigée, à aligner | tle-a-allemand-r15 (V) |
+| 16 | la gestion de l'information: compréhénsion de texte, vocabulaire, grammaire con… | rédigée, à aligner | tle-a-allemand-r16 (V) |
+| 17 | La cybercriminalité 1: les fake news: compréhension de texte, grammaire, vocabu… | rédigée, à aligner | tle-a-allemand-r17 (V) |
+| 18 | La cybercriminalité 2: le harcèlement numérique: compréhension de texte, vocabu… | rédigée, à aligner | tle-a-allemand-r18 (V) |
+| 19 | Les outils numériques pédagogiques et l'Intelligence Artificielle: compréhensio… | rédigée, à aligner | tle-a-allemand-r19 (V) |
+| 20 | Les cours à distance: les problèmes liés à l'utilisation du numérique: compréhe… | rédigée, à aligner | tle-a-allemand-r20 (V) |
+| 21 | Traduction et production de textes injonctifs liés aux média et communication | rédigée, à aligner | tle-a-allemand-r21 (V) |
+| 22 | La vie culturelle 1 ( les arts et la littérature): compréhension de texte, voca… | rédigée, à aligner | tle-a-allemand-r22 (V) |
+| 23 | La vie culturelle 2 ( la musique et la danse): compréhension de texte, vocabula… | rédigée, à aligner | tle-a-allemand-r23 (V) |
+| 24 | Les systèmes politiques: compréhension de texte, vocabulaire, grammaire et conj… | rédigée, à aligner | tle-a-allemand-r24 (V) |
+| 25 | Les libertés: compréhension de texte, vocabulaire et grammaire | rédigée, à aligner | tle-a-allemand-r25 (V) |
+| 26 | Les ingérences en politique: compréhension de texte, vocabulaire, grammaire et … | rédigée, à aligner | tle-a-allemand-r26 (V) |
+| 27 | Le néocolonialisme: compréhension, vocabulaire et grammaire | rédigée, à aligner | tle-a-allemand-r27 (V) |
+| 28 | Les problèmes d'émigration: comprehension de texte, vocabulaire, grammaire et c… | rédigée, à aligner | tle-a-allemand-r28 (V) |
+| 29 | Lettres de réclamations et Curriculum vitae: Forme et contenu | rédigée, à aligner | tle-a-allemand-r29 (V) |
+| 30 | Traduction et production de textes divers liés à la citoyenneté | rédigée, à aligner | tle-a-allemand-r30 (V) |
 
 </details>
 
@@ -4079,35 +4081,35 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Lecture et commentaire de texte sur : Discriminations et violences contre les f… | rédigée | tle-a-espagnol-r01 (V) |
-| 2 | Dialogue familial: écoute active; débats sur les violences faites aux femmes; t… | rédigée | tle-a-espagnol-r02 (V) |
-| 3 | Lecture et commentaire de texte sur : Droits des femmes et des minorités. Lexiq… | rédigée | tle-a-espagnol-r03 (V) |
-| 4 | Traduction des expressions « C’est …que » ; « C’est …qui » ; « Ne…que » ; et de… | rédigée | tle-a-espagnol-r04 (V) |
-| 5 | Lecture et commentaire de texte sur : La famille et ses problèmes. veuvage, hér… | rédigée | tle-a-espagnol-r05 (V) |
-| 6 | Traductions et emplois de l’ordre, l’interdiction, « Chez », « Devenir »; Débat… | rédigée | tle-a-espagnol-r06 (V) |
-| 7 | Lecture et commentaire de texte sur les types de déchets et leur collecte et re… | rédigée | tle-a-espagnol-r07 (V) |
-| 8 | Traduction de : la phrase impérative avec ou sans pronoms compléments. Emission… | rédigée | tle-a-espagnol-r08 (V) |
-| 9 | Lecture et commentaire de texte; Lexique lié à la pollution et aux mesures de p… | rédigée | tle-a-espagnol-r09 (V) |
-| 10 | Traduction : les locutions adverbiales. Rédaction :essai argumentatif sur l'env… | rédigée | tle-a-espagnol-r10 (V) |
-| 11 | Lecture et commentaire de poème. Lexique lié à la poésie. Figures de style. Déb… | rédigée | tle-a-espagnol-r11 (V) |
-| 12 | Traduction : De quelques vers d’un poème. Traductions et emplois de : POR et PA… | rédigée | tle-a-espagnol-r12 (V) |
-| 13 | Lecture et commentaire de textes; lexique relatif aux relations internationales… | rédigée | tle-a-espagnol-r13 (V) |
-| 14 | Traduction. Traductions et emplois de : - des verbes défectifs - la phrase rest… | rédigée | tle-a-espagnol-r14 (V) |
-| 15 | Traduction. Expression de l'accord et du désaccord. | rédigée | tle-a-espagnol-r15 (V) |
-| 16 | Lecture et commentaire de textes; Lexique lié aux aides et subventions au dével… | rédigée | tle-a-espagnol-r16 (V) |
-| 17 | Traduction :a) les comparatifs ; b) le superlatif. Rédaction: CV en espagnol | rédigée | tle-a-espagnol-r17 (V) |
-| 18 | -l’emphase. Rédaction: lettre de motivation (120 mots) | rédigée | tle-a-espagnol-r18 (V) |
-| 19 | -Lecture et commentaire de texte / Rédaction : lettre ouverte / pétition. Prése… | rédigée | tle-a-espagnol-r19 (V) |
-| 20 | Lecture et commentaire de textes; Lexique lié aux métiers, au monde du travail … | rédigée | tle-a-espagnol-r20 (V) |
-| 21 | Traduction :- la phrase causale ;-expression de la finalité-le futur dans la su… | rédigée | tle-a-espagnol-r21 (V) |
-| 22 | Lect et comment de textes argument et /ou injonct. Lexique lié aux moyens de co… | rédigée | tle-a-espagnol-r22 (V) |
-| 23 | Traduction. Les traductions du "ON" français; les adverbes d'intensité: Très; T… | rédigée | tle-a-espagnol-r23 (V) |
-| 24 | Lecture commentaire de textes argumentatifs et/ou explicatifs . Lexique relatif… | rédigée | tle-a-espagnol-r24 (V) |
-| 25 | Traduction; "Avoir beau " en espagnol; « demander », « depuis » | rédigée | tle-a-espagnol-r25 (V) |
-| 26 | Lecture et commentaire de textes; lexique relatif à la liberté d'expression et … | rédigée | tle-a-espagnol-r26 (V) |
-| 27 | Traduction. - la concordance des temps -Le style direct et indirect | rédigée | tle-a-espagnol-r27 (V) |
-| 28 | Lecture et commentaire de textes. Lexique en rapport avec l'Internet et les NTI… | rédigée | tle-a-espagnol-r28 (V) |
-| 29 | Rédaction: article de presse (120 mots). Traduction: La condition réalisable et… | rédigée | tle-a-espagnol-r29 (V) |
+| 1 | Lecture et commentaire de texte sur : Discriminations et violences contre les f… | rédigée, à aligner | tle-a-espagnol-r01 (V) |
+| 2 | Dialogue familial: écoute active; débats sur les violences faites aux femmes; t… | rédigée, à aligner | tle-a-espagnol-r02 (V) |
+| 3 | Lecture et commentaire de texte sur : Droits des femmes et des minorités. Lexiq… | rédigée, à aligner | tle-a-espagnol-r03 (V) |
+| 4 | Traduction des expressions « C’est …que » ; « C’est …qui » ; « Ne…que » ; et de… | rédigée, à aligner | tle-a-espagnol-r04 (V) |
+| 5 | Lecture et commentaire de texte sur : La famille et ses problèmes. veuvage, hér… | rédigée, à aligner | tle-a-espagnol-r05 (V) |
+| 6 | Traductions et emplois de l’ordre, l’interdiction, « Chez », « Devenir »; Débat… | rédigée, à aligner | tle-a-espagnol-r06 (V) |
+| 7 | Lecture et commentaire de texte sur les types de déchets et leur collecte et re… | rédigée, à aligner | tle-a-espagnol-r07 (V) |
+| 8 | Traduction de : la phrase impérative avec ou sans pronoms compléments. Emission… | rédigée, à aligner | tle-a-espagnol-r08 (V) |
+| 9 | Lecture et commentaire de texte; Lexique lié à la pollution et aux mesures de p… | rédigée, à aligner | tle-a-espagnol-r09 (V) |
+| 10 | Traduction : les locutions adverbiales. Rédaction :essai argumentatif sur l'env… | rédigée, à aligner | tle-a-espagnol-r10 (V) |
+| 11 | Lecture et commentaire de poème. Lexique lié à la poésie. Figures de style. Déb… | rédigée, à aligner | tle-a-espagnol-r11 (V) |
+| 12 | Traduction : De quelques vers d’un poème. Traductions et emplois de : POR et PA… | rédigée, à aligner | tle-a-espagnol-r12 (V) |
+| 13 | Lecture et commentaire de textes; lexique relatif aux relations internationales… | rédigée, à aligner | tle-a-espagnol-r13 (V) |
+| 14 | Traduction. Traductions et emplois de : - des verbes défectifs - la phrase rest… | rédigée, à aligner | tle-a-espagnol-r14 (V) |
+| 15 | Traduction. Expression de l'accord et du désaccord. | rédigée, à aligner | tle-a-espagnol-r15 (V) |
+| 16 | Lecture et commentaire de textes; Lexique lié aux aides et subventions au dével… | rédigée, à aligner | tle-a-espagnol-r16 (V) |
+| 17 | Traduction :a) les comparatifs ; b) le superlatif. Rédaction: CV en espagnol | rédigée, à aligner | tle-a-espagnol-r17 (V) |
+| 18 | -l’emphase. Rédaction: lettre de motivation (120 mots) | rédigée, à aligner | tle-a-espagnol-r18 (V) |
+| 19 | -Lecture et commentaire de texte / Rédaction : lettre ouverte / pétition. Prése… | rédigée, à aligner | tle-a-espagnol-r19 (V) |
+| 20 | Lecture et commentaire de textes; Lexique lié aux métiers, au monde du travail … | rédigée, à aligner | tle-a-espagnol-r20 (V) |
+| 21 | Traduction :- la phrase causale ;-expression de la finalité-le futur dans la su… | rédigée, à aligner | tle-a-espagnol-r21 (V) |
+| 22 | Lect et comment de textes argument et /ou injonct. Lexique lié aux moyens de co… | rédigée, à aligner | tle-a-espagnol-r22 (V) |
+| 23 | Traduction. Les traductions du "ON" français; les adverbes d'intensité: Très; T… | rédigée, à aligner | tle-a-espagnol-r23 (V) |
+| 24 | Lecture commentaire de textes argumentatifs et/ou explicatifs . Lexique relatif… | rédigée, à aligner | tle-a-espagnol-r24 (V) |
+| 25 | Traduction; "Avoir beau " en espagnol; « demander », « depuis » | rédigée, à aligner | tle-a-espagnol-r25 (V) |
+| 26 | Lecture et commentaire de textes; lexique relatif à la liberté d'expression et … | rédigée, à aligner | tle-a-espagnol-r26 (V) |
+| 27 | Traduction. - la concordance des temps -Le style direct et indirect | rédigée, à aligner | tle-a-espagnol-r27 (V) |
+| 28 | Lecture et commentaire de textes. Lexique en rapport avec l'Internet et les NTI… | rédigée, à aligner | tle-a-espagnol-r28 (V) |
+| 29 | Rédaction: article de presse (120 mots). Traduction: La condition réalisable et… | rédigée, à aligner | tle-a-espagnol-r29 (V) |
 
 </details>
 
@@ -4483,45 +4485,45 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Prise de contact ; présentation du programme ; évaluation diagnostique. | rédigée | tle-a-sciences-r01 (V) |
+| 1 | Prise de contact ; présentation du programme ; évaluation diagnostique. | rédigée, à aligner | tle-a-sciences-r01 (V) |
 | 2 | Séance 1 : Cellule en microscopie optique. | rédigée | tle-sc-microscopie (L) |
 | 3 | Séance 2 : Organisation de la cellule en microscopie électronique. | rédigée | tle-sc-organites (L) |
-| 4 | Séance 3 : Principaux organites cellulaires et leurs rôles TP N°1: Préparation … | rédigée | tle-a-sciences-r04 (V) |
-| 5 | Séance 4 : Apprentissage de l’intégration | rédigée | tle-a-sciences-r05 (V) |
-| 6 | Séance 5 : Structure des acides nucléiques et duplication de l’ADN TP N°2 : - R… | rédigée | tle-a-sciences-r06 (V) |
-| 7 | Séance 6 : Etude de la biosynthèse des protéines (étapes, localisation, acteurs… | rédigée | tle-a-sciences-r07 (V) |
-| 8 | Séance 7 : Etude de la biosynthèse des protéines (la relation entre la protéine… | rédigée | tle-a-sciences-r08 (V) |
-| 9 | Séance 8 : Apprentissage de l’intégration. | rédigée | tle-a-sciences-r09 (V) |
-| 10 | Séance 9 : De la diploïdie à l’haploïdie : les étapes de la méiose | rédigée | tle-a-sciences-r10 (V) |
-| 11 | Séance 10 : Nécessité de la méiose dans la pérennisation de l’espèce (succincte… | rédigée | tle-a-sciences-r11 (V) |
-| 12 | Séance 11 : Apprentissage de l’intégration | rédigée | tle-a-sciences-r12 (V) |
-| 13 | Séance 12 : Absorption intestinale: définition et troubles y afférents | rédigée | tle-a-sciences-r13 (V) |
-| 14 | Séance 13 : Devenir et le rôle des éléments absorbés | rédigée | tle-a-sciences-r14 (V) |
-| 15 | Séance 14 : Sort des résidus de la digestion : élimination des déchets (étude s… | rédigée | tle-a-sciences-r15 (V) |
-| 16 | Séance 15 : Apprentissage de l’intégration | rédigée | tle-a-sciences-r16 (V) |
-| 17 | Séance 16 : Constituants du sang et leurs rôles TP N°4 : Réalisation et observa… | rédigée | tle-a-sciences-r17 (V) |
-| 18 | Séance 17 : Milieu intérieur | rédigée | tle-a-sciences-r18 (V) |
-| 19 | Séance 18 : Nécessité du maintien de la constance du milieu intérieur | rédigée | tle-a-sciences-r19 (V) |
-| 20 | Séance 19 : Importance de l’élimination urinaire. | rédigée | tle-a-sciences-r20 (V) |
-| 21 | Séance 20 : Apprentissage de l’intégration | rédigée | tle-a-sciences-r21 (V) |
-| 22 | Séance 21: Rôle du système nerveux dans les relations interpersonnelles | rédigée | tle-a-sciences-r22 (V) |
-| 23 | Séance 22: Comportements psychosociaux dans la gestion d’un malade contagieux e… | rédigée | tle-a-sciences-r23 (V) |
-| 24 | Séance 23 : Apprentissage de l’intégration | rédigée | tle-a-sciences-r24 (V) |
-| 25 | Séance 24 : Grossesse | rédigée | tle-a-sciences-r25 (V) |
-| 26 | Séance 25 : Stérilité | rédigée | tle-a-sciences-r26 (V) |
-| 27 | Séance 26 : La procréation médicalement assistée | rédigée | tle-a-sciences-r27 (V) |
-| 28 | Séance 27 : Apprentissage de l’intégration | rédigée | tle-a-sciences-r28 (V) |
-| 29 | Séance 28 : Dysfonctionnements du système immunitaire : les maladies auto- immu… | rédigée | tle-a-sciences-r29 (V) |
-| 30 | Séance 29 : Le VIH-Sida et conséquences socioculturelles Séance 30 : Apprentiss… | rédigée | tle-a-sciences-r30 (V) |
-| 31 | Séance 31: Définition et classification des catastrophes | rédigée | tle-a-sciences-r31 (V) |
-| 32 | Séance 32: la gestion des catastrophes (prévision, prédiction, prévention Séanc… | rédigée | tle-a-sciences-r32 (V) |
-| 33 | Séance 34 : Transformation et conservation de fruits : cas de la mangue TP N°6:… | rédigée | tle-a-sciences-r33 (V) |
-| 34 | Séance 35 : Transformation et conservation de fruits : cas de la tomate | rédigée | tle-a-sciences-r34 (V) |
-| 35 | Séance 3 : Principaux organites cellulaires et leurs rôles TP N°1: Préparation … | rédigée | tle-a-sciences-r35 (V) |
-| 36 | Séance 36 : Apprentissage de l’intégration | rédigée | tle-a-sciences-r36 (V) |
-| 37 | Séance 37 : Valorisation des déchets papiers | rédigée | tle-a-sciences-r37 (V) |
-| 38 | TP N°5: Recyclage du papier en serviettes jetables, en papier hygiénique, en pa… | rédigée | tle-a-sciences-r38 (V) |
-| 39 | Séance 38 : Valorisation des déchets plastiques. TP N°7:-Recyclage des déchets … | rédigée | tle-a-sciences-r39 (V) |
+| 4 | Séance 3 : Principaux organites cellulaires et leurs rôles TP N°1: Préparation … | rédigée, à aligner | tle-a-sciences-r04 (V) |
+| 5 | Séance 4 : Apprentissage de l’intégration | rédigée, à aligner | tle-a-sciences-r05 (V) |
+| 6 | Séance 5 : Structure des acides nucléiques et duplication de l’ADN TP N°2 : - R… | rédigée, à aligner | tle-a-sciences-r06 (V) |
+| 7 | Séance 6 : Etude de la biosynthèse des protéines (étapes, localisation, acteurs… | rédigée, à aligner | tle-a-sciences-r07 (V) |
+| 8 | Séance 7 : Etude de la biosynthèse des protéines (la relation entre la protéine… | rédigée, à aligner | tle-a-sciences-r08 (V) |
+| 9 | Séance 8 : Apprentissage de l’intégration. | rédigée, à aligner | tle-a-sciences-r09 (V) |
+| 10 | Séance 9 : De la diploïdie à l’haploïdie : les étapes de la méiose | rédigée, à aligner | tle-a-sciences-r10 (V) |
+| 11 | Séance 10 : Nécessité de la méiose dans la pérennisation de l’espèce (succincte… | rédigée, à aligner | tle-a-sciences-r11 (V) |
+| 12 | Séance 11 : Apprentissage de l’intégration | rédigée, à aligner | tle-a-sciences-r12 (V) |
+| 13 | Séance 12 : Absorption intestinale: définition et troubles y afférents | rédigée, à aligner | tle-a-sciences-r13 (V) |
+| 14 | Séance 13 : Devenir et le rôle des éléments absorbés | rédigée, à aligner | tle-a-sciences-r14 (V) |
+| 15 | Séance 14 : Sort des résidus de la digestion : élimination des déchets (étude s… | rédigée, à aligner | tle-a-sciences-r15 (V) |
+| 16 | Séance 15 : Apprentissage de l’intégration | rédigée, à aligner | tle-a-sciences-r16 (V) |
+| 17 | Séance 16 : Constituants du sang et leurs rôles TP N°4 : Réalisation et observa… | rédigée, à aligner | tle-a-sciences-r17 (V) |
+| 18 | Séance 17 : Milieu intérieur | rédigée, à aligner | tle-a-sciences-r18 (V) |
+| 19 | Séance 18 : Nécessité du maintien de la constance du milieu intérieur | rédigée, à aligner | tle-a-sciences-r19 (V) |
+| 20 | Séance 19 : Importance de l’élimination urinaire. | rédigée, à aligner | tle-a-sciences-r20 (V) |
+| 21 | Séance 20 : Apprentissage de l’intégration | rédigée, à aligner | tle-a-sciences-r21 (V) |
+| 22 | Séance 21: Rôle du système nerveux dans les relations interpersonnelles | rédigée, à aligner | tle-a-sciences-r22 (V) |
+| 23 | Séance 22: Comportements psychosociaux dans la gestion d’un malade contagieux e… | rédigée, à aligner | tle-a-sciences-r23 (V) |
+| 24 | Séance 23 : Apprentissage de l’intégration | rédigée, à aligner | tle-a-sciences-r24 (V) |
+| 25 | Séance 24 : Grossesse | rédigée, à aligner | tle-a-sciences-r25 (V) |
+| 26 | Séance 25 : Stérilité | rédigée, à aligner | tle-a-sciences-r26 (V) |
+| 27 | Séance 26 : La procréation médicalement assistée | rédigée, à aligner | tle-a-sciences-r27 (V) |
+| 28 | Séance 27 : Apprentissage de l’intégration | rédigée, à aligner | tle-a-sciences-r28 (V) |
+| 29 | Séance 28 : Dysfonctionnements du système immunitaire : les maladies auto- immu… | rédigée, à aligner | tle-a-sciences-r29 (V) |
+| 30 | Séance 29 : Le VIH-Sida et conséquences socioculturelles Séance 30 : Apprentiss… | rédigée, à aligner | tle-a-sciences-r30 (V) |
+| 31 | Séance 31: Définition et classification des catastrophes | rédigée, à aligner | tle-a-sciences-r31 (V) |
+| 32 | Séance 32: la gestion des catastrophes (prévision, prédiction, prévention Séanc… | rédigée, à aligner | tle-a-sciences-r32 (V) |
+| 33 | Séance 34 : Transformation et conservation de fruits : cas de la mangue TP N°6:… | rédigée, à aligner | tle-a-sciences-r33 (V) |
+| 34 | Séance 35 : Transformation et conservation de fruits : cas de la tomate | rédigée, à aligner | tle-a-sciences-r34 (V) |
+| 35 | Séance 3 : Principaux organites cellulaires et leurs rôles TP N°1: Préparation … | rédigée, à aligner | tle-a-sciences-r35 (V) |
+| 36 | Séance 36 : Apprentissage de l’intégration | rédigée, à aligner | tle-a-sciences-r36 (V) |
+| 37 | Séance 37 : Valorisation des déchets papiers | rédigée, à aligner | tle-a-sciences-r37 (V) |
+| 38 | TP N°5: Recyclage du papier en serviettes jetables, en papier hygiénique, en pa… | rédigée, à aligner | tle-a-sciences-r38 (V) |
+| 39 | Séance 38 : Valorisation des déchets plastiques. TP N°7:-Recyclage des déchets … | rédigée, à aligner | tle-a-sciences-r39 (V) |
 
 </details>
 
@@ -4708,90 +4710,90 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Réception des textes : Etude des paratextes et lecture du texte ouvroir du Vieu… | rédigée | tle-c-francais-vieux-negre-medaille-paratextes (V) |
-| 2 | Langue française : Communication : Le référent et ses substituts | rédigée | tle-c-francais-referent (V) |
-| 3 | Production des textes : Dissertation : Analyse du sujet et formulation de la pr… | rédigée | tle-c-francais-dissertation (V) |
-| 4 | Langue française : Morphosyntaxe : La valeur des modes et des temps : Le mode s… | rédigée | tle-c-francais-subjonctif (V) |
-| 5 | Langue française : Stylistique/Rhétorique : Le texte narratif : caractéristique… | rédigée | tle-c-francais-narratif (V) |
-| 6 | Production des textes : la dissertation : recherche des idées | rédigée | tle-c-francais-recherche-idees (V) |
-| 7 | Langue française : Sémantique/Lexicologie : La néologie de sens | rédigée | tle-c-francais-neologie-sens (V) |
-| 8 | Langue française : Stylistique/Rhétorique : Le texte narratif : les types de fo… | rédigée | tle-c-francais-focalisation (V) |
-| 9 | Production des textes : Elaboration d’un plan détaillé de dissertation | rédigée | tle-c-francais-plan-detaille (V) |
+| 1 | Réception des textes : Etude des paratextes et lecture du texte ouvroir du Vieu… | rédigée, à aligner | tle-c-francais-vieux-negre-medaille-paratextes (V) |
+| 2 | Langue française : Communication : Le référent et ses substituts | rédigée, à aligner | tle-c-francais-referent (V) |
+| 3 | Production des textes : Dissertation : Analyse du sujet et formulation de la pr… | rédigée, à aligner | tle-c-francais-dissertation (V) |
+| 4 | Langue française : Morphosyntaxe : La valeur des modes et des temps : Le mode s… | rédigée, à aligner | tle-c-francais-subjonctif (V) |
+| 5 | Langue française : Stylistique/Rhétorique : Le texte narratif : caractéristique… | rédigée, à aligner | tle-c-francais-narratif (V) |
+| 6 | Production des textes : la dissertation : recherche des idées | rédigée, à aligner | tle-c-francais-recherche-idees (V) |
+| 7 | Langue française : Sémantique/Lexicologie : La néologie de sens | rédigée, à aligner | tle-c-francais-neologie-sens (V) |
+| 8 | Langue française : Stylistique/Rhétorique : Le texte narratif : les types de fo… | rédigée, à aligner | tle-c-francais-focalisation (V) |
+| 9 | Production des textes : Elaboration d’un plan détaillé de dissertation | rédigée, à aligner | tle-c-francais-plan-detaille (V) |
 | 10 | Réception des textes : Le vieux nègre et la médaille : Contrôle de lecture, com… | non-leçon |  |
-| 11 | Production des textes : Activités d’intégration sur la dissertation : Analyse d… | rédigée | tle-c-francais-integration-dissertation-analyse-idees (V) |
-| 12 | Production des textes : Activités d’intégration sur la dissertation : Elaborati… | rédigée | tle-c-francais-integration-dissertation-plan-detaille (V) |
+| 11 | Production des textes : Activités d’intégration sur la dissertation : Analyse d… | rédigée, à aligner | tle-c-francais-integration-dissertation-analyse-idees (V) |
+| 12 | Production des textes : Activités d’intégration sur la dissertation : Elaborati… | rédigée, à aligner | tle-c-francais-integration-dissertation-plan-detaille (V) |
 | 13 | Compte rendu et remédiation | non-leçon |  |
 | 14 | Remédiation | non-leçon |  |
 | 15 | Réception des textes : Le vieux nègre et la médaille : Lecture méthodique n°1 | lecture |  |
-| 16 | Langue française : Communication : Les contenus manifestes et les contenus late… | rédigée | tle-c-francais-contenus-latents (V) |
-| 17 | Production des textes : Dissertation : Rédaction de l’introduction | rédigée | tle-c-francais-introduction-dissertation (V) |
+| 16 | Langue française : Communication : Les contenus manifestes et les contenus late… | rédigée, à aligner | tle-c-francais-contenus-latents (V) |
+| 17 | Production des textes : Dissertation : Rédaction de l’introduction | rédigée, à aligner | tle-c-francais-introduction-dissertation (V) |
 | 18 | Réception des textes : Le vieux nègre et la médaille : Lecture méthodique n°2 | lecture |  |
-| 19 | Langue française : Morphosyntaxe : Les outils de liaison dans la phrase (conjon… | rédigée | tle-c-francais-liaisons (V) |
-| 20 | Production des textes : Dissertation : Rédaction d’un paragraphe | rédigée | tle-c-francais-paragraphe-dissertation (V) |
+| 19 | Langue française : Morphosyntaxe : Les outils de liaison dans la phrase (conjon… | rédigée, à aligner | tle-c-francais-liaisons (V) |
+| 20 | Production des textes : Dissertation : Rédaction d’un paragraphe | rédigée, à aligner | tle-c-francais-paragraphe-dissertation (V) |
 | 21 | Réception des textes : Le vieux nègre et la médaille : Lecture méthodique n°3 | lecture |  |
-| 22 | n Langue française : Stylistique/Rhétorique : Le texte argumentatif : stratégies | rédigée | tle-c-francais-strategies-argumentatives (V) |
-| 23 | : Production des textes : rédaction de la conclusion | rédigée | tle-c-francais-conclusion-dissertation (V) |
-| 24 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée | tle-c-francais-integration-dissertation-introduction (V) |
-| 25 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée | tle-c-francais-integration-dissertation-paragraphe (V) |
-| 26 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée | tle-c-francais-integration-dissertation-conclusion (V) |
+| 22 | n Langue française : Stylistique/Rhétorique : Le texte argumentatif : stratégies | rédigée, à aligner | tle-c-francais-strategies-argumentatives (V) |
+| 23 | : Production des textes : rédaction de la conclusion | rédigée, à aligner | tle-c-francais-conclusion-dissertation (V) |
+| 24 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée, à aligner | tle-c-francais-integration-dissertation-introduction (V) |
+| 25 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée, à aligner | tle-c-francais-integration-dissertation-paragraphe (V) |
+| 26 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée, à aligner | tle-c-francais-integration-dissertation-conclusion (V) |
 | 27 | Réception des textes : Le vieux nègre et la médaille : Lecture méthodique n°4 | lecture |  |
 | 28 | Compte rendu et Remédiation | non-leçon |  |
 | 29 | Remédiation | non-leçon |  |
 | 30 | Réception des textes : Le vieux nègre et la médaille : Lecture méthodique n°5 | lecture |  |
 | 31 | Langue française : Sémantique / Lexicologie : Les emprunts | rédigée | tle-c-francais-emprunts (V) |
-| 32 | Production des textes : Contraction de texte : Structure argumentative du texte | rédigée | tle-c-francais-contraction-structure-argumentative (V) |
+| 32 | Production des textes : Contraction de texte : Structure argumentative du texte | rédigée, à aligner | tle-c-francais-contraction-structure-argumentative (V) |
 | 33 | : Réception des textes : Le vieux nègre et la médaille : Exposé | manquante |  |
-| 34 | Langue française : Communication : Les énoncés constatifs et les énoncés perfor… | rédigée | tle-c-francais-constatifs-performatifs (V) |
+| 34 | Langue française : Communication : Les énoncés constatifs et les énoncés perfor… | rédigée, à aligner | tle-c-francais-constatifs-performatifs (V) |
 | 35 | Production des textes : Contraction de texte : Technique de réduction | rédigée | tle-c-francais-contraction-resume (V) |
-| 36 | Réception des textes : Le vieux nègre et la médaille : Inscription de l’œuvre s… | rédigée | tle-c-francais-vieux-negre-medaille-contexte (V) |
-| 37 | 39 : Langue française : Stylistique /Rhétorique : Le texte descriptif : caracté… | rédigée | tle-c-francais-texte-descriptif (V) |
+| 36 | Réception des textes : Le vieux nègre et la médaille : Inscription de l’œuvre s… | rédigée, à aligner | tle-c-francais-vieux-negre-medaille-contexte (V) |
+| 37 | 39 : Langue française : Stylistique /Rhétorique : Le texte descriptif : caracté… | rédigée, à aligner | tle-c-francais-texte-descriptif (V) |
 | 38 | Réception des textes : Le vieux nègre et la médaille : Bilan de l’étude de l’œu… | non-leçon |  |
-| 39 | Production des textes : Activités d’intégration sur la contraction de texte (St… | rédigée | tle-c-francais-integration-contraction-structure-resume (V) |
-| 40 | Production des textes : Activités d’intégration sur la contraction de texte (Ré… | rédigée | tle-c-francais-integration-contraction-resume (V) |
-| 41 | Réception des textes : Les activités augurales de Ngum a Jemea et lecture du te… | rédigée | tle-c-francais-ngum-a-jemea-activites-augurales (V) |
+| 39 | Production des textes : Activités d’intégration sur la contraction de texte (St… | rédigée, à aligner | tle-c-francais-integration-contraction-structure-resume (V) |
+| 40 | Production des textes : Activités d’intégration sur la contraction de texte (Ré… | rédigée, à aligner | tle-c-francais-integration-contraction-resume (V) |
+| 41 | Réception des textes : Les activités augurales de Ngum a Jemea et lecture du te… | rédigée, à aligner | tle-c-francais-ngum-a-jemea-activites-augurales (V) |
 | 42 | Compte rendu et remédiation | non-leçon |  |
 | 43 | Remédiation | non-leçon |  |
-| 44 | Langue française : Communication : Les actes locutoire, illocutoire et perlocut… | rédigée | tle-c-francais-actes-de-langage (V) |
-| 45 | Langue française : Morphosyntaxe : Les liaisons dans la phrase : adverbe, locut… | rédigée | tle-c-francais-liaisons-adverbes (V) |
+| 44 | Langue française : Communication : Les actes locutoire, illocutoire et perlocut… | rédigée, à aligner | tle-c-francais-actes-de-langage (V) |
+| 45 | Langue française : Morphosyntaxe : Les liaisons dans la phrase : adverbe, locut… | rédigée, à aligner | tle-c-francais-liaisons-adverbes (V) |
 | 46 | Production des textes : contraction de texte : structure argumentative du texte | doublon (rang 32) |  |
 | 47 | Réception des textes : Ngum a Jemea : Contrôle de lecture et compte rendu | non-leçon |  |
-| 48 | Langue française : Sémantique / Lexicologie : L’hypéronymie, l’hyponymie | rédigée | tle-c-francais-hyperonymie (V) |
+| 48 | Langue française : Sémantique / Lexicologie : L’hypéronymie, l’hyponymie | rédigée, à aligner | tle-c-francais-hyperonymie (V) |
 | 49 | Production des textes : Contraction de texte : technique d’analyse | rédigée | tle-c-francais-contraction-analyse (V) |
 | 50 | Réception des textes : Ngum a Jemea : Négociation du projet d’étude | non-leçon |  |
-| 51 | Langue française ; Stylistique/Rhétorique : Le texte théâtral : monologue, dial… | rédigée | tle-c-francais-texte-theatral (V) |
-| 52 | Production des textes : Contraction de texte : Rédaction de l’analyse | rédigée | tle-c-francais-contraction-redaction-analyse (V) |
+| 51 | Langue française ; Stylistique/Rhétorique : Le texte théâtral : monologue, dial… | rédigée, à aligner | tle-c-francais-texte-theatral (V) |
+| 52 | Production des textes : Contraction de texte : Rédaction de l’analyse | rédigée, à aligner | tle-c-francais-contraction-redaction-analyse (V) |
 | 53 | Réception des textes : Ngum a Jemea : Lecture méthodique 1 | lecture |  |
-| 54 | Production des textes : Activités d’intégration sur la contraction de texte : S… | rédigée | tle-c-francais-integration-contraction-structure-analyse (V) |
-| 55 | Production des textes : Activités d’intégration sur la contraction de texte : R… | rédigée | tle-c-francais-integration-contraction-analyse (V) |
-| 56 | Langue française : Morphosyntaxe : La valeur des temps et des modes : l’impérat… | rédigée | tle-c-francais-valeurs-imperatif (V) |
+| 54 | Production des textes : Activités d’intégration sur la contraction de texte : S… | rédigée, à aligner | tle-c-francais-integration-contraction-structure-analyse (V) |
+| 55 | Production des textes : Activités d’intégration sur la contraction de texte : R… | rédigée, à aligner | tle-c-francais-integration-contraction-analyse (V) |
+| 56 | Langue française : Morphosyntaxe : La valeur des temps et des modes : l’impérat… | rédigée, à aligner | tle-c-francais-valeurs-imperatif (V) |
 | 57 | Compte rendu et remédiation | non-leçon |  |
 | 58 | Remédiation | non-leçon |  |
 | 59 | Réception des textes : Ngum a Jemea : Lecture méthodique 2 | lecture |  |
-| 60 | Langue française : Sémantique/Lexicologie : Synonymie, antonymie | rédigée | tle-c-francais-synonymie-antonymie (V) |
-| 61 | Production des textes : Discussion : Analyse d’un sujet de discussion | rédigée | tle-c-francais-discussion-analyse-sujet (V) |
+| 60 | Langue française : Sémantique/Lexicologie : Synonymie, antonymie | rédigée, à aligner | tle-c-francais-synonymie-antonymie (V) |
+| 61 | Production des textes : Discussion : Analyse d’un sujet de discussion | rédigée, à aligner | tle-c-francais-discussion-analyse-sujet (V) |
 | 62 | Réception des textes : Ngum a Jemea : Lecture méthodique n°3 | lecture |  |
 | 63 | Langue française : Stylistique/Rhétorique : Les tonalités tragique, dramatique … | rédigée | tle-c-francais-tonalites (V) |
-| 64 | Production des textes : Discussion : Recherche des idées | rédigée | tle-c-francais-discussion-recherche-idees (V) |
+| 64 | Production des textes : Discussion : Recherche des idées | rédigée, à aligner | tle-c-francais-discussion-recherche-idees (V) |
 | 65 | Réception des textes : Ngum a Jemea : Lecture méthodique n°4 | lecture |  |
-| 66 | Langue française : Sémantique/Lexicologie : Abréviations : troncation, contract… | rédigée | tle-c-francais-abreviations (V) |
-| 67 | Production des textes : Discussion : Elaboration d’un plan détaillé | rédigée | tle-c-francais-discussion-plan-detaille (V) |
-| 68 | Langue française : Stylistique/Rhétorique : Les tonalités épique et polémique | rédigée | tle-c-francais-tonalites-epique-polemique (V) |
-| 69 | Production des textes : Activités d’intégration : Analyse d’un sujet de discuss… | rédigée | tle-c-francais-integration-discussion-analyse-idees (V) |
-| 70 | Production des textes : Activités d’intégration : Elaboration d’un plan détaillé | rédigée | tle-c-francais-integration-discussion-plan-detaille (V) |
+| 66 | Langue française : Sémantique/Lexicologie : Abréviations : troncation, contract… | rédigée, à aligner | tle-c-francais-abreviations (V) |
+| 67 | Production des textes : Discussion : Elaboration d’un plan détaillé | rédigée, à aligner | tle-c-francais-discussion-plan-detaille (V) |
+| 68 | Langue française : Stylistique/Rhétorique : Les tonalités épique et polémique | rédigée, à aligner | tle-c-francais-tonalites-epique-polemique (V) |
+| 69 | Production des textes : Activités d’intégration : Analyse d’un sujet de discuss… | rédigée, à aligner | tle-c-francais-integration-discussion-analyse-idees (V) |
+| 70 | Production des textes : Activités d’intégration : Elaboration d’un plan détaillé | rédigée, à aligner | tle-c-francais-integration-discussion-plan-detaille (V) |
 | 71 | Réception des textes : Ngum a Jemea : Lecture méthodique 5 | lecture |  |
 | 72 | Compte rendu et remédiation | non-leçon |  |
 | 73 | Remédiation | non-leçon |  |
 | 74 | Réception des textes : Exposé sur un thème de Ngum a Jemea | manquante |  |
-| 75 | Langue française : Sémantique/Lexicologie : Les relations lexicales : paronymie… | rédigée | tle-c-francais-paronymie (V) |
-| 76 | Production des textes : Discussion : Rédaction de l’introduction | rédigée | tle-c-francais-discussion-introduction (V) |
-| 77 | Réception des textes : Ngum a Jemea : Inscription de l’œuvre dans son contexte | rédigée | tle-c-francais-ngum-a-jemea-contexte (V) |
-| 78 | Production des textes : Discussion : Rédaction du paragraphe | rédigée | tle-c-francais-discussion-paragraphe-argumentatif (V) |
+| 75 | Langue française : Sémantique/Lexicologie : Les relations lexicales : paronymie… | rédigée, à aligner | tle-c-francais-paronymie (V) |
+| 76 | Production des textes : Discussion : Rédaction de l’introduction | rédigée, à aligner | tle-c-francais-discussion-introduction (V) |
+| 77 | Réception des textes : Ngum a Jemea : Inscription de l’œuvre dans son contexte | rédigée, à aligner | tle-c-francais-ngum-a-jemea-contexte (V) |
+| 78 | Production des textes : Discussion : Rédaction du paragraphe | rédigée, à aligner | tle-c-francais-discussion-paragraphe-argumentatif (V) |
 | 79 | Réception des textes : Ngum a Jemea : Bilan de l’étude de l’œuvre | non-leçon |  |
-| 80 | Langue française : Stylistique/Rhétorique : Le texte explicatif : caractéristiq… | rédigée | tle-c-francais-texte-explicatif-visees (V) |
-| 81 | Production des textes : Discussion : Rédaction de la conclusion | rédigée | tle-c-francais-discussion-conclusion (V) |
-| 82 | Production des textes : Activités d’intégration : Rédaction de l’introduction d… | rédigée | tle-c-francais-integration-discussion-introduction (V) |
-| 83 | Production des textes : Activités d’intégration : Rédaction du paragraphe | rédigée | tle-c-francais-integration-discussion-paragraphe (V) |
-| 84 | Production des textes : Activités d’intégration : Rédaction de la conclusion | rédigée | tle-c-francais-integration-discussion-conclusion (V) |
+| 80 | Langue française : Stylistique/Rhétorique : Le texte explicatif : caractéristiq… | rédigée, à aligner | tle-c-francais-texte-explicatif-visees (V) |
+| 81 | Production des textes : Discussion : Rédaction de la conclusion | rédigée, à aligner | tle-c-francais-discussion-conclusion (V) |
+| 82 | Production des textes : Activités d’intégration : Rédaction de l’introduction d… | rédigée, à aligner | tle-c-francais-integration-discussion-introduction (V) |
+| 83 | Production des textes : Activités d’intégration : Rédaction du paragraphe | rédigée, à aligner | tle-c-francais-integration-discussion-paragraphe (V) |
+| 84 | Production des textes : Activités d’intégration : Rédaction de la conclusion | rédigée, à aligner | tle-c-francais-integration-discussion-conclusion (V) |
 | 85 | Compte rendu et remédiation | non-leçon |  |
 | 86 | Remédiation | non-leçon |  |
 
@@ -4803,21 +4805,21 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 |---:|---|---|---|
 | 1 | Listening: Texts about undergoing a job interview. | manquante |  |
 | 2 | Grammar: Revise the problem areas in grammar. | manquante |  |
-| 3 | Vocabulary: Words and expression related to undergoing a job interview. | rédigée | tle-c-anglais-job-interview (V) |
+| 3 | Vocabulary: Words and expression related to undergoing a job interview. | rédigée, à aligner | tle-c-anglais-job-interview (V) |
 | 4 | Speaking: Exchanges information about applying for a passport. | manquante |  |
-| 5 | Grammar: Review tenses in the previous years + present perfect continuous and f… | rédigée | tle-c-anglais-tenses (V) |
-| 6 | Vocabulary: Words and expressions related to applying for a passport. | rédigée | tle-c-anglais-passport (V) |
-| 7 | Reading: Texts on recreational activities. | rédigée | tle-c-anglais-reading-recreation (V) |
-| 8 | Grammar: Revise question tags. | rédigée | tle-c-anglais-question-tags (V) |
+| 5 | Grammar: Review tenses in the previous years + present perfect continuous and f… | rédigée, à aligner | tle-c-anglais-tenses (V) |
+| 6 | Vocabulary: Words and expressions related to applying for a passport. | rédigée, à aligner | tle-c-anglais-passport (V) |
+| 7 | Reading: Texts on recreational activities. | rédigée, à aligner | tle-c-anglais-reading-recreation (V) |
+| 8 | Grammar: Revise question tags. | rédigée, à aligner | tle-c-anglais-question-tags (V) |
 | 9 | Vocabulary: Words and expressions related to recreational activities. | manquante |  |
-| 10 | Grammar: Phrasal verbs and prepositional phrases. | rédigée | tle-c-anglais-phrasal-verbs (V) |
+| 10 | Grammar: Phrasal verbs and prepositional phrases. | rédigée, à aligner | tle-c-anglais-phrasal-verbs (V) |
 | 11 | Words and expressions related to anticipating one's second language needs at wo… | manquante |  |
 | 12 | Writing: Writes compositions about anticipating one's second language needs at … | rédigée | tle-c-anglais-writing-second-language-work (V) |
 | 13 | INTEGRATION ACTIVITIES/ EVALUATION /REMEDIATION | non-leçon |  |
 | 14 | Listening: Texts on comparing prices or quality to determine the best buys for … | manquante |  |
-| 15 | Grammar: Adverbs (for, since, ago, after, afterwards, etc.). | rédigée | tle-c-anglais-adverbs-time (V) |
-| 16 | Vocabulary: Words and expressions related to comparing prices or quality to det… | rédigée | tle-c-anglais-best-buys (V) |
-| 17 | Speaking: Exchanges information about using banking services. | rédigée | tle-c-anglais-banking (V) |
+| 15 | Grammar: Adverbs (for, since, ago, after, afterwards, etc.). | rédigée, à aligner | tle-c-anglais-adverbs-time (V) |
+| 16 | Vocabulary: Words and expressions related to comparing prices or quality to det… | rédigée, à aligner | tle-c-anglais-best-buys (V) |
+| 17 | Speaking: Exchanges information about using banking services. | rédigée, à aligner | tle-c-anglais-banking (V) |
 | 18 | Grammar: Complex sentences: coordination, subordination. | rédigée | tle-c-anglais-complex-sentences (V) |
 | 19 | Vocabulary: Words and expressions related to banking services. | manquante |  |
 | 20 | Reading: Texts on helping with fund-raising activities/support groups in the ac… | rédigée | tle-c-anglais-reading-fund-raising (V) |
@@ -4874,29 +4876,29 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Division euclidienne dans N | rédigée | tle-c-maths-r01 (V) |
+| 1 | Division euclidienne dans N | rédigée, à aligner | tle-c-maths-r01 (V) |
 | 2 | Numération binaire et numération décimale | rédigée | tle-maths-binaire (L) |
 | 3 | Divisibilité dans Z et notion de congruence | rédigée | tle-c-maths-r03 (V) |
-| 4 | Nombres premiers | rédigée | tle-c-maths-r04 (V) |
+| 4 | Nombres premiers | rédigée, à aligner | tle-c-maths-r04 (V) |
 | 5 | PGCD et PPCM | rédigée | tle-c-maths-r05 (V) |
 | 6 | Propriétés de Bézout, de Gauss et équations diophantiennes | rédigée | tle-c-maths-r06 (V) |
 | 7 | Écriture algébrique, calculs dans C | rédigée | tle-c-maths-r07 (V) |
 | 8 | Nombres complexes conjugués | rédigée | tle-c-maths-r08 (V) |
 | 9 | Module d’un nombre complexe | rédigée | tle-c-maths-r09 (V) |
 | 10 | Équations de degré 2 et 3 dans C | rédigée | tle-c-maths-r10 (V) |
-| 11 | Limites des fonctions trigonométriques et des fonctions irrationnelles | rédigée | tle-c-maths-r11 (V) |
+| 11 | Limites des fonctions trigonométriques et des fonctions irrationnelles | rédigée, à aligner | tle-c-maths-r11 (V) |
 | 12 | Fonction continue sur un intervalle | rédigée | tle-c-maths-r12 (V) |
 | 13 | Fonction continue et strictement monotone | rédigée | tle-c-maths-r13 (V) |
 | 14 | Dérivabilité de la bijection réciproque et inégalités des accroissements finis | rédigée | tle-c-maths-r14 (V) |
-| 15 | Représentations graphiques des fonctions | rédigée | tle-c-maths-r15 (V) |
-| 16 | Espaces vectoriels sur | rédigée | tle-c-maths-r16 (V) |
-| 17 | Dérivabilité de la bijection réciproque et inégalités des accroissements finis | rédigée | tle-c-maths-r17 (V) |
-| 18 | Applications linéaires | rédigée | tle-c-maths-r18 (V) |
+| 15 | Représentations graphiques des fonctions | rédigée, à aligner | tle-c-maths-r15 (V) |
+| 16 | Espaces vectoriels sur | rédigée, à aligner | tle-c-maths-r16 (V) |
+| 17 | Dérivabilité de la bijection réciproque et inégalités des accroissements finis | rédigée, à aligner | tle-c-maths-r17 (V) |
+| 18 | Applications linéaires | rédigée, à aligner | tle-c-maths-r18 (V) |
 | 19 | Tableaux à des effectifs et nuage de points | rédigée | tle-c-maths-r19 (V) |
 | 20 | Ajustements linéaires | rédigée | tle-c-maths-r20 (V) |
-| 21 | Orientation de l’espace et produit vectoriel. | rédigée | tle-c-maths-r21 (V) |
-| 22 | Propriétés du produit vectoriel | rédigée | tle-c-maths-r22 (V) |
-| 23 | Applications du produit vectoriel | rédigée | tle-c-maths-r23 (V) |
+| 21 | Orientation de l’espace et produit vectoriel. | rédigée, à aligner | tle-c-maths-r21 (V) |
+| 22 | Propriétés du produit vectoriel | rédigée, à aligner | tle-c-maths-r22 (V) |
+| 23 | Applications du produit vectoriel | rédigée, à aligner | tle-c-maths-r23 (V) |
 | 24 | Raisonnement par récurrence | rédigée | tle-c-maths-r24 (V) |
 | 25 | Suites monotones ; suites bornées | rédigée | tle-c-maths-r25 (V) |
 | 26 | Étude de la convergence de certaines suites définies par | rédigée | tle-c-maths-r26 (V) |
@@ -4921,18 +4923,18 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 45 | Fonction exponentielle népérienne : | rédigée | tle-c-maths-r45 (V) |
 | 46 | Fonction exponentielle: | rédigée | tle-c-maths-r46 (V) |
 | 47 | Fonction: | rédigée | tle-c-maths-r47 (V) |
-| 48 | Présentation générale | rédigée | tle-c-maths-r48 (V) |
-| 49 | Définition mono focale | rédigée | tle-c-maths-r49 (V) |
+| 48 | Présentation générale | rédigée, à aligner | tle-c-maths-r48 (V) |
+| 49 | Définition mono focale | rédigée, à aligner | tle-c-maths-r49 (V) |
 | 50 | Définition analytique et construction | rédigée | tle-c-maths-r50 (V) |
-| 51 | Tangente à une conique | rédigée | tle-c-maths-r51 (V) |
-| 52 | Similitude directes et coniques | rédigée | tle-c-maths-r52 (V) |
+| 51 | Tangente à une conique | rédigée, à aligner | tle-c-maths-r51 (V) |
+| 52 | Similitude directes et coniques | rédigée, à aligner | tle-c-maths-r52 (V) |
 | 53 | Présentation et propriétés de calculs | rédigée | tle-c-maths-r53 (V) |
 | 54 | Applications : Calculs d’aires et de volumes | rédigée | tle-c-maths-r54 (V) |
 | 55 | Positivité et Inégalité de la moyenne | rédigée | tle-c-maths-r55 (V) |
 | 56 | Quelques méthodes de calculs des intégrales | rédigée | tle-c-maths-r56 (V) |
 | 57 | Valeurs approchées d’une intégrale | rédigée | tle-c-maths-r57 (V) |
-| 58 | Réflexions de l’espace | rédigée | tle-c-maths-r58 (V) |
-| 59 | Demi-tours | rédigée | tle-c-maths-r59 (V) |
+| 58 | Réflexions de l’espace | rédigée, à aligner | tle-c-maths-r58 (V) |
+| 59 | Demi-tours | rédigée, à aligner | tle-c-maths-r59 (V) |
 | 60 | Présentation | rédigée | tle-c-maths-r60 (V) |
 | 61 | Équations et | rédigée | tle-c-maths-r61 (V) |
 | 62 | Equations du type | rédigée | tle-c-maths-r62 (V) |
@@ -4951,7 +4953,7 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 6 | Champ électrostatique - Champ à l'intérieur d'un condensateur | rédigée | tle-c-physique-r06 (V) |
 | 7 | Force magnétique - Champ magnétique crée par un conducteur parcouru par un cour… | rédigée | tle-c-physique-r07 (V) |
 | 8 | Interaction entre conducteur parcouru par un courant- Force de Lorentz | rédigée | tle-c-physique-r08 (V) |
-| 9 | Les paramètres cinématiques - Enoncer des lois de Newton - Dynamique des solides | rédigée | tle-c-physique-r09 (V) |
+| 9 | Les paramètres cinématiques - Enoncer des lois de Newton - Dynamique des solides | rédigée, à aligner | tle-c-physique-r09 (V) |
 | 10 | Mouvement rectiligne | rédigée | tle-c-physique-r10 (V) |
 | 11 | Mouvement plan | rédigée | tle-c-physique-r11 (V) |
 | 12 | Mouvement d'un pendule conique, d'un véhicule dans virage et d'un satellite. | rédigée | tle-c-physique-r12 (V) |
@@ -4959,23 +4961,23 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 14 | Mouvement dans un champ magnétique | rédigée | tle-c-physique-r14 (V) |
 | 15 | généralités sur les systèmes oscillants | rédigée | tle-c-physique-r15 (V) |
 | 16 | Pendule en translation | rédigée | tle-c-physique-r16 (V) |
-| 17 | pendule en rotation | rédigée | tle-c-physique-r17 (V) |
+| 17 | pendule en rotation | rédigée, à aligner | tle-c-physique-r17 (V) |
 | 18 | Pendule simple - Oscillations amorties - Résonnance. | rédigée | tle-c-physique-r18 (V) |
 | 19 | Symbole normalisé - Charge et décharge - Capacité | rédigée | tle-c-physique-r19 (V) |
-| 20 | Condensateur plan - Association de condensateurs - Expression de l'énergie emma… | rédigée | tle-c-physique-r20 (V) |
+| 20 | Condensateur plan - Association de condensateurs - Expression de l'énergie emma… | rédigée, à aligner | tle-c-physique-r20 (V) |
 | 21 | Cas circuit Rc - Cas circuit RL - Cas circuit LC | rédigée | tle-c-physique-r21 (V) |
 | 22 | Cas circuit RLC - Oscillations électriques libres et oscillations forcées | rédigée | tle-c-physique-r22 (V) |
 | 23 | Réponse en intensité d'un circuit RLC - Puissance en régime sinusoïdale. | rédigée | tle-c-physique-r23 (V) |
-| 24 | Définition - Principe de captage d'une grandeur physique - Exemple de dipôle co… | rédigée | tle-c-physique-r24 (V) |
-| 25 | Les différents éléments d'une chaîne électronique et schématisation - Exemples … | rédigée | tle-c-physique-r25 (V) |
+| 24 | Définition - Principe de captage d'une grandeur physique - Exemple de dipôle co… | rédigée, à aligner | tle-c-physique-r24 (V) |
+| 25 | Les différents éléments d'une chaîne électronique et schématisation - Exemples … | rédigée, à aligner | tle-c-physique-r25 (V) |
 | 26 | Stroboscopie | rédigée | tle-c-physique-r26 (V) |
 | 27 | Ondes progressives transversales et longitudinales | rédigée | tle-c-physique-r27 (V) |
 | 28 | Principe de superposition - Interférences | rédigée | tle-c-physique-r28 (V) |
 | 29 | Phénomène de diffraction de la lumière - Interférence lumineuse | rédigée | tle-c-physique-r29 (V) |
 | 30 | Exemples de manifestations de l'effet Doppler - Applications technologiques | rédigée | tle-c-physique-r30 (V) |
 | 31 | Définitions - Etude expérimentale | rédigée | tle-c-physique-r31 (V) |
-| 32 | Définition - relation entre la longueur d'onde du photon final et la longueur d… | rédigée | tle-c-physique-r32 (V) |
-| 33 | Spectre et transitions | rédigée | tle-c-physique-r33 (V) |
+| 32 | Définition - relation entre la longueur d'onde du photon final et la longueur d… | rédigée, à aligner | tle-c-physique-r32 (V) |
+| 33 | Spectre et transitions | rédigée, à aligner | tle-c-physique-r33 (V) |
 | 34 | Nucléons - Isotopes - Energie de liaison - Stabilité | rédigée | tle-c-physique-r34 (V) |
 | 35 | Généralités - Les différents types de réactions nucléaires | rédigée | tle-c-physique-r35 (V) |
 | 36 | Activité d'une source radioactive - Loi de décroissance - Applications de la ra… | rédigée | tle-c-physique-r36 (V) |
@@ -5053,18 +5055,18 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 31 | Séance 33 : La glycémie (facteurs de variation et régulation hormonale) TP 13 :… | rédigée | tle-c-svt-r31 (V) |
 | 32 | Séance 34 : La glycémie (conséquences : d’une élévation permanente ; d’une bais… | rédigée | tle-c-svt-r32 (V) |
 | 33 | Séance 35 : La pression artérielle : mesure et paramètres physiologiques à l’or… | rédigée | tle-c-svt-r33 (V) |
-| 34 | Séance 36 : La pression artérielle : conséquence d’une élévation /baisse perman… | rédigée | tle-c-svt-r34 (V) |
-| 35 | Séance 37 : Apprentissage de l’intégration CA 7 et 8 | rédigée | tle-c-svt-r35 (V) |
+| 34 | Séance 36 : La pression artérielle : conséquence d’une élévation /baisse perman… | rédigée, à aligner | tle-c-svt-r34 (V) |
+| 35 | Séance 37 : Apprentissage de l’intégration CA 7 et 8 | rédigée, à aligner | tle-c-svt-r35 (V) |
 | 36 | Séance 38 : Définitions, classification et gestion des catastrophes (prévision,… | rédigée | tle-c-svt-r36 (V) |
-| 37 | Séance 39 : Apprentissage de l’intégration CA 9 | rédigée | tle-c-svt-r37 (V) |
+| 37 | Séance 39 : Apprentissage de l’intégration CA 9 | rédigée, à aligner | tle-c-svt-r37 (V) |
 | 38 | Séance 40 : Transformation et conservation des fruits de saison : cas de la man… | rédigée | tle-c-svt-r38 (V) |
 | 39 | Séance 41 : Transformation et conservation des fruits de saison : cas de la tom… | rédigée | tle-c-svt-r39 (V) |
-| 40 | Séance 42 : Apprentissage de l’intégration CA 10 | rédigée | tle-c-svt-r40 (V) |
-| 41 | Séance 43 : Énergies renouvelables (production des biocarburants) TP 17 : Techn… | rédigée | tle-c-svt-r41 (V) |
-| 42 | Séance 44 : Apprentissage de l’intégration CA 11 | rédigée | tle-c-svt-r42 (V) |
-| 43 | Séance 45 : Valorisation des déchets papiers TP 19 : Recyclage du papier en ser… | rédigée | tle-c-svt-r43 (V) |
-| 44 | Séance 46 : Avantages de la valorisation des déchets TP 20 : - Recyclage des dé… | rédigée | tle-c-svt-r44 (V) |
-| 45 | Séance 47 : Apprentissage de l’intégration CA 11 et 12 | rédigée | tle-c-svt-r45 (V) |
+| 40 | Séance 42 : Apprentissage de l’intégration CA 10 | rédigée, à aligner | tle-c-svt-r40 (V) |
+| 41 | Séance 43 : Énergies renouvelables (production des biocarburants) TP 17 : Techn… | rédigée, à aligner | tle-c-svt-r41 (V) |
+| 42 | Séance 44 : Apprentissage de l’intégration CA 11 | rédigée, à aligner | tle-c-svt-r42 (V) |
+| 43 | Séance 45 : Valorisation des déchets papiers TP 19 : Recyclage du papier en ser… | rédigée, à aligner | tle-c-svt-r43 (V) |
+| 44 | Séance 46 : Avantages de la valorisation des déchets TP 20 : - Recyclage des dé… | rédigée, à aligner | tle-c-svt-r44 (V) |
+| 45 | Séance 47 : Apprentissage de l’intégration CA 11 et 12 | rédigée, à aligner | tle-c-svt-r45 (V) |
 
 </details>
 
@@ -5072,31 +5074,31 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | La diversité physique du Cameroun | rédigée | tle-c-geo-diversite-physique (V) |
-| 2 | TP1 : Construction d’une carte physique duCameroun | rédigée | tle-c-geo-tp-carte-physique (V) |
-| 3 | Les grands groupes humains | rédigée | tle-c-geo-groupes-humains (V) |
-| 4 | TP2 : Construction et lecture de la carte de la répartition de la population du… | rédigée | tle-c-geo-tp-carte-population (V) |
-| 5 | Les villes du Cameroun | rédigée | tle-c-geo-villes (V) |
-| 6 | L’agriculture traditionnelle : De grandes améliorations | rédigée | tle-c-geo-agriculture-traditionnelle (V) |
-| 7 | Les transformations de l’élevage et de la pêche traditionnelle | rédigée | tle-c-geo-elevage-peche (V) |
-| 8 | Dossier 1: Le role de l'Etat dans le développement des activités agropastorales… | rédigée | tle-c-geo-role-etat-agropastoral (V) |
-| 9 | L’évolution de l’artisanat | rédigée | tle-c-geo-artisanat (V) |
-| 10 | L’agriculture des grandes plantations | rédigée | tle-c-geo-grandes-plantations (V) |
-| 11 | Dossier 2 : La main d’œuvre dans les grandes plantations | rédigée | tle-c-geo-main-oeuvre-plantations (V) |
-| 12 | L’industrie | rédigée | tle-c-geo-industrie (V) |
-| 13 | TP3 : Construction d’un cercle | rédigée | tle-c-geo-tp-diagramme-circulaire (V) |
-| 14 | Les échanges inter-régionaux au Cameroun | rédigée | tle-c-geo-echanges-interregionaux (V) |
-| 15 | TP4 : Carte des flux inter-régionaux au Cameroun | rédigée | tle-c-geo-tp-carte-flux (V) |
-| 16 | Les facteurs de la mondialisation | rédigée | tle-c-geo-facteurs-mondialisation (V) |
-| 17 | Le fonctionnement de la mondialisation | rédigée | tle-c-geo-fonctionnement-mondialisation (V) |
-| 18 | Dossier 3 : Le commerce équitable | rédigée | tle-c-geo-commerce-equitable (V) |
-| 19 | Dossier 4 : Les problèmes liés à la mondialisation | rédigée | tle-c-geo-problemes-mondialisation (V) |
-| 20 | Les foyers moteurs de l’économie mondiale | rédigée | tle-c-geo-foyers-moteurs (V) |
-| 21 | Les foyers économiques en expansion | rédigée | tle-c-geo-foyers-expansion (V) |
-| 22 | Les pays au décollage économique difficile | rédigée | tle-c-geo-pays-decollage-difficile (V) |
-| 23 | TP5 : Les foyers de la mondialisation | rédigée | tle-c-geo-tp-foyers-mondialisation (V) |
-| 24 | Les échanges du Cameroun avec l’extérieur | rédigée | tle-c-geo-echanges-exterieurs (V) |
-| 25 | Dossier 5 : Les marchés frontaliers du Cameroun | rédigée | tle-c-geo-marches-frontaliers (V) |
+| 1 | La diversité physique du Cameroun | rédigée, à aligner | tle-c-geo-diversite-physique (V) |
+| 2 | TP1 : Construction d’une carte physique duCameroun | rédigée, à aligner | tle-c-geo-tp-carte-physique (V) |
+| 3 | Les grands groupes humains | rédigée, à aligner | tle-c-geo-groupes-humains (V) |
+| 4 | TP2 : Construction et lecture de la carte de la répartition de la population du… | rédigée, à aligner | tle-c-geo-tp-carte-population (V) |
+| 5 | Les villes du Cameroun | rédigée, à aligner | tle-c-geo-villes (V) |
+| 6 | L’agriculture traditionnelle : De grandes améliorations | rédigée, à aligner | tle-c-geo-agriculture-traditionnelle (V) |
+| 7 | Les transformations de l’élevage et de la pêche traditionnelle | rédigée, à aligner | tle-c-geo-elevage-peche (V) |
+| 8 | Dossier 1: Le role de l'Etat dans le développement des activités agropastorales… | rédigée, à aligner | tle-c-geo-role-etat-agropastoral (V) |
+| 9 | L’évolution de l’artisanat | rédigée, à aligner | tle-c-geo-artisanat (V) |
+| 10 | L’agriculture des grandes plantations | rédigée, à aligner | tle-c-geo-grandes-plantations (V) |
+| 11 | Dossier 2 : La main d’œuvre dans les grandes plantations | rédigée, à aligner | tle-c-geo-main-oeuvre-plantations (V) |
+| 12 | L’industrie | rédigée, à aligner | tle-c-geo-industrie (V) |
+| 13 | TP3 : Construction d’un cercle | rédigée, à aligner | tle-c-geo-tp-diagramme-circulaire (V) |
+| 14 | Les échanges inter-régionaux au Cameroun | rédigée, à aligner | tle-c-geo-echanges-interregionaux (V) |
+| 15 | TP4 : Carte des flux inter-régionaux au Cameroun | rédigée, à aligner | tle-c-geo-tp-carte-flux (V) |
+| 16 | Les facteurs de la mondialisation | rédigée, à aligner | tle-c-geo-facteurs-mondialisation (V) |
+| 17 | Le fonctionnement de la mondialisation | rédigée, à aligner | tle-c-geo-fonctionnement-mondialisation (V) |
+| 18 | Dossier 3 : Le commerce équitable | rédigée, à aligner | tle-c-geo-commerce-equitable (V) |
+| 19 | Dossier 4 : Les problèmes liés à la mondialisation | rédigée, à aligner | tle-c-geo-problemes-mondialisation (V) |
+| 20 | Les foyers moteurs de l’économie mondiale | rédigée, à aligner | tle-c-geo-foyers-moteurs (V) |
+| 21 | Les foyers économiques en expansion | rédigée, à aligner | tle-c-geo-foyers-expansion (V) |
+| 22 | Les pays au décollage économique difficile | rédigée, à aligner | tle-c-geo-pays-decollage-difficile (V) |
+| 23 | TP5 : Les foyers de la mondialisation | rédigée, à aligner | tle-c-geo-tp-foyers-mondialisation (V) |
+| 24 | Les échanges du Cameroun avec l’extérieur | rédigée, à aligner | tle-c-geo-echanges-exterieurs (V) |
+| 25 | Dossier 5 : Les marchés frontaliers du Cameroun | rédigée, à aligner | tle-c-geo-marches-frontaliers (V) |
 
 </details>
 
@@ -5104,23 +5106,23 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Le concept de Relations Internationales | rédigée | tle-c-ecm-r01 (V) |
-| 2 | Les Aspects et les formes de la coopération internationales | rédigée | tle-c-ecm-r02 (V) |
-| 3 | Dossier 1 : L’assistance humanitaire. | rédigée | tle-c-ecm-r03 (V) |
-| 4 | Les principes de la diplomatie camerounaise | rédigée | tle-c-ecm-r04 (V) |
-| 5 | le Cameroun et l’Organisation des nations unies | rédigée | tle-c-ecm-r05 (V) |
-| 6 | Dossier 2 : La participation du Cameroun dans les missions des Nations Unies | rédigée | tle-c-ecm-r06 (V) |
-| 7 | Le Cameroun et l’organisation Internationale de la Francophonie, le Commonwealt… | rédigée | tle-c-ecm-r07 (V) |
-| 8 | Le Cameroun et la France, le Cameroun et la Grande Bretagne. | rédigée | tle-c-ecm-r08 (V) |
-| 9 | Le Cameroun et les pays asiatiques : la Chine, le Japon | rédigée | tle-c-ecm-r09 (V) |
-| 10 | Le Cameroun et les pays d’Amérique : USA, Brésil | rédigée | tle-c-ecm-r10 (V) |
-| 11 | Dossier 3 : L’aide au développement | rédigée | tle-c-ecm-r11 (V) |
-| 12 | Le Cameroun et l’Union Africaine | rédigée | tle-c-ecm-r12 (V) |
-| 13 | Le Cameroun dans sa sous- région | rédigée | tle-c-ecm-r13 (V) |
-| 14 | TD2 : La contribution du Cameroun dans la gestion des conflits en Afrique | rédigée | tle-c-ecm-r14 (V) |
-| 15 | Dossier 5 : Les problèmes du Cameroun dans les Relations Internationales | rédigée | tle-c-ecm-r15 (V) |
-| 16 | Le Cameroun et l’Union Européenne | rédigée | tle-c-ecm-r16 (V) |
-| 17 | Dossier 4 : Le COPAX (Conseil de paix et sécurité de l’Afrique Centrale) | rédigée | tle-c-ecm-r17 (V) |
+| 1 | Le concept de Relations Internationales | rédigée, à aligner | tle-c-ecm-r01 (V) |
+| 2 | Les Aspects et les formes de la coopération internationales | rédigée, à aligner | tle-c-ecm-r02 (V) |
+| 3 | Dossier 1 : L’assistance humanitaire. | rédigée, à aligner | tle-c-ecm-r03 (V) |
+| 4 | Les principes de la diplomatie camerounaise | rédigée, à aligner | tle-c-ecm-r04 (V) |
+| 5 | le Cameroun et l’Organisation des nations unies | rédigée, à aligner | tle-c-ecm-r05 (V) |
+| 6 | Dossier 2 : La participation du Cameroun dans les missions des Nations Unies | rédigée, à aligner | tle-c-ecm-r06 (V) |
+| 7 | Le Cameroun et l’organisation Internationale de la Francophonie, le Commonwealt… | rédigée, à aligner | tle-c-ecm-r07 (V) |
+| 8 | Le Cameroun et la France, le Cameroun et la Grande Bretagne. | rédigée, à aligner | tle-c-ecm-r08 (V) |
+| 9 | Le Cameroun et les pays asiatiques : la Chine, le Japon | rédigée, à aligner | tle-c-ecm-r09 (V) |
+| 10 | Le Cameroun et les pays d’Amérique : USA, Brésil | rédigée, à aligner | tle-c-ecm-r10 (V) |
+| 11 | Dossier 3 : L’aide au développement | rédigée, à aligner | tle-c-ecm-r11 (V) |
+| 12 | Le Cameroun et l’Union Africaine | rédigée, à aligner | tle-c-ecm-r12 (V) |
+| 13 | Le Cameroun dans sa sous- région | rédigée, à aligner | tle-c-ecm-r13 (V) |
+| 14 | TD2 : La contribution du Cameroun dans la gestion des conflits en Afrique | rédigée, à aligner | tle-c-ecm-r14 (V) |
+| 15 | Dossier 5 : Les problèmes du Cameroun dans les Relations Internationales | rédigée, à aligner | tle-c-ecm-r15 (V) |
+| 16 | Le Cameroun et l’Union Européenne | rédigée, à aligner | tle-c-ecm-r16 (V) |
+| 17 | Dossier 4 : Le COPAX (Conseil de paix et sécurité de l’Afrique Centrale) | rédigée, à aligner | tle-c-ecm-r17 (V) |
 
 </details>
 
@@ -5128,24 +5130,24 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Histoire et tendances de la Philosophie africaine | rédigée | tle-c-philo-africaine (V) |
-| 2 | Des nouvelles thématiques : le vivre-ensemble, La gouvernance | rédigée | tle-c-philo-vivre-ensemble (V) |
-| 3 | Rappel des principes et des exigences méthodologiques de la dissertation philos… | rédigée | tle-c-philo-dissertation (V) |
+| 1 | Histoire et tendances de la Philosophie africaine | rédigée, à aligner | tle-c-philo-africaine (V) |
+| 2 | Des nouvelles thématiques : le vivre-ensemble, La gouvernance | rédigée, à aligner | tle-c-philo-vivre-ensemble (V) |
+| 3 | Rappel des principes et des exigences méthodologiques de la dissertation philos… | rédigée, à aligner | tle-c-philo-dissertation (V) |
 | 4 | TP de consolidation sur : L’introduction ; Le développement (la thèse, l’antith… | rédigée | tle-c-philo-tp-dissertation (V) |
-| 5 | Rappel des principes et des exigences méthodologiques de l’exercice sur texte p… | rédigée | tle-c-philo-texte (V) |
+| 5 | Rappel des principes et des exigences méthodologiques de l’exercice sur texte p… | rédigée, à aligner | tle-c-philo-texte (V) |
 | 6 | Travaux pratiques de consolidation sur les techniques de réponse aux questions. | rédigée | tle-c-philo-tp-questions (V) |
-| 7 | Nature, valeur et limites de la Conscience | rédigée | tle-c-philo-conscience (V) |
-| 8 | L’Inconscient, valeur et limites de la Psychanalyse | rédigée | tle-c-philo-inconscient (V) |
-| 9 | Le problème de la connaissance d’Autrui | rédigée | tle-c-philo-autrui (V) |
-| 10 | La morale : définition, quelques conceptions morales: Les morales de l’intérêt … | rédigée | tle-c-philo-morale (V) |
+| 7 | Nature, valeur et limites de la Conscience | rédigée, à aligner | tle-c-philo-conscience (V) |
+| 8 | L’Inconscient, valeur et limites de la Psychanalyse | rédigée, à aligner | tle-c-philo-inconscient (V) |
+| 9 | Le problème de la connaissance d’Autrui | rédigée, à aligner | tle-c-philo-autrui (V) |
+| 10 | La morale : définition, quelques conceptions morales: Les morales de l’intérêt … | rédigée, à aligner | tle-c-philo-morale (V) |
 | 11 | Les rapports avec autrui et la finalité de la morale | rédigée | tle-c-philo-autrui-finalite-morale (V) |
-| 12 | Définition des concepts de droit et justice | rédigée | tle-c-philo-droit-justice (V) |
+| 12 | Définition des concepts de droit et justice | rédigée, à aligner | tle-c-philo-droit-justice (V) |
 | 13 | Fondements du Droit (droit positif et justice) | rédigée | tle-c-philo-fondements-droit (V) |
 | 14 | Des différentes formes de justice à la justice comme valeur | rédigée | tle-c-philo-justice-valeur (V) |
 | 15 | Définition et fondement de l’Etat | rédigée | tle-c-philo-etat (V) |
-| 16 | Les formes de gouvernements | rédigée | tle-c-philo-formes-gouvernement (V) |
+| 16 | Les formes de gouvernements | rédigée, à aligner | tle-c-philo-formes-gouvernement (V) |
 | 17 | Rôle et finalité de l’Etat | rédigée | tle-c-philo-role-finalite-etat (V) |
-| 18 | Définition des concepts de liberté et de responsabilité | rédigée | tle-c-philo-liberte-responsabilite (V) |
+| 18 | Définition des concepts de liberté et de responsabilité | rédigée, à aligner | tle-c-philo-liberte-responsabilite (V) |
 | 19 | La liberté comme fondement de la responsabilité | rédigée | tle-c-philo-liberte-fondement-responsabilite (V) |
 | 20 | Définition des concepts : développement et sous-développement | rédigée | tle-c-philo-panafricanisme (V) |
 | 21 | Historique, objectifs et difficultés du panafricanisme comme philosophie du dév… | rédigée | tle-c-philo-panafricanisme-difficultes (V) |
@@ -5166,34 +5168,34 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Principes des modèles d’apprentissage automatique | rédigée | tle-c-info-r01 (V) |
-| 2 | IA générative — opportunités pour les études supérieures et le monde profession… | rédigée | tle-c-info-r02 (V) |
-| 3 | Cadre éthique, réglementaire et sécurité de l’IA | rédigée | tle-c-info-r03 (V) |
-| 4 | Projet de synthèse — concevoir une solution intégrant l’IA | rédigée | tle-c-info-r04 (V) |
-| 5 | SYSTEMES INFORMATIQUES ET LOGICIELS | rédigée | tle-c-info-r05 (V) |
-| 6 | COMPOSANTS ET PERIPHERIQUES D’UN SYSTÈME INFORMATIQUE | rédigée | tle-c-info-r06 (V) |
-| 7 | DYSFONCTIONNEMENTS ET RISQUES LIES A L’ENVIRONNEMENT INFORMATIQUE | rédigée | tle-c-info-r07 (V) |
-| 8 | PROTECTION ET MAINTENANCE DU MATERIEL INFORMATIQUE | rédigée | tle-c-info-r08 (V) |
-| 9 | CONCEPTION DU MODELE CONCEPTUEL DE DONNEES | rédigée | tle-c-info-r09 (V) |
-| 10 | PASSAGE DU MODÈLE CONCEPTUEL AU MODELE LOGIQUE DE DONNEES | rédigée | tle-c-info-r10 (V) |
-| 11 | STRUCTURES DE CONTRÔLE ET STRUCTURES DE DONNEES EN ALGORILTMIQUE | rédigée | tle-c-info-r11 (V) |
-| 12 | MANIPULATION DES TABLEAUX EN ALGORITHMIQUE | rédigée | tle-c-info-r12 (V) |
-| 13 | ALGORITHMES DE RECHERCHE DANS UN TABLEAU | rédigée | tle-c-info-r13 (V) |
-| 14 | DECOUVERTE ET MISE EN FORME D’UN TABLEUR | rédigée | tle-c-info-r14 (V) |
-| 15 | CALCULS ET EXPLOITATION DES DONNEES D’UN TABLEUR | rédigée | tle-c-info-r15 (V) |
-| 16 | PROTECTION ET IMPRESSION D’UNE FEUILLE DE CALCUL | rédigée | tle-c-info-r16 (V) |
-| 17 | TYPES, TOPOLOGIES ET ARCHITECTURES DES RÉSEAUX | rédigée | tle-c-info-r17 (V) |
-| 18 | SUPPORTS PHYSIQUES ET EQUIPEMENTS D’INTERCONNEXION | rédigée | tle-c-info-r18 (V) |
-| 19 | PROTOCOLES ET ADRESSAGE IP | rédigée | tle-c-info-r19 (V) |
-| 20 | CONFIGURATION D’UNE CARTE REEAU ET D’UN RESEAU INFORMATIQUE | rédigée | tle-c-info-r20 (V) |
-| 21 | INTRODUCTION À LA PROGRAMMATION EN C | rédigée | tle-c-info-r21 (V) |
-| 22 | STRUCTURES DE CONTRÔLE ET DE DONNEES EN C | rédigée | tle-c-info-r22 (V) |
-| 23 | TRADUCTION DES ALGORITHMES EN LANGAGE C | rédigée | tle-c-info-r23 (V) |
-| 24 | EXECUTION, DEBOGAGE ET CORRECTION D’UN PROGRAMME C | rédigée | tle-c-info-r24 (V) |
-| 25 | GÉNÉRALITÉS SUR LES SGBD | rédigée | tle-c-info-r25 (V) |
-| 26 | DEFINITION DES DONNEES EN SQL | rédigée | tle-c-info-r26 (V) |
-| 27 | MANIPULATION DES DONNÉES DANS UNE BD AVEC SQL | rédigée | tle-c-info-r27 (V) |
-| 28 | CREATION GRAPHIQUE D’UNE BASE DE DONNEES AVEC MS ACCESS | rédigée | tle-c-info-r28 (V) |
+| 1 | Principes des modèles d’apprentissage automatique | rédigée, à aligner | tle-c-info-r01 (V) |
+| 2 | IA générative — opportunités pour les études supérieures et le monde profession… | rédigée, à aligner | tle-c-info-r02 (V) |
+| 3 | Cadre éthique, réglementaire et sécurité de l’IA | rédigée, à aligner | tle-c-info-r03 (V) |
+| 4 | Projet de synthèse — concevoir une solution intégrant l’IA | rédigée, à aligner | tle-c-info-r04 (V) |
+| 5 | SYSTEMES INFORMATIQUES ET LOGICIELS | rédigée, à aligner | tle-c-info-r05 (V) |
+| 6 | COMPOSANTS ET PERIPHERIQUES D’UN SYSTÈME INFORMATIQUE | rédigée, à aligner | tle-c-info-r06 (V) |
+| 7 | DYSFONCTIONNEMENTS ET RISQUES LIES A L’ENVIRONNEMENT INFORMATIQUE | rédigée, à aligner | tle-c-info-r07 (V) |
+| 8 | PROTECTION ET MAINTENANCE DU MATERIEL INFORMATIQUE | rédigée, à aligner | tle-c-info-r08 (V) |
+| 9 | CONCEPTION DU MODELE CONCEPTUEL DE DONNEES | rédigée, à aligner | tle-c-info-r09 (V) |
+| 10 | PASSAGE DU MODÈLE CONCEPTUEL AU MODELE LOGIQUE DE DONNEES | rédigée, à aligner | tle-c-info-r10 (V) |
+| 11 | STRUCTURES DE CONTRÔLE ET STRUCTURES DE DONNEES EN ALGORILTMIQUE | rédigée, à aligner | tle-c-info-r11 (V) |
+| 12 | MANIPULATION DES TABLEAUX EN ALGORITHMIQUE | rédigée, à aligner | tle-c-info-r12 (V) |
+| 13 | ALGORITHMES DE RECHERCHE DANS UN TABLEAU | rédigée, à aligner | tle-c-info-r13 (V) |
+| 14 | DECOUVERTE ET MISE EN FORME D’UN TABLEUR | rédigée, à aligner | tle-c-info-r14 (V) |
+| 15 | CALCULS ET EXPLOITATION DES DONNEES D’UN TABLEUR | rédigée, à aligner | tle-c-info-r15 (V) |
+| 16 | PROTECTION ET IMPRESSION D’UNE FEUILLE DE CALCUL | rédigée, à aligner | tle-c-info-r16 (V) |
+| 17 | TYPES, TOPOLOGIES ET ARCHITECTURES DES RÉSEAUX | rédigée, à aligner | tle-c-info-r17 (V) |
+| 18 | SUPPORTS PHYSIQUES ET EQUIPEMENTS D’INTERCONNEXION | rédigée, à aligner | tle-c-info-r18 (V) |
+| 19 | PROTOCOLES ET ADRESSAGE IP | rédigée, à aligner | tle-c-info-r19 (V) |
+| 20 | CONFIGURATION D’UNE CARTE REEAU ET D’UN RESEAU INFORMATIQUE | rédigée, à aligner | tle-c-info-r20 (V) |
+| 21 | INTRODUCTION À LA PROGRAMMATION EN C | rédigée, à aligner | tle-c-info-r21 (V) |
+| 22 | STRUCTURES DE CONTRÔLE ET DE DONNEES EN C | rédigée, à aligner | tle-c-info-r22 (V) |
+| 23 | TRADUCTION DES ALGORITHMES EN LANGAGE C | rédigée, à aligner | tle-c-info-r23 (V) |
+| 24 | EXECUTION, DEBOGAGE ET CORRECTION D’UN PROGRAMME C | rédigée, à aligner | tle-c-info-r24 (V) |
+| 25 | GÉNÉRALITÉS SUR LES SGBD | rédigée, à aligner | tle-c-info-r25 (V) |
+| 26 | DEFINITION DES DONNEES EN SQL | rédigée, à aligner | tle-c-info-r26 (V) |
+| 27 | MANIPULATION DES DONNÉES DANS UNE BD AVEC SQL | rédigée, à aligner | tle-c-info-r27 (V) |
+| 28 | CREATION GRAPHIQUE D’UNE BASE DE DONNEES AVEC MS ACCESS | rédigée, à aligner | tle-c-info-r28 (V) |
 
 </details>
 
@@ -5322,90 +5324,90 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Réception des textes : Etude des paratextes et lecture du texte ouvroir du Vieu… | rédigée | tle-d-francais-vieux-negre-medaille-paratextes (V) |
-| 2 | Langue française : Communication : Le référent et ses substituts | rédigée | tle-d-francais-referent (V) |
-| 3 | Production des textes : Dissertation : Analyse du sujet et formulation de la pr… | rédigée | tle-d-francais-dissertation (V) |
-| 4 | Langue française : Morphosyntaxe : La valeur des modes et des temps : Le mode s… | rédigée | tle-d-francais-subjonctif (V) |
-| 5 | Langue française : Stylistique/Rhétorique : Le texte narratif : caractéristique… | rédigée | tle-d-francais-narratif (V) |
-| 6 | Production des textes : la dissertation : recherche des idées | rédigée | tle-d-francais-recherche-idees (V) |
-| 7 | Langue française : Sémantique/Lexicologie : La néologie de sens | rédigée | tle-d-francais-neologie-sens (V) |
-| 8 | Langue française : Stylistique/Rhétorique : Le texte narratif : les types de fo… | rédigée | tle-d-francais-focalisation (V) |
-| 9 | Production des textes : Elaboration d’un plan détaillé de dissertation | rédigée | tle-d-francais-plan-detaille (V) |
+| 1 | Réception des textes : Etude des paratextes et lecture du texte ouvroir du Vieu… | rédigée, à aligner | tle-d-francais-vieux-negre-medaille-paratextes (V) |
+| 2 | Langue française : Communication : Le référent et ses substituts | rédigée, à aligner | tle-d-francais-referent (V) |
+| 3 | Production des textes : Dissertation : Analyse du sujet et formulation de la pr… | rédigée, à aligner | tle-d-francais-dissertation (V) |
+| 4 | Langue française : Morphosyntaxe : La valeur des modes et des temps : Le mode s… | rédigée, à aligner | tle-d-francais-subjonctif (V) |
+| 5 | Langue française : Stylistique/Rhétorique : Le texte narratif : caractéristique… | rédigée, à aligner | tle-d-francais-narratif (V) |
+| 6 | Production des textes : la dissertation : recherche des idées | rédigée, à aligner | tle-d-francais-recherche-idees (V) |
+| 7 | Langue française : Sémantique/Lexicologie : La néologie de sens | rédigée, à aligner | tle-d-francais-neologie-sens (V) |
+| 8 | Langue française : Stylistique/Rhétorique : Le texte narratif : les types de fo… | rédigée, à aligner | tle-d-francais-focalisation (V) |
+| 9 | Production des textes : Elaboration d’un plan détaillé de dissertation | rédigée, à aligner | tle-d-francais-plan-detaille (V) |
 | 10 | Réception des textes : Le vieux nègre et la médaille : Contrôle de lecture, com… | non-leçon |  |
-| 11 | Production des textes : Activités d’intégration sur la dissertation : Analyse d… | rédigée | tle-d-francais-integration-dissertation-analyse-idees (V) |
-| 12 | Production des textes : Activités d’intégration sur la dissertation : Elaborati… | rédigée | tle-d-francais-integration-dissertation-plan-detaille (V) |
+| 11 | Production des textes : Activités d’intégration sur la dissertation : Analyse d… | rédigée, à aligner | tle-d-francais-integration-dissertation-analyse-idees (V) |
+| 12 | Production des textes : Activités d’intégration sur la dissertation : Elaborati… | rédigée, à aligner | tle-d-francais-integration-dissertation-plan-detaille (V) |
 | 13 | Compte rendu et remédiation | non-leçon |  |
 | 14 | Remédiation | non-leçon |  |
 | 15 | Réception des textes : Le vieux nègre et la médaille : Lecture méthodique n°1 | lecture |  |
-| 16 | Langue française : Communication : Les contenus manifestes et les contenus late… | rédigée | tle-d-francais-contenus-latents (V) |
-| 17 | Production des textes : Dissertation : Rédaction de l’introduction | rédigée | tle-d-francais-introduction-dissertation (V) |
+| 16 | Langue française : Communication : Les contenus manifestes et les contenus late… | rédigée, à aligner | tle-d-francais-contenus-latents (V) |
+| 17 | Production des textes : Dissertation : Rédaction de l’introduction | rédigée, à aligner | tle-d-francais-introduction-dissertation (V) |
 | 18 | Réception des textes : Le vieux nègre et la médaille : Lecture méthodique n°2 | lecture |  |
-| 19 | Langue française : Morphosyntaxe : Les outils de liaison dans la phrase (conjon… | rédigée | tle-d-francais-liaisons (V) |
-| 20 | Production des textes : Dissertation : Rédaction d’un paragraphe | rédigée | tle-d-francais-paragraphe-dissertation (V) |
+| 19 | Langue française : Morphosyntaxe : Les outils de liaison dans la phrase (conjon… | rédigée, à aligner | tle-d-francais-liaisons (V) |
+| 20 | Production des textes : Dissertation : Rédaction d’un paragraphe | rédigée, à aligner | tle-d-francais-paragraphe-dissertation (V) |
 | 21 | Réception des textes : Le vieux nègre et la médaille : Lecture méthodique n°3 | lecture |  |
-| 22 | n Langue française : Stylistique/Rhétorique : Le texte argumentatif : stratégies | rédigée | tle-d-francais-strategies-argumentatives (V) |
-| 23 | : Production des textes : rédaction de la conclusion | rédigée | tle-d-francais-conclusion-dissertation (V) |
-| 24 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée | tle-d-francais-integration-dissertation-introduction (V) |
-| 25 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée | tle-d-francais-integration-dissertation-paragraphe (V) |
-| 26 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée | tle-d-francais-integration-dissertation-conclusion (V) |
+| 22 | n Langue française : Stylistique/Rhétorique : Le texte argumentatif : stratégies | rédigée, à aligner | tle-d-francais-strategies-argumentatives (V) |
+| 23 | : Production des textes : rédaction de la conclusion | rédigée, à aligner | tle-d-francais-conclusion-dissertation (V) |
+| 24 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée, à aligner | tle-d-francais-integration-dissertation-introduction (V) |
+| 25 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée, à aligner | tle-d-francais-integration-dissertation-paragraphe (V) |
+| 26 | Production des textes : Activités d’intégration sur la dissertation (Rédaction … | rédigée, à aligner | tle-d-francais-integration-dissertation-conclusion (V) |
 | 27 | Réception des textes : Le vieux nègre et la médaille : Lecture méthodique n°4 | lecture |  |
 | 28 | Compte rendu et Remédiation | non-leçon |  |
 | 29 | Remédiation | non-leçon |  |
 | 30 | Réception des textes : Le vieux nègre et la médaille : Lecture méthodique n°5 | lecture |  |
 | 31 | Langue française : Sémantique / Lexicologie : Les emprunts | rédigée | tle-d-francais-emprunts (V) |
-| 32 | Production des textes : Contraction de texte : Structure argumentative du texte | rédigée | tle-d-francais-contraction-structure-argumentative (V) |
+| 32 | Production des textes : Contraction de texte : Structure argumentative du texte | rédigée, à aligner | tle-d-francais-contraction-structure-argumentative (V) |
 | 33 | : Réception des textes : Le vieux nègre et la médaille : Exposé | manquante |  |
-| 34 | Langue française : Communication : Les énoncés constatifs et les énoncés perfor… | rédigée | tle-d-francais-constatifs-performatifs (V) |
+| 34 | Langue française : Communication : Les énoncés constatifs et les énoncés perfor… | rédigée, à aligner | tle-d-francais-constatifs-performatifs (V) |
 | 35 | Production des textes : Contraction de texte : Technique de réduction | rédigée | tle-d-francais-contraction-resume (V) |
-| 36 | Réception des textes : Le vieux nègre et la médaille : Inscription de l’œuvre s… | rédigée | tle-d-francais-vieux-negre-medaille-contexte (V) |
-| 37 | 39 : Langue française : Stylistique /Rhétorique : Le texte descriptif : caracté… | rédigée | tle-d-francais-texte-descriptif (V) |
+| 36 | Réception des textes : Le vieux nègre et la médaille : Inscription de l’œuvre s… | rédigée, à aligner | tle-d-francais-vieux-negre-medaille-contexte (V) |
+| 37 | 39 : Langue française : Stylistique /Rhétorique : Le texte descriptif : caracté… | rédigée, à aligner | tle-d-francais-texte-descriptif (V) |
 | 38 | Réception des textes : Le vieux nègre et la médaille : Bilan de l’étude de l’œu… | non-leçon |  |
-| 39 | Production des textes : Activités d’intégration sur la contraction de texte (St… | rédigée | tle-d-francais-integration-contraction-structure-resume (V) |
-| 40 | Production des textes : Activités d’intégration sur la contraction de texte (Ré… | rédigée | tle-d-francais-integration-contraction-resume (V) |
-| 41 | Réception des textes : Les activités augurales de Ngum a Jemea et lecture du te… | rédigée | tle-d-francais-ngum-a-jemea-activites-augurales (V) |
+| 39 | Production des textes : Activités d’intégration sur la contraction de texte (St… | rédigée, à aligner | tle-d-francais-integration-contraction-structure-resume (V) |
+| 40 | Production des textes : Activités d’intégration sur la contraction de texte (Ré… | rédigée, à aligner | tle-d-francais-integration-contraction-resume (V) |
+| 41 | Réception des textes : Les activités augurales de Ngum a Jemea et lecture du te… | rédigée, à aligner | tle-d-francais-ngum-a-jemea-activites-augurales (V) |
 | 42 | Compte rendu et remédiation | non-leçon |  |
 | 43 | Remédiation | non-leçon |  |
-| 44 | Langue française : Communication : Les actes locutoire, illocutoire et perlocut… | rédigée | tle-d-francais-actes-de-langage (V) |
-| 45 | Langue française : Morphosyntaxe : Les liaisons dans la phrase : adverbe, locut… | rédigée | tle-d-francais-liaisons-adverbes (V) |
+| 44 | Langue française : Communication : Les actes locutoire, illocutoire et perlocut… | rédigée, à aligner | tle-d-francais-actes-de-langage (V) |
+| 45 | Langue française : Morphosyntaxe : Les liaisons dans la phrase : adverbe, locut… | rédigée, à aligner | tle-d-francais-liaisons-adverbes (V) |
 | 46 | Production des textes : contraction de texte : structure argumentative du texte | doublon (rang 32) |  |
 | 47 | Réception des textes : Ngum a Jemea : Contrôle de lecture et compte rendu | non-leçon |  |
-| 48 | Langue française : Sémantique / Lexicologie : L’hypéronymie, l’hyponymie | rédigée | tle-d-francais-hyperonymie (V) |
+| 48 | Langue française : Sémantique / Lexicologie : L’hypéronymie, l’hyponymie | rédigée, à aligner | tle-d-francais-hyperonymie (V) |
 | 49 | Production des textes : Contraction de texte : technique d’analyse | rédigée | tle-d-francais-contraction-analyse (V) |
 | 50 | Réception des textes : Ngum a Jemea : Négociation du projet d’étude | non-leçon |  |
-| 51 | Langue française ; Stylistique/Rhétorique : Le texte théâtral : monologue, dial… | rédigée | tle-d-francais-texte-theatral (V) |
-| 52 | Production des textes : Contraction de texte : Rédaction de l’analyse | rédigée | tle-d-francais-contraction-redaction-analyse (V) |
+| 51 | Langue française ; Stylistique/Rhétorique : Le texte théâtral : monologue, dial… | rédigée, à aligner | tle-d-francais-texte-theatral (V) |
+| 52 | Production des textes : Contraction de texte : Rédaction de l’analyse | rédigée, à aligner | tle-d-francais-contraction-redaction-analyse (V) |
 | 53 | Réception des textes : Ngum a Jemea : Lecture méthodique 1 | lecture |  |
-| 54 | Production des textes : Activités d’intégration sur la contraction de texte : S… | rédigée | tle-d-francais-integration-contraction-structure-analyse (V) |
-| 55 | Production des textes : Activités d’intégration sur la contraction de texte : R… | rédigée | tle-d-francais-integration-contraction-analyse (V) |
-| 56 | Langue française : Morphosyntaxe : La valeur des temps et des modes : l’impérat… | rédigée | tle-d-francais-valeurs-imperatif (V) |
+| 54 | Production des textes : Activités d’intégration sur la contraction de texte : S… | rédigée, à aligner | tle-d-francais-integration-contraction-structure-analyse (V) |
+| 55 | Production des textes : Activités d’intégration sur la contraction de texte : R… | rédigée, à aligner | tle-d-francais-integration-contraction-analyse (V) |
+| 56 | Langue française : Morphosyntaxe : La valeur des temps et des modes : l’impérat… | rédigée, à aligner | tle-d-francais-valeurs-imperatif (V) |
 | 57 | Compte rendu et remédiation | non-leçon |  |
 | 58 | Remédiation | non-leçon |  |
 | 59 | Réception des textes : Ngum a Jemea : Lecture méthodique 2 | lecture |  |
-| 60 | Langue française : Sémantique/Lexicologie : Synonymie, antonymie | rédigée | tle-d-francais-synonymie-antonymie (V) |
-| 61 | Production des textes : Discussion : Analyse d’un sujet de discussion | rédigée | tle-d-francais-discussion-analyse-sujet (V) |
+| 60 | Langue française : Sémantique/Lexicologie : Synonymie, antonymie | rédigée, à aligner | tle-d-francais-synonymie-antonymie (V) |
+| 61 | Production des textes : Discussion : Analyse d’un sujet de discussion | rédigée, à aligner | tle-d-francais-discussion-analyse-sujet (V) |
 | 62 | Réception des textes : Ngum a Jemea : Lecture méthodique n°3 | lecture |  |
 | 63 | Langue française : Stylistique/Rhétorique : Les tonalités tragique, dramatique … | rédigée | tle-d-francais-tonalites (V) |
-| 64 | Production des textes : Discussion : Recherche des idées | rédigée | tle-d-francais-discussion-recherche-idees (V) |
+| 64 | Production des textes : Discussion : Recherche des idées | rédigée, à aligner | tle-d-francais-discussion-recherche-idees (V) |
 | 65 | Réception des textes : Ngum a Jemea : Lecture méthodique n°4 | lecture |  |
-| 66 | Langue française : Sémantique/Lexicologie : Abréviations : troncation, contract… | rédigée | tle-d-francais-abreviations (V) |
-| 67 | Production des textes : Discussion : Elaboration d’un plan détaillé | rédigée | tle-d-francais-discussion-plan-detaille (V) |
-| 68 | Langue française : Stylistique/Rhétorique : Les tonalités épique et polémique | rédigée | tle-d-francais-tonalites-epique-polemique (V) |
-| 69 | Production des textes : Activités d’intégration : Analyse d’un sujet de discuss… | rédigée | tle-d-francais-integration-discussion-analyse-idees (V) |
-| 70 | Production des textes : Activités d’intégration : Elaboration d’un plan détaillé | rédigée | tle-d-francais-integration-discussion-plan-detaille (V) |
+| 66 | Langue française : Sémantique/Lexicologie : Abréviations : troncation, contract… | rédigée, à aligner | tle-d-francais-abreviations (V) |
+| 67 | Production des textes : Discussion : Elaboration d’un plan détaillé | rédigée, à aligner | tle-d-francais-discussion-plan-detaille (V) |
+| 68 | Langue française : Stylistique/Rhétorique : Les tonalités épique et polémique | rédigée, à aligner | tle-d-francais-tonalites-epique-polemique (V) |
+| 69 | Production des textes : Activités d’intégration : Analyse d’un sujet de discuss… | rédigée, à aligner | tle-d-francais-integration-discussion-analyse-idees (V) |
+| 70 | Production des textes : Activités d’intégration : Elaboration d’un plan détaillé | rédigée, à aligner | tle-d-francais-integration-discussion-plan-detaille (V) |
 | 71 | Réception des textes : Ngum a Jemea : Lecture méthodique 5 | lecture |  |
 | 72 | Compte rendu et remédiation | non-leçon |  |
 | 73 | Remédiation | non-leçon |  |
 | 74 | Réception des textes : Exposé sur un thème de Ngum a Jemea | manquante |  |
-| 75 | Langue française : Sémantique/Lexicologie : Les relations lexicales : paronymie… | rédigée | tle-d-francais-paronymie (V) |
-| 76 | Production des textes : Discussion : Rédaction de l’introduction | rédigée | tle-d-francais-discussion-introduction (V) |
-| 77 | Réception des textes : Ngum a Jemea : Inscription de l’œuvre dans son contexte | rédigée | tle-d-francais-ngum-a-jemea-contexte (V) |
-| 78 | Production des textes : Discussion : Rédaction du paragraphe | rédigée | tle-d-francais-discussion-paragraphe-argumentatif (V) |
+| 75 | Langue française : Sémantique/Lexicologie : Les relations lexicales : paronymie… | rédigée, à aligner | tle-d-francais-paronymie (V) |
+| 76 | Production des textes : Discussion : Rédaction de l’introduction | rédigée, à aligner | tle-d-francais-discussion-introduction (V) |
+| 77 | Réception des textes : Ngum a Jemea : Inscription de l’œuvre dans son contexte | rédigée, à aligner | tle-d-francais-ngum-a-jemea-contexte (V) |
+| 78 | Production des textes : Discussion : Rédaction du paragraphe | rédigée, à aligner | tle-d-francais-discussion-paragraphe-argumentatif (V) |
 | 79 | Réception des textes : Ngum a Jemea : Bilan de l’étude de l’œuvre | non-leçon |  |
-| 80 | Langue française : Stylistique/Rhétorique : Le texte explicatif : caractéristiq… | rédigée | tle-d-francais-texte-explicatif-visees (V) |
-| 81 | Production des textes : Discussion : Rédaction de la conclusion | rédigée | tle-d-francais-discussion-conclusion (V) |
-| 82 | Production des textes : Activités d’intégration : Rédaction de l’introduction d… | rédigée | tle-d-francais-integration-discussion-introduction (V) |
-| 83 | Production des textes : Activités d’intégration : Rédaction du paragraphe | rédigée | tle-d-francais-integration-discussion-paragraphe (V) |
-| 84 | Production des textes : Activités d’intégration : Rédaction de la conclusion | rédigée | tle-d-francais-integration-discussion-conclusion (V) |
+| 80 | Langue française : Stylistique/Rhétorique : Le texte explicatif : caractéristiq… | rédigée, à aligner | tle-d-francais-texte-explicatif-visees (V) |
+| 81 | Production des textes : Discussion : Rédaction de la conclusion | rédigée, à aligner | tle-d-francais-discussion-conclusion (V) |
+| 82 | Production des textes : Activités d’intégration : Rédaction de l’introduction d… | rédigée, à aligner | tle-d-francais-integration-discussion-introduction (V) |
+| 83 | Production des textes : Activités d’intégration : Rédaction du paragraphe | rédigée, à aligner | tle-d-francais-integration-discussion-paragraphe (V) |
+| 84 | Production des textes : Activités d’intégration : Rédaction de la conclusion | rédigée, à aligner | tle-d-francais-integration-discussion-conclusion (V) |
 | 85 | Compte rendu et remédiation | non-leçon |  |
 | 86 | Remédiation | non-leçon |  |
 
@@ -5417,21 +5419,21 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 |---:|---|---|---|
 | 1 | Listening: Texts about undergoing a job interview. | manquante |  |
 | 2 | Grammar: Revise the problem areas in grammar. | manquante |  |
-| 3 | Vocabulary: Words and expression related to undergoing a job interview. | rédigée | tle-d-anglais-job-interview (V) |
+| 3 | Vocabulary: Words and expression related to undergoing a job interview. | rédigée, à aligner | tle-d-anglais-job-interview (V) |
 | 4 | Speaking: Exchanges information about applying for a passport. | manquante |  |
-| 5 | Grammar: Review tenses in the previous years + present perfect continuous and f… | rédigée | tle-d-anglais-tenses (V) |
-| 6 | Vocabulary: Words and expressions related to applying for a passport. | rédigée | tle-d-anglais-passport (V) |
-| 7 | Reading: Texts on recreational activities. | rédigée | tle-d-anglais-reading-recreation (V) |
-| 8 | Grammar: Revise question tags. | rédigée | tle-d-anglais-question-tags (V) |
+| 5 | Grammar: Review tenses in the previous years + present perfect continuous and f… | rédigée, à aligner | tle-d-anglais-tenses (V) |
+| 6 | Vocabulary: Words and expressions related to applying for a passport. | rédigée, à aligner | tle-d-anglais-passport (V) |
+| 7 | Reading: Texts on recreational activities. | rédigée, à aligner | tle-d-anglais-reading-recreation (V) |
+| 8 | Grammar: Revise question tags. | rédigée, à aligner | tle-d-anglais-question-tags (V) |
 | 9 | Vocabulary: Words and expressions related to recreational activities. | manquante |  |
-| 10 | Grammar: Phrasal verbs and prepositional phrases. | rédigée | tle-d-anglais-phrasal-verbs (V) |
+| 10 | Grammar: Phrasal verbs and prepositional phrases. | rédigée, à aligner | tle-d-anglais-phrasal-verbs (V) |
 | 11 | Words and expressions related to anticipating one's second language needs at wo… | manquante |  |
 | 12 | Writing: Writes compositions about anticipating one's second language needs at … | rédigée | tle-d-anglais-writing-second-language-work (V) |
 | 13 | INTEGRATION ACTIVITIES/ EVALUATION /REMEDIATION | non-leçon |  |
 | 14 | Listening: Texts on comparing prices or quality to determine the best buys for … | manquante |  |
-| 15 | Grammar: Adverbs (for, since, ago, after, afterwards, etc.). | rédigée | tle-d-anglais-adverbs-time (V) |
-| 16 | Vocabulary: Words and expressions related to comparing prices or quality to det… | rédigée | tle-d-anglais-best-buys (V) |
-| 17 | Speaking: Exchanges information about using banking services. | rédigée | tle-d-anglais-banking (V) |
+| 15 | Grammar: Adverbs (for, since, ago, after, afterwards, etc.). | rédigée, à aligner | tle-d-anglais-adverbs-time (V) |
+| 16 | Vocabulary: Words and expressions related to comparing prices or quality to det… | rédigée, à aligner | tle-d-anglais-best-buys (V) |
+| 17 | Speaking: Exchanges information about using banking services. | rédigée, à aligner | tle-d-anglais-banking (V) |
 | 18 | Grammar: Complex sentences: coordination, subordination. | rédigée | tle-d-anglais-complex-sentences (V) |
 | 19 | Vocabulary: Words and expressions related to banking services. | manquante |  |
 | 20 | Reading: Texts on helping with fund-raising activities/support groups in the ac… | rédigée | tle-d-anglais-reading-fund-raising (V) |
@@ -5492,11 +5494,11 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 2 | Nombres complexes conjugués | rédigée | tle-d-maths-r02 (V) |
 | 3 | Module d’un nombre complexe | rédigée | tle-d-maths-r03 (V) |
 | 4 | Équations de degré 2 et 3 dans C | rédigée | tle-d-maths-r04 (V) |
-| 5 | Limites des fonctions trigonométriques et des fonctions irrationnelles | rédigée | tle-d-maths-r05 (V) |
+| 5 | Limites des fonctions trigonométriques et des fonctions irrationnelles | rédigée, à aligner | tle-d-maths-r05 (V) |
 | 6 | Fonction continue sur un intervalle | rédigée | tle-d-maths-r06 (V) |
 | 7 | Fonction continue et strictement monotone | rédigée | tle-d-maths-r07 (V) |
 | 8 | Dérivabilité de la bijection réciproque et inégalités des accroissements finis | rédigée | tle-d-maths-r08 (V) |
-| 9 | Représentations graphiques des fonctions | rédigée | tle-d-maths-r09 (V) |
+| 9 | Représentations graphiques des fonctions | rédigée, à aligner | tle-d-maths-r09 (V) |
 | 10 | Tableaux à des effectifs et nuage de points | rédigée | tle-d-maths-r10 (V) |
 | 11 | Ajustements linéaires | rédigée | tle-d-maths-r11 (V) |
 | 12 | Raisonnement par récurrence | rédigée | tle-d-maths-r12 (V) |
@@ -5554,7 +5556,7 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 16 | généralités sur les systèmes oscillants | rédigée | tle-d-physique-r16 (V) |
 | 17 | Pendule simple - Oscillations amorties | rédigée | tle-d-physique-r17 (V) |
 | 18 | Symbole normalisé - Charge et décharge - Capacité - Expression de l'énergie emm… | rédigée | tle-d-physique-r18 (V) |
-| 19 | Notion d'impédance - Tension efficace et maximale - Déphasage | rédigée | tle-d-physique-r19 (V) |
+| 19 | Notion d'impédance - Tension efficace et maximale - Déphasage | rédigée, à aligner | tle-d-physique-r19 (V) |
 | 20 | Stroboscopie | rédigée | tle-d-physique-r20 (V) |
 | 21 | Ondes progressives transversales et longitudinales | rédigée | tle-d-physique-r21 (V) |
 | 22 | Principe de superposition - Interférences | rédigée | tle-d-physique-r22 (V) |
@@ -5699,9 +5701,9 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 93 | Séance 93 : Apprentissage de l’intégration CA 18 | rédigée | tle-d-svt-r93 (V) |
 | 94 | Séance 94 : Production des biocarburants TP N° 26 : Technique de production des… | rédigée | tle-d-svt-r94 (V) |
 | 95 | Séance 95 : Apprentissage de l’intégration CA 19 | rédigée | tle-d-svt-r95 (V) |
-| 96 | Séance 96 : Valorisation des déchets papiers : Production des serviettes jetabl… | rédigée | tle-d-svt-r96 (V) |
-| 97 | Séance 97 : Valorisation des déchets plastiques et avantages de la valorisation… | rédigée | tle-d-svt-r97 (V) |
-| 98 | Séance 98 : Apprentissage de l’intégration CA 20 | rédigée | tle-d-svt-r98 (V) |
+| 96 | Séance 96 : Valorisation des déchets papiers : Production des serviettes jetabl… | rédigée, à aligner | tle-d-svt-r96 (V) |
+| 97 | Séance 97 : Valorisation des déchets plastiques et avantages de la valorisation… | rédigée, à aligner | tle-d-svt-r97 (V) |
+| 98 | Séance 98 : Apprentissage de l’intégration CA 20 | rédigée, à aligner | tle-d-svt-r98 (V) |
 
 </details>
 
@@ -5709,31 +5711,31 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | La diversité physique du Cameroun | rédigée | tle-d-geo-diversite-physique (V) |
-| 2 | TP1 : Construction d’une carte physique duCameroun | rédigée | tle-d-geo-tp-carte-physique (V) |
-| 3 | Les grands groupes humains | rédigée | tle-d-geo-groupes-humains (V) |
-| 4 | TP2 : Construction et lecture de la carte de la répartition de la population du… | rédigée | tle-d-geo-tp-carte-population (V) |
-| 5 | Les villes du Cameroun | rédigée | tle-d-geo-villes (V) |
-| 6 | L’agriculture traditionnelle : De grandes améliorations | rédigée | tle-d-geo-agriculture-traditionnelle (V) |
-| 7 | Les transformations de l’élevage et de la pêche traditionnelle | rédigée | tle-d-geo-elevage-peche (V) |
-| 8 | Dossier 1: Le role de l'Etat dans le développement des activités agropastorales… | rédigée | tle-d-geo-role-etat-agropastoral (V) |
-| 9 | L’évolution de l’artisanat | rédigée | tle-d-geo-artisanat (V) |
-| 10 | L’agriculture des grandes plantations | rédigée | tle-d-geo-grandes-plantations (V) |
-| 11 | Dossier 2 : La main d’œuvre dans les grandes plantations | rédigée | tle-d-geo-main-oeuvre-plantations (V) |
-| 12 | L’industrie | rédigée | tle-d-geo-industrie (V) |
-| 13 | TP3 : Construction d’un cercle | rédigée | tle-d-geo-tp-diagramme-circulaire (V) |
-| 14 | Les échanges inter-régionaux au Cameroun | rédigée | tle-d-geo-echanges-interregionaux (V) |
-| 15 | TP4 : Carte des flux inter-régionaux au Cameroun | rédigée | tle-d-geo-tp-carte-flux (V) |
-| 16 | Les facteurs de la mondialisation | rédigée | tle-d-geo-facteurs-mondialisation (V) |
-| 17 | Le fonctionnement de la mondialisation | rédigée | tle-d-geo-fonctionnement-mondialisation (V) |
-| 18 | Dossier 3 : Le commerce équitable | rédigée | tle-d-geo-commerce-equitable (V) |
-| 19 | Dossier 4 : Les problèmes liés à la mondialisation | rédigée | tle-d-geo-problemes-mondialisation (V) |
-| 20 | Les foyers moteurs de l’économie mondiale | rédigée | tle-d-geo-foyers-moteurs (V) |
-| 21 | Les foyers économiques en expansion | rédigée | tle-d-geo-foyers-expansion (V) |
-| 22 | Les pays au décollage économique difficile | rédigée | tle-d-geo-pays-decollage-difficile (V) |
-| 23 | TP5 : Les foyers de la mondialisation | rédigée | tle-d-geo-tp-foyers-mondialisation (V) |
-| 24 | Les échanges du Cameroun avec l’extérieur | rédigée | tle-d-geo-echanges-exterieurs (V) |
-| 25 | Dossier 5 : Les marchés frontaliers du Cameroun | rédigée | tle-d-geo-marches-frontaliers (V) |
+| 1 | La diversité physique du Cameroun | rédigée, à aligner | tle-d-geo-diversite-physique (V) |
+| 2 | TP1 : Construction d’une carte physique duCameroun | rédigée, à aligner | tle-d-geo-tp-carte-physique (V) |
+| 3 | Les grands groupes humains | rédigée, à aligner | tle-d-geo-groupes-humains (V) |
+| 4 | TP2 : Construction et lecture de la carte de la répartition de la population du… | rédigée, à aligner | tle-d-geo-tp-carte-population (V) |
+| 5 | Les villes du Cameroun | rédigée, à aligner | tle-d-geo-villes (V) |
+| 6 | L’agriculture traditionnelle : De grandes améliorations | rédigée, à aligner | tle-d-geo-agriculture-traditionnelle (V) |
+| 7 | Les transformations de l’élevage et de la pêche traditionnelle | rédigée, à aligner | tle-d-geo-elevage-peche (V) |
+| 8 | Dossier 1: Le role de l'Etat dans le développement des activités agropastorales… | rédigée, à aligner | tle-d-geo-role-etat-agropastoral (V) |
+| 9 | L’évolution de l’artisanat | rédigée, à aligner | tle-d-geo-artisanat (V) |
+| 10 | L’agriculture des grandes plantations | rédigée, à aligner | tle-d-geo-grandes-plantations (V) |
+| 11 | Dossier 2 : La main d’œuvre dans les grandes plantations | rédigée, à aligner | tle-d-geo-main-oeuvre-plantations (V) |
+| 12 | L’industrie | rédigée, à aligner | tle-d-geo-industrie (V) |
+| 13 | TP3 : Construction d’un cercle | rédigée, à aligner | tle-d-geo-tp-diagramme-circulaire (V) |
+| 14 | Les échanges inter-régionaux au Cameroun | rédigée, à aligner | tle-d-geo-echanges-interregionaux (V) |
+| 15 | TP4 : Carte des flux inter-régionaux au Cameroun | rédigée, à aligner | tle-d-geo-tp-carte-flux (V) |
+| 16 | Les facteurs de la mondialisation | rédigée, à aligner | tle-d-geo-facteurs-mondialisation (V) |
+| 17 | Le fonctionnement de la mondialisation | rédigée, à aligner | tle-d-geo-fonctionnement-mondialisation (V) |
+| 18 | Dossier 3 : Le commerce équitable | rédigée, à aligner | tle-d-geo-commerce-equitable (V) |
+| 19 | Dossier 4 : Les problèmes liés à la mondialisation | rédigée, à aligner | tle-d-geo-problemes-mondialisation (V) |
+| 20 | Les foyers moteurs de l’économie mondiale | rédigée, à aligner | tle-d-geo-foyers-moteurs (V) |
+| 21 | Les foyers économiques en expansion | rédigée, à aligner | tle-d-geo-foyers-expansion (V) |
+| 22 | Les pays au décollage économique difficile | rédigée, à aligner | tle-d-geo-pays-decollage-difficile (V) |
+| 23 | TP5 : Les foyers de la mondialisation | rédigée, à aligner | tle-d-geo-tp-foyers-mondialisation (V) |
+| 24 | Les échanges du Cameroun avec l’extérieur | rédigée, à aligner | tle-d-geo-echanges-exterieurs (V) |
+| 25 | Dossier 5 : Les marchés frontaliers du Cameroun | rédigée, à aligner | tle-d-geo-marches-frontaliers (V) |
 
 </details>
 
@@ -5741,23 +5743,23 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Le concept de Relations Internationales | rédigée | tle-d-ecm-r01 (V) |
-| 2 | Les Aspects et les formes de la coopération internationales | rédigée | tle-d-ecm-r02 (V) |
-| 3 | Dossier 1 : L’assistance humanitaire. | rédigée | tle-d-ecm-r03 (V) |
-| 4 | Les principes de la diplomatie camerounaise | rédigée | tle-d-ecm-r04 (V) |
-| 5 | le Cameroun et l’Organisation des nations unies | rédigée | tle-d-ecm-r05 (V) |
-| 6 | Dossier 2 : La participation du Cameroun dans les missions des Nations Unies | rédigée | tle-d-ecm-r06 (V) |
-| 7 | Le Cameroun et l’Union Européenne | rédigée | tle-d-ecm-r07 (V) |
-| 8 | Le Cameroun et l’organisation Internationale de la Francophonie, le Commonwealt… | rédigée | tle-d-ecm-r08 (V) |
-| 9 | Le Cameroun et la France, le Cameroun et la Grande Bretagne. | rédigée | tle-d-ecm-r09 (V) |
-| 10 | Le Cameroun et les pays asiatiques : la Chine, le Japon | rédigée | tle-d-ecm-r10 (V) |
-| 11 | Le Cameroun et les pays d’Amérique : USA, Brésil | rédigée | tle-d-ecm-r11 (V) |
-| 12 | Dossier 3 : L’aide au développement | rédigée | tle-d-ecm-r12 (V) |
-| 13 | Le Cameroun et l’Union Africaine | rédigée | tle-d-ecm-r13 (V) |
-| 14 | Le Cameroun dans sa sous- région | rédigée | tle-d-ecm-r14 (V) |
-| 15 | Dossier 4 : Le COPAX (Conseil de paix et sécurité de l’Afrique Centrale) | rédigée | tle-d-ecm-r15 (V) |
-| 16 | TD2 : La contribution du Cameroun dans la gestion des conflits en Afrique | rédigée | tle-d-ecm-r16 (V) |
-| 17 | Dossier 5 : Les problèmes du Cameroun dans les Relations Internationales | rédigée | tle-d-ecm-r17 (V) |
+| 1 | Le concept de Relations Internationales | rédigée, à aligner | tle-d-ecm-r01 (V) |
+| 2 | Les Aspects et les formes de la coopération internationales | rédigée, à aligner | tle-d-ecm-r02 (V) |
+| 3 | Dossier 1 : L’assistance humanitaire. | rédigée, à aligner | tle-d-ecm-r03 (V) |
+| 4 | Les principes de la diplomatie camerounaise | rédigée, à aligner | tle-d-ecm-r04 (V) |
+| 5 | le Cameroun et l’Organisation des nations unies | rédigée, à aligner | tle-d-ecm-r05 (V) |
+| 6 | Dossier 2 : La participation du Cameroun dans les missions des Nations Unies | rédigée, à aligner | tle-d-ecm-r06 (V) |
+| 7 | Le Cameroun et l’Union Européenne | rédigée, à aligner | tle-d-ecm-r07 (V) |
+| 8 | Le Cameroun et l’organisation Internationale de la Francophonie, le Commonwealt… | rédigée, à aligner | tle-d-ecm-r08 (V) |
+| 9 | Le Cameroun et la France, le Cameroun et la Grande Bretagne. | rédigée, à aligner | tle-d-ecm-r09 (V) |
+| 10 | Le Cameroun et les pays asiatiques : la Chine, le Japon | rédigée, à aligner | tle-d-ecm-r10 (V) |
+| 11 | Le Cameroun et les pays d’Amérique : USA, Brésil | rédigée, à aligner | tle-d-ecm-r11 (V) |
+| 12 | Dossier 3 : L’aide au développement | rédigée, à aligner | tle-d-ecm-r12 (V) |
+| 13 | Le Cameroun et l’Union Africaine | rédigée, à aligner | tle-d-ecm-r13 (V) |
+| 14 | Le Cameroun dans sa sous- région | rédigée, à aligner | tle-d-ecm-r14 (V) |
+| 15 | Dossier 4 : Le COPAX (Conseil de paix et sécurité de l’Afrique Centrale) | rédigée, à aligner | tle-d-ecm-r15 (V) |
+| 16 | TD2 : La contribution du Cameroun dans la gestion des conflits en Afrique | rédigée, à aligner | tle-d-ecm-r16 (V) |
+| 17 | Dossier 5 : Les problèmes du Cameroun dans les Relations Internationales | rédigée, à aligner | tle-d-ecm-r17 (V) |
 
 </details>
 
@@ -5765,24 +5767,24 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Histoire et tendances de la Philosophie africaine | rédigée | tle-d-philo-africaine (V) |
-| 2 | Des nouvelles thématiques : le vivre-ensemble, La gouvernance | rédigée | tle-d-philo-vivre-ensemble (V) |
-| 3 | Rappel des principes et des exigences méthodologiques de la dissertation philos… | rédigée | tle-d-philo-dissertation (V) |
+| 1 | Histoire et tendances de la Philosophie africaine | rédigée, à aligner | tle-d-philo-africaine (V) |
+| 2 | Des nouvelles thématiques : le vivre-ensemble, La gouvernance | rédigée, à aligner | tle-d-philo-vivre-ensemble (V) |
+| 3 | Rappel des principes et des exigences méthodologiques de la dissertation philos… | rédigée, à aligner | tle-d-philo-dissertation (V) |
 | 4 | TP de consolidation sur : L’introduction ; Le développement (la thèse, l’antith… | rédigée | tle-d-philo-tp-dissertation (V) |
-| 5 | Rappel des principes et des exigences méthodologiques de l’exercice sur texte p… | rédigée | tle-d-philo-texte (V) |
+| 5 | Rappel des principes et des exigences méthodologiques de l’exercice sur texte p… | rédigée, à aligner | tle-d-philo-texte (V) |
 | 6 | Travaux pratiques de consolidation sur les techniques de réponse aux questions. | rédigée | tle-d-philo-tp-questions (V) |
-| 7 | Nature, valeur et limites de la Conscience | rédigée | tle-d-philo-conscience (V) |
-| 8 | L’Inconscient, valeur et limites de la Psychanalyse | rédigée | tle-d-philo-inconscient (V) |
-| 9 | Le problème de la connaissance d’Autrui | rédigée | tle-d-philo-autrui (V) |
-| 10 | La morale : définition, quelques conceptions morales: Les morales de l’intérêt … | rédigée | tle-d-philo-morale (V) |
+| 7 | Nature, valeur et limites de la Conscience | rédigée, à aligner | tle-d-philo-conscience (V) |
+| 8 | L’Inconscient, valeur et limites de la Psychanalyse | rédigée, à aligner | tle-d-philo-inconscient (V) |
+| 9 | Le problème de la connaissance d’Autrui | rédigée, à aligner | tle-d-philo-autrui (V) |
+| 10 | La morale : définition, quelques conceptions morales: Les morales de l’intérêt … | rédigée, à aligner | tle-d-philo-morale (V) |
 | 11 | Les rapports avec autrui et la finalité de la morale | rédigée | tle-d-philo-autrui-finalite-morale (V) |
-| 12 | Définition des concepts de droit et justice | rédigée | tle-d-philo-droit-justice (V) |
+| 12 | Définition des concepts de droit et justice | rédigée, à aligner | tle-d-philo-droit-justice (V) |
 | 13 | Fondements du Droit (droit positif et justice) | rédigée | tle-d-philo-fondements-droit (V) |
 | 14 | Des différentes formes de justice à la justice comme valeur | rédigée | tle-d-philo-justice-valeur (V) |
 | 15 | Définition et fondement de l’Etat | rédigée | tle-d-philo-etat (V) |
-| 16 | Les formes de gouvernements | rédigée | tle-d-philo-formes-gouvernement (V) |
+| 16 | Les formes de gouvernements | rédigée, à aligner | tle-d-philo-formes-gouvernement (V) |
 | 17 | Rôle et finalité de l’Etat | rédigée | tle-d-philo-role-finalite-etat (V) |
-| 18 | Définition des concepts de liberté et de responsabilité | rédigée | tle-d-philo-liberte-responsabilite (V) |
+| 18 | Définition des concepts de liberté et de responsabilité | rédigée, à aligner | tle-d-philo-liberte-responsabilite (V) |
 | 19 | La liberté comme fondement de la responsabilité | rédigée | tle-d-philo-liberte-fondement-responsabilite (V) |
 | 20 | Définition des concepts : développement et sous-développement | rédigée | tle-d-philo-panafricanisme (V) |
 | 21 | Historique, objectifs et difficultés du panafricanisme comme philosophie du dév… | rédigée | tle-d-philo-panafricanisme-difficultes (V) |
@@ -5803,34 +5805,34 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Principes des modèles d’apprentissage automatique | rédigée | tle-d-info-r01 (V) |
-| 2 | IA générative — opportunités pour les études supérieures et le monde profession… | rédigée | tle-d-info-r02 (V) |
-| 3 | Cadre éthique, réglementaire et sécurité de l’IA | rédigée | tle-d-info-r03 (V) |
-| 4 | Projet de synthèse — concevoir une solution intégrant l’IA | rédigée | tle-d-info-r04 (V) |
-| 5 | SYSTEMES INFORMATIQUES ET LOGICIELS | rédigée | tle-d-info-r05 (V) |
-| 6 | COMPOSANTS ET PERIPHERIQUES D’UN SYSTÈME INFORMATIQUE | rédigée | tle-d-info-r06 (V) |
-| 7 | DYSFONCTIONNEMENTS ET RISQUES LIES A L’ENVIRONNEMENT INFORMATIQUE | rédigée | tle-d-info-r07 (V) |
-| 8 | PROTECTION ET MAINTENANCE DU MATERIEL INFORMATIQUE | rédigée | tle-d-info-r08 (V) |
-| 9 | CONCEPTION DU MODELE CONCEPTUEL DE DONNEES | rédigée | tle-d-info-r09 (V) |
-| 10 | PASSAGE DU MODÈLE CONCEPTUEL AU MODELE LOGIQUE DE DONNEES | rédigée | tle-d-info-r10 (V) |
-| 11 | STRUCTURES DE CONTRÔLE ET STRUCTURES DE DONNEES EN ALGORILTMIQUE | rédigée | tle-d-info-r11 (V) |
-| 12 | MANIPULATION DES TABLEAUX EN ALGORITHMIQUE | rédigée | tle-d-info-r12 (V) |
-| 13 | ALGORITHMES DE RECHERCHE DANS UN TABLEAU | rédigée | tle-d-info-r13 (V) |
-| 14 | DECOUVERTE ET MISE EN FORME D’UN TABLEUR | rédigée | tle-d-info-r14 (V) |
-| 15 | CALCULS ET EXPLOITATION DES DONNEES D’UN TABLEUR | rédigée | tle-d-info-r15 (V) |
-| 16 | PROTECTION ET IMPRESSION D’UNE FEUILLE DE CALCUL | rédigée | tle-d-info-r16 (V) |
-| 17 | TYPES, TOPOLOGIES ET ARCHITECTURES DES RÉSEAUX | rédigée | tle-d-info-r17 (V) |
-| 18 | SUPPORTS PHYSIQUES ET EQUIPEMENTS D’INTERCONNEXION | rédigée | tle-d-info-r18 (V) |
-| 19 | PROTOCOLES ET ADRESSAGE IP | rédigée | tle-d-info-r19 (V) |
-| 20 | CONFIGURATION D’UNE CARTE REEAU ET D’UN RESEAU INFORMATIQUE | rédigée | tle-d-info-r20 (V) |
-| 21 | INTRODUCTION À LA PROGRAMMATION EN C | rédigée | tle-d-info-r21 (V) |
-| 22 | STRUCTURES DE CONTRÔLE ET DE DONNEES EN C | rédigée | tle-d-info-r22 (V) |
-| 23 | TRADUCTION DES ALGORITHMES EN LANGAGE C | rédigée | tle-d-info-r23 (V) |
-| 24 | EXECUTION, DEBOGAGE ET CORRECTION D’UN PROGRAMME C | rédigée | tle-d-info-r24 (V) |
-| 25 | GÉNÉRALITÉS SUR LES SGBD | rédigée | tle-d-info-r25 (V) |
-| 26 | DEFINITION DES DONNEES EN SQL | rédigée | tle-d-info-r26 (V) |
-| 27 | MANIPULATION DES DONNÉES DANS UNE BD AVEC SQL | rédigée | tle-d-info-r27 (V) |
-| 28 | CREATION GRAPHIQUE D’UNE BASE DE DONNEES AVEC MS ACCESS | rédigée | tle-d-info-r28 (V) |
+| 1 | Principes des modèles d’apprentissage automatique | rédigée, à aligner | tle-d-info-r01 (V) |
+| 2 | IA générative — opportunités pour les études supérieures et le monde profession… | rédigée, à aligner | tle-d-info-r02 (V) |
+| 3 | Cadre éthique, réglementaire et sécurité de l’IA | rédigée, à aligner | tle-d-info-r03 (V) |
+| 4 | Projet de synthèse — concevoir une solution intégrant l’IA | rédigée, à aligner | tle-d-info-r04 (V) |
+| 5 | SYSTEMES INFORMATIQUES ET LOGICIELS | rédigée, à aligner | tle-d-info-r05 (V) |
+| 6 | COMPOSANTS ET PERIPHERIQUES D’UN SYSTÈME INFORMATIQUE | rédigée, à aligner | tle-d-info-r06 (V) |
+| 7 | DYSFONCTIONNEMENTS ET RISQUES LIES A L’ENVIRONNEMENT INFORMATIQUE | rédigée, à aligner | tle-d-info-r07 (V) |
+| 8 | PROTECTION ET MAINTENANCE DU MATERIEL INFORMATIQUE | rédigée, à aligner | tle-d-info-r08 (V) |
+| 9 | CONCEPTION DU MODELE CONCEPTUEL DE DONNEES | rédigée, à aligner | tle-d-info-r09 (V) |
+| 10 | PASSAGE DU MODÈLE CONCEPTUEL AU MODELE LOGIQUE DE DONNEES | rédigée, à aligner | tle-d-info-r10 (V) |
+| 11 | STRUCTURES DE CONTRÔLE ET STRUCTURES DE DONNEES EN ALGORILTMIQUE | rédigée, à aligner | tle-d-info-r11 (V) |
+| 12 | MANIPULATION DES TABLEAUX EN ALGORITHMIQUE | rédigée, à aligner | tle-d-info-r12 (V) |
+| 13 | ALGORITHMES DE RECHERCHE DANS UN TABLEAU | rédigée, à aligner | tle-d-info-r13 (V) |
+| 14 | DECOUVERTE ET MISE EN FORME D’UN TABLEUR | rédigée, à aligner | tle-d-info-r14 (V) |
+| 15 | CALCULS ET EXPLOITATION DES DONNEES D’UN TABLEUR | rédigée, à aligner | tle-d-info-r15 (V) |
+| 16 | PROTECTION ET IMPRESSION D’UNE FEUILLE DE CALCUL | rédigée, à aligner | tle-d-info-r16 (V) |
+| 17 | TYPES, TOPOLOGIES ET ARCHITECTURES DES RÉSEAUX | rédigée, à aligner | tle-d-info-r17 (V) |
+| 18 | SUPPORTS PHYSIQUES ET EQUIPEMENTS D’INTERCONNEXION | rédigée, à aligner | tle-d-info-r18 (V) |
+| 19 | PROTOCOLES ET ADRESSAGE IP | rédigée, à aligner | tle-d-info-r19 (V) |
+| 20 | CONFIGURATION D’UNE CARTE REEAU ET D’UN RESEAU INFORMATIQUE | rédigée, à aligner | tle-d-info-r20 (V) |
+| 21 | INTRODUCTION À LA PROGRAMMATION EN C | rédigée, à aligner | tle-d-info-r21 (V) |
+| 22 | STRUCTURES DE CONTRÔLE ET DE DONNEES EN C | rédigée, à aligner | tle-d-info-r22 (V) |
+| 23 | TRADUCTION DES ALGORITHMES EN LANGAGE C | rédigée, à aligner | tle-d-info-r23 (V) |
+| 24 | EXECUTION, DEBOGAGE ET CORRECTION D’UN PROGRAMME C | rédigée, à aligner | tle-d-info-r24 (V) |
+| 25 | GÉNÉRALITÉS SUR LES SGBD | rédigée, à aligner | tle-d-info-r25 (V) |
+| 26 | DEFINITION DES DONNEES EN SQL | rédigée, à aligner | tle-d-info-r26 (V) |
+| 27 | MANIPULATION DES DONNÉES DANS UNE BD AVEC SQL | rédigée, à aligner | tle-d-info-r27 (V) |
+| 28 | CREATION GRAPHIQUE D’UNE BASE DE DONNEES AVEC MS ACCESS | rédigée, à aligner | tle-d-info-r28 (V) |
 
 </details>
 

@@ -8,6 +8,8 @@
      doublon       même intitulé qu'un autre rang déjà rédigé de la même classe et matière (progression répétée) ;
      lecture       lecture méthodique ou suivie numérotée (« texte 3 ») : séance sur un texte choisi par le professeur ;
      manquante     vraie leçon du programme sans cours.
+   Une leçon rédigée est CONFORME au modèle des leçons approfondies (lecon.html, 16/11/2026) si elle porte une
+   situation-problème (L.enquete) résolue par des indices (p.fil) ; sinon elle est « à aligner ».
    Usage : node tools/couverture_lecons_examen.cjs [sortie.md]   (défaut : COUVERTURE_LECONS_EXAMEN.md)
    Outil de travail, hors déploiement. */
 'use strict';
@@ -54,7 +56,7 @@ for (const c of EXAM) for (const m of MATIERES) {
 const NON = /integration activities|evaluation|remediation|compte ?rendu|confrontation des productions|negociation du projet|controle de lecture|^titres des lecons|analyse de la tache|activites augurales|bilan (du|de l)/;
 const LM = /lecture methodique|texte ouvroir|^lecture suivie|expose n/;
 for (const o of R) {
-  if (o.ids.length) { o.etat = 'rédigée'; continue; }
+  if (o.ids.length) { o.etat = 'rédigée'; o.conforme = o.ids.some(i => L[i].enquete && (L[i].parties || []).some(p => p.fil)); continue; }
   const t = cle(o.titre);
   const meme = R.find(x => x.c === o.c && x.m === o.m && x.ids.length && cle(x.titre) === t);
   if (NON.test(t)) o.etat = 'non-leçon';
@@ -67,7 +69,9 @@ for (const o of R) {
 const ETATS = ['rédigée', 'non-leçon', 'doublon', 'lecture', 'manquante'];
 const agg = {};
 for (const o of R) { const k = o.c + '|' + o.m; const a = agg[k] = agg[k] || { c: o.c, nom: o.nom, tot: 0 }; a.tot++; a[o.etat] = (a[o.etat] || 0) + 1; }
+for (const o of R) if (o.etat === 'rédigée' && !o.conforme) agg[o.c + '|' + o.m].aligner = (agg[o.c + '|' + o.m].aligner || 0) + 1;
 const tot = {}; for (const e of ETATS) tot[e] = R.filter(o => o.etat === e).length;
+const nAl = R.filter(o => o.etat === 'rédigée' && !o.conforme).length;
 const esc = s => String(s).replace(/\|/g, '\\|').replace(/\s+/g, ' ');
 const court = (s, n) => { s = esc(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
 let md = `# Couverture des leçons d'Apprendre — classes d'examen\n\n` +
@@ -81,17 +85,18 @@ let md = `# Couverture des leçons d'Apprendre — classes d'examen\n\n` +
   `| doublon | ${tot.doublon} | même intitulé qu'un rang déjà rédigé (la progression répète la ligne) |\n` +
   `| lecture | ${tot.lecture} | lecture méthodique ou suivie numérotée (« texte 3 ») : le texte est choisi par le professeur |\n` +
   `| manquante | ${tot['manquante']} | vraie leçon du programme sans cours |\n\n` +
-  `## Tableau par classe et par matière\n\n| Classe | Matière | Rangs | Rédigées | Non-leçons | Doublons | Lectures | **Manquantes** |\n|---|---|---:|---:|---:|---:|---:|---:|\n`;
-for (const a of Object.values(agg)) md += `| ${a.c} | ${a.nom} | ${a.tot} | ${a['rédigée'] || 0} | ${a['non-leçon'] || 0} | ${a.doublon || 0} | ${a.lecture || 0} | **${a['manquante'] || 0}** |\n`;
+  `Parmi les ${tot['rédigée']} rangs rédigés, **${nAl} sont à aligner** : leur leçon n'a pas encore la structure des leçons approfondies (situation-problème résolue par indices, planches 2D/3D, dénouement chiffré).\n\n` +
+  `## Tableau par classe et par matière\n\n| Classe | Matière | Rangs | Rédigées | Non-leçons | Doublons | Lectures | **Manquantes** | **À aligner** |\n|---|---|---:|---:|---:|---:|---:|---:|---:|\n`;
+for (const a of Object.values(agg)) md += `| ${a.c} | ${a.nom} | ${a.tot} | ${a['rédigée'] || 0} | ${a['non-leçon'] || 0} | ${a.doublon || 0} | ${a.lecture || 0} | **${a['manquante'] || 0}** | **${a.aligner || 0}** |\n`;
 md += `\n## Détail, rang par rang\n\nPour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé), l'état et l'identifiant de la leçon (L = libre, V = à verrou).\n`;
 for (const c of EXAM) {
   md += `\n### ${c}\n`;
   for (const a of Object.values(agg).filter(a => a.c === c)) {
     const lignes = R.filter(o => o.c === c && o.nom === a.nom);
     md += `\n<details><summary>${a.nom} — ${a['rédigée'] || 0} rédigées sur ${a.tot} rangs, ${a['manquante'] || 0} manquantes</summary>\n\n| Rang | Intitulé | État | Leçon |\n|---:|---|---|---|\n`;
-    for (const o of lignes) md += `| ${o.rang} | ${court(o.titre, 80)} | ${o.etat}${o.renvoi ? ' (rang ' + o.renvoi + ')' : ''} | ${o.ids.length ? o.ids.map(i => i + (LIBRES.has(i) ? ' (L)' : ' (V)')).join(', ') : ''} |\n`;
+    for (const o of lignes) md += `| ${o.rang} | ${court(o.titre, 80)} | ${o.etat}${o.etat === 'rédigée' && !o.conforme ? ', à aligner' : ''}${o.renvoi ? ' (rang ' + o.renvoi + ')' : ''} | ${o.ids.length ? o.ids.map(i => i + (LIBRES.has(i) ? ' (L)' : ' (V)')).join(', ') : ''} |\n`;
     md += `\n</details>\n`;
   }
 }
 fs.writeFileSync(SORTIE, md);
-console.log(`${R.length} rangs : ` + ETATS.map(e => `${e} ${tot[e]}`).join(', ') + ` → ${path.relative(RAC, SORTIE)}`);
+console.log(`${R.length} rangs : ` + ETATS.map(e => `${e} ${tot[e]}`).join(', ') + `, à aligner ${nAl}` + ` → ${path.relative(RAC, SORTIE)}`);
