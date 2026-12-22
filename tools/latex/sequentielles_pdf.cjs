@@ -15,6 +15,44 @@
 const fs = require('fs');
 const path = require('path');
 const { compiler } = require('./compiler.cjs');
+const os = require('os');
+const crypto = require('crypto');
+const { spawnSync } = require('child_process');
+
+/* ── Figures : chaque <svg> de la source (papier millimétré, figure, capture de logiciel, carte, schéma)
+   devient un PDF vectoriel à sa taille exacte, imprimé par Chrome sans tête, puis \includegraphics.
+   Cache : un fichier par contenu (empreinte), dans le dossier temporaire. */
+const FIGS = path.join(os.tmpdir(), 'vrt-figs');
+function chrome() {
+  if (process.env.CHROME) return process.env.CHROME;
+  return ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find(f => fs.existsSync(f)) || 'chrome';
+}
+function tailleMm(svg) {
+  const w = /\bwidth="([\d.]+)mm"/.exec(svg), h = /\bheight="([\d.]+)mm"/.exec(svg);
+  if (w && h) return [+w[1], +h[1]];
+  const vb = /viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/.exec(svg);
+  if (!vb) return [120, 80];
+  const k = 120 / +vb[1];                       // viewBox en px : ramené à 120 mm de large
+  return [120, +vb[2] * k];
+}
+function figures(html) {
+  return html.replace(/<svg[\s\S]*?<\/svg>/g, svg => {
+    fs.mkdirSync(FIGS, { recursive: true });
+    const [w, h] = tailleMm(svg), id = 'fig-' + crypto.createHash('sha1').update(svg).digest('hex').slice(0, 16);
+    const pdf = path.join(FIGS, id + '.pdf');
+    if (!fs.existsSync(pdf)) {
+      const page = path.join(FIGS, id + '.html');
+      const corps = svg.replace(/\swidth="[^"]*"/, ' width="' + w + 'mm"').replace(/\sheight="[^"]*"/, ' height="' + h + 'mm"').replace(/\sstyle="[^"]*"/, '');
+      fs.writeFileSync(page, '<!doctype html><meta charset="utf-8"><style>@page{size:' + w + 'mm ' + (h + 0.2) + 'mm;margin:0}html,body{margin:0}svg{display:block}</style>' + corps);
+      const url = 'file:///' + page.replace(/\\/g, '/').replace(/ /g, '%20');
+      const r = spawnSync(chrome(), ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--print-to-pdf=' + pdf, url], { encoding: 'utf8' });
+      if (!fs.existsSync(pdf)) throw new Error('figure non convertie (Chrome) : ' + (r.stderr || '').slice(-200));
+    }
+    return '<img data-fig="' + id + '" data-w="' + Math.min(w, 178) + '">';
+  });
+}
+const FIG = n => { const id = /data-fig="([^"]+)"/.exec(n.at), w = /data-w="([\d.]+)"/.exec(n.at); return id ? '\\includegraphics[width=' + (+w[1]).toFixed(1) + 'mm]{' + id[1] + '.pdf}' : ''; };
 
 const R = path.resolve(__dirname, '..', '..');
 const ARGS = process.argv.slice(2);
@@ -85,6 +123,7 @@ function enLigne(enfants) {
       case 'sub': return '\\textsubscript{' + c + '}';
       case 'br': return '\\newline ';
       case 'u': return '\\underline{' + c + '}';
+      case 'img': return FIG(n) ? '\\par{\\centering ' + FIG(n) + '\\par}' : '';
       default: return c;
     }
   }).join('');
@@ -144,6 +183,9 @@ function bloc(n) {
           return (r ? '\\hspace*{' + (r * 0.5) + 'em}' : '') + (latex(l.trim()) || '~') + '\\par';
         }).join('\n') + '\n}\\medskip\n\n';
     }
+    case 'img': return FIG(n) ? '\\begin{center}' + FIG(n) + '\\end{center}\n\n' : '';
+    case 'figure': return '\\par\\nopagebreak[3]\n' + n.enfants.map(bloc).join('') + '\\medskip\n\n';
+    case 'figcaption': return '{\\centering\\small\\emph{' + enLigne(n.enfants).trim() + '}\\par}\n\n';
     case 'div': case 'section': case 'article': case 'blockquote': case 'span': case '#':
       return n.enfants.map(bloc).join('');
     default: {
@@ -162,7 +204,7 @@ function classeTeX(c) {
 function document(srcHtml, item) {
   const meta = JSON.parse((/<!--meta\s*(\{[\s\S]*?\})\s*-->/.exec(srcHtml) || [])[1] || '{}');
   const part = nom => { const m = new RegExp('<!--' + nom + '-->([\\s\\S]*?)<!--/' + nom + '-->').exec(srcHtml); return m ? m[1] : ''; };
-  const sujet = part('sujet').replace('<!--coupe-->', ''), corrige = part('corrige');
+  const sujet = figures(part('sujet').replace('<!--coupe-->', '')), corrige = figures(part('corrige'));
   if (sujet.length < 300 || corrige.length < 300) throw new Error('sujet ou corrigé absent');
   const A = arbre(sujet);
   // En-tête de la source : « Évaluation n° 1 » | matière · classe | durée · coef.
@@ -215,7 +257,7 @@ for (const item of liste) {
   if (recent && !TOUT) { sautes++; continue; }
   let tex;
   try { tex = document(fs.readFileSync(f, 'utf8'), item); } catch (e) { console.error('✗ ' + item.id + ' : ' + e.message); echecs++; continue; }
-  const e = compiler(tex, item.id, SORTIE);
+  const e = compiler(tex, item.id, SORTIE, FIGS);
   if (e) echecs++; else faits++;
 }
 console.log(`\n${faits} épreuve(s) compilée(s), ${sautes} déjà à jour, ${echecs} en échec → ${SORTIE}`);
