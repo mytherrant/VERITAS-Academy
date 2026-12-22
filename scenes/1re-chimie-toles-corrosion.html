@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les tôles de Bonabéri — Scènes vivantes | VÉRITAS</title>
+<meta name="description" content="Scène animée de chimie (1re C et D) : action des ions métalliques sur les métaux, couples oxydant-réducteur, classification électrochimique, corrosion du fer et protection par le zinc.">
+<link rel="icon" href="../VERITAS_favicon_512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="scene.css?v=20261113a">
+<!-- scene-tete -->
+<link rel="canonical" href="https://veritas-school.com/scenes/1re-chimie-toles-corrosion.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Les tôles de Bonabéri — Scènes vivantes | VÉRITAS">
+<meta property="og:description" content="Scène animée de chimie (1re C et D) : action des ions métalliques sur les métaux, couples oxydant-réducteur, classification électrochimique, corrosion du fer et protection par le zinc.">
+<meta property="og:url" content="https://veritas-school.com/scenes/1re-chimie-toles-corrosion.html">
+<meta property="og:image" content="https://veritas-school.com/og-image.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Les tôles de Bonabéri","description":"Scène animée de chimie (1re C et D) : action des ions métalliques sur les métaux, couples oxydant-réducteur, classification électrochimique, corrosion du fer et protection par le zinc.","url":"https://veritas-school.com/scenes/1re-chimie-toles-corrosion.html","inLanguage":"fr","learningResourceType":"Simulation interactive","educationalLevel":"Première","about":"Chimie","teaches":"Interpréter l’action d’un ion métallique sur un métal comme un transfert d’électrons, écrire les demi-équations d’un couple oxydant-réducteur, utiliser la classification électrochimique pour prévoir une réaction, et expliquer la corrosion du fer et sa protection par le zinc.","isAccessibleForFree":true,"interactivityType":"active","provider":{"@type":"EducationalOrganization","name":"Centre VÉRITAS","url":"https://veritas-school.com/"},"isPartOf":{"@type":"CollectionPage","name":"Scènes vivantes","url":"https://veritas-school.com/scenes/"}}</script>
+<!-- /scene-tete -->
+</head>
+<body>
+<noscript>Cette scène a besoin de JavaScript pour se jouer.</noscript>
+<script>
+window.SCENE = {
+  id: '1re-chimie-corrosion',
+  discipline: 'Chimie', niveau: '1re',
+  titre: 'Les tôles de Bonabéri',
+  tableau: ['Oxydoréduction', 'oxydant + n e⁻  ⇄  réducteur'],
+  decor: 'classe', lieu: 'Le laboratoire d’un lycée de Douala', moment: 'Une séance de travaux pratiques, en saison des pluies',
+  objectif: 'Interpréter l’action d’un ion métallique sur un métal comme un transfert d’électrons, écrire les demi-équations d’un couple oxydant-réducteur, utiliser la classification électrochimique pour prévoir une réaction, et expliquer la corrosion du fer et sa protection par le zinc.',
+  programme: 'Progression harmonisée 1re C et D · Chimie : action des acides et des ions métalliques sur les métaux, couples oxydant-réducteur, classification électrochimique, électrolyse, corrosion et protection des métaux',
+  jauges: [
+    { id: 'comprendre', nom: 'Transfert d’électrons compris', val: 10, couleur: '#1E499B' },
+    { id: 'toit', nom: 'État du toit', val: 30, couleur: '#C2551F' }
+  ],
+  personnages: {
+    prof: { nom: 'Mme Ewane, professeure de chimie', couleur: '#2E5A7A', look: { tenue: 'blouse', habit: '#F4F6FA', chemise: '#2E5A7A', bas: '#2B3A55', peau: 'fonce', cheveux: 'chignon', objet: 'dossier' } },
+    boris: { nom: 'Boris, élève de 1re C', couleur: '#1E499B', look: { metier: 'eleve', peau: 'fonce', cheveux: 'ras' } },
+    aicha: { nom: 'Aïcha, élève de 1re D', couleur: '#B03A6E', look: { metier: 'eleve', tenue: 'jupe', peau: 'brun', coiffe: 'voile', couleurCoiffe: '#B03A6E' } },
+    tonton: { nom: 'Tonton Mbappé, menuisier-couvreur', couleur: '#C2551F', look: { metier: 'ouvrier', peau: 'tresfonce', cheveux: 'court', coiffe: 'casque', objet: 'sac' } }
+  },
+  etapes: [
+    { t: 'recit', entre: ['prof', 'boris', 'aicha', 'tonton'], txt: 'À Bonabéri, au bord du Wouri, l’air est humide et salé. Tonton Mbappé, l’oncle de Boris, refait les toits du quartier. Il apporte au lycée deux morceaux de tôle : l’une est rongée de rouille, l’autre, posée la même année, brille encore.', objet: { i: 'document', lib: 'Deux tôles, deux destins' } },
+    { t: 'dit', qui: 'tonton', emo: 'doute', txt: 'Même pluie, même soleil, même année. Pourquoi l’une pourrit et pas l’autre ? Le vendeur m’a parlé de « tôle galvanisée »…' },
+    { t: 'dit', qui: 'prof', txt: 'La réponse tient dans un échange d’électrons entre métaux. On va le voir dans un tube à essais avant de revenir au toit.' },
+    { t: 'recit', txt: 'Aïcha plonge un clou en fer bien décapé dans une solution bleue de sulfate de cuivre. Quelques minutes plus tard, le clou se couvre d’un dépôt rouge et la solution pâlit.', jauges: { comprendre: 25 } },
+    { t: 'remarque', titre: 'Ce qui s’est passé dans le tube', txt: 'Les ions cuivre Cu²⁺ (bleus) ont pris des électrons au fer : ils sont devenus du cuivre métallique Cu (le dépôt rouge). Le fer a perdu des électrons : il est passé en solution sous forme d’ions Fe²⁺. Bilan : Fe + Cu²⁺ → Fe²⁺ + Cu. Le fer est OXYDÉ (il perd des électrons) ; les ions Cu²⁺ sont RÉDUITS (ils en gagnent).' },
+    { t: 'question', q: 'Dans cette réaction, quel est le réducteur ?',
+      options: [
+        { txt: 'Le fer Fe, qui cède des électrons.', ok: true, retour: 'Un réducteur cède des électrons : Fe → Fe²⁺ + 2 e⁻.' },
+        { txt: 'L’ion Cu²⁺, qui capte des électrons.', retour: 'Non : celui qui capte des électrons est l’oxydant. Cu²⁺ + 2 e⁻ → Cu.' }
+      ], jauges: { comprendre: 40 } },
+    { t: 'dit', qui: 'boris', txt: 'Et si on met un fil de cuivre dans une solution d’ions fer, le cuivre se recouvre de fer ?' },
+    { t: 'recit', txt: 'On essaie : rien ne se passe, même après une heure.' },
+    { t: 'remarque', titre: 'La classification électrochimique', txt: 'On classe les couples Mⁿ⁺/M par leur potentiel standard : Ag⁺/Ag (+0,80 V), Cu²⁺/Cu (+0,34 V), H⁺/H₂ (0 V), Fe²⁺/Fe (−0,44 V), Zn²⁺/Zn (−0,76 V), Al³⁺/Al (−1,66 V). Règle du gamma : l’oxydant le plus fort (en haut) réagit spontanément avec le réducteur le plus fort (en bas). Cu²⁺ attaque Fe ; Fe²⁺ n’attaque pas Cu.' },
+    { t: 'atelier', mode: 'tri', titre: 'Atelier · réaction spontanée ou non ?', consigne: 'Pour chaque expérience, prévois avec la classification si une réaction se produit.',
+      cats: ['Réaction spontanée', 'Aucune réaction'],
+      items: [
+        { txt: 'Lame de zinc dans une solution d’ions Cu²⁺', cat: 0 },
+        { txt: 'Fil de cuivre dans une solution d’ions Zn²⁺', cat: 1 },
+        { txt: 'Fil de cuivre dans une solution de nitrate d’argent', cat: 0 },
+        { txt: 'Fil d’argent dans une solution d’ions Cu²⁺', cat: 1 },
+        { txt: 'Clou en fer dans de l’acide chlorhydrique dilué', cat: 0 },
+        { txt: 'Fil de cuivre dans de l’acide chlorhydrique dilué', cat: 1 }
+      ],
+      bravo: 'Le cuivre est au-dessus de H⁺/H₂ : l’acide chlorhydrique ne l’attaque pas, alors qu’il attaque le fer avec dégagement de dihydrogène.', jauges: { comprendre: 60 } },
+    { t: 'dit', qui: 'aicha', txt: 'Alors la rouille du toit, c’est le fer qui s’oxyde. Mais qui lui prend ses électrons, sur un toit ?' },
+    { t: 'remarque', titre: 'La corrosion du fer', txt: 'Sur le toit, l’oxydant est le dioxygène dissous dans l’eau de pluie. Le fer est oxydé en ions Fe²⁺, puis en rouille, un oxyde de fer hydraté poreux qui ne protège pas le métal. L’eau salée de l’air marin conduit mieux le courant : la corrosion va plus vite à Bonabéri qu’à Garoua.' },
+    { t: 'atelier', mode: 'ordre', titre: 'Atelier · écrire le bilan', consigne: 'Remets dans l’ordre la méthode pour écrire l’équation d’oxydoréduction entre le zinc et les ions Cu²⁺.',
+      items: [
+        'Repérer les deux couples : Zn²⁺/Zn et Cu²⁺/Cu.',
+        'Écrire l’oxydation du réducteur : Zn → Zn²⁺ + 2 e⁻.',
+        'Écrire la réduction de l’oxydant : Cu²⁺ + 2 e⁻ → Cu.',
+        'Égaliser le nombre d’électrons échangés (ici, 2 de chaque côté).',
+        'Additionner et simplifier : Zn + Cu²⁺ → Zn²⁺ + Cu.'
+      ],
+      bravo: 'Les électrons n’apparaissent jamais dans l’équation-bilan : tous ceux cédés par le réducteur sont captés par l’oxydant.', jauges: { comprendre: 75 } },
+    { t: 'dit', qui: 'prof', txt: 'Maintenant, la tôle qui brille. Une tôle galvanisée est une tôle d’acier recouverte d’une couche de zinc.' },
+    { t: 'question', q: 'Une rayure met le fer à nu sur une tôle galvanisée. Que se passe-t-il ?',
+      options: [
+        { txt: 'Le zinc, meilleur réducteur que le fer, s’oxyde à sa place : le fer reste protégé.', ok: true, retour: 'Zn²⁺/Zn (−0,76 V) est sous Fe²⁺/Fe (−0,44 V) : le zinc cède ses électrons le premier. On dit qu’il est sacrifié.' },
+        { txt: 'Le fer rouille à l’endroit de la rayure, comme sur une tôle nue.', retour: 'Non : tant qu’il reste du zinc au contact, c’est lui qui s’oxyde.' },
+        { txt: 'Le zinc et le fer rouillent ensemble à la même vitesse.', retour: 'Non : le réducteur le plus fort réagit en premier.' }
+      ], jauges: { comprendre: 85, toit: 55 } },
+    { t: 'dit', qui: 'boris', txt: 'Et le fer-blanc des boîtes de conserve, recouvert d’étain ?' },
+    { t: 'remarque', titre: 'Étain et zinc : deux protections différentes', txt: 'Sn²⁺/Sn (−0,14 V) est au-dessus de Fe²⁺/Fe. L’étain protège le fer seulement tant que la couche est intacte. Si elle est rayée, c’est le fer qui s’oxyde, et plus vite encore. Le zinc, lui, protège même à travers une rayure. Les pêcheurs du Wouri vissent pour la même raison des blocs de zinc sur les pièces en acier de leurs moteurs : des anodes sacrificielles.' },
+    { t: 'choix', qui: 'tonton', q: 'Quel conseil donner à Tonton Mbappé pour les toits du quartier ?',
+      options: [
+        { txt: 'Poser des tôles galvanisées, les fixer avec des pointes galvanisées, et éviter tout contact direct avec du cuivre.', consequence: 'Le zinc protège l’acier, même rayé. Le contact avec le cuivre est évité, car il accélérerait l’oxydation du zinc puis celle du fer.', jauges: { toit: 35, comprendre: 10 } },
+        { txt: 'Prendre les tôles nues, moins chères, et les repeindre quand elles rouillent.', consequence: 'La peinture isole le fer tant qu’elle est intacte, mais la moindre écaille laisse la rouille progresser sous la couche.', jauges: { toit: -10 } }
+      ],
+      oeuvre: 'Protéger un métal, c’est empêcher son oxydation : en l’isolant (peinture, étain) ou en sacrifiant un métal plus réducteur (zinc).' },
+    { t: 'dit', qui: 'tonton', emo: 'joie', txt: 'Je comprends maintenant pourquoi le vendeur insistait. Le zinc se sacrifie pour mon toit !' },
+    { t: 'dit', qui: 'aicha', txt: 'Et tout ça se lit dans une simple classification. La chimie du tube à essais tient le toit du quartier.' }
+  ],
+  labo: {
+    titre: 'Laboratoire · combien de saisons tiendra le toit ?',
+    intro: 'Règle le revêtement de la tôle, l’humidité salée de l’air et l’état de la couche : le fer est-il protégé ?',
+    persos: ['prof', 'boris', 'aicha', 'tonton'],
+    curseurs: [
+      { id: 'zinc', nom: 'Couche de zinc sur la tôle', val: 20, bas: 'aucune', haut: 'épaisse' },
+      { id: 'sel', nom: 'Air humide et salé', val: 70, bas: 'sec (Garoua)', haut: 'marin (Bonabéri)' },
+      { id: 'rayures', nom: 'Rayures et clous non protégés', val: 40, bas: 'aucune', haut: 'nombreuses' }
+    ],
+    scenarios: [
+      { nom: 'La tôle rongée', icone: 'flamme', valeurs: { zinc: 0, sel: 85, rayures: 60 } },
+      { nom: 'La tôle galvanisée', icone: 'diplome', valeurs: { zinc: 80, sel: 85, rayures: 40 } },
+      { nom: 'Un toit à Garoua', icone: 'soleil', valeurs: { zinc: 0, sel: 10, rayures: 30 } }
+    ],
+    liens: [
+      { a: 'prof', b: 'tonton', type: 'confiance', lib: 'conseille', base: .5, poids: { zinc: .3 } },
+      { a: 'boris', b: 'aicha', type: 'alliance', lib: 'expérimentent', base: .5, poids: { zinc: .2 } },
+      { a: 'tonton', b: 'boris', type: 'confiance', lib: 'écoute', base: .4, poids: { zinc: .2, rayures: -.2 } }
+    ],
+    issue: function(v){
+      if(v.zinc >= 50){ return { niveau: 'ok', badge: 'Le zinc se sacrifie', recit: 'Même aux endroits rayés, le zinc s’oxyde à la place du fer. Le toit traverse les saisons des pluies.', apres: 'Le métal le plus réducteur s’oxyde le premier.', themes: ['classification', 'protection'] }; }
+      if(v.sel > 50 && v.rayures > 30){ return { niveau: 'ko', badge: 'La rouille gagne', recit: 'Air marin et fer à nu : le dioxygène dissous oxyde le fer, la rouille poreuse s’étend et la tôle se perce.', apres: 'L’eau salée accélère la corrosion du fer non protégé.', themes: ['corrosion'] }; }
+      if(v.sel <= 30){ return { niveau: 'moyen', badge: 'Une rouille lente', recit: 'Dans l’air sec du Nord, la corrosion avance lentement, mais elle avance : le fer nu finit par rouiller.', apres: 'Sans eau, l’oxydation du fer est lente, pas impossible.', themes: ['corrosion'] }; }
+      return { niveau: 'moyen', badge: 'Protection insuffisante', recit: 'Une fine couche de zinc ralentit la rouille, puis s’épuise : il faut une couche plus épaisse ou moins de rayures.', apres: 'Le zinc sacrifié finit par disparaître.', themes: ['protection'] };
+    }
+  },
+  quiz: [
+    { q: 'Un oxydant est une espèce chimique qui…', options: [
+      { txt: 'capte des électrons.', ok: true, retour: 'Oxydant + n e⁻ → réducteur.' },
+      { txt: 'cède des électrons.', retour: 'Non : c’est le réducteur qui cède des électrons.' } ] },
+    { q: 'Dans Fe + Cu²⁺ → Fe²⁺ + Cu, le fer est…', options: [
+      { txt: 'oxydé.', ok: true, retour: 'Il perd deux électrons.' },
+      { txt: 'réduit.', retour: 'Non : ce sont les ions Cu²⁺ qui sont réduits.' } ] },
+    { q: 'Un fil de cuivre plongé dans une solution d’ions Zn²⁺…', options: [
+      { txt: 'ne réagit pas.', ok: true, retour: 'Cu est un réducteur plus faible que Zn : pas de réaction spontanée.' },
+      { txt: 'se couvre de zinc.', retour: 'Non : c’est le zinc qui réduit les ions Cu²⁺, pas l’inverse.' } ] },
+    { q: 'Le zinc protège le fer d’une tôle galvanisée parce qu’il est…', options: [
+      { txt: 'un réducteur plus fort que le fer.', ok: true, retour: 'Il s’oxyde à sa place : protection par anode sacrificielle.' },
+      { txt: 'un oxydant plus fort que le fer.', retour: 'Non : il cède des électrons, c’est un réducteur.' } ] },
+    { q: 'L’acide chlorhydrique dilué attaque…', options: [
+      { txt: 'le fer et le zinc, pas le cuivre.', ok: true, retour: 'Seuls les métaux situés sous H⁺/H₂ dans la classification sont attaqués.' },
+      { txt: 'le cuivre, pas le fer.', retour: 'Non : le cuivre est au-dessus de H⁺/H₂.' } ] }
+  ],
+  bilan: {
+    retenir: [
+      'Oxydation : perte d’électrons ; réduction : gain d’électrons. Un couple oxydant-réducteur s’écrit Ox/Red, avec Ox + n e⁻ ⇄ Red.',
+      'Classification électrochimique (potentiels standard) : Ag⁺/Ag +0,80 V ; Cu²⁺/Cu +0,34 V ; H⁺/H₂ 0 V ; Fe²⁺/Fe −0,44 V ; Zn²⁺/Zn −0,76 V ; Al³⁺/Al −1,66 V.',
+      'Règle du gamma : l’oxydant le plus fort réagit spontanément avec le réducteur le plus fort.',
+      'Corrosion : le fer est oxydé par le dioxygène dissous ; l’eau salée l’accélère. Protection : isoler le métal (peinture, étain) ou sacrifier un métal plus réducteur (zinc).'
+    ],
+    ecrire: 'Rédigez un court rapport pour un couvreur : expliquez, équations à l’appui, pourquoi une tôle galvanisée résiste mieux qu’une tôle nue en bord de mer, et pourquoi une boîte en fer-blanc rayée rouille vite.'
+  }
+};
+</script>
+<script src="decors.js?v=20261113c"></script>
+<script src="scene.js?v=20261221fx"></script>
+<!-- scene-texte -->
+<details id="scene-texte" style="max-width:860px;margin:28px auto 40px;padding:0 16px;font:15px/1.6 Poppins,system-ui,sans-serif;color:#0C2A6A">
+<summary style="cursor:pointer;font-weight:600;padding:12px 0">Lire la scène en texte</summary>
+<article lang="fr">
+<h1>Les tôles de Bonabéri</h1>
+<p><b>Chimie · Première</b></p>
+<p><i>Dialogue fictif écrit pour la leçon. Les faits et les dates cités sont exacts.</i></p>
+<h3>Objectif</h3><p>Interpréter l’action d’un ion métallique sur un métal comme un transfert d’électrons, écrire les demi-équations d’un couple oxydant-réducteur, utiliser la classification électrochimique pour prévoir une réaction, et expliquer la corrosion du fer et sa protection par le zinc.</p>
+<p>Programme : Progression harmonisée 1re C et D · Chimie : action des acides et des ions métalliques sur les métaux, couples oxydant-réducteur, classification électrochimique, électrolyse, corrosion et protection des métaux</p>
+<p>Lieu : Le laboratoire d’un lycée de Douala · Une séance de travaux pratiques, en saison des pluies</p>
+<h3>Personnages</h3><ul><li>Mme Ewane, professeure de chimie</li><li>Boris, élève de 1re C</li><li>Aïcha, élève de 1re D</li><li>Tonton Mbappé, menuisier-couvreur</li></ul>
+<h3>La scène</h3>
+<p>À Bonabéri, au bord du Wouri, l’air est humide et salé. Tonton Mbappé, l’oncle de Boris, refait les toits du quartier. Il apporte au lycée deux morceaux de tôle : l’une est rongée de rouille, l’autre, posée la même année, brille encore.</p>
+<p><b>Tonton Mbappé, menuisier-couvreur</b> : Même pluie, même soleil, même année. Pourquoi l’une pourrit et pas l’autre ? Le vendeur m’a parlé de « tôle galvanisée »…</p>
+<p><b>Mme Ewane, professeure de chimie</b> : La réponse tient dans un échange d’électrons entre métaux. On va le voir dans un tube à essais avant de revenir au toit.</p>
+<p>Aïcha plonge un clou en fer bien décapé dans une solution bleue de sulfate de cuivre. Quelques minutes plus tard, le clou se couvre d’un dépôt rouge et la solution pâlit.</p>
+<h4>Ce qui s’est passé dans le tube</h4><p>Les ions cuivre Cu²⁺ (bleus) ont pris des électrons au fer : ils sont devenus du cuivre métallique Cu (le dépôt rouge). Le fer a perdu des électrons : il est passé en solution sous forme d’ions Fe²⁺. Bilan : Fe + Cu²⁺ → Fe²⁺ + Cu. Le fer est OXYDÉ (il perd des électrons) ; les ions Cu²⁺ sont RÉDUITS (ils en gagnent).</p>
+<p><b>Question :</b> Dans cette réaction, quel est le réducteur ?</p><ul><li>Le fer Fe, qui cède des électrons. <b>(bonne réponse)</b></li><li>L’ion Cu²⁺, qui capte des électrons.</li></ul><p>Un réducteur cède des électrons : Fe → Fe²⁺ + 2 e⁻.</p>
+<p><b>Boris, élève de 1re C</b> : Et si on met un fil de cuivre dans une solution d’ions fer, le cuivre se recouvre de fer ?</p>
+<p>On essaie : rien ne se passe, même après une heure.</p>
+<h4>La classification électrochimique</h4><p>On classe les couples Mⁿ⁺/M par leur potentiel standard : Ag⁺/Ag (+0,80 V), Cu²⁺/Cu (+0,34 V), H⁺/H₂ (0 V), Fe²⁺/Fe (−0,44 V), Zn²⁺/Zn (−0,76 V), Al³⁺/Al (−1,66 V). Règle du gamma : l’oxydant le plus fort (en haut) réagit spontanément avec le réducteur le plus fort (en bas). Cu²⁺ attaque Fe ; Fe²⁺ n’attaque pas Cu.</p>
+<h4>Atelier · réaction spontanée ou non ?</h4><p>Pour chaque expérience, prévois avec la classification si une réaction se produit.</p>
+<ul><li><b>Réaction spontanée</b> : Lame de zinc dans une solution d’ions Cu²⁺ ; Fil de cuivre dans une solution de nitrate d’argent ; Clou en fer dans de l’acide chlorhydrique dilué</li><li><b>Aucune réaction</b> : Fil de cuivre dans une solution d’ions Zn²⁺ ; Fil d’argent dans une solution d’ions Cu²⁺ ; Fil de cuivre dans de l’acide chlorhydrique dilué</li></ul>
+<p>Le cuivre est au-dessus de H⁺/H₂ : l’acide chlorhydrique ne l’attaque pas, alors qu’il attaque le fer avec dégagement de dihydrogène.</p>
+<p><b>Aïcha, élève de 1re D</b> : Alors la rouille du toit, c’est le fer qui s’oxyde. Mais qui lui prend ses électrons, sur un toit ?</p>
+<h4>La corrosion du fer</h4><p>Sur le toit, l’oxydant est le dioxygène dissous dans l’eau de pluie. Le fer est oxydé en ions Fe²⁺, puis en rouille, un oxyde de fer hydraté poreux qui ne protège pas le métal. L’eau salée de l’air marin conduit mieux le courant : la corrosion va plus vite à Bonabéri qu’à Garoua.</p>
+<h4>Atelier · écrire le bilan</h4><p>Remets dans l’ordre la méthode pour écrire l’équation d’oxydoréduction entre le zinc et les ions Cu²⁺.</p>
+<ol><li>Repérer les deux couples : Zn²⁺/Zn et Cu²⁺/Cu.</li><li>Écrire l’oxydation du réducteur : Zn → Zn²⁺ + 2 e⁻.</li><li>Écrire la réduction de l’oxydant : Cu²⁺ + 2 e⁻ → Cu.</li><li>Égaliser le nombre d’électrons échangés (ici, 2 de chaque côté).</li><li>Additionner et simplifier : Zn + Cu²⁺ → Zn²⁺ + Cu.</li></ol>
+<p>Les électrons n’apparaissent jamais dans l’équation-bilan : tous ceux cédés par le réducteur sont captés par l’oxydant.</p>
+<p><b>Mme Ewane, professeure de chimie</b> : Maintenant, la tôle qui brille. Une tôle galvanisée est une tôle d’acier recouverte d’une couche de zinc.</p>
+<p><b>Question :</b> Une rayure met le fer à nu sur une tôle galvanisée. Que se passe-t-il ?</p><ul><li>Le zinc, meilleur réducteur que le fer, s’oxyde à sa place : le fer reste protégé. <b>(bonne réponse)</b></li><li>Le fer rouille à l’endroit de la rayure, comme sur une tôle nue.</li><li>Le zinc et le fer rouillent ensemble à la même vitesse.</li></ul><p>Zn²⁺/Zn (−0,76 V) est sous Fe²⁺/Fe (−0,44 V) : le zinc cède ses électrons le premier. On dit qu’il est sacrifié.</p>
+<p><b>Boris, élève de 1re C</b> : Et le fer-blanc des boîtes de conserve, recouvert d’étain ?</p>
+<h4>Étain et zinc : deux protections différentes</h4><p>Sn²⁺/Sn (−0,14 V) est au-dessus de Fe²⁺/Fe. L’étain protège le fer seulement tant que la couche est intacte. Si elle est rayée, c’est le fer qui s’oxyde, et plus vite encore. Le zinc, lui, protège même à travers une rayure. Les pêcheurs du Wouri vissent pour la même raison des blocs de zinc sur les pièces en acier de leurs moteurs : des anodes sacrificielles.</p>
+<p><b>À toi de décider :</b> Quel conseil donner à Tonton Mbappé pour les toits du quartier ?</p><ul><li>Poser des tôles galvanisées, les fixer avec des pointes galvanisées, et éviter tout contact direct avec du cuivre. — Le zinc protège l’acier, même rayé. Le contact avec le cuivre est évité, car il accélérerait l’oxydation du zinc puis celle du fer.</li><li>Prendre les tôles nues, moins chères, et les repeindre quand elles rouillent. — La peinture isole le fer tant qu’elle est intacte, mais la moindre écaille laisse la rouille progresser sous la couche.</li></ul>
+<p><b>Tonton Mbappé, menuisier-couvreur</b> : Je comprends maintenant pourquoi le vendeur insistait. Le zinc se sacrifie pour mon toit !</p>
+<p><b>Aïcha, élève de 1re D</b> : Et tout ça se lit dans une simple classification. La chimie du tube à essais tient le toit du quartier.</p>
+<h3>Quiz</h3><ol><li>Un oxydant est une espèce chimique qui… — <b>capte des électrons.</b> Oxydant + n e⁻ → réducteur.</li><li>Dans Fe + Cu²⁺ → Fe²⁺ + Cu, le fer est… — <b>oxydé.</b> Il perd deux électrons.</li><li>Un fil de cuivre plongé dans une solution d’ions Zn²⁺… — <b>ne réagit pas.</b> Cu est un réducteur plus faible que Zn : pas de réaction spontanée.</li><li>Le zinc protège le fer d’une tôle galvanisée parce qu’il est… — <b>un réducteur plus fort que le fer.</b> Il s’oxyde à sa place : protection par anode sacrificielle.</li><li>L’acide chlorhydrique dilué attaque… — <b>le fer et le zinc, pas le cuivre.</b> Seuls les métaux situés sous H⁺/H₂ dans la classification sont attaqués.</li></ol>
+<h3>À retenir</h3><ul><li>Oxydation : perte d’électrons ; réduction : gain d’électrons. Un couple oxydant-réducteur s’écrit Ox/Red, avec Ox + n e⁻ ⇄ Red.</li><li>Classification électrochimique (potentiels standard) : Ag⁺/Ag +0,80 V ; Cu²⁺/Cu +0,34 V ; H⁺/H₂ 0 V ; Fe²⁺/Fe −0,44 V ; Zn²⁺/Zn −0,76 V ; Al³⁺/Al −1,66 V.</li><li>Règle du gamma : l’oxydant le plus fort réagit spontanément avec le réducteur le plus fort.</li><li>Corrosion : le fer est oxydé par le dioxygène dissous ; l’eau salée l’accélère. Protection : isoler le métal (peinture, étain) ou sacrifier un métal plus réducteur (zinc).</li></ul>
+<h3>À écrire</h3><p>Rédigez un court rapport pour un couvreur : expliquez, équations à l’appui, pourquoi une tôle galvanisée résiste mieux qu’une tôle nue en bord de mer, et pourquoi une boîte en fer-blanc rayée rouille vite.</p>
+<p><a href="index.html">Toutes les Scènes vivantes</a> · <a href="1re-chimie-toles-corrosion.html">Jouer la scène</a></p>
+</article>
+<!-- /scene-texte -->
+</body>
+</html>

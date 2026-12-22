@@ -15,6 +15,8 @@ on:
       - 'api/**'
       - 'gestion/**'
       - 'tests/**'
+      - 'apprendre/labo.js'
+      - 'assets/veritas-labfx.*'
       - 'playwright.config.cjs'
       - 'package.json'
   pull_request:
@@ -281,6 +283,8 @@ jobs:
       # secondes : c'est pour cela qu'ils restent avant.
       - name: 🎟️ Remise du code et cahier non imprimable (navigateur)
         run: node tests/banc_remise_code.cjs
+      - name: 🔬 Labos d'Apprendre (montage, scénarios, étapes, mode calme — navigateur)
+        run: node tests/banc_labos_enrichis.cjs
       - name: 🧪 Lancer les tests
         run: npx playwright test
       - name: 📤 Rapport (artefact)

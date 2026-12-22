@@ -384,6 +384,12 @@ jobs:
         run: node tests/banc_apprendre_semaine.cjs
       - name: Test de niveau de l'élève (questions, adaptatif, bilan, emploi du temps)
         run: node tests/banc_niveau_eleve.cjs
+      # ── 🔬 LABOS D'APPRENDRE (22/12/2026). labo.js ajoute un labo aux leçons dont le
+      #    labo était générique : jamais dans la partie gratuite, ni dans une partie
+      #    verrouillée, ni deux fois. Ici, partie Node seule (pas de Playwright dans ce
+      #    job) ; la partie navigateur tourne dans test.yml, après Chromium.
+      - name: 🔬 Les labos d'Apprendre se chargent-ils et s'ajoutent-ils au bon endroit ?
+        run: node tests/banc_labos_enrichis.cjs
 
       # ── 🧾 UN PAIEMENT QUI N'OUVRE RIEN DOIT SE VOIR. camerpayGrant() posait
       #    `granted` sur la seule lisibilité de la base : un octroi qui n'avait
