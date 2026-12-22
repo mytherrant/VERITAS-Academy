@@ -13,8 +13,9 @@
    taux, un nombre de candidats et un nombre d'admis.
 
    Tout était inventé. Deux de ces années sont antérieures à la fondation du
-   centre. Les seuls chiffres confirmés par Jacques sont BEPC 100 %,
-   Probatoire 69 %, BAC 61 % — sans détail par classe ni effectif.
+   centre. Les seuls chiffres confirmés par Jacques sont ceux de la session
+   de juin 2026 (19/12/2026) : BEPC 40/40, Probatoire 54/70, BAC 52/80 —
+   sans détail par classe.
 
    Un taux de réussite est l'argument de vente le plus fort d'un centre
    scolaire, et le plus vérifiable par un parent. L'inventer n'est pas une
@@ -113,8 +114,8 @@ console.log(`\n${G}④ Une liste vide montre les taux confirmés${R}`);
 {
   dire(src.indexOf('Taux confirmes par le centre') > 0 || src.indexOf('Taux confirmés par le centre') > 0,
     'l’état vide affiche les taux confirmés au lieu d’une page nue');
-  dire(src.indexOf("Le detail par classe et par effectif n") > 0
-    || src.indexOf('Le détail par classe et par effectif n') > 0,
+  dire(src.indexOf("Le detail par classe n") > 0
+    || src.indexOf('Le détail par classe n') > 0,
     'et il dit explicitement ce qu’il ne publie pas');
   /* La bannière calculait une moyenne sur examResults : vidé, elle annonçait
      « 0% de réussite » comme argument de vente. */
