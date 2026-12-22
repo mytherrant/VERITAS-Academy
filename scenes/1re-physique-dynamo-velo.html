@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La dynamo du vélo de Bouba — Scènes vivantes | VÉRITAS</title>
+<meta name="description" content="Scène animée de physique (1re C et D) : flux magnétique, induction électromagnétique, loi de Faraday, loi de Lenz, dynamo et alternateur.">
+<link rel="icon" href="../VERITAS_favicon_512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="scene.css?v=20261113a">
+<!-- scene-tete -->
+<link rel="canonical" href="https://veritas-school.com/scenes/1re-physique-dynamo-velo.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La dynamo du vélo de Bouba — Scènes vivantes | VÉRITAS">
+<meta property="og:description" content="Scène animée de physique (1re C et D) : flux magnétique, induction électromagnétique, loi de Faraday, loi de Lenz, dynamo et alternateur.">
+<meta property="og:url" content="https://veritas-school.com/scenes/1re-physique-dynamo-velo.html">
+<meta property="og:image" content="https://veritas-school.com/og-image.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"La dynamo du vélo de Bouba","description":"Scène animée de physique (1re C et D) : flux magnétique, induction électromagnétique, loi de Faraday, loi de Lenz, dynamo et alternateur.","url":"https://veritas-school.com/scenes/1re-physique-dynamo-velo.html","inLanguage":"fr","learningResourceType":"Simulation interactive","educationalLevel":"Première","about":"Physique","teaches":"Comprendre le phénomène d’induction électromagnétique : un flux magnétique qui varie crée une tension induite ; relier cette tension à la vitesse de variation du flux et au nombre de spires, et appliquer la loi de Lenz.","isAccessibleForFree":true,"interactivityType":"active","provider":{"@type":"EducationalOrganization","name":"Centre VÉRITAS","url":"https://veritas-school.com/"},"isPartOf":{"@type":"CollectionPage","name":"Scènes vivantes","url":"https://veritas-school.com/scenes/"}}</script>
+<!-- /scene-tete -->
+</head>
+<body>
+<noscript>Cette scène a besoin de JavaScript pour se jouer.</noscript>
+<script>
+window.SCENE = {
+  id: '1re-physique-dynamo',
+  discipline: 'Physique', niveau: '1re',
+  titre: 'La dynamo du vélo de Bouba',
+  tableau: ['L’induction', 'e = − dΦ / dt'],
+  decor: 'rue', lieu: 'Une rue de Garoua, devant l’atelier d’un réparateur de vélos', moment: 'Un soir, après les cours',
+  objectif: 'Comprendre le phénomène d’induction électromagnétique : un flux magnétique qui varie crée une tension induite ; relier cette tension à la vitesse de variation du flux et au nombre de spires, et appliquer la loi de Lenz.',
+  programme: 'Progression harmonisée 1re C et D · Physique : champ magnétique et flux magnétique, induction et auto-induction, les générateurs électromagnétiques',
+  jauges: [
+    { id: 'lumiere', nom: 'Lumière du phare', val: 10, couleur: '#E5A100' },
+    { id: 'comprendre', nom: 'Compréhension', val: 10, couleur: '#1E499B' }
+  ],
+  personnages: {
+    bouba: { nom: 'Bouba, élève de 1re D', couleur: '#1E499B', look: { metier: 'eleve', peau: 'fonce', cheveux: 'ras' } },
+    aissatou: { nom: 'Aïssatou, élève de 1re C', couleur: '#B03A6E', look: { metier: 'eleve', tenue: 'jupe', peau: 'fonce', coiffe: 'foulard', couleurCoiffe: '#5B4FA8' } },
+    hamadou: { nom: 'Baba Hamadou, réparateur de vélos', couleur: '#C2551F', look: { metier: 'ouvrier', tenue: 'boubou', habit: '#E8DCC4', peau: 'tresfonce', barbe: true, vieux: true } }
+  },
+  etapes: [
+    { t: 'recit', entre: ['bouba', 'aissatou', 'hamadou'], txt: 'Bouba rentre de l’entraînement à vélo. La nuit tombe vite à Garoua, et son phare ne s’allume plus. Il s’arrête chez Baba Hamadou, qui répare les vélos du quartier depuis trente ans.', objet: { i: 'lune', lib: 'Plus de phare' } },
+    { t: 'dit', qui: 'hamadou', txt: 'Ton phare n’a pas de pile, petit. C’est la dynamo, ce petit cylindre qui frotte contre ton pneu, qui fabrique le courant. Si la roue ne tourne pas, pas de lumière.' },
+    { t: 'dit', qui: 'aissatou', emo: 'surpris', txt: 'Fabriquer du courant sans pile ? Avec quoi ?' },
+    { t: 'remarque', titre: 'Dans la dynamo', txt: 'La dynamo contient un aimant qui tourne devant une bobine de fil de cuivre. Le flux magnétique Φ qui traverse la bobine change sans cesse : une tension apparaît aux bornes de la bobine. C’est l’induction électromagnétique, découverte par Faraday en 1831.' },
+    { t: 'question', q: 'On approche un aimant d’une bobine reliée à un galvanomètre, puis on le laisse immobile dans la bobine. Que montre l’aiguille ?',
+      options: [
+        { txt: 'Elle dévie pendant le mouvement, puis revient à zéro quand l’aimant s’arrête.', ok: true, retour: 'Seule la VARIATION du flux crée une tension. Aimant immobile, flux constant : rien.' },
+        { txt: 'Elle reste déviée tant que l’aimant est dans la bobine.', retour: 'Non : un flux constant, même grand, ne crée aucune tension induite.' }
+      ], jauges: { comprendre: 35 } },
+    { t: 'dit', qui: 'bouba', emo: 'doute', txt: 'Alors pourquoi mon phare est-il plus faible quand je monte la côte doucement ?' },
+    { t: 'remarque', titre: 'La loi de Faraday', txt: 'La tension induite vaut e = − dΦ/dt : elle est d’autant plus grande que le flux varie vite. Rouler plus vite fait tourner l’aimant plus vite : la tension augmente et le phare brille davantage. Une bobine à plus de spires donne aussi plus de tension.' },
+    { t: 'atelier', mode: 'tri', titre: 'Atelier · plus ou moins de tension ?', consigne: 'Classe chaque changement selon son effet sur la tension induite.',
+      cats: ['La tension augmente', 'La tension diminue ou s’annule'],
+      items: [
+        { txt: 'Pédaler plus vite', cat: 0 },
+        { txt: 'Utiliser une bobine de 1 000 spires au lieu de 200', cat: 0 },
+        { txt: 'Prendre un aimant plus puissant', cat: 0 },
+        { txt: 'S’arrêter au feu rouge', cat: 1 },
+        { txt: 'Écarter la dynamo du pneu', cat: 1 }
+      ],
+      bravo: 'Vitesse de variation du flux, nombre de spires, force de l’aimant : trois leviers sur la tension induite.', jauges: { comprendre: 60 } },
+    { t: 'dit', qui: 'hamadou', txt: 'Le galet était usé : il ne touchait plus le pneu. Je change la pièce. Pédale !', jauges: { lumiere: 70 } },
+    { t: 'recit', txt: 'Bouba pédale sur la béquille. Le phare s’allume, d’abord faiblement, puis franchement. Aïssatou sent une légère résistance quand elle tourne la roue à la main.', objet: { i: 'soleil', lib: 'Le phare brille' } },
+    { t: 'question', q: 'Pourquoi devient-il un peu plus dur de pédaler quand le phare est allumé ?',
+      options: [
+        { txt: 'Le courant induit crée une force qui s’oppose au mouvement de l’aimant : c’est la loi de Lenz.', ok: true, retour: 'Le courant induit s’oppose toujours à la cause qui lui donne naissance. L’énergie électrique vient de tes jambes.' },
+        { txt: 'Parce que l’ampoule est lourde.', retour: 'Non : la masse de l’ampoule ne change rien. C’est le freinage électromagnétique.' },
+        { txt: 'Parce que la dynamo crée de l’énergie à partir de rien.', retour: 'Impossible : l’énergie se conserve. Le cycliste fournit l’énergie que la lampe consomme.' }
+      ], jauges: { comprendre: 80 } },
+    { t: 'remarque', titre: 'Des dynamos partout', txt: 'Les alternateurs des barrages de Lagdo ou de Song Loulou fonctionnent comme une immense dynamo : l’eau fait tourner des aimants devant des bobines. L’énergie mécanique devient énergie électrique.' },
+    { t: 'choix', qui: 'aissatou', q: 'Pour l’exposé de physique, quel montage présenter à la classe ?',
+      options: [
+        { txt: 'Une bobine de 500 spires, un galvanomètre et un aimant qu’on fait entrer et sortir à différentes vitesses.', consequence: 'Chacun voit l’aiguille dévier dans un sens puis dans l’autre, et plus fort quand l’aimant va vite.', jauges: { comprendre: 15 } },
+        { txt: 'Un aimant posé à côté d’une lampe, sans fil.', consequence: 'Rien ne se passe : sans circuit et sans variation de flux, pas de courant induit.', jauges: { comprendre: -10 } }
+      ],
+      oeuvre: 'Une bonne expérience fait varier un seul facteur à la fois.' },
+    { t: 'dit', qui: 'bouba', emo: 'joie', txt: 'Je vais rentrer éclairé, et en plus je sais pourquoi !' }
+  ],
+  labo: {
+    titre: 'Laboratoire · faire briller le phare',
+    intro: 'Règle la vitesse de pédalage, le nombre de spires et le contact du galet : le phare éclaire-t-il assez pour rentrer de nuit ?',
+    persos: ['bouba', 'aissatou', 'hamadou'],
+    curseurs: [
+      { id: 'vitesse', nom: 'Vitesse de pédalage', val: 40, bas: 'à l’arrêt', haut: 'très rapide' },
+      { id: 'spires', nom: 'Nombre de spires de la bobine', val: 50, bas: 'peu', haut: 'beaucoup' },
+      { id: 'contact', nom: 'Contact du galet sur le pneu', val: 20, bas: 'galet usé', haut: 'bien appuyé' }
+    ],
+    scenarios: [
+      { nom: 'Le galet usé', icone: 'lune', valeurs: { contact: 5, vitesse: 60 } },
+      { nom: 'Après réparation', icone: 'soleil', valeurs: { contact: 90, vitesse: 60, spires: 60 } },
+      { nom: 'À l’arrêt au feu', icone: 'porte', valeurs: { contact: 90, vitesse: 0 } }
+    ],
+    liens: [
+      { a: 'hamadou', b: 'bouba', type: 'confiance', lib: 'répare', base: .5, poids: { contact: .3 } },
+      { a: 'bouba', b: 'aissatou', type: 'alliance', lib: 'expérimentent', base: .5, poids: { spires: .2 } }
+    ],
+    issue: function(v){
+      if(v.contact < 25){ return { niveau: 'ko', badge: 'Phare éteint', recit: 'Le galet ne touche plus le pneu : l’aimant de la dynamo ne tourne pas, le flux ne varie pas.', apres: 'Sans variation de flux, aucune tension induite.', themes: ['flux'] }; }
+      if(v.vitesse < 10){ return { niveau: 'moyen', badge: 'Lumière coupée à l’arrêt', recit: 'Au feu rouge, la roue s’arrête et le phare s’éteint : c’est le défaut des dynamos sans batterie.', apres: 'La tension induite dépend de la vitesse de variation du flux.', themes: ['Faraday'] }; }
+      var e = v.vitesse * (0.4 + v.spires / 100);
+      if(e > 45){ return { niveau: 'ok', badge: 'Route bien éclairée', recit: 'L’aimant tourne vite devant une bobine bien garnie : la tension induite suffit, le phare éclaire la route.', apres: 'Plus de spires et plus de vitesse : plus de tension.', themes: ['induction'] }; }
+      return { niveau: 'moyen', badge: 'Phare faible', recit: 'Le phare s’allume mais éclaire mal : il faut pédaler plus vite ou une bobine plus garnie.', apres: 'La tension induite est proportionnelle au nombre de spires.', themes: ['spires'] };
+    }
+  },
+  quiz: [
+    { q: 'Une tension induite apparaît dans une bobine quand…', options: [
+      { txt: 'le flux magnétique qui la traverse varie.', ok: true, retour: 'Loi de Faraday : e = − dΦ/dt.' },
+      { txt: 'un aimant est immobile à l’intérieur.', retour: 'Non : un flux constant ne crée rien.' } ] },
+    { q: 'Le flux d’un champ uniforme B à travers N spires de surface S, perpendiculaires à B, vaut…', options: [
+      { txt: 'Φ = N B S.', ok: true, retour: 'En weber (Wb), avec B en tesla et S en m².' },
+      { txt: 'Φ = B / S.', retour: 'Non.' } ] },
+    { q: 'La loi de Lenz dit que le courant induit…', options: [
+      { txt: 's’oppose à la cause qui lui donne naissance.', ok: true, retour: 'D’où le léger freinage ressenti en pédalant.' },
+      { txt: 'renforce toujours le mouvement.', retour: 'Ce serait une machine à énergie infinie.' } ] },
+    { q: 'On double la vitesse de rotation de l’aimant. La tension induite…', options: [
+      { txt: 'augmente (environ double).', ok: true, retour: 'Le flux varie deux fois plus vite.' },
+      { txt: 'ne change pas.', retour: 'Non.' } ] },
+    { q: 'Un alternateur de barrage transforme…', options: [
+      { txt: 'de l’énergie mécanique en énergie électrique.', ok: true, retour: 'L’eau fait tourner les aimants.' },
+      { txt: 'de l’énergie électrique en énergie mécanique.', retour: 'C’est le rôle d’un moteur.' } ] }
+  ],
+  bilan: {
+    retenir: [
+      'Flux magnétique : Φ = N B S cos θ, en weber (Wb).',
+      'Induction : toute variation du flux à travers un circuit y crée une f.é.m. induite e = − dΦ/dt.',
+      'Loi de Lenz : le courant induit s’oppose à la cause qui lui donne naissance.',
+      'Dynamos et alternateurs convertissent l’énergie mécanique en énergie électrique.'
+    ],
+    ecrire: 'Rédigez une notice de cinq lignes pour expliquer à un cycliste pourquoi son phare à dynamo s’éteint au feu rouge, et proposez une solution.'
+  }
+};
+</script>
+<script src="decors.js?v=20261113c"></script>
+<script src="scene.js?v=20261221fx"></script>
+<!-- scene-texte -->
+<details id="scene-texte" style="max-width:860px;margin:28px auto 40px;padding:0 16px;font:15px/1.6 Poppins,system-ui,sans-serif;color:#0C2A6A">
+<summary style="cursor:pointer;font-weight:600;padding:12px 0">Lire la scène en texte</summary>
+<article lang="fr">
+<h1>La dynamo du vélo de Bouba</h1>
+<p><b>Physique · Première</b></p>
+<p><i>Dialogue fictif écrit pour la leçon. Les faits et les dates cités sont exacts.</i></p>
+<h3>Objectif</h3><p>Comprendre le phénomène d’induction électromagnétique : un flux magnétique qui varie crée une tension induite ; relier cette tension à la vitesse de variation du flux et au nombre de spires, et appliquer la loi de Lenz.</p>
+<p>Programme : Progression harmonisée 1re C et D · Physique : champ magnétique et flux magnétique, induction et auto-induction, les générateurs électromagnétiques</p>
+<p>Lieu : Une rue de Garoua, devant l’atelier d’un réparateur de vélos · Un soir, après les cours</p>
+<h3>Personnages</h3><ul><li>Bouba, élève de 1re D</li><li>Aïssatou, élève de 1re C</li><li>Baba Hamadou, réparateur de vélos</li></ul>
+<h3>La scène</h3>
+<p>Bouba rentre de l’entraînement à vélo. La nuit tombe vite à Garoua, et son phare ne s’allume plus. Il s’arrête chez Baba Hamadou, qui répare les vélos du quartier depuis trente ans.</p>
+<p><b>Baba Hamadou, réparateur de vélos</b> : Ton phare n’a pas de pile, petit. C’est la dynamo, ce petit cylindre qui frotte contre ton pneu, qui fabrique le courant. Si la roue ne tourne pas, pas de lumière.</p>
+<p><b>Aïssatou, élève de 1re C</b> : Fabriquer du courant sans pile ? Avec quoi ?</p>
+<h4>Dans la dynamo</h4><p>La dynamo contient un aimant qui tourne devant une bobine de fil de cuivre. Le flux magnétique Φ qui traverse la bobine change sans cesse : une tension apparaît aux bornes de la bobine. C’est l’induction électromagnétique, découverte par Faraday en 1831.</p>
+<p><b>Question :</b> On approche un aimant d’une bobine reliée à un galvanomètre, puis on le laisse immobile dans la bobine. Que montre l’aiguille ?</p><ul><li>Elle dévie pendant le mouvement, puis revient à zéro quand l’aimant s’arrête. <b>(bonne réponse)</b></li><li>Elle reste déviée tant que l’aimant est dans la bobine.</li></ul><p>Seule la VARIATION du flux crée une tension. Aimant immobile, flux constant : rien.</p>
+<p><b>Bouba, élève de 1re D</b> : Alors pourquoi mon phare est-il plus faible quand je monte la côte doucement ?</p>
+<h4>La loi de Faraday</h4><p>La tension induite vaut e = − dΦ/dt : elle est d’autant plus grande que le flux varie vite. Rouler plus vite fait tourner l’aimant plus vite : la tension augmente et le phare brille davantage. Une bobine à plus de spires donne aussi plus de tension.</p>
+<h4>Atelier · plus ou moins de tension ?</h4><p>Classe chaque changement selon son effet sur la tension induite.</p>
+<ul><li><b>La tension augmente</b> : Pédaler plus vite ; Utiliser une bobine de 1 000 spires au lieu de 200 ; Prendre un aimant plus puissant</li><li><b>La tension diminue ou s’annule</b> : S’arrêter au feu rouge ; Écarter la dynamo du pneu</li></ul>
+<p>Vitesse de variation du flux, nombre de spires, force de l’aimant : trois leviers sur la tension induite.</p>
+<p><b>Baba Hamadou, réparateur de vélos</b> : Le galet était usé : il ne touchait plus le pneu. Je change la pièce. Pédale !</p>
+<p>Bouba pédale sur la béquille. Le phare s’allume, d’abord faiblement, puis franchement. Aïssatou sent une légère résistance quand elle tourne la roue à la main.</p>
+<p><b>Question :</b> Pourquoi devient-il un peu plus dur de pédaler quand le phare est allumé ?</p><ul><li>Le courant induit crée une force qui s’oppose au mouvement de l’aimant : c’est la loi de Lenz. <b>(bonne réponse)</b></li><li>Parce que l’ampoule est lourde.</li><li>Parce que la dynamo crée de l’énergie à partir de rien.</li></ul><p>Le courant induit s’oppose toujours à la cause qui lui donne naissance. L’énergie électrique vient de tes jambes.</p>
+<h4>Des dynamos partout</h4><p>Les alternateurs des barrages de Lagdo ou de Song Loulou fonctionnent comme une immense dynamo : l’eau fait tourner des aimants devant des bobines. L’énergie mécanique devient énergie électrique.</p>
+<p><b>À toi de décider :</b> Pour l’exposé de physique, quel montage présenter à la classe ?</p><ul><li>Une bobine de 500 spires, un galvanomètre et un aimant qu’on fait entrer et sortir à différentes vitesses. — Chacun voit l’aiguille dévier dans un sens puis dans l’autre, et plus fort quand l’aimant va vite.</li><li>Un aimant posé à côté d’une lampe, sans fil. — Rien ne se passe : sans circuit et sans variation de flux, pas de courant induit.</li></ul>
+<p><b>Bouba, élève de 1re D</b> : Je vais rentrer éclairé, et en plus je sais pourquoi !</p>
+<h3>Quiz</h3><ol><li>Une tension induite apparaît dans une bobine quand… — <b>le flux magnétique qui la traverse varie.</b> Loi de Faraday : e = − dΦ/dt.</li><li>Le flux d’un champ uniforme B à travers N spires de surface S, perpendiculaires à B, vaut… — <b>Φ = N B S.</b> En weber (Wb), avec B en tesla et S en m².</li><li>La loi de Lenz dit que le courant induit… — <b>s’oppose à la cause qui lui donne naissance.</b> D’où le léger freinage ressenti en pédalant.</li><li>On double la vitesse de rotation de l’aimant. La tension induite… — <b>augmente (environ double).</b> Le flux varie deux fois plus vite.</li><li>Un alternateur de barrage transforme… — <b>de l’énergie mécanique en énergie électrique.</b> L’eau fait tourner les aimants.</li></ol>
+<h3>À retenir</h3><ul><li>Flux magnétique : Φ = N B S cos θ, en weber (Wb).</li><li>Induction : toute variation du flux à travers un circuit y crée une f.é.m. induite e = − dΦ/dt.</li><li>Loi de Lenz : le courant induit s’oppose à la cause qui lui donne naissance.</li><li>Dynamos et alternateurs convertissent l’énergie mécanique en énergie électrique.</li></ul>
+<h3>À écrire</h3><p>Rédigez une notice de cinq lignes pour expliquer à un cycliste pourquoi son phare à dynamo s’éteint au feu rouge, et proposez une solution.</p>
+<p><a href="index.html">Toutes les Scènes vivantes</a> · <a href="1re-physique-dynamo-velo.html">Jouer la scène</a></p>
+</article>
+<!-- /scene-texte -->
+</body>
+</html>
