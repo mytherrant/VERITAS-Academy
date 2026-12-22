@@ -1355,5 +1355,10 @@ html.amb-ouvert .amb-bulle{display:none}
 .labo-essais-t{font:600 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#6B7287;margin-right:4px}
 .labo-x{font:400 15px/1.6 var(--sans);color:#3B4158;margin:8px 0 0;text-align:left}
 .labo-x-t{display:inline-block;font:600 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--k,#1E499B);margin-right:6px}
-.labo .vfx-etapes{margin-top:20px;text-align:left}
+.labo .vfx-etapes,[data-labo] .vfx-etapes{margin-top:20px;text-align:left}
+/* Labos dans une leçon (21/12/2026) : la police d'Apprendre partout, y compris dans le kit d'animation
+   (qui apporte Poppins et Montserrat), et des scénarios « À essayer » en simples liens, sans pastille encadrée. */
+[data-labo] [class*="vfx"],[data-labo] [class*="vfx"] *,.labo [class*="vfx"],.labo [class*="vfx"] *{font-family:var(--sans)}
+.labo-essais .btn-l{border:0;background:none;border-radius:0;padding:4px 0;margin-right:12px;font:600 14px/1.4 var(--sans);color:#1E499B;text-decoration:underline;text-decoration-color:#C5D3EC;text-underline-offset:4px;cursor:pointer}
+.labo-essais .btn-l:hover,.labo-essais .btn-l:focus-visible{text-decoration-color:currentColor}
 .labo-s.vx-on .vx-fixe{opacity:0}

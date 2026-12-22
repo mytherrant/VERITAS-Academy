@@ -899,6 +899,145 @@
         s.innerHTML = h; s.setAttribute("data-co2", co2.toFixed(0));
         f.r.innerHTML = (r === 1 ? "<b>Respiration</b> seule : " : r === 0 ? "<b>Fermentation alcoolique</b> seule : " : "Respiration et fermentation à la fois : ") + "<b>" + nb(atp, 0) + " ATP</b> pour " + g + " mmol de glucose. Bilan par glucose : 36 ATP par respiration (oxydation complète en CO₂ et H₂O), 2 ATP seulement par fermentation (il reste de l'éthanol, encore riche en énergie).";
       } dess();
+    },
+    /* SVT · le VIH : lymphocytes T4 et charge virale au fil des années */
+    vih: function (b, o) {
+      var f = cadre(b), t = o.t == null ? 6 : o.t, tr = o.tr || 0, s = plan(f.z, 440, 260), DEB = [Infinity, 1, 7], NOMS = ["aucun traitement", "antirétroviraux dès le dépistage (an 1)", "antirétroviraux tardifs (an 7)"];
+      curseur(f.c, "Temps écoulé depuis la contamination (années)", 0, 12, 0.25, t, function (v) { t = v; dess(); });
+      var w = el("label", "labo-c", "<span>Traitement</span>"), sel = el("select", "labo-sel"); NOMS.forEach(function (x, i) { var q = el("option", null, x); q.value = i; sel.appendChild(q); }); sel.value = tr; sel.onchange = function () { tr = +sel.value; dess(); }; w.appendChild(sel); f.c.appendChild(w);
+      function cd4b(x) { return x < 0.25 ? 1000 - 1600 * x : x < 0.5 ? 600 + 1200 * (x - 0.25) : 900 - 65 * (x - 0.5); }
+      function cvb(x) { return x < 0.15 ? 2 + 30 * x : x < 0.5 ? 6.5 - 7.1 * (x - 0.15) : 4 + Math.max(0, x - 7) * 0.3; }
+      function cd4(x) { var d = DEB[tr]; return x <= d ? cd4b(x) : cd4b(d) + (850 - cd4b(d)) * (1 - Math.exp(-(x - d) / 2)); }
+      function cv(x) { var d = DEB[tr]; return x <= d ? cvb(x) : cvb(d) - (cvb(d) - 1.3) * Math.min(1, (x - d) / 0.5); }
+      function dess() {
+        var R = repere(s, 440, 260, 0, 12, 0, 1200), h = R.base, a = "", c = "", i, x;
+        for (i = 0; i <= 120; i++) { x = i / 10; a += (i ? " L" : "M") + R.x(x).toFixed(1) + " " + R.y(cd4(x)).toFixed(1); c += (i ? " L" : "M") + R.x(x).toFixed(1) + " " + R.y(cv(x) / 7 * 1200).toFixed(1); }
+        h += trait(R.x(0), R.y(200), R.x(12), R.y(200), ROSE, 1.5, true) + txt(R.x(12), R.y(200) - 6, "seuil du stade sida : 200 T4/mm³", ROSE, "end");
+        h += '<path d="' + a + '" fill="none" stroke="' + BL + '" stroke-width="3"/><path d="' + c + '" fill="none" stroke="' + OR + '" stroke-width="2.5"/>';
+        h += txt(R.x(0.3), 26, "lymphocytes T4 (par mm³)", BL) + txt(R.x(6.2), 26, "charge virale (échelle log)", OR);
+        h += '<g class="vx-fixe">' + trait(R.x(t), R.y(0), R.x(t), R.y(1200), NU, 1.5, true) + point(R.x(t), R.y(cd4(t)), BL) + point(R.x(t), R.y(cv(t) / 7 * 1200), OR) + "</g>" + txt(R.x(12), 252, "années", GR, "end");
+        s.innerHTML = h;
+        var n = cd4(t), v = cv(t), ph = tr && t > DEB[tr] ? (v < 1.7 ? "sous traitement, la charge virale est <b>indétectable</b>" : "le traitement fait chuter la charge virale") : t < 0.5 ? "<b>primo-infection</b> : le virus se multiplie très vite, les T4 chutent puis remontent" : n < 200 ? "<b>stade sida</b> : les défenses s'effondrent, les maladies opportunistes s'installent" : "<b>phase asymptomatique</b> : aucun signe, mais le virus détruit les T4 en silence";
+        f.r.innerHTML = "À " + nb(t) + " an" + (t >= 2 ? "s" : "") + " : <b>" + nb(n, 0) + " T4/mm³</b> (normal : environ 1 000) · charge virale ≈ 10<sup>" + nb(v, 1) + "</sup> copies/mL. " + ph.charAt(0).toUpperCase() + ph.slice(1) + ".";
+      } dess();
+    },
+    /* SVT · mémoire immunitaire : réponse primaire et secondaire */
+    memoire: function (b, o) {
+      var f = cadre(b), j2 = o.j == null ? 40 : o.j, s = plan(f.z, 440, 260);
+      curseur(f.c, "Jour du second contact avec l'antigène", 20, 80, 1, j2, function (v) { j2 = v; dess(); });
+      function ac(d) { var p = d < 5 ? 0 : 10 * Math.exp(-Math.pow((d - 14) / 5, 2)) + (d > 14 ? 1.5 * Math.exp(-(d - 14) / 25) : 0), q = d < j2 + 2 ? 0 : 100 * Math.exp(-Math.pow((d - j2 - 7) / 5, 2)) + (d > j2 + 7 ? 30 * Math.exp(-(d - j2 - 7) / 40) : 0); return p + q; }
+      function dess() {
+        var R = repere(s, 440, 260, 0, 100, 0, 110), h = R.base, d = "", i;
+        for (i = 0; i <= 200; i++) d += (i ? " L" : "M") + R.x(i / 2).toFixed(1) + " " + R.y(Math.min(110, ac(i / 2))).toFixed(1);
+        h += '<path d="' + d + '" fill="none" stroke="' + BL + '" stroke-width="3"/>';
+        h += fleche(R.x(0), 40, R.x(0), R.y(0) - 4, OR, 2) + txt(R.x(0) + 6, 38, "1er contact", OR) + '<g class="vx-fixe">' + fleche(R.x(j2), 40, R.x(j2), R.y(0) - 4, OR, 2) + "</g>" + txt(R.x(j2) + 6, 38, "2e contact", OR);
+        h += txt(R.x(1), 22, "anticorps dans le sang", BL) + txt(R.x(100), 252, "jours", GR, "end");
+        s.innerHTML = h;
+        f.r.innerHTML = "Réponse primaire : anticorps après environ <b>5 jours</b>, en faible quantité. Réponse secondaire : délai d'environ <b>2 jours</b>, quantité <b>dix fois plus grande</b> et plus durable. Les lymphocytes mémoire formés au premier contact expliquent la différence : c'est le principe du vaccin et de son rappel.";
+      } dess();
+    },
+    /* SVT · énergie solaire reçue selon la latitude et la saison */
+    insolation: function (b, o) {
+      var f = cadre(b), la = o.lat == null ? 4 : o.lat, sa = o.saison || 0, s = plan(f.z, 440, 230), DEC = [0, 23.44, -23.44], NOMS = ["équinoxe (mars, septembre)", "solstice de juin", "solstice de décembre"];
+      curseur(f.c, "Latitude (°, + au nord)", -90, 90, 1, la, function (v) { la = v; dess(); });
+      var w = el("label", "labo-c", "<span>Date</span>"), sel = el("select", "labo-sel"); NOMS.forEach(function (x, i) { var q = el("option", null, x); q.value = i; sel.appendChild(q); }); sel.value = sa; sel.onchange = function () { sa = +sel.value; dess(); }; w.appendChild(sel); f.c.appendChild(w);
+      function dess() {
+        var de = DEC[sa], hs = 90 - Math.abs(la - de), k = Math.max(0, Math.sin(hs * Math.PI / 180)), a = (la - de) * Math.PI / 180, cx = 190, cy = 115, r = 88, px = cx - r * Math.cos(a), py = cy - r * Math.sin(a), e = (-de) * Math.PI / 180, h = "";
+        h += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + CL + '" stroke="' + BL + '" stroke-width="2"/>';
+        h += trait(cx - r * Math.cos(e), cy - r * Math.sin(e), cx + r * Math.cos(e), cy + r * Math.sin(e), BL, 1.2, true) + txt(cx + r * Math.cos(e) + 6, cy + r * Math.sin(e) + 4, "équateur", BL);
+        h += '<path d="M' + cx + " " + cy + " L" + cx + " " + (cy + r) + " A" + r + " " + r + " 0 0 0 " + cx + " " + (cy - r) + 'Z" fill="' + NU + '" opacity=".12"/>';
+        if (Math.cos(a) > 0.02) {
+          var L = Math.min(150, 26 / Math.cos(a)), tx = Math.sin(a), ty = -Math.cos(a);
+          h += '<g class="vx-fixe">' + fleche(10, py - 13, px - 6, py - 13, OR, 2) + fleche(10, py + 13, px - 4, py + 13, OR, 2) + "</g>";
+          h += trait(px - tx * L / 2, py - ty * L / 2, px + tx * L / 2, py + ty * L / 2, OR, 5);
+        }
+        h += point(px, py, NU) + '<rect x="370" y="30" width="34" height="170" fill="#EEF1F6"/><rect x="370" y="' + (200 - 170 * k).toFixed(1) + '" width="34" height="' + (170 * k).toFixed(1) + '" fill="' + OR2 + '"/>' + txt(387, 220, nb(k * 100, 0) + " %", NU, "middle");
+        s.innerHTML = h;
+        var lieu = Math.abs(la - 4) < 1 ? " (Douala)" : Math.abs(la - 9) < 1 ? " (Garoua)" : Math.abs(la - 12) < 1 ? " (Kousséri)" : "";
+        f.r.innerHTML = hs <= 0 ? "À " + la + "°" + lieu + ", le Soleil ne se lève pas ce jour-là : <b>nuit polaire</b>, aucune énergie reçue." : "À " + la + "°" + lieu + ", le Soleil culmine à <b>" + nb(hs, 0) + "°</b> au-dessus de l'horizon. Le même faisceau de rayons s'étale sur une surface " + nb(1 / k, 2) + " fois plus grande : chaque m² reçoit <b>" + nb(k * 100, 0) + " %</b> de l'énergie d'une surface face au Soleil." + (Math.abs(hs - 90) < 1 ? " Soleil au <b>zénith</b>." : "");
+      } dess();
+    },
+    /* Chimie · oxydation ménagée des alcools et tests des composés carbonylés */
+    alcools: function (b, o) {
+      var A = [["éthanol", "primaire", "CH₃–CH₂–OH", "éthanal CH₃–CHO", "acide éthanoïque CH₃–COOH"], ["propan-1-ol", "primaire", "CH₃–CH₂–CH₂–OH", "propanal CH₃–CH₂–CHO", "acide propanoïque CH₃–CH₂–COOH"], ["propan-2-ol", "secondaire", "CH₃–CHOH–CH₃", "propanone CH₃–CO–CH₃"], ["butan-2-ol", "secondaire", "CH₃–CHOH–CH₂–CH₃", "butanone CH₃–CO–CH₂–CH₃"], ["2-méthylpropan-2-ol", "tertiaire", "(CH₃)₃C–OH"]],
+        f = cadre(b), i = o.alcool || 0, q = o.ox == null ? 1 : o.ox, s = plan(f.z, 440, 210);
+      var w = el("label", "labo-c", "<span>Alcool</span>"), sel = el("select", "labo-sel"); A.forEach(function (x, k) { var op = el("option", null, x[0] + " (" + x[1] + ")"); op.value = k; sel.appendChild(op); }); sel.value = i; sel.onchange = function () { i = +sel.value; dess(); }; w.appendChild(sel); f.c.appendChild(w);
+      curseur(f.c, "Dichromate acidifié : 0 aucun, 1 en défaut, 2 en excès", 0, 2, 1, q, function (v) { q = v; dess(); });
+      function dess() {
+        var a = A[i], cl = a[1], p = !q || cl === "tertiaire" ? null : cl === "secondaire" ? a[3] : q === 1 ? a[3] : a[4], ald = p && cl === "primaire" && q === 1, cet = p && cl === "secondaire", aci = p && q === 2 && cl === "primaire",
+          coul = !q ? "#EEF3FB" : !p ? "#E8892B" : q === 2 ? "#5E9A4E" : "#3E8E5E",
+          T = [["DNPH", ald || cet, "#E9A23B", "précipité jaune-orangé"], ["Fehling", ald, "#B5452B", "précipité rouge brique"], ["Schiff", ald, "#D45B9A", "coloration rose"], ["BBT", aci, "#E2C23A", "jaune : milieu acide"]], h = "";
+        h += '<path d="M60 30 L60 170 Q60 192 82 192 Q104 192 104 170 L104 30" fill="none" stroke="' + NU + '" stroke-width="2.5"/><path d="M62 90 L62 170 Q62 190 82 190 Q102 190 102 170 L102 90Z" fill="' + coul + '"/>' + txt(82, 22, "tube", GR, "middle");
+        h += txt(130, 46, a[0] + " : " + a[2], NU) + fleche(130, 70, 180, 70, OR, 2) + txt(190, 75, p || (q ? "pas de réaction" : "rien n'est ajouté"), p ? BL : GR);
+        T.forEach(function (t, k) { var x = 150 + k * 72; h += '<circle cx="' + x + '" cy="140" r="20" fill="' + (t[1] ? t[2] : "#EEF1F6") + '"/>' + txt(x, 178, t[0], NU, "middle"); });
+        s.innerHTML = h;
+        var pos = T.filter(function (t) { return t[1]; }).map(function (t) { return t[0] + " : " + t[3]; });
+        f.r.innerHTML = !q ? "Ajoute l'oxydant pour lancer l'oxydation ménagée." : cl === "tertiaire" ? "Un alcool <b>tertiaire</b> ne subit pas d'oxydation ménagée : le dichromate reste <b>orange</b>." : "Le dichromate (orange) est réduit en ions Cr³⁺ (<b>vert</b>). Alcool " + cl + " → <b>" + p + "</b>." + (cl === "primaire" ? (q === 1 ? " Avec un oxydant en excès, l'aldéhyde s'oxyderait à son tour en acide carboxylique." : " En excès, l'oxydation va jusqu'à l'acide carboxylique.") : "") + " Tests positifs : " + (pos.length ? pos.join(" ; ") : "aucun") + ".";
+      } dess();
+    },
+    /* Maths 1re · polynôme de degré 3 : racines, factorisation, signe */
+    polynome: function (b, o) {
+      var f = cadre(b), C = o.coef || [1, -2, -1, 2], s = plan(f.z, 440, 300), N = ["a (x³)", "b (x²)", "c (x)", "d"];
+      N.forEach(function (n, k) { curseur(f.c, "Coefficient " + n, k ? -6 : -3, k ? 6 : 3, 0.5, C[k], function (v) { C[k] = v; dess(); }); });
+      function P(x) { return ((C[0] * x + C[1]) * x + C[2]) * x + C[3]; }
+      function racines() {
+        var r = [], i, x0, x1, A = 3 * C[0], B = 2 * C[1], D = B * B - 4 * A * C[2];
+        for (i = 0; i < 1600; i++) { x0 = -8 + i / 100; x1 = x0 + 0.01; var p0 = P(x0), p1 = P(x1); if (p0 === 0) r.push(x0); else if (p0 * p1 < 0) { for (var k = 0; k < 50; k++) { var m = (x0 + x1) / 2; if (P(x0) * P(m) <= 0) x1 = m; else x0 = m; } r.push((x0 + x1) / 2); } }
+        if (A && D >= 0) [(-B - Math.sqrt(D)) / (2 * A), (-B + Math.sqrt(D)) / (2 * A)].forEach(function (z) { if (Math.abs(P(z)) < 1e-7 && !r.some(function (y) { return Math.abs(y - z) < 1e-3; })) r.push(z + 1e-12); });
+        r.sort(function (u, v) { return u - v; });
+        return r.filter(function (z, k) { return !k || Math.abs(z - r[k - 1]) > 1e-4; });
+      }
+      function dess() {
+        var R = repere(s, 440, 300, -4, 4, -10, 10), h = R.base, d = "", i, x, r = racines(), dbl = [];
+        for (i = 0; i <= 200; i++) { x = -4 + i / 25; d += (i ? " L" : "M") + R.x(x).toFixed(1) + " " + R.y(Math.max(-11, Math.min(11, P(x)))).toFixed(1); }
+        h += '<path d="' + d + '" fill="none" stroke="' + BL + '" stroke-width="3"/>' + txt(R.x(4), R.y(0) - 6, "x", GR, "end");
+        r.forEach(function (z) { var dd = (3 * C[0] * z + 2 * C[1]) * z + C[2]; if (Math.abs(dd) < 1e-5) dbl.push(z); if (z >= -4 && z <= 4) h += point(R.x(z), R.y(0), OR); });
+        s.innerHTML = h;
+        var fx = function (z) { return nb(Math.abs(z) < 1e-9 ? 0 : z, 2); }, signe = [], bornes = [-Infinity].concat(r, [Infinity]);
+        for (i = 0; i < bornes.length - 1; i++) { var lo = bornes[i], hi = bornes[i + 1], m = !isFinite(lo) ? hi - 1 : !isFinite(hi) ? lo + 1 : (lo + hi) / 2; if (!isFinite(lo) && !isFinite(hi)) m = 0; signe.push((isFinite(lo) ? "après " + fx(lo) : "avant " + (isFinite(hi) ? fx(hi) : "")) + " : " + (P(m) > 0 ? "+" : "−")); }
+        var ent = r.filter(function (z) { return Math.abs(z - Math.round(z)) < 1e-6; });
+        f.r.innerHTML = (!C[0] ? "a = 0 : ce n'est plus un polynôme de degré 3. " : "") + (r.length ? "Racine" + (r.length > 1 ? "s" : "") + " : <b>" + r.map(fx).join(" ; ") + "</b>" + (dbl.length ? " (dont une racine <b>double</b> : la courbe touche l'axe sans le traverser)" : "") + "." : "Aucune racine réelle dans la fenêtre.") + (ent.length && C[0] ? " P(" + fx(ent[0]) + ") = 0, donc P(x) se factorise par (x " + (ent[0] < 0 ? "+ " + fx(-ent[0]) : "− " + fx(ent[0])) + ")." : "") + " Signe de P : " + signe.join(" ; ") + ".";
+      } dess();
+    },
+    /* SVT · chronologie relative : superposition, recoupement, discordance */
+    strates: function (b, o) {
+      var f = cadre(b), n = o.n || 5, ev = o.ev || 0, s = plan(f.z, 440, 230), NOMS = ["aucun", "une faille", "un filon de magma", "un plissement suivi d'une érosion"], CO = ["#D8C28E", "#B9C7D9", "#C9A98A", "#E3D7B4", "#A9BFA2"], L = ["A", "B", "C", "D", "E"], id = "st" + Math.floor(Math.random() * 1e6);
+      curseur(f.c, "Couches déposées", 1, 5, 1, n, function (v) { n = v; dess(); });
+      var w = el("label", "labo-c", "<span>Événement après la couche C</span>"), sel = el("select", "labo-sel"); NOMS.forEach(function (x, i) { var q = el("option", null, x); q.value = i; sel.appendChild(q); }); sel.value = ev; sel.onchange = function () { ev = +sel.value; dess(); }; w.appendChild(sel); f.c.appendChild(w);
+      function dess() {
+        var H = 28, y0 = 200, h = "", k, e = n >= 3 ? ev : 0, ordre = [];
+        for (k = 0; k < n; k++) {
+          var bas = y0 - k * H, haut = bas - H, plie = e === 3 && k < 3;
+          if (plie) h += '<path clip-path="url(#' + id + ')" d="M20 ' + (bas + 4) + " Q120 " + (bas - 40) + " 220 " + (bas + 4) + " T420 " + (bas + 4) + " L420 " + (haut + 4) + " Q320 " + (haut + 48) + " 220 " + (haut + 4) + " T20 " + (haut + 4) + 'Z" fill="' + CO[k] + '" stroke="' + NU + '" stroke-width="1"/>';
+          else if (e === 1 && k < 3) { var xb = 250 - k * 24, xt = xb - 24; h += '<path d="M20 ' + bas + " L" + xb + " " + bas + " L" + xt + " " + haut + " L20 " + haut + 'Z" fill="' + CO[k] + '" stroke="' + NU + '" stroke-width="1"/><path d="M' + (xb + 15) + " " + (bas + 18) + " L420 " + (bas + 18) + " L420 " + (haut + 18) + " L" + (xt + 15) + " " + (haut + 18) + 'Z" fill="' + CO[k] + '" stroke="' + NU + '" stroke-width="1"/>'; }
+          else h += (e === 1 && k === 3 ? '<path d="M178 ' + bas + " L420 " + bas + " L420 " + (bas + 18) + " L193 " + (bas + 18) + 'Z" fill="' + CO[3] + '"/>' : "") + '<rect x="20" y="' + haut + '" width="400" height="' + H + '" fill="' + CO[k] + '" stroke="' + NU + '" stroke-width="1"/>';
+          h += txt(30, (e === 3 && k < 3 ? bas - 4 : bas - 9), L[k], NU);
+          ordre.push(L[k]); if (k === 2 && e) ordre.push(NOMS[e].replace(/^une? /, "").replace(" suivi d'une ", " puis "));
+        }
+        if (e === 1) h += trait(266, y0 + 18, 178, y0 - 3 * H, ROSE, 3) + txt(268, y0 - 3 * H + 14, "faille", ROSE);
+        if (e === 2) h += '<path d="M300 ' + (y0 + 20) + " L318 " + (y0 + 20) + " L314 " + (y0 - 3 * H) + " L304 " + (y0 - 3 * H) + 'Z" fill="#4A3F3A"/>' + txt(324, y0 - 70, "filon", NU);
+        if (e === 3) h += '<clipPath id="' + id + '"><rect x="20" y="' + (y0 - 3 * H) + '" width="400" height="' + (3 * H + 30) + '"/></clipPath>' + trait(20, y0 - 3 * H, 420, y0 - 3 * H, ROSE, 2.5) + txt(416, y0 - 3 * H - 4, "surface d'érosion", ROSE, "end");
+        s.innerHTML = h + trait(20, y0 + 22, 420, y0 + 22, GR, 1);
+        f.r.innerHTML = "Du plus ancien au plus récent : <b>" + ordre.join(" → ") + "</b>. " + (e === 1 ? "La faille coupe A, B et C : elle leur est postérieure (principe de recoupement). Si D la recouvre sans être cassée, la faille est antérieure à D." : e === 2 ? "Le filon traverse les couches qu'il recoupe : il est plus récent qu'elles. Une couche qu'il ne traverse pas s'est déposée après lui." : e === 3 ? "A, B et C ont été plissées puis rabotées par l'érosion ; D repose dessus à plat : c'est une <b>discordance</b>, qui marque une longue interruption." : "Sans déformation, chaque couche est plus récente que celle qu'elle recouvre : c'est le principe de <b>superposition</b>.");
+      } dess();
+    },
+    /* SVT Tle · le cycle sexuel de la femme : hormones et utérus */
+    cycle: function (b, o) {
+      var f = cadre(b), j = o.j || 14, g = o.g || 0, s = plan(f.z, 440, 280);
+      curseur(f.c, "Jour du cycle", 1, 28, 1, j, function (v) { j = v; dess(); });
+      var w = el("label", "labo-c", "<span>Fécondation</span>"), sel = el("select", "labo-sel"); ["non", "oui (début de grossesse)"].forEach(function (x, i) { var q = el("option", null, x); q.value = i; sel.appendChild(q); }); sel.value = g; sel.onchange = function () { g = +sel.value; dess(); }; w.appendChild(sel); f.c.appendChild(w);
+      function gs(d, m, e) { return Math.exp(-Math.pow((d - m) / e, 2)); }
+      var H = [["FSH", BL, function (d) { return 20 + 22 * gs(d, 3, 3) + 25 * gs(d, 14, 1.2); }], ["LH", VE, function (d) { return 15 + 80 * gs(d, 14, 1); }], ["œstrogènes", OR, function (d) { return 12 + 65 * gs(d, 13, 2.5) + (g && d > 20 ? 30 : 30 * gs(d, 21, 3.5)); }], ["progestérone", ROSE, function (d) { return 4 + (g && d > 21 ? 85 : 85 * gs(d, 21, 3.5)); }]];
+      function endo(d) { return d <= 5 ? 20 - d * 2 : d <= 14 ? 10 + (d - 5) * 4 : g ? 52 + Math.min(8, (d - 14) * 0.8) : d < 26 ? 46 + (d - 14) * 0.6 : 52 - (d - 25) * 10; }
+      function dess() {
+        var R = repere(s, 440, 230, 1, 28, 0, 110), h = R.base, i, d;
+        H.forEach(function (c, k) { var p = ""; for (i = 0; i <= 108; i++) { d = 1 + i / 4; p += (i ? " L" : "M") + R.x(d).toFixed(1) + " " + R.y(c[2](d)).toFixed(1); } h += '<path d="' + p + '" fill="none" stroke="' + c[1] + '" stroke-width="2.5"/>' + txt(40 + k * 100, 16, c[0], c[1]); });
+        for (i = 1; i <= 28; i++) h += '<rect x="' + (R.x(i) - 5).toFixed(1) + '" y="' + (270 - endo(i) * 0.7).toFixed(1) + '" width="10" height="' + (endo(i) * 0.7).toFixed(1) + '" fill="' + (i <= 5 && !g ? "#C0392B" : "#E8B4B8") + '" opacity="' + (i === j ? 1 : 0.55) + '"/>';
+        h += '<g class="vx-fixe">' + trait(R.x(j), R.y(110), R.x(j), 270, NU, 1.5, true) + "</g>" + txt(R.x(28), 228, "jours", GR, "end");
+        s.innerHTML = h;
+        var ph = j <= 5 && !g ? "<b>Règles</b> : la muqueuse utérine se détache, faute de progestérone." : j < 14 ? "<b>Phase folliculaire</b> : sous l'effet de la FSH, un follicule mûrit et sécrète des œstrogènes qui épaississent la muqueuse utérine." : j === 14 ? "<b>Ovulation</b> : le pic d'œstrogènes déclenche un pic de LH, qui provoque la libération de l'ovocyte." : g ? "<b>Grossesse</b> : l'embryon sécrète l'hormone hCG, qui maintient le corps jaune ; la progestérone reste élevée, les règles n'ont pas lieu." : j < 26 ? "<b>Phase lutéale</b> : le corps jaune sécrète de la progestérone ; la muqueuse devient prête à accueillir un embryon." : "<b>Fin du cycle</b> : sans fécondation, le corps jaune régresse ; la chute des hormones déclenchera les règles.";
+        f.r.innerHTML = "Jour " + j + " (cycle de 28 jours) : " + ph + " En bas, l'épaisseur de la muqueuse utérine.";
+      } dess();
     }
   };
   Object.keys(NOUVEAUX).forEach(function (k) { T[k] = NOUVEAUX[k]; });
@@ -1196,6 +1335,39 @@
     levure: {
       essais: [{ t: "Cuve fermée", v: [0, null], x: "Sans dioxygène, la levure fermente : peu d'ATP, de l'éthanol et du CO₂. C'est le principe du vin de palme et du pain qui lève." }, { t: "Cuve aérée", v: [100, null], x: "Avec du dioxygène, la respiration rapporte 18 fois plus d'ATP par glucose : la levure se multiplie." }],
       guide: [{ t: "Produis de l'éthanol", x: "Prive la levure de dioxygène.", ok: function (v) { return v[0] <= 20; } }]
+    },
+    pile: {
+      essais: [{ t: "Pile Daniell", v: [2, 6], x: "Zinc et cuivre : f.é.m. de 1,10 V. Le zinc s'oxyde au pôle −, les ions cuivre(II) se réduisent au pôle +." }, { t: "Protéger le fer", v: [2, 3], x: "Le zinc, plus réducteur que le fer, s'oxyde à sa place : c'est la protection par anode sacrificielle, et le principe de la tôle galvanisée." }, { t: "Argent et cuivre", v: [6, 7], x: "Un fil de cuivre plongé dans une solution de nitrate d'argent se couvre d'argent : le cuivre réduit les ions Ag⁺." }],
+      dit: function (v) { return +v[0] === +v[1] ? "" : "Le métal du couple au potentiel le plus bas s'oxyde : il cède ses électrons, qui traversent le circuit extérieur vers l'autre électrode."; },
+      guide: [{ t: "Monte la pile Daniell", x: "Associe les couples Zn²⁺/Zn et Cu²⁺/Cu.", ok: function (v) { return (+v[0] === 2 && +v[1] === 6) || (+v[0] === 6 && +v[1] === 2); } }, { t: "Dépasse 2 V", x: "Choisis deux couples très éloignés dans la classification.", ok: function (v) { var E = [-2.37, -1.66, -0.76, -0.44, -0.13, 0, 0.34, 0.8]; return Math.abs(E[+v[0]] - E[+v[1]]) > 2; } }]
+    },
+    vih: {
+      essais: [{ t: "Onze ans sans traitement", v: [11, 0], x: "Les lymphocytes T4 passent sous 200 par mm³ : c'est le stade sida, où des maladies habituellement bénignes deviennent mortelles." }, { t: "Traitement dès le dépistage", v: [11, 1], x: "Sous antirétroviraux, la charge virale devient indétectable et les T4 remontent. La personne vit normalement et ne transmet plus le virus par voie sexuelle." }, { t: "Primo-infection", v: [0.25, 0], x: "Dans les premières semaines, le virus se multiplie massivement : c'est la période où la contamination est la plus facile, alors que le test peut encore être négatif." }],
+      guide: [{ t: "Repère la primo-infection", x: "Place le temps dans les six premiers mois : la charge virale culmine.", ok: function (v) { return v[0] <= 0.5; } }, { t: "Évite le stade sida", x: "À 12 ans, garde les T4 au-dessus de 500 par mm³.", ok: function (v) { return v[0] >= 11.5 && +v[1] === 1; } }],
+      vit: function (t, s) { var g = s.querySelector("g.vx-fixe"); if (g) g.style.opacity = (0.55 + 0.45 * Math.abs(Math.sin(t * 2))).toFixed(2); }
+    },
+    memoire: {
+      essais: [{ t: "Rappel au bout d'un mois", v: [30], x: "Le second contact déclenche une réponse rapide et forte : c'est pourquoi un vaccin se fait souvent en plusieurs injections." }, { t: "Rappel tardif", v: [75], x: "Même longtemps après, les lymphocytes mémoire répondent vite : l'immunité dure." }]
+    },
+    insolation: {
+      essais: [{ t: "Douala à l'équinoxe", v: [4, 0], x: "Près de l'équateur, le Soleil de midi est presque vertical : l'énergie reçue est maximale, l'air chaud s'élève et provoque des pluies." }, { t: "Tropique en juin", v: [23, 1], x: "Au solstice de juin, le Soleil est au zénith sur le tropique du Cancer." }, { t: "Pôle Nord en décembre", v: [90, 2], x: "Le pôle est dans l'ombre pendant tout le jour : c'est la nuit polaire." }],
+      dit: function () { return "L'équateur reçoit plus d'énergie que les pôles : l'air chaud y monte, redescend vers 30° de latitude, où se trouvent les grands déserts, et revient vers l'équateur avec les alizés. Vents et courants marins redistribuent ainsi la chaleur."; },
+      guide: [{ t: "Mets le Soleil au zénith", x: "Les rayons doivent frapper le sol à la verticale.", ok: function (v) { return Math.abs(v[0] - [0, 23.44, -23.44][+v[1]]) < 1; } }]
+    },
+    alcools: {
+      essais: [{ t: "Éthanol, oxydant en défaut", v: [0, 1], x: "Un alcool primaire donne d'abord un aldéhyde : la liqueur de Fehling le révèle par un précipité rouge brique." }, { t: "Éthanol, oxydant en excès", v: [0, 2], x: "L'aldéhyde s'oxyde à son tour : on obtient un acide carboxylique, c'est ce qui se passe quand le vin tourne au vinaigre." }, { t: "Alcool tertiaire", v: [4, 2], x: "Le carbone fonctionnel ne porte aucun hydrogène : pas d'oxydation ménagée." }],
+      guide: [{ t: "Obtiens un aldéhyde", x: "Alcool primaire, oxydant en défaut.", ok: function (v) { return +v[0] < 2 && v[1] === 1; } }, { t: "Obtiens une cétone", x: "Change de classe d'alcool.", ok: function (v) { return (+v[0] === 2 || +v[0] === 3) && v[1] >= 1; } }]
+    },
+    polynome: {
+      essais: [{ t: "Trois racines", v: [1, -2, -1, 2], x: "P(x) = (x + 1)(x − 1)(x − 2) : la courbe traverse l'axe trois fois, le signe change à chaque racine." }, { t: "Racine double", v: [1, -3, 0, 4], x: "P(x) = (x + 1)(x − 2)² : en 2, la courbe touche l'axe sans changer de signe." }, { t: "Une seule racine", v: [1, 0, 1, 1], x: "Un polynôme de degré 3 a toujours au moins une racine réelle, et ici une seule." }],
+      guide: [{ t: "Fais apparaître une racine double", x: "Règle les coefficients pour que la courbe touche l'axe sans le traverser.", ok: function (v, m, o, b) { return /double/.test(b.querySelector(".labo-r").textContent); } }]
+    },
+    strates: {
+      essais: [{ t: "Une faille", v: [5, 1], x: "La faille casse A, B et C, mais pas D : elle s'est produite entre le dépôt de C et celui de D." }, { t: "Un filon", v: [5, 2], x: "Le magma a traversé A, B et C en remontant : le filon est plus récent que les couches qu'il recoupe." }, { t: "Une discordance", v: [5, 3], x: "Couches plissées, rabotées, puis recouvertes à plat : une longue histoire tient dans cette seule surface." }]
+    },
+    cycle: {
+      essais: [{ t: "Pic de LH", v: [14, 0], x: "Le pic de LH déclenche l'ovulation, environ 14 jours avant les règles suivantes." }, { t: "Phase lutéale", v: [21, 0], x: "La progestérone du corps jaune prépare la muqueuse utérine à une nidation." }, { t: "Début de grossesse", v: [27, 1], x: "L'hormone hCG de l'embryon maintient le corps jaune : la progestérone reste haute et les règles n'ont pas lieu. C'est cette hormone que détectent les tests de grossesse." }],
+      guide: [{ t: "Trouve l'ovulation", x: "Cherche le jour du pic de LH.", ok: function (v) { return v[0] === 14; } }, { t: "Empêche les règles", x: "Que faut-il pour que la progestérone reste élevée au jour 28 ?", ok: function (v) { return v[0] >= 26 && +v[1] === 1; } }]
     }
   };
 
@@ -1231,7 +1403,16 @@
     ["effetserre", {}, "1re-c-svt-r42", "1re-c-svt-r80", "1re-d-svt-r73", "1re-d-svt-r74"],
     ["traduction", {}, "1re-d-svt-r14", "1re-d-svt-r15", "1re-d-svt-r16", "1re-d-svt-r17"],
     ["synapse", {}, "tle-c-svt-r21", "tle-c-svt-r22", "tle-d-svt-r43", "tle-d-svt-r45", "tle-d-svt-r46"],
-    ["levure", {}, "1re-c-svt-r04", "1re-c-svt-r06", "1re-c-svt-r07", "1re-d-svt-r38", "1re-d-svt-r39", "1re-d-svt-r42", "1re-d-svt-r43"]
+    ["levure", {}, "1re-c-svt-r04", "1re-c-svt-r06", "1re-c-svt-r07", "1re-d-svt-r38", "1re-d-svt-r39", "1re-d-svt-r42", "1re-d-svt-r43"],
+    /* Lot 3 (21/12/2026) */
+    ["pile", {}, "1re-c-chimie-r09", "1re-c-chimie-r14", "1re-c-chimie-r16", "1re-d-chimie-r09", "1re-d-chimie-r14", "1re-d-chimie-r16"],
+    ["alcools", {}, "1re-c-chimie-r05", "1re-c-chimie-r06", "1re-d-chimie-r05", "1re-d-chimie-r06", "tle-c-chimie-r03", "tle-d-chimie-r03"],
+    ["vih", {}, "1re-c-svt-r17", "1re-c-svt-r55", "1re-d-svt-r59", "1re-d-svt-r60", "1re-d-svt-r61", "3e-svt-r25", "3e-svt-r26", "3e-svt-r27", "tle-c-svt-r27", "tle-d-svt-r56"],
+    ["memoire", {}, "3e-svt-r23", "tle-c-svt-r25", "tle-d-svt-r53"],
+    ["insolation", {}, "1re-c-svt-r24", "1re-c-svt-r25", "1re-c-svt-r62", "1re-c-svt-r63", "1re-d-svt-r72", "1re-d-svt-r76", "1re-d-svt-r77", "1re-d-svt-r78", "1re-d-svt-r79"],
+    ["strates", {}, "1re-c-svt-r28", "1re-c-svt-r66", "1re-c-svt-r67", "1re-d-svt-r88", "1re-d-svt-r89", "1re-d-svt-r90", "1re-d-svt-r91"],
+    ["polynome", {}, "1re-c-maths-r03", "1re-c-maths-r05", "1re-d-maths-r03", "1re-d-maths-r04"],
+    ["cycle", {}, "tle-d-svt-r60", "tle-d-svt-r61", "tle-d-svt-r62", "tle-d-svt-r63"]
   ];
   var PAR_LECON = {};
   AJOUTS.forEach(function (a) { for (var i = 2; i < a.length; i++) (PAR_LECON[a[i]] = PAR_LECON[a[i]] || []).push(a); });
