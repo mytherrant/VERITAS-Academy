@@ -418,32 +418,6 @@
   });
 
   /* ═══════════ ORIENTATION ═══════════ */
-  L("5e-orientation-service", "5e", "orientation", 1, "Présentation du service d'orientation : formation et services", {
-    acc: "Le conseiller d'orientation n'est pas seulement là pour les choix de série.",
-    intro: "En 5e, tu connais déjà le conseiller d'orientation. Tu découvres plus précisément ce que son service propose : des activités de formation pour tous et des services pour chacun.",
-    obj: ["présenter le service d'orientation-conseil", "distinguer activités de formation et services", "savoir solliciter le service"],
-    sit: "Un nouvel élève arrivé en 5e a des difficultés en mathématiques et des problèmes à la maison. Il ne sait pas à qui en parler.",
-    tache: "Explique-lui ce que le service d'orientation peut faire pour lui.",
-    p: [
-      ["Le service d'orientation-conseil", "<p>Il est animé par un ou plusieurs <strong>conseillers d'orientation</strong>, qui travaillent avec l'administration, les enseignants et les parents.</p>" +
-        UL(["accompagner les élèves dans leurs <strong>apprentissages</strong> ;", "les aider à <strong>se connaître</strong> ;", "les informer sur les <strong>études et les métiers</strong> ;", "les écouter dans leurs <strong>difficultés</strong>."]),
-        "Apprendre, se connaître, s'informer, être écouté."],
-      ["Les activités de formation", TB(["Activité", "Pour qui ?"], [["Cours d'orientation", "toute la classe"], ["Séances d'information", "groupes d'élèves (classes d'examen, filières)"], ["Causeries éducatives", "groupes, sur la santé, la discipline"], ["Tests", "élèves volontaires ou classes ciblées"]]),
-        "Des activités collectives pour tous."],
-      ["Les services", UL(["<strong>entretien individuel</strong> (difficultés scolaires, familiales, personnelles) ;", "<strong>suivi</strong> psychopédagogique ;", "<strong>conseil aux parents</strong> ;", "aide au <strong>choix d'orientation</strong>."]) +
-        AS("Pour obtenir un rendez-vous : passer au bureau du conseiller ou demander au professeur principal."),
-        "Le service est gratuit et confidentiel."]
-    ],
-    rev: ["Le service d'orientation accompagne, informe, écoute.", "Activités de formation : cours, informations, causeries, tests.", "Services : entretien, suivi, conseil aux parents, choix d'orientation.", "Gratuit et confidentiel."],
-    exo: "<p>Écris un petit message pour demander un rendez-vous au conseiller d'orientation en expliquant ton besoin.</p>",
-    q: [
-      ["L'entretien individuel est…", "un service", "un cours collectif", "une punition", "Il est personnel."],
-      ["Le service d'orientation est…", "gratuit et confidentiel", "payant", "réservé aux parents", "Tout élève peut y accéder."],
-      ["Une causerie éducative est une activité…", "de formation", "de sanction", "sportive", "Elle forme les élèves."],
-      ["Pour un rendez-vous, on peut passer par…", "le professeur principal", "le gardien", "un camarade seulement", "Il transmet la demande."]
-    ]
-  });
-
   L("5e-orientation-structure", "5e", "orientation", 3, "La structure de l'établissement scolaire : services et responsables", {
     acc: "Principal, censeur, surveillant général, intendant : qui dirige quoi ?",
     intro: "Un établissement scolaire est organisé en services, chacun dirigé par un responsable. Connaître cette structure permet de s'adresser à la bonne personne.",
