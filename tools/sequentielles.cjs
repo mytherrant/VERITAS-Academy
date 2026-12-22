@@ -177,6 +177,9 @@ const JS_V = crypto.createHash("sha1").update(fs.readFileSync(path.join(R, "tool
 const CSS = fs.readFileSync(path.join(R, "tools/methodes/_methode.css"), "utf8").trim() + "\n" + fs.readFileSync(path.join(__dirname, "annales/_annales.css"), "utf8").trim() + "\n" + fs.readFileSync(path.join(SRC, "_sequentielles.css"), "utf8").trim();
 
 const epreuves = [];
+/* Aperçu PDF compilé (tools/latex/sequentielles_pdf.cjs --apercu) : présent dans le dépôt, publié avec le site. */
+const apercuDe = e => fs.existsSync(path.join(OUT, "apercu", e.id + ".pdf"));
+const enteteDe = e => { const m = /<div class="sq-entete">([\s\S]*?)<\/div>/.exec(e.debut); return m ? [...m[1].matchAll(/<span>([\s\S]*?)<\/span>/g)].map(x => x[1].replace(/<[^>]+>/g, "").trim()).filter(Boolean) : []; };
 for (const f of fs.readdirSync(SRC).filter(f => /^[a-z0-9-]+-(seq\d|blanc(?:-t[1-3]-[1-3])?)-[a-z]+\.html$/.test(f)).sort()) {
   const s = lireSource(fs.readFileSync(path.join(SRC, f), "utf8"), f); if (!s) continue;
   const { meta, bloc } = s; verifMeta(meta, f);
@@ -265,7 +268,12 @@ for (const e of epreuves) {
     '<button type="button" class="ax-btn" data-a="suite"><span>Je suis abonné</span></button></div></div>';
   const parties = [
     ["epreuve", "L'épreuve", outils + fiche],
-    ["sujet", "Le sujet", (meta.note ? '<div class="ax-avert">' + meta.note + "</div>" : "") + '<div class="ax-sujet">' + e.debut + "</div>" + verrou],
+    ["sujet", "Le sujet", (meta.note ? '<div class="ax-avert">' + meta.note + "</div>" : "") + (apercuDe(e)
+      /* 22/12/2026 : le sujet s'affiche en PDF LaTeX (aperçu public : en-tête et partie offerte), avec le zoom ;
+         le même texte reste dans la page, replié, pour les petits écrans et les moteurs de recherche. */
+      ? '<div class="sq-pdf" data-apercu="/ressources/sequentielles/apercu/' + e.id + '.pdf"><p class="sq-pdf-att">Chargement du sujet en PDF…</p></div>' +
+        '<details class="sq-texte"><summary>Lire le sujet en texte</summary><div class="ax-sujet">' + e.debut + "</div></details>"
+      : '<div class="ax-sujet">' + e.debut + "</div>") + verrou],
     ["corrige", "Le corrigé", '<div id="sqCorrige"><p class="sq-cadenas">Le corrigé s\'affiche ici dès que la suite du sujet est ouverte.</p></div>'],
     ["sources", "Sources", "<ul><li>" + (blanc ? "Programme : progression harmonisée MINESEC 2026-2027 ; format : épreuves officielles du " + exam : "Leçons : progression harmonisée MINESEC 2026-2027, sous-système francophone") +
       "</li><li>Sujet et corrigé : les enseignants de VÉRITAS, " + (blanc ? "au format de l'examen" : "au format des évaluations APC") + "</li></ul>"],
@@ -309,24 +317,34 @@ for (const e of epreuves) {
 (function index() {
   if (!epreuves.length) return;
   const page = "ressources/sequentielles/index.html";
+  /* 22/12/2026 (Jacques : « ainsi présenté, il n'y a aucun attrait ») : plus de tableau de liens. Pour chaque
+     classe, un bloc par séquence puis par examen blanc ; chaque épreuve se montre par l'en-tête de sa copie
+     (évaluation, matière, durée, coefficient), avec ce qui est offert et ce qui s'achète. */
+  const carte = e => {
+    const T = K.teinte(MATIERES[e.meta.matiere][2]), en = enteteDe(e);
+    return '<a class="sq-c" href="/' + e.page + '" style="--c:' + T[2] + ';--cp:' + T[3] + '"><span class="sq-cm">' + K.icoMat(T[1], 20) + esc(MATIERES[e.meta.matiere][0].replace(/^Français : /, "Français · ")) + "</span>" +
+      '<span class="sq-cf"><b>' + esc(en[0] || nomSeq(e.meta.seq)) + "</b>" + (en[1] ? "<span>" + esc(en[1]) + "</span>" : "") + (en[2] ? "<i>" + esc(en[2]) + "</i>" : "") + "</span>" +
+      '<span class="sq-cp"><span class="o">1er exercice offert</span><span class="x">' + PRIX_UNITE + " F · ou avec un pack</span></span></a>";
+  };
+  const groupes = xs => {
+    const G = [];
+    for (let q = 1; q <= 6; q++) { const ys = xs.filter(e => String(e.meta.seq) === String(q)); if (ys.length) G.push(["Séquence " + q, ys]); }
+    for (let t = 1; t <= 3; t++) { const ys = xs.filter(e => TRI(e.meta.seq) && triT(e.meta.seq) === t); if (ys.length) G.push(["Examens blancs du " + ORD_T[t] + " trimestre", ys]); }
+    const fa = xs.filter(e => BLANC(e.meta.seq)); if (fa.length) G.push(["Examen blanc de fin d'année", fa]);
+    return G;
+  };
+  const tri = (a, b) => ORDRE.indexOf(a.meta.matiere) - ORDRE.indexOf(b.meta.matiere) || rang(a.meta.seq) - rang(b.meta.seq);
   const parties = Object.keys(CLASSES).map(c => {
-    const xs = epreuves.filter(e => e.meta.classe === c); if (!xs.length) return null;
-    const mats = [...new Set(xs.map(e => e.meta.matiere))].sort((a, b) => ORDRE.indexOf(a) - ORDRE.indexOf(b));
-    const avecTri = xs.some(e => TRI(e.meta.seq));
-    const lignes = mats.map(m => {
-      const ys = xs.filter(e => e.meta.matiere === m).sort((a, b) => rang(a.meta.seq) - rang(b.meta.seq));
-      const seqL = ys.filter(e => !EXB(e.meta.seq)).map(e => '<a href="/' + e.page + '">Séq. ' + e.meta.seq + "</a>").join(" · ");
-      const trL = ys.filter(e => TRI(e.meta.seq)).map(e => '<a href="/' + e.page + '">T' + triT(e.meta.seq) + "·" + triN(e.meta.seq) + "</a>").join(" · ");
-      const bl = ys.filter(e => BLANC(e.meta.seq)).map(e => '<a href="/' + e.page + '">Examen blanc</a>').join("");
-      return "<tr><th>" + esc(MATIERES[m][0]) + "</th><td>" + (seqL || "—") + "</td>" + (avecTri ? "<td>" + (trL || "—") + "</td>" : "") + "<td>" + (bl || "—") + "</td></tr>";
-    }).join("");
-    return [CLASSES[c], c, '<table class="ax-tbl"><thead><tr><th>Matière</th><th>Séquences</th>' + (avecTri ? "<th>Blancs des trimestres</th>" : "") + '<th>Fin d\'année</th></tr></thead><tbody>' + lignes + "</tbody></table>"];
+    const xs = epreuves.filter(e => e.meta.classe === c).sort(tri); if (!xs.length) return null;
+    return [CLASSES[c], c, '<p class="sq-int">' + xs.length + " épreuves avec corrigé et barème. Le premier exercice de chacune est offert ; la suite s'ouvre pour " + PRIX_UNITE + ' F l\'épreuve ou avec un pack.</p>' +
+      groupes(xs).map((g, k) => '<details class="sq-bloc"' + (k === 0 ? " open" : "") + '><summary><b>' + esc(g[0]) + "</b><em>" + g[1].length + " épreuve" + (g[1].length > 1 ? "s" : "") + '</em></summary><div class="sq-g">' + g[1].map(carte).join("") + "</div></details>").join("")];
   }).filter(Boolean);
   parties.push(["methode", "Comment s'en servir", "<p>Chaque épreuve de séquence porte sur les leçons de la séquence, dans l'ordre de la progression nationale ; l'examen blanc de fin d'année reprend le format et le barème du BEPC, du Probatoire ou du BAC. " +
     "Le premier exercice est ouvert à tous. La suite, le corrigé avec son barème, le PDF à imprimer et la composition en direct s'ouvrent avec un abonnement, ou sans compte pour " + PRIX_UNITE + " F l'épreuve.</p>" +
     "<p>Les sujets officiels des années passées restent gratuits : voir les annales corrigées.</p>"]);
   const titre = "Épreuves séquentielles et examens blancs corrigés";
   const description = "Épreuves de séquence 1 à 6 et examens blancs de fin d'année (Cameroun, progression MINESEC 2026-2027) pour les classes d'examen : 3e, 1re et Tle, avec corrigé et barème.";
+  parties[0][2] = '<div class="sq-offre"><p><b>Le premier exercice de chaque épreuve est offert</b>, en PDF avec le zoom. La suite, le corrigé et son barème, le PDF à imprimer : <b>' + PRIX_UNITE + ' F l\'épreuve</b> (MTN MoMo, Orange Money), ou toutes les épreuves d\'une période avec un pack.</p><a class="ax-btn ax-plein" href="/app.html#tarifs">Voir les packs</a></div>' + parties[0][2];
   let html = GAB.replace(RE_ART, () => article("Épreuves séquentielles", titre, "Une épreuve par séquence, par classe et par matière, et un examen blanc de fin d'année au format de l'examen.", parties, '<a class="cta" href="/ressources/annales/">Annales corrigées (gratuites)<small>Les derniers sujets officiels du BEPC, du Probatoire et du BAC</small></a>'));
   html = habiller(html, page, titre + " | VÉRITAS", description, { "@type": "CollectionPage", name: titre, description });
   ecrire(page, html);

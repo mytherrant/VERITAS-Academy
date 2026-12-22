@@ -10,7 +10,14 @@
    du sujet (abonné dont la formule couvre la classe, ou achat à l'unité).
 
    Par défaut : les épreuves publiées (tools/sequentielles/_liste.json). Un PDF plus récent
-   que sa source et que le gabarit n'est pas recompilé. --tout recompile tout. */
+   que sa source et que le gabarit n'est pas recompilé. --tout recompile tout.
+
+     node tools/latex/sequentielles_pdf.cjs <sources> --apercu [--tout] [id…]
+
+   APERÇU PUBLIC (22/12/2026) : l'en-tête et la partie offerte (ce qui précède <!--coupe-->),
+   sans le corrigé, suivis d'un encadré « La suite… ». Écrit ressources/sequentielles/apercu/<id>.pdf,
+   publié avec le site : l'épreuve s'affiche en PDF LaTeX dans la page, avec le zoom, avant
+   tout achat. Rien de ce qui est vendu n'y entre. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -57,9 +64,11 @@ const FIG = n => { const id = /data-fig="([^"]+)"/.exec(n.at), w = /data-w="([\d
 const R = path.resolve(__dirname, '..', '..');
 const ARGS = process.argv.slice(2);
 const TOUT = ARGS.includes('--tout');
-const [src, ftp, ...ids] = ARGS.filter(a => !a.startsWith('--'));
-if (!src || !ftp) { console.error('Usage : node tools/latex/sequentielles_pdf.cjs <sources> <ftp> [--tout] [id…]'); process.exit(2); }
-const SORTIE = path.join(ftp, 'uploads/protected/apprendre');
+const APERCU = ARGS.includes('--apercu');
+const POS = ARGS.filter(a => !a.startsWith('--'));
+const src = POS[0], ftp = APERCU ? null : POS[1], ids = POS.slice(APERCU ? 1 : 2);
+if (!src || (!APERCU && !ftp)) { console.error('Usage : node tools/latex/sequentielles_pdf.cjs <sources> <ftp> [--tout] [id…]\n        node tools/latex/sequentielles_pdf.cjs <sources> --apercu [--tout] [id…]'); process.exit(2); }
+const SORTIE = APERCU ? path.join(R, 'ressources/sequentielles/apercu') : path.join(ftp, 'uploads/protected/apprendre');
 const CLASSES = { '3e': '3e', '1re A': '1re-a', '1re C': '1re-c', '1re D': '1re-d', 'Tle A': 'tle-a', 'Tle C': 'tle-c', 'Tle D': 'tle-d' };
 
 /* ── HTML (sous-ensemble des sources : p, h3, ol/ul/li, table, strong, em, sup, sub, br, span, div) ── */
@@ -206,8 +215,10 @@ function classeTeX(c) {
 function document(srcHtml, item) {
   const meta = JSON.parse((/<!--meta\s*(\{[\s\S]*?\})\s*-->/.exec(srcHtml) || [])[1] || '{}');
   const part = nom => { const m = new RegExp('<!--' + nom + '-->([\\s\\S]*?)<!--/' + nom + '-->').exec(srcHtml); return m ? m[1] : ''; };
-  const sujet = figures(part('sujet').replace('<!--coupe-->', '')), corrige = figures(part('corrige'));
-  if (sujet.length < 300 || corrige.length < 300) throw new Error('sujet ou corrigé absent');
+  const brut = part('sujet');
+  if (APERCU && brut.indexOf('<!--coupe-->') < 0) throw new Error('pas de repère <!--coupe--> : aperçu impossible');
+  const sujet = figures(APERCU ? brut.split('<!--coupe-->')[0] : brut.replace('<!--coupe-->', '')), corrige = APERCU ? '' : figures(part('corrige'));
+  if (sujet.length < (APERCU ? 100 : 300) || (!APERCU && corrige.length < 300)) throw new Error('sujet ou corrigé absent');
   const A = arbre(sujet);
   // En-tête de la source : « Évaluation n° 1 » | matière · classe | durée · coef.
   const ent = A.enfants.find(n => n.tag === 'div' && /sq-entete/.test(n.at));
@@ -232,6 +243,8 @@ function document(srcHtml, item) {
     '\\epreuve{' + latex(spans[0] || (meta.seq === 'blanc' ? 'Examen blanc' : /^t[1-3]-[1-3]$/.test(String(meta.seq)) ? 'Examen blanc n° ' + String(meta.seq)[3] + ' du ' + ['', '1er', '2e', '3e'][+String(meta.seq)[1]] + ' trimestre' : 'Évaluation n° ' + meta.seq)) + '}',
     '\\duree{' + latex(String(meta.duree || '')) + '}',
     coef ? '\\coefficient{' + latex(coef) + '}' : '',
+    // Aperçu : logo léger (JPEG, 9 Ko au lieu de 82 Ko), 647 aperçus publiés avec le site.
+    APERCU ? '\\fancyhead[L]{\\includegraphics[height=11mm]{veritas-logo-apercu.jpg}}' : '',
     '\\begin{document}',
     '\\titreepreuve',
     // La source dit déjà « Consigne : … » : pas de second intitulé devant.
@@ -239,12 +252,17 @@ function document(srcHtml, item) {
       ? '{\\small ' + consignes.map(bloc).join('').trim() + '\\par}\\medskip\n'
       : '\\begin{consignes}\n' + consignes.map(bloc).join('').trim() + '\n\\end{consignes}\n') : '',
     corps,
-    '\\begin{corrige}',
-    arbre(corrige).enfants.map(bloc).join('').replace(/\n{3,}/g, '\n\n'),
-    '\\end{corrige}',
+    APERCU ? SUITE(item) : '\\begin{corrige}\n' + arbre(corrige).enfants.map(bloc).join('').replace(/\n{3,}/g, '\n\n') + '\n\\end{corrige}',
     '\\end{document}', ''
   ].filter(x => x !== '').join('\n');
 }
+
+/* Encadré de fin de l'aperçu : ce qui reste, et comment l'ouvrir. */
+const SUITE = item => '\\par\\bigskip\\begin{center}\\fcolorbox{vrtbleu}{vrtbleu!6}{\\parbox{.86\\linewidth}{\\centering\\medskip' +
+  '{\\color{vrtencre}\\large\\bfseries La suite de l\'épreuve}\\par\\smallskip' +
+  '{\\small Les autres exercices, le corrigé détaillé et son barème, le PDF à imprimer et la composition en direct' +
+  ' s\'ouvrent avec un abonnement VÉRITAS, ou pour 150~F cette épreuve (MTN MoMo, Orange Money).\\par\\smallskip' +
+  '\\texttt{veritas-school.com}}\\medskip}}\\end{center}';
 
 /* ── Épreuves à compiler ── */
 const liste = JSON.parse(fs.readFileSync(path.join(R, 'tools/sequentielles/_liste.json'), 'utf8'));
@@ -254,12 +272,12 @@ for (const item of liste) {
   if (ids.length && !ids.includes(item.id)) continue;
   const f = path.join(src, CLASSES[item.classe] || item.classe, item.m + '-' + (item.seq === 'blanc' || /^t[1-3]-[1-3]$/.test(String(item.seq)) ? item.seq : 's' + item.seq) + '.html');
   if (!fs.existsSync(f)) { console.error('✗ ' + item.id + ' : source absente (' + f + ')'); echecs++; continue; }
-  const pdfs = ['enonce', 'corrige'].map(k => path.join(SORTIE, item.id + '-' + k + '.pdf'));
+  const pdfs = APERCU ? [path.join(SORTIE, item.id + '.pdf')] : ['enonce', 'corrige'].map(k => path.join(SORTIE, item.id + '-' + k + '.pdf'));
   const recent = pdfs.every(p => fs.existsSync(p) && fs.statSync(p).mtimeMs > Math.max(gabarit, fs.statSync(f).mtimeMs));
   if (recent && !TOUT) { sautes++; continue; }
   let tex;
   try { tex = document(fs.readFileSync(f, 'utf8'), item); } catch (e) { console.error('✗ ' + item.id + ' : ' + e.message); echecs++; continue; }
-  const e = compiler(tex, item.id, SORTIE, FIGS);
+  const e = APERCU ? compiler(tex, item.id, SORTIE, FIGS, ['enonce'], item.id + '.pdf') : compiler(tex, item.id, SORTIE, FIGS);
   if (e) echecs++; else faits++;
 }
 console.log(`\n${faits} épreuve(s) compilée(s), ${sautes} déjà à jour, ${echecs} en échec → ${SORTIE}`);
