@@ -20788,92 +20788,6 @@ VRT_PLUS("3e-en-articles", [
   }
 
   /* ═══════════ FRANÇAIS ═══════════ */
-  L("6e-fr-accord-sujet-verbe", "6e", "francais", 3, "L'accord du verbe avec son sujet", {
-    acc: "« Les élèves de la classe chante » ? Non : le verbe s'accorde avec son sujet.",
-    intro: "Dans une phrase, le verbe change de forme selon la personne et le nombre de son sujet. Pour bien accorder, il faut d'abord trouver le vrai sujet, même quand il est loin du verbe.",
-    obj: ["trouver le sujet d'un verbe", "accorder le verbe dans le cas général", "maîtriser les cas particuliers les plus fréquents"],
-    sit: "Dans sa rédaction, Ngono a écrit : « Les mangues du vieux manguier tombe chaque soir. » La maîtresse a souligné le verbe en rouge.",
-    tache: "Trouve le sujet du verbe, explique la faute et corrige la phrase.",
-    p: [
-      ["Trouver le sujet", D("Le sujet", "Le sujet est le mot ou le groupe de mots qui fait l'action ou dont on dit quelque chose. On le trouve en posant la question <strong>« Qui est-ce qui ? »</strong> ou <strong>« Qu'est-ce qui ? »</strong> avant le verbe.") +
-        EX("Les mangues du vieux manguier <u>tombent</u>. — Qu'est-ce qui tombe ? <em>les mangues</em> (et non « le manguier »).") +
-        AS("Encadre le sujet par <em>c'est… qui</em> : « <strong>Ce sont</strong> les mangues <strong>qui</strong> tombent. »"),
-        "Je cherche toujours le sujet avec « Qui est-ce qui ? » avant d'accorder."],
-      ["Le cas général", "<p>Le verbe s'accorde en <strong>personne</strong> (1re, 2e, 3e) et en <strong>nombre</strong> (singulier, pluriel) avec son sujet.</p>" +
-        TB(["Sujet", "Verbe « chanter » au présent"], [["je", "chante"], ["tu", "chantes"], ["il, elle, on, Paul", "chante"], ["nous", "chantons"], ["vous", "chantez"], ["ils, elles, les enfants", "chantent"]]) +
-        EX("Plusieurs sujets valent un pluriel : <em>Abena et sa sœur <u>vendent</u> des beignets.</em>"),
-        "Deux sujets au singulier = un verbe au pluriel."],
-      ["Les cas particuliers", UL([
-        "<strong>Sujet inversé</strong> : « Dans la cour jouent les petits. » — Qui est-ce qui joue ? les petits → pluriel.",
-        "<strong>Sujet éloigné</strong> : « Les élèves, fatigués par la longue marche, <u>s'assoient</u>. »",
-        "<strong>Pronom relatif qui</strong> : le verbe s'accorde avec l'antécédent : « C'est moi qui <u>ai</u> gagné », « C'est toi qui <u>as</u> gagné ».",
-        "<strong>Sujets de personnes différentes</strong> : « Toi et moi <u>irons</u> » (nous) ; « Toi et ton frère <u>irez</u> » (vous)."]) +
-        AT("Le pronom COD placé devant le verbe n'est pas le sujet : « Je les <u>regarde</u> » (et non « regardent »)."),
-        "Un mot placé juste avant le verbe n'est pas forcément son sujet."]
-    ],
-    rev: ["Le sujet répond à « Qui est-ce qui ? » / « Qu'est-ce qui ? ».", "Le verbe s'accorde en personne et en nombre avec le sujet.", "Plusieurs sujets = verbe au pluriel.", "Après « qui », le verbe s'accorde avec l'antécédent.", "« les », « leur » devant le verbe ne sont pas sujets."],
-    exo: "<p>Corrige les verbes : 1. Les cahiers de Mballa est neufs. 2. C'est moi qui a fini. 3. Dans le champ travaille mes oncles. 4. Ma mère et ma tante prépare le ndolè. <em>(sont ; ai ; travaillent ; préparent)</em></p>",
-    q: [
-      ["« Les enfants du quartier ___ au ballon. »", "jouent", "joue", "jouons", "Qui est-ce qui joue ? les enfants : 3e personne du pluriel."],
-      ["« C'est toi qui ___ raison. »", "as", "a", "avons", "Qui reprend « toi » : 2e personne du singulier."],
-      ["Dans « Je les appelle », le sujet est…", "je", "les", "appelle", "« les » est COD ; le sujet est « je »."],
-      ["« Toi et moi ___ au marché. »", "irons", "irez", "iront", "Toi et moi = nous."]
-    ]
-  });
-
-  L("6e-fr-majuscules", "6e", "francais", 4, "Majuscules et minuscules : quand les utiliser ?", {
-    acc: "« yaoundé », « lundi », « Mars » : où mettre la majuscule ?",
-    intro: "La majuscule n'est pas une décoration : elle signale le début d'une phrase et les noms propres. Une majuscule oubliée ou mal placée est comptée comme une faute.",
-    obj: ["placer la majuscule en début de phrase", "reconnaître les noms propres", "éviter les majuscules inutiles"],
-    sit: "Kevin écrit une carte d'invitation : « samedi 14 mars, venez fêter mon anniversaire à douala chez la famille ekane. »",
-    tache: "Relève les mots qui doivent prendre une majuscule et recopie la carte correctement.",
-    p: [
-      ["La majuscule de début de phrase", "<p>On met une majuscule :</p>" + UL(["au <strong>premier mot d'une phrase</strong> ;", "après un point (.), un point d'interrogation (?), un point d'exclamation (!) ;", "au début d'une parole rapportée, après les deux-points et le guillemet : Il dit : « Viens vite. »"]) +
-        AT("Après une virgule ou un point-virgule, on continue en minuscule."), "Point final, point d'interrogation, point d'exclamation : la phrase suivante commence par une majuscule."],
-      ["Les noms propres", "<p>Le <strong>nom propre</strong> désigne une personne, un lieu ou une chose unique : il prend toujours une majuscule.</p>" +
-        TB(["Catégorie", "Exemples"], [["Personnes, familles", "Abena, Monsieur Ekane, les Mbarga"], ["Villes, pays, régions", "Douala, le Cameroun, l'Adamaoua"], ["Fleuves, montagnes, mers", "la Sanaga, le mont Cameroun, l'océan Atlantique"], ["Habitants", "les Camerounais, une Nigériane"], ["Établissements, fêtes", "le lycée Joss, la fête de l'Unité"]]),
-        "Un nom propre prend toujours une majuscule, où qu'il soit dans la phrase."],
-      ["Les minuscules à respecter", UL(["Les <strong>jours</strong> et les <strong>mois</strong> : lundi, mars, décembre.", "Les <strong>langues</strong> et les adjectifs de nationalité : il parle français ; un plat camerounais.", "Les <strong>noms communs</strong> : la ville, le fleuve, le lycée (sauf s'ils font partie du nom propre)."]) +
-        EX("Les <u>Camerounais</u> (nom d'habitants) aiment le football <u>camerounais</u> (adjectif)."),
-        "Habitant = majuscule ; adjectif ou langue = minuscule."]
-    ],
-    rev: ["Majuscule au début de chaque phrase.", "Majuscule à tous les noms propres (personnes, lieux, fêtes).", "Majuscule aux noms d'habitants : les Camerounais.", "Minuscule aux jours, aux mois, aux langues et aux adjectifs de nationalité."],
-    exo: "<p>Recopie : « le lundi, les élèves du lycée de bafia parlent français et anglais. ils visitent la sanaga en mars. » <em>(Le… Bafia… Ils… Sanaga ; lundi, français, anglais, mars restent en minuscule.)</em></p>",
-    q: [
-      ["Quel mot prend une majuscule ?", "Garoua", "lundi", "anglais", "Garoua est un nom propre de ville."],
-      ["« Les ___ aiment le makossa. »", "Camerounais", "camerounais", "CAMEROUNAIS", "Nom d'habitants : majuscule."],
-      ["Les mois de l'année s'écrivent…", "en minuscule", "avec une majuscule", "en capitales", "On écrit : en mars, en août."],
-      ["Après un point d'interrogation, le mot suivant…", "prend une majuscule", "reste en minuscule", "prend des guillemets", "Une nouvelle phrase commence."]
-    ]
-  });
-
-  L("6e-fr-portrait-moral", "6e", "francais", 6, "Rédiger le portrait moral d'une personne", {
-    acc: "Décrire quelqu'un, ce n'est pas seulement dire qu'il est grand : c'est montrer qui il est.",
-    intro: "Le portrait moral présente le caractère, les qualités, les défauts et les habitudes d'une personne. Pour qu'il soit vivant, on illustre chaque trait de caractère par un comportement.",
-    obj: ["distinguer portrait physique et portrait moral", "employer un vocabulaire précis du caractère", "organiser un portrait en paragraphes"],
-    sit: "Pour le journal du collège, la rubrique « Nos héros du quotidien » demande le portrait d'une personne admirée dans le quartier.",
-    tache: "Rédige en une dizaine de lignes le portrait moral de cette personne en illustrant chaque qualité par une action.",
-    p: [
-      ["Portrait physique, portrait moral", D("Le portrait moral", "Il décrit l'intérieur d'une personne : son caractère, ses sentiments, ses qualités, ses défauts, ses goûts. Le portrait physique décrit son apparence (taille, visage, vêtements).") +
-        EX("Physique : « Tante Ewodo est petite et porte toujours un foulard bleu. » — Moral : « Tante Ewodo est généreuse : elle partage son repas avec les enfants du voisin. »"),
-        "Le portrait moral répond à la question : quel genre de personne est-ce ?"],
-      ["Le vocabulaire du caractère", TB(["Qualités", "Défauts"], [["généreux, serviable", "égoïste, avare"], ["courageux, travailleur", "paresseux, négligent"], ["honnête, juste", "menteur, hypocrite"], ["patient, calme", "coléreux, impatient"], ["modeste, poli", "orgueilleux, insolent"]]) +
-        AS("Montre au lieu de dire : au lieu de « il est travailleur », écris « il est au champ avant le lever du soleil »."),
-        "Chaque trait de caractère est prouvé par un comportement."],
-      ["Organiser son portrait", UL(["<strong>Introduction</strong> : qui est la personne, quel lien avec toi, ton impression générale.", "<strong>Développement</strong> : un paragraphe par trait de caractère, avec un exemple concret.", "<strong>Conclusion</strong> : ce que cette personne t'apprend ou ce que tu ressens pour elle."]) +
-        AT("Évite la liste d'adjectifs sans exemple : le lecteur ne voit rien."),
-        "Introduction, un paragraphe par qualité, conclusion."]
-    ],
-    rev: ["Le portrait moral décrit le caractère, pas l'apparence.", "Utiliser un vocabulaire précis : généreux, honnête, coléreux…", "Illustrer chaque trait par une action.", "Plan : présentation, traits illustrés, impression finale."],
-    exo: "<p>Pour chaque qualité, écris une phrase qui la montre sans la nommer : 1. généreux ; 2. courageux ; 3. patient.</p>",
-    q: [
-      ["« Il partage toujours son goûter » montre qu'il est…", "généreux", "avare", "orgueilleux", "Partager est le signe de la générosité."],
-      ["Lequel appartient au portrait moral ?", "Elle est honnête.", "Elle a les yeux noirs.", "Elle porte un pagne.", "L'honnêteté est un trait de caractère."],
-      ["Le contraire de « modeste » est…", "orgueilleux", "poli", "patient", "L'orgueilleux se croit supérieur."],
-      ["Dans un bon portrait, chaque qualité est…", "illustrée par un exemple", "répétée trois fois", "écrite en majuscules", "L'exemple rend le portrait vivant."]
-    ]
-  });
-
   /* ═══════════ ANGLAIS ═══════════ */
   L("6e-en-introduce", "6e", "anglais", 1, "Introducing yourself and others", {
     acc: "Hello! My name is Ayuk. I am eleven. And you?",
@@ -21434,59 +21348,6 @@ VRT_PLUS("3e-en-articles", [
   }
 
   /* ═══════════ FRANÇAIS ═══════════ */
-  L("5e-fr-present-imparfait", "5e", "francais", 4, "Le présent et l'imparfait de l'indicatif", {
-    acc: "« Je mange » maintenant, « je mangeais » autrefois : deux temps, deux regards.",
-    intro: "Le présent situe une action au moment où l'on parle ; l'imparfait la situe dans le passé, souvent comme une habitude ou un décor. Savoir les former et les employer est indispensable pour raconter.",
-    obj: ["conjuguer les verbes des trois groupes au présent", "former l'imparfait à partir du radical de « nous »", "employer chaque temps à bon escient"],
-    sit: "Ta grand-mère raconte : « Quand j'étais petite, nous allions puiser l'eau à la source. » Ton petit frère ne comprend pas pourquoi elle ne dit pas « nous allons ».",
-    tache: "Explique-lui la valeur de l'imparfait et conjugue « aller » aux deux temps.",
-    p: [
-      ["Le présent de l'indicatif", TB(["Groupe", "Terminaisons", "Exemple"], [["1er groupe (-er)", "-e, -es, -e, -ons, -ez, -ent", "je chante, nous chantons"], ["2e groupe (-ir, -issons)", "-is, -is, -it, -issons, -issez, -issent", "je finis, nous finissons"], ["3e groupe", "-s, -s, -t (ou -d), -ons, -ez, -ent", "je pars, il prend, ils partent"]]) +
-        "<p>Verbes à connaître par cœur : <em>être</em> (je suis, nous sommes, ils sont), <em>avoir</em> (j'ai, nous avons, ils ont), <em>aller</em> (je vais, nous allons, ils vont), <em>faire</em> (je fais, vous faites, ils font).</p>",
-        "Présent : action en cours, habitude actuelle ou vérité générale."],
-      ["La formation de l'imparfait", "<p>On prend le radical de la 1re personne du pluriel du présent et on ajoute <strong>-ais, -ais, -ait, -ions, -iez, -aient</strong> pour tous les verbes.</p>" +
-        EX("nous <u>finiss</u>ons → je finissais ; nous <u>pren</u>ons → nous prenions ; nous <u>all</u>ons → ils allaient.") +
-        AT("Seul <strong>être</strong> fait exception : j'<strong>étais</strong>, nous étions. Et n'oublie pas le <em>i</em> de « nous criions », « vous étudiiez »."),
-        "Imparfait = radical de « nous » + -ais, -ais, -ait, -ions, -iez, -aient."],
-      ["Les valeurs des deux temps", TB(["Temps", "Valeur", "Exemple"], [["Présent", "action qui se passe maintenant", "Le taxi arrive."], ["Présent", "habitude ou vérité générale", "La Sanaga se jette dans l'océan."], ["Imparfait", "habitude dans le passé", "Chaque soir, nous écoutions des contes."], ["Imparfait", "description, décor d'un récit", "Le ciel était gris, le vent soufflait."]]),
-        "Imparfait : habitude passée ou description dans un récit."]
-    ],
-    rev: ["Présent : terminaisons selon le groupe du verbe.", "Imparfait : radical de « nous » + -ais, -ais, -ait, -ions, -iez, -aient.", "Exception : être → j'étais.", "Présent = maintenant ; imparfait = habitude passée ou décor."],
-    exo: "<p>Mets à l'imparfait : 1. Nous jouons au ballon. 2. Tu finis tes devoirs. 3. Ils font la vaisselle. 4. Je suis content. <em>(jouions ; finissais ; faisaient ; étais)</em></p>",
-    q: [
-      ["Imparfait de « nous prenons » :", "nous prenions", "nous prendions", "nous prenons", "Radical pren- + -ions."],
-      ["Imparfait du verbe être, 1re personne :", "j'étais", "j'être", "je suisais", "Être a un radical irrégulier ét-."],
-      ["« Autrefois, mon père ___ à pied. » (aller)", "allait", "va", "allera", "Habitude passée : imparfait."],
-      ["« La Terre ___ autour du Soleil. » La valeur du présent est…", "une vérité générale", "une habitude passée", "un décor", "C'est vrai en tout temps."]
-    ]
-  });
-
-  L("5e-fr-description-sentiments", "5e", "francais", 6, "La description enrichie de l'expression des sentiments", {
-    acc: "Décrire un lieu, c'est aussi dire ce qu'il nous fait ressentir.",
-    intro: "Une description devient vivante quand le narrateur exprime ses émotions : joie, peur, tristesse, admiration. On décrit ce que l'on voit, entend, sent, et ce que l'on éprouve.",
-    obj: ["organiser une description", "utiliser les cinq sens", "exprimer des sentiments avec un vocabulaire précis"],
-    sit: "Ton professeur demande : « Décris le marché de ton quartier un samedi matin et dis ce que tu ressens. »",
-    tache: "Rédige un paragraphe descriptif d'une dizaine de lignes qui mêle observations et sentiments.",
-    p: [
-      ["Organiser la description", UL(["Choisir un <strong>ordre</strong> : de loin à près, de gauche à droite, du général au détail.", "Utiliser des <strong>indicateurs de lieu</strong> : à l'entrée, au milieu, plus loin, au fond, à droite.", "Employer l'<strong>imparfait</strong> dans un récit au passé, le <strong>présent</strong> sinon."]),
-        "Un ordre clair guide le regard du lecteur."],
-      ["Décrire avec les cinq sens", TB(["Sens", "Exemples d'expressions"], [["La vue", "des tas de tomates rouges, des pagnes multicolores"], ["L'ouïe", "les cris des vendeuses, le klaxon des motos"], ["L'odorat", "l'odeur du poisson fumé, du soya grillé"], ["Le toucher", "la chaleur du soleil, la poussière sur les pieds"], ["Le goût", "le beignet sucré, la prune salée"]]),
-        "Plus on mobilise de sens, plus la description est vivante."],
-      ["Exprimer ses sentiments", TB(["Sentiment", "Vocabulaire"], [["Joie", "être ravi, enchanté, heureux, s'émerveiller"], ["Peur", "être inquiet, effrayé, frissonner"], ["Tristesse", "être mélancolique, avoir le cœur serré"], ["Admiration", "être fasciné, ébloui"]]) +
-        EX("Au milieu du marché, les étals de mangues dorées brillaient sous le soleil ; <u>j'en avais l'eau à la bouche et le cœur léger</u>.") +
-        AS("Varie les procédés : verbes de sentiment, adjectifs, comparaisons (« comme une ruche en fête »)."),
-        "Observation + émotion = description enrichie."]
-    ],
-    rev: ["Choisir un ordre de description.", "Utiliser des indicateurs de lieu.", "Mobiliser les cinq sens.", "Exprimer ses sentiments avec un vocabulaire précis et des comparaisons."],
-    exo: "<p>Complète chaque phrase par un sentiment : 1. Devant la mer pour la première fois, je… 2. Dans la forêt la nuit, je… 3. En quittant mon village, je… </p>",
-    q: [
-      ["« L'odeur du poisson fumé » fait appel à…", "l'odorat", "l'ouïe", "la vue", "On sent une odeur."],
-      ["Quel mot exprime la peur ?", "effrayé", "ravi", "ébloui", "Être effrayé, c'est avoir peur."],
-      ["« Au fond », « à droite » sont des…", "indicateurs de lieu", "verbes de sentiment", "adjectifs de couleur", "Ils situent les éléments."],
-      ["« Le marché bourdonnait comme une ruche » est…", "une comparaison", "une énumération", "un dialogue", "Le mot « comme » l'introduit."]
-    ]
-  });
-
   /* ═══════════ ANGLAIS ═══════════ */
   L("5e-en-meeting-people", "5e", "anglais", 1, "Meeting and introducing people", {
     acc: "Let me introduce my cousin. — Pleased to meet you!",
@@ -22099,85 +21960,6 @@ VRT_PLUS("3e-en-articles", [
   });
 
   /* ═══════════ SCIENCES ═══════════ */
-  L("5e-sciences-espace-vital", "5e", "sciences", 1, "L'influence de l'espace vital sur la production animale", {
-    acc: "Trop de poulets dans un petit poulailler : moins d'œufs, plus de maladies.",
-    intro: "Chaque animal d'élevage a besoin d'un espace suffisant pour se déplacer, se nourrir et se reposer : c'est son espace vital. Quand il manque d'espace, sa croissance et sa production diminuent.",
-    obj: ["définir l'espace vital", "expliquer les effets du surpeuplement", "calculer une densité d'élevage"],
-    sit: "Ta tante a mis 150 poussins dans un poulailler de 10 m². Au bout de trois semaines, certains se piquent, d'autres sont malades et maigres.",
-    tache: "Explique la cause du problème et calcule la surface qu'il faudrait.",
-    p: [
-      ["L'espace vital", D("Espace vital", "Surface minimale dont un animal a besoin pour vivre normalement : se déplacer, manger, boire, se reposer.") +
-        TB(["Animal", "Densité conseillée (ordre de grandeur)"], [["Poulets de chair", "environ 10 par m²"], ["Poules pondeuses au sol", "environ 4 à 6 par m²"], ["Lapins", "une cage d'environ 0,5 m² par lapin adulte"], ["Porc à l'engrais", "environ 1 m² par porc"]]),
-        "Chaque espèce a son espace minimal."],
-      ["Les effets du surpeuplement", UL(["<strong>compétition</strong> pour la nourriture et l'eau : les plus faibles maigrissent ;", "<strong>stress</strong> et agressivité (picage chez les volailles) ;", "propagation rapide des <strong>maladies</strong> ;", "accumulation de déchets, odeurs, chaleur ;", "<strong>baisse de la production</strong> (croissance, œufs, lait)."]),
-        "Trop d'animaux = moins de production."],
-      ["Calculer une densité", "<p class='formule'>densité = nombre d'animaux ÷ surface (animaux/m²)</p>" +
-        EX("150 poussins sur 10 m² = 15 par m² : trop. Pour 10 par m², il faut 150 ÷ 10 = <strong>15 m²</strong>.") +
-        AS("Un bon poulailler est aussi aéré, propre et protégé du soleil direct."),
-        "Surface nécessaire = nombre d'animaux ÷ densité conseillée."]
-    ],
-    rev: ["Espace vital : surface minimale pour vivre normalement.", "Surpeuplement : compétition, stress, maladies, baisse de production.", "Densité = animaux ÷ surface.", "Surface nécessaire = animaux ÷ densité conseillée."],
-    exo: "<p>Un éleveur veut 300 poulets de chair à 10 par m². Quelle surface lui faut-il ? <em>(30 m²)</em></p>",
-    q: [
-      ["Densité de 80 poulets sur 10 m² :", "8 par m²", "80 par m²", "18 par m²", "80 ÷ 10 = 8."],
-      ["Un effet du surpeuplement :", "la propagation des maladies", "une meilleure croissance", "plus d'œufs", "Les animaux se contaminent."],
-      ["L'espace vital est…", "la surface minimale nécessaire à l'animal", "la taille de la ferme", "la quantité de nourriture", "C'est l'espace pour vivre normalement."],
-      ["Pour 200 poulets à 10 par m², il faut…", "20 m²", "2 000 m²", "10 m²", "200 ÷ 10 = 20."]
-    ]
-  });
-
-  L("5e-sciences-competition", "5e", "sciences", 2, "La compétition des animaux pour les ressources", {
-    acc: "Nourriture, partenaire, territoire : les animaux se disputent ce qui est rare.",
-    intro: "Quand des animaux partagent un même espace, ils entrent en compétition pour les ressources limitées : la nourriture, l'eau, les partenaires sexuels et le territoire. Cette compétition influence la production en élevage.",
-    obj: ["définir la compétition", "distinguer compétition alimentaire, sexuelle et territoriale", "proposer des solutions en élevage"],
-    sit: "Dans la porcherie de ton oncle, les gros porcs mangent la ration des petits, qui grandissent mal.",
-    tache: "Identifie le type de compétition et propose deux solutions.",
-    p: [
-      ["La compétition", D("Compétition", "Relation entre des êtres vivants qui recherchent une même ressource présente en quantité insuffisante.") +
-        UL(["entre animaux de la <strong>même espèce</strong> (deux coqs) ;", "entre animaux d'<strong>espèces différentes</strong> (chèvres et moutons sur un même pâturage)."]),
-        "Ressource rare = compétition."],
-      ["Les types de compétition", TB(["Type", "Exemple"], [["Alimentaire", "les gros porcs écartent les petits de la mangeoire"], ["Pour l'eau", "le bétail se bouscule au point d'eau en saison sèche"], ["Sexuelle", "deux coqs se battent pour les poules"], ["Territoriale", "un bouc chasse les autres de son espace"]]),
-        "Nourriture, eau, partenaire, territoire."],
-      ["Réduire la compétition en élevage", UL(["prévoir assez de <strong>mangeoires et d'abreuvoirs</strong> ;", "<strong>séparer</strong> les animaux par taille et par âge ;", "limiter le nombre de <strong>mâles</strong> (un coq pour une dizaine de poules) ;", "respecter l'<strong>espace vital</strong>."]) +
-        SV("Dans la nature, la compétition élimine les plus faibles ; en élevage, l'éleveur organise le partage pour que tous produisent."),
-        "Bien organiser l'élevage réduit les conflits."]
-    ],
-    rev: ["Compétition : recherche d'une ressource rare.", "Types : alimentaire, eau, sexuelle, territoriale.", "Solutions : mangeoires suffisantes, tri par taille, peu de mâles, espace vital."],
-    exo: "<p>Pourquoi met-on rarement deux coqs adultes dans le même poulailler ? Quel type de compétition évite-t-on ?</p>",
-    q: [
-      ["Deux coqs qui se battent pour les poules : compétition…", "sexuelle", "alimentaire", "pour l'eau", "Ils se disputent les partenaires."],
-      ["Pour réduire la compétition alimentaire, on…", "ajoute des mangeoires", "supprime l'eau", "ajoute des animaux", "Chacun accède à la nourriture."],
-      ["La compétition apparaît quand une ressource est…", "insuffisante", "abondante", "inutile", "On se dispute ce qui manque."],
-      ["Séparer les porcs par taille évite que…", "les gros privent les petits", "les petits grossissent", "les porcs dorment", "Les plus forts dominent la mangeoire."]
-    ]
-  });
-
-  L("5e-sciences-reproduction-poule", "5e", "sciences", 3, "La reproduction sexuée chez la poule", {
-    acc: "Du coq et de la poule à l'œuf, puis au poussin en 21 jours.",
-    intro: "La poule se reproduit de façon sexuée : un mâle (le coq) et une femelle (la poule) interviennent. La fécondation est interne et l'embryon se développe dans un œuf couvé.",
-    obj: ["décrire l'accouplement et la fécondation chez la poule", "nommer les parties d'un œuf", "expliquer l'incubation"],
-    sit: "Ta grand-mère garde les œufs d'une poule sans coq dans la cour. Elle s'étonne qu'aucun poussin n'éclose malgré la couvaison.",
-    tache: "Explique pourquoi ces œufs ne donnent pas de poussins.",
-    p: [
-      ["Accouplement et fécondation", UL(["Le coq produit des <strong>spermatozoïdes</strong>, la poule des <strong>ovules</strong> (le jaune).", "Lors de l'accouplement, le coq dépose ses spermatozoïdes dans le cloaque de la poule.", "La <strong>fécondation est interne</strong> : un spermatozoïde s'unit à l'ovule dans l'oviducte et forme une cellule-œuf."]) +
-        AT("Une poule pond même sans coq, mais ces œufs ne sont pas fécondés : ils ne donnent jamais de poussin."),
-        "Sans coq, pas de fécondation, pas de poussin."],
-      ["L'œuf", TB(["Partie", "Rôle"], [["Coquille", "protège, laisse passer l'air par des pores"], ["Membranes coquillières", "protègent contre les microbes"], ["Chambre à air", "réserve d'air pour le poussin"], ["Blanc (albumen)", "réserve d'eau et de protéines, amortit les chocs"], ["Jaune (vitellus)", "réserve de nourriture de l'embryon"], ["Germe (disque germinatif)", "donne l'embryon s'il est fécondé"], ["Chalazes", "maintiennent le jaune au centre"]]),
-        "Le jaune nourrit, le germe donne l'embryon."],
-      ["L'incubation", "<p>La poule <strong>couve</strong> ses œufs pendant <strong>21 jours</strong> à environ 37-38 °C en les retournant régulièrement. L'embryon se développe en utilisant les réserves de l'œuf, puis le poussin casse la coquille : c'est l'<strong>éclosion</strong>.</p>" +
-        SV("Les couveuses électriques des fermes avicoles reproduisent la chaleur et l'humidité de la couvaison."),
-        "21 jours de couvaison à environ 38 °C."]
-    ],
-    rev: ["Reproduction sexuée : coq (spermatozoïdes) + poule (ovule).", "Fécondation interne.", "Œuf : coquille, chambre à air, blanc, jaune, germe.", "Incubation : 21 jours à environ 38 °C, puis éclosion."],
-    exo: "<p>Range dans l'ordre : éclosion, accouplement, ponte, fécondation, couvaison. <em>(accouplement, fécondation, ponte, couvaison, éclosion)</em></p>",
-    q: [
-      ["La durée de couvaison d'un œuf de poule est d'environ…", "21 jours", "9 jours", "3 mois", "Trois semaines."],
-      ["Chez la poule, la fécondation est…", "interne", "externe", "inutile", "Elle a lieu dans l'oviducte."],
-      ["La réserve de nourriture de l'embryon est…", "le jaune", "la coquille", "la chambre à air", "Le vitellus nourrit l'embryon."],
-      ["Un œuf pondu sans coq…", "ne donne pas de poussin", "donne un poussin mâle", "éclot plus vite", "Il n'est pas fécondé."]
-    ]
-  });
-
   /* ═══════════ EPS ═══════════ */
   L("5e-eps-piste", "5e", "eps", 2, "La piste d'athlétisme : marquage et signalisations", {
     acc: "Couloirs, lignes, départs décalés : lire la piste avant de courir.",
@@ -26971,6 +26753,393 @@ window.VRT_AP = (function () {
   });
 })();
 
+/* Leçons APPROFONDIES — lot 1b (22/12/2026) : 5e Sciences r1, r2, r3 ; 5e Français r4.
+   Remplacent les versions courtes de 66-inter-5e-a.js / 66-inter-5e-b.js. Outils : 70-approf-00-outils.js. */
+(function () {
+  "use strict";
+  var A = window.VRT_AP, K = A.C, txt = A.txt, seg = A.seg, rect = A.rect, def = A.def, ex = A.ex, formule = A.formule, methode = A.methode,
+    attention = A.attention, astuce = A.astuce, F = A.F, tableau = A.tableau;
+  function poule(x, y, s, c) { s = s || 1; c = c || "#F5F5F5"; return "<ellipse cx='" + x + "' cy='" + y + "' rx='" + 9 * s + "' ry='" + 7 * s + "' fill='" + c + "' stroke='#BDBDBD'/><circle cx='" + (x + 7 * s) + "' cy='" + (y - 6 * s) + "' r='" + 4 * s + "' fill='" + c + "' stroke='#BDBDBD'/><path d='M" + (x + 7 * s) + " " + (y - 10 * s) + "l2 -3l2 3Z' fill='#E53935'/><path d='M" + (x + 11 * s) + " " + (y - 6 * s) + "l3 1l-3 1Z' fill='#FFA000'/>"; }
+
+  /* ═══════════ 5e SCIENCES r1 — L'ESPACE VITAL ET LA PRODUCTION ANIMALE ═══════════ */
+  function poulaillers3D() {
+    var o = [], i, R = function (k) { return ((k * 7919) % 97) / 97; };
+    o.push({ f: "boite", c: [-160, -4, 0], d: [150, 8, 150], coul: "#BCAAA4", dessus: "#D7CCC8" });
+    o.push({ f: "boite", c: [120, -4, 0], d: [212, 8, 212], coul: "#BCAAA4", dessus: "#D7CCC8" });
+    for (i = 0; i < 64; i++) o.push({ f: "sphere", c: [-225 + (i % 8) * 18 + R(i) * 6, 7, -63 + Math.floor(i / 8) * 18 + R(i + 3) * 6], r: 7, coul: i % 9 ? "#FAFAFA" : "#FFE0B2" });
+    for (i = 0; i < 32; i++) o.push({ f: "sphere", c: [26 + (i % 8) * 26 + R(i) * 8, 7, -86 + Math.floor(i / 8) * 46 + R(i + 5) * 10], r: 7, coul: i % 9 ? "#FAFAFA" : "#FFE0B2" });
+    o.push({ f: "cylindre", c: [-160, 0, 0], r: 10, h: 14, n: 10, coul: "#FF7043" }); o.push({ f: "cylindre", c: [120, 0, 0], r: 10, h: 14, n: 10, coul: "#FF7043" });
+    return o;
+  }
+  A.poser("5e-sciences-espace-vital", {
+    c: "5e", m: "sciences", rang: 1, titre: "L'influence de l'espace vital sur la production animale", duree: 40,
+    accroche: "Deux bandes de 200 poussins, même race, même aliment : six semaines plus tard, l'une a donné 303 kg de viande, l'autre 427 kg. Pourtant, la seconde avait deux fois moins de poulets par mètre carré.",
+    intro: "Les deux poulaillers de l'oncle Tchinda, à Bafang, sont ton fil rouge : à chaque partie, un indice t'aide à trancher entre trois explications.",
+    objectifs: ["définir l'espace vital d'un animal d'élevage", "calculer une densité, un taux de mortalité et une production totale", "expliquer les effets du surpeuplement", "appliquer une norme d'élevage"],
+    enquete: {
+      titre: "Les deux poulaillers de l'oncle Tchinda",
+      svg: A.svg(640, 200, "Deux poulaillers vus de haut : un petit, bondé de poulets, et un grand où les poulets ont de la place",
+        rect(0, 0, 640, 200, "#F3EFE2") + rect(30, 40, 180, 130, "#D7CCC8", { st: "#8D6E63" }) + rect(300, 25, 300, 160, "#D7CCC8", { st: "#8D6E63" }) +
+        (function () { var s = "", i; for (i = 0; i < 70; i++) s += poule(44 + (i % 10) * 17, 54 + Math.floor(i / 10) * 17, 0.8); for (i = 0; i < 24; i++) s += poule(325 + (i % 8) * 36, 50 + Math.floor(i / 8) * 50, 0.9); return s; })() +
+        txt(120, 190, "poulailler A : 12,5 m²", { s: 11 }) + txt(450, 197, "poulailler B : 25 m²", { s: 11 })),
+      legende: "À Bafang, l'oncle Tchinda a installé deux bandes de 200 poussins de chair le même jour.",
+      contexte: "<p>L'oncle Tchinda élève des poulets de chair. Le même jour, il installe <strong>200 poussins</strong> dans le poulailler A (<strong>12,5 m²</strong>) et <strong>200 poussins</strong> dans le poulailler B (<strong>25 m²</strong>). Même race, même aliment, mêmes vaccins, mêmes abreuvoirs. Au bout de <strong>6 semaines</strong>, il compte et pèse ses poulets.</p>",
+      documents: [{ t: "Le bilan de la sixième semaine", html: tableau(["Poulailler", "Surface", "Poussins", "Morts", "Poids moyen"], [["A", "12,5 m²", "200", "22", "1,7 kg"], ["B", "25 m²", "200", "6", "2,2 kg"]]) + "<p>Dans le poulailler A, la litière était humide et sentait fort ; des poulets se piquaient les plumes.</p>" },
+        { t: "La fiche du technicien d'élevage", html: "<p>En climat chaud, on recommande au plus <strong>8 à 10 poulets de chair par m²</strong> en fin de bande.</p>" }],
+      question: "Pourquoi le poulailler B, moins rempli, a-t-il produit plus de viande que le poulailler A ?",
+      tache: "Calcule la densité, la mortalité et la production de chaque poulailler, puis conseille l'oncle pour sa prochaine bande.",
+      hypotheses: ["L'oncle : plus on met de poulets sur une surface, plus on gagne.", "Le vendeur de provende : la différence vient de l'aliment.", "Toi : les poulets du poulailler A manquaient d'espace vital ; serrés, ils ont moins grandi et plus souffert."]
+    },
+    parties: [
+      { t: "L'espace vital et la densité",
+        html: def("Espace vital", "Surface (ou volume, pour les poissons) dont un animal a besoin pour se déplacer, se nourrir, se reposer et vivre sans stress.") +
+          formule("Densité = nombre d'animaux ÷ surface &nbsp;(animaux par m²)") +
+          ex("Les deux poulaillers", "A : 200 ÷ 12,5 = <strong>16 poulets/m²</strong>. B : 200 ÷ 25 = <strong>8 poulets/m²</strong>. A est deux fois plus peuplé que B, et dépasse la norme de 8 à 10 par m².") +
+          methode("Contrôler un élevage", ["mesurer la surface (longueur × largeur) ;", "compter les animaux ;", "calculer la densité et la comparer à la norme de l'espèce."]) +
+          tableau(["Animal (élevage)", "Densité conseillée"], [["poulets de chair (climat chaud)", "8 à 10 par m²"], ["poules pondeuses au sol", "5 à 6 par m²"], ["lapins à l'engraissement", "environ 1 cage de 0,5 m² pour 2 à 3 lapins"], ["tilapias en étang", "2 à 3 poissons par m²"]]),
+        planches: [A.pl3("Deux densités", "Fais tourner les deux poulaillers : à gauche, 16 poulets par m² se touchent autour de la mangeoire ; à droite, 8 par m² circulent librement.",
+          { h: 290, rx: -40, ry: 16, echelle: 0.95, dy: 20, alt: "Deux enclos vus en relief, l'un serré de petites boules blanches, l'autre plus clairsemé", objets: poulaillers3D(),
+            etiquettes: [{ p: [-160, 0, 80], t: "A : 16 par m²" }, { p: [120, 0, 110], t: "B : 8 par m²", cote: "d" }, { p: [120, 14, 0], t: "mangeoire" }] })],
+        fil: { html: "<p>Les deux bandes ont reçu le même aliment : la différence ne peut pas venir de la provende. Ce qui change, c'est la densité : 16 poulets par m² en A, 8 en B.</p>", verdicts: [[1, "rejetee", "Même aliment dans les deux poulaillers : seule la densité change (16 contre 8 par m²)."]] },
+        retenir: "Densité = nombre d'animaux ÷ surface ; on la compare à la norme de l'espèce." },
+      { t: "Les effets du surpeuplement",
+        html: def("Surpeuplement", "Situation où la densité dépasse l'espace vital de l'espèce. Les animaux se disputent la nourriture, l'eau et la place ; la chaleur, l'humidité et les gaz (ammoniac des fientes) augmentent ; les maladies se transmettent plus vite.") +
+          formule("Taux de mortalité (%) = nombre de morts ÷ nombre de départ × 100") +
+          ex("Les deux bandes", "A : 22 ÷ 200 × 100 = <strong>11 %</strong>. B : 6 ÷ 200 × 100 = <strong>3 %</strong>. Près de quatre fois plus de pertes dans le poulailler surpeuplé.") +
+          tableau(["Effet du surpeuplement", "Conséquence"], [["accès difficile à la mangeoire", "les plus faibles mangent moins, grandissent moins"], ["chaleur et litière humide", "stress, gaz irritants, maladies respiratoires"], ["contacts permanents", "picage, blessures, contagion"]]) +
+          attention("Un animal stressé mange moins et dépense son énergie à se défendre : il grossit moins, même avec un bon aliment."),
+        planches: [A.pl2("Mortalité et poids moyen", "À gauche, le taux de mortalité : 11 % en A, 3 % en B. À droite, le poids moyen : 1,7 kg en A, 2,2 kg en B.", 640, 230, "Deux diagrammes en bâtons comparant la mortalité et le poids moyen des deux poulaillers",
+          (function () {
+            var s = seg(60, 190, 290, 190, K.GRIS, 1.5) + seg(350, 190, 580, 190, K.GRIS, 1.5) + txt(175, 24, "mortalité (%)", { s: 12 }) + txt(465, 24, "poids moyen (kg)", { s: 12 });
+            [["A", 11, K.ROUGE], ["B", 3, K.VERT]].forEach(function (d, k) { var x = 100 + k * 100, h = d[1] * 11; s += rect(x, 190 - h, 60, h, d[2]) + txt(x + 30, 182 - h, d[1] + " %", { s: 12 }) + txt(x + 30, 208, d[0], { s: 12 }); });
+            [["A", 1.7, K.ROUGE], ["B", 2.2, K.VERT]].forEach(function (d, k) { var x = 390 + k * 100, h = d[1] * 60; s += rect(x, 190 - h, 60, h, d[2]) + txt(x + 30, 182 - h, String(d[1]).replace(".", ",") + " kg", { s: 12 }) + txt(x + 30, 208, d[0], { s: 12 }); });
+            return s;
+          })())],
+        fil: { html: "<p>Dans le poulailler A, 11 % des poussins sont morts, contre 3 % en B, et les survivants pèsent 1,7 kg au lieu de 2,2 kg. La litière humide, l'odeur forte et le picage montrent que les poulets serrés ont souffert du surpeuplement.</p>", verdicts: [[2, "precisee", "Mortalité 11 % contre 3 %, poids 1,7 kg contre 2,2 kg : le surpeuplement nuit."]] },
+        retenir: "Le surpeuplement augmente la mortalité et freine la croissance." },
+      { t: "Produire plus en respectant l'espace vital",
+        html: def("Production totale", "Quantité de produit (viande, œufs, poisson) obtenue par une bande d'animaux.") +
+          formule("Production totale = nombre d'animaux vivants × poids moyen") +
+          ex("Les deux bandes", "A : 200 − 22 = 178 poulets × 1,7 kg = <strong>302,6 kg</strong>. B : 200 − 6 = 194 poulets × 2,2 kg = <strong>426,8 kg</strong>, soit 124,2 kg de plus avec la même quantité de poussins.") +
+          methode("Respecter l'espace vital", ["calculer le nombre maximal d'animaux : surface × densité conseillée ;", "prévoir assez de mangeoires et d'abreuvoirs ;", "aérer le bâtiment et changer la litière humide ;", "séparer les animaux par taille (allotement)."]) +
+          ex("Le nombre maximal pour A", "12,5 m² × 8 = <strong>100 poulets</strong> (au plus 12,5 × 10 = 125)."),
+        planches: [A.pl2("La viande produite par chaque bande", "Avec les mêmes 200 poussins, le poulailler B produit 426,8 kg de viande, contre 302,6 kg pour le poulailler surpeuplé.", 640, 200, "Deux barres horizontales : 302,6 kilogrammes pour A et 426,8 kilogrammes pour B",
+          rect(120, 50, 302.6, 40, K.ROUGE, { rx: 6 }) + txt(110, 76, "A", { s: 14, a: "end" }) + txt(130 + 302.6, 76, "302,6 kg", { s: 12, a: "start" }) +
+          rect(120, 120, 426.8, 40, K.VERT, { rx: 6 }) + txt(110, 146, "B", { s: 14, a: "end" }) + txt(126, 146, "426,8 kg", { s: 12, c: "#fff", a: "start" }) + txt(320, 190, "+ 124,2 kg pour la bande qui avait de la place", { s: 12, c: K.VERT }))],
+        fil: { html: "<p>Entasser les poulets n'a rien rapporté : le poulailler A a produit 302,6 kg, le poulailler B 426,8 kg. Pour sa prochaine bande, l'oncle doit mettre au plus 100 poulets dans le poulailler A (12,5 × 8), ou agrandir.</p>", verdicts: [[0, "rejetee", "A : 302,6 kg ; B : 426,8 kg. Plus de poulets au m² n'a pas donné plus de viande."], [2, "validee", "Respecter l'espace vital (8 par m²) donne la meilleure production."]] },
+        retenir: "Production totale = vivants × poids moyen : respecter l'espace vital produit plus." }
+    ],
+    denouement: {
+      titre: "100 poulets au plus dans le poulailler A",
+      etapes: ["Même aliment ; densité 16 par m² en A, 8 en B (indice 1).", "Mortalité 11 % contre 3 % ; poids 1,7 kg contre 2,2 kg (indice 2).", "Production 302,6 kg contre 426,8 kg (indice 3)."],
+      formules: [F("Densité de A", "200 ÷ 12,5", "16 par m²"), F("Densité de B", "200 ÷ 25", "8 par m²"), F("Mortalité de A", "22 ÷ 200 × 100", "11 %"), F("Production de A", "178 × 1,7", "302,6 kg"), F("Production de B", "194 × 2,2", "426,8 kg"), F("Effectif maximal de A", "12,5 × 8", "100 poulets")],
+      reponse: "<p>L'aliment n'est pas en cause : il était le même dans les deux poulaillers. Le poulailler A abritait 16 poulets par m², deux fois la norme de 8 à 10 ; le poulailler B, 8 par m². Serrés, les poulets de A se sont disputé la mangeoire, ont souffert de la chaleur, de la litière humide et du picage : 11 % sont morts (3 % en B) et les survivants ne pèsent que 1,7 kg (2,2 kg en B). Résultat : 302,6 kg de viande en A contre 426,8 kg en B. L'oncle doit respecter l'espace vital : au plus 12,5 × 8 = 100 poulets dans le poulailler A.</p>",
+      transfert: "<p>Un étang de 300 m² reçoit 1 500 tilapias. Calcule la densité. Est-elle conforme à la norme de 2 à 3 poissons par m² ? Combien de poissons faudrait-il au plus ? <em>(1 500 ÷ 300 = 5 par m², trop ; au plus 300 × 3 = 900 poissons.)</em></p>"
+    },
+    apc: { situation: "Deux bandes de 200 poussins nourris pareil ont donné 303 kg et 427 kg de viande : la plus productive avait deux fois moins de poulets par m².", tache: "Calcule densités, mortalités et productions, puis conseille l'éleveur." },
+    revision: ["Espace vital : place nécessaire à un animal pour vivre sans stress.", "Densité = nombre d'animaux ÷ surface.", "Mortalité (%) = morts ÷ départ × 100.", "Production totale = vivants × poids moyen.", "Surpeuplement : compétition, chaleur, maladies, moins de croissance."],
+    exo: "<p>Un clapier de 6 m² contient 30 lapins ; 3 meurent en un mois et les 27 autres pèsent en moyenne 2 kg. Calcule la densité, la mortalité et la production totale. <em>(5 lapins/m² ; 10 % ; 54 kg.)</em></p>",
+    quiz: A.qcm([
+      ["L'espace vital est :", "la place dont un animal a besoin pour vivre sans stress", "la nourriture d'un animal", "la durée de vie d'un animal", "Définition."],
+      ["La densité se calcule par :", "nombre d'animaux ÷ surface", "surface ÷ poids", "nombre de morts ÷ surface", "Animaux par m²."],
+      ["200 poulets sur 12,5 m² donnent une densité de :", "16 par m²", "8 par m²", "25 par m²", "200 ÷ 12,5."],
+      ["En climat chaud, on conseille pour les poulets de chair :", "8 à 10 par m²", "20 à 25 par m²", "1 par m²", "Norme."],
+      ["22 morts sur 200 poussins donnent une mortalité de :", "11 %", "22 %", "2,2 %", "22 ÷ 200 × 100."],
+      ["Un effet du surpeuplement est :", "la contagion plus rapide des maladies", "une croissance plus rapide", "une litière plus sèche", "Contacts permanents."],
+      ["La production totale se calcule par :", "vivants × poids moyen", "morts × poids moyen", "surface × poids", "Viande produite."],
+      ["178 poulets de 1,7 kg donnent :", "302,6 kg", "178 kg", "426,8 kg", "178 × 1,7."],
+      ["Pourquoi l'aliment n'explique-t-il pas la différence ?", "il était le même dans les deux poulaillers", "il était meilleur en A", "les poulets n'en mangeaient pas", "Une seule variable change."],
+      ["Combien de poulets au plus sur 12,5 m² à 8 par m² ?", "100", "200", "64", "12,5 × 8."]
+    ])
+  });
+
+  /* ═══════════ 5e SCIENCES r2 — LA COMPÉTITION DES ANIMAUX POUR LES RESSOURCES ═══════════ */
+  function portee3D() {
+    var o = [], i;
+    o.push({ f: "boite", c: [0, -4, 0], d: [460, 8, 240], coul: "#D7CCC8", dessus: "#EFEBE9" });
+    for (i = 0; i < 6; i++) o.push({ f: "sphere", c: [-110 + i * 50, 42, -60], r: 46, coul: "#F48FB1" });
+    o.push({ f: "sphere", c: [-190, 48, -50], r: 36, coul: "#F48FB1" });
+    o.push({ f: "sphere", c: [-222, 42, -40], r: 13, coul: "#EC407A" });
+    for (i = 0; i < 7; i++) o.push({ f: "sphere", c: [-120 + i * 40, 4, -2], r: 5, coul: i < 3 ? "#C2185B" : "#E91E63" });
+    [[-118, 1.4], [-78, 1.3], [-38, 1.3], [2, 1.0], [42, 1.0], [82, 0.75], [122, 0.75]].forEach(function (p, k) { o.push({ f: "sphere", c: [p[0], 13 * p[1], 22 + 12 * p[1]], r: 13 * p[1], coul: p[1] < 0.8 ? "#F8BBD0" : "#F06292" }); });
+    [[-60, 70], [40, 80], [140, 60]].forEach(function (p) { o.push({ f: "sphere", c: [p[0], 9, p[1]], r: 9, coul: "#F8BBD0" }); });
+    return o;
+  }
+  A.poser("5e-sciences-competition", {
+    c: "5e", m: "sciences", rang: 2, titre: "La compétition des animaux pour les ressources", duree: 40,
+    accroche: "Douze porcelets nés la même nuit : trois semaines plus tard, les uns pèsent 6 kg, les autres à peine 3,5 kg. Ils ont pourtant la même mère.",
+    intro: "La portée de la truie de Mme Biloa, à Obala, est ton fil rouge : à chaque partie, un indice t'aide à trancher entre trois explications.",
+    objectifs: ["définir la compétition intraspécifique et interspécifique", "citer les ressources que les animaux se disputent", "calculer un gain de poids et un gain journalier", "proposer des moyens de limiter la compétition en élevage"],
+    enquete: {
+      titre: "Les petits porcelets de Mme Biloa",
+      svg: A.svg(640, 200, "Une truie couchée allaite des porcelets ; les plus gros tètent à l'avant, les plus petits attendent derrière",
+        rect(0, 0, 640, 200, "#F3EFE2") + rect(0, 160, 640, 40, "#D7CCC8") + "<ellipse cx='330' cy='120' rx='190' ry='45' fill='#F48FB1'/><circle cx='130' cy='108' r='40' fill='#F48FB1'/><circle cx='112' cy='98' r='4' fill='#3E2723'/><ellipse cx='94' cy='118' rx='12' ry='9' fill='#EC407A'/>" +
+        [[200, 1.3], [240, 1.3], [280, 1.2], [320, 1], [360, 1], [400, 0.9]].map(function (p) { return "<ellipse cx='" + p[0] + "' cy='" + (162 - 10 * p[1]) + "' rx='" + 16 * p[1] + "' ry='" + 10 * p[1] + "' fill='#F06292'/>"; }).join("") +
+        [[470, 0.7], [510, 0.7], [560, 0.75]].map(function (p) { return "<ellipse cx='" + p[0] + "' cy='170' rx='" + 16 * p[1] + "' ry='" + 10 * p[1] + "' fill='#F8BBD0'/>"; }).join("") + A.bulle(450, 120, 130, "et nous ?", "#F8BBD0")),
+      legende: "À Obala, la truie de Mme Biloa a mis bas douze porcelets la même nuit.",
+      contexte: "<p>La truie de Mme Biloa a donné naissance à <strong>12 porcelets</strong>. Elle possède <strong>14 tétines</strong> ; celles de l'avant donnent plus de lait que celles de l'arrière. Dès le premier jour, les porcelets les plus vigoureux se bousculent pour les tétines avant. Trois semaines plus tard, Mme Biloa pèse sa portée.</p>",
+      documents: [{ t: "Les pesées", html: tableau(["Groupe", "Nombre", "Poids à la naissance", "Poids à 21 jours"], [["porcelets « forts » (tétines avant)", "6", "1,5 kg", "6,0 kg"], ["porcelets moyens", "3", "1,3 kg", "4,8 kg"], ["porcelets « faibles » (tétines arrière ou sans tétine fixe)", "3", "1,1 kg", "3,5 kg"]]) },
+        { t: "Dans la cour", html: "<p>Les poules et les canards de Mme Biloa mangent dans la même mangeoire de 2 m ; les canards, plus gros, en chassent souvent les poules.</p>" }],
+      question: "Pourquoi trois porcelets grandissent-ils deux fois moins vite que les autres, et que peut faire Mme Biloa ?",
+      tache: "Calcule les gains de poids, explique la compétition entre les porcelets et propose des solutions d'élevage.",
+      hypotheses: ["Le voisin : les petits porcelets sont malades.", "Mme Biloa : la truie n'a pas assez de tétines pour tous.", "Toi : les porcelets se disputent les tétines les plus riches ; les plus faibles perdent cette compétition et boivent moins de lait."]
+    },
+    parties: [
+      { t: "Qu'est-ce que la compétition ?",
+        html: def("Compétition", "Lutte entre des êtres vivants pour une même <strong>ressource</strong> disponible en quantité limitée : nourriture, eau, abri, place, lumière, partenaire.") +
+          def("Intraspécifique, interspécifique", "La compétition est <strong>intraspécifique</strong> entre individus de la même espèce (porcelets d'une portée) et <strong>interspécifique</strong> entre espèces différentes (canards et poules à la même mangeoire).") +
+          formule("Gain de poids = poids final − poids initial") +
+          ex("Les porcelets forts et faibles", "Forts : 6,0 − 1,5 = <strong>4,5 kg</strong> en 21 jours. Faibles : 3,5 − 1,1 = <strong>2,4 kg</strong>. Moyens : 4,8 − 1,3 = <strong>3,5 kg</strong>.") +
+          methode("Repérer une compétition", ["identifier la ressource limitée (ici : le lait des tétines avant) ;", "repérer les individus qui se la disputent ;", "comparer leur croissance ou leur survie."]),
+        planches: [A.pl3("La portée au moment de la tétée", "Fais tourner la scène : les six plus gros porcelets occupent les tétines avant (rose foncé), les plus petits restent à l'arrière ou cherchent une place.",
+          { h: 290, rx: -28, ry: -162, echelle: 0.95, dy: 30, alt: "Une truie couchée en relief et des porcelets de tailles différentes alignés contre son ventre", objets: portee3D(),
+            etiquettes: [{ p: [-175, 70, -50], t: "tête de la truie", cote: "g" }, { p: [-78, 26, 40], t: "tétines avant : porcelets forts", cote: "g" }, { p: [122, 12, 32], t: "tétines arrière : faibles", cote: "d" }] })],
+        fil: { html: "<p>Les faibles ont gagné 2,4 kg en trois semaines, les forts 4,5 kg. Ils sont nés de la même mère, la même nuit, et aucun ne montre de signe de maladie (ni diarrhée, ni toux) : ils sont simplement moins vigoureux à la naissance (1,1 kg contre 1,5 kg).</p>", verdicts: [[0, "rejetee", "Pas de signe de maladie : ils sont plus légers à la naissance et grandissent moins."]] },
+        retenir: "Compétition : lutte pour une ressource limitée, dans une espèce ou entre espèces." },
+      { t: "Ce que la compétition change",
+        html: def("Ressource limitée", "Une ressource est limitée quand il n'y en a pas assez, ou pas de la même qualité, pour tous les individus. Les plus forts s'en emparent ; les plus faibles en reçoivent moins.") +
+          formule("Gain journalier (g/jour) = gain de poids (en g) ÷ nombre de jours") +
+          ex("Gains journaliers", "Forts : 4 500 ÷ 21 ≈ <strong>214 g/jour</strong>. Faibles : 2 400 ÷ 21 ≈ <strong>114 g/jour</strong>, presque deux fois moins.") +
+          ex("Les tétines", "14 tétines pour 12 porcelets : il y en a assez en nombre. Mais les tétines avant sont plus riches ; ce sont elles que les porcelets se disputent.") +
+          attention("La compétition peut être <strong>cachée</strong> : il suffit qu'une partie de la ressource soit meilleure (tétines avant, place près de la mangeoire, endroit frais) pour que les plus forts la monopolisent."),
+        planches: [A.pl2("Le gain journalier de chaque groupe", "Les porcelets forts gagnent environ 214 g par jour, les moyens 167 g, les faibles 114 g : la compétition pour les tétines avant creuse l'écart.", 640, 220, "Diagramme en bâtons des gains journaliers : 214, 167 et 114 grammes par jour",
+          (function () {
+            var s = seg(80, 190, 580, 190, K.GRIS, 1.5) + seg(80, 190, 80, 30, K.GRIS, 1.5) + txt(86, 26, "g/jour", { s: 10.5, c: K.GRIS, a: "start" });
+            [0, 50, 100, 150, 200].forEach(function (v) { s += seg(76, 190 - v * 0.7, 84, 190 - v * 0.7, K.GRIS, 1.5) + txt(70, 194 - v * 0.7, String(v), { s: 10, c: K.GRIS, a: "end" }); });
+            [["forts", 214, "#F06292"], ["moyens", 167, "#F48FB1"], ["faibles", 114, "#F8BBD0"]].forEach(function (d, k) { var x = 140 + k * 150, h = d[1] * 0.7; s += rect(x, 190 - h, 70, h, d[2], { st: "#C2185B" }) + txt(x + 35, 182 - h, d[1] + " g", { s: 12 }) + txt(x + 35, 208, d[0], { s: 12 }); });
+            return s;
+          })())],
+        fil: { html: "<p>Il y a 14 tétines pour 12 porcelets : le nombre suffit. Mais les tétines avant donnent plus de lait, et les plus vigoureux les occupent dès le premier jour. Les faibles gagnent 114 g par jour au lieu de 214 g : ils perdent la compétition pour le meilleur lait.</p>", verdicts: [[1, "precisee", "14 tétines pour 12 : assez en nombre, mais pas de même qualité ; les avant sont disputées."]] },
+        retenir: "Gain journalier = gain (g) ÷ jours ; la compétition avantage les plus forts." },
+      { t: "Limiter la compétition en élevage",
+        html: def("Allotement", "Regroupement des animaux par taille ou par âge, pour que les plus faibles ne soient pas écartés par les plus forts.") +
+          formule("Longueur de mangeoire = nombre d'animaux × place par animal") +
+          ex("La mangeoire de la cour", "20 poules × 10 cm + 8 canards × 15 cm = 200 + 120 = <strong>320 cm</strong> : il faudrait 3,20 m de mangeoire au lieu de 2 m, ou deux mangeoires séparées.") +
+          methode("Réduire la compétition", ["porcelets : placer les plus petits aux tétines avant pendant les premiers jours, donner un complément de lait, puis de la provende dès la 2ᵉ semaine ;", "volailles : assez de mangeoires et d'abreuvoirs, séparer les espèces ;", "tous élevages : respecter l'espace vital, grouper les animaux par taille."]) +
+          attention("Dans la nature, la compétition élimine souvent les plus faibles ; en élevage, l'éleveur intervient pour que toute la portée grandisse."),
+        planches: [A.pl2("Deux mangeoires plutôt qu'une", "Avec une seule mangeoire de 2 m, les canards chassent les poules. Il faut 20 × 10 + 8 × 15 = 320 cm de mangeoire, ou deux mangeoires séparées.", 640, 200, "À gauche une seule mangeoire disputée par des poules et des canards, à droite deux mangeoires séparées",
+          rect(40, 110, 200, 16, "#8D6E63", { rx: 4 }) + txt(140, 150, "1 mangeoire de 2 m", { s: 12, c: K.ROUGE }) + [60, 100, 140, 180, 220].map(function (x, k) { return k % 2 ? "<ellipse cx='" + x + "' cy='96' rx='14' ry='9' fill='#FFF59D' stroke='#F9A825'/>" : poule(x, 98, 1); }).join("") + poule(70, 60, 1) + poule(200, 64, 1) +
+          rect(330, 110, 130, 16, "#8D6E63", { rx: 4 }) + rect(490, 110, 120, 16, "#8D6E63", { rx: 4 }) + [350, 380, 410, 440].map(function (x) { return poule(x, 98, 1); }).join("") + [510, 550, 590].map(function (x) { return "<ellipse cx='" + x + "' cy='96' rx='14' ry='9' fill='#FFF59D' stroke='#F9A825'/>"; }).join("") +
+          txt(395, 150, "poules", { s: 12, c: K.VERT }) + txt(550, 150, "canards", { s: 12, c: K.VERT }) + txt(470, 180, "2 mangeoires : chacun mange", { s: 12, c: K.VERT }))],
+        fil: { html: "<p>Les trois petits porcelets perdent la compétition pour les tétines avant. Mme Biloa peut les placer aux tétines avant les premiers jours, leur donner un complément de lait, puis de la provende tôt. Dans la cour, il faut 3,20 m de mangeoire ou deux mangeoires séparées pour les poules et les canards.</p>", verdicts: [[2, "validee", "Les faibles perdent la compétition pour le meilleur lait (114 g/jour contre 214)."]] },
+        retenir: "L'éleveur limite la compétition : allotement, mangeoires suffisantes, aide aux plus faibles." }
+    ],
+    denouement: {
+      titre: "Aider les trois petits à gagner leur place",
+      etapes: ["Les faibles ne sont pas malades : plus légers à la naissance, ils gagnent 2,4 kg contre 4,5 kg (indice 1).", "14 tétines pour 12, mais les tétines avant, plus riches, sont disputées : 114 g/jour contre 214 (indice 2).", "Placer les petits aux tétines avant, compléter, séparer les espèces à la mangeoire (indice 3)."],
+      formules: [F("Gain des forts", "6,0 − 1,5", "4,5 kg"), F("Gain des faibles", "3,5 − 1,1", "2,4 kg"), F("Gain journalier des forts", "4 500 ÷ 21", "≈ 214 g/jour"), F("Gain journalier des faibles", "2 400 ÷ 21", "≈ 114 g/jour"), F("Longueur de mangeoire", "20 × 10 + 8 × 15", "320 cm")],
+      reponse: "<p>Les trois petits porcelets ne sont pas malades : nés plus légers (1,1 kg), ils perdent la <strong>compétition intraspécifique</strong> pour les tétines avant, les plus riches en lait. La truie a pourtant 14 tétines pour 12 porcelets : le nombre suffit, mais pas la qualité. Résultat : les faibles gagnent environ 114 g par jour, contre 214 g pour les forts. Mme Biloa doit les placer aux tétines avant les premiers jours, leur donner un complément de lait puis de la provende. Dans la cour, la <strong>compétition interspécifique</strong> entre canards et poules se règle avec 3,20 m de mangeoire ou deux mangeoires séparées.</p>",
+      transfert: "<p>Un chevreau passe de 2,5 kg à 8,8 kg en 42 jours ; son jumeau, de 2,1 kg à 5,4 kg. Calcule leurs gains journaliers. Que soupçonnes-tu ? <em>(6 300 ÷ 42 = 150 g/jour ; 3 300 ÷ 42 ≈ 79 g/jour ; le second perd la compétition pour le lait de la mère.)</em></p>"
+    },
+    apc: { situation: "Dans une portée de douze porcelets, trois grandissent deux fois moins vite que les autres, alors qu'ils ont la même mère.", tache: "Explique ce retard par la compétition, chiffres à l'appui, et propose des solutions d'élevage." },
+    revision: ["Compétition : lutte pour une ressource limitée.", "Intraspécifique (même espèce), interspécifique (espèces différentes).", "Gain = poids final − poids initial ; gain journalier = gain ÷ jours.", "La compétition peut porter sur la qualité de la ressource.", "Allotement, mangeoires suffisantes, aide aux plus faibles."],
+    exo: "<p>Dans un étang, des tilapias et des carpes mangent les mêmes granulés. Quel type de compétition est-ce ? Un tilapia passe de 20 g à 230 g en 70 jours : calcule son gain journalier. <em>(Interspécifique ; 210 ÷ 70 = 3 g/jour.)</em></p>",
+    quiz: A.qcm([
+      ["La compétition est une lutte pour :", "une ressource limitée", "un territoire illimité", "une saison", "Nourriture, eau, place…"],
+      ["Entre porcelets d'une même portée, la compétition est :", "intraspécifique", "interspécifique", "inexistante", "Même espèce."],
+      ["Entre canards et poules à la mangeoire, la compétition est :", "interspécifique", "intraspécifique", "parasitaire", "Espèces différentes."],
+      ["Un porcelet passe de 1,5 kg à 6,0 kg. Son gain est :", "4,5 kg", "7,5 kg", "4 kg", "6,0 − 1,5."],
+      ["2 400 g gagnés en 21 jours donnent environ :", "114 g/jour", "214 g/jour", "50 g/jour", "2 400 ÷ 21."],
+      ["La truie a 14 tétines pour 12 porcelets. Les petits grandissent moins car :", "les tétines avant, plus riches, sont prises par les forts", "il n'y a pas assez de tétines", "ils sont malades", "Qualité de la ressource."],
+      ["Regrouper les animaux par taille s'appelle :", "l'allotement", "la vaccination", "le sevrage", "Limite la compétition."],
+      ["20 poules × 10 cm + 8 canards × 15 cm =", "320 cm", "200 cm", "280 cm", "200 + 120."],
+      ["Pour aider les porcelets faibles, l'éleveur peut :", "les placer aux tétines avant", "les séparer de leur mère", "réduire leur nourriture", "Intervenir dès les premiers jours."],
+      ["Une ressource que les animaux se disputent :", "l'eau", "la couleur du ciel", "l'âge", "Nourriture, eau, abri, partenaire."]
+    ])
+  });
+
+  /* ═══════════ 5e SCIENCES r3 — LA REPRODUCTION SEXUÉE CHEZ LA POULE ═══════════ */
+  function oeuf3D() {
+    return [
+      { f: "boite", c: [0, -50, 0], d: [260, 6, 160], coul: "#D7CCC8", dessus: "#EFEBE9" },
+      { f: "sphere", c: [0, 30, 0], r: 62, coul: "#F5E6D3", ec: [-150, 0, 0] },
+      { f: "sphere", c: [0, 30, 0], r: 52, coul: "#E3F2FD", ec: [0, 0, 0] },
+      { f: "sphere", c: [0, 30, 0], r: 28, coul: "#FFB300", ec: [140, 0, 0] },
+      { f: "sphere", c: [0, 60, 0], r: 5, coul: "#E53935", ec: [140, 0, 0] },
+      { f: "cylindre", c: [-44, 30, 0], r: 3, h: 16, n: 6, coul: "#FFFDE7", ec: [70, 0, 0] }
+    ];
+  }
+  A.poser("5e-sciences-reproduction-poule", {
+    c: "5e", m: "sciences", rang: 3, titre: "La reproduction sexuée chez la poule", duree: 40,
+    accroche: "Sous la même poule, dans le même nid, six œufs de la cour et six œufs du marché : 21 jours plus tard, cinq poussins… tous issus des œufs de la cour.",
+    intro: "La couvée de Mamie Ngono, à Ebolowa, est ton fil rouge : à chaque partie, un indice t'aide à trancher entre trois explications.",
+    objectifs: ["décrire les organes reproducteurs du coq et de la poule", "expliquer la fécondation interne et la formation de l'œuf", "décrire les parties de l'œuf et le développement du poussin", "calculer des taux de fécondité et d'éclosion et une date d'éclosion"],
+    enquete: {
+      titre: "Les œufs du marché qui n'ont rien donné",
+      svg: A.svg(640, 200, "Une poule couve dans un nid de paille ; à côté, des œufs marqués d'une croix au crayon et des œufs non marqués ; cinq poussins sont nés",
+        rect(0, 0, 640, 200, "#FFF8E1") + "<ellipse cx='200' cy='150' rx='120' ry='30' fill='#D4A017'/>" + "<ellipse cx='200' cy='112' rx='70' ry='48' fill='#8D6E63'/><circle cx='262' cy='80' r='24' fill='#8D6E63'/><path d='M268 58l5 -9l5 9Z' fill='#E53935'/><path d='M284 80l12 4l-12 4Z' fill='#FFA000'/><circle cx='266' cy='76' r='3' fill='#212121'/>" +
+        [380, 420, 460, 500, 540, 580].map(function (x, k) { return "<ellipse cx='" + x + "' cy='" + (k < 3 ? 70 : 140) + "' rx='15' ry='20' fill='#FAF3E3' stroke='#BCAAA4'/>" + (k < 3 ? seg(x - 6, 64, x + 6, 76, "#616161", 1.5) + seg(x + 6, 64, x - 6, 76, "#616161", 1.5) : ""); }).join("") +
+        txt(420, 30, "œufs du marché (croix)", { s: 11 }) + txt(500, 184, "œufs de la cour", { s: 11 }) +
+        [90, 120, 300, 330, 150].map(function (x) { return "<circle cx='" + x + "' cy='180' r='9' fill='#FFEB3B'/><circle cx='" + (x + 6) + "' cy='174' r='5' fill='#FFEB3B'/>"; }).join("")),
+      legende: "Le 3 mars, Mamie Ngono met à couver sa poule Blanche sur douze œufs, dont six achetés au marché, marqués d'une croix.",
+      contexte: "<p>Mamie Ngono veut agrandir son poulailler. Le <strong>3 mars</strong>, elle place sous sa poule Blanche <strong>6 œufs de sa cour</strong>, où vivent un coq et cinq poules, et <strong>6 œufs achetés au marché</strong>, pondus deux jours plus tôt dans une ferme de poules pondeuses, qu'elle marque d'une croix au crayon. Au 7ᵉ jour, son petit-fils les examine à la lampe torche (le <strong>mirage</strong>).</p>",
+      documents: [{ t: "Le mirage du 7ᵉ jour et l'éclosion", html: tableau(["Œufs", "Au mirage (jour 7)", "Éclosion (jour 21)"], [["6 œufs de la cour", "6 œufs montrent une tache sombre et des vaisseaux", "5 poussins"], ["6 œufs du marché", "6 œufs restent clairs, seul le jaune se devine", "aucun poussin"]]) },
+        { t: "La ferme de poules pondeuses", html: "<p>Dans les élevages de pondeuses, les poules vivent <strong>sans coq</strong> : elles pondent un œuf presque chaque jour sans accouplement.</p>" }],
+      question: "Pourquoi les œufs du marché n'ont-ils donné aucun poussin, alors qu'ils étaient sous la même poule ?",
+      tache: "Explique comment se forme un poussin, interprète le mirage et calcule les taux de fécondité et d'éclosion.",
+      hypotheses: ["La voisine : les œufs du marché étaient trop vieux.", "Le petit-fils : Blanche est une mauvaise couveuse.", "Toi : les œufs du marché n'ont pas été fécondés, car les pondeuses vivent sans coq ; sans fécondation, pas de poussin."]
+    },
+    parties: [
+      { t: "Les organes reproducteurs et la fécondation",
+        html: def("Appareil reproducteur", "Le <strong>coq</strong> possède deux testicules qui produisent les <strong>spermatozoïdes</strong>. La <strong>poule</strong> n'a qu'un ovaire fonctionnel (le gauche), qui produit les <strong>ovules</strong> (les futurs jaunes), et un long conduit, l'<strong>oviducte</strong>, où se forme l'œuf.") +
+          def("Fécondation interne", "Lors de l'accouplement, le coq dépose ses spermatozoïdes dans l'oviducte de la poule. Un spermatozoïde s'unit à l'ovule en haut de l'oviducte : l'œuf est alors <strong>fécondé</strong>. La fécondation a lieu à l'intérieur du corps de la femelle.") +
+          formule("Spermatozoïde (coq) + ovule (poule) → cellule-œuf → embryon → poussin") +
+          ex("Les deux sortes d'œufs", "Les œufs de la cour viennent de poules qui vivent avec un coq : ils peuvent être fécondés. Les œufs du marché viennent de pondeuses sans coq : ils ne le sont jamais.") +
+          attention("Une poule pond sans coq : l'œuf de consommation n'est pas fécondé. Le coq n'est nécessaire que pour obtenir des poussins."),
+        planches: [A.pl2("Le trajet de l'ovule dans l'oviducte", "L'ovule quitte l'ovaire, est fécondé en haut de l'oviducte, puis reçoit le blanc, les membranes et enfin la coquille, en 24 heures environ.", 640, 220, "Schéma de l'ovaire et de l'oviducte de la poule avec les étapes de formation de l'œuf",
+          (function () {
+            var s = "<circle cx='80' cy='80' r='38' fill='#FFE082'/>" + [[70, 70], [92, 76], [78, 94], [62, 88]].map(function (p) { return "<circle cx='" + p[0] + "' cy='" + p[1] + "' r='9' fill='#FFB300'/>"; }).join("") + txt(80, 140, "ovaire", { s: 12 });
+            s += "<path d='M120 80C200 30 260 160 340 100S480 40 560 120' stroke='#F8BBD0' stroke-width='26' fill='none' stroke-linecap='round'/>";
+            [[160, 66, "fécondation", K.ROUGE], [270, 112, "blanc", K.BLEU], [400, 70, "membranes", K.VIOLET], [520, 108, "coquille", "#8D6E63"]].forEach(function (p) { s += "<circle cx='" + p[0] + "' cy='" + p[1] + "' r='8' fill='#FFB300' stroke='" + p[3] + "' stroke-width='3'/>" + txt(p[0], p[1] + 44, p[2], { s: 11.5, c: p[3] }); });
+            return s + txt(340, 205, "oviducte : environ 24 heures de l'ovaire à la ponte", { s: 12, c: K.GRIS }) + "<ellipse cx='600' cy='150' rx='16' ry='21' fill='#FAF3E3' stroke='#BCAAA4'/>" + txt(600, 190, "ponte", { s: 11 });
+          })())],
+        fil: { html: "<p>Les œufs du marché ont été pondus deux jours avant la couvaison : ils étaient frais. Mais ils viennent de poules qui vivent sans coq : aucun spermatozoïde n'a pu rencontrer leur ovule.</p>", verdicts: [[0, "rejetee", "Pondus deux jours plus tôt : ils étaient frais."]] },
+        retenir: "Fécondation interne : spermatozoïde du coq + ovule de la poule dans l'oviducte." },
+      { t: "L'œuf, réserve et abri de l'embryon",
+        html: def("Parties de l'œuf", "De l'extérieur vers l'intérieur : la <strong>coquille</strong> calcaire, percée de pores ; les <strong>membranes coquillières</strong> et la <strong>chambre à air</strong> ; le <strong>blanc</strong> (albumen, réserve d'eau et de protéines) ; le <strong>jaune</strong> (vitellus, réserve de nourriture), maintenu par les <strong>chalazes</strong> ; et sur le jaune, le <strong>germe</strong> (disque germinatif), d'où naît l'embryon s'il est fécondé.") +
+          methode("Le mirage", ["dans le noir, placer l'œuf contre une lampe ;", "œuf clair, sans vaisseaux : non fécondé (ou embryon mort très tôt) ;", "tache sombre et réseau de vaisseaux sanguins : embryon vivant ;", "retirer les œufs clairs pour ne pas qu'ils pourrissent sous la poule."]) +
+          formule("Taux de fécondité (%) = œufs fécondés ÷ œufs mis à couver × 100") +
+          ex("La couvée de Blanche", "Œufs de la cour : 6 ÷ 6 × 100 = <strong>100 %</strong>. Œufs du marché : 0 ÷ 6 × 100 = <strong>0 %</strong>. Sur toute la couvée : 6 ÷ 12 × 100 = <strong>50 %</strong>."),
+        planches: [A.pl3("L'œuf, couche par couche", "Fais tourner l'œuf, puis écarte ses couches : la coquille, le blanc, et le jaune portant le germe rouge, retenu par les chalazes.",
+          { h: 300, rx: -18, ry: 20, echelle: 1.1, dy: 20, alt: "Œuf en relief dont on écarte la coquille, le blanc et le jaune avec son germe", eclate: "Écarter les couches", objets: oeuf3D(),
+            etiquettes: [{ p: [-62, 30, 0], t: "coquille", cote: "g", ec: [-150, 0, 0] }, { p: [0, 82, 0], t: "blanc (albumen)", cote: "g" }, { p: [28, 30, 0], t: "jaune (vitellus)", cote: "d", ec: [140, 0, 0] }, { p: [0, 65, 0], t: "germe", cote: "d", ec: [140, 0, 0] }, { p: [-44, 46, 0], t: "chalaze", cote: "g", ec: [70, 0, 0] }] })],
+        fil: { html: "<p>Au mirage, les 6 œufs de la cour montrent un embryon (tache sombre et vaisseaux) : taux de fécondité 100 %. Les 6 œufs du marché restent clairs : 0 %. Ils étaient sous la même poule, dans le même nid : Blanche les a couvés de la même façon, mais il n'y avait pas d'embryon dedans.</p>", verdicts: [[1, "rejetee", "Sous la même poule, les œufs de la cour ont donné 5 poussins : Blanche couve bien."]] },
+        retenir: "Le germe donne l'embryon ; le jaune et le blanc le nourrissent ; le mirage repère les œufs fécondés." },
+      { t: "L'incubation et l'éclosion",
+        html: def("Incubation", "Période pendant laquelle l'œuf fécondé est maintenu au chaud (vers <strong>37,5 °C</strong>) par la poule ou une couveuse, et retourné plusieurs fois par jour. Chez la poule, elle dure <strong>21 jours</strong>.") +
+          formule("Date d'éclosion = date de mise à couver + 21 jours &nbsp;·&nbsp; Taux d'éclosion (%) = poussins nés ÷ œufs fécondés × 100") +
+          ex("La couvée de Blanche", "Mise à couver le 3 mars : éclosion vers le <strong>24 mars</strong> (3 + 21). Taux d'éclosion : 5 ÷ 6 × 100 ≈ <strong>83 %</strong>.") +
+          tableau(["Jour", "Étape du développement"], [["1 à 4", "le cœur bat, les vaisseaux sanguins se forment"], ["7", "embryon visible au mirage"], ["10 à 14", "plumes, bec, pattes"], ["19 à 21", "le poussin perce la chambre à air, puis la coquille avec son diamant"]]) +
+          attention("Un œuf fécondé ne se développe qu'au chaud : un œuf fécondé gardé au réfrigérateur ne donnera jamais de poussin."),
+        planches: [A.pl2("Le calendrier de la couvée", "Du 3 mars (mise à couver) au 24 mars (éclosion) : mirage au 7ᵉ jour, développement du poussin, puis éclosion au 21ᵉ jour.", 640, 180, "Frise de vingt et un jours avec le mirage au jour sept et l'éclosion au jour vingt et un",
+          (function () {
+            var s = seg(40, 90, 600, 90, K.GRIS, 3), k;
+            for (k = 0; k <= 21; k++) { var x = 40 + k * 26.6; s += seg(x, 84, x, 96, K.GRIS, 1.5) + (k % 7 === 0 ? txt(x, 116, "J" + k, { s: 11, c: K.GRIS }) : ""); }
+            s += A.point(40, 90, K.BLEU, "3 mars : mise à couver", { dy: -16, dx: -6 }) + A.point(226, 90, K.VIOLET, "J7 : mirage", { dy: -16, dx: -30 }) + A.point(599, 90, K.VERT, "24 mars : éclosion", { dy: -16, dx: -110 });
+            return s + txt(320, 150, "37,5 °C, œufs retournés plusieurs fois par jour", { s: 12, c: K.ORANGE });
+          })())],
+        fil: { html: "<p>Les 6 œufs fécondés de la cour ont donné 5 poussins le 24 mars, soit 83 % d'éclosion. Les œufs du marché, non fécondés, ne pouvaient rien donner, même au chaud pendant 21 jours.</p>", verdicts: [[2, "validee", "Œufs du marché : 0 % de fécondité (pondeuses sans coq) ; œufs de la cour : 5 poussins."]] },
+        retenir: "Incubation : 21 jours à 37,5 °C ; date d'éclosion = mise à couver + 21 jours." }
+    ],
+    denouement: {
+      titre: "Des œufs de la cour, et un coq",
+      etapes: ["Les œufs du marché étaient frais, mais issus de pondeuses sans coq (indice 1).", "Au mirage : 100 % de fécondité pour la cour, 0 % pour le marché, sous la même poule (indice 2).", "Éclosion le 24 mars : 5 poussins sur 6 œufs fécondés, soit 83 % (indice 3)."],
+      formules: [F("Fécondité (cour)", "6 ÷ 6 × 100", "100 %"), F("Fécondité (marché)", "0 ÷ 6 × 100", "0 %"), F("Fécondité (couvée)", "6 ÷ 12 × 100", "50 %"), F("Date d'éclosion", "3 mars + 21 jours", "24 mars"), F("Taux d'éclosion", "5 ÷ 6 × 100", "≈ 83 %")],
+      reponse: "<p>Les œufs du marché n'étaient ni trop vieux (pondus deux jours avant) ni mal couvés (ils étaient sous Blanche, avec ceux de la cour). Ils venaient d'une ferme de poules pondeuses qui vivent <strong>sans coq</strong> : leur ovule n'a jamais été fécondé par un spermatozoïde. Le mirage le confirme : ils sont restés clairs (0 % de fécondité), alors que les 6 œufs de la cour montraient un embryon (100 %). Après 21 jours d'incubation, les œufs de la cour ont donné 5 poussins le 24 mars, soit 83 % d'éclosion. Pour agrandir son poulailler, Mamie Ngono doit faire couver des œufs de poules qui vivent avec un coq.</p>",
+      transfert: "<p>Une couveuse reçoit 40 œufs le 10 avril. Au mirage, 34 sont fécondés ; 30 poussins naissent. Calcule les taux de fécondité et d'éclosion et la date d'éclosion. <em>(34 ÷ 40 × 100 = 85 % ; 30 ÷ 34 × 100 ≈ 88 % ; le 1ᵉʳ mai.)</em></p>"
+    },
+    apc: { situation: "Sous la même poule, six œufs de la cour ont donné cinq poussins, mais six œufs achetés au marché n'ont rien donné.", tache: "Explique la formation du poussin, interprète le mirage et calcule les taux de fécondité et d'éclosion." },
+    revision: ["Coq : testicules, spermatozoïdes ; poule : un ovaire, ovules, oviducte.", "Fécondation interne dans l'oviducte ; une poule pond aussi sans coq.", "Œuf : coquille, membranes, chambre à air, blanc, jaune, chalazes, germe.", "Mirage : vaisseaux = embryon ; œuf clair = non fécondé.", "Incubation 21 jours à 37,5 °C ; fécondité = fécondés ÷ couvés × 100 ; éclosion = poussins ÷ fécondés × 100."],
+    exo: "<p>Une poule couve 14 œufs à partir du 15 juin. Au mirage, 2 œufs sont clairs ; 11 poussins éclosent. Calcule les taux de fécondité et d'éclosion et donne la date d'éclosion. <em>(12 ÷ 14 × 100 ≈ 86 % ; 11 ÷ 12 × 100 ≈ 92 % ; le 6 juillet.)</em></p>",
+    quiz: A.qcm([
+      ["Chez la poule, la fécondation est :", "interne", "externe", "inutile pour pondre", "Elle a lieu dans l'oviducte."],
+      ["Les spermatozoïdes sont produits par :", "les testicules du coq", "l'ovaire de la poule", "la coquille", "Organes mâles."],
+      ["Une poule sans coq :", "pond des œufs non fécondés", "ne pond jamais", "pond des œufs fécondés", "Œufs de consommation."],
+      ["L'embryon se développe à partir :", "du germe", "de la coquille", "de la chambre à air", "Disque germinatif sur le jaune."],
+      ["Le jaune de l'œuf est :", "une réserve de nourriture", "l'embryon", "une membrane", "Vitellus."],
+      ["Au mirage, un œuf clair sans vaisseaux est :", "non fécondé", "sur le point d'éclore", "fécondé", "Pas d'embryon."],
+      ["L'incubation chez la poule dure :", "21 jours", "9 jours", "40 jours", "Trois semaines."],
+      ["Mise à couver le 3 mars, l'éclosion a lieu vers le :", "24 mars", "13 mars", "3 avril", "3 + 21."],
+      ["6 œufs fécondés sur 12 couvés donnent un taux de fécondité de :", "50 %", "6 %", "100 %", "6 ÷ 12 × 100."],
+      ["5 poussins pour 6 œufs fécondés donnent un taux d'éclosion d'environ :", "83 %", "50 %", "60 %", "5 ÷ 6 × 100."]
+    ])
+  });
+
+  /* ═══════════ 5e FRANÇAIS r4 — LE PRÉSENT ET L'IMPARFAIT DE L'INDICATIF ═══════════ */
+  function V(m, c) { return "<tspan fill='" + c + "' font-weight='800' text-decoration='underline'>" + m + "</tspan>"; }
+  function frise3D() {
+    var o = [{ f: "boite", c: [0, -4, 0], d: [520, 8, 60], coul: "#B0BEC5", dessus: "#CFD8DC" }], i;
+    for (i = 0; i < 5; i++) o.push({ f: "boite", c: [-220 + i * 44, 12 + (i % 2) * 6, 0], d: [36, 24 + (i % 2) * 12, 36], coul: "#7E57C2", dessus: "#9575CD", ec: [0, 30, 0] });
+    o.push({ f: "boite", c: [80, 30, 0], d: [16, 60, 60], coul: K.ROUGE, dessus: "#E57373" });
+    for (i = 0; i < 3; i++) o.push({ f: "boite", c: [140 + i * 44, 16, 0], d: [36, 32, 36], coul: K.BLEU, dessus: "#5C7FC4", ec: [0, 30, 0] });
+    o.push({ f: "cylindre", c: [230, 0, 0], r: 16, h: 70, n: 12, coul: "#26A69A", dessus: "#4DB6AC" });
+    return o;
+  }
+  A.poser("5e-fr-present-imparfait", {
+    c: "5e", m: "francais", rang: 4, titre: "Le présent et l'imparfait de l'indicatif", duree: 40,
+    accroche: "« Quand j'étais petit, je vais au champ avec mon grand-père… » : la lettre de Junior a fait sourire sa cousine. Qu'est-ce qui cloche ?",
+    intro: "La lettre que Junior envoie à sa cousine Awa, corrigée en rouge par son professeur, est ton corpus et ton fil rouge : à chaque partie, un indice t'aide à trancher entre trois avis.",
+    objectifs: ["reconnaître le présent et l'imparfait et leurs terminaisons", "distinguer les emplois du présent et de l'imparfait", "former l'imparfait à partir du radical de « nous » au présent", "corriger un récit qui mélange les temps"],
+    enquete: {
+      titre: "La lettre de Junior à sa cousine",
+      svg: A.svg(640, 200, "Une lettre manuscrite avec des verbes soulignés en rouge et en bleu par le professeur",
+        rect(0, 0, 640, 200, "#FAFAF5") + rect(40, 20, 560, 165, "#fff", { st: "#D7CCC8" }) + [50, 75, 100, 125, 150].map(function (y) { return seg(60, y, 580, y, "#E3F2FD", 1.5); }).join("") +
+        txt(70, 45, "Chère Awa,", { s: 13, a: "start", w: 600 }) + txt(70, 70, "Quand j'étais petit, je " + V("vais", K.ROUGE) + " au champ avec mon grand-père.", { s: 12, a: "start", w: 500 }) +
+        txt(70, 95, "Il " + V("se levait", K.BLEU) + " tôt et il " + V("chantait", K.BLEU) + ". Aujourd'hui, je " + V("vis", K.VERT) + " en ville.", { s: 12, a: "start", w: 500 }) +
+        txt(70, 120, "Le soleil " + V("se lève", K.VERT) + " à l'est, c'est mon grand-père qui me l'a appris.", { s: 12, a: "start", w: 500 }) +
+        txt(70, 145, "Hier, pendant que je " + V("lisais", K.BLEU) + " ta lettre, il " + V("pleuvait", K.BLEU) + " fort.", { s: 12, a: "start", w: 500 }) + txt(560, 172, "Junior", { s: 12, a: "end", w: 600 })),
+      legende: "La lettre de Junior : en rouge, l'erreur relevée par le professeur ; en bleu, des imparfaits ; en vert, des présents.",
+      contexte: "<p>Junior, élève de 5e à Bertoua, écrit à sa cousine Awa pour lui raconter ses souvenirs du village. Son professeur de français a souligné les verbes : en <strong>rouge</strong> une erreur, en <strong>bleu</strong> les imparfaits, en <strong>vert</strong> les présents. Junior ne comprend pas pourquoi « je vais » est faux alors que « je vis » est juste.</p>",
+      documents: [{ t: "Le corpus annoté", html: "<p>❶ Quand j'<strong>étais</strong> petit, je <span style='color:#C62828'><strong>vais</strong></span> au champ avec mon grand-père. <em>(rouge : temps incorrect)</em><br>❷ Il <strong>se levait</strong> tôt et il <strong>chantait</strong>. <em>(bleu : habitudes passées)</em><br>❸ Aujourd'hui, je <strong>vis</strong> en ville. <em>(vert : fait actuel)</em><br>❹ Le soleil <strong>se lève</strong> à l'est. <em>(vert : vérité générale)</em><br>❺ Hier, pendant que je <strong>lisais</strong> ta lettre, il <strong>pleuvait</strong> fort. <em>(bleu : action en cours dans le passé, décor)</em></p>" },
+        { t: "Les questions de Junior", html: "<p>« Pourquoi “le soleil se lève” est-il au présent alors que c'est mon grand-père qui me l'a appris il y a longtemps ? Et comment trouver la bonne terminaison de l'imparfait ? »</p>" }],
+      question: "Quand emploie-t-on le présent, quand emploie-t-on l'imparfait, et comment corriger la phrase ❶ ?",
+      tache: "Observe les phrases annotées, trouve la règle d'emploi de chaque temps et la formation de l'imparfait, puis corrige la lettre.",
+      hypotheses: ["Junior : l'imparfait sert pour tout ce qui est passé, le présent pour ce qui se passe maintenant.", "Sa sœur : le présent ne peut parler que du moment où l'on parle ; « le soleil se lève » est donc une faute.", "Awa : le présent sert aussi aux vérités générales et aux habitudes actuelles ; l'imparfait décrit le passé (décor, habitudes, actions en cours) et se forme sur le radical de « nous »."]
+    },
+    parties: [
+      { t: "Observer : présent et imparfait dans la lettre",
+        html: "<p><strong>Observe le corpus annoté.</strong> 1. Relève les verbes soulignés en bleu : à quelle époque renvoient-ils ? 2. Relève les verbes en vert : renvoient-ils tous au moment où Junior écrit ? 3. Dans la phrase ❶, quelle époque indique « Quand j'étais petit » ? 4. Formule toi-même la règle avant de lire la suite.</p>" +
+          def("Le présent de l'indicatif", "Il exprime une action qui se déroule au moment où l'on parle (« je <strong>vis</strong> en ville »), une <strong>habitude actuelle</strong> (« je <strong>vais</strong> au collège à pied ») ou une <strong>vérité générale</strong>, toujours vraie (« le soleil <strong>se lève</strong> à l'est »).") +
+          def("L'imparfait de l'indicatif", "Il exprime, dans le passé, une <strong>habitude</strong> (« il <strong>se levait</strong> tôt »), une <strong>description</strong> ou un décor (« il <strong>pleuvait</strong> fort »), une <strong>action en cours</strong> (« pendant que je <strong>lisais</strong> »).") +
+          astuce("Pour choisir, cherche l'indicateur de temps : « aujourd'hui, maintenant, toujours » appellent le présent ; « quand j'étais petit, autrefois, chaque jour (dans le passé) » appellent l'imparfait."),
+        planches: [A.pl3("La frise du temps de la lettre", "Fais tourner la frise : à gauche, les blocs violets du passé raconté à l'imparfait ; le mur rouge marque le moment où Junior écrit ; à droite, les blocs bleus du présent ; la colonne verte, toujours debout, représente les vérités générales.",
+          { h: 280, rx: -24, ry: 20, echelle: 0.95, dy: 20, alt: "Frise en relief avec des blocs violets pour le passé, un mur rouge pour le moment présent, des blocs bleus et une colonne verte", eclate: "Soulever les blocs", objets: frise3D(),
+            etiquettes: [{ p: [-176, 40, 0], t: "passé : imparfait (habitudes, décor)", cote: "g", ec: [0, 30, 0] }, { p: [80, 62, 0], t: "moment où j'écris", cote: "g" }, { p: [184, 34, 0], t: "présent (actuel)", cote: "d", ec: [0, 30, 0] }, { p: [230, 72, 0], t: "vérité générale", cote: "d" }] })],
+        fil: { html: "<p>Les verbes en bleu renvoient au passé ; les verbes en vert ne renvoient pas tous au moment présent : « le soleil se lève » est vrai hier, aujourd'hui et demain. Le présent n'est donc pas réservé au moment où l'on parle.</p>", verdicts: [[1, "rejetee", "« Le soleil se lève à l'est » est une vérité générale : le présent est correct."]] },
+        retenir: "Présent : maintenant, habitude actuelle, vérité générale. Imparfait : habitude, décor, action en cours dans le passé." },
+      { t: "Former l'imparfait",
+        html: "<p><strong>Observe :</strong> nous <em>chant</em>ons → il <em>chant</em>ait ; nous <em>finiss</em>ons → il <em>finiss</em>ait ; nous <em>pren</em>ons → je <em>pren</em>ais. Que remarques-tu sur le début du verbe ?</p>" +
+          def("Formation de l'imparfait", "On prend le <strong>radical de la 1ʳᵉ personne du pluriel du présent</strong> (« nous ») et on ajoute les terminaisons, les mêmes pour tous les verbes : <strong>-ais, -ais, -ait, -ions, -iez, -aient</strong>.") +
+          formule("Imparfait = radical de « nous » au présent + -ais, -ais, -ait, -ions, -iez, -aient") +
+          tableau(["Personne", "chanter (nous chant-ons)", "finir (nous finiss-ons)", "lire (nous lis-ons)"], [["je", "chantais", "finissais", "lisais"], ["tu", "chantais", "finissais", "lisais"], ["il, elle", "chantait", "finissait", "lisait"], ["nous", "chantions", "finissions", "lisions"], ["vous", "chantiez", "finissiez", "lisiez"], ["ils, elles", "chantaient", "finissaient", "lisaient"]]) +
+          attention("Seul <strong>être</strong> fait exception : j'<strong>étais</strong>, tu étais, il était, nous étions… Et n'oublie pas le <strong>i</strong> de « nous chantions » : il distingue l'imparfait du présent « nous chantons »."),
+        planches: [A.pl2("La fabrique de l'imparfait", "Le radical vient de « nous » au présent ; on lui ajoute la terminaison de l'imparfait, la même pour tous les verbes.", 640, 200, "Schéma : nous finissons, on garde finiss, on ajoute la terminaison ait, on obtient il finissait",
+          rect(30, 70, 170, 50, "#EDE7F6", { rx: 10 }) + txt(115, 101, "nous finiss|ons", { s: 15, c: K.VIOLET }) + A.fleche(205, 95, 250, 95, K.GRIS) +
+          rect(255, 70, 110, 50, "#E3F2FD", { rx: 10 }) + txt(310, 101, "finiss-", { s: 15, c: K.BLEU }) + txt(392, 101, "+", { s: 20 }) +
+          rect(415, 70, 80, 50, "#FFF3E0", { rx: 10 }) + txt(455, 101, "-ait", { s: 15, c: K.ORANGE }) + A.fleche(500, 95, 530, 95, K.GRIS) + txt(585, 101, "il finissait", { s: 14, c: K.VERT }) +
+          txt(320, 160, "-ais, -ais, -ait, -ions, -iez, -aient", { s: 14, c: K.ORANGE }) + txt(320, 40, "radical de « nous » au présent", { s: 12, c: K.GRIS }))],
+        fil: { html: "<p>« Lisais », « pleuvait », « se levait », « chantait » ont tous les terminaisons -ais, -ait. La phrase ❶ commence par « Quand j'étais petit » : elle raconte une habitude passée. Il faut donc l'imparfait : nous all-ons → j'<strong>allais</strong>.</p>", verdicts: [[0, "precisee", "Le passé n'appelle pas toujours l'imparfait seul, mais ici l'habitude passée l'exige : j'allais."]] },
+        retenir: "Imparfait = radical de « nous » + -ais, -ais, -ait, -ions, -iez, -aient (sauf être : j'étais)." },
+      { t: "Corriger un récit qui mélange les temps",
+        html: methode("Vérifier les temps d'un texte", ["repérer les indicateurs de temps (hier, autrefois, aujourd'hui, toujours) ;", "pour chaque verbe, se demander : maintenant ? habitude actuelle ? vérité générale ? ou passé (habitude, décor, action en cours) ?", "vérifier la terminaison avec la formule de l'imparfait ;", "relire le paragraphe : un souvenir raconté reste au passé du début à la fin."]) +
+          ex("La phrase ❶ corrigée", "« Quand j'étais petit, j'<strong>allais</strong> au champ avec mon grand-père. Il se levait tôt et il chantait. » L'habitude passée est à l'imparfait ; « Aujourd'hui, je vis en ville » reste au présent ; « Le soleil se lève à l'est » reste au présent de vérité générale.") +
+          formule("aller : nous all-ons → j'allais ; voir : nous voy-ons → je voyais ; faire : nous fais-ons → je faisais") +
+          attention("Ne confonds pas « il chantait » (imparfait, -ait) et « il chantera » (futur) ou « il chanta » (passé simple, que tu étudieras plus tard).") +
+          astuce("Relis ton texte à voix haute en remplaçant le verbe par « il était » : si cela sonne juste, c'est l'imparfait qu'il faut."),
+        planches: [A.pl2("La lettre corrigée", "La seule correction : « je vais » devient « j'allais » ; les deux présents restent justes, l'un pour le fait actuel, l'autre pour la vérité générale.", 640, 190, "Tableau de cinq phrases de la lettre avec le temps employé et la raison",
+          (function () {
+            var s = "", L = [["❶ j'allais (et non je vais)", "imparfait", "habitude passée"], ["❷ se levait, chantait", "imparfait", "habitudes passées"], ["❸ je vis", "présent", "fait actuel"], ["❹ se lève", "présent", "vérité générale"], ["❺ lisais, pleuvait", "imparfait", "action en cours, décor"]];
+            L.forEach(function (l, i) { var y = 18 + i * 32; s += rect(30, y, 580, 28, i === 0 ? "#FFEBEE" : (l[1] === "présent" ? "#E8F5E9" : "#EDE7F6"), { rx: 6 }) + txt(44, y + 19, l[0], { s: 12.5, a: "start" }) + txt(380, y + 19, l[1], { s: 12.5, c: l[1] === "présent" ? K.VERT : K.VIOLET }) + txt(600, y + 19, l[2], { s: 12, c: K.GRIS, a: "end" }); });
+            return s;
+          })())],
+        fil: { html: "<p>Awa avait raison : le présent sert pour le fait actuel (« je vis en ville ») et pour la vérité générale (« le soleil se lève ») ; l'imparfait sert pour les souvenirs, habitudes et décors du passé. La lettre est juste dès qu'on écrit « j'allais ».</p>", verdicts: [[2, "validee", "Présent : actuel et vérités générales ; imparfait : passé décrit, habituel, en cours ; formé sur « nous »."]] },
+        retenir: "Un souvenir se raconte à l'imparfait ; le présent garde ses emplois actuels et généraux." }
+    ],
+    denouement: {
+      titre: "« Quand j'étais petit, j'allais au champ »",
+      etapes: ["« Le soleil se lève » est une vérité générale : le présent ne parle pas que du moment présent (indice 1).", "Imparfait = radical de « nous » + -ais… : nous all-ons → j'allais (indice 2).", "Habitude passée à l'imparfait, fait actuel et vérité générale au présent (indice 3)."],
+      formules: [F("Imparfait d'aller", "nous all|ons → all- + -ais", "j'allais"), F("Imparfait de finir", "nous finiss|ons → finiss- + -ait", "il finissait"), F("Imparfait de lire", "nous lis|ons → lis- + -ais", "je lisais"), F("Exception", "être", "j'étais, il était")],
+      reponse: "<p>La phrase ❶ raconte une habitude du passé, annoncée par « Quand j'étais petit » : le verbe doit être à l'<strong>imparfait</strong>. On le forme sur le radical de « nous » au présent : nous all-ons → j'<strong>allais</strong>. Les autres verbes sont justes : « se levait », « chantait », « lisais », « pleuvait » sont des imparfaits d'habitude, d'action en cours ou de décor ; « je vis » est un présent de fait actuel ; « le soleil se lève » est un présent de <strong>vérité générale</strong>, vrai à toutes les époques, même si le grand-père l'a appris à Junior il y a longtemps. Junior se trompait en réservant le présent au moment où l'on parle, et sa sœur aussi.</p>",
+      transfert: "<p>Mets les verbes entre parenthèses au temps qui convient : « Autrefois, les enfants du village (puiser) l'eau à la source. Aujourd'hui, une borne-fontaine (se trouver) au centre du village. L'eau (bouillir) à 100 °C. » <em>(puisaient : habitude passée ; se trouve : fait actuel ; bout : vérité générale.)</em></p>"
+    },
+    apc: { situation: "Dans une lettre à sa cousine, Junior mélange le présent et l'imparfait en racontant ses souvenirs du village.", tache: "Explique les emplois des deux temps et la formation de l'imparfait, puis corrige la lettre." },
+    revision: ["Présent : action actuelle, habitude actuelle, vérité générale.", "Imparfait : habitude, description, action en cours dans le passé.", "Imparfait = radical de « nous » au présent + -ais, -ais, -ait, -ions, -iez, -aient.", "Exception : être → j'étais.", "Les indicateurs de temps guident le choix."],
+    exo: "<p>Écris cinq lignes pour raconter une journée habituelle de ton enfance, à l'imparfait, puis deux lignes au présent sur ta vie actuelle. Souligne les imparfaits en bleu et les présents en vert, comme le professeur de Junior.</p>",
+    quiz: A.qcm([
+      ["« Le soleil se lève à l'est » : ce présent exprime :", "une vérité générale", "une habitude passée", "une action future", "Toujours vrai."],
+      ["« Quand j'étais petit, j'... au champ » :", "allais", "vais", "irai", "Habitude passée : imparfait."],
+      ["Les terminaisons de l'imparfait sont :", "-ais, -ais, -ait, -ions, -iez, -aient", "-e, -es, -e, -ons, -ez, -ent", "-rai, -ras, -ra, -rons, -rez, -ront", "Mêmes pour tous les verbes."],
+      ["L'imparfait se forme sur le radical :", "de « nous » au présent", "de l'infinitif seul", "de « je » au futur", "nous finiss-ons → finissait."],
+      ["L'imparfait de « finir » à la 3ᵉ personne du singulier est :", "il finissait", "il finait", "il finira", "nous finiss-ons."],
+      ["« Il pleuvait fort » exprime :", "un décor dans le passé", "une vérité générale", "un ordre", "Description."],
+      ["Le verbe qui fait exception à la formation de l'imparfait est :", "être", "avoir", "aller", "j'étais."],
+      ["« Aujourd'hui, je vis en ville » est au :", "présent", "imparfait", "futur", "Fait actuel."],
+      ["« Nous chantions » se distingue de « nous chantons » par :", "le i de l'imparfait", "le s final", "l'accent", "Terminaison -ions."],
+      ["« Autrefois, les enfants (puiser) l'eau » :", "puisaient", "puisent", "puiseront", "Habitude passée."]
+    ])
+  });
+})();
+
 /* Leçons APPROFONDIES — lot 1a (22/12/2026) : 6e Sciences r1, r2, r3 ; 5e Mathématiques r2.
    Remplacent les versions courtes de 65-inter-6e.js et 66-inter-5e-a.js. Outils : 70-approf-00-outils.js. */
 (function () {
@@ -27396,6 +27565,379 @@ window.VRT_AP = (function () {
       ["Le reste de 1 985 ÷ 25 est :", "10", "5", "15", "85 − 75."],
       ["Lequel est divisible par 4 et par 25 ?", "9 100", "4 550", "1 236", "00 est multiple de 4 et de 25."],
       ["2 316 mangues en tas de 4 donnent :", "579 tas", "529 tas", "597 tas", "579 × 4 = 2 316."]
+    ])
+  });
+})();
+
+/* Leçons APPROFONDIES — lot 1c (22/12/2026) : 6e Français r3, r4, r6 ; 5e Français r6.
+   Corpus : textes inventés du quotidien, annotés (aucun texte d'auteur).
+   Remplacent les versions courtes de 65-inter-6e.js / 66-inter-5e-a.js. Outils : 70-approf-00-outils.js. */
+(function () {
+  "use strict";
+  var A = window.VRT_AP, K = A.C, txt = A.txt, seg = A.seg, rect = A.rect, def = A.def, ex = A.ex, formule = A.formule, methode = A.methode,
+    attention = A.attention, astuce = A.astuce, F = A.F, tableau = A.tableau;
+  function V(m, c) { return "<tspan fill='" + c + "' font-weight='800' text-decoration='underline'>" + m + "</tspan>"; }
+  function feuille(titre, lignes, signature) {
+    var s = rect(0, 0, 640, 200, "#FAFAF5") + rect(40, 16, 560, 172, "#fff", { st: "#D7CCC8" }) + txt(64, 42, titre, { s: 13, a: "start", w: 700 });
+    lignes.forEach(function (l, i) { s += seg(60, 54 + i * 25, 580, 54 + i * 25, "#E3F2FD", 1.2) + txt(64, 70 + i * 25, l, { s: 12, a: "start", w: 500 }); });
+    return s + (signature ? txt(578, 178, signature, { s: 12, a: "end" }) : "");
+  }
+  function bloc(x, y, z, l, h, coul, dessus, ec) { return { f: "boite", c: [x, y + h / 2, z], d: [l, h, 40], coul: coul, dessus: dessus, ec: ec }; }
+
+  /* ═══════════ 6e FRANÇAIS r3 — L'ACCORD DU VERBE AVEC SON SUJET ═══════════ */
+  A.poser("6e-fr-accord-sujet-verbe", {
+    c: "6e", m: "francais", rang: 3, titre: "L'accord du verbe avec son sujet", duree: 40,
+    accroche: "Sur le tableau d'affichage du collège, un avis du club de football : « Les élèves de 6e qui veut jouer s'inscrit avant vendredi. » Deux fautes en une phrase.",
+    intro: "L'avis affiché par le club de football du collège de Mbalmayo, annoté par le professeur de français, est ton corpus et ton fil rouge : à chaque partie, un indice t'aide à trancher entre trois avis.",
+    objectifs: ["trouver le sujet d'un verbe avec « c'est… qui »", "accorder le verbe en personne et en nombre avec son sujet", "accorder le verbe avec un sujet éloigné, inversé ou multiple", "corriger un texte affiché"],
+    enquete: {
+      titre: "L'avis du club de football",
+      svg: A.svg(640, 200, "Un avis manuscrit du club de football avec des verbes soulignés en rouge et en vert",
+        feuille("CLUB DE FOOTBALL — AVIS", [
+          "Les élèves de 6e qui " + V("veut", K.ROUGE) + " jouer " + V("s'inscrit", K.ROUGE) + " avant vendredi.",
+          "L'entraîneur et son adjoint " + V("attendent", K.VERT) + " les joueurs au terrain.",
+          "Le maillot des joueurs " + V("est", K.VERT) + " fourni par l'association des parents.",
+          "Dans le vestiaire " + V("se trouvent", K.VERT) + " les ballons neufs.",
+          "Nous " + V("comptons", K.VERT) + " sur vous !"], "Le capitaine")),
+      legende: "L'avis du club de football : en rouge, les fautes relevées par le professeur ; en vert, les verbes bien accordés.",
+      contexte: "<p>Le capitaine du club de football a affiché un avis pour recruter des joueurs de 6e. Son professeur de français l'a lu et a souligné les verbes : en <strong>rouge</strong> deux fautes d'accord, en <strong>vert</strong> les verbes bien accordés. Le capitaine proteste : « J'ai accordé avec le mot juste avant le verbe ! »</p>",
+      documents: [{ t: "Le corpus annoté", html: "<p>❶ Les élèves de 6e qui <span style='color:#C62828'><strong>veut</strong></span> jouer <span style='color:#C62828'><strong>s'inscrit</strong></span> avant vendredi. <em>(rouge : faute)</em><br>❷ L'entraîneur et son adjoint <strong>attendent</strong> les joueurs. <em>(vert : deux sujets réunis par « et »)</em><br>❸ Le maillot des joueurs <strong>est</strong> fourni par l'association. <em>(vert : sujet éloigné)</em><br>❹ Dans le vestiaire <strong>se trouvent</strong> les ballons neufs. <em>(vert : sujet placé après le verbe)</em><br>❺ Nous <strong>comptons</strong> sur vous. <em>(vert : pronom sujet)</em></p>" },
+        { t: "La question du capitaine", html: "<p>« Dans ❸, le mot juste avant “est”, c'est “joueurs”, au pluriel. Pourquoi le verbe est-il au singulier ? »</p>" }],
+      question: "Avec quel mot le verbe s'accorde-t-il, et comment corriger la phrase ❶ ?",
+      tache: "Observe les phrases annotées, trouve la méthode pour repérer le vrai sujet, puis corrige l'avis.",
+      hypotheses: ["Le capitaine : le verbe s'accorde avec le mot placé juste avant lui.", "Son camarade : le verbe s'accorde toujours avec le premier nom de la phrase.", "Le professeur : le verbe s'accorde avec son sujet, qu'on trouve en posant la question « qui est-ce qui… ? » ou avec « c'est… qui », où qu'il soit placé."]
+    },
+    parties: [
+      { t: "Trouver le sujet du verbe",
+        html: "<p><strong>Observe le corpus.</strong> 1. Dans ❸, qui « est fourni » : les joueurs ou le maillot ? 2. Dans ❹, qu'est-ce qui « se trouve » dans le vestiaire ? 3. Le sujet est-il toujours placé juste avant le verbe ?</p>" +
+          def("Le sujet", "Le sujet est le mot ou le groupe de mots qui indique <strong>qui fait l'action</strong> ou <strong>de qui (de quoi) on parle</strong>. C'est lui qui commande l'accord du verbe.") +
+          formule("C'est … qui + verbe &nbsp;·&nbsp; Qui est-ce qui + verbe ? → réponse = sujet") +
+          ex("La phrase ❸", "« C'est <strong>le maillot</strong> qui est fourni » (et non « ce sont les joueurs qui sont fournis »). Le sujet est « le maillot des joueurs » ; son noyau est <strong>maillot</strong>, au singulier : le verbe est au singulier.") +
+          methode("Repérer le sujet", ["trouver le verbe conjugué ;", "encadrer par « c'est… qui » (ou « ce sont… qui ») ;", "repérer le noyau du groupe sujet : c'est lui qui donne la personne et le nombre."]),
+        planches: [A.pl3("Le fil qui relie le sujet au verbe", "Fais tourner la phrase ❸ : le bloc bleu « maillot » (le noyau du sujet) est relié au verbe vert « est » ; le bloc gris « des joueurs » est un complément du nom, qui ne commande pas l'accord.",
+          { h: 280, rx: -26, ry: 18, echelle: 0.95, dy: 30, alt: "Phrase en blocs de couleur : le noyau du sujet en bleu relié au verbe en vert, le complément du nom en gris", eclate: "Soulever le groupe sujet",
+            objets: [{ f: "boite", c: [0, -4, 0], d: [560, 8, 80], coul: "#CFD8DC", dessus: "#ECEFF1" }, bloc(-210, 0, 0, 70, 30, "#90A4AE", "#B0BEC5", [0, 26, 0]), bloc(-125, 0, 0, 90, 46, K.BLEU, "#5C7FC4", [0, 26, 0]), bloc(-20, 0, 0, 110, 30, "#90A4AE", "#B0BEC5", [0, 26, 0]), bloc(85, 0, 0, 60, 46, K.VERT, "#4CAF50"), bloc(190, 0, 0, 130, 30, "#B39DDB", "#D1C4E9"),
+              { f: "cylindre", c: [-20, 52, 0], r: 3, h: 2, n: 6, coul: K.OR }],
+            etiquettes: [{ p: [-210, 32, 0], t: "Le", cote: "g", ec: [0, 26, 0] }, { p: [-125, 48, 0], t: "maillot : noyau du sujet", cote: "g", ec: [0, 26, 0] }, { p: [-20, 32, 0], t: "des joueurs : complément", cote: "g", ec: [0, 26, 0] }, { p: [85, 48, 0], t: "est : verbe", cote: "d" }, { p: [190, 32, 0], t: "fourni par l'association", cote: "d" }] })],
+        fil: { html: "<p>Dans ❸, le mot placé juste avant « est » est « joueurs », au pluriel, et pourtant le verbe est au singulier : c'est le maillot qui est fourni. Le mot le plus proche n'est donc pas forcément le sujet.</p>", verdicts: [[0, "rejetee", "Dans ❸, « joueurs » précède le verbe mais n'est pas le sujet : c'est « le maillot » qui est fourni."]] },
+        retenir: "Le sujet se trouve avec « c'est… qui » ; c'est son noyau qui commande l'accord." },
+      { t: "Accorder en personne et en nombre",
+        html: def("La règle d'accord", "Le verbe s'accorde avec son sujet en <strong>personne</strong> (1ʳᵉ, 2ᵉ, 3ᵉ) et en <strong>nombre</strong> (singulier, pluriel).") +
+          tableau(["Sujet", "Personne", "Exemple"], [["je", "1ʳᵉ du singulier", "je joue"], ["tu", "2ᵉ du singulier", "tu joues"], ["il, elle, on, un nom singulier", "3ᵉ du singulier", "le maillot est"], ["nous", "1ʳᵉ du pluriel", "nous comptons"], ["vous", "2ᵉ du pluriel", "vous jouez"], ["ils, elles, un nom pluriel, deux sujets", "3ᵉ du pluriel", "les élèves veulent"]]) +
+          formule("sujet 1 + et + sujet 2 → verbe au pluriel") +
+          ex("La phrase ❷", "« L'entraîneur <strong>et</strong> son adjoint » : deux sujets réunis par « et » valent « ils » → ils <strong>attendent</strong>.") +
+          attention("Les terminaisons du pluriel à la 3ᵉ personne sont <strong>-ent</strong> (ils jouent) ou <strong>-nt</strong> (ils veulent, ils sont, ils ont) : le -s n'apparaît jamais à la fin d'un verbe à la 3ᵉ personne du pluriel."),
+        planches: [A.pl2("Remplacer le sujet par un pronom", "Pour vérifier l'accord, on remplace le groupe sujet par le pronom qui lui correspond : il, elle, ils ou elles.", 640, 200, "Tableau de remplacement des sujets par des pronoms avec flèches",
+          (function () {
+            var s = "", L = [["Le maillot des joueurs", "il", "est"], ["L'entraîneur et son adjoint", "ils", "attendent"], ["les ballons neufs", "ils", "se trouvent"], ["Les élèves de 6e", "ils", "veulent"]];
+            L.forEach(function (l, i) { var y = 24 + i * 42; s += rect(30, y, 260, 32, "#E3F2FD", { rx: 8 }) + txt(160, y + 21, l[0], { s: 12.5, c: K.BLEU }) + A.fleche(296, y + 16, 346, y + 16, K.GRIS) + rect(352, y, 70, 32, "#EDE7F6", { rx: 8 }) + txt(387, y + 21, l[1], { s: 13, c: K.VIOLET }) + rect(440, y, 160, 32, "#E8F5E9", { rx: 8 }) + txt(520, y + 21, l[2], { s: 13, c: K.VERT }); });
+            return s;
+          })())],
+        fil: { html: "<p>Le premier nom de la phrase ❹ est « vestiaire », au singulier, mais le verbe « se trouvent » est au pluriel : on dit « ce sont les ballons neufs qui se trouvent dans le vestiaire ». Le premier nom n'est pas toujours le sujet ; le sujet peut même être placé <strong>après</strong> le verbe.</p>", verdicts: [[1, "rejetee", "Dans ❹, le premier nom « vestiaire » n'est pas le sujet : les ballons, placés après le verbe, le sont."]] },
+        retenir: "Accord en personne et en nombre ; deux sujets réunis par « et » → pluriel." },
+      { t: "Les pièges : sujet éloigné, inversé, ou « qui »",
+        html: def("Le pronom relatif « qui » sujet", "Dans « les élèves <strong>qui</strong> veulent jouer », « qui » est sujet de « veulent ». Il prend la personne et le nombre du mot qu'il remplace (son antécédent) : ici « les élèves », pluriel.") +
+          formule("antécédent + qui + verbe : le verbe s'accorde avec l'antécédent") +
+          tableau(["Piège", "Exemple", "Vrai sujet"], [["sujet éloigné du verbe", "Le maillot des joueurs est…", "le maillot"], ["sujet inversé (après le verbe)", "Dans le vestiaire se trouvent les ballons.", "les ballons"], ["pronom « qui »", "Les élèves qui veulent…", "qui = les élèves"], ["pronom complément devant le verbe", "Le capitaine les inscrit.", "le capitaine (« les » est complément)"]]) +
+          ex("La phrase ❶ corrigée", "« Les élèves de 6e qui <strong>veulent</strong> jouer <strong>s'inscrivent</strong> avant vendredi. » C'est <strong>les élèves</strong> qui veulent ; ce sont <strong>les élèves</strong> qui s'inscrivent : 3ᵉ personne du pluriel.") +
+          astuce("Avant d'afficher un texte, relis chaque verbe en te demandant « qui est-ce qui… ? » à voix haute."),
+        planches: [A.pl2("L'avis corrigé", "Les deux verbes de la phrase ❶ ont pour sujet « les élèves de 6e » (repris par « qui ») : ils passent au pluriel.", 640, 170, "La phrase de l'avis avant et après correction, avec des flèches du sujet vers les verbes",
+          txt(320, 40, "Les élèves de 6e qui " + V("veut", K.ROUGE) + " jouer " + V("s'inscrit", K.ROUGE) + " avant vendredi.", { s: 14, w: 500 }) + txt(320, 96, "↓", { s: 18, c: K.GRIS }) +
+          txt(320, 130, V("Les élèves", K.BLEU) + " de 6e qui " + V("veulent", K.VERT) + " jouer " + V("s'inscrivent", K.VERT) + " avant vendredi.", { s: 14, w: 500 }) + txt(320, 158, "ce sont les élèves qui veulent ; ce sont les élèves qui s'inscrivent", { s: 11.5, c: K.GRIS }))],
+        fil: { html: "<p>Dans ❶, « qui » reprend « les élèves de 6e », au pluriel : « veut » devient « veulent ». Le sujet de « s'inscrit » est aussi « les élèves » (« de 6e qui veulent jouer » le complète) : « s'inscrivent ». Le professeur avait raison.</p>", verdicts: [[2, "validee", "Le sujet se trouve par « c'est… qui », même éloigné, inversé ou repris par « qui »."]] },
+        retenir: "« Qui » prend le nombre de son antécédent ; un sujet éloigné ou inversé commande quand même l'accord." }
+    ],
+    denouement: {
+      titre: "« Les élèves qui veulent jouer s'inscrivent »",
+      etapes: ["Le mot juste avant le verbe n'est pas forcément le sujet : ❸ « le maillot des joueurs est » (indice 1).", "Le premier nom non plus : ❹ « dans le vestiaire se trouvent les ballons » (indice 2).", "« Qui » reprend « les élèves » : veulent ; « les élèves » s'inscrivent (indice 3)."],
+      formules: [F("Repérer le sujet", "c'est … qui + verbe", "le maillot (❸), les ballons (❹)"), F("Deux sujets", "l'entraîneur + son adjoint", "ils attendent"), F("Pronom « qui »", "les élèves qui + vouloir", "veulent"), F("Phrase ❶", "les élèves + s'inscrire", "s'inscrivent")],
+      reponse: "<p>Le verbe ne s'accorde ni avec le mot placé juste avant lui (« joueurs » dans ❸), ni avec le premier nom de la phrase (« vestiaire » dans ❹), mais avec son <strong>sujet</strong>, qu'on repère par « c'est… qui ». Dans ❶, le pronom « qui » reprend « les élèves de 6e » : 3ᵉ personne du pluriel. L'avis corrigé est : « Les élèves de 6e qui <strong>veulent</strong> jouer <strong>s'inscrivent</strong> avant vendredi. »</p>",
+      transfert: "<p>Corrige l'annonce : « La liste des joueurs retenus sera affichée lundi. Les parents qui souhaite assister aux matchs est les bienvenus. » <em>(La liste… sera : juste, sujet « la liste » ; les parents qui souhaitent… sont les bienvenus.)</em></p>"
+    },
+    apc: { situation: "L'avis du club de football du collège contient deux fautes d'accord du verbe.", tache: "Trouve le vrai sujet de chaque verbe et corrige l'avis." },
+    revision: ["Le verbe s'accorde avec son sujet en personne et en nombre.", "On trouve le sujet par « c'est… qui » ou « qui est-ce qui… ? ».", "Le sujet peut être éloigné du verbe ou placé après lui.", "Deux sujets réunis par « et » : verbe au pluriel.", "« Qui » prend le nombre de son antécédent."],
+    exo: "<p>Accorde les verbes entre parenthèses : « Au marché, les vendeuses de beignets (arriver) tôt. Le bruit des moto-taxis (couvrir) leurs voix. Sur la table (briller) les plateaux de prunes. » <em>(arrivent ; couvre ; brillent.)</em></p>",
+    quiz: A.qcm([
+      ["Le verbe s'accorde avec :", "son sujet", "le mot placé juste avant lui", "le premier nom de la phrase", "Accord sujet-verbe."],
+      ["Pour trouver le sujet, on utilise :", "c'est… qui", "c'est… que", "parce que", "Encadrement."],
+      ["« Le maillot des joueurs (être) fourni » :", "est", "sont", "es", "Sujet : le maillot."],
+      ["« L'entraîneur et son adjoint (attendre) » :", "attendent", "attend", "attends", "Deux sujets : pluriel."],
+      ["« Dans le vestiaire (se trouver) les ballons » :", "se trouvent", "se trouve", "se trouves", "Sujet inversé : les ballons."],
+      ["« Les élèves qui (vouloir) jouer » :", "veulent", "veut", "veux", "Qui = les élèves."],
+      ["Dans « Le capitaine les inscrit », le sujet est :", "le capitaine", "les", "inscrit", "« les » est complément."],
+      ["À la 3ᵉ personne du pluriel, le verbe se termine par :", "-ent ou -nt", "-s", "-ez", "ils jouent, ils sont."],
+      ["« Nous (compter) sur vous » :", "comptons", "comptent", "compte", "1ʳᵉ personne du pluriel."],
+      ["Le sujet peut être placé :", "avant ou après le verbe", "seulement avant le verbe", "seulement en début de phrase", "Sujet inversé possible."]
+    ])
+  });
+
+  /* ═══════════ 6e FRANÇAIS r4 — MAJUSCULES ET MINUSCULES ═══════════ */
+  A.poser("6e-fr-majuscules", {
+    c: "6e", m: "francais", rang: 4, titre: "Majuscules et minuscules : quand les utiliser ?", duree: 40,
+    accroche: "« Je m'appelle mireille, j'habite à garoua et je parle Français et Fulfulde. » Le texte de présentation de Mireille a perdu des points : six majuscules mal placées.",
+    intro: "La fiche de présentation que Mireille a écrite pour son correspondant de Kribi, corrigée par son professeur, est ton corpus et ton fil rouge : à chaque partie, un indice t'aide à trancher entre trois avis.",
+    objectifs: ["placer la majuscule en début de phrase", "distinguer nom propre et nom commun", "écrire les noms de peuples, de langues, de jours, de mois", "corriger un texte de présentation"],
+    enquete: {
+      titre: "La fiche de présentation de Mireille",
+      svg: A.svg(640, 200, "Une fiche de présentation manuscrite avec des lettres entourées en rouge et en vert",
+        feuille("Ma présentation", [
+          "Je m'appelle " + V("m", K.ROUGE) + "ireille. J'habite à " + V("g", K.ROUGE) + "aroua, au bord de la " + V("B", K.VERT) + "énoué.",
+          V("J", K.VERT) + "e parle " + V("F", K.ROUGE) + "rançais et " + V("F", K.ROUGE) + "ulfulde. Les " + V("P", K.VERT) + "euls de mon quartier élèvent des bœufs.",
+          "Mon anniversaire est le " + V("V", K.ROUGE) + "endredi 6 " + V("M", K.ROUGE) + "ars. J'aime le " + V("C", K.VERT) + "ameroun et l'" + V("A", K.VERT) + "frique.",
+          "Ma meilleure amie est camerounaise. Elle s'appelle " + V("A", K.VERT) + "ïcha."], "Mireille, 6e")),
+      legende: "La fiche de Mireille : en rouge, les lettres fautives entourées par le professeur ; en vert, les majuscules justes.",
+      contexte: "<p>Mireille, élève de 6e à Garoua, écrit une fiche pour se présenter à son correspondant de Kribi. Son professeur a entouré en <strong>rouge</strong> six lettres fautives et en <strong>vert</strong> les majuscules justes. Mireille ne comprend pas : « J'ai mis une majuscule à “Peuls” : pourquoi pas à “Français” ? »</p>",
+      documents: [{ t: "Le corpus annoté", html: "<p>❶ Je m'appelle <span style='color:#C62828'><strong>m</strong></span>ireille. J'habite à <span style='color:#C62828'><strong>g</strong></span>aroua, au bord de la <strong>B</strong>énoué. <em>(rouge : faute ; vert : juste)</em><br>❷ <strong>J</strong>e parle <span style='color:#C62828'><strong>F</strong></span>rançais et <span style='color:#C62828'><strong>F</strong></span>ulfulde. Les <strong>P</strong>euls élèvent des bœufs.<br>❸ Mon anniversaire est le <span style='color:#C62828'><strong>V</strong></span>endredi 6 <span style='color:#C62828'><strong>M</strong></span>ars. J'aime le <strong>C</strong>ameroun et l'<strong>A</strong>frique.<br>❹ Ma meilleure amie est <strong>c</strong>amerounaise. Elle s'appelle <strong>A</strong>ïcha.</p>" },
+        { t: "La question de Mireille", html: "<p>« “Peuls” prend une majuscule, “camerounaise” non, et “Français” non plus : où est la logique ? »</p>" }],
+      question: "Quand faut-il une majuscule, et comment corriger la fiche de Mireille ?",
+      tache: "Observe les mots annotés, trouve les règles d'emploi de la majuscule, puis corrige la fiche.",
+      hypotheses: ["Mireille : on met une majuscule aux mots importants de la phrase.", "Son frère : seuls les prénoms prennent une majuscule, avec le premier mot de la phrase.", "Le professeur : la majuscule marque le début d'une phrase et les noms propres (personnes, lieux, peuples) ; les langues, les adjectifs, les jours et les mois s'écrivent en minuscule."]
+    },
+    parties: [
+      { t: "La majuscule de début de phrase",
+        html: "<p><strong>Observe le corpus.</strong> 1. Quelle lettre suit chaque point dans la fiche ? 2. Le mot « Je » de la phrase ❷ est-il un nom ? Pourquoi a-t-il une majuscule ?</p>" +
+          def("Majuscule de phrase", "Le <strong>premier mot d'une phrase</strong> commence toujours par une majuscule, quelle que soit sa nature (pronom, nom, adverbe…). Après un point, un point d'interrogation, un point d'exclamation ou des points de suspension qui terminent la phrase, on met donc une majuscule.") +
+          formule(". ? ! … + Majuscule &nbsp;·&nbsp; , ; : + minuscule (sauf nom propre)") +
+          ex("Dans la fiche", "« …au bord de la Bénoué. <strong>J</strong>e parle… » : « Je » prend une majuscule parce qu'il ouvre une phrase, pas parce qu'il est important.") +
+          attention("Après une virgule ou un point-virgule, la phrase continue : pas de majuscule, sauf pour un nom propre."),
+        planches: [A.pl3("Les lettres hautes et les lettres basses", "Fais tourner l'alignement : les majuscules sont des lettres hautes (en bleu) ; elles se dressent au début de la phrase et au début des noms propres, au milieu des minuscules (en gris).",
+          { h: 280, rx: -24, ry: 22, echelle: 0.9, dy: 30, alt: "Rangée de blocs : des blocs hauts bleus pour les majuscules et des blocs bas gris pour les minuscules", eclate: "Soulever les majuscules",
+            objets: (function () {
+              var o = [{ f: "boite", c: [0, -4, 0], d: [600, 8, 70], coul: "#CFD8DC", dessus: "#ECEFF1" }], mots = [["J", 1], ["e", 0], ["p", 0], ["a", 0], ["r", 0], ["l", 0], ["e", 0], ["à", 0], ["G", 1], ["a", 0], ["r", 0], ["o", 0], ["u", 0], ["a", 0]], i;
+              for (i = 0; i < mots.length; i++) o.push(bloc(-270 + i * 41, 0, 0, 32, mots[i][1] ? 62 : 28, mots[i][1] ? K.BLEU : "#B0BEC5", mots[i][1] ? "#5C7FC4" : "#CFD8DC", mots[i][1] ? [0, 24, 0] : undefined));
+              return o;
+            })(),
+            etiquettes: [{ p: [-270, 64, 0], t: "J : début de phrase", cote: "g", ec: [0, 24, 0] }, { p: [58, 64, 0], t: "G : nom propre (ville)", cote: "d", ec: [0, 24, 0] }, { p: [-147, 30, 0], t: "minuscules", cote: "g" }] })],
+        fil: { html: "<p>« Je » n'a rien d'un mot important : il prend une majuscule parce qu'il commence la phrase. À l'inverse, « Français » et « Vendredi » ne commencent pas de phrase : leur importance ne suffit pas à justifier une majuscule.</p>", verdicts: [[0, "rejetee", "La majuscule ne dépend pas de l'importance du mot : « Je » en a une parce qu'il ouvre la phrase."]] },
+        retenir: "Le premier mot d'une phrase prend toujours une majuscule." },
+      { t: "Les noms propres",
+        html: def("Nom propre", "Un nom propre désigne un être ou un lieu <strong>unique</strong> : une personne (Mireille, Aïcha), une ville (Garoua), un fleuve (la Bénoué), un pays (le Cameroun), un continent (l'Afrique), une montagne (le mont Cameroun). Il commence toujours par une majuscule.") +
+          def("Noms de peuples", "Le nom qui désigne les <strong>habitants</strong> d'un pays ou les membres d'un peuple est un nom propre : les <strong>P</strong>euls, les <strong>C</strong>amerounais, une <strong>G</strong>arouaienne.") +
+          formule("Nom propre = Majuscule (personne, lieu, peuple) &nbsp;·&nbsp; nom commun = minuscule") +
+          tableau(["Catégorie", "Majuscule", "Exemple"], [["prénom, nom de famille", "oui", "Mireille, Aïcha Bello"], ["ville, fleuve, pays, continent", "oui", "Garoua, la Bénoué, le Cameroun, l'Afrique"], ["habitants, peuple (nom)", "oui", "les Peuls, les Camerounais"], ["nom commun", "non", "un fleuve, une ville, des bœufs"]]),
+        planches: [A.pl2("Nom propre ou nom commun ?", "Un nom commun désigne une catégorie (un fleuve, une ville) ; le nom propre désigne un seul élément de cette catégorie (la Bénoué, Garoua) et prend une majuscule.", 640, 200, "Trois paires nom commun et nom propre : fleuve et Bénoué, ville et Garoua, peuple et Peuls",
+          (function () {
+            var s = "", L = [["un fleuve", "la Bénoué"], ["une ville", "Garoua"], ["un peuple", "les Peuls"]];
+            L.forEach(function (l, i) { var x = 30 + i * 205; s += rect(x, 40, 180, 44, "#ECEFF1", { rx: 10 }) + txt(x + 90, 68, l[0], { s: 14, c: K.GRIS }) + A.fleche(x + 90, 90, x + 90, 120, K.GRIS) + rect(x, 124, 180, 44, "#E3F2FD", { rx: 10 }) + txt(x + 90, 152, l[1], { s: 15, c: K.BLEU }); });
+            return s + txt(320, 24, "nom commun (catégorie) : minuscule", { s: 12, c: K.GRIS }) + txt(320, 190, "nom propre (un seul) : Majuscule", { s: 12, c: K.BLEU });
+          })())],
+        fil: { html: "<p>« Garoua », « la Bénoué », « le Cameroun », « l'Afrique », « les Peuls » prennent une majuscule sans être des prénoms : ce sont des noms de lieux et de peuple, donc des noms propres. « mireille » et « garoua » doivent prendre une majuscule.</p>", verdicts: [[1, "rejetee", "Pas seulement les prénoms : lieux (Garoua, la Bénoué, le Cameroun) et peuples (les Peuls) aussi."]] },
+        retenir: "Personnes, lieux, peuples : noms propres, donc majuscule." },
+      { t: "Les minuscules qui piègent",
+        html: def("Langues, adjectifs, jours et mois", "Ce ne sont pas des noms propres : ils s'écrivent en <strong>minuscule</strong>. On écrit le <strong>f</strong>rançais, le <strong>f</strong>ulfulde, l'<strong>a</strong>nglais (langues) ; une amie <strong>c</strong>amerounaise (adjectif) ; <strong>v</strong>endredi, <strong>m</strong>ars (jour et mois).") +
+          formule("les Camerounais (habitants) → Majuscule &nbsp;·&nbsp; une fille camerounaise (adjectif) → minuscule &nbsp;·&nbsp; le français (langue) → minuscule") +
+          methode("Majuscule ou minuscule ?", ["le mot commence-t-il une phrase ? → majuscule ;", "désigne-t-il une personne, un lieu ou des habitants (nom) ? → majuscule ;", "est-ce une langue, un adjectif, un jour, un mois, une saison ? → minuscule."]) +
+          ex("La fiche corrigée", "« Je m'appelle <strong>M</strong>ireille. J'habite à <strong>G</strong>aroua, au bord de la Bénoué. Je parle <strong>f</strong>rançais et <strong>f</strong>ulfulde. Les Peuls de mon quartier élèvent des bœufs. Mon anniversaire est le <strong>v</strong>endredi 6 <strong>m</strong>ars. »") +
+          attention("Un même mot change d'écriture selon son rôle : « les Peuls » (nom des habitants), mais « la langue peule » (adjectif) et « le fulfulde » (langue)."),
+        planches: [A.pl2("Les six corrections de la fiche", "Deux majuscules oubliées (noms propres), quatre majuscules en trop (deux langues, un jour, un mois).", 640, 200, "Tableau des six corrections de la fiche de Mireille",
+          (function () {
+            var s = "", L = [["mireille → Mireille", "prénom"], ["garoua → Garoua", "ville"], ["Français → français", "langue"], ["Fulfulde → fulfulde", "langue"], ["Vendredi → vendredi", "jour"], ["Mars → mars", "mois"]];
+            L.forEach(function (l, i) { var x = 30 + (i % 2) * 300, y = 22 + Math.floor(i / 2) * 56; s += rect(x, y, 280, 44, i < 2 ? "#E3F2FD" : "#FFF3E0", { rx: 8 }) + txt(x + 14, y + 28, l[0], { s: 14, a: "start", c: i < 2 ? K.BLEU : K.ORANGE }) + txt(x + 268, y + 28, l[1], { s: 12, a: "end", c: K.GRIS }); });
+            return s;
+          })())],
+        fil: { html: "<p>« Peuls » désigne des habitants : majuscule. « Camerounaise » est un adjectif, « français » et « fulfulde » sont des langues, « vendredi » et « mars » un jour et un mois : minuscule. Le professeur avait raison : la fiche compte six fautes.</p>", verdicts: [[2, "validee", "Début de phrase et noms propres (personnes, lieux, peuples) : majuscule ; langues, adjectifs, jours, mois : minuscule."]] },
+        retenir: "Langues, adjectifs, jours et mois : minuscule." }
+    ],
+    denouement: {
+      titre: "Six lettres à changer",
+      etapes: ["La majuscule ne dépend pas de l'importance du mot : « Je » ouvre la phrase (indice 1).", "Les noms propres ne se limitent pas aux prénoms : Garoua, la Bénoué, les Peuls (indice 2).", "Langues, adjectifs, jours et mois s'écrivent en minuscule (indice 3)."],
+      formules: [F("Début de phrase", ". + Majuscule", "Je parle…"), F("Nom propre", "personne, lieu, peuple", "Mireille, Garoua, les Peuls"), F("Langue", "minuscule", "le français, le fulfulde"), F("Jour et mois", "minuscule", "vendredi 6 mars")],
+      reponse: "<p>La majuscule ne se met pas aux « mots importants » ni aux seuls prénoms. Elle marque le <strong>début d'une phrase</strong> et les <strong>noms propres</strong> : personnes (Mireille, Aïcha), lieux (Garoua, la Bénoué, le Cameroun, l'Afrique) et peuples ou habitants (les Peuls). Les langues (français, fulfulde), les adjectifs (camerounaise), les jours (vendredi) et les mois (mars) s'écrivent en minuscule. Mireille doit écrire : Mireille, Garoua, français, fulfulde, vendredi, mars.</p>",
+      transfert: "<p>Corrige : « le Samedi 14 Juin, les élèves Bamilékés de ma classe ont chanté en Ghomala' à bafoussam. » <em>(Le samedi 14 juin, les élèves bamilékés — adjectif — ont chanté en ghomala' à Bafoussam.)</em></p>"
+    },
+    apc: { situation: "La fiche de présentation de Mireille contient six erreurs de majuscule.", tache: "Énonce les règles d'emploi de la majuscule et corrige la fiche." },
+    revision: ["Majuscule au premier mot de chaque phrase.", "Majuscule aux noms propres : personnes, lieux, peuples.", "Les Camerounais (nom) / camerounais (adjectif).", "Langues, jours, mois : minuscule.", "Après une virgule : minuscule, sauf nom propre."],
+    exo: "<p>Recopie en plaçant les majuscules : « ce lundi, paul et ses cousins douala sont partis à limbé. ils parlent anglais et douala. » <em>(Ce lundi, Paul et ses cousins douala — adjectif, ou Douala s'il s'agit des habitants — sont partis à Limbé. Ils parlent anglais et douala.)</em></p>",
+    quiz: A.qcm([
+      ["Le premier mot d'une phrase prend :", "toujours une majuscule", "une majuscule s'il est important", "une minuscule", "Règle de début de phrase."],
+      ["« garoua » doit s'écrire :", "Garoua", "garoua", "GAROUA", "Nom de ville."],
+      ["« Je parle (français) » :", "français", "Français", "FRANÇAIS", "Langue : minuscule."],
+      ["Les habitants du Cameroun sont les :", "Camerounais", "camerounais", "Camerounaises seulement", "Nom d'habitants : majuscule."],
+      ["« Une amie (camerounaise) » :", "camerounaise", "Camerounaise", "CAMEROUNAISE", "Adjectif : minuscule."],
+      ["Les jours de la semaine s'écrivent :", "en minuscule", "avec une majuscule", "en capitales", "vendredi."],
+      ["« le 6 (mars) » :", "mars", "Mars", "MARS", "Mois : minuscule."],
+      ["« la Bénoué » prend une majuscule car c'est :", "un nom propre de fleuve", "un mot important", "un début de phrase", "Lieu unique."],
+      ["Après une virgule, on écrit :", "une minuscule, sauf nom propre", "toujours une majuscule", "toujours une minuscule", "La phrase continue."],
+      ["« les Peuls » prend une majuscule car c'est :", "le nom d'un peuple", "une langue", "un adjectif", "Nom de peuple."]
+    ])
+  });
+
+  /* ═══════════ 6e FRANÇAIS r6 — LE PORTRAIT MORAL ═══════════ */
+  A.poser("6e-fr-portrait-moral", {
+    c: "6e", m: "francais", rang: 6, titre: "Rédiger le portrait moral d'une personne", duree: 45,
+    accroche: "« Ma grand-mère est gentille, gentille et très gentille. » Brice a obtenu 8/20 à son portrait : la note dit « On ne la voit pas agir ».",
+    intro: "Les deux portraits d'une même grand-mère, écrits par Brice et par sa sœur Nadège, sont ton corpus et ton fil rouge : à chaque partie, un indice t'aide à trancher entre trois avis.",
+    objectifs: ["distinguer portrait physique et portrait moral", "employer un vocabulaire précis des qualités et des défauts", "prouver chaque trait de caractère par un acte ou une parole", "organiser un portrait moral en paragraphes"],
+    enquete: {
+      titre: "Deux portraits de Mama Ngo",
+      svg: A.svg(640, 200, "Deux copies côte à côte : celle de Brice, courte, notée 8 sur 20 ; celle de Nadège, plus longue, notée 16 sur 20",
+        rect(0, 0, 640, 200, "#FAFAF5") + rect(30, 20, 270, 165, "#fff", { st: "#D7CCC8" }) + rect(340, 20, 270, 165, "#fff", { st: "#D7CCC8" }) +
+        txt(50, 44, "Brice", { s: 13, a: "start" }) + txt(282, 46, "8/20", { s: 15, a: "end", c: K.ROUGE }) + [70, 92, 114].map(function (y) { return seg(50, y, 280, y, "#BDBDBD", 4); }).join("") + txt(165, 160, "« On ne la voit pas agir. »", { s: 11, c: K.ROUGE }) +
+        txt(360, 44, "Nadège", { s: 13, a: "start" }) + txt(592, 46, "16/20", { s: 15, a: "end", c: K.VERT }) + [70, 84, 98, 112, 126, 140].map(function (y, i) { return seg(360, y, i % 3 === 2 ? 520 : 590, y, "#BDBDBD", 4); }).join("") + txt(475, 170, "« Chaque qualité est prouvée. »", { s: 11, c: K.VERT })),
+      legende: "Deux portraits de la même grand-mère, Mama Ngo, rendus le même jour au collège d'Edéa.",
+      contexte: "<p>Le professeur a demandé : <em>« Faites le portrait moral d'une personne de votre famille que vous admirez. »</em> Brice et sa sœur Nadège ont choisi la même personne : leur grand-mère, Mama Ngo, qui vend du poisson fumé au marché d'Edéa. Brice obtient <strong>8/20</strong>, Nadège <strong>16/20</strong>.</p>",
+      documents: [{ t: "Le corpus annoté : la copie de Brice", html: "<p>« Ma grand-mère s'appelle Mama Ngo. Elle est <u>petite</u> et elle a les <u>cheveux blancs</u>. Elle est gentille, gentille et très gentille. Elle est aussi bien. » <em>(annotations : soulignés = portrait physique, hors sujet ; « gentille » répété ; « bien » trop vague ; aucune preuve)</em></p>" },
+        { t: "Le corpus annoté : la copie de Nadège", html: "<p>« Mama Ngo est d'abord une femme <strong>généreuse</strong>. <em>[qualité]</em> Chaque soir, elle met de côté deux poissons pour la veuve du quartier, sans jamais le dire à personne. <em>[preuve par un acte]</em> Elle est aussi <strong>courageuse</strong> : levée à quatre heures, elle marche jusqu'au fleuve pour acheter le poisson, même pendant la saison des pluies. <em>[qualité + preuve]</em> Pourtant, elle peut être <strong>têtue</strong> : quand le médecin lui a conseillé de se reposer, elle a répondu : “Le marché ne m'attendra pas !” <em>[défaut + preuve par une parole]</em> C'est pour sa générosité que je l'admire le plus. <em>[sentiment du narrateur]</em> »</p>" }],
+      question: "Pourquoi le portrait de Nadège réussit-il là où celui de Brice échoue ?",
+      tache: "Compare les deux copies, relève ce qui fait un bon portrait moral, puis réécris le portrait de Brice.",
+      hypotheses: ["Brice : Nadège a eu une meilleure note parce que son texte est plus long.", "Son ami : il suffit de remplacer « gentille » par des mots plus savants.", "Le professeur : un portrait moral nomme des traits de caractère précis et prouve chacun par un acte ou une parole, en paragraphes organisés."]
+    },
+    parties: [
+      { t: "Portrait physique ou portrait moral ?",
+        html: "<p><strong>Observe les deux copies.</strong> 1. Quels mots de Brice décrivent le corps de sa grand-mère ? 2. Quels mots de Nadège décrivent son caractère ? 3. Quel portrait répond à la consigne ?</p>" +
+          def("Portrait physique", "Il décrit l'<strong>apparence</strong> d'une personne : taille, visage, cheveux, vêtements, démarche, voix.") +
+          def("Portrait moral", "Il décrit le <strong>caractère</strong> d'une personne : ses qualités, ses défauts, ses habitudes, sa façon d'agir avec les autres.") +
+          tableau(["Portrait physique", "Portrait moral"], [["petite, cheveux blancs", "généreuse, courageuse, têtue"], ["un pagne fleuri", "elle aide la veuve du quartier"], ["une voix grave", "elle répond avec franchise"]]) +
+          attention("Le portrait moral peut contenir une ou deux touches physiques, mais l'essentiel doit porter sur le caractère, sinon la copie est hors sujet."),
+        planches: [A.pl3("Ce qu'on voit et ce qu'on devine", "Fais tourner le personnage : le socle gris porte le physique (ce qu'on voit) ; les blocs de couleur au-dessus portent le caractère (ce qu'on devine par les actes). Écarte-les pour séparer les deux portraits.",
+          { h: 300, rx: -22, ry: 24, echelle: 1.25, dy: 0, alt: "Personnage stylisé sur un socle gris, entouré de blocs colorés portant des qualités", eclate: "Séparer physique et moral",
+            objets: [{ f: "cylindre", c: [0, 0, 0], r: 90, h: 14, n: 24, coul: "#B0BEC5", dessus: "#CFD8DC" }, { f: "cylindre", c: [0, 14, 0], r: 22, r2: 14, h: 70, n: 14, coul: "#8D6E63" }, { f: "sphere", c: [0, 100, 0], r: 18, coul: "#6D4C41" }, { f: "sphere", c: [0, 114, 0], r: 12, coul: "#ECEFF1" },
+              { f: "boite", c: [-90, 120, 0], d: [70, 26, 30], coul: K.VERT, dessus: "#66BB6A", ec: [-50, 30, 0] }, { f: "boite", c: [90, 120, 0], d: [70, 26, 30], coul: K.BLEU, dessus: "#5C7FC4", ec: [50, 30, 0] }, { f: "boite", c: [0, 160, 0], d: [70, 26, 30], coul: K.ORANGE, dessus: "#FFB74D", ec: [0, 50, 0] }],
+            etiquettes: [{ p: [0, 7, 90], t: "physique : petite, cheveux blancs", cote: "g" }, { p: [-90, 134, 0], t: "généreuse", cote: "g", ec: [-50, 30, 0] }, { p: [90, 134, 0], t: "courageuse", cote: "d", ec: [50, 30, 0] }, { p: [0, 174, 0], t: "têtue (défaut)", cote: "d", ec: [0, 50, 0] }] })],
+        fil: { html: "<p>La moitié de la copie de Brice décrit le physique (« petite », « cheveux blancs ») : elle s'écarte de la consigne. La copie de Nadège est plus longue, mais ce n'est pas la longueur qui compte : une copie longue qui ne décrirait que le physique serait aussi hors sujet.</p>", verdicts: [[0, "rejetee", "La longueur ne suffit pas : une longue copie sur le physique resterait hors sujet."]] },
+        retenir: "Portrait physique : l'apparence. Portrait moral : le caractère." },
+      { t: "Nommer et prouver chaque trait",
+        html: def("Trait de caractère", "Qualité ou défaut nommé par un adjectif ou un nom précis : généreux (la générosité), courageux, patient, franc, travailleur ; égoïste, paresseux, têtu, colérique.") +
+          formule("Un trait = un adjectif précis + une preuve (un acte ou une parole)") +
+          ex("Nadège", "« généreuse » + « elle met de côté deux poissons pour la veuve du quartier » (acte) ; « têtue » + « Le marché ne m'attendra pas ! » (parole).") +
+          tableau(["Mot vague", "Mots précis"], [["gentille", "généreuse, serviable, douce, attentionnée"], ["bien", "honnête, travailleuse, juste"], ["méchant", "colérique, moqueur, égoïste"], ["fort", "courageux, endurant, déterminé"]]) +
+          astuce("Montre plutôt que dire : au lieu d'écrire « elle est courageuse », raconte qu'elle se lève à quatre heures pour marcher jusqu'au fleuve sous la pluie ; le lecteur le comprend tout seul.") +
+          attention("Un mot savant sans preuve reste une simple affirmation. « Elle est altruiste » ne vaut pas mieux que « gentille » si l'on ne voit pas la personne agir."),
+        planches: [A.pl2("La formule d'un trait de caractère", "Chaque trait de Nadège suit la même formule : un adjectif précis, puis la preuve par un acte ou par une parole.", 640, 210, "Trois lignes : un adjectif précis relié à sa preuve, acte ou parole",
+          (function () {
+            var s = "", L = [["généreuse", "acte : deux poissons pour la veuve", K.VERT], ["courageuse", "acte : debout à 4 h, même sous la pluie", K.BLEU], ["têtue", "parole : « Le marché ne m'attendra pas ! »", K.ORANGE]];
+            L.forEach(function (l, i) { var y = 30 + i * 58; s += rect(30, y, 150, 40, l[2], { rx: 10 }) + txt(105, y + 26, l[0], { s: 14, c: "#fff" }) + txt(205, y + 27, "+", { s: 20 }) + rect(230, y, 380, 40, "#F5F5F5", { rx: 10, st: l[2] }) + txt(420, y + 26, l[1], { s: 12.5 }); });
+            return s + txt(105, 20, "trait précis", { s: 11, c: K.GRIS }) + txt(420, 20, "preuve", { s: 11, c: K.GRIS });
+          })())],
+        fil: { html: "<p>Remplacer « gentille » par « altruiste » ne changerait rien : le professeur reproche à Brice qu'« on ne la voit pas agir ». Chez Nadège, chaque qualité est suivie d'un acte ou d'une parole qui la prouve.</p>", verdicts: [[1, "precisee", "Le mot précis est nécessaire, mais il doit être prouvé par un acte ou une parole."]] },
+        retenir: "Un trait = un mot précis + une preuve (acte ou parole)." },
+      { t: "Organiser le portrait moral",
+        html: methode("Plan du portrait moral", ["introduction : présenter la personne en une phrase (nom, lien, situation) ;", "un paragraphe par trait de caractère : le trait, puis sa preuve ;", "un défaut au plus, pour rendre le portrait vivant et nuancé ;", "conclusion : ton sentiment ou ce que tu admires le plus."]) +
+          formule("Introduction + 2 ou 3 traits prouvés (dont 1 défaut) + sentiment final") +
+          tableau(["Connecteurs pour enchaîner", "Rôle"], [["d'abord, avant tout", "premier trait"], ["de plus, aussi, en outre", "trait suivant"], ["pourtant, cependant, mais", "introduire un défaut"], ["c'est pourquoi, voilà pourquoi", "conclure"]]) +
+          ex("Le portrait de Brice réécrit", "« Mama Ngo, ma grand-mère, vend du poisson fumé au marché d'Edéa. Elle est avant tout <strong>patiente</strong> : quand j'ai renversé tout son plateau de poisson, elle m'a seulement dit : “Ramasse, on recommence.” Elle est aussi <strong>travailleuse</strong> : elle fume elle-même le poisson le soir, après sa journée au marché. Cependant, elle est un peu <strong>bavarde</strong> : elle raconte la même histoire à chaque client. C'est sa patience que j'aime le plus. »"),
+        planches: [A.pl2("Le plan du portrait de Nadège", "Une introduction, deux qualités prouvées, un défaut introduit par « pourtant », et le sentiment final : quatre étapes, quatre couleurs.", 640, 200, "Frise en quatre étapes : introduction, qualités prouvées, défaut, sentiment final",
+          (function () {
+            var s = "", L = [["présenter", "Mama Ngo, ma grand-mère", K.GRIS], ["2 qualités prouvées", "généreuse, courageuse", K.VERT], ["1 défaut", "pourtant… têtue", K.ORANGE], ["sentiment", "je l'admire…", K.VIOLET]];
+            L.forEach(function (l, i) { var x = 20 + i * 155; s += rect(x, 60, 140, 70, l[2], { rx: 12 }) + txt(x + 70, 92, l[0], { s: 13, c: "#fff" }) + txt(x + 70, 114, l[1], { s: 10.5, c: "#fff", w: 500 }) + (i < 3 ? A.fleche(x + 142, 95, x + 153, 95, K.GRIS) : ""); });
+            return s + txt(320, 40, "le plan d'un portrait moral réussi", { s: 13 }) + txt(320, 165, "connecteurs : d'abord · aussi · pourtant · c'est pourquoi", { s: 12, c: K.GRIS });
+          })())],
+        fil: { html: "<p>La copie de Nadège suit un plan : présentation, deux qualités prouvées, un défaut introduit par « pourtant », puis son sentiment. Brice répète un seul mot vague sans preuve ni plan. Le professeur avait raison.</p>", verdicts: [[2, "validee", "Traits précis, prouvés par des actes ou des paroles, organisés en paragraphes."]] },
+        retenir: "Plan : présentation, traits prouvés (dont un défaut), sentiment final." }
+    ],
+    denouement: {
+      titre: "Montrer Mama Ngo en train d'agir",
+      etapes: ["La longueur n'est pas le critère : Brice décrit surtout le physique, hors sujet (indice 1).", "Un mot savant ne suffit pas : chaque trait doit être prouvé par un acte ou une parole (indice 2).", "Nadège organise : présentation, qualités, défaut, sentiment (indice 3)."],
+      formules: [F("Un trait réussi", "adjectif précis + preuve", "généreuse + deux poissons pour la veuve"), F("Preuve par une parole", "défaut + réplique", "têtue + « Le marché ne m'attendra pas ! »"), F("Plan", "intro + traits + défaut + sentiment", "4 étapes"), F("Nombre de traits", "2 ou 3 qualités + 1 défaut", "portrait nuancé")],
+      reponse: "<p>Nadège ne réussit pas parce que son texte est plus long, ni parce qu'elle emploie des mots savants. Elle respecte la consigne (le caractère, pas l'apparence), nomme des traits <strong>précis</strong> (généreuse, courageuse, têtue) et <strong>prouve</strong> chacun par un acte (les poissons pour la veuve, le lever à quatre heures) ou une parole (« Le marché ne m'attendra pas ! »). Elle organise le tout : présentation, qualités, un défaut introduit par « pourtant », puis son sentiment. Brice décrit surtout le physique et répète « gentille » sans jamais montrer sa grand-mère en train d'agir.</p>",
+      transfert: "<p>Fais en huit à dix lignes le portrait moral d'un camarade, d'un voisin ou d'un enseignant : deux qualités et un défaut, chacun prouvé par un acte ou une parole. Souligne les adjectifs de caractère et encadre les preuves.</p>"
+    },
+    apc: { situation: "Deux portraits de la même grand-mère ont reçu 8/20 et 16/20.", tache: "Compare-les, dégage les règles du portrait moral et réécris le plus faible." },
+    revision: ["Portrait physique : apparence ; portrait moral : caractère.", "Un trait de caractère = un mot précis.", "Chaque trait est prouvé par un acte ou une parole.", "Un défaut rend le portrait nuancé.", "Plan : présentation, traits prouvés, sentiment final."],
+    exo: "<p>Pour chaque mot vague, propose un mot précis et une preuve : « Mon oncle est bien. » « Ma voisine est méchante. » <em>(Exemples : honnête — il a rendu le billet de 10 000 F trouvé au marché ; moqueuse — elle imite la démarche des passants.)</em></p>",
+    quiz: A.qcm([
+      ["Le portrait moral décrit :", "le caractère d'une personne", "son apparence", "sa maison", "Qualités et défauts."],
+      ["« Elle a les cheveux blancs » relève du portrait :", "physique", "moral", "historique", "Apparence."],
+      ["Un mot plus précis que « gentille » :", "généreuse", "bien", "sympa", "Mot de caractère précis."],
+      ["Une preuve par un acte :", "elle met de côté deux poissons pour la veuve", "elle est généreuse", "elle est petite", "On la voit agir."],
+      ["« Le marché ne m'attendra pas ! » prouve un trait par :", "une parole", "un acte", "un geste physique", "Réplique."],
+      ["Un défaut dans un portrait :", "le rend nuancé et vivant", "est interdit", "remplace les qualités", "Un au plus."],
+      ["Le connecteur qui introduit un défaut :", "pourtant", "d'abord", "de plus", "Opposition."],
+      ["La conclusion d'un portrait moral exprime :", "le sentiment du narrateur", "l'âge de la personne", "un nouveau trait", "Ce qu'on admire."],
+      ["Remplacer « gentille » par « altruiste » sans preuve :", "ne suffit pas", "garantit une bonne note", "rend le texte hors sujet", "Il faut prouver."],
+      ["« Montrer plutôt que dire » signifie :", "raconter un acte qui révèle le trait", "dessiner la personne", "répéter l'adjectif", "Le lecteur déduit."]
+    ])
+  });
+
+  /* ═══════════ 5e FRANÇAIS r6 — LA DESCRIPTION ENRICHIE DE L'EXPRESSION DES SENTIMENTS ═══════════ */
+  A.poser("5e-fr-description-sentiments", {
+    c: "5e", m: "francais", rang: 6, titre: "La description enrichie de l'expression des sentiments", duree: 45,
+    accroche: "Même cour d'école, même manguier, même pluie : la description de Samuel donne envie de pleurer, celle de Grâce donne envie de rire. Comment un même lieu peut-il changer d'humeur ?",
+    intro: "Deux descriptions de la même cour de récréation, écrites par Samuel et Grâce, élèves de 5e à Sangmélima, sont ton corpus et ton fil rouge : à chaque partie, un indice t'aide à trancher entre trois avis.",
+    objectifs: ["repérer les sentiments exprimés dans une description", "identifier les procédés qui expriment un sentiment (vocabulaire, comparaisons, sens, rythme)", "choisir des mots en accord avec un sentiment", "rédiger une description qui exprime un sentiment"],
+    enquete: {
+      titre: "Une cour, deux humeurs",
+      svg: A.svg(640, 200, "La même cour d'école dessinée deux fois : à gauche en gris sous la pluie, à droite en couleurs vives sous la pluie avec des enfants qui jouent",
+        (function () {
+          var s = rect(0, 0, 320, 200, "#90A4AE") + rect(320, 0, 320, 200, "#B3E5FC") + rect(0, 150, 320, 50, "#78909C") + rect(320, 150, 320, 50, "#A1887F");
+          s += "<rect x='140' y='80' width='14' height='72' fill='#5D4037'/><circle cx='147' cy='70' r='42' fill='#607D8B'/>" + "<rect x='460' y='80' width='14' height='72' fill='#6D4C41'/><circle cx='467' cy='70' r='42' fill='#43A047'/>";
+          for (var i = 0; i < 14; i++) { s += seg(20 + i * 22, 10 + (i % 3) * 14, 14 + i * 22, 26 + (i % 3) * 14, "#ECEFF1", 1.5) + seg(340 + i * 22, 10 + (i % 3) * 14, 334 + i * 22, 26 + (i % 3) * 14, "#fff", 1.5); }
+          s += "<circle cx='250' cy='160' r='7' fill='#455A64'/><rect x='245' y='167' width='10' height='18' fill='#455A64'/>";
+          [[380, "#E53935"], [540, "#FDD835"], [580, "#1E88E5"]].forEach(function (p) { s += "<circle cx='" + p[0] + "' cy='150' r='7' fill='#6D4C41'/><rect x='" + (p[0] - 6) + "' y='157' width='12' height='20' fill='" + p[1] + "'/>"; });
+          return s + txt(160, 194, "la cour de Samuel", { s: 11, c: "#fff" }) + txt(480, 194, "la cour de Grâce", { s: 11, c: "#fff" });
+        })()),
+      legende: "Le même lieu, le même jour de pluie, vu par deux élèves dans deux états d'esprit différents.",
+      contexte: "<p>Le professeur a demandé : <em>« Décrivez la cour du collège un jour de pluie, en exprimant ce que vous ressentez. »</em> Samuel venait d'apprendre que son meilleur ami quittait le collège ; Grâce venait de recevoir la meilleure note de la classe. Leurs descriptions parlent du même lieu.</p>",
+      documents: [{ t: "Le corpus annoté : la description de Samuel", html: "<p>« La pluie <strong>tombait sans fin</strong> sur la cour <strong>déserte</strong>. <em>[vocabulaire du vide]</em> Le vieux manguier <strong>pleurait</strong> ses feuilles une à une. <em>[personnification]</em> Le ciel était <strong>gris comme un pagne délavé</strong>. <em>[comparaison]</em> J'entendais seulement le <strong>clapotis triste</strong> des gouttes dans les flaques. <em>[ouïe]</em> Je me sentais <strong>seul</strong>, <strong>si seul</strong>. <em>[sentiment nommé, répétition]</em> »</p>" },
+        { t: "Le corpus annoté : la description de Grâce", html: "<p>« Quelle pluie ! <em>[phrase exclamative]</em> Elle <strong>dansait</strong> sur la cour, <strong>pétillait</strong> dans les flaques <strong>comme de la limonade</strong>. <em>[personnification, comparaison]</em> Le manguier, <strong>lavé</strong>, brillait d'un vert <strong>éclatant</strong>. <em>[vue, couleurs vives]</em> Une <strong>odeur de terre mouillée</strong> montait du sol <em>[odorat]</em> et mon cœur <strong>bondissait de joie</strong>. <em>[sentiment nommé]</em> »</p>" }],
+      question: "Comment Samuel et Grâce font-ils ressentir deux sentiments opposés en décrivant le même lieu ?",
+      tache: "Relève les procédés qui expriment la tristesse et la joie, puis rédige ta propre description chargée d'un sentiment.",
+      hypotheses: ["Samuel : il suffit d'écrire le nom du sentiment (« j'étais triste ») pour l'exprimer.", "Un camarade : ce sont les objets décrits qui changent ; Grâce a décrit d'autres choses que Samuel.", "Le professeur : on exprime un sentiment par le choix des mots, les comparaisons, les sensations et le type de phrase, qui colorent tout le lieu."]
+    },
+    parties: [
+      { t: "Repérer les sentiments dans une description",
+        html: "<p><strong>Observe le corpus.</strong> 1. Quels éléments du lieu apparaissent dans les deux textes ? 2. Relève les mots qui disent directement le sentiment. 3. Relève les mots qui le suggèrent sans le nommer.</p>" +
+          def("Description subjective", "Une description est <strong>subjective</strong> quand elle montre le lieu à travers les sentiments de celui qui décrit. Le même lieu peut alors paraître triste, joyeux, inquiétant ou paisible.") +
+          def("Sentiment nommé ou suggéré", "Le sentiment est <strong>nommé</strong> quand il est dit directement (« je me sentais seul », « mon cœur bondissait de joie »). Il est <strong>suggéré</strong> quand les mots du décor le font ressentir sans le dire (« la cour déserte », « la pluie dansait »).") +
+          formule("même lieu + regard d'une personne émue → description subjective") +
+          tableau(["Élément commun", "Samuel (tristesse)", "Grâce (joie)"], [["la pluie", "tombait sans fin", "dansait, pétillait"], ["le manguier", "pleurait ses feuilles", "lavé, brillait d'un vert éclatant"], ["les flaques", "clapotis triste", "comme de la limonade"]]),
+        planches: [A.pl3("Le même décor, deux éclairages", "Fais tourner la cour : à gauche, le manguier sous un ciel gris (tristesse) ; à droite, le même manguier en couleurs vives (joie). Seul l'éclairage, c'est-à-dire le regard, a changé.",
+          { h: 300, rx: -26, ry: 18, echelle: 0.9, dy: 30, alt: "Deux cours identiques en relief : l'une grise, l'autre aux couleurs vives, avec un manguier chacune",
+            objets: [{ f: "boite", c: [-150, -4, 0], d: [240, 8, 200], coul: "#78909C", dessus: "#90A4AE" }, { f: "boite", c: [150, -4, 0], d: [240, 8, 200], coul: "#A1887F", dessus: "#BCAAA4" },
+              { f: "cylindre", c: [-150, 0, 0], r: 9, h: 70, n: 10, coul: "#5D4037" }, { f: "sphere", c: [-150, 100, 0], r: 48, coul: "#607D8B" }, { f: "cylindre", c: [150, 0, 0], r: 9, h: 70, n: 10, coul: "#6D4C41" }, { f: "sphere", c: [150, 100, 0], r: 48, coul: "#43A047" },
+              { f: "cylindre", c: [-210, 0, 60], r: 30, h: 2, n: 16, coul: "#546E7A" }, { f: "cylindre", c: [90, 0, 60], r: 30, h: 2, n: 16, coul: "#4FC3F7" }, { f: "sphere", c: [-100, 180, 0], r: 26, coul: "#B0BEC5" }, { f: "sphere", c: [180, 175, 0], r: 22, coul: "#FFD54F" }],
+            etiquettes: [{ p: [-150, 150, 0], t: "Samuel : « pleurait ses feuilles »", cote: "g" }, { p: [150, 150, 0], t: "Grâce : « vert éclatant »", cote: "d" }, { p: [-210, 2, 60], t: "« clapotis triste »", cote: "g" }, { p: [90, 2, 60], t: "« comme de la limonade »", cote: "d" }] })],
+        fil: { html: "<p>Les deux élèves décrivent les mêmes éléments : la pluie, le manguier, les flaques. Ce ne sont pas les objets qui changent, mais la manière de les dire.</p>", verdicts: [[1, "rejetee", "Pluie, manguier, flaques : les mêmes éléments apparaissent dans les deux textes."]] },
+        retenir: "Une description subjective montre le lieu à travers un sentiment, nommé ou suggéré." },
+      { t: "Les procédés qui expriment un sentiment",
+        html: def("Procédés d'expression des sentiments", "Pour faire ressentir un sentiment, on joue sur : le <strong>vocabulaire</strong> (mots mélioratifs ou péjoratifs, couleurs vives ou ternes) ; les <strong>images</strong> (comparaison avec « comme », personnification) ; les <strong>sensations</strong> (vue, ouïe, odorat, toucher, goût) ; le <strong>type de phrase</strong> (exclamative, répétition, rythme).") +
+          formule("sentiment = vocabulaire + images + sensations + type de phrase") +
+          tableau(["Procédé", "Tristesse (Samuel)", "Joie (Grâce)"], [["vocabulaire", "déserte, sans fin, triste", "éclatant, lavé, bondissait"], ["comparaison", "gris comme un pagne délavé", "comme de la limonade"], ["personnification", "le manguier pleurait", "la pluie dansait"], ["sensation", "ouïe : le clapotis", "odorat : la terre mouillée"], ["phrase", "répétition : seul, si seul", "exclamation : Quelle pluie !"]]) +
+          attention("Nommer le sentiment (« j'étais triste ») ne suffit pas : sans les procédés, le décor reste neutre et le lecteur ne ressent rien."),
+        planches: [A.pl2("La boîte à outils du sentiment", "Quatre familles de procédés, chacune illustrée par un exemple tiré des deux copies.", 640, 210, "Quatre cases : vocabulaire, images, sensations, type de phrase, avec des exemples",
+          (function () {
+            var s = "", L = [["vocabulaire", "déserte / éclatant", K.BLEU], ["images", "pleurait / comme de la limonade", K.VIOLET], ["sensations", "clapotis / odeur de terre", K.VERT], ["type de phrase", "seul, si seul / Quelle pluie !", K.ORANGE]];
+            L.forEach(function (l, i) { var x = 30 + (i % 2) * 300, y = 20 + Math.floor(i / 2) * 95; s += rect(x, y, 280, 80, "#fff", { rx: 12, st: l[2] }) + rect(x, y, 280, 30, l[2], { rx: 12 }) + txt(x + 140, y + 20, l[0], { s: 13, c: "#fff" }) + txt(x + 140, y + 60, l[1], { s: 12.5 }); });
+            return s;
+          })())],
+        fil: { html: "<p>Samuel nomme sa tristesse (« seul, si seul »), mais c'est surtout le décor qui la fait ressentir : la cour « déserte », le manguier qui « pleurait », le ciel « comme un pagne délavé ». Nommer le sentiment aide, mais ne suffit pas.</p>", verdicts: [[0, "precisee", "Nommer le sentiment ne suffit pas : vocabulaire, images, sensations et phrases le font ressentir."]] },
+        retenir: "Vocabulaire, images, sensations et type de phrase colorent le lieu." },
+      { t: "Rédiger une description chargée d'un sentiment",
+        html: methode("Écrire une description subjective", ["choisir un seul sentiment dominant (joie, tristesse, peur, colère, calme) ;", "dresser la liste des éléments du lieu (3 ou 4 au plus) ;", "pour chacun, choisir un mot, une image ou une sensation accordés au sentiment ;", "organiser la description (de loin à près, de haut en bas, ou selon le regard) ;", "nommer le sentiment une fois, à la fin ou au début, et varier les types de phrases."]) +
+          formule("1 sentiment dominant × 3 ou 4 éléments du lieu × 1 procédé par élément") +
+          ex("La même cour, version peur", "« La pluie <strong>martelait</strong> la tôle du préau. Le manguier <strong>tordait ses bras noirs</strong> sous le vent, <strong>comme un géant menaçant</strong>. Un <strong>grondement sourd</strong> roulait au loin. Mon cœur <strong>battait à tout rompre</strong>. »") +
+          astuce("Tous les mots doivent aller dans le même sens : un seul mot gai dans une description triste brouille l'impression.") +
+          attention("Garde le temps du récit : en général l'imparfait pour une description au passé (« la pluie tombait »), ou le présent si tout le texte est au présent."),
+        planches: [A.pl2("Un élément, trois humeurs", "Le même manguier, décrit avec des mots accordés à trois sentiments différents.", 640, 190, "Trois colonnes : tristesse, joie, peur, avec une description du manguier pour chacune",
+          (function () {
+            var s = "", L = [["tristesse", "le manguier pleurait ses feuilles", "#607D8B"], ["joie", "le manguier brillait d'un vert éclatant", "#43A047"], ["peur", "le manguier tordait ses bras noirs", "#37474F"]];
+            L.forEach(function (l, i) { var x = 20 + i * 205; s += "<rect x='" + (x + 88) + "' y='70' width='12' height='50' fill='#5D4037'/><circle cx='" + (x + 94) + "' cy='60' r='32' fill='" + l[2] + "'/>" + txt(x + 94, 22, l[0], { s: 13, c: l[2] }) + rect(x, 130, 190, 46, "#F5F5F5", { rx: 8 }) + txt(x + 95, 158, l[1], { s: 10.5, w: 500 }); });
+            return s;
+          })())],
+        fil: { html: "<p>Le professeur avait raison : Samuel et Grâce ont décrit le même lieu, mais chacun a choisi des mots, des images, des sensations et des phrases accordés à son sentiment. C'est cet accord de tous les procédés qui colore la cour.</p>", verdicts: [[2, "validee", "Vocabulaire, images, sensations et types de phrases accordés à un sentiment dominant."]] },
+        retenir: "Un sentiment dominant, et tous les procédés accordés à lui." }
+    ],
+    denouement: {
+      titre: "La même cour, deux regards",
+      etapes: ["Les éléments décrits sont les mêmes : pluie, manguier, flaques (indice 1).", "Le sentiment passe par le vocabulaire, les images, les sensations, les phrases, pas seulement par son nom (indice 2).", "Tous les procédés s'accordent à un sentiment dominant (indice 3)."],
+      formules: [F("Description subjective", "lieu + regard ému", "cour triste / cour joyeuse"), F("Procédés", "vocabulaire + images + sensations + phrase", "4 familles"), F("Comparaison", "élément + comme + image", "gris comme un pagne délavé"), F("Personnification", "objet + action humaine", "le manguier pleurait")],
+      reponse: "<p>Samuel et Grâce décrivent les mêmes éléments (la pluie, le manguier, les flaques), mais à travers deux sentiments opposés. Samuel fait ressentir la tristesse par des mots du vide (« déserte », « sans fin »), une personnification (« le manguier pleurait »), une comparaison terne (« gris comme un pagne délavé »), un son (« clapotis triste ») et une répétition (« seul, si seul »). Grâce fait ressentir la joie par une exclamation (« Quelle pluie ! »), des personnifications vives (« dansait », « pétillait »), une comparaison gaie (« comme de la limonade »), des couleurs (« vert éclatant ») et une odeur (« terre mouillée »). Le sentiment ne vient pas seulement de son nom : il vient de l'accord de tous les procédés.</p>",
+      transfert: "<p>Décris en six à huit lignes le marché de ton quartier un jour de fête, en exprimant la joie, puis réécris les deux premières lignes pour exprimer la peur. Souligne les procédés employés.</p>"
+    },
+    apc: { situation: "Deux élèves décrivent la même cour un jour de pluie : l'une est triste, l'autre joyeuse.", tache: "Relève les procédés qui expriment chaque sentiment et rédige ta propre description subjective." },
+    revision: ["Description subjective : le lieu vu à travers un sentiment.", "Sentiment nommé ou suggéré.", "Procédés : vocabulaire, comparaison, personnification, sensations, types de phrases.", "Un sentiment dominant, des procédés accordés.", "Temps : l'imparfait pour une description au passé."],
+    exo: "<p>Pour chaque phrase neutre, écris deux versions (joie, tristesse) : « Le soleil se couche sur le fleuve. » « La rue est pleine de monde. » <em>(Exemple : Le soleil embrase le fleuve comme une braise joyeuse / Le soleil s'éteint lentement sur le fleuve sombre.)</em></p>",
+    quiz: A.qcm([
+      ["Une description subjective montre le lieu :", "à travers les sentiments de celui qui décrit", "de façon neutre et objective", "sans adjectifs", "Le regard compte."],
+      ["« Je me sentais seul » : le sentiment est :", "nommé", "suggéré", "absent", "Dit directement."],
+      ["« La cour déserte » suggère :", "la tristesse", "la joie", "la colère", "Vocabulaire du vide."],
+      ["« Le manguier pleurait ses feuilles » est :", "une personnification", "une comparaison", "une exclamation", "Action humaine prêtée à un arbre."],
+      ["« Gris comme un pagne délavé » est :", "une comparaison", "une personnification", "une répétition", "Outil « comme »."],
+      ["« Une odeur de terre mouillée » fait appel à :", "l'odorat", "l'ouïe", "le goût", "Sensation."],
+      ["« Quelle pluie ! » est une phrase :", "exclamative", "interrogative", "impérative", "Point d'exclamation."],
+      ["Dans les deux textes, les éléments décrits sont :", "les mêmes", "tous différents", "absents", "Pluie, manguier, flaques."],
+      ["Pour exprimer un sentiment, il faut que les procédés soient :", "accordés à un seul sentiment dominant", "variés et contradictoires", "absents", "Cohérence."],
+      ["Une description au passé emploie surtout :", "l'imparfait", "le futur", "l'impératif", "Temps de la description."]
     ])
   });
 })();

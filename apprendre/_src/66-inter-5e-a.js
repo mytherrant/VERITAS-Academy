@@ -24,59 +24,6 @@
   }
 
   /* ═══════════ FRANÇAIS ═══════════ */
-  L("5e-fr-present-imparfait", "5e", "francais", 4, "Le présent et l'imparfait de l'indicatif", {
-    acc: "« Je mange » maintenant, « je mangeais » autrefois : deux temps, deux regards.",
-    intro: "Le présent situe une action au moment où l'on parle ; l'imparfait la situe dans le passé, souvent comme une habitude ou un décor. Savoir les former et les employer est indispensable pour raconter.",
-    obj: ["conjuguer les verbes des trois groupes au présent", "former l'imparfait à partir du radical de « nous »", "employer chaque temps à bon escient"],
-    sit: "Ta grand-mère raconte : « Quand j'étais petite, nous allions puiser l'eau à la source. » Ton petit frère ne comprend pas pourquoi elle ne dit pas « nous allons ».",
-    tache: "Explique-lui la valeur de l'imparfait et conjugue « aller » aux deux temps.",
-    p: [
-      ["Le présent de l'indicatif", TB(["Groupe", "Terminaisons", "Exemple"], [["1er groupe (-er)", "-e, -es, -e, -ons, -ez, -ent", "je chante, nous chantons"], ["2e groupe (-ir, -issons)", "-is, -is, -it, -issons, -issez, -issent", "je finis, nous finissons"], ["3e groupe", "-s, -s, -t (ou -d), -ons, -ez, -ent", "je pars, il prend, ils partent"]]) +
-        "<p>Verbes à connaître par cœur : <em>être</em> (je suis, nous sommes, ils sont), <em>avoir</em> (j'ai, nous avons, ils ont), <em>aller</em> (je vais, nous allons, ils vont), <em>faire</em> (je fais, vous faites, ils font).</p>",
-        "Présent : action en cours, habitude actuelle ou vérité générale."],
-      ["La formation de l'imparfait", "<p>On prend le radical de la 1re personne du pluriel du présent et on ajoute <strong>-ais, -ais, -ait, -ions, -iez, -aient</strong> pour tous les verbes.</p>" +
-        EX("nous <u>finiss</u>ons → je finissais ; nous <u>pren</u>ons → nous prenions ; nous <u>all</u>ons → ils allaient.") +
-        AT("Seul <strong>être</strong> fait exception : j'<strong>étais</strong>, nous étions. Et n'oublie pas le <em>i</em> de « nous criions », « vous étudiiez »."),
-        "Imparfait = radical de « nous » + -ais, -ais, -ait, -ions, -iez, -aient."],
-      ["Les valeurs des deux temps", TB(["Temps", "Valeur", "Exemple"], [["Présent", "action qui se passe maintenant", "Le taxi arrive."], ["Présent", "habitude ou vérité générale", "La Sanaga se jette dans l'océan."], ["Imparfait", "habitude dans le passé", "Chaque soir, nous écoutions des contes."], ["Imparfait", "description, décor d'un récit", "Le ciel était gris, le vent soufflait."]]),
-        "Imparfait : habitude passée ou description dans un récit."]
-    ],
-    rev: ["Présent : terminaisons selon le groupe du verbe.", "Imparfait : radical de « nous » + -ais, -ais, -ait, -ions, -iez, -aient.", "Exception : être → j'étais.", "Présent = maintenant ; imparfait = habitude passée ou décor."],
-    exo: "<p>Mets à l'imparfait : 1. Nous jouons au ballon. 2. Tu finis tes devoirs. 3. Ils font la vaisselle. 4. Je suis content. <em>(jouions ; finissais ; faisaient ; étais)</em></p>",
-    q: [
-      ["Imparfait de « nous prenons » :", "nous prenions", "nous prendions", "nous prenons", "Radical pren- + -ions."],
-      ["Imparfait du verbe être, 1re personne :", "j'étais", "j'être", "je suisais", "Être a un radical irrégulier ét-."],
-      ["« Autrefois, mon père ___ à pied. » (aller)", "allait", "va", "allera", "Habitude passée : imparfait."],
-      ["« La Terre ___ autour du Soleil. » La valeur du présent est…", "une vérité générale", "une habitude passée", "un décor", "C'est vrai en tout temps."]
-    ]
-  });
-
-  L("5e-fr-description-sentiments", "5e", "francais", 6, "La description enrichie de l'expression des sentiments", {
-    acc: "Décrire un lieu, c'est aussi dire ce qu'il nous fait ressentir.",
-    intro: "Une description devient vivante quand le narrateur exprime ses émotions : joie, peur, tristesse, admiration. On décrit ce que l'on voit, entend, sent, et ce que l'on éprouve.",
-    obj: ["organiser une description", "utiliser les cinq sens", "exprimer des sentiments avec un vocabulaire précis"],
-    sit: "Ton professeur demande : « Décris le marché de ton quartier un samedi matin et dis ce que tu ressens. »",
-    tache: "Rédige un paragraphe descriptif d'une dizaine de lignes qui mêle observations et sentiments.",
-    p: [
-      ["Organiser la description", UL(["Choisir un <strong>ordre</strong> : de loin à près, de gauche à droite, du général au détail.", "Utiliser des <strong>indicateurs de lieu</strong> : à l'entrée, au milieu, plus loin, au fond, à droite.", "Employer l'<strong>imparfait</strong> dans un récit au passé, le <strong>présent</strong> sinon."]),
-        "Un ordre clair guide le regard du lecteur."],
-      ["Décrire avec les cinq sens", TB(["Sens", "Exemples d'expressions"], [["La vue", "des tas de tomates rouges, des pagnes multicolores"], ["L'ouïe", "les cris des vendeuses, le klaxon des motos"], ["L'odorat", "l'odeur du poisson fumé, du soya grillé"], ["Le toucher", "la chaleur du soleil, la poussière sur les pieds"], ["Le goût", "le beignet sucré, la prune salée"]]),
-        "Plus on mobilise de sens, plus la description est vivante."],
-      ["Exprimer ses sentiments", TB(["Sentiment", "Vocabulaire"], [["Joie", "être ravi, enchanté, heureux, s'émerveiller"], ["Peur", "être inquiet, effrayé, frissonner"], ["Tristesse", "être mélancolique, avoir le cœur serré"], ["Admiration", "être fasciné, ébloui"]]) +
-        EX("Au milieu du marché, les étals de mangues dorées brillaient sous le soleil ; <u>j'en avais l'eau à la bouche et le cœur léger</u>.") +
-        AS("Varie les procédés : verbes de sentiment, adjectifs, comparaisons (« comme une ruche en fête »)."),
-        "Observation + émotion = description enrichie."]
-    ],
-    rev: ["Choisir un ordre de description.", "Utiliser des indicateurs de lieu.", "Mobiliser les cinq sens.", "Exprimer ses sentiments avec un vocabulaire précis et des comparaisons."],
-    exo: "<p>Complète chaque phrase par un sentiment : 1. Devant la mer pour la première fois, je… 2. Dans la forêt la nuit, je… 3. En quittant mon village, je… </p>",
-    q: [
-      ["« L'odeur du poisson fumé » fait appel à…", "l'odorat", "l'ouïe", "la vue", "On sent une odeur."],
-      ["Quel mot exprime la peur ?", "effrayé", "ravi", "ébloui", "Être effrayé, c'est avoir peur."],
-      ["« Au fond », « à droite » sont des…", "indicateurs de lieu", "verbes de sentiment", "adjectifs de couleur", "Ils situent les éléments."],
-      ["« Le marché bourdonnait comme une ruche » est…", "une comparaison", "une énumération", "un dialogue", "Le mot « comme » l'introduit."]
-    ]
-  });
-
   /* ═══════════ ANGLAIS ═══════════ */
   L("5e-en-meeting-people", "5e", "anglais", 1, "Meeting and introducing people", {
     acc: "Let me introduce my cousin. — Pleased to meet you!",
