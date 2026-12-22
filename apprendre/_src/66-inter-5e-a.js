@@ -25,86 +25,6 @@
 
   /* ═══════════ FRANÇAIS ═══════════ */
   /* ═══════════ ANGLAIS ═══════════ */
-  L("5e-en-meeting-people", "5e", "anglais", 1, "Meeting and introducing people", {
-    acc: "Let me introduce my cousin. — Pleased to meet you!",
-    intro: "In Form Two, you go beyond « my name is ». You learn to introduce people to each other, to use formal and informal expressions, and to respond politely.",
-    obj: ["introduce someone formally and informally", "respond to an introduction", "ask follow-up questions"],
-    sit: "Your aunt from Kribi visits your school and you meet your class teacher at the gate.",
-    tache: "Introduce your aunt to your teacher and keep the conversation going for four lines.",
-    p: [
-      ["Formal and informal introductions", TB(["Informal (friends)", "Formal (adults, teachers)"], [["This is my friend Tanyi.", "Let me introduce Mrs Ngo Bassa."], ["Meet my cousin Lum.", "May I introduce my aunt, Mrs Eyenga?"], ["Hi! / Hey!", "How do you do? / Pleased to meet you."]]),
-        "Use formal expressions with adults you do not know well."],
-      ["Responding", UL(["Nice to meet you. — Nice to meet you too.", "Pleased to meet you. — The pleasure is mine.", "How do you do? — How do you do?"]) +
-        AT("« How do you do? » is not a real question about health: you answer with the same words."),
-        "Answer an introduction with a polite formula."],
-      ["Keeping the conversation going", UL(["Where do you come from?", "What do you do? — I'm a nurse.", "How long have you been in Douala?", "Do you know my mother?"]) +
-        EX("<em>Me: Mr Fomba, let me introduce my aunt, Mrs Eyenga.<br>Teacher: Pleased to meet you, Mrs Eyenga.<br>Aunt: Pleased to meet you too. My nephew talks about you a lot!<br>Teacher: He is a good pupil.</em>", "Dialogue"),
-        "Ask questions to show interest."]
-    ],
-    rev: ["Informal: This is…, Meet…", "Formal: Let me introduce…, May I introduce…", "Answers: Nice to meet you (too); The pleasure is mine.", "How do you do? → How do you do?"],
-    exo: "<p>Write a short dialogue: you introduce your friend Bih to your father.</p>",
-    q: [
-      ["Which is formal?", "May I introduce Mr Atangana?", "Hey, meet Joe!", "This is Bob, OK?", "May I introduce is polite and formal."],
-      ["Answer to « How do you do? »", "How do you do?", "I'm fine, thanks.", "I do my homework.", "We repeat the same formula."],
-      ["« Pleased to meet you. » — « ___ »", "The pleasure is mine.", "Goodbye.", "I'm twelve.", "A polite answer."],
-      ["To introduce your friend, you say:", "This is my friend Ndi.", "These is my friend Ndi.", "He are my friend Ndi.", "One person: this is."]
-    ]
-  });
-
-  L("5e-en-simple-past", "5e", "anglais", 2, "The simple past tense: affirmative, negative and questions", {
-    acc: "Yesterday I played, I went, I did not sleep. Did you?",
-    intro: "The simple past tells finished actions at a definite time in the past. Regular verbs take -ed; irregular verbs have special forms that you must learn.",
-    obj: ["form the simple past of regular and irregular verbs", "make negative sentences with did not", "ask questions with did"],
-    sit: "On Monday, your friend asks you what you did during the weekend in your village.",
-    tache: "Write five sentences about your weekend and ask your friend two questions.",
-    p: [
-      ["Affirmative form", "<p><strong>Regular verbs</strong>: verb + <strong>-ed</strong> (play → played, visit → visited, live → lived, study → studied).</p>" +
-        TB(["Irregular verb", "Simple past"], [["go", "went"], ["see", "saw"], ["eat", "ate"], ["buy", "bought"], ["come", "came"], ["have", "had"], ["be", "was / were"]]),
-        "Same form for all persons (except be: was / were)."],
-      ["Negative form", "<p class='formule'>subject + did not (didn't) + base verb</p>" +
-        EX("<em>I didn't go to school. She didn't eat rice.</em>") +
-        AT("After did not, the verb returns to its base form: <em>didn't went</em> is wrong; say <em>didn't go</em>."),
-        "didn't + base verb."],
-      ["Questions", "<p class='formule'>Did + subject + base verb…?</p>" +
-        EX("<em>Did you visit your grandmother? — Yes, I did. / No, I didn't.<br>Where did you go? — I went to Mbalmayo.</em>") +
-        "<p>Time markers: <em>yesterday, last week, last year, two days ago, in 2020</em>.</p>",
-        "Did + subject + base verb?"]
-    ],
-    rev: ["Regular verbs: -ed.", "Irregular verbs: learn the list (went, saw, ate…).", "Negative: didn't + base verb.", "Question: Did + subject + base verb?", "Markers: yesterday, last…, …ago."],
-    exo: "<p>Put in the simple past: 1. I (watch) a film. 2. She (not / go) to church. 3. (you / buy) bread? 4. We (eat) fufu. <em>(watched; didn't go; Did you buy; ate)</em></p>",
-    q: [
-      ["Simple past of « go »:", "went", "goed", "gone", "Go is irregular."],
-      ["« She ___ to the market yesterday. »", "didn't go", "didn't went", "don't went", "didn't + base verb."],
-      ["« ___ you see the match? »", "Did", "Do", "Were", "Question in the simple past: did."],
-      ["Which word shows the past?", "yesterday", "tomorrow", "now", "Yesterday = the day before today."]
-    ]
-  });
-
-  L("5e-en-vocabulary-meeting", "5e", "anglais", 3, "Vocabulary: meeting and introducing people", {
-    acc: "Stranger, guest, host, acquaintance: words for new encounters.",
-    intro: "When we meet people, we need words to describe them and the situation: who they are, how we know them, and how we behave politely.",
-    obj: ["use words related to meeting people", "use polite expressions", "describe relationships"],
-    sit: "Your family receives visitors for a wedding. You must welcome the guests at the door.",
-    tache: "Use at least six words from the lesson to welcome and introduce the guests.",
-    p: [
-      ["People we meet", TB(["Word", "Meaning"], [["a stranger", "a person you do not know"], ["an acquaintance", "a person you know a little"], ["a guest / a visitor", "a person who comes to your home"], ["a host / a hostess", "the person who receives guests"], ["a relative", "a member of your family"], ["a pen friend", "a friend you write to"]]),
-        "A host receives a guest."],
-      ["Actions and expressions", UL(["to greet, to welcome, to shake hands, to hug, to bow", "Welcome to our home! Come in, please. Make yourself at home.", "Have a seat. Would you like something to drink?", "It was nice meeting you. Hope to see you again."]),
-        "Welcome! Come in! Have a seat!"],
-      ["Polite behaviour", UL(["Stand up when an adult enters.", "Use <em>please</em>, <em>thank you</em>, <em>excuse me</em>.", "Look at the person and smile.", "Use titles: Mr, Mrs, Miss, Dr, Chief."]) +
-        SV("In many Cameroonian cultures, you greet elders first and may bow or bend your knee as a sign of respect."),
-        "Please, thank you, excuse me: magic words."]
-    ],
-    rev: ["stranger, acquaintance, guest, host, relative.", "to greet, to welcome, to shake hands.", "Welcome! Come in. Have a seat.", "Titles: Mr, Mrs, Miss, Dr."],
-    exo: "<p>Complete: The ___ welcomed the ___ at the door and said: « Come ___, please. Make yourself at ___. » <em>(host; guests; in; home)</em></p>",
-    q: [
-      ["A person you do not know is a…", "stranger", "relative", "host", "Stranger = inconnu."],
-      ["The person who receives visitors is the…", "host", "guest", "stranger", "Host = hôte (qui reçoit)."],
-      ["« Make yourself at home » means…", "feel comfortable here", "go back home", "build a house", "It welcomes the guest."],
-      ["Your uncle is your…", "relative", "acquaintance", "stranger", "He is a family member."]
-    ]
-  });
-
   /* ═══════════ MATHÉMATIQUES ═══════════ */
   /* ═══════════ HISTOIRE ═══════════ */
   L("5e-hist-migrations", "5e", "histoire", 2, "Les vagues de migrations au Cameroun", {
@@ -295,31 +215,6 @@
   });
 
   /* ═══════════ INFORMATIQUE ═══════════ */
-  L("5e-info-ia-responsable", "5e", "info", 3, "Avantages, inconvénients et utilisation responsable de l'IA", {
-    acc: "Une IA peut t'aider à réviser… ou faire tes devoirs à ta place. Où est la limite ?",
-    intro: "L'intelligence artificielle rend de grands services, mais elle présente aussi des risques. L'utiliser de façon responsable, c'est profiter de ses avantages en évitant ses dangers.",
-    obj: ["citer des avantages de l'IA", "citer ses inconvénients et risques", "adopter des règles d'usage responsable"],
-    sit: "Ton camarade copie mot pour mot une réponse d'un assistant IA pour son devoir de SVT. Le professeur lui met 0 car la réponse contient une erreur.",
-    tache: "Explique ce que ton camarade aurait dû faire pour utiliser l'IA correctement.",
-    p: [
-      ["Les avantages", UL(["<strong>rapidité</strong> : réponses en quelques secondes ;", "<strong>disponibilité</strong> : jour et nuit ;", "<strong>aide personnalisée</strong> : explications adaptées, exercices ;", "<strong>accès</strong> à l'information et à la traduction."]),
-        "L'IA est rapide, disponible et peut s'adapter."],
-      ["Les inconvénients et les risques", TB(["Risque", "Explication"], [["Erreurs", "l'IA peut inventer des réponses fausses avec assurance"], ["Paresse", "faire faire ses devoirs empêche d'apprendre"], ["Vie privée", "les informations données peuvent être enregistrées"], ["Fausses informations", "images et voix truquées (hypertrucages)"], ["Dépendance", "ne plus savoir réfléchir seul"]]),
-        "L'IA peut se tromper et rendre dépendant."],
-      ["Règles d'usage responsable", UL(["utiliser l'IA pour <strong>comprendre</strong>, pas pour copier ;", "<strong>vérifier</strong> la réponse dans le cours ou un livre ;", "ne jamais donner son mot de passe, son adresse ou des photos personnelles ;", "dire quand on s'est aidé d'une IA ;", "respecter les autres : pas de fausses images de camarades."]) +
-        AS("Bonne pratique : demande à l'IA de t'expliquer, puis refais l'exercice seul."),
-        "Comprendre, vérifier, protéger ses données, être honnête."]
-    ],
-    rev: ["Avantages : rapidité, disponibilité, aide personnalisée.", "Risques : erreurs, paresse, vie privée, fausses informations, dépendance.", "Règles : comprendre, vérifier, protéger ses données, être honnête."],
-    exo: "<p>Rédige une charte de cinq règles pour l'usage de l'IA dans ta classe.</p>",
-    q: [
-      ["Une réponse d'IA doit être…", "vérifiée", "recopiée telle quelle", "ignorée", "L'IA peut se tromper."],
-      ["Un risque de l'IA :", "donner de fausses informations", "être toujours exacte", "remplacer le sommeil", "Elle peut inventer."],
-      ["On ne doit jamais donner à une IA…", "son mot de passe", "une question de cours", "un mot à traduire", "C'est une donnée personnelle secrète."],
-      ["Bon usage de l'IA :", "demander une explication puis refaire seul", "lui faire tout le devoir", "copier sans lire", "On apprend en comprenant."]
-    ]
-  });
-
   L("5e-info-echanger-ia", "5e", "info", 4, "Apprendre à échanger avec une IA", {
     acc: "Une bonne question donne une bonne réponse.",
     intro: "Pour obtenir une réponse utile d'un assistant IA, il faut savoir formuler sa demande. La demande s'appelle une « requête » ou une « consigne ». Plus elle est claire, meilleure est la réponse.",
