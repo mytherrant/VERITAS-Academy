@@ -29,33 +29,6 @@
   /* ═══════════ HISTOIRE ═══════════ */
   /* ═══════════ GÉOGRAPHIE ═══════════ */
   /* ═══════════ ECM ═══════════ */
-  L("5e-ecm-minorites", "5e", "ecm", 4, "La protection des minorités", {
-    acc: "Les Baka, les Mbororo, les personnes handicapées : des citoyens à protéger.",
-    intro: "Dans un pays, certains groupes sont moins nombreux ou plus fragiles : on les appelle des minorités. La loi et chaque citoyen doivent les protéger pour qu'ils jouissent des mêmes droits que les autres.",
-    obj: ["définir une minorité", "citer des minorités au Cameroun", "connaître les moyens de leur protection"],
-    sit: "Une élève baka vient d'arriver dans ton collège. Certains se moquent de sa langue et de sa petite taille.",
-    tache: "Explique pourquoi ces moqueries sont injustes et propose trois gestes pour l'aider à s'intégrer.",
-    p: [
-      ["Qu'est-ce qu'une minorité ?", D("Minorité", "Groupe de personnes moins nombreux que le reste de la population, qui se distingue par sa langue, sa culture, son mode de vie ou sa situation, et qui risque d'être marginalisé.") +
-        UL(["<strong>Populations autochtones</strong> : Baka, Bagyeli, Bakola, Bedzang (dits « Pygmées ») ;", "<strong>Mbororo</strong>, éleveurs peuls nomades ;", "<strong>personnes vivant avec un handicap</strong> ;", "personnes âgées isolées, orphelins."]),
-        "Une minorité n'a pas moins de droits que la majorité."],
-      ["Ce que dit la loi", "<p>Le préambule de la Constitution du Cameroun affirme que « l'État assure la protection des minorités et préserve les droits des populations autochtones conformément à la loi ».</p>" +
-        UL(["accès gratuit à certains soins et documents ;", "programmes de scolarisation des enfants baka et mbororo ;", "loi de 2010 sur la protection des personnes handicapées ;", "journée internationale des peuples autochtones (9 août)."]),
-        "La Constitution protège les minorités."],
-      ["Le rôle de chacun", UL(["refuser les moqueries et les insultes ;", "inclure les camarades différents dans les jeux et les groupes de travail ;", "aider sans humilier ;", "s'intéresser à leur culture."]) +
-        AT("Les mots « nain », « sauvage » ou « handicapé » employés comme insultes sont des atteintes à la dignité."),
-        "Respecter la dignité de tous."]
-    ],
-    rev: ["Minorité : groupe moins nombreux, exposé à la marginalisation.", "Exemples : Baka, Bagyeli, Mbororo, personnes handicapées.", "La Constitution protège les minorités et les populations autochtones.", "Chacun doit respecter et inclure."],
-    exo: "<p>Écris trois règles pour une « charte du respect » de ta classe.</p>",
-    q: [
-      ["Les Baka sont…", "une population autochtone", "une région", "un parti politique", "Ils vivent surtout dans la forêt de l'Est et du Sud."],
-      ["Qui protège les minorités au Cameroun ?", "la Constitution et la loi", "personne", "seulement les ONG", "Le préambule de la Constitution le prévoit."],
-      ["Les Mbororo sont des…", "éleveurs peuls", "pêcheurs sawa", "chasseurs baka", "Ils pratiquent l'élevage nomade."],
-      ["Face à une moquerie contre une minorité, on doit…", "la refuser", "rire", "l'encourager", "La dignité de chacun doit être respectée."]
-    ]
-  });
-
   /* ═══════════ INFORMATIQUE ═══════════ */
   /* ═══════════ LANGUES NATIONALES ═══════════ */
   L("5e-ln-syntagme-nominal", "5e", "ln", 1, "Les constituants du syntagme nominal complexe", {
