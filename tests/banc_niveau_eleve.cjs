@@ -88,7 +88,8 @@ e = ent('3e', 'maths', 3);
 v(e.seq && !e.seq.it.ab, 'à numéro égal, l\'épreuve gratuite passe devant');
 v(e.packSeq > 0 && e.packSeq <= e.nSeq && e.packBlanc <= e.nBlanc, 'le pack ne compte que les épreuves réservées');
 e = ent('Tle D', 'svt', 3);
-v(!e.seq && !e.blanc && e.annale, 'Terminale sans épreuve de séquence : seulement le sujet officiel, rien d\'inventé');
+/* 22/12/2026 : la PR 605 a ajouté les épreuves de séquence de Terminale ; elles doivent venir du catalogue. */
+v(e.seq && /séquence 3/i.test(e.seq.it.ti) && RS.items[e.seq.id] === e.seq.it && e.annale && e.annale.it.an, 'Tle D SVT : l\'épreuve de la séquence 3 et le sujet officiel, pris dans le catalogue');
 e = ent('6e', 'francais', 3);
 v(!e.seq && !e.blanc && !e.annale, '6e : aucune épreuve proposée quand le catalogue n\'en a pas');
 let liens = 0, morts = [];
