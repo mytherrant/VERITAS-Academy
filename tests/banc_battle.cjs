@@ -8,7 +8,11 @@
    3. une seule tentative par semaine ; reprise d'une battle commencée ;
    4. classement : score puis temps ; podium primé dès 5/10 ; pseudo seul affiché ;
    5. cumul du mois, semaine dernière, vérification d'un code par l'équipe ;
-   6. aucune réponse 401/403/429 aux élèves ; rien de personnel stocké.
+   6. aucune réponse 401/403/429 aux élèves ; rien de personnel stocké ;
+   7. (19/12/2026) seul un compte CLIENT connecté prime : sans compte, compte
+      gratuit, enseignant, partie trop rapide → au classement, pas au podium ;
+      un compte = une partie par semaine (autre appareil, autre pseudo : refus),
+      une classe par mois ; l'équipe voit le compte de chaque gagnant.
    Lancer :  node tests/banc_battle.cjs
    ========================================================================== */
 'use strict';
@@ -34,10 +38,19 @@ fs.writeFileSync(path.join(W, 'api/_interro_lecons.php'), `<?php return ['matier
 const quiz = (p, n) => '[' + Array.from({ length: n }, (_, i) => `['q'=>'${p === 'A' && i === 0 ? "D\\'après le document 1, " : ''}${p} Q${i}','r'=>['${p}${i}a','${p}${i}JUSTE','${p}${i}c','${p}${i}d'],'b'=>1,'e'=>'EXPL_${p}${i}']`).join(',') + ']';
 fs.writeFileSync(path.join(W, 'api/_interro_quiz.php'), `<?php return ['3e-maths-a'=>${quiz('A', 8)},'3e-svt-b'=>${quiz('B', 8)},'6e-maths-c'=>${quiz('C', 5)}];`);
 fs.writeFileSync(path.join(W, 'api/payment_config.php'), "<?php\ndefine('VRT_HMAC_KEY','cle-hmac-de-banc-0123456789-suffisamment-longue');\ndefine('API_SECRET','secret-banc-battle');\n");
-fs.writeFileSync(path.join(W, 'data/veritas_db.json'), JSON.stringify({ school: {}, students: [], visitorAccounts: [], lastModified: 1 }));
+/* Comptes : quatre clients (formule, livre, livret, inscription), un gratuit, un enseignant de l'équipe, un client « autre classe ». */
+const MDP = 'mdp-banc-2026';
+const H = execFileSync('php', ['-r', 'echo password_hash($argv[1], PASSWORD_BCRYPT);', MDP], { encoding: 'utf8' });
+const cpt = (id, plus) => ({ id, user: id, pwd: H, nom: 'Nom ' + id, cls: '3e', ...plus });
+fs.writeFileSync(path.join(W, 'data/veritas_db.json'), JSON.stringify({ school: {}, students: [], lastModified: 1,
+  visitorAccounts: [cpt('client1', { plans: ['eleve-essentiel'] }), cpt('client2', { unlockedBooks: ['bk1'] }), cpt('client3', {}),
+    cpt('client4', { inscriptionPayee: '2026-10-01' }), cpt('client5', { plans: ['eleve-essentiel'] }), cpt('gratuit', {}),
+    cpt('prof', { role: 'enseignant', equipe: true, plans: ['eleve-essentiel'] })],
+  livretVentes: [{ accountId: 'client3', statut: 'Payé', classe: '3e' }, { accountId: 'gratuit', statut: 'En attente', classe: '3e' }] }));
+const cleCompte = (aid) => require('crypto').createHash('sha256').update('battle-acc|' + aid).digest('hex').slice(0, 24);
 const BD = path.join(W, 'api/data/battle');
 
-const srvs = [0, 1].map((i) => spawn('php', ['-S', `127.0.0.1:${PORT + i}`, '-t', W], { cwd: W, stdio: 'ignore' }));
+const srvs = [0, 1].map((i) => spawn('php', ['-S', `127.0.0.1:${PORT + i}`, '-t', W], { cwd: W, stdio: 'ignore', env: { ...process.env, VRT_BATTLE_TEMPS_MIN: '3000' } }));
 let tour = 0; const codes = new Set();
 const bt = async (b, h = {}) => {
   const r = await fetch(`http://127.0.0.1:${PORT + (tour++ % 2)}/api/battle.php`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...h }, body: JSON.stringify(b) });
@@ -47,8 +60,8 @@ const bt = async (b, h = {}) => {
 const ADM = { Authorization: 'Bearer secret-banc-battle' };
 /* Répond juste aux $n premières questions, d'après le TEXTE des choix. */
 const reponses = (qs, n) => qs.map((q, i) => { const b = q.r.findIndex((x) => /JUSTE/.test(x)); return i < n ? b : (b + 1) % q.r.length; });
-const jouer = async (pseudo, n, attente = 0) => {
-  const c = await bt({ action: 'commencer', classe: '3e', pseudo });
+const jouer = async (pseudo, n, attente = 0, token = '') => {
+  const c = await bt({ action: 'commencer', classe: '3e', pseudo, token });
   if (attente) await new Promise((r) => setTimeout(r, attente));
   const r = await bt({ action: 'remettre', classe: '3e', pid: c.pid, code: c.code, reponses: reponses(c.questions, n) });
   return { c, r };
@@ -92,35 +105,73 @@ const jouer = async (pseudo, n, attente = 0) => {
     r = await bt({ action: 'remettre', classe: '3e', pid: c1.pid, code: c1.code, reponses: reponses(c1.questions, 10) });
     t(!r.ok && r.raison === 'deja', 'pas de seconde remise');
 
-    console.log('\n3. Classement');
-    const j2 = await jouer('Lion indomptable', 9);
-    const j3 = await jouer('Sanaga', 7, 1100);
-    const j4 = await jouer('Mont Cameroun', 4);
-    const j5 = await jouer('Kribi', 7);
-    t(j2.r.score === 9 && j4.r.score === 4, 'scores 9 et 4', [j2.r.score, j4.r.score]);
-    r = await bt({ action: 'resume', classe: '3e', code: c1.code });
-    t(r.participants === 5 && r.top[0].pseudo === 'Lion indomptable', '1er : le meilleur score', r.top);
-    const sept = r.top.filter((x) => x.s === 7);
-    t(sept.length === 3 && sept[sept.length - 1].pseudo === 'Sanaga', 'à score égal, le plus lent passe derrière', sept);
-    t(r.top[4].pseudo === 'Mont Cameroun' && r.moi && r.moi.s === 7 && r.moi.moi === true, 'le dernier est en bas ; ma ligne est rendue', r.moi);
-    t(r.top.filter((x) => x.moi).length === 1 && Object.keys(r.top[0]).sort().join() === 'moi,pseudo,rang,s,t', 'le tableau ne montre que rang, pseudo, score, temps');
-    t(r.mois.top[0].pseudo === 'Lion indomptable' && r.mois.moi && r.mois.moi.n === 1, 'cumul du mois', r.mois);
-    t(r.historique && Object.values(r.historique)[0].s === 7, 'mes semaines jouées');
-    const brut = fs.readdirSync(BD).map((f) => fs.readFileSync(path.join(BD, f), 'utf8')).join('');
-    t(!brut.includes(c1.code) && !/127\.0\.0\.1/.test(brut), 'ni le code de gain ni l\'adresse IP ne sont stockés');
+    console.log('\n3. Connexion au compte');
+    r = await bt({ action: 'connexion', login: 'client1', password: 'faux' });
+    t(!r.ok && r.raison === 'identifiants', 'mauvais mot de passe : refus');
+    const tok = {};
+    for (const id of ['client1', 'client2', 'client3', 'client4', 'client5', 'gratuit', 'prof']) tok[id] = (await bt({ action: 'connexion', login: id, password: MDP }));
+    t(['client1', 'client2', 'client3', 'client4', 'client5'].every((id) => tok[id].ok && tok[id].token && tok[id].client === true), 'formule, livre, livret réglé, inscription payée : client', Object.fromEntries(Object.entries(tok).map(([k, v]) => [k, v.client])));
+    t(tok.gratuit.ok && tok.gratuit.client === false && tok.gratuit.raison === 'client', 'compte gratuit (livret seulement en attente) : pas client', tok.gratuit);
+    t(tok.prof.ok && tok.prof.client === false && tok.prof.raison === 'hors_concours', 'compte de l\'équipe : hors concours', tok.prof);
+    for (const k in tok) tok[k] = tok[k].token;
+    r = await bt({ action: 'resume', classe: '3e', token: tok.client1 });
+    t(r.compte && r.compte.connecte && r.compte.client, 'le tableau dit à l\'élève connecté qu\'il peut gagner', r.compte);
+    r = await bt({ action: 'resume', classe: '3e', token: 'faux.jeton' });
+    t(r.ok && r.compte && !r.compte.connecte, 'jeton invalide : joue, mais pas connecté');
 
-    console.log('\n4. L\'équipe');
+    console.log('\n4. Classement et podium primé');
+    const j2 = await jouer('Lion indomptable', 9, 3300, tok.client1);
+    t(j2.c.prime === true && j2.c.raison === '', 'client connecté : la partie peut primer', j2.c.raison);
+    const j3 = await jouer('Sanaga', 7, 3900, tok.client2);
+    const j4 = await jouer('Mont Cameroun', 4, 3300, tok.client3);
+    const j5 = await jouer('Kribi', 10, 3300, tok.gratuit);
+    t(j5.c.prime === false && j5.c.raison === 'client', 'compte gratuit : joue, ne prime pas', j5.c);
+    const j6 = await jouer('Rapide', 8, 0, tok.client4);
+    const j7 = await jouer('Prof Wouri', 10, 3300, tok.prof);
+    t(j2.r.score === 9 && j4.r.score === 4 && j5.r.score === 10, 'scores 9, 4 et 10', [j2.r.score, j4.r.score, j5.r.score]);
+    r = await bt({ action: 'commencer', classe: '3e', pseudo: 'Autre appareil', token: tok.client1 });
+    t(!r.ok && r.raison === 'compte_deja', 'même compte, autre appareil, autre pseudo : refus (une partie par semaine)', r);
+    r = await bt({ action: 'commencer', classe: '3e', code: j2.c.code });
+    t(!r.ok && r.raison === 'deja', 'même code : pas de seconde partie');
+    fs.writeFileSync(path.join(BD, 'm_' + new Date().toISOString().slice(0, 7) + '_' + cleCompte('client5') + '.json'), JSON.stringify({ c: '6e' }));
+    r = await bt({ action: 'commencer', classe: '3e', pseudo: 'Change de classe', token: tok.client5 });
+    const moisOk = !r.ok && r.raison === 'classe_compte' && r.classe === '6e';
+    t(moisOk || new Date().getUTCDate() < 2, 'un compte reste dans sa classe tout le mois', r);
+    r = await bt({ action: 'resume', classe: '3e', code: c1.code });
+    t(r.participants === 7 && r.top[0].s === 10, 'tout le monde est au classement (7 parties)', r.top);
+    t(r.podium.length === 2 && r.podium[0].pseudo === 'Lion indomptable' && r.podium[1].pseudo === 'Sanaga' && r.podium[0].prix && r.podium[1].prix,
+      'podium primé : seuls les clients connectés, à 5/10 au moins (10/10 gratuit, enseignant, trop rapide, 4/10 écartés)', r.podium);
+    const kribi = r.top.find((x) => x.pseudo === 'Kribi'), lion = r.top.find((x) => x.pseudo === 'Lion indomptable');
+    t(kribi && kribi.prime === null && lion.prime === 1, 'au classement, la place primée est marquée, pas le statut des autres', [kribi, lion]);
+    t(r.moi && r.moi.s === 7 && r.moi.podium === false && r.moi.raison === 'connexion', 'partie sans compte : l\'élève sait pourquoi elle ne prime pas', r.moi);
+    t(Object.keys(r.top[0]).sort().join() === 'moi,prime,pseudo,rang,s,t', 'le tableau ne montre que rang, pseudo, score, temps, place primée');
+    r = await bt({ action: 'resume', classe: '3e', code: j6.c.code });
+    t(r.moi && r.moi.raison === 'rapide' && r.moi.podium === false, 'partie trop rapide : ne prime pas', r.moi);
+    r = await bt({ action: 'resume', classe: '3e', code: j7.c.code });
+    t(r.moi && r.moi.raison === 'hors_concours', 'enseignant : hors concours', r.moi);
+    r = await bt({ action: 'resume', classe: '3e', code: j2.c.code });
+    t(r.moi.podium === true && r.mois.top.length > 0 && r.mois.moi && r.mois.moi.nv === 1, 'cumul du mois, semaines primables comptées', r.mois);
+    t(r.historique && Object.values(r.historique)[0].s === 9, 'mes semaines jouées');
+    const brut = fs.readdirSync(BD).map((f) => fs.readFileSync(path.join(BD, f), 'utf8')).join('');
+    t(!brut.includes(c1.code) && !/127\.0\.0\.1/.test(brut) && !brut.includes(MDP) && !brut.includes('Nom client'), 'ni code, ni IP, ni mot de passe, ni nom stockés par la battle');
+
+    console.log('\n5. L\'équipe');
     r = await (await fetch(`http://127.0.0.1:${PORT}/api/battle.php`, { method: 'POST', body: JSON.stringify({ action: 'gagnants' }) })).json().catch(() => ({}));
     t(r.ok === undefined || r.error, 'sans clé : refusé');
     r = await bt({ action: 'verifier', code: j2.c.code }, ADM);
-    t(r.ok && r.trouve && r.pseudo === 'Lion indomptable' && r.gains.length === 1 && r.gains[0].rang === 1, 'vérification d\'un code : le gagnant est reconnu', r);
+    t(r.ok && r.trouve && r.gains.length === 1 && r.gains[0].rang === 1 && r.gains[0].compte.identifiant === 'client1' && r.gains[0].compte.client === true,
+      'vérification d\'un code : gagnant reconnu, avec son compte client', r);
+    r = await bt({ action: 'verifier', code: j5.c.code }, ADM);
+    t(r.ok && r.gains.length === 0, '10/10 sans être client : aucun prix à remettre');
     r = await bt({ action: 'verifier', code: j4.c.code }, ADM);
     t(r.ok && r.gains.length === 0, '4/10 : sous le seuil, pas de prix');
     const semaine = (await bt({ action: 'resume', classe: '3e' })).semaine;
     r = await bt({ action: 'gagnants', semaine }, ADM);
-    t(r.ok && r.classes[0].podium.length === 3 && r.classes[0].podium[0].prix === 'Un livret VÉRITAS de ta classe offert', 'liste des gagnants de la semaine', r);
+    const g = r.classes && r.classes[0];
+    t(r.ok && g.podium.length === 2 && g.podium[0].prix === 'Un livret VÉRITAS de ta classe offert' && g.podium[0].compte.identifiant === 'client1' && g.podium[1].compte.identifiant === 'client2'
+      && g.participants === 7 && g.primables === 3, 'liste des gagnants : compte à créditer, parties primables comptées', g);
 
-    console.log('\n5. Semaines et mois (fonctions)');
+    console.log('\n6. Semaines et mois (fonctions)');
     const php = `<?php define('VRT_BATTLE_DIR', ${JSON.stringify(BD)}); $_SERVER['SCRIPT_FILENAME']='x';
       require ${JSON.stringify(path.join(W, 'api/_evaluer_lib.php'))}; require ${JSON.stringify(path.join(W, 'api/_evaluer_interro.php'))}; require ${JSON.stringify(path.join(W, 'api/_battle_lib.php'))};
       $t = (new DateTimeImmutable('2026-12-27 23:30', bt_tz()))->getTimestamp();
