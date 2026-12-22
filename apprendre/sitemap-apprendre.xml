@@ -343,7 +343,6 @@
 <url><loc>https://veritas-school.com/apprendre/cours/6e-ecm-td-dot.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/6e-ecm-droits-devoirs-famille.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/6e-ecm-dossier-etat-civil.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-<url><loc>https://veritas-school.com/apprendre/cours/6e-ln-diversite.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/6e-ln-situation.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/6e-latin-alphabet.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/6e-eps-marche-course-saut.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -359,9 +358,6 @@
 <url><loc>https://veritas-school.com/apprendre/cours/5e-ln-syntagme-nominal.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/5e-ln-base-affixes.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/5e-ln-singulier-pluriel.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-<url><loc>https://veritas-school.com/apprendre/cours/5e-cultures-politesse.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-<url><loc>https://veritas-school.com/apprendre/cours/5e-cultures-droits.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-<url><loc>https://veritas-school.com/apprendre/cours/5e-cultures-devoirs.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/5e-latin-esse-infectum.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/5e-latin-divinites.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/5e-latin-cas-fonctions.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -561,4 +557,8 @@
 <url><loc>https://veritas-school.com/apprendre/cours/6e-cultures-concepts.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/6e-cultures-beti-grassfield.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/6e-cultures-sawa-soudano.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://veritas-school.com/apprendre/cours/5e-cultures-politesse.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://veritas-school.com/apprendre/cours/5e-cultures-droits.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://veritas-school.com/apprendre/cours/5e-cultures-devoirs.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://veritas-school.com/apprendre/cours/6e-ln-diversite.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

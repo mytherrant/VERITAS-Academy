@@ -31,34 +31,6 @@
   /* ═══════════ ANGLAIS ═══════════ */
   /* ═══════════ INFORMATIQUE ═══════════ */
   /* ═══════════ LANGUES NATIONALES ═══════════ */
-  L("6e-ln-diversite", "6e", "ln", 1, "Les notions liées à la diversité linguistique", {
-    acc: "Langue, dialecte, langue maternelle, langue véhiculaire : de quoi parle-t-on ?",
-    intro: "Le Cameroun est un des pays les plus riches en langues au monde. Avant de les étudier, il faut comprendre les mots que l'on utilise pour en parler.",
-    obj: ["définir langue, dialecte, langue maternelle", "distinguer langue officielle, nationale et véhiculaire", "expliquer ce qu'est la diversité linguistique"],
-    sit: "Ton cousin dit que le ghomálá' n'est « qu'un patois » et que seuls le français et l'anglais sont de vraies langues.",
-    tache: "Explique-lui, avec les notions de la leçon, pourquoi le ghomálá' est une langue à part entière.",
-    p: [
-      ["Langue et dialecte", D("Une langue", "C'est un système de sons, de mots et de règles qui permet à une communauté de communiquer. Le ghomálá', l'ewondo, le fulfulde, le duala sont des langues.") +
-        D("Un dialecte", "C'est une variété d'une même langue parlée dans une région ; les locuteurs de deux dialectes se comprennent assez bien.") +
-        AT("Le mot « patois » est méprisant : toute langue a une grammaire et peut tout exprimer."),
-        "Toutes les langues ont une grammaire : il n'y a pas de « petite » langue."],
-      ["Les statuts des langues", TB(["Notion", "Définition", "Exemple"], [["Langue maternelle", "première langue apprise dans la famille", "le bassa pour un enfant d'Édéa"], ["Langue officielle", "langue de l'administration et de l'école", "français et anglais"], ["Langue nationale", "langue parlée par un peuple du pays", "le basaá, le mbum, le bulu"], ["Langue véhiculaire", "langue commune à des locuteurs de langues différentes", "le fulfulde au Nord, le pidgin English"]]),
-        "Au Cameroun : deux langues officielles et plus de 250 langues nationales."],
-      ["La diversité linguistique", D("Diversité linguistique", "C'est la présence de nombreuses langues différentes dans un même espace.") +
-        "<p>Le <strong>bilinguisme</strong> est le fait de parler deux langues ; le <strong>multilinguisme</strong>, plusieurs. Beaucoup d'élèves camerounais parlent une langue nationale, le français et l'anglais.</p>" +
-        SV("Le Cameroun est souvent appelé « l'Afrique en miniature » aussi pour la variété de ses langues."),
-        "Parler plusieurs langues est une richesse."]
-    ],
-    rev: ["Langue : système de communication d'une communauté.", "Dialecte : variété régionale d'une langue.", "Langues officielles : français et anglais ; langues nationales : plus de 250.", "Langue véhiculaire : fulfulde, pidgin English.", "Diversité linguistique = richesse."],
-    exo: "<p>Cite ta langue maternelle (ou celle de tes parents), une langue officielle et une langue véhiculaire de ta région.</p>",
-    q: [
-      ["La première langue apprise en famille est la langue…", "maternelle", "officielle", "véhiculaire", "Elle est apprise dès la petite enfance."],
-      ["Les langues officielles du Cameroun sont…", "le français et l'anglais", "le duala et le bulu", "le fulfulde et le pidgin", "Ce sont les langues de l'administration."],
-      ["Le fulfulde dans le Grand Nord est une langue…", "véhiculaire", "morte", "étrangère", "Il sert entre locuteurs de langues différentes."],
-      ["Parler plusieurs langues s'appelle…", "le multilinguisme", "le dialecte", "la traduction", "Multi = plusieurs."]
-    ]
-  });
-
   L("6e-ln-situation", "6e", "ln", 2, "La situation géographique de quelques langues camerounaises", {
     acc: "Le duala sur la côte, le fulfulde au Nord, le ghomálá' à l'Ouest : chaque langue a sa terre.",
     intro: "Les langues camerounaises sont liées aux régions où vivent leurs locuteurs. Savoir où l'on parle une langue aide à comprendre l'histoire et la culture de ses habitants.",
