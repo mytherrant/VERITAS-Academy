@@ -361,13 +361,9 @@
 <url><loc>https://veritas-school.com/apprendre/cours/6e-orientation-services.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/5e-hist-migrations.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/5e-hist-societes.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-<url><loc>https://veritas-school.com/apprendre/cours/5e-geo-indicateurs.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-<url><loc>https://veritas-school.com/apprendre/cours/5e-geo-repartition.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/5e-ecm-integration.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/5e-ecm-entraves.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/5e-ecm-minorites.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-<url><loc>https://veritas-school.com/apprendre/cours/5e-info-echanger-ia.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-<url><loc>https://veritas-school.com/apprendre/cours/5e-info-peripheriques.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/5e-ln-syntagme-nominal.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/5e-ln-base-affixes.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/5e-ln-singulier-pluriel.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -545,6 +541,10 @@
 <url><loc>https://veritas-school.com/apprendre/cours/5e-sciences-competition.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/5e-sciences-reproduction-poule.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/5e-fr-present-imparfait.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://veritas-school.com/apprendre/cours/5e-info-echanger-ia.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://veritas-school.com/apprendre/cours/5e-info-peripheriques.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://veritas-school.com/apprendre/cours/5e-geo-indicateurs.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://veritas-school.com/apprendre/cours/5e-geo-repartition.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/6e-sciences-climat.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/6e-sciences-sol.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/6e-sciences-fleur-graine.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>

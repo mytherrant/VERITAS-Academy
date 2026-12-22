@@ -81,60 +81,6 @@
   });
 
   /* ═══════════ GÉOGRAPHIE ═══════════ */
-  L("5e-geo-indicateurs", "5e", "geo", 2, "TP : calculer les indicateurs démographiques", {
-    acc: "Naissances, décès, accroissement : trois calculs pour comprendre une population.",
-    intro: "Pour étudier la croissance d'une population, les géographes utilisent des indicateurs calculés à partir des naissances, des décès et du nombre d'habitants. Ce TP t'apprend à les calculer.",
-    obj: ["définir taux de natalité, de mortalité et d'accroissement naturel", "les calculer", "interpréter les résultats"],
-    sit: "Une commune de 50 000 habitants a enregistré dans l'année 1 800 naissances et 450 décès. Le maire veut savoir si sa population augmente vite.",
-    tache: "Calcule les taux de natalité, de mortalité et d'accroissement naturel, puis interprète-les.",
-    p: [
-      ["Les formules", TB(["Indicateur", "Formule", "Unité"], [["Taux de natalité", "(naissances ÷ population) × 1 000", "‰ (pour mille)"], ["Taux de mortalité", "(décès ÷ population) × 1 000", "‰"], ["Taux d'accroissement naturel", "taux de natalité − taux de mortalité", "‰ (ou ÷ 10 en %)"]]),
-        "Natalité et mortalité se calculent pour 1 000 habitants."],
-      ["Le calcul pas à pas", EX("Natalité = 1 800 ÷ 50 000 × 1 000 = <strong>36 ‰</strong>.<br>Mortalité = 450 ÷ 50 000 × 1 000 = <strong>9 ‰</strong>.<br>Accroissement naturel = 36 − 9 = <strong>27 ‰</strong>, soit <strong>2,7 %</strong> par an.", "La commune de la situation") +
-        AS("Pour passer de ‰ à %, on divise par 10."),
-        "Accroissement naturel = natalité − mortalité."],
-      ["Interpréter", "<p>Un accroissement naturel de 2,7 % par an signifie que la population gagne environ 1 350 habitants par an (2,7 % de 50 000). À ce rythme, elle double en une vingtaine d'années.</p>" +
-        TB(["Accroissement naturel", "Interprétation"], [["supérieur à 2 %", "croissance rapide (pays jeunes)"], ["entre 0,5 % et 2 %", "croissance modérée"], ["inférieur à 0,5 %", "croissance faible, voire baisse"]]) +
-        "<p>Une forte croissance exige plus d'écoles, de centres de santé, d'emplois et de logements.</p>",
-        "Une croissance rapide demande plus d'équipements."]
-    ],
-    rev: ["Taux de natalité = naissances ÷ population × 1 000.", "Taux de mortalité = décès ÷ population × 1 000.", "Accroissement naturel = natalité − mortalité.", "‰ ÷ 10 = %.", "Au-delà de 2 % : croissance rapide."],
-    exo: "<p>Un village de 8 000 habitants compte 280 naissances et 80 décès en un an. Calcule les trois taux. <em>(35 ‰ ; 10 ‰ ; 25 ‰ soit 2,5 %)</em></p>",
-    q: [
-      ["Taux de natalité pour 400 naissances et 10 000 habitants :", "40 ‰", "4 ‰", "400 ‰", "400 ÷ 10 000 × 1 000 = 40."],
-      ["Accroissement naturel si natalité 38 ‰ et mortalité 8 ‰ :", "30 ‰", "46 ‰", "4,75 ‰", "38 − 8 = 30."],
-      ["30 ‰ correspond à…", "3 %", "30 %", "0,3 %", "On divise par 10."],
-      ["Une croissance rapide demande surtout…", "plus d'écoles et de centres de santé", "moins de routes", "moins d'emplois", "La population jeune a des besoins."]
-    ]
-  });
-
-  L("5e-geo-repartition", "5e", "geo", 3, "L'inégale répartition de la population mondiale", {
-    acc: "Des villes surpeuplées, des déserts presque vides : pourquoi ?",
-    intro: "Les êtres humains ne sont pas répartis également sur la Terre. Certaines régions concentrent des centaines de millions d'habitants, d'autres sont presque vides. Des facteurs naturels et humains expliquent ces contrastes.",
-    obj: ["localiser les foyers de peuplement et les vides humains", "calculer une densité de population", "expliquer les causes de la répartition"],
-    sit: "Ton correspondant vit à Mokolo ; ta cousine, dans le désert du Sahara au Niger. Ils se demandent pourquoi il y a tant de monde chez l'un et si peu chez l'autre.",
-    tache: "Explique les facteurs qui attirent ou repoussent les populations.",
-    p: [
-      ["Foyers et vides", UL(["<strong>Grands foyers</strong> : Asie de l'Est (Chine), Asie du Sud (Inde, Bangladesh), Europe de l'Ouest ; foyers secondaires : golfe de Guinée, vallée du Nil, côte est des États-Unis.", "<strong>Vides humains</strong> : déserts chauds (Sahara) et froids (Sibérie, Antarctique), hautes montagnes, grandes forêts denses (Amazonie)."]),
-        "La population se concentre dans quelques grands foyers."],
-      ["La densité de population", D("Densité", "Nombre moyen d'habitants par kilomètre carré.") +
-        "<p class='formule'>densité = population ÷ superficie (hab./km²)</p>" +
-        EX("Un département de 600 000 habitants pour 4 000 km² : 600 000 ÷ 4 000 = <strong>150 hab./km²</strong>."),
-        "Densité = population ÷ superficie."],
-      ["Les facteurs de la répartition", TB(["Facteurs qui attirent", "Facteurs qui repoussent"], [["climat doux et pluies suffisantes", "froid extrême, aridité"], ["plaines, vallées fertiles, littoraux", "montagnes très élevées, marécages"], ["emplois, villes, routes, ports", "isolement, insécurité"], ["histoire ancienne du peuplement", "maladies (paludisme, trypanosomiase)"]]) +
-        SV("Au Cameroun aussi, la répartition est inégale : les hautes terres de l'Ouest et les grandes villes sont très peuplées, tandis que l'Est forestier l'est beaucoup moins."),
-        "Milieu naturel + activités humaines = répartition de la population."]
-    ],
-    rev: ["Foyers : Asie de l'Est, Asie du Sud, Europe de l'Ouest.", "Vides : déserts, pôles, hautes montagnes, forêts denses.", "Densité = population ÷ superficie.", "Facteurs naturels et humains expliquent la répartition."],
-    exo: "<p>Calcule la densité d'une région de 1 800 000 habitants pour 20 000 km². <em>(90 hab./km²)</em> Cite deux raisons qui expliquent un fort peuplement.</p>",
-    q: [
-      ["Le Sahara est…", "un vide humain", "un grand foyer de peuplement", "une région très densément peuplée", "Le climat aride repousse les populations."],
-      ["Densité de 2 000 habitants sur 50 km² :", "40 hab./km²", "100 hab./km²", "25 hab./km²", "2 000 ÷ 50 = 40."],
-      ["Un grand foyer de peuplement mondial :", "l'Asie du Sud", "l'Antarctique", "la Sibérie", "L'Inde et le Bangladesh y sont très peuplés."],
-      ["Un facteur qui attire la population :", "une vallée fertile", "un désert froid", "une haute montagne", "On y cultive facilement."]
-    ]
-  });
-
   /* ═══════════ ECM ═══════════ */
   L("5e-ecm-integration", "5e", "ecm", 1, "Les manifestations de l'intégration nationale au Cameroun", {
     acc: "Un pays, plus de 250 peuples : comment vivre ensemble ?",
@@ -215,56 +161,6 @@
   });
 
   /* ═══════════ INFORMATIQUE ═══════════ */
-  L("5e-info-echanger-ia", "5e", "info", 4, "Apprendre à échanger avec une IA", {
-    acc: "Une bonne question donne une bonne réponse.",
-    intro: "Pour obtenir une réponse utile d'un assistant IA, il faut savoir formuler sa demande. La demande s'appelle une « requête » ou une « consigne ». Plus elle est claire, meilleure est la réponse.",
-    obj: ["formuler une requête claire", "préciser le contexte et le format attendu", "améliorer une réponse en reformulant"],
-    sit: "Ndongo demande à une IA : « Explique ». La réponse ne correspond pas du tout à sa leçon sur les fractions.",
-    tache: "Réécris sa demande pour obtenir une explication adaptée à un élève de 5e.",
-    p: [
-      ["Les éléments d'une bonne requête", TB(["Élément", "Exemple"], [["La tâche", "Explique-moi…"], ["Le sujet précis", "…l'addition de fractions de dénominateurs différents"], ["Le niveau", "…pour un élève de 5e"], ["Le format", "…en trois étapes avec un exemple"], ["Les limites", "…sans me donner la réponse de mon exercice"]]),
-        "Tâche + sujet + niveau + format."],
-      ["Avant et après", EX("Mauvaise requête : « Explique fractions. »<br>Bonne requête : « Explique-moi comment additionner 1/3 et 1/4 pour un élève de 5e, en trois étapes, puis donne-moi un exercice semblable à faire seul. »") +
-        AS("Si la réponse ne convient pas, précise : « Plus simple, s'il te plaît », « Donne un exemple avec de l'argent »."),
-        "On peut toujours reformuler pour améliorer."],
-      ["Les bonnes manières numériques", UL(["rester poli et précis ;", "une question à la fois ;", "relire la réponse avec esprit critique ;", "ne pas partager d'informations personnelles."]),
-        "Être clair, critique et prudent."]
-    ],
-    rev: ["Requête = consigne donnée à l'IA.", "Préciser tâche, sujet, niveau, format.", "Reformuler si la réponse ne convient pas.", "Rester critique et prudent."],
-    exo: "<p>Améliore cette requête : « Donne l'histoire. » <em>(Ex. : « Résume en cinq lignes, pour un élève de 5e, la fondation du royaume bamoun. »)</em></p>",
-    q: [
-      ["Une requête est…", "la consigne donnée à l'IA", "un virus", "un câble", "C'est la demande formulée."],
-      ["Quelle requête est la meilleure ?", "Explique l'imparfait à un élève de 5e avec deux exemples.", "Imparfait.", "Explique tout.", "Elle précise sujet, niveau et format."],
-      ["Si la réponse est trop difficile, on…", "demande plus simple", "abandonne", "éteint l'ordinateur", "On reformule."],
-      ["Préciser le niveau sert à…", "obtenir une réponse adaptée", "ralentir l'IA", "rien", "L'IA ajuste son explication."]
-    ]
-  });
-
-  L("5e-info-peripheriques", "5e", "info", 5, "La typologie des périphériques", {
-    acc: "Clavier, imprimante, clé USB, écran tactile : quel type de périphérique ?",
-    intro: "Les périphériques sont les appareils branchés à l'unité centrale. On les classe selon le sens dans lequel circule l'information : vers l'ordinateur, depuis l'ordinateur, ou dans les deux sens.",
-    obj: ["définir un périphérique", "classer les périphériques en entrée, sortie, entrée-sortie et stockage", "donner des exemples de chaque type"],
-    sit: "Le cybercafé du quartier achète un scanner, une imprimante multifonction, un casque avec micro et un disque dur externe. Le gérant veut les classer.",
-    tache: "Classe chaque appareil dans le bon type de périphérique en justifiant.",
-    p: [
-      ["Définition", D("Périphérique", "Appareil relié à l'unité centrale (par câble ou sans fil) qui permet d'entrer, de sortir ou de stocker des informations.") +
-        "<p>Connexions courantes : USB, HDMI, Bluetooth, Wi-Fi.</p>", "Un périphérique se branche à l'unité centrale."],
-      ["Les types de périphériques", TB(["Type", "Rôle", "Exemples"], [["Entrée", "envoie des données à l'ordinateur", "clavier, souris, scanner, micro, webcam"], ["Sortie", "reçoit des données de l'ordinateur", "écran, imprimante, haut-parleurs, vidéoprojecteur"], ["Entrée-sortie", "fait les deux", "écran tactile, imprimante multifonction, casque-micro, modem"], ["Stockage", "conserve les données", "clé USB, disque dur externe, carte mémoire"]]),
-        "Entrée, sortie, entrée-sortie, stockage."],
-      ["Classer sans se tromper", AS("Demande-toi : l'information va-t-elle <strong>vers</strong> l'ordinateur (entrée), <strong>vient-elle</strong> de lui (sortie), ou les deux ?") +
-        EX("L'imprimante multifonction imprime (sortie) et scanne (entrée) : périphérique d'entrée-sortie."),
-        "Le sens de circulation de l'information décide du type."]
-    ],
-    rev: ["Périphérique : appareil relié à l'unité centrale.", "Entrée : clavier, souris, scanner.", "Sortie : écran, imprimante, haut-parleurs.", "Entrée-sortie : écran tactile, multifonction.", "Stockage : clé USB, disque externe."],
-    exo: "<p>Classe : webcam, vidéoprojecteur, carte mémoire, écran tactile, micro. <em>(entrée : webcam, micro ; sortie : vidéoprojecteur ; entrée-sortie : écran tactile ; stockage : carte mémoire)</em></p>",
-    q: [
-      ["Le scanner est un périphérique…", "d'entrée", "de sortie", "de stockage", "Il envoie une image vers l'ordinateur."],
-      ["L'écran tactile est un périphérique…", "d'entrée-sortie", "d'entrée seulement", "de stockage", "Il affiche et reçoit les touchers."],
-      ["La clé USB sert à…", "stocker des données", "afficher des images", "imprimer", "C'est un support de stockage."],
-      ["Les haut-parleurs sont des périphériques…", "de sortie", "d'entrée", "d'entrée-sortie", "Ils émettent le son venant de l'ordinateur."]
-    ]
-  });
-
   /* ═══════════ LANGUES NATIONALES ═══════════ */
   L("5e-ln-syntagme-nominal", "5e", "ln", 1, "Les constituants du syntagme nominal complexe", {
     acc: "« Ces trois grandes cases de mon oncle » : un nom et tout son cortège.",
