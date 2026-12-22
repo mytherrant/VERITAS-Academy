@@ -1,0 +1,143 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   VÉRITAS — Effets des labos, scènes et quiz                v0.1 · 12/2026
+   ───────────────────────────────────────────────────────────────────────────
+   Couche AUTONOME, à charger APRÈS veritas-tokens.css et veritas-motion.css.
+   Elle ne remplace rien : elle ajoute ce qui manquait (aperçu qui bouge seul,
+   étapes guidées, retour de quiz).
+   Les battles restent volontairement sans animation (temps et données).
+
+   Mêmes règles que veritas-motion.css :
+   1. On n'anime que `transform` et `opacity` (la barre d'XP est un scaleX,
+      jamais une largeur).
+   2. Navy ↔ cobalt ↔ or. L'or reste un accent (étincelles, trait, chiffre).
+   3. Fond ivoire, pas de blanc pur.
+   Tout se coupe sous prefers-reduced-motion (fin de fichier).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --vfx-navy:   var(--vm-navy, #142554);
+  --vfx-bleu:   var(--r-bleu, #1E499B);
+  --vfx-or:     var(--r-or, #FFC93C);
+  --vfx-paper:  var(--vm-paper, #FAF7F1);
+  --vfx-ligne:  var(--r-ligne, #E4E9F2);
+  --vfx-acquis: var(--r-acquis, #007E11);
+  --vfx-faux:   #C62828;
+  --vfx-spring: var(--vm-spring, cubic-bezier(.34,1.56,.64,1));
+  --vfx-ease:   var(--vm-ease, cubic-bezier(.22,.61,.36,1));
+}
+
+/* ═══ 1. APERÇU EN DIRECT ═══════════════════════════════════════════════════
+   Pastille posée sur une carte de labo pendant que le curseur se promène
+   seul. Elle disparaît (fondu) dès que l'élève prend la main. */
+.vfx-direct{
+  display:inline-flex;align-items:center;gap:7px;
+  font:700 11px/1 'Montserrat','Poppins',system-ui,sans-serif;
+  letter-spacing:.9px;text-transform:uppercase;color:var(--vfx-bleu);
+  transition:opacity .3s var(--vfx-ease);
+}
+.vfx-direct i{
+  position:relative;width:8px;height:8px;border-radius:50%;background:var(--vfx-acquis);
+}
+/* L'onde est un anneau pré-peint dont on ne fait varier que scale + opacity. */
+.vfx-direct i::after{
+  content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--vfx-acquis);
+  animation:vfxOnde 1.8s var(--vfx-ease) infinite;
+}
+@keyframes vfxOnde{from{transform:scale(1);opacity:.8}to{transform:scale(2.6);opacity:0}}
+.vfx-direct.is-off{opacity:0}
+.labo-c .vfx-direct{margin-left:10px;vertical-align:1px}
+
+/* Le curseur piloté reçoit une lueur or discrète, retirée à la prise en main. */
+.vfx-auto{accent-color:var(--vfx-bleu)}
+.vfx-auto-on{accent-color:var(--vfx-or)}
+
+/* ═══ 2. ÉTAPES GUIDÉES ═════════════════════════════════════════════════════ */
+.vfx-etapes{margin:0;padding:0}
+.vfx-etapes-t{
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  font:700 12px/1.2 'Montserrat','Poppins',sans-serif;color:var(--vfx-navy);
+  margin:0 0 8px;text-transform:uppercase;letter-spacing:.8px;
+}
+.vfx-etapes-t b{font-variant-numeric:tabular-nums;color:var(--vfx-bleu)}
+/* Fil de progression : un trait, pas une boîte. */
+.vfx-prog{height:3px;border-radius:3px;background:rgba(20,37,84,.08);overflow:hidden;margin:0 0 14px}
+.vfx-prog i{
+  display:block;height:100%;border-radius:inherit;
+  background:linear-gradient(90deg,var(--vfx-bleu),var(--vfx-or));
+  transform-origin:left center;transform:scaleX(0);
+  transition:transform .6s var(--vfx-spring);
+}
+/* Étapes sans cadre : une pastille et du texte, reliées par un fil vertical. */
+.vfx-etape{
+  position:relative;display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;
+  padding:0 0 16px;transition:opacity .3s var(--vfx-ease);
+}
+.vfx-etape:not(:last-of-type)::after{
+  content:'';position:absolute;left:11px;top:26px;bottom:2px;width:2px;border-radius:2px;background:rgba(20,37,84,.1);
+}
+.vfx-etape p{margin:0;font:400 14.5px/1.5 Poppins,system-ui,sans-serif;color:#3B4158}
+.vfx-etape strong{display:block;font:600 14px/1.3 Poppins,sans-serif;color:var(--vfx-navy);margin-bottom:2px}
+.vfx-etape .vfx-coche{
+  width:24px;height:24px;border-radius:50%;border:2px solid rgba(20,37,84,.22);
+  display:grid;place-items:center;position:relative;background:var(--r-fond,#F6F8FC);
+}
+.vfx-etape .vfx-coche svg{width:14px;height:14px;opacity:0;transform:scale(.4) rotate(-20deg);
+  transition:transform .45s var(--vfx-spring), opacity .2s var(--vfx-ease)}
+/* Fond vert pré-peint, révélé par scale : rien à repeindre. */
+.vfx-etape .vfx-coche::before{
+  content:'';position:absolute;inset:-2px;border-radius:50%;background:var(--vfx-acquis);
+  transform:scale(0);transition:transform .4s var(--vfx-spring);
+}
+.vfx-etape.is-ok .vfx-coche::before{transform:scale(1)}
+.vfx-etape.is-ok .vfx-coche svg{opacity:1;transform:none;position:relative;color:#fff}
+.vfx-etape.is-courante .vfx-coche{border-color:var(--vfx-or)}
+.vfx-etape.is-attente{opacity:.55}
+
+/* ═══ 3. RETOUR DE QUIZ ═════════════════════════════════════════════════════ */
+.vfx-bon{animation:vfxBon .5s var(--vfx-spring) both}
+@keyframes vfxBon{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+.vfx-faux{animation:vfxFaux .42s var(--vfx-ease) both}
+@keyframes vfxFaux{
+  0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}80%{transform:translateX(2px)}
+}
+
+/* Étincelles : petits éclats or et bleu, lancés depuis le centre du bouton. */
+.vfx-eclats{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:9999}
+.vfx-eclat{
+  position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:2px;
+  animation:vfxEclat var(--d,700ms) cubic-bezier(.15,.7,.3,1) forwards;
+}
+@keyframes vfxEclat{
+  0%{transform:translate(0,0) rotate(0) scale(1);opacity:1}
+  100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.3);opacity:0}
+}
+
+/* Bandeau de score : il monte, le chiffre compte, la barre d'XP se remplit. */
+.vfx-score{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  color:var(--vfx-navy);border-top:1px solid rgba(20,37,84,.1);
+  padding:16px 0 0;margin:8px 0 0;
+  animation:vfxMonte .5s var(--vfx-spring) both;
+}
+@keyframes vfxMonte{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.vfx-score-n{font:800 34px/1 Georgia,serif;color:var(--vfx-bleu);font-variant-numeric:tabular-nums;min-width:2.6ch}
+.vfx-score-x{flex:1 1 220px}
+.vfx-score-x strong{display:block;font:700 16px/1.3 Poppins,sans-serif}
+.vfx-score-x span{font:400 13.5px/1.4 Poppins,sans-serif;color:#4D5163}
+.vfx-xp{height:4px;border-radius:4px;background:rgba(20,37,84,.08);overflow:hidden;margin-top:8px}
+.vfx-xp i{display:block;height:100%;background:var(--vfx-or);border-radius:inherit;
+  transform-origin:left center;transform:scaleX(0);transition:transform .9s var(--vfx-spring)}
+.vfx-xp-gain{
+  font:800 15px/1 'Montserrat',sans-serif;color:#8A6300;
+  animation:vfxGain 1.1s var(--vfx-ease) .35s both;
+}
+@keyframes vfxGain{0%{opacity:0;transform:translateY(8px)}30%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}
+
+/* ═══ 4. RESPECT DU RÉGLAGE SYSTÈME ═════════════════════════════════════════ */
+@media (prefers-reduced-motion:reduce){
+  .vfx-direct i::after{animation:none}
+  .vfx-bon,.vfx-faux,.vfx-score,.vfx-xp-gain{animation:none !important}
+  .vfx-prog i,.vfx-xp i,.vfx-etape .vfx-coche svg,.vfx-etape .vfx-coche::before{transition:none !important}
+  .vfx-eclats{display:none}
+}

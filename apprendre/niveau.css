@@ -28,6 +28,14 @@
 .nv-cx input{position:absolute;opacity:0;width:1px;height:1px}
 .nv-cx label:has(input:checked){background:var(--bleu);border-color:var(--bleu);color:#fff}
 .nv-cx label:has(input:focus-visible){outline:3px solid #1E499B;outline-offset:3px}
+.nv-cx label small{margin-left:8px;font-weight:400;font-size:13px;opacity:.8}
+.nv-mat .nv-cx+.nv-sg{margin-top:14px}
+.nv-sg{margin:0 0 8px;font:600 14px/1.35 var(--sans);color:#4D5163}
+.nv-sn{margin:12px 0 0;font-size:14px;line-height:1.5;color:#5F6B80}
+.bl-mat{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.bl-mat>li{padding:16px 18px;border:1.5px solid var(--bord);border-radius:14px;background:#fff}
+.bl-mat h3{margin:0 0 4px;font-size:16.5px;color:var(--nuit)}.bl-mat h3 small{font-weight:400;font-size:13.5px;color:#5F6B80;margin-left:6px}
+.bl-mat>li>p{margin:0;color:#4D5163}.bl-mat .bl-le{margin-top:10px}
 .nv-tx{width:100%;max-width:320px;min-height:46px;border:1.5px solid var(--bord);border-radius:12px;padding:10px 14px;font:16px var(--sans);color:var(--nuit)}
 .nv-err{color:#A3271B;font-weight:600;margin:12px 0 0}
 .nv-note{font-size:14px;color:#5F6B80;margin:14px 0 0;max-width:62ch}

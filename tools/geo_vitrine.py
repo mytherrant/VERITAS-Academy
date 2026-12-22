@@ -95,6 +95,7 @@ CENTRE = {
 # 18/12/2026 — ajouts, tous repris d'une phrase publiée (voir l'en-tête).
 CENTRE.update({
     'alternateName': ['VÉRITAS', 'VÉRITAS School', 'Centre VÉRITAS Douala'],
+    'founder': {'@type': 'Person', 'name': 'Mythe Errant'},   # confirmé par Jacques le 18/12/2026
     'foundingDate': '2026-07-24',          # « Début d'activité 24 juillet 2026 » (mentions légales)
     'foundingLocation': {'@type': 'Place', 'name': 'Douala, Cameroun'},
     'taxID': 'M072618875274L',             # NIU

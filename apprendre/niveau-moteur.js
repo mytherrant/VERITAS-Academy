@@ -86,7 +86,11 @@
       [7, "La méiose", "À partir d'une cellule diploïde, la méiose donne :", ["4 cellules haploïdes", "2 cellules diploïdes", "4 cellules diploïdes"], "Deux divisions pour une seule réplication : le nombre de chromosomes est divisé par deux."]
     ] },
     hg: { nom: "Histoire-géographie", mats: ["histoire", "geo"], q: [
-      [3, "Les repères du Cameroun", "La capitale politique du Cameroun est :", ["Yaoundé", "Douala", "Garoua"], "Douala est la capitale économique."],
+      [1, "Les points cardinaux", "Le soleil se lève :", ["à l'est", "à l'ouest", "au nord"], "Il se lève à l'est et se couche à l'ouest : c'est le premier repère pour s'orienter."],
+      [1, "L'Égypte ancienne", "La civilisation de l'Égypte ancienne est née le long :", ["du Nil", "du Niger", "du Congo"], "Les crues du Nil déposaient un limon fertile : l'Égypte est « un don du Nil »."],
+      [2, "Le relief du Cameroun", "Le point culminant du Cameroun est :", ["le mont Cameroun", "le mont Manengouba", "le plateau de l'Adamaoua"], "Le mont Cameroun, près de Buea, culmine à environ 4 100 m ; c'est un volcan actif."],
+      [2, "Les sources de l'historien", "Une pièce de monnaie ancienne trouvée lors de fouilles est, pour l'historien :", ["une source", "une légende", "une carte"], "Tout ce qui renseigne sur le passé (objet, écrit, récit oral) est une source."],
+      [3,"Les repères du Cameroun", "La capitale politique du Cameroun est :", ["Yaoundé", "Douala", "Garoua"], "Douala est la capitale économique."],
       [3, "L'organisation du territoire", "Combien de régions compte le Cameroun ?", ["10", "8", "12"], "Dix régions, de l'Extrême-Nord au Sud."],
       [4, "Le partage de l'Afrique", "La conférence de Berlin s'est tenue en :", ["1884-1885", "1914-1918", "1960"], "Les puissances européennes y fixent les règles du partage de l'Afrique."],
       [4, "La réunification", "La réunification du Cameroun date du :", ["1ᵉʳ octobre 1961", "1ᵉʳ janvier 1960", "20 mai 1972"], "Le 1ᵉʳ janvier 1960 est l'indépendance du Cameroun sous tutelle française."],
@@ -96,6 +100,41 @@
       [6, "Le développement", "L'IDH mesure :", ["la santé, l'éducation et le niveau de vie", "la superficie d'un pays", "le seul nombre d'usines"], "Indice de développement humain, compris entre 0 et 1."],
       [7, "L'ONU", "L'ONU est créée en :", ["1945", "1919", "1963"], "1919 : la SDN ; 1963 : l'Organisation de l'unité africaine."],
       [7, "La guerre froide", "La guerre froide oppose surtout :", ["les États-Unis et l'URSS", "la France et l'Allemagne", "la Chine et le Japon"], "Deux blocs, sans affrontement direct entre les deux puissances."]
+    ] },
+    /* 18/12/2026 — « tu as oublié les matières importantes comme la philo, allemand, espagnol… qui sont du
+       1er groupe et à fort coefficient » (Jacques). Philosophie dès la 2nde A, LV2 dès la 4e. */
+    philo: { nom: "Philosophie", mats: ["philo"], q: [
+      [5, "Le sens du mot philosophie", "Étymologiquement, « philosophie » signifie :", ["l'amour de la sagesse", "la science des étoiles", "l'art de bien parler"], "Du grec philein, aimer, et sophia, la sagesse."],
+      [5, "L'étonnement", "Pour Platon et Aristote, la philosophie commence par :", ["l'étonnement", "la peur", "l'obéissance"], "S'étonner de ce qui paraît évident, c'est commencer à questionner."],
+      [6, "Le doute méthodique", "« Je pense, donc je suis » est une formule de :", ["Descartes", "Socrate", "Marx"], "Descartes doute de tout, sauf d'une chose : pendant qu'il doute, il pense, donc il existe."],
+      [6, "Socrate", "« Connais-toi toi-même », que Socrate fait sienne, était inscrit :", ["au temple d'Apollon à Delphes", "dans la Bible", "sur les murs de l'Agora"], "Socrate en fait le point de départ de toute réflexion : savoir d'abord ce qu'on ignore."],
+      [7, "La dissertation philosophique", "Dans une dissertation de philosophie, l'introduction doit surtout :", ["poser le problème que soulève le sujet", "donner tout de suite la réponse définitive", "raconter la vie d'un philosophe"], "On amène le sujet, on pose le problème, on annonce le plan : la copie entière y répond."],
+      [7, "La liberté", "Pour Sartre, « l'homme est condamné à être libre » signifie :", ["il ne peut pas échapper à ses choix ni à leur responsabilité", "il est prisonnier de la société", "il n'est jamais vraiment libre"], "Même ne pas choisir est un choix : l'homme est responsable de ce qu'il fait de lui."],
+      [7, "La philosophie africaine", "Paulin Hountondji et Marcien Towa ont critiqué :", ["l'ethnophilosophie", "le doute cartésien", "la logique d'Aristote"], "Pour eux, une philosophie n'est pas la vision du monde implicite d'un peuple, mais une réflexion critique et argumentée."]
+    ] },
+    allemand: { nom: "Allemand", mats: ["allemand"], q: [
+      [3, "Se présenter", "Complète : « Ich … Paul. »", ["heiße", "heißt", "heißen"], "Avec « ich », le verbe se termine par -e : ich heiße."],
+      [3, "Le genre des noms", "Quel est l'article de « Mädchen » (la jeune fille) ?", ["das", "die", "der"], "Les noms en -chen sont toujours neutres : das Mädchen."],
+      [4, "La place du verbe", "Quelle phrase est correcte ?", ["Heute gehe ich in die Schule.", "Heute ich gehe in die Schule.", "Heute ich in die Schule gehe."], "Dans la phrase déclarative, le verbe conjugué est toujours en deuxième position."],
+      [4, "Le parfait", "Le parfait de « Ich spiele Fußball » est :", ["Ich habe Fußball gespielt.", "Ich bin Fußball gespielt.", "Ich habe Fußball spielen."], "Parfait : haben (ou sein) conjugué, et le participe passé à la fin."],
+      [5, "Les verbes de modalité", "Complète : « Ich … heute meine Hausaufgaben machen. »", ["muss", "musst", "müssen"], "Avec « ich », müssen devient « muss », et l'infinitif va à la fin."],
+      [5, "Mit et le datif", "Complète : « Ich fahre mit … Bus. »", ["dem", "den", "der"], "« mit » est toujours suivi du datif : der Bus devient mit dem Bus."],
+      [6, "La subordonnée", "Complète : « Ich lerne Deutsch, weil ich in Berlin … möchte. »", ["studieren", "studiere", "studiert"], "Après « weil », le verbe conjugué (möchte) va à la fin, juste après l'infinitif."],
+      [6, "Le prétérit", "Le prétérit de « Er geht » est :", ["Er ging.", "Er gehte.", "Er gegangen."], "gehen est irrégulier : ging, gegangen."],
+      [7, "Le passif", "« Das Haus wird gebaut » signifie :", ["On construit la maison.", "La maison construit.", "La maison a été vendue."], "werden + participe passé : c'est le passif."],
+      [7, "Le subjonctif II", "Complète : « Wenn ich Zeit hätte, … ich dich besuchen. »", ["würde", "werde", "wurde"], "Hypothèse : wenn + hätte, puis würde + infinitif."]
+    ] },
+    espagnol: { nom: "Espagnol", mats: ["espagnol"], q: [
+      [3, "Ser et estar", "Complète : « Yaundé … la capital de Camerún. »", ["es", "está", "hay"], "Pour définir ou identifier, on emploie ser ; estar sert à situer ou à dire un état."],
+      [3, "Le verbe gustar", "Complète : « A mí me … los mangos. »", ["gustan", "gusta", "gusto"], "gustar s'accorde avec ce qui plaît : los mangos, pluriel, donc gustan."],
+      [4, "Les verbes à diphtongue", "Complète : « Yo … (querer) un helado. »", ["quiero", "quero", "quieres"], "querer diphtongue : le e devient ie quand il est accentué, yo quiero."],
+      [4, "Le passé composé", "Complète : « Hoy nosotros … arroz con pescado. »", ["hemos comido", "habemos comido", "hemos comer"], "haber conjugué (hemos) + participe passé en -ido."],
+      [5, "Le passé simple", "Le passé simple de « ir » avec « él » est :", ["fue", "iba", "va"], "fue : passé simple ; iba : imparfait ; va : présent."],
+      [5, "L'obligation", "« Tengo que estudiar » signifie :", ["Je dois étudier.", "J'ai étudié.", "Je veux étudier."], "tener que + infinitif exprime l'obligation personnelle."],
+      [6, "Le subjonctif présent", "Complète : « Quiero que tú … (venir) mañana. »", ["vengas", "vienes", "vendrás"], "querer que est suivi du subjonctif : venir donne venga, vengas."],
+      [6, "Estar et l'état passager", "« Está enfermo » signifie :", ["Il est malade en ce moment.", "Il est de nature maladive.", "Il sera malade demain."], "estar exprime un état passager ; ser, une caractéristique durable."],
+      [7, "La concordance des temps", "Complète : « Me pidió que lo … (ayudar). »", ["ayudara", "ayude", "ayudaré"], "Verbe principal au passé (pidió) : subjonctif imparfait, ayudara."],
+      [7, "La condition irréelle", "Complète : « Si tuviera dinero, … un coche. »", ["compraría", "compraré", "compro"], "Si + subjonctif imparfait, puis le conditionnel."]
     ] }
   };
 
@@ -126,10 +165,87 @@
       sujet: "« Le téléphone aide l'élève plus qu'il ne le gêne. » Qu'en penses-tu ? Donne ton avis, un argument et un exemple.", lignes: "10 à 15 lignes", mots: 90 }
   };
 
-  /* ── Déroulé ── */
-  function domaines(c) {
-    var lit = / A$/.test(c);   // séries littéraires : l'histoire-géographie à la place des sciences
-    return ["francais", "maths", "anglais", lit ? "hg" : "sciences"];
+  /* ── Les matières de chaque classe (18/12/2026) ──
+     Celles que suit l'élève, d'après la progression officielle (progressions.js), et leur coefficient :
+     arrêté n° 92/22/MINESEC du 17 mars 2022, la table de « Mes notes » (VRT_RES.coefs ; le banc vérifie
+     que les deux concordent). Français = littérature + langue française ; LV2 = allemand, espagnol…
+     La 1re A n'a pas de table propre dans l'arrêté : celle de la 2nde A, comme dans « Mes notes ».
+     Le collège n'a pas de coefficients officiels. On n'y met ni EPS, ni travail manuel, ni arts :
+     l'élève ne vient pas chercher ici de l'aide pour ces matières. */
+  var LV2 = ["allemand", "espagnol", "italien", "chinois", "arabe"];
+  var COEFS = {
+    "A4|seconde": { francais: 5, anglais: 4, lv2: 3, philo: 2, histoire: 2, geo: 2, ecm: 2, info: 2, maths: 2, sciences: 1 },
+    "A4|terminale": { francais: 5, philo: 4, anglais: 4, lv2: 3, histoire: 2, geo: 2, ecm: 2, info: 2, maths: 2, sciences: 1 },
+    "C|seconde": { maths: 5, physique: 3, chimie: 3, info: 3, francais: 3, anglais: 3, svt: 2, histoire: 2, geo: 2, ecm: 1 },
+    "C|premiere": { maths: 6, physique: 4, francais: 3, anglais: 3, chimie: 2, info: 2, svt: 2, histoire: 2, philo: 1, ecm: 1 },
+    "C|terminale": { maths: 7, physique: 4, info: 4, francais: 3, anglais: 3, chimie: 2, svt: 2, philo: 2, geo: 2, ecm: 1 },
+    "D|premiere": { svt: 6, maths: 4, francais: 3, anglais: 3, physique: 2, chimie: 2, info: 2, philo: 2, histoire: 2, ecm: 1 },
+    "D|terminale": { svt: 6, maths: 4, physique: 3, francais: 3, anglais: 3, chimie: 2, info: 2, philo: 2, geo: 2, ecm: 1 }
+  };
+  var BAREME = { "2nde A": "A4|seconde", "1re A": "A4|seconde", "Tle A": "A4|terminale", "2nde C": "C|seconde", "1re C": "C|premiere", "Tle C": "C|terminale", "1re D": "D|premiere", "Tle D": "D|terminale" };
+  /* Matières de chaque classe, dans l'ordre d'affichage (le collège n'ayant pas de coefficients). */
+  function listeClasse(c) {
+    var r = RANG[c], s = (c.split(" ")[1] || "");
+    if (r <= 2) return ["francais", "maths", "anglais", "sciences", "histoire", "geo", "ecm", "info"];
+    if (r <= 4) return ["francais", "maths", "anglais", "svt", "pct", "histoire", "geo", "ecm", "info"].concat(LV2);
+    if (s === "A") return ["francais", "philo", "anglais"].concat(LV2, ["histoire", "geo", "maths", "ecm", "info"], r === 6 ? [] : ["sciences"]);
+    return ["maths", "physique", "chimie", "svt", "info", "francais", "anglais", "philo", "histoire", "geo", "ecm"]
+      .filter(function (m) { return !(m === "philo" && r === 5) && !(m === "geo" && r === 6) && !(m === "histoire" && r === 7); });
+  }
+  /* Les matières du 1er groupe, celles qui font l'examen : les grands coefficients de la série. */
+  function estForte(c, m) {
+    var r = RANG[c], s = (c.split(" ")[1] || "");
+    if (r <= 4) return ["francais", "maths", "anglais"].indexOf(m) >= 0;
+    if (s === "A") return ["francais", "anglais"].indexOf(m) >= 0 || LV2.indexOf(m) >= 0 || (m === "philo" && r >= 6);
+    if (s === "C") return ["maths", "physique", "chimie"].indexOf(m) >= 0;
+    return ["svt", "maths", "physique", "chimie"].indexOf(m) >= 0;
+  }
+  function coef(c, m) {
+    var t = COEFS[BAREME[c]]; if (!t) return null;
+    return t[LV2.indexOf(m) >= 0 ? "lv2" : m] || null;
+  }
+  /* [{ m, nom, coef, fort, d }] : les matières fortes d'abord, puis par coefficient décroissant. */
+  function matieres(c) {
+    if (!RANG[c]) return [];
+    var A = (W.VRT || {}).app, P = A && A.PAR_ID || {};
+    return listeClasse(c).map(function (m, i) {
+      return { m: m, nom: P[m] ? P[m].nom : m, coef: coef(c, m), fort: estForte(c, m), d: domaineDe(m), i: i };
+    }).sort(function (a, b) { return (b.fort - a.fort) || ((b.coef || 0) - (a.coef || 0)) || a.i - b.i; });
+  }
+  /* La matière → le domaine de questions qui la teste (null : pas encore de questions dans ce test). */
+  function domaineDe(m) {
+    if (DOMAINES[m]) return m;
+    for (var d in DOMAINES) if (DOMAINES[d].mats.indexOf(m) >= 0) return d;
+    return null;
+  }
+  function premierNiveau(d) { return Math.min.apply(null, DOMAINES[d].q.map(function (x) { return x[0]; })); }
+  /* Les matières qui inquiètent l'élève. Avant le 18/12/2026, une seule, et c'était un domaine. */
+  function soucisDe(R) {
+    var l = R && Array.isArray(R.soucis) ? R.soucis : R && R.souci ? [R.souci] : [];
+    return l.filter(function (x, i) { return typeof x === "string" && x && l.indexOf(x) === i; });
+  }
+
+  /* ── Déroulé ──
+     Le socle : français, mathématiques, anglais, et les sciences (l'histoire-géographie en série A) ;
+     la philosophie en Tle A, où elle pèse 4. Puis, au plus PLUS_SOUCIS domaines de plus, ceux des
+     matières qui inquiètent l'élève, s'il existe des questions de son niveau. */
+  var PLUS_SOUCIS = 2;
+  function domaines(c, soucis) {
+    var lit = / A$/.test(c), l = ["francais", "maths", "anglais", lit ? "hg" : "sciences"], plus = [];
+    if (lit && RANG[c] === 7) l.splice(1, 0, "philo");
+    (soucis || []).forEach(function (m) {
+      var d = domaineDe(m);
+      var suivie = listeClasse(c).indexOf(m) >= 0 || m === "hg";   // un ancien bilan nommait le domaine
+      if (d && suivie && l.indexOf(d) < 0 && plus.indexOf(d) < 0 && premierNiveau(d) <= RANG[c]) plus.push(d);
+    });
+    return l.concat(plus.slice(0, PLUS_SOUCIS));
+  }
+  /* Les matières qui inquiètent l'élève et que le test n'a pas pu évaluer : le bilan les oriente
+     vers ce qui existe (leçons, livrets, épreuves corrigées), ou le dit honnêtement. */
+  function nonTestees(R) {
+    var D = domaines(R.c, soucisDe(R)), P = ((W.VRT || {}).app || {}).PAR_ID || {};
+    return soucisDe(R).filter(function (m) { var d = domaineDe(m); return P[m] && (!d || D.indexOf(d) < 0); })
+      .map(function (m) { return { m: m, nom: P[m].nom, coef: coef(R.c, m), fort: estForte(R.c, m) }; });
   }
   function textePour(c) { return RANG[c] >= 5 ? TEXTES.lycee : TEXTES.college; }
   function borne(d, n) {
@@ -166,12 +282,15 @@
   }
   function etatLecture(n) { return n >= 3 ? "solide" : n === 2 ? "voie" : n === 1 ? "renforcer" : "priorite"; }
 
-  /* Domaines du plus urgent au moins urgent ; à égalité, celui qui inquiète l'élève passe devant. */
+  /* Domaines du plus urgent au moins urgent ; à égalité, celui qui inquiète l'élève passe devant,
+     puis celui qui pèse le plus à l'examen (le plus grand coefficient de ses matières). */
   function priorites(R) {
-    return domaines(R.c).map(function (d, i) {
-      return { d: d, nom: DOMAINES[d].nom, etat: etat(R.c, R.rep[d] || []), i: i };
+    var S = soucisDe(R), inq = function (d) { return S.some(function (m) { return domaineDe(m) === d; }); };
+    var poids = function (d) { return Math.max.apply(null, DOMAINES[d].mats.map(function (m) { return coef(R.c, m) || 0; }).concat(0)); };
+    return domaines(R.c, S).map(function (d, i) {
+      return { d: d, nom: DOMAINES[d].nom, etat: etat(R.c, R.rep[d] || []), i: i, souci: inq(d), coef: poids(d) };
     }).sort(function (a, b) {
-      return ETATS[a.etat].rang - ETATS[b.etat].rang || (b.d === R.souci) - (a.d === R.souci) || a.i - b.i;
+      return ETATS[a.etat].rang - ETATS[b.etat].rang || (b.souci - a.souci) || (b.coef - a.coef) || a.i - b.i;
     });
   }
 
@@ -256,7 +375,8 @@
 
   W.VRT = W.VRT || {};
   W.VRT.niveau = { RANG: RANG, NOM_RANG: NOM_RANG, DOMAINES: DOMAINES, REFLEXES: REFLEXES, TEXTES: TEXTES, ETATS: ETATS, PAR_DOMAINE: PAR_DOMAINE,
-    domaines: domaines, textePour: textePour, suivante: suivante, etat: etat, etatLecture: etatLecture, priorites: priorites,
+    domaines: domaines, textePour: textePour, COEFS: COEFS, BAREME: BAREME, LV2: LV2, PLUS_SOUCIS: PLUS_SOUCIS,
+    matieres: matieres, listeClasse: listeClasse, coef: coef, estForte: estForte, domaineDe: domaineDe, soucisDe: soucisDe, nonTestees: nonTestees, suivante: suivante, etat: etat, etatLecture: etatLecture, priorites: priorites,
     reperes: reperes, consigneRedaction: consigneRedaction, lireReponse: lireReponse, creneaux: creneaux,
     MENTIONS: MENTIONS, mention: mention, mentionConseillee: mentionConseillee, entrainement: entrainement };
 })(typeof window !== "undefined" ? window : globalThis);

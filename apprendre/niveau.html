@@ -8,10 +8,10 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="../VERITAS_favicon_512.png">
 <link rel="preload" href="/assets/polices/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="apprendre.css?v=s20261202c">
+<link rel="stylesheet" href="apprendre.css?v=s20261221m">
 <link rel="stylesheet" href="jeu.css?v=20261112v">
 <link rel="stylesheet" href="modele.css?v=20261120a">
-<link rel="stylesheet" href="niveau.css?v=20261217a">
+<link rel="stylesheet" href="niveau.css?v=20261218m">
 </head>
 <body class="eleve nv">
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -23,8 +23,8 @@
 
 <!-- Page LÉGÈRE : ni leçons ni progressions (4 Mo). C'est la première chose qu'ouvre un élève, souvent en 3G. -->
 <script src="/api/apprendre_config.php"></script>
-<script src="commun.js?v=z20261218a"></script>
-<script src="niveau-moteur.js?v=20261218b"></script>
+<script src="commun.js?v=z20261221t"></script>
+<script src="niveau-moteur.js?v=20261218m"></script>
 <script>
 (function () {
   "use strict";
@@ -51,15 +51,25 @@
       '<form novalidate>' +
       '<fieldset class="nv-ch"><legend>Tu es en quelle classe ?</legend>' + choix("c", A.CLASSES.map(function (x) { return [x, x]; }), c) + '</fieldset>' +
       '<fieldset class="nv-ch"><legend>Qu\'est-ce que tu veux le plus cette année ?</legend>' + choix("but", BUTS, "") + '</fieldset>' +
-      '<fieldset class="nv-ch"><legend>Quelle matière t\'inquiète ? <small>facultatif</small></legend><div id="nvSouci"></div></fieldset>' +
+      '<fieldset class="nv-ch nv-mat"><legend>Quelles matières t\'inquiètent ? <small>facultatif, plusieurs choix possibles</small></legend><div id="nvSouci"></div></fieldset>' +
       '<div class="nv-ch"><label class="nv-lab" for="nvPre">Ton prénom <small>facultatif</small></label><input class="nv-tx" id="nvPre" maxlength="30" autocomplete="given-name"></div>' +
       '<p class="nv-err" role="alert" hidden></p>' +
       '<div class="nv-act"><button class="nv-or" type="submit">Commencer mon test</button></div>' +
       '<p class="nv-note">Gratuit et sans compte. Ce n\'est pas une note : tu as le droit de ne pas savoir. Tes réponses restent dans cet appareil.</p></form>');
     var f = $("form");
+    /* 18/12/2026 — les matières de SA classe et de SA série, celles qui pèsent le plus d'abord, avec leur
+       coefficient officiel au lycée (« tu as oublié la philo, allemand, espagnol… svt, physique », Jacques). */
+    function coches() { return $$('input[name="souci"]:checked').map(function (x) { return x.value; }); }
     function soucis() {
-      var cl = (f.elements.c.value) || "3e";
-      $("#nvSouci").innerHTML = choix("souci", N.domaines(cl).map(function (d) { return [d, N.DOMAINES[d].nom]; }), "");
+      var cl = f.elements.c.value, garde = coches(), z = $("#nvSouci");
+      if (!cl) { z.innerHTML = '<p class="nv-sn">Choisis d\'abord ta classe : la liste suit les matières de ta classe et de ta série.</p>'; return; }
+      var L = N.matieres(cl), lyc = L.some(function (x) { return x.coef; });
+      var puce = function (x) { return '<label><input type="checkbox" name="souci" value="' + esc(x.m) + '"' + (garde.indexOf(x.m) >= 0 ? ' checked' : '') + '>' + esc(x.nom) + (x.coef ? '<small>coef. ' + x.coef + '</small>' : '') + '</label>'; };
+      var bloc = function (t, l) { return l.length ? '<p class="nv-sg">' + t + '</p><div class="nv-cx">' + l.map(puce).join("") + '</div>' : ''; };
+      z.innerHTML = bloc(lyc ? "Celles qui pèsent le plus en " + esc(cl) : "Les matières principales", L.filter(function (x) { return x.fort; })) +
+        bloc("Les autres matières", L.filter(function (x) { return !x.fort; })) +
+        '<p class="nv-sn">' + (lyc ? "Coefficients officiels de ta série (arrêté du 17 mars 2022). " : "") +
+        "Celles qui ont des questions ici s'ajoutent à ton test (" + N.PLUS_SOUCIS + " au plus) ; pour les autres, ton bilan te dira par où commencer.</p>";
     }
     soucis();
     f.addEventListener("change", function (e) { if (e.target.name === "c") soucis(); });
@@ -67,13 +77,14 @@
       e.preventDefault();
       var cl = f.elements.c.value, but = f.elements.but.value, err = $(".nv-err");
       if (!cl || !but) { err.hidden = false; err.textContent = !cl ? "Choisis ta classe pour commencer." : "Choisis ce que tu veux le plus cette année."; return; }
-      S = { v: 1, c: cl, but: but, souci: f.elements.souci ? f.elements.souci.value : "", pre: $("#nvPre").value.trim(), etape: "qcm", rep: {}, ref: [], lec: [], texte: "" };
+      var sc = coches();
+      S = { v: 1, c: cl, but: but, soucis: sc, souci: sc[0] || "", pre: $("#nvPre").value.trim(), etape: "qcm", rep: {}, ref: [], lec: [], texte: "" };
       A.ecrire("classe", cl); garder(); suite();
     });
   }
 
   /* ── 2. Les étapes ── */
-  var D = function () { return N.domaines(S.c); };
+  var D = function () { return N.domaines(S.c, N.soucisDe(S)); };
   function fait() { return D().reduce(function (n, d) { return n + (S.rep[d] || []).length; }, 0) + S.ref.length + S.lec.length; }
   function total() { return D().length * N.PAR_DOMAINE + N.REFLEXES.length + 3 + 1; }
   function avance(nom) {
@@ -181,7 +192,7 @@
       .then(function () { clearTimeout(fin); return red; });
   }
   function finir(red) {
-    A.ecrire("niveau", { v: 1, d: Date.now(), c: S.c, but: S.but, souci: S.souci, pre: S.pre, rep: S.rep, ref: S.ref, lec: S.lec, red: red });
+    A.ecrire("niveau", { v: 1, d: Date.now(), c: S.c, but: S.but, soucis: N.soucisDe(S), souci: S.souci, pre: S.pre, rep: S.rep, ref: S.ref, lec: S.lec, red: red });
     A.ecrire("niveauEnCours", null);
     location.href = "bilan.html?c=" + encodeURIComponent(S.c);
   }
