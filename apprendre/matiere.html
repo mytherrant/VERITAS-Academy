@@ -95,7 +95,7 @@ html:root body .ouj :is(.ouj-plus,.ouj-n){margin-left:24px}
 <script src="commun.js?v=z20261221t"></script>
 <script src="jeu.js?v=20261215a"></script>
 <script src="tuteur.js?v=s20261208pm"></script>
-<script src="calendrier.js?v=s20261222e"></script>
+<script src="calendrier.js?v=s20261223a"></script>
 <script>
 (function(){
   "use strict";
@@ -126,7 +126,7 @@ html:root body .ouj :is(.ouj-plus,.ouj-n){margin-left:24px}
   var TRIM={"Premier trimestre":PAL[0],"Deuxième trimestre":PAL[1],"Troisième trimestre":PAL[2]};
   function teinte(p){return '--k:'+p[0]+';--kp:'+p[1]}
   var chev='<span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>';
-  function ligne(l){var k=red[l[0]]; var et=k?(lus[k]?'<span class="et lu">'+(qz[k]?'Quiz '+qz[k][0]+'/'+qz[k][1]:'Lue')+'</span>':(LE[k].verrou?'<span class="et red">Début offert</span>':'<span class="et libre">Gratuit</span>')):'<span class="et av">Bientôt</span>';
+  function ligne(l){var k=red[l[0]]; var et=k?(lus[k]?'<span class="et lu">'+(qz[k]?'Quiz '+qz[k][0]+'/'+qz[k][1]:'Lue')+'</span>':(LE[k].verrou?'<span class="et red">Aperçu</span>':'<span class="et libre">Gratuit</span>')):'<span class="et av">Bientôt</span>';
     var rs=A.resLecon(c,M.id,l[0]); if(!k&&rs.length) et='';
     var tl=A.titreL(l[1]); if(!tl) return '';
     var corps='<span class="n">'+(l[0]||"")+'</span><span class="t">'+esc(tl)+'</span>'+et;
@@ -168,7 +168,7 @@ html:root body .ouj :is(.ouj-plus,.ouj-n){margin-left:24px}
     '</nav>'+
     /* 15/12/2026 « alléger » : « Début offert » n'est plus répété sur chaque leçon ; une ligne le dit une fois,
        seules les leçons « Gratuit » (l'exception) gardent leur étiquette. */
-    (Object.keys(red).some(function(n){return LE[red[n]]&&LE[red[n]].verrou})?'<p class="prog-leg">Chaque leçon s\'ouvre sur son début, offert ; celles marquées <b>Gratuit</b> sont en entier. Un pack ouvre la suite.</p>':'')+
+    (Object.keys(red).some(function(n){return LE[red[n]]&&LE[red[n]].verrou})?'<p class="prog-leg">Les objectifs de chaque leçon sont visibles par tous ; les leçons marquées <b>Gratuit</b> le sont en entier. Un pack ouvre les autres.</p>':'')+
     /* 13/11/2026 : les leçons d'abord, l'offre payante après (elle coupait la page en deux). */
     '<div id="liste"></div>'+
     /* l'encart des professeurs passe sous les leçons (14/11/2026) */
