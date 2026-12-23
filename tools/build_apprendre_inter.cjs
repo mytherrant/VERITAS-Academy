@@ -126,6 +126,24 @@ const complet = noms.map(f => [f, PRIVES.includes(f) ? lus(path.join(PRIV, f)) :
 const F = evaluer(complet);
 const err = [];
 const inter = Object.keys(F).filter(id => CLASSES.has(F[id].c) || RE_ID.test(id));
+/* Quiz : la bonne réponse ne doit pas rester à la même place dans toute la leçon (lecon.html ne mélange pas les
+   choix). Quand toutes les questions ont le même « b », on la déplace à la place (crc(id) + i) % nombre de choix,
+   les leurres gardant leur ordre. Déterministe ; le texte de la bonne réponse est vérifié inchangé. */
+const crc = t => { let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const POSITION = /\b(réponse|choix|option|proposition)\s+[abcdABCD1-4]\b|\b(première|deuxième|troisième|quatrième|dernière)\s+(réponse|proposition|option)/i;
+let repartis = 0;
+for (const id of inter) {
+  const q = F[id].quiz || [];
+  q.forEach((x, i) => { if (POSITION.test(x.e || "")) err.push(`${id} : l'explication de la question ${i + 1} cite une position`); });
+  if (q.length < 2 || new Set(q.map(x => x.b)).size > 1) continue;
+  q.forEach((x, i) => {
+    const bonne = x.r[x.b], autres = x.r.filter((_, k) => k !== x.b), nb = (crc(id) + i) % x.r.length;
+    autres.splice(nb, 0, bonne); x.r = autres; x.b = nb;
+    if (x.r[x.b] !== bonne) err.push(`${id} : question ${i + 1}, bonne réponse altérée`);
+  });
+  repartis++;
+}
+for (const id of inter) { const q = F[id].quiz || []; if (q.length > 2 && new Set(q.map(x => x.b)).size === 1) err.push(`${id} : bonne réponse toujours à la même place`); }
 for (const id of inter) if (!RE_ID.test(id)) err.push(`${id} : classe ${F[id].c} mais identifiant sans préfixe de classe (le dépouillement ne le verrait pas)`);
 
 /* ───────────── 3. Aperçus + suites ───────────── */
@@ -194,5 +212,6 @@ const dest = path.join(DEPOT, "uploads", "protected", "apprendre");
 fs.mkdirSync(dest, { recursive: true });
 for (const [id, s] of Object.entries(suites)) fs.writeFileSync(path.join(dest, id + ".json"), JSON.stringify(s));
 fs.writeFileSync(path.join(PRIV, "_complet.json"), JSON.stringify(Object.fromEntries(inter.map(id => [id, sansFn(F[id])]))));
+console.log(`quiz répartis : ${repartis} leçon(s)`);
 console.log(`${inter.length} leçons intermédiaires : ${libres} gratuites, ${payantes} à verrou ; ${coupes} appels retirés de ${PRIVES.length} fichiers publics.`);
 console.log(`Suites : ${dest}`);
