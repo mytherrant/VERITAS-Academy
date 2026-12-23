@@ -13,6 +13,30 @@
 <link rel="stylesheet" href="jeu.css?v=20261112v">
 <link rel="stylesheet" href="modele.css?v=20261120a">
 <link rel="stylesheet" href="relief3d.css?v=s20261216b">
+<style>
+/* 22/12/2026 — les épreuves par séquence, chacune montrée par l'en-tête de sa copie */
+.ep-ab{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 18px;padding:14px 18px;border-radius:14px;background:#FFF6DA;border:1.5px solid #FFE08A;color:#4D3A00;font-size:15px;line-height:1.5}
+.ep-ab p{margin:0;flex:1 1 320px}.ep-ab a{font-weight:700;white-space:nowrap}
+.ep-seqs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.ep-seqs button{min-height:40px;padding:6px 14px;border:1.5px solid #D9E0EC;border-radius:999px;background:#fff;color:#0C2A6A;font:600 14.5px var(--sans,inherit);cursor:pointer}
+.ep-seqs button[aria-pressed=true]{background:#1E499B;border-color:#1E499B;color:#fff}
+.ep-seqs button em{font-style:normal;font-weight:400;opacity:.75;margin-left:4px}
+.ep-seqs button b{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#FFC93C;color:#4D3A00;font-size:11.5px}
+.ep-sous{margin:18px 0 10px;font-size:16px;color:#001136}
+.ep-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ep-c{display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:14px;background:#fff;border:1.5px solid #E1E5EE;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.ep-c:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,17,54,.10)}
+.ep-c:focus-visible{outline:3px solid #1E499B;outline-offset:3px}
+.ep-m{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--cp,#F5F7FB);color:var(--c,#1E499B);font:700 13.5px var(--sans,inherit)}
+.ep-f{margin:12px 14px 0;padding:12px 12px 10px;border:1px solid #D6DCE8;border-radius:6px;background:repeating-linear-gradient(#fff 0 27px,#EEF2F8 27px 28px);font-family:Georgia,"Times New Roman",serif;text-align:center}
+.ep-f b{display:block;font-size:15.5px;letter-spacing:.02em;text-transform:uppercase;color:#001136}
+.ep-f span{display:block;margin-top:4px;font-size:13.5px;color:#2E3850}
+.ep-f i{display:block;margin-top:6px;font-style:normal;font-size:13px;color:#5F6B80;border-top:1px dashed #C8D0DE;padding-top:6px}
+.ep-p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:12px 14px;margin-top:auto;font-size:13px}
+.ep-p .o{color:#007E11;font-weight:600}.ep-p .x{padding:3px 9px;border-radius:999px;background:#EAE7F7;color:#352C72;font-weight:700}
+.ep-p .x.g{background:#E0F5E5;color:#00520B}
+@media (max-width:620px){.ep-g{grid-template-columns:1fr}.ep-ab{padding:12px 14px}}
+</style>
 </head>
 <body class="eleve">
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -27,8 +51,8 @@
 <script src="/api/apprendre_config.php"></script>
 <script src="scenes.js?v=s20261222a"></script>
 <script src="progressions.js?v=20261110g"></script>
-<script src="lecons.js?v=z20261222i"></script>
-<script src="ressources.js?v=20261217n"></script>
+<script src="lecons.js?v=z20261222p"></script>
+<script src="ressources.js?v=20261222q"></script>
 <script src="commun.js?v=z20261221t"></script>
 <script src="jeu.js?v=20261215a"></script>
 <script src="tuteur.js?v=s20261208pm"></script>
@@ -38,7 +62,7 @@
   var A=VRT.app,$=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))},esc=A.esc;
   var u=new URLSearchParams(location.search), c=u.get("c")||A.lire("classe","3e");
   if(A.CLASSES.indexOf(c)<0) c="3e";
-  var filtre=u.get("f")||"", groupe=u.get("g")||"", mat=u.get("m")||"";
+  var filtre=u.get("f")||"", groupe=u.get("g")||"", mat=u.get("m")||"", seqSel=u.get("sq")||"";
   A.ecrire("classe",c); A.rail($("#rail"),c,mat||null); A.chiffreSerie($("#serie"));
   document.title="Tout pour progresser · "+c+" | VÉRITAS";
 
@@ -76,8 +100,38 @@
     $("#filtres").innerHTML=groupe?'<button type="button" aria-pressed="'+(!filtre)+'" data-f="">Tout</button>'+dansG.map(function(f){return '<button type="button" style="'+f[5]+'" aria-pressed="'+(filtre===f[0])+'" data-f="'+f[0]+'">'+esc(f[1])+' <span class="cpt">'+parT[f[0]].length+'</span></button>'}).join(""):"";
     $$("#portes .porte").forEach(function(b){b.onclick=function(){var g=b.getAttribute("data-g");groupe=g;filtre="";adresse();rendu()}});
     $$("#filtres button").forEach(function(b){b.onclick=function(){filtre=b.getAttribute("data-f");adresse();rendu()}});
+    /* ── 22/12/2026 — « il faut que les élèves voient les en-têtes des épreuves, que ce soit classé en
+       séquences, pour les pousser à s'abonner ou à acheter à l'unité » (Jacques). Un onglet par séquence
+       (celle en cours ouverte d'abord), puis les examens blancs et les sujets officiels ; chaque épreuve
+       se montre par l'en-tête de sa copie, avec ce qui est offert et ce qui s'achète. ── */
+    function cleSeq(it){ return it.sq==null?(it.an?"off":"autre"):/^\d$/.test(String(it.sq))?String(it.sq):"blancs"; }
+    function nomSeq(k){ return /^\d$/.test(k)?"Séquence "+k:k==="blancs"?"Examens blancs":k==="off"?"Sujets officiels":"Autres épreuves"; }
+    function carteEp(id){
+      var it=VRT_RES.items[id], m=matiereDe(id), P=A.PAR_ID[m], en=it.en||[];
+      if(!en.length) return A.carteRes(id,m);
+      var paye=!!it.ab;
+      return '<a class="ep-c" href="'+esc(it.u)+'"'+(P?' style="--c:'+P.t[0]+';--cp:'+P.t[1]+'"':'')+'><span class="ep-m">'+(P?A.icoM(P,22):'')+esc(P?P.nom:"Épreuve")+'</span>'+
+        '<span class="ep-f"><b>'+esc(en[0])+'</b>'+(en[1]?'<span>'+esc(en[1])+'</span>':'')+(en[2]?'<i>'+esc(en[2])+'</i>':'')+'</span>'+
+        '<span class="ep-p"><span class="o">1ᵉʳ exercice offert</span><span class="x'+(paye?'':' g')+'">'+(paye?"150 F · ou avec un pack":"Gratuite")+'</span></span></a>';
+    }
+    function epreuves(ids){
+      var G={}; ids.forEach(function(i){var k=cleSeq(VRT_RES.items[i]); (G[k]=G[k]||[]).push(i)});
+      var ordre=["1","2","3","4","5","6","blancs","off","autre"].filter(function(k){return G[k]}), cur=String(A.seqEnCours||"");
+      if(ordre.indexOf(seqSel)<0) seqSel=ordre.indexOf(cur)>=0?cur:ordre[0];
+      var offre=(A.cfg.offre||{}).actif!==false, payes=ids.filter(function(i){return VRT_RES.items[i].ab}).length;
+      var h=(offre&&payes?'<div class="ep-ab"><p><b>Le premier exercice de chaque épreuve est offert.</b> La suite, le corrigé et le barème : <b>150 F l\'épreuve</b> (MTN MoMo, Orange Money), ou toutes les épreuves de ta classe avec un pack.</p><a href="/app.html#tarifs">Voir les packs ›</a></div>':'')+
+        '<div class="ep-seqs" role="group" aria-label="Choisir une séquence">'+ordre.map(function(k){return '<button type="button" data-sq="'+k+'" aria-pressed="'+(k===seqSel)+'">'+esc(nomSeq(k))+'<em>'+G[k].length+'</em>'+(k===cur?'<b>En ce moment</b>':'')+'</button>'}).join("")+'</div>';
+      var L=G[seqSel]||[];
+      if(seqSel==="blancs"){
+        var T={}; L.forEach(function(i){var q=String(VRT_RES.items[i].sq); (T[q]=T[q]||[]).push(i)});
+        h+=["t1","t2","t3","blanc"].filter(function(q){return T[q]}).map(function(q){return '<h3 class="ep-sous">'+(q==="blanc"?"Examen blanc de fin d'année":"Examens blancs du "+["","1ᵉʳ","2ᵉ","3ᵉ"][+q[1]]+" trimestre")+'</h3><div class="ep-g">'+T[q].map(carteEp).join("")+'</div>'}).join("");
+      } else if(/^\d$/.test(seqSel)) h+='<div class="ep-g">'+L.map(carteEp).join("")+'</div>';
+      else h+='<div class="res-g">'+L.map(function(i){return A.carteRes(i,matiereDe(i))}).join("")+'</div>';
+      return h;
+    }
     function famille(f){
       var ids=parT[f[0]], corps;
+      if(f[0]==="epreuve"&&ids.some(function(i){return VRT_RES.items[i].sq!=null})) return '<section class="res-fam" id="'+f[0]+'" style="'+f[5]+'"><h2><span class="res-p">'+A.si(f[2],22)+'</span>'+esc(f[1])+'</h2><p class="res-int">Les épreuves de chaque séquence et les examens blancs, au format de tes devoirs, avec corrigé et barème. Puis les sujets officiels de l\'examen.</p>'+epreuves(ids)+'</section>';
       /* longue liste : rangée par matière */
       var parM={}, ordre=[];
       ids.forEach(function(i){var m=matiereDe(i); if(!parM[m]){parM[m]=[];ordre.push(m)} parM[m].push(i)});
@@ -93,6 +147,7 @@
     $("#blocs").innerHTML=sortie||'<p class="vide">Rien à afficher ici pour l\'instant.</p>';
     /* 13/11/2026 « trop touffu » : 3 cartes par liste (6 quand une famille est choisie), le reste derrière « Voir plus ». */
     $$("#blocs .res-g").forEach(function(g){A.replier(g,g.parentNode.classList.contains("res-sm")?(filtre?3:2):filtre?8:4)});
+    $$("#blocs .ep-seqs button").forEach(function(b){b.onclick=function(){seqSel=b.getAttribute("data-sq");rendu();var z=$("#blocs .ep-seqs");if(z)z.scrollIntoView({block:"nearest"})}});
   }
   var M=mat&&A.PAR_ID[mat];
   $("#zone").innerHTML='<p class="ariane"><a href="index.html">Apprendre</a><span>›</span><a href="index.html?c='+encodeURIComponent(c)+'">'+esc(c)+'</a>'+(M?'<span>›</span><a href="matiere.html?c='+encodeURIComponent(c)+'&m='+mat+'">'+esc(M.nom)+'</a>':'')+'<span>›</span>Tout pour progresser</p>'+

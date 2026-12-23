@@ -255,10 +255,13 @@ vals.__page = 'accueil';
 // aux centres qui gonflent leurs chiffres. Laisser `effectif` à null n'invente
 // rien — la tuile s'affiche alors comme avant, sans la mention.
 // ⚠️ À RENSEIGNER PAR LE CENTRE, à partir des procès-verbaux de proclamation.
+// Session de juin 2026, chiffres communiqués par Jacques le 19/12/2026
+// (BEPC 40/40, Probatoire 54/70, BAC 52/80). Ils remplacent les taux sans
+// effectif annoncés jusque-là (69 % et 61 %). `admis` sert à la ligne de détail.
 const TAUX_REELS = {
-  'BEPC':         { taux: 100, effectif: null },
-  'Probatoire':   { taux: 69,  effectif: null },
-  'Baccalauréat': { taux: 61,  effectif: null }
+  'BEPC':         { taux: 100, effectif: 40, admis: 40 },
+  'Probatoire':   { taux: 77,  effectif: 70, admis: 54 },
+  'Baccalauréat': { taux: 65,  effectif: 80, admis: 52 }
 };
 let tauxManquants = [];
 vals.reussites = vals.reussites.filter(r => {
@@ -270,7 +273,7 @@ vals.reussites = vals.reussites.filter(r => {
   if (TAUX_REELS[r.examen] === undefined) { tauxManquants.push(r.examen); return false; }
   return true;
 }).map(r => {
-  const { taux: t, effectif } = TAUX_REELS[r.examen];
+  const { taux: t, effectif, admis } = TAUX_REELS[r.examen];
   const deg = Math.round(t / 100 * 360);
   const creux = r.anneau.match(/,(#[0-9A-Fa-f]{6}) \d+deg/);
   const fond = (creux ? creux[1] : '#E7EDF8');
@@ -278,9 +281,8 @@ vals.reussites = vals.reussites.filter(r => {
     taux: t + ' %',
     /* Le dénominateur rejoint la ligne de détail dès qu'il est connu :
        « Séries A, C, D et technique » devient « … · 31 candidats présentés ». */
-    detail: effectif ? r.detail + ' · ' + effectif + ' candidat'
-                       + (effectif > 1 ? 's' : '') + ' présenté'
-                       + (effectif > 1 ? 's' : '')
+    detail: effectif ? r.detail + ' · ' + (admis != null ? admis + ' admis sur ' + effectif + ' présenté' + (effectif > 1 ? 's' : '')
+                                                          : effectif + ' candidat' + (effectif > 1 ? 's' : '') + ' présenté' + (effectif > 1 ? 's' : ''))
                      : r.detail,
     /* L'anneau reste ÉCRIT REMPLI ici — c'est ce que voit un visiteur sans
        JavaScript, et c'est ce que lit un moteur de recherche. Les trois
@@ -2707,7 +2709,7 @@ if (OUT) { fs.writeFileSync(OUT, page); console.log('écrit      :', OUT, '—',
 
 console.log('');
 console.log('── Corrections ──');
-console.log('taux réels  : BEPC 100 % · Probatoire 69 % · BAC 61 % (anneaux recalculés)');
+console.log('taux réels  : BEPC 100 % (40/40) · Probatoire 77 % (54/70) · BAC 65 % (52/80), juin 2026 (anneaux recalculés)');
 console.log('taux MANQUANTS (aucune tuile construite) :', tauxManquants.join(', ') || 'aucun');
 console.log('ancres branchées :', Object.keys(ANCRES).length + 2, 'familles');
 console.log('ancres SANS destination :', ancresRestantes.join(' ') || 'aucune');

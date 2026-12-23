@@ -162,6 +162,13 @@ seqs.forEach(s => {
     items[id] = { t: "epreuve", ti: "Épreuve de la séquence " + s.seq + " · " + s.matiere, d: "Au format APC, sur les leçons de la séquence, avec corrigé et barème. Premier exercice ouvert à tous ; 150 F sans abonnement.", u: s.u, ab: 1 };
     rattacher(id, [s.classe, s.mat, s.rangs, /./]);
   }
+  /* 22/12/2026 — « il faut que les élèves voient les en-têtes des épreuves, classées en séquences, pour
+     les pousser à s'abonner ou à acheter à l'unité » (Jacques). sq : séquence (1-6), trimestre de l'examen
+     blanc (« t1 »…) ou « blanc » ; en : l'en-tête de la copie, tel qu'il figure dans la page. */
+  items[id].sq = tri ? "t" + tri[1] : s.seq === "blanc" ? "blanc" : +s.seq;
+  const ent = /<div class="sq-entete">([\s\S]*?)<\/div>/.exec(fs.readFileSync(path.join(R, s.u), "utf8"));
+  if (ent) items[id].en = [...ent[1].matchAll(/<span>([\s\S]*?)<\/span>/g)].map(x => x[1].replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/g, " ").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").trim()).filter(Boolean);
   ajoute(mat, s.classe + "|" + s.mat, id);
 });
 items.an_index = { t: "epreuve", ti: "Toutes les annales corrigées", d: "Les derniers sujets officiels, par matière et par session.", u: "/ressources/annales/", ab: 0, an: 1 };
