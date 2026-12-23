@@ -61,7 +61,7 @@
   }
   function appareil3D() {
     var o = [], i;
-    o.push({ f: "sphere", c: [0, 92, 0], r: [46, 40, 26], n: 20, m: 12, coul: "#EC407A" }, { f: "cylindre", c: [0, 38, 0], r: 15, r2: 24, h: 26, n: 16, coul: "#D81B60" }, { f: "cylindre", c: [0, -26, 0], r: 18, h: 60, n: 16, coul: "#F8BBD0", ec: [0, -30, 0] });
+    o.push({ f: "sphere", c: [0, 92, 0], r: [46, 40, 26], n: 20, m: 12, coul: "#EC407A" }, { f: "cylindre", c: [0, 38, 0], r: 15, r2: 24, h: 26, n: 16, coul: "#D81B60" }, { f: "cylindre", c: [0, -26, 0], r: 18, h: 64, n: 16, coul: "#F8BBD0", ec: [0, -30, 0] });
     [-1, 1].forEach(function (s) {
       for (i = 0; i < 9; i++) o.push({ f: "sphere", c: [s * (46 + i * 11), 112 + 14 * Math.sin(i / 8 * Math.PI) - (i > 6 ? (i - 6) * 7 : 0), 0], r: i > 6 ? 8 + (i - 6) * 1.5 : 7, coul: "#F06292", ombre: false, ec: [s * 24, 14, 0] });
       o.push({ f: "sphere", c: [s * 112, 74, 0], r: [21, 13, 13], n: 14, m: 9, coul: "#FFB74D", ec: [s * 50, -14, 0] });
