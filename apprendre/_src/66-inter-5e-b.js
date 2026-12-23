@@ -24,17 +24,9 @@
 
   /* ═══════════ CULTURES NATIONALES ═══════════ */
   /* ═══════════ LATIN ═══════════ */
-  /* (leçon intermédiaire : source privée) */
-
-  /* (leçon intermédiaire : source privée) */
-
-  /* (leçon intermédiaire : source privée) */
-
   /* ═══════════ SCIENCES ═══════════ */
   /* ═══════════ EPS ═══════════ */
   /* ═══════════ ARTS ═══════════ */
-  /* (leçon intermédiaire : source privée) */
-
   /* (leçon intermédiaire : source privée) */
 
   /* (leçon intermédiaire : source privée) */
