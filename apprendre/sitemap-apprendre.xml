@@ -358,10 +358,6 @@
 <url><loc>https://veritas-school.com/apprendre/cours/4e-arts-plastiques-intro.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/4e-arts-musicaux-intro.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/4e-arts-sceniques-intro.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-<url><loc>https://veritas-school.com/apprendre/cours/4e-tm-importance.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-<url><loc>https://veritas-school.com/apprendre/cours/4e-esf-notions.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-<url><loc>https://veritas-school.com/apprendre/cours/4e-esf-cycle-menstruel.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-<url><loc>https://veritas-school.com/apprendre/cours/4e-esf-appareil-masculin.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/4e-orientation-intelligences.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/4e-orientation-estime-de-soi.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/4e-orientation-temps-scolaire.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -521,6 +517,10 @@
 <url><loc>https://veritas-school.com/apprendre/cours/5e-tm-materiel-dessin.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/4e-tm-materiels.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/4e-tm-materiaux.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://veritas-school.com/apprendre/cours/4e-tm-importance.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://veritas-school.com/apprendre/cours/4e-esf-notions.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://veritas-school.com/apprendre/cours/4e-esf-cycle-menstruel.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://veritas-school.com/apprendre/cours/4e-esf-appareil-masculin.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/3e-fr-relative.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/3e-fr-ville-cruelle.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://veritas-school.com/apprendre/cours/3e-hist-partage.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
