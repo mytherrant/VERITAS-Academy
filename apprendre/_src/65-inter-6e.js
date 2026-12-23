@@ -31,8 +31,6 @@
   /* ═══════════ ANGLAIS ═══════════ */
   /* ═══════════ INFORMATIQUE ═══════════ */
   /* ═══════════ LANGUES NATIONALES ═══════════ */
-  /* (leçon intermédiaire : source privée) */
-
   /* ═══════════ CULTURES NATIONALES ═══════════ */
   /* ═══════════ LATIN ═══════════ */
   /* (leçon intermédiaire : source privée) */
