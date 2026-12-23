@@ -584,14 +584,14 @@
        assemble les morceaux. */
     if (integre) return {
       tete: entete(ie[0], ie[1], "Ma semaine", titre, sous), puces: puces, motive: motive,
-      liste: (lignes.length ? '<div class="ms-g">' + lignes.join("") + '</div>' + (debutOffert ? '<p class="prog-leg ms-leg">Chaque leçon s\'ouvre sur son début, offert. <a href="/app.html#tarifs">Un pack ouvre la suite</a>.</p>' : '') : '<p class="ms-vide">Rien de prévu pour ta classe cette semaine.</p>') + evBloc,
+      liste: (lignes.length ? '<div class="ms-g">' + lignes.join("") + '</div>' + (debutOffert ? '<p class="prog-leg ms-leg">Les objectifs de chaque leçon sont visibles par tous. <a href="/app.html#tarifs">Un pack ouvre le cours</a>.</p>' : '') : '<p class="ms-vide">Rien de prévu pour ta classe cette semaine.</p>') + evBloc,
       pied: '<div class="ms-pied"><div class="ms-as"><span class="ms-as-tab">' + si("i-lightbulb", 20) + 'Astuce de la semaine</span><p>' + esc(astuce) + '</p></div>' + cta + '</div>' +
         '<p class="ms-note">Semaine estimée d\'après la progression officielle du MINESEC et le calendrier 2026-2027 : ton professeur peut avoir un peu d\'avance ou de retard.</p>'
     };
     el.innerHTML = '<div class="ms-t">' + entete(ie[0], ie[1], "Ma semaine", titre, sous) +
       (puces.length ? '<div class="ms-ps">' + puces.join("") + '</div>' : '') + '</div>' +
       '<p class="ms-mot">' + esc(motive) + '</p>' +
-      (lignes.length ? '<div class="ms-g">' + lignes.join("") + '</div>' + (debutOffert ? '<p class="prog-leg ms-leg">Chaque leçon s\'ouvre sur son début, offert. <a href="/app.html#tarifs">Un pack ouvre la suite</a>.</p>' : '') : '<p class="ms-vide">Rien de prévu pour ta classe cette semaine.</p>') + evBloc +
+      (lignes.length ? '<div class="ms-g">' + lignes.join("") + '</div>' + (debutOffert ? '<p class="prog-leg ms-leg">Les objectifs de chaque leçon sont visibles par tous. <a href="/app.html#tarifs">Un pack ouvre le cours</a>.</p>' : '') : '<p class="ms-vide">Rien de prévu pour ta classe cette semaine.</p>') + evBloc +
       '<div class="ms-pied"><div class="ms-as"><span class="ms-as-tab">' + si("i-lightbulb", 20) + 'Astuce de la semaine</span><p>' + esc(astuce) + '</p></div>' + cta + '</div>' +
       '<p class="ms-note">Semaine estimée d\'après la progression officielle du MINESEC et le calendrier 2026-2027 : ton professeur peut avoir un peu d\'avance ou de retard.</p>';
     el.hidden = false;

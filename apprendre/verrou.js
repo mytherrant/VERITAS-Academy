@@ -1,5 +1,6 @@
 /* VÉRITAS — Apprendre : suite des leçons réservée aux abonnés.
-   Le début (objectifs, première partie) est dans les fichiers publics ; le reste
+   Un visiteur voit la situation de départ et les objectifs ; les titres des parties sont grisés
+   (23/12/2026, demande de Jacques). La 1re partie reste dans les fichiers publics ; le reste
    n'existe que sur le serveur et arrive par api/apprendre.php. Une réponse de refus
    ne se retente jamais : l'hébergeur bannit une IP pour trop de requêtes refusées. */
 (function (W) {
@@ -22,14 +23,14 @@
     if (s.denouement) L.denouement = s.denouement;
   }
 
-  /* cb(null) : leçon complète ; cb({raison}) : on affiche le début et le mur. */
+  /* cb(null) : leçon complète ; cb({raison}) : on affiche les objectifs et le mur. */
   /* Accès réglé par l'administration (01/12/2026, DB.paywall.acces.lecons via apprendre_config.php). */
   function acces() { var a = W.VRT_APP_CFG && W.VRT_APP_CFG.acces; return (a && a.lecons) || "normal"; }
   function ouvrir(L, cb) {
     var t = jeton(), ac = acces();
-    /* « Abonnés seulement » ou « Fermé » : le début offert se cache aussi (il reste
-       dans le fichier public — garde-fou de vitrine, la suite reste serveur). */
-    var cacher = function () { if (ac === "payant" || ac === "ferme") L.parties.forEach(function (p) { p.verrou = true; delete p.illus; }); };
+    /* Sans accès, l'aperçu s'arrête aux objectifs : toutes les parties se ferment, la 1re aussi
+       (elle reste dans le fichier public : garde-fou de vitrine, la suite reste serveur). */
+    var cacher = function () { L.parties.forEach(function (p) { p.verrou = true; delete p.illus; }); };
     var cb0 = cb; cb = function (e) { if (e) cacher(); cb0(e); };
     if (ac === "ferme" && !t) { cb({ raison: "ferme" }); return; }
     /* « Ouvert à tous » : le serveur sert la suite sans compte. */
@@ -50,9 +51,9 @@
   }
 
   var MSG = {
-    connexion: "Choisis une formule pour lire la suite. Déjà abonné ? Connecte-toi juste en dessous.",
+    connexion: "Choisis une formule pour lire le cours. Déjà abonné ? Connecte-toi juste en dessous.",
     identifiants: "Identifiant ou mot de passe incorrect. Vérifie-les puis réessaie.",
-    abonnement: "Ton compte n'a pas encore de formule active. Choisis-en une pour lire la suite.",
+    abonnement: "Ton compte n'a pas encore de formule active. Choisis-en une pour lire le cours.",
     non_depose: "Ta formule est bien active, mais cette leçon n'est pas encore disponible sur le serveur. Reviens un peu plus tard.",
     debit: "Trop de demandes en même temps depuis ce réseau. Réessaie dans une minute.",
     reseau: "La connexion a échoué. Vérifie ta connexion internet puis recharge la page.",
@@ -124,17 +125,14 @@
   }
 
   function mur(L, etat, A) {
-    var fermees = L.parties.filter(function (p) { return p.verrou; });
     var form = (etat.raison === "connexion" || etat.raison === "identifiants")
       ? '<details class="mur-cx"' + (etat.raison === "identifiants" ? " open" : "") + '><summary>Déjà abonné ? Je me connecte</summary>' +
         '<form class="mur-f" data-mur-form><label>Identifiant<input name="login" autocomplete="username" required></label>' +
         '<label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>' +
         '<button type="submit" class="btn-l">Lire la suite</button></form></details>'
       : "";   /* 14/11/2026 : replié sous l'offre, ouvert d'office après un identifiant refusé */
-    return '<section class="mur" aria-label="Suite réservée aux abonnés"><p class="mur-t">' + CADENAS + (/^matiere_/.test(etat.raison) ? 'Cette matière n\'est pas encore dans votre formule' : /^classe_/.test(etat.raison) ? 'Cette classe n\'est pas encore dans ta formule' : (etat.raison === "sequence" ? 'Cette séquence n\'est pas dans tes packs' : 'La suite de cette leçon est réservée aux abonnés')) + '</p>' +
+    return '<section class="mur" aria-label="Cours réservé aux abonnés"><p class="mur-t">' + CADENAS + (/^matiere_/.test(etat.raison) ? 'Cette matière n\'est pas encore dans votre formule' : /^classe_/.test(etat.raison) ? 'Cette classe n\'est pas encore dans ta formule' : (etat.raison === "sequence" ? 'Cette séquence n\'est pas dans tes packs' : 'Le cours de cette leçon est réservé aux abonnés')) + '</p>' +
       (/^matiere_/.test(etat.raison) ? blocMatiere(etat, A) : /^classe_/.test(etat.raison) ? blocClasse(etat, A) : (etat.raison === "sequence" ? blocSequence(etat, A) : '<p class="mur-m" data-mur-msg>' + A.esc(MSG[etat.raison] || MSG.reseau) + '</p>')) +
-      fermees.filter(function (p) { return p.illus; }).map(function (p) { return '<figure class="illus mur-schema">' + ((W.VRT_CM && W.VRT_CM.depuisSvg && W.VRT_CM.depuisSvg(p.illus.svg)) || p.illus.svg) + '<figcaption><b>Schéma offert</b> · ' + A.esc(p.t) + ' — ' + A.esc(p.illus.legende || "") + '</figcaption></figure>'; }).join("") +
-      (fermees.length ? '<ol class="mur-l">' + fermees.map(function (p) { return '<li>' + CADENAS + A.esc(p.t) + '</li>'; }).join("") + '</ol>' : "") +
       '<p class="mur-p">Avec ' + (L.labo ? 'un labo à manipuler, ' : '') + 'un entraînement corrigé au format de l\'examen, la fiche de révision et un quiz de ' + (L.nq || 0) + ' questions corrigées.</p>' +
       (form ? form : "") + A.offre(L.c, L.m, "lecon") + '</section>';
   }
