@@ -59,10 +59,6 @@
   /* ═══════════ TRAVAIL MANUEL ═══════════ */
   /* (leçon intermédiaire : source privée) */
 
-  /* (leçon intermédiaire : source privée) */
-
-  /* (leçon intermédiaire : source privée) */
-
   /* ═══════════ ESF ═══════════ */
   /* (leçon intermédiaire : source privée) */
 

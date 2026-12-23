@@ -37,8 +37,6 @@
   /* ═══════════ EPS ═══════════ */
   /* ═══════════ ARTS ═══════════ */
   /* ═══════════ TRAVAIL MANUEL ═══════════ */
-  /* (leçon intermédiaire : source privée) */
-
   /* ═══════════ ÉCONOMIE SOCIALE ET FAMILIALE ═══════════ */
   /* ═══════════ ORIENTATION-CONSEIL ═══════════ */
 })();
