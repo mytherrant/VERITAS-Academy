@@ -44,8 +44,8 @@
   var EXPO = [["dessins", 16, K.BLEU, "16 (40 %)"], ["peintures", 10, K.ROUGE, "10 (25 %)"], ["sculptures", 6, K.ORANGE, "6 (15 %)"], ["poteries", 5, K.VERT, "5 (12,5 %)"], ["objets décorés", 3, K.VIOLET, "3 (7,5 %)"]];
   function atelier3D() {
     return solFin(420, 220, "#CFD8DC", [[-100, 0, 35, 35], [100, 0, 35, 35]]).concat([{ f: "boite", c: [-100, 15, 0], d: [70, 30, 70], coul: "#ECEFF1", dessus: "#FFFFFF" }, { f: "boite", c: [-100, 70, 0], d: [50, 80, 40], coul: "#8D6E63", dessus: "#A1887F" },
-      { f: "boite", c: [-100, 125, 0], d: [30, 22, 26], coul: "#A1887F", dessus: "#BCAAA4", ec: [0, 50, 0] }, { f: "boite", c: [100, 15, 0], d: [70, 30, 70], coul: "#ECEFF1", dessus: "#FFFFFF" },
-      { f: "cylindre", c: [100, 30, 0], r: 26, h: 30, n: 16, coul: "#BF5B2C" }, { f: "cylindre", c: [100, 60, 0], r: 20, h: 22, n: 16, coul: "#D27D4B", ec: [0, 30, 0] }, { f: "cylindre", c: [100, 82, 0], r: 12, h: 14, n: 16, coul: "#E0A070", ec: [0, 60, 0] }]);
+      { f: "boite", c: [-100, 125, 0], d: [30, 22, 26], coul: "#A1887F", dessus: "#BCAAA4", ec: [-34, 4, 0] }, { f: "boite", c: [100, 15, 0], d: [70, 30, 70], coul: "#ECEFF1", dessus: "#FFFFFF" },
+      { f: "cylindre", c: [100, 30, 0], r: 26, h: 30, n: 16, coul: "#BF5B2C" }, { f: "cylindre", c: [100, 60, 0], r: 20, h: 22, n: 16, coul: "#D27D4B", ec: [0, 14, 0] }, { f: "cylindre", c: [100, 82, 0], r: 12, h: 14, n: 16, coul: "#E0A070", ec: [0, 28, 0] }]);
   }
   /* (leçon intermédiaire : source privée) */
 

@@ -1,6 +1,6 @@
 /* Leçons APPROFONDIES — lot 7b (23/12/2026) : 6e ESF r2, r3 ; 5e travaux manuels r2, r3.
    SOURCE PRIVÉE (apprendre_prive/sources_inter) : publiée par tools/build_apprendre_inter.cjs.
-   Repères de santé : OMS (alimentation du nourrisson ; normes de croissance, filles), CDC (sommeil du nourrisson).
+   Repères de santé : OMS (alimentation du nourrisson ; normes de croissance, filles ; moustiquaires, fiche paludisme), CDC (sommeil du nourrisson).
    Situations, personnages, prix et poids relevés : inventés. */
 (function () {
   "use strict";
@@ -65,7 +65,7 @@
   }
   function pots3D() {
     var o = [];
-    ROUE.forEach(function (q) { var a = q[2] * Math.PI / 180, x = 82 * Math.sin(a), z = 82 * Math.cos(a), h = q[3] ? 50 : 32, e = [x * 0.45, 0, z * 0.45];
+    ROUE.forEach(function (q) { var a = q[2] * Math.PI / 180, x = 82 * Math.sin(a), z = 82 * Math.cos(a), h = q[3] ? 50 : 32, e = [x * 0.3, 0, z * 0.3];
       o.push({ f: "cylindre", c: [x, 0, z], r: 25, h: h - 12, n: 24, coul: "#CFD8DC", ec: e }, { f: "cylindre", c: [x, h - 12, z], r: 25, h: 12, n: 24, coul: q[1], dessus: q[1], ec: e }); });
     return o;
   }
