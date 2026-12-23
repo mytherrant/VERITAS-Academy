@@ -32,10 +32,6 @@
 
   /* ═══════════ SCIENCES ═══════════ */
   /* ═══════════ EPS ═══════════ */
-  /* (leçon intermédiaire : source privée) */
-
-  /* (leçon intermédiaire : source privée) */
-
   /* ═══════════ ARTS ═══════════ */
   /* (leçon intermédiaire : source privée) */
 

@@ -33,12 +33,8 @@
   /* ═══════════ LANGUES NATIONALES ═══════════ */
   /* ═══════════ CULTURES NATIONALES ═══════════ */
   /* ═══════════ LATIN ═══════════ */
-  /* (leçon intermédiaire : source privée) */
-
   /* ═══════════ SCIENCES ═══════════ */
   /* ═══════════ EPS ═══════════ */
-  /* (leçon intermédiaire : source privée) */
-
   /* ═══════════ ARTS ═══════════ */
   /* (leçon intermédiaire : source privée) */
 
