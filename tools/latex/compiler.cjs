@@ -23,10 +23,10 @@ function tectonic() {
 
 /** Compile `texte` (source LaTeX complète) en <nom>-enonce.pdf et <nom>-corrige.pdf.
  *  Renvoie le nombre d'échecs (0 = les deux PDF sont écrits). */
-function compiler(texte, nom, sortie, dossierImages) {
+function compiler(texte, nom, sortie, dossierImages, modes, renommer) {
   fs.mkdirSync(sortie, { recursive: true });
   let echecs = 0;
-  for (const mode of ['enonce', 'corrige']) {
+  for (const mode of modes || ['enonce', 'corrige']) {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vrt-tex-'));
     const fichier = path.join(tmp, `${nom}-${mode}.tex`);
     fs.writeFileSync(fichier, `\\def\\VRTmode{${mode}}\n` + texte);
@@ -47,6 +47,8 @@ function compiler(texte, nom, sortie, dossierImages) {
       if (manque.length) { echecs++; console.error(`✗ ${nom}-${mode}.pdf : caractères absents de la police\n   ` + [...new Set(manque)].slice(0, 8).join('\n   ')); }
       else console.log(`✓ ${path.join(sortie, nom + '-' + mode + '.pdf')}` + (avert.length ? `  (${avert.length} ligne(s) trop longue(s))` : ''));
       if (!manque.length && fs.existsSync(log)) fs.unlinkSync(log);
+      // Aperçu : un seul PDF, nommé <id>.pdf (22/12/2026).
+      if (renommer && !manque.length) fs.renameSync(path.join(sortie, `${nom}-${mode}.pdf`), path.join(sortie, renommer));
     }
     fs.rmSync(tmp, { recursive: true, force: true });
   }

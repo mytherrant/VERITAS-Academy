@@ -10,6 +10,8 @@
  *     // Document réservé : charger() → Promise<ArrayBuffer> (requête authentifiée),
  *     // appelée au premier affichage de l'onglet ; fichier = nom proposé au téléchargement.
  *     telechargeable: true,     // défaut pour tous les documents
+ *     // Document non téléchargeable : action:function(){…} garde le bouton visible et l'appelle
+ *     // (achat, abonnement, PDF complet) ; verrou:true lui met un cadenas, titreAction son infobulle.
  *     hauteur: '78vh'           // hauteur de la zone des pages
  *   });
  *
@@ -47,6 +49,10 @@
     '.vlp-bt{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:8px;background:none;color:#fff;cursor:pointer;text-decoration:none}' +
     '.vlp-bt:hover,.vlp-bt:focus-visible{background:rgba(255,255,255,.12);outline:none}' +
     '.vlp-bt[disabled]{opacity:.35;cursor:default;background:none}' +
+    '.vlp-act{width:auto;gap:6px;padding:0 10px;font:600 13px Poppins,system-ui,sans-serif;background:#FFC93C;color:#2B2000}' +
+    '.vlp-act:hover,.vlp-act:focus-visible{background:#FFD866}' +
+    '.vlp-act.vlp-verrou{background:rgba(255,255,255,.14);color:#fff}.vlp-act.vlp-verrou:hover{background:rgba(255,255,255,.24)}' +
+    '@media (max-width:480px){.vlp-act span{display:none}}' +
     '.vlp-bt svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
     '.vlp-pages{position:relative;overflow:auto;padding:12px 8px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;overscroll-behavior:contain}' +
     '.vlp-feuille{position:relative;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);flex:0 0 auto;margin:0 auto}' +
@@ -66,7 +72,8 @@
     moins: '<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
     plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
     ouvrir: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
-    telecharger: '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
+    telecharger: '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+    cadenas: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
   };
 
   function esc(s) {
@@ -104,6 +111,7 @@
           '<button type="button" class="vlp-bt" data-a="plus" aria-label="Agrandir">' + ICONES.plus + '</button>' +
           '<a class="vlp-bt" data-a="ouvrir" target="_blank" rel="noopener" aria-label="Ouvrir dans un nouvel onglet">' + ICONES.ouvrir + '</a>' +
           '<a class="vlp-bt" data-a="telecharger" aria-label="Télécharger">' + ICONES.telecharger + '</a>' +
+          '<button type="button" class="vlp-bt vlp-act" data-a="action" style="display:none"></button>' +
         '</div>' +
         '<div class="vlp-pages" style="height:' + esc(this.hauteur) + '"></div>' +
       '</div></div>';
@@ -113,6 +121,8 @@
     this.elPages = q('.vlp-pages');
     this.elOuvrir = q('[data-a="ouvrir"]');
     this.elTelecharger = q('[data-a="telecharger"]');
+    this.elAction = q('[data-a="action"]');
+    this.elAction.addEventListener('click', function () { var d = self.docs[self.courant]; if (d && d.action) d.action(); });
     q('[data-a="moins"]').addEventListener('click', function () { self.zoomer(-1); });
     q('[data-a="plus"]').addEventListener('click', function () { self.zoomer(1); });
     Array.prototype.forEach.call(this.racine.querySelectorAll('.vlp-onglet'), function (b) {
@@ -137,6 +147,16 @@
     var dl = d.telechargeable == null ? this.telechargeable : d.telechargeable;
     this.elOuvrir.style.display = 'none';
     this.elTelecharger.style.display = 'none';
+    this.courant = i;
+    // Téléchargement réservé : le bouton reste là, avec son cadenas, et mène à l'achat.
+    var act = this.elAction;
+    act.style.display = !dl && d.action ? '' : 'none';
+    if (!dl && d.action) {
+      act.className = 'vlp-bt vlp-act' + (d.verrou ? ' vlp-verrou' : '');
+      act.innerHTML = (d.verrou ? ICONES.cadenas : ICONES.telecharger) + '<span>' + esc(d.libelleAction || 'Télécharger') + '</span>';
+      act.title = d.titreAction || '';
+      act.setAttribute('aria-label', d.titreAction || d.libelleAction || 'Télécharger');
+    }
     var jeton = ++this.jeton;
     if (this.pdf) { this.pdf.destroy(); this.pdf = null; }
     this.elPages.innerHTML = '<div class="vlp-msg">Chargement…</div>';

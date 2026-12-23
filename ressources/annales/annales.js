@@ -41,6 +41,7 @@
     if (Z && s && s.corrige) Z.innerHTML = '<details class="ax-cache"><summary>Afficher le corrigé (après avoir traité le sujet)</summary><div class="ax-corrige">' + s.corrige + "</div></details>";
     CHARGEE = true;
     verrouiller(false);
+    if (W.VRT_apercu) W.VRT_apercu();
   }
   function charger(corps, suite) {
     occupe(true);
@@ -254,7 +255,7 @@
      servis par api/apprendre.php sous le même verrou que la suite, et lus dans le
      lecteur du site (onglets, pages, zoom, téléchargement). Tant qu'un PDF n'est pas
      déposé sur le serveur, on retombe sur l'impression de la page. ── */
-  var LECTEUR = "/assets/lecteur-pdf.js?v=zoom2";   // changer v= à chaque modification du lecteur
+  var LECTEUR = "/assets/lecteur-pdf.js?v=apercu1";   // changer v= à chaque modification du lecteur
   function pdfServeur(nature) {
     var a = achatLu(), corps = a ? { action: "achat", id: ID, ref: a.ref, cle: a.cle, pdf: nature } : { id: ID, token: jeton(), pdf: nature };
     return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(corps) })
@@ -303,6 +304,28 @@
     });
   }
   function choixPdf() { if (SUITE) lecteurPdf(); else choixImpression(); }
+
+  /* ── APERÇU EN PDF (22/12/2026, demande de Jacques : « les épreuves sont censées s'afficher en
+     PDF LaTeX avec zoom, bouton de téléchargement bloqué pour les non abonnés »). En haut du sujet,
+     le lecteur du site montre l'aperçu compilé en LaTeX (en-tête et partie offerte, public :
+     ressources/sequentielles/apercu/<id>.pdf). Le bouton de téléchargement y reste, avec un
+     cadenas, et mène à l'achat ; une fois l'épreuve ouverte, il ouvre l'énoncé complet et le
+     corrigé en PDF (lecteurPdf, téléchargement compris). Le PDF complet n'est demandé qu'au clic :
+     il compte dans le quota du compte. ── */
+  var APX = D.querySelector(".sq-pdf[data-apercu]");
+  function apercu() {
+    if (!APX) return;
+    chargerLecteur().then(function (L) {
+      var ouvert = CHARGEE;
+      L.monter(APX, { hauteur: "min(78vh, 920px)", documents: [{
+        titre: "Aperçu", url: APX.getAttribute("data-apercu"), telechargeable: false, verrou: !ouvert,
+        libelleAction: ouvert ? "PDF complet et corrigé" : "Télécharger",
+        titreAction: ouvert ? "Ouvrir l'énoncé complet et le corrigé en PDF" : "Le téléchargement s'ouvre avec un abonnement, ou en achetant cette épreuve (" + PRIX + " F)",
+        action: function () { if (CHARGEE) { exiger(choixPdf); return; } if (!reprendre(apercu, false)) mur("connexion", apercu); }
+      }] });
+    }).catch(function () { APX.innerHTML = '<p class="sq-pdf-err">L\'aperçu PDF n\'a pas pu s\'afficher. Le sujet reste lisible en texte ci-dessous.</p>'; });
+  }
+  W.VRT_apercu = apercu;
   function choixImpression() {
     var f = fenetre('<h3>Télécharger en PDF</h3><p class="ax-fen-m">Dans la fenêtre qui s\'ouvre, choisis <b>« Enregistrer au format PDF »</b> comme imprimante.</p>' +
       '<button class="ax-btn ax-plein" type="button" data-c="0">Le sujet seul</button><button class="ax-btn" type="button" data-c="1">Le sujet et son corrigé</button>');
@@ -432,13 +455,14 @@
   OUT.querySelector("[data-a=pdf]").addEventListener("click", function () { exiger(choixPdf); });
   OUT.querySelector("[data-a=direct]").addEventListener("click", function () { exiger(composer); });
   var LIB = D.querySelector("[data-a=suite]");
-  var voir = function () { var x = D.querySelector(".sq-suite"); if (x && x.scrollIntoView) x.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  var voir = function () { var t = D.querySelector("details.sq-texte"); if (t) t.open = true; var x = D.querySelector(".sq-suite"); if (x && x.scrollIntoView) x.scrollIntoView({ behavior: "smooth", block: "start" }); };
   if (LIB) LIB.addEventListener("click", function () { exiger(voir); });
   var ACH = D.querySelector("[data-a=acheter]");
   if (ACH) ACH.addEventListener("click", function () { if (CHARGEE) { voir(); return; } if (!reprendre(voir, false)) mur("connexion", voir); });
   D.addEventListener("keydown", function (e) { if (e.key === "Escape") { fermer(); fermerPdf(); } });
   maj();
   verrouiller(true);
+  apercu();
   /* Épreuve déjà achetée sur cet appareil (ou paiement qui vient d'aboutir, retour de la
      page de paiement) : elle se rouvre sans rien demander. */
   if (SUITE && achatLu()) reprendre(null, true); else ouvrirSansBruit();
