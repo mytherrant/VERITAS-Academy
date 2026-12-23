@@ -12,7 +12,7 @@ Classes : 3e, 1re A, 1re C, 1re D, Tle A, Tle C, Tle D. Rangs du programme : **5
 | lecture | 105 | lecture méthodique ou suivie numérotée (« texte 3 ») : le texte est choisi par le professeur |
 | manquante | 1810 | vraie leçon du programme sans cours |
 
-Parmi les 2838 rangs rédigés, **1857 sont à aligner** : leur leçon n'a pas encore la structure des leçons approfondies (situation-problème résolue par indices, planches 2D/3D, dénouement chiffré).
+Parmi les 2838 rangs rédigés, **1760 sont à aligner** : leur leçon n'a pas encore la structure des leçons approfondies (situation-problème résolue par indices, planches 2D/3D, dénouement chiffré).
 
 ## Tableau par classe et par matière
 
@@ -20,9 +20,9 @@ Parmi les 2838 rangs rédigés, **1857 sont à aligner** : leur leçon n'a pas e
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | 3e | Français | 115 | 53 | 38 | 1 | 16 | **7** | **37** |
 | 3e | Anglais | 130 | 38 | 10 | 37 | 0 | **45** | **3** |
-| 3e | Mathématiques | 56 | 56 | 0 | 0 | 0 | **0** | **36** |
-| 3e | Physique-chimie-techno | 33 | 33 | 0 | 0 | 0 | **0** | **13** |
-| 3e | SVT | 55 | 55 | 0 | 0 | 0 | **0** | **36** |
+| 3e | Mathématiques | 56 | 56 | 0 | 0 | 0 | **0** | **0** |
+| 3e | Physique-chimie-techno | 33 | 33 | 0 | 0 | 0 | **0** | **0** |
+| 3e | SVT | 55 | 55 | 0 | 0 | 0 | **0** | **0** |
 | 3e | Histoire | 22 | 22 | 0 | 0 | 0 | **0** | **20** |
 | 3e | Géographie | 25 | 25 | 0 | 0 | 0 | **0** | **23** |
 | 3e | ECM | 21 | 21 | 0 | 0 | 0 | **0** | **19** |
@@ -64,7 +64,7 @@ Parmi les 2838 rangs rédigés, **1857 sont à aligner** : leur leçon n'a pas e
 | 1re C | Français | 84 | 56 | 16 | 1 | 9 | **2** | **56** |
 | 1re C | Anglais | 65 | 35 | 5 | 0 | 0 | **25** | **9** |
 | 1re C | Mathématiques | 95 | 95 | 0 | 0 | 0 | **0** | **84** |
-| 1re C | Physique | 24 | 24 | 0 | 0 | 0 | **0** | **6** |
+| 1re C | Physique | 24 | 24 | 0 | 0 | 0 | **0** | **0** |
 | 1re C | Chimie | 18 | 18 | 0 | 0 | 0 | **0** | **5** |
 | 1re C | SVT | 84 | 84 | 0 | 0 | 0 | **0** | **82** |
 | 1re C | Histoire | 26 | 26 | 0 | 0 | 0 | **0** | **26** |
@@ -76,7 +76,7 @@ Parmi les 2838 rangs rédigés, **1857 sont à aligner** : leur leçon n'a pas e
 | 1re D | Français | 84 | 56 | 16 | 1 | 9 | **2** | **56** |
 | 1re D | Anglais | 65 | 35 | 5 | 0 | 0 | **25** | **9** |
 | 1re D | Mathématiques | 50 | 50 | 0 | 0 | 0 | **0** | **40** |
-| 1re D | Physique | 24 | 24 | 0 | 0 | 0 | **0** | **6** |
+| 1re D | Physique | 24 | 24 | 0 | 0 | 0 | **0** | **0** |
 | 1re D | Chimie | 18 | 18 | 0 | 0 | 0 | **0** | **5** |
 | 1re D | SVT | 93 | 93 | 0 | 0 | 0 | **0** | **84** |
 | 1re D | Histoire | 26 | 26 | 0 | 0 | 0 | **0** | **26** |
@@ -401,62 +401,62 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | PGCD - algorithme des soustractions | rédigée, à aligner | 3e-maths-r01 (V) |
+| 1 | PGCD - algorithme des soustractions | rédigée | 3e-maths-r01 (V) |
 | 2 | PGDC- algorithme d’Euclide | rédigée | 3e-maths-r02 (V) |
 | 3 | Relation entre le PPCM et PGCD de deux entiers naturels | rédigée | 3e-maths-r03 (V) |
 | 4 | Propriété directe de Thalès | rédigée | 3e-maths-thales (L) |
 | 5 | Propriété réciproque de Thalès | rédigée | 3e-maths-r05 (V) |
 | 6 | Racines carrées d’un réel positif | rédigée | 3e-maths-racines (L) |
-| 7 | Ensemble des nombres réels | rédigée, à aligner | 3e-maths-r07 (V) |
-| 8 | Activités d'intégration | rédigée, à aligner | 3e-maths-r08 (V) |
+| 7 | Ensemble des nombres réels | rédigée | 3e-maths-r07 (V) |
+| 8 | Activités d'intégration | rédigée | 3e-maths-r08 (V) |
 | 9 | Somme et produit des nombres réels comportant un radical | rédigée | 3e-maths-r09 (V) |
 | 10 | Quotient des nombres réels comportant un radical | rédigée | 3e-maths-r10 (V) |
-| 11 | Puissances entières d'un nombre réel | rédigée, à aligner | 3e-maths-r11 (V) |
-| 12 | Comparaison de deux nombres réels comportant un radical | rédigée, à aligner | 3e-maths-r12 (V) |
-| 13 | Activités d'intégration | rédigée, à aligner | 3e-maths-r13 (V) |
-| 14 | Encadrement d'un nombre réel | rédigée, à aligner | 3e-maths-r14 (V) |
-| 15 | Intervalles de IR | rédigée, à aligner | 3e-maths-r15 (V) |
+| 11 | Puissances entières d'un nombre réel | rédigée | 3e-maths-r11 (V) |
+| 12 | Comparaison de deux nombres réels comportant un radical | rédigée | 3e-maths-r12 (V) |
+| 13 | Activités d'intégration | rédigée | 3e-maths-r13 (V) |
+| 14 | Encadrement d'un nombre réel | rédigée | 3e-maths-r14 (V) |
+| 15 | Intervalles de IR | rédigée | 3e-maths-r15 (V) |
 | 16 | Sinus, cosinus et tangente d’un angle aigu dans un triangle rectangle | rédigée | 3e-maths-r16 (V) |
 | 17 | Mesure d'un angle aigu et longueur d'un côté dans un triangle rectangle | rédigée | 3e-maths-r17 (V) |
-| 18 | Activités d'intégration | rédigée, à aligner | 3e-maths-r18 (V) |
-| 19 | Expression littérale | rédigée, à aligner | 3e-maths-r19 (V) |
-| 20 | Monômes et polynômes | rédigée, à aligner | 3e-maths-r20 (V) |
+| 18 | Activités d'intégration | rédigée | 3e-maths-r18 (V) |
+| 19 | Expression littérale | rédigée | 3e-maths-r19 (V) |
+| 20 | Monômes et polynômes | rédigée | 3e-maths-r20 (V) |
 | 21 | Développement et réduction d’une expression littérale | rédigée | 3e-maths-r21 (V) |
 | 22 | Factorisation d’une expression littérale | rédigée | 3e-maths-r22 (V) |
-| 23 | Fractions rationnelles | rédigée, à aligner | 3e-maths-r23 (V) |
+| 23 | Fractions rationnelles | rédigée | 3e-maths-r23 (V) |
 | 24 | Section d’un cône et éléments métriques | rédigée | 3e-maths-r24 (V) |
 | 25 | Section d’une pyramide et éléments métriques | rédigée | 3e-maths-r25 (V) |
-| 26 | Activités d'intégration | rédigée, à aligner | 3e-maths-r26 (V) |
-| 27 | Produit d’un vecteur par un nombre réel | rédigée, à aligner | 3e-maths-r27 (V) |
-| 28 | Vecteurs colinéaires ; vecteurs directeurs d’une droite. | rédigée, à aligner | 3e-maths-r28 (V) |
-| 29 | Coordonnées d’un vecteur AB | rédigée, à aligner | 3e-maths-r29 (V) |
+| 26 | Activités d'intégration | rédigée | 3e-maths-r26 (V) |
+| 27 | Produit d’un vecteur par un nombre réel | rédigée | 3e-maths-r27 (V) |
+| 28 | Vecteurs colinéaires ; vecteurs directeurs d’une droite. | rédigée | 3e-maths-r28 (V) |
+| 29 | Coordonnées d’un vecteur AB | rédigée | 3e-maths-r29 (V) |
 | 30 | Distance de deux points. | rédigée | 3e-maths-r30 (V) |
-| 31 | Condition de colinéarité | rédigée, à aligner | 3e-maths-r31 (V) |
-| 32 | Condition d’orthogonalité | rédigée, à aligner | 3e-maths-r32 (V) |
+| 31 | Condition de colinéarité | rédigée | 3e-maths-r31 (V) |
+| 32 | Condition d’orthogonalité | rédigée | 3e-maths-r32 (V) |
 | 33 | Equations de la forme ax+b=0 | rédigée | 3e-maths-r33 (V) |
-| 34 | Equations se ramenant à une équation du 1er degré à une inconnue dans IR | rédigée, à aligner | 3e-maths-r34 (V) |
-| 35 | Inéquations de la forme ax+b supérieur à 0 | rédigée, à aligner | 3e-maths-r35 (V) |
-| 36 | Activités d'intégration | rédigée, à aligner | 3e-maths-r36 (V) |
+| 34 | Equations se ramenant à une équation du 1er degré à une inconnue dans IR | rédigée | 3e-maths-r34 (V) |
+| 35 | Inéquations de la forme ax+b supérieur à 0 | rédigée | 3e-maths-r35 (V) |
+| 36 | Activités d'intégration | rédigée | 3e-maths-r36 (V) |
 | 37 | Équations cartésiennes d’une droite passant par deux points | rédigée | 3e-maths-r37 (V) |
-| 38 | Équations cartésiennes d’une droite de vecteur directeur donné. | rédigée, à aligner | 3e-maths-r38 (V) |
-| 39 | Équations cartésiennes d’une droite de coefficient directeur donné. | rédigée, à aligner | 3e-maths-r39 (V) |
-| 40 | Positions relatives de deux droites | rédigée, à aligner | 3e-maths-r40 (V) |
-| 41 | Équations du premier degré dans ℝ × ℝ | rédigée, à aligner | 3e-maths-r41 (V) |
+| 38 | Équations cartésiennes d’une droite de vecteur directeur donné. | rédigée | 3e-maths-r38 (V) |
+| 39 | Équations cartésiennes d’une droite de coefficient directeur donné. | rédigée | 3e-maths-r39 (V) |
+| 40 | Positions relatives de deux droites | rédigée | 3e-maths-r40 (V) |
+| 41 | Équations du premier degré dans ℝ × ℝ | rédigée | 3e-maths-r41 (V) |
 | 42 | Systèmes de deux équations du premier degré dans ℝ × ℝ | rédigée | 3e-maths-r42 (V) |
 | 43 | Angles inscrits et angles au centre associés | rédigée | 3e-maths-r43 (V) |
-| 44 | Angles inscrits interceptant le même arc | rédigée, à aligner | 3e-maths-r44 (V) |
-| 45 | Polygones réguliers particulier : triangle équilatéral ; hexagone régulier | rédigée, à aligner | 3e-maths-r45 (V) |
-| 46 | Polygones réguliers particulier : carré ; octogone régulier | rédigée, à aligner | 3e-maths-r46 (V) |
-| 47 | Activités d'intégration | rédigée, à aligner | 3e-maths-r47 (V) |
-| 48 | Regroupement en classe : classe modale ; fréquence d’une classe | rédigée, à aligner | 3e-maths-r48 (V) |
+| 44 | Angles inscrits interceptant le même arc | rédigée | 3e-maths-r44 (V) |
+| 45 | Polygones réguliers particulier : triangle équilatéral ; hexagone régulier | rédigée | 3e-maths-r45 (V) |
+| 46 | Polygones réguliers particulier : carré ; octogone régulier | rédigée | 3e-maths-r46 (V) |
+| 47 | Activités d'intégration | rédigée | 3e-maths-r47 (V) |
+| 48 | Regroupement en classe : classe modale ; fréquence d’une classe | rédigée | 3e-maths-r48 (V) |
 | 49 | Regroupement en classe : moyenne d’une série statistique | rédigée | 3e-maths-r49 (V) |
-| 50 | Représentations graphiques d’une série statistique regroupée en classes | rédigée, à aligner | 3e-maths-r50 (V) |
-| 51 | Image d’un point par une homothétie | rédigée, à aligner | 3e-maths-r51 (V) |
-| 52 | Agrandissement ; réduction | rédigée, à aligner | 3e-maths-r52 (V) |
+| 50 | Représentations graphiques d’une série statistique regroupée en classes | rédigée | 3e-maths-r50 (V) |
+| 51 | Image d’un point par une homothétie | rédigée | 3e-maths-r51 (V) |
+| 52 | Agrandissement ; réduction | rédigée | 3e-maths-r52 (V) |
 | 53 | Applications affines : images et antécédents ; sens de variation | rédigée | 3e-maths-r53 (V) |
-| 54 | Représentation graphique d’une application affine | rédigée, à aligner | 3e-maths-r54 (V) |
-| 55 | Applications affines par intervalles | rédigée, à aligner | 3e-maths-r55 (V) |
-| 56 | Activités d'intégration | rédigée, à aligner | 3e-maths-r56 (V) |
+| 54 | Représentation graphique d’une application affine | rédigée | 3e-maths-r54 (V) |
+| 55 | Applications affines par intervalles | rédigée | 3e-maths-r55 (V) |
+| 56 | Activités d'intégration | rédigée | 3e-maths-r56 (V) |
 
 </details>
 
@@ -469,33 +469,33 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 3 | Séance 3: Tableau de classification de Mendeleïev | rédigée | 3e-pct-r03 (V) |
 | 4 | Séance 4 : La mole | rédigée | 3e-pct-r04 (V) |
 | 5 | Séance 5 : réactions chimiques | rédigée | 3e-pct-r05 (V) |
-| 6 | Séance 6 : Les dangers des combustions | rédigée, à aligner | 3e-pct-r06 (V) |
+| 6 | Séance 6 : Les dangers des combustions | rédigée | 3e-pct-r06 (V) |
 | 7 | Séance 7 : Electrolyse et synthèse de l’eau | rédigée | 3e-pct-r07 (V) |
 | 8 | Séance 8 : Généralités sur les solutions aqueuses | rédigée | 3e-pct-r08 (V) |
 | 9 | Séance 9 : Notions de concentration molaire et de pH | rédigée | 3e-pct-ph (L) |
-| 10 | Séance 10 : Coupe simple d’un objet et étapes d’exécution | rédigée, à aligner | 3e-pct-r10 (V) |
-| 11 | Séance 11 : Définitions des notions | rédigée, à aligner | 3e-pct-r11 (V) |
-| 12 | Séance 12 : Quelques systèmes de transmission de mouvement | rédigée, à aligner | 3e-pct-r12 (V) |
+| 10 | Séance 10 : Coupe simple d’un objet et étapes d’exécution | rédigée | 3e-pct-r10 (V) |
+| 11 | Séance 11 : Définitions des notions | rédigée | 3e-pct-r11 (V) |
+| 12 | Séance 12 : Quelques systèmes de transmission de mouvement | rédigée | 3e-pct-r12 (V) |
 | 13 | Séance 13 : Définitions, avantages et inconvénients du système, méthodes de cor… | rédigée | 3e-pct-r13 (V) |
 | 14 | Séance 14 : Définitions, avantages et inconvénients des engrenages. | rédigée | 3e-pct-r14 (V) |
 | 15 | Séance 15 : Définitions des notions-Quelques machines simples | rédigée | 3e-pct-r15 (V) |
-| 16 | Séance 16 : Avantages et inconvénients des machines simples | rédigée, à aligner | 3e-pct-r16 (V) |
+| 16 | Séance 16 : Avantages et inconvénients des machines simples | rédigée | 3e-pct-r16 (V) |
 | 17 | Séance 17 : Définitions des notions-Description des modes de production et de t… | rédigée | 3e-pct-r17 (V) |
 | 18 | Séance 18 : Définitions des notions-Les dispositifs de visualisation | rédigée | 3e-pct-r18 (V) |
 | 19 | Séance 19 : Définitions et unités des notions- Instruments de mesure | rédigée | 3e-pct-r19 (V) |
 | 20 | Séance 20 : Expression de la puissance électrique pour un résistor | rédigée | 3e-pct-r20 (V) |
-| 21 | Séance 21 : Fonction d’un adaptateur-Fonction de transformation | rédigée, à aligner | 3e-pct-r21 (V) |
+| 21 | Séance 21 : Fonction d’un adaptateur-Fonction de transformation | rédigée | 3e-pct-r21 (V) |
 | 22 | Séance 22 : Définitions, composition et étapes de raffinage | rédigée | 3e-pct-r22 (V) |
-| 23 | Séance 23 : Principales utilisation- Lutte contre la pollution | rédigée, à aligner | 3e-pct-r23 (V) |
-| 24 | Séance 24 : Définitions et classifications- Utilisation et gestion. | rédigée, à aligner | 3e-pct-r24 (V) |
+| 23 | Séance 23 : Principales utilisation- Lutte contre la pollution | rédigée | 3e-pct-r23 (V) |
+| 24 | Séance 24 : Définitions et classifications- Utilisation et gestion. | rédigée | 3e-pct-r24 (V) |
 | 25 | Séance 25 : Définitions, classements | rédigée | 3e-pct-r25 (V) |
-| 26 | Séance 26 : Les éléments d’un moteur et leurs rôles | rédigée, à aligner | 3e-pct-r26 (V) |
-| 27 | Séance 27 :Définitions- Différence entre un moteur diésel et un moteur à essence | rédigée, à aligner | 3e-pct-r27 (V) |
+| 26 | Séance 26 : Les éléments d’un moteur et leurs rôles | rédigée | 3e-pct-r26 (V) |
+| 27 | Séance 27 :Définitions- Différence entre un moteur diésel et un moteur à essence | rédigée | 3e-pct-r27 (V) |
 | 28 | Séance 28 : Etude théorique et étude technique-Principe de fonctionnement | rédigée | 3e-pct-r28 (V) |
-| 29 | Séance 29 : Eléments essentiels, les parties d’une installation | rédigée, à aligner | 3e-pct-r29 (V) |
-| 30 | Séance 30 : Bornes d’une prise et fonctionnement d’un tournevis testeur. | rédigée, à aligner | 3e-pct-r30 (V) |
+| 29 | Séance 29 : Eléments essentiels, les parties d’une installation | rédigée | 3e-pct-r29 (V) |
+| 30 | Séance 30 : Bornes d’une prise et fonctionnement d’un tournevis testeur. | rédigée | 3e-pct-r30 (V) |
 | 31 | Séance 31 : Fonctions et reconnaissance des schémas. | rédigée | 3e-pct-r31 (V) |
-| 32 | Séance 32 : Définitions et dangers | rédigée, à aligner | 3e-pct-r32 (V) |
+| 32 | Séance 32 : Définitions et dangers | rédigée | 3e-pct-r32 (V) |
 | 33 | Séance 33 : Risques et dispositifs de sécurité. | rédigée | 3e-pct-r33 (V) |
 
 </details>
@@ -504,61 +504,61 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Prise de contact, présentation générale du programme annuel et évaluation diagn… | rédigée, à aligner | 3e-svt-r01 (V) |
+| 1 | Prise de contact, présentation générale du programme annuel et évaluation diagn… | rédigée | 3e-svt-r01 (V) |
 | 2 | Séance 1 : Ressemblances entre les individus : les caractères de l’espèce humai… | rédigée | 3e-svt-ressemblances (L) |
-| 3 | Séance 2 : Différences entre les individus : caractères héréditaires et caractè… | rédigée, à aligner | 3e-svt-r03 (V) |
+| 3 | Séance 2 : Différences entre les individus : caractères héréditaires et caractè… | rédigée | 3e-svt-r03 (V) |
 | 4 | Séance 3 : Localisation de l’information génétique : résultats d’expériences de… | rédigée | 3e-svt-r04 (V) |
 | 5 | Séance 4 : Nature de l’information génétique : notions de chromosome et d’ADN. | rédigée | 3e-svt-adn (L) |
-| 6 | TP N°1 : Mise en évidence du matériel génétique d’une cellule. | rédigée, à aligner | 3e-svt-r06 (V) |
-| 7 | TP N°2 : Conception des maquettes des paires de chromosomes homologues (monochr… | rédigée, à aligner | 3e-svt-r07 (V) |
+| 6 | TP N°1 : Mise en évidence du matériel génétique d’une cellule. | rédigée | 3e-svt-r06 (V) |
+| 7 | TP N°2 : Conception des maquettes des paires de chromosomes homologues (monochr… | rédigée | 3e-svt-r07 (V) |
 | 8 | Séance 5 : Nature de l’information génétique : chromosomes de l’espèce humaine. | rédigée | 3e-svt-r08 (V) |
-| 9 | TP N°3 : Conception de maquette d’un caryotype humain. | rédigée, à aligner | 3e-svt-r09 (V) |
+| 9 | TP N°3 : Conception de maquette d’un caryotype humain. | rédigée | 3e-svt-r09 (V) |
 | 10 | Séance 6 : Les gènes humains. | rédigée | 3e-svt-r10 (V) |
 | 11 | Séance 7 : Gènes et diversité humaine : étude d’un caractère : le groupe sangui… | rédigée | 3e-svt-r11 (V) |
-| 12 | TP N°4 : recherche des groupes sanguins du système ABO et du facteur rhésus. | rédigée, à aligner | 3e-svt-r12 (V) |
-| 13 | Séance 8 : Apprentissage de l’intégration. | rédigée, à aligner | 3e-svt-r13 (V) |
+| 12 | TP N°4 : recherche des groupes sanguins du système ABO et du facteur rhésus. | rédigée | 3e-svt-r12 (V) |
+| 13 | Séance 8 : Apprentissage de l’intégration. | rédigée | 3e-svt-r13 (V) |
 | 14 | Séance 9 : Différents groupes de microorganismes (bactéries, virus, champignons… | rédigée | 3e-svt-r14 (V) |
-| 15 | TP N°5 : Observation des microbes au microscope optique. | rédigée, à aligner | 3e-svt-r15 (V) |
+| 15 | TP N°5 : Observation des microbes au microscope optique. | rédigée | 3e-svt-r15 (V) |
 | 16 | Séance 10 : Mode de vie des microbes : reproduction. | rédigée | 3e-svt-r16 (V) |
-| 17 | Séance 11 : Mode de vie des microbes : nutrition et respiration. | rédigée, à aligner | 3e-svt-r17 (V) |
-| 18 | Séance 12 : Contamination par les microorganismes : différentes voies de pénétr… | rédigée, à aligner | 3e-svt-r18 (V) |
-| 19 | Séance 13 : Des pratiques pour éviter la contamination : asepsie, antisepsie et… | rédigée, à aligner | 3e-svt-r19 (V) |
-| 20 | TP N°6 : pratique de l’asepsie et de l’antisepsie. | rédigée, à aligner | 3e-svt-r20 (V) |
-| 21 | Séance 14 : La réponse immunitaire non spécifique : la peau, les muqueuses et l… | rédigée, à aligner | 3e-svt-r21 (V) |
+| 17 | Séance 11 : Mode de vie des microbes : nutrition et respiration. | rédigée | 3e-svt-r17 (V) |
+| 18 | Séance 12 : Contamination par les microorganismes : différentes voies de pénétr… | rédigée | 3e-svt-r18 (V) |
+| 19 | Séance 13 : Des pratiques pour éviter la contamination : asepsie, antisepsie et… | rédigée | 3e-svt-r19 (V) |
+| 20 | TP N°6 : pratique de l’asepsie et de l’antisepsie. | rédigée | 3e-svt-r20 (V) |
+| 21 | Séance 14 : La réponse immunitaire non spécifique : la peau, les muqueuses et l… | rédigée | 3e-svt-r21 (V) |
 | 22 | Séance 15 : La réponse immunitaire non spécifique : la réaction inflammatoire e… | rédigée | 3e-svt-r22 (V) |
 | 23 | Séance 16 : La réponse immunitaire spécifique : les différents types de lymphoc… | rédigée | 3e-svt-r23 (V) |
-| 24 | Séance 17 : Apprentissage de l’intégration | rédigée, à aligner | 3e-svt-r24 (V) |
+| 24 | Séance 17 : Apprentissage de l’intégration | rédigée | 3e-svt-r24 (V) |
 | 25 | Séance 18 : La multiplication du VIH dans l’organisme : les étapes du mécanisme… | rédigée | 3e-svt-r25 (V) |
-| 26 | Séance 19 : VIH/SIDA : différentes phases de la maladie, prévention et traiteme… | rédigée, à aligner | 3e-svt-r26 (V) |
-| 27 | Séance 20 : Apprentissage de l’intégration | rédigée, à aligner | 3e-svt-r27 (V) |
-| 28 | Séance 21 : Antibiothérapie et Sérothérapie : principe et définition. | rédigée, à aligner | 3e-svt-r28 (V) |
+| 26 | Séance 19 : VIH/SIDA : différentes phases de la maladie, prévention et traiteme… | rédigée | 3e-svt-r26 (V) |
+| 27 | Séance 20 : Apprentissage de l’intégration | rédigée | 3e-svt-r27 (V) |
+| 28 | Séance 21 : Antibiothérapie et Sérothérapie : principe et définition. | rédigée | 3e-svt-r28 (V) |
 | 29 | Séance 22 : Vaccinothérapie et Séro – Vaccinothérapie : principe et définition. | rédigée | 3e-svt-r29 (V) |
-| 30 | Séance 23 : Apprentissage de l’intégration | rédigée, à aligner | 3e-svt-r30 (V) |
+| 30 | Séance 23 : Apprentissage de l’intégration | rédigée | 3e-svt-r30 (V) |
 | 31 | Séance 24 : Siège de la circulation sanguine : les vaisseaux sanguins. | rédigée | 3e-svt-r31 (V) |
 | 32 | Séance 25 : Siège de la circulation sanguine : le cœur. | rédigée | 3e-svt-r32 (V) |
-| 33 | TP N°7 : Dissection d’un cœur de mammifère. | rédigée, à aligner | 3e-svt-r33 (V) |
-| 34 | Séance 26 : Hygiène de la circulation : les accidents de la circulation du sang… | rédigée, à aligner | 3e-svt-r34 (V) |
+| 33 | TP N°7 : Dissection d’un cœur de mammifère. | rédigée | 3e-svt-r33 (V) |
+| 34 | Séance 26 : Hygiène de la circulation : les accidents de la circulation du sang… | rédigée | 3e-svt-r34 (V) |
 | 35 | Séance 27 : Hygiène de la circulation: les accidents de l’appareil circulatoire… | rédigée | 3e-svt-r35 (V) |
-| 36 | Séance 28 : Hygiène de la circulation : les accidents de l’appareil circulatoir… | rédigée, à aligner | 3e-svt-r36 (V) |
-| 37 | TP N°8 : pratique les soins de premiers secours en cas d’ACV, en cas d’une hémo… | rédigée, à aligner | 3e-svt-r37 (V) |
+| 36 | Séance 28 : Hygiène de la circulation : les accidents de l’appareil circulatoir… | rédigée | 3e-svt-r36 (V) |
+| 37 | TP N°8 : pratique les soins de premiers secours en cas d’ACV, en cas d’une hémo… | rédigée | 3e-svt-r37 (V) |
 | 38 | Séance 29 : Anatomie de l’œil, anomalies et maladies de la vision (myopie, hype… | rédigée | 3e-svt-r38 (V) |
-| 39 | Séance 30 : Hygiène de la vision. | rédigée, à aligner | 3e-svt-r39 (V) |
-| 40 | Séance 31 : Apprentissage de l’intégration | rédigée, à aligner | 3e-svt-r40 (V) |
+| 39 | Séance 30 : Hygiène de la vision. | rédigée | 3e-svt-r39 (V) |
+| 40 | Séance 31 : Apprentissage de l’intégration | rédigée | 3e-svt-r40 (V) |
 | 41 | Séance 32 : Un exemple d’endémie : le paludisme (causes, manifestations et moye… | rédigée | 3e-svt-r41 (V) |
-| 42 | TP N°9 : utilisation de moustiquaires imprégnées. | rédigée, à aligner | 3e-svt-r42 (V) |
-| 43 | Séance 33 : Quelques exemples d’épidémies : la fièvre EBOLA, COVID 19, le cholé… | rédigée, à aligner | 3e-svt-r43 (V) |
-| 44 | Séance 34 : Apprentissage de l’intégration. | rédigée, à aligner | 3e-svt-r44 (V) |
+| 42 | TP N°9 : utilisation de moustiquaires imprégnées. | rédigée | 3e-svt-r42 (V) |
+| 43 | Séance 33 : Quelques exemples d’épidémies : la fièvre EBOLA, COVID 19, le cholé… | rédigée | 3e-svt-r43 (V) |
+| 44 | Séance 34 : Apprentissage de l’intégration. | rédigée | 3e-svt-r44 (V) |
 | 45 | Séance 35 : Manifestations, origine des séismes et méthodes d’évaluation de l’i… | rédigée | 3e-svt-r45 (V) |
-| 46 | Séance 36 : Localisation des séismes à l’échelle mondiale et prévision des séis… | rédigée, à aligner | 3e-svt-r46 (V) |
-| 47 | Séance 37 : Les causes des risques liés aux mouvements de terrains : les déform… | rédigée, à aligner | 3e-svt-r47 (V) |
-| 48 | Séance 38 : Les causes des risques liés aux mouvements de terrains : L’action m… | rédigée, à aligner | 3e-svt-r48 (V) |
-| 49 | Séance 39 : Les techniques de prévention et de protection des accidents liés au… | rédigée, à aligner | 3e-svt-r49 (V) |
-| 50 | Séance 40 : Apprentissage de l’intégration. | rédigée, à aligner | 3e-svt-r50 (V) |
+| 46 | Séance 36 : Localisation des séismes à l’échelle mondiale et prévision des séis… | rédigée | 3e-svt-r46 (V) |
+| 47 | Séance 37 : Les causes des risques liés aux mouvements de terrains : les déform… | rédigée | 3e-svt-r47 (V) |
+| 48 | Séance 38 : Les causes des risques liés aux mouvements de terrains : L’action m… | rédigée | 3e-svt-r48 (V) |
+| 49 | Séance 39 : Les techniques de prévention et de protection des accidents liés au… | rédigée | 3e-svt-r49 (V) |
+| 50 | Séance 40 : Apprentissage de l’intégration. | rédigée | 3e-svt-r50 (V) |
 | 51 | Séance 41 : Biodiversité dans les écosystèmes (forêt et savane) et interdépenda… | rédigée | 3e-svt-r51 (V) |
-| 52 | Séance 42 : Activités humaines détruisant les écosystèmes (feu de brousse, défo… | rédigée, à aligner | 3e-svt-r52 (V) |
-| 53 | Séance 43 : Restauration et conservation de la biodiversité d’un écosystème. | rédigée, à aligner | 3e-svt-r53 (V) |
-| 54 | TP N°10 : Pratique du reboisement. | rédigée, à aligner | 3e-svt-r54 (V) |
-| 55 | Séance 44 : Apprentissage de l’intégration. | rédigée, à aligner | 3e-svt-r55 (V) |
+| 52 | Séance 42 : Activités humaines détruisant les écosystèmes (feu de brousse, défo… | rédigée | 3e-svt-r52 (V) |
+| 53 | Séance 43 : Restauration et conservation de la biodiversité d’un écosystème. | rédigée | 3e-svt-r53 (V) |
+| 54 | TP N°10 : Pratique du reboisement. | rédigée | 3e-svt-r54 (V) |
+| 55 | Séance 44 : Apprentissage de l’intégration. | rédigée | 3e-svt-r55 (V) |
 
 </details>
 
@@ -2566,8 +2566,8 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | -Mesures des grandeurs physiques et chimiques du programme d’étude - Notion d’i… | rédigée, à aligner | 1re-c-physique-r01 (V) |
-| 2 | -Notion de modèle -Exemples de modèles utilisés en sciences physiques | rédigée, à aligner | 1re-c-physique-r02 (V) |
+| 1 | -Mesures des grandeurs physiques et chimiques du programme d’étude - Notion d’i… | rédigée | 1re-c-physique-r01 (V) |
+| 2 | -Notion de modèle -Exemples de modèles utilisés en sciences physiques | rédigée | 1re-c-physique-r02 (V) |
 | 3 | -Travail d’une force constante - Travail de la tension d’un ressort à réponse l… | rédigée | 1re-c-physique-r03 (V) |
 | 4 | -Puissance d’une force constante - Puissance d’un couple de force de moment con… | rédigée | 1re-c-physique-r04 (V) |
 | 5 | -Notion d’énergie cinétique -Théorème de l’énergie cinétique | rédigée | 1re-c-physique-r05 (V) |
@@ -2575,13 +2575,13 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 7 | -Notion d’énergie mécanique -Conservation de l’énergie mécanique | rédigée | 1re-c-physique-r07 (V) |
 | 8 | - Notion de chaleur - Mode de propagation de la chaleur | rédigée | 1re-c-physique-r08 (V) |
 | 9 | - Calorimètre - Mesure de la quantité de chaleur | rédigée | 1re-c-physique-r09 (V) |
-| 10 | -Notion de lentille mince -Caractéristiques d’une lentille mince -Distance foca… | rédigée, à aligner | 1re-c-physique-r10 (V) |
+| 10 | -Notion de lentille mince -Caractéristiques d’une lentille mince -Distance foca… | rédigée | 1re-c-physique-r10 (V) |
 | 11 | -Construction de l’image de l’objet à travers les lentilles minces -Relation de… | rédigée | 1re-c-physique-r11 (V) |
 | 12 | -L’œil humain L’œil réduit -Défauts d’accommodation de l’œil | rédigée | 1re-c-physique-r12 (V) |
 | 13 | -La loupe -Description - Principe de fonctionnement | rédigée | 1re-c-physique-r13 (V) |
-| 14 | -Description - Principe de fonctionnement | rédigée, à aligner | 1re-c-physique-r14 (V) |
-| 15 | -Puissance - Grossissement | rédigée, à aligner | 1re-c-physique-r15 (V) |
-| 16 | -Spectre d’absorption et émission -Spectre de la lumière blanche - Domaine des … | rédigée, à aligner | 1re-c-physique-r16 (V) |
+| 14 | -Description - Principe de fonctionnement | rédigée | 1re-c-physique-r14 (V) |
+| 15 | -Puissance - Grossissement | rédigée | 1re-c-physique-r15 (V) |
+| 16 | -Spectre d’absorption et émission -Spectre de la lumière blanche - Domaine des … | rédigée | 1re-c-physique-r16 (V) |
 | 17 | -Emission, absorption, diffusion -Energie d’un photon. | rédigée | 1re-c-physique-r17 (V) |
 | 18 | -Définition et schéma normalisé d’un générateur - Caractéristiques des dipôles … | rédigée | 1re-c-physique-r18 (V) |
 | 19 | normalisé d’un récepteur - Caractéristiques des dipôles récepteur | rédigée | 1re-c-physique-r19 (V) |
@@ -3188,8 +3188,8 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | -Mesures des grandeurs physiques et chimiques du programme d’étude - Notion d’i… | rédigée, à aligner | 1re-d-physique-r01 (V) |
-| 2 | -Notion de modèle -Exemples de modèles utilisés en sciences physiques | rédigée, à aligner | 1re-d-physique-r02 (V) |
+| 1 | -Mesures des grandeurs physiques et chimiques du programme d’étude - Notion d’i… | rédigée | 1re-d-physique-r01 (V) |
+| 2 | -Notion de modèle -Exemples de modèles utilisés en sciences physiques | rédigée | 1re-d-physique-r02 (V) |
 | 3 | -Travail d’une force constante - Travail de la tension d’un ressort à réponse l… | rédigée | 1re-d-physique-r03 (V) |
 | 4 | -Puissance d’une force constante - Puissance d’un couple de force de moment con… | rédigée | 1re-d-physique-r04 (V) |
 | 5 | -Notion d’énergie cinétique -Théorème de l’énergie cinétique | rédigée | 1re-d-physique-r05 (V) |
@@ -3197,13 +3197,13 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 7 | -Notion d’énergie mécanique -Conservation de l’énergie mécanique | rédigée | 1re-d-physique-r07 (V) |
 | 8 | - Notion de chaleur - Mode de propagation de la chaleur | rédigée | 1re-d-physique-r08 (V) |
 | 9 | - Calorimètre - Mesure de la quantité de chaleur | rédigée | 1re-d-physique-r09 (V) |
-| 10 | -Notion de lentille mince -Caractéristiques d’une lentille mince -Distance foca… | rédigée, à aligner | 1re-d-physique-r10 (V) |
+| 10 | -Notion de lentille mince -Caractéristiques d’une lentille mince -Distance foca… | rédigée | 1re-d-physique-r10 (V) |
 | 11 | -Construction de l’image de l’objet à travers les lentilles minces -Relation de… | rédigée | 1re-d-physique-r11 (V) |
 | 12 | -L’œil humain L’œil réduit -Défauts d’accommodation de l’œil | rédigée | 1re-d-physique-r12 (V) |
 | 13 | -La loupe -Description - Principe de fonctionnement | rédigée | 1re-d-physique-r13 (V) |
-| 14 | -Description - Principe de fonctionnement | rédigée, à aligner | 1re-d-physique-r14 (V) |
-| 15 | -Puissance - Grossissement | rédigée, à aligner | 1re-d-physique-r15 (V) |
-| 16 | -Spectre d’absorption et émission -Spectre de la lumière blanche - Domaine des … | rédigée, à aligner | 1re-d-physique-r16 (V) |
+| 14 | -Description - Principe de fonctionnement | rédigée | 1re-d-physique-r14 (V) |
+| 15 | -Puissance - Grossissement | rédigée | 1re-d-physique-r15 (V) |
+| 16 | -Spectre d’absorption et émission -Spectre de la lumière blanche - Domaine des … | rédigée | 1re-d-physique-r16 (V) |
 | 17 | -Emission, absorption, diffusion -Energie d’un photon. | rédigée | 1re-d-physique-r17 (V) |
 | 18 | -Définition et schéma normalisé d’un générateur - Caractéristiques des dipôles … | rédigée | 1re-d-physique-r18 (V) |
 | 19 | normalisé d’un récepteur - Caractéristiques des dipôles récepteur | rédigée | 1re-d-physique-r19 (V) |
