@@ -44,7 +44,5 @@
 
   /* (leçon intermédiaire : source privée) */
 
-  /* (leçon intermédiaire : source privée) */
-
   /* ═══════════ ORIENTATION-CONSEIL ═══════════ */
 })();
