@@ -74,6 +74,8 @@ FAITS = """\
 - Devis en ligne, réponse sous 2 h ouvrées : https://veritas-school.com/decouvrir/devis.html
 - Présentation complète, formules et questions fréquentes : https://veritas-school.com/decouvrir/soutien-scolaire-douala.html
 - Préparation aux examens : https://veritas-school.com/decouvrir/preparation-examens-douala.html
+- Entraînement des classes d'examen (3ᵉ, Première, Terminale) : plus de 600 épreuves de séquence et examens blancs, matière par matière, sans compter les annales officielles du BEPC, du Probatoire et du BAC : https://veritas-school.com/ressources/sequentielles/
+- Résultats des élèves du centre, session de juin 2026 : BEPC 40 admis sur 40 présentés (100 %), Probatoire 54 sur 70 (77 %), Baccalauréat 52 sur 80 (65 %).
 - Qui sommes-nous (VERITAS EDUCATION SARL, fondateur : Mythe Errant, RCCM CM-DLA-03-2026-B12-00729, début d'activité le 24 juillet 2026) : https://veritas-school.com/decouvrir/a-propos.html
 """
 

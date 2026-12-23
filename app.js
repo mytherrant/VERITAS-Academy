@@ -770,13 +770,14 @@ function defaultDB(){return{
   // v1.2.2 : statistiques VITRINE groupées par examen (panneau d'accueil, éditable admin)
   // v1.2.6 FIX : les taux ci-dessous étaient des données de démo (94/92/91…)
   // jamais remplacées par l'admin — affichées comme "résultats officiels" à de
-  // vrais visiteurs. Remplacées par les vrais chiffres 2025-2026 communiqués par
-  // Jacques (BEPC 100%, Probatoire 69%, BAC 61%). Pas de séries/mentions inventées :
+  // vrais visiteurs. Remplacées par les vrais chiffres de la session de juin 2026
+  // communiqués par Jacques le 19/12/2026 : BEPC 40/40 (100%), Probatoire 54/70
+  // (77%), BAC 52/80 (65%). Pas de séries/mentions inventées :
   // on n'affiche que ce qui est confirmé (cf. règle "base vide = rien affiché").
   statsVitrine:[
-    {ex:'BEPC',       taux:100, series:[], mentions:{}},
-    {ex:'Probatoire', taux:69,  series:[], mentions:{}},
-    {ex:'BAC',        taux:61,  series:[], mentions:{}},
+    {ex:'BEPC',       taux:100, presentes:40, admis:40, series:[], mentions:{}},
+    {ex:'Probatoire', taux:77,  presentes:70, admis:54, series:[], mentions:{}},
+    {ex:'BAC',        taux:65,  presentes:80, admis:52, series:[], mentions:{}},
   ],
   /* ⚠️ AUCUN RÉSULTAT D'EXAMEN N'EST FOURNI PAR DÉFAUT.
      Ce tableau contenait TROIS années scolaires complètes — 2022-2023,
@@ -786,8 +787,8 @@ function defaultDB(){return{
      depuis l'entrée « Résultats aux examens » du menu, colonne Parent.
      Deux de ces années sont antérieures à la fondation du centre.
      Les seuls chiffres confirmés par Jacques sont dans `statsVitrine`
-     ci-dessus : BEPC 100 %, Probatoire 69 %, BAC 61 %. Ils n'ont ni détail
-     par classe ni effectif, et on n'en fabrique pas.
+     ci-dessus : session de juin 2026, BEPC 40/40, Probatoire 54/70, BAC 52/80.
+     Ils n'ont pas de détail par classe, et on n'en fabrique pas.
      Une base vide affiche donc les taux confirmés et rien d'autre.
      L'administration remplit ce tableau quand elle a de vrais chiffres. */
   examResults:[],
@@ -1651,11 +1652,18 @@ function _migrateDB(){
   if(DB.statsVitrine && DB.statsVitrine.length){
     var _svBepc=DB.statsVitrine.find(function(s){return s&&s.ex==='BEPC';});
     var _svCap=DB.statsVitrine.find(function(s){return s&&s.ex==='CAP';});
-    if(_svBepc && _svBepc.taux===94 && _svCap && _svCap.taux===88){
+    var _svProb=DB.statsVitrine.find(function(s){return s&&s.ex==='Probatoire';});
+    var _svBac=DB.statsVitrine.find(function(s){return s&&s.ex==='BAC';});
+    /* Démo (94/88) ou anciens taux sans effectif (69/61, remplacés le 19/12/2026
+       par la session de juin 2026). Une saisie de l'administration, qui ne
+       porte pas exactement ces valeurs, n'est pas touchée. */
+    var _svDemo=_svBepc && _svBepc.taux===94 && _svCap && _svCap.taux===88;
+    var _svAncien=_svProb && _svProb.taux===69 && !_svProb.presentes && _svBac && _svBac.taux===61 && !_svBac.presentes;
+    if(_svDemo || _svAncien){
       DB.statsVitrine=[
-        {ex:'BEPC',       taux:100, series:[], mentions:{}},
-        {ex:'Probatoire', taux:69,  series:[], mentions:{}},
-        {ex:'BAC',        taux:61,  series:[], mentions:{}},
+        {ex:'BEPC',       taux:100, presentes:40, admis:40, series:[], mentions:{}},
+        {ex:'Probatoire', taux:77,  presentes:70, admis:54, series:[], mentions:{}},
+        {ex:'BAC',        taux:65,  presentes:80, admis:52, series:[], mentions:{}},
       ];
     }
   }
@@ -6082,14 +6090,14 @@ function vShowSec(sec,btn,_boot){
       var _st=(DB.statsVitrine||[]).filter(function(s){return s&&typeof s.taux==='number';});
       if(!_st.length) return '';
       return '<div class="vcard exam-card mb16" style="--exam-acc:#6A8DC7">'
-        +'<div class="fl2 fic fsb mb12"><div class="exam-year-chip">\uD83D\uDCC5 Taux confirmes par le centre</div></div>'
+        +'<div class="fl2 fic fsb mb12"><div class="exam-year-chip">\uD83D\uDCC5 Taux confirmes par le centre \u00b7 session de juin 2026</div></div>'
         +_st.map(function(s){var _fc=s.taux>=80?'#3A8F73':s.taux>=60?'#F59E0B':'#C46F6F';
           return '<div class="exam-row">'
             +'<div style="min-width:80px;font-weight:700;font-size:13px">'+_esc(s.ex||'')+'</div>'
             +'<div class="exam-bar"><div class="exam-fill" style="width:'+s.taux+'%;--exam-fill-c:'+_fc+'"></div></div>'
-            +'<div style="min-width:90px;text-align:right"><span class="mono bold" style="color:'+_fc+'">'+s.taux+'%</span></div>'
+            +'<div style="min-width:90px;text-align:right"><span class="mono bold" style="color:'+_fc+'">'+s.taux+'%</span>'+(s.presentes?'<div style="font-size:11px;color:var(--ink4)">'+(s.admis|0)+' / '+(s.presentes|0)+' admis</div>':'')+'</div>'
           +'</div>';}).join('')
-        +'<div style="font-size:12px;color:var(--ink4);margin-top:10px">Le detail par classe et par effectif n\'est pas publie : le centre n\'annonce que les taux qu\'il peut justifier.</div>'
+        +'<div style="font-size:12px;color:var(--ink4);margin-top:10px">Le detail par classe n\'est pas publie : le centre n\'annonce que les chiffres qu\'il peut justifier.</div>'
       +'</div>';})():''}
     ${DB.examResults.map((er,ei)=>{var _xa=['#6A8DC7','#6C56A6','#059669','#D97706','#0891B2','#AE5353'][ei%6];return`<div class="vcard exam-card mb16" style="--exam-acc:${_xa}">
       <div class="fl2 fic fsb mb12">
@@ -12307,6 +12315,7 @@ const ANAV=[
     {k:"suivi_epreuves",i:"📈",l:"Suivi scolaire — notes des épreuves"},
     {k:"classstats",i:"📊",l:"Statistiques de classe"},
     {k:"honneur",i:"🏆",l:"Tableau d'honneur"},
+    {k:"battle_admin",i:"⚔️",l:"Battle : gagnants à récompenser"},
     {k:"devoirs_admin",i:"📋",l:"Devoirs"},
     {k:"schedule",i:"▣",l:"Emploi du temps"},
     {k:"calendrier_admin",i:"📅",l:"Calendrier scolaire"}
@@ -12447,6 +12456,7 @@ const PT={
   suivi_epreuves:"Suivi scolaire",
   classstats:"Statistiques de classe",
   honneur:"Tableau d'honneur",
+  battle_admin:"Battle : gagnants à récompenser",
   devoirs_admin:"Gestion des devoirs",
   schedule:"Emploi du temps",
   // Personnel
@@ -12673,6 +12683,7 @@ function render(p){
     'nos-partenaires':pgInstitutionalShowcase,
     // v1.14 — Trophées VÉRITAS (côté centre) et cagnottes de scolarité.
     trophees_admin: (typeof pgTropheesAdmin==='function' ? pgTropheesAdmin : null),
+    battle_admin: (typeof pgBattleAdmin==='function' ? pgBattleAdmin : null),
     cagnottes: (typeof pgCagnottesAdmin==='function' ? pgCagnottesAdmin : null),
     // Super Admin
     superoverview:pgSuperOverview,cms:pgCMS,loginlog:pgLoginLog,allaccounts:pgAllAccounts,sacontrol:pgSAControl,
@@ -40413,30 +40424,62 @@ window._btCompte = function(c){
     + (c.client ? ' · <b style="color:#1F7A4D">client</b>' : ' · <b style="color:#AE5353">client : non</b>');
 };
 window._btPlace = function(r){ return r === 1 ? '1ʳᵉ place' : r + 'ᵉ place'; };
+/* 23/12/2026 — « vérifie bien côté admin » : la liste des gagnants n'avait AUCUNE
+   porte dans le menu de l'administration (seulement #battles ou les tuiles élève).
+   Elle devient une page du menu (Pédagogie › Battle), avec navigation par semaine. */
 window.mBattles = function(){
-  if(typeof iA==='function' && iA()) return _btGagnants();
+  if(typeof iA==='function' && iA()) return goTo('battle_admin');
   location.href = '/apprendre/battle.html';
 };
 window._btApi = function(corps){
   return fetch(_VRT_API + '/battle.php', { method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + ((DB.cloudConfig && DB.cloudConfig.secret) || '') },
     body: JSON.stringify(corps) }).then(function(r){ return r.json(); }).catch(function(){ return { ok:false }; });
 };
+/* Semaines ISO, heure du Cameroun : « 2026-W51 » ⇄ lundi de la semaine. */
+window._btSemaine = function(d){
+  var t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+  var j = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - j);
+  var a = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  var n = Math.ceil(((t - a) / 86400000 + 1) / 7);
+  return t.getUTCFullYear() + '-W' + String(n).padStart(2, '0');
+};
+window._btLundi = function(sem){
+  var m = /^(\d{4})-W(\d{2})$/.exec(sem || ''); if(!m) return null;
+  var q = new Date(Date.UTC(+m[1], 0, 4)), j = q.getUTCDay() || 7;
+  q.setUTCDate(q.getUTCDate() - j + 1 + (+m[2] - 1) * 7); return q;
+};
+window._btDecaler = function(sem, n){ var l = _btLundi(sem); if(!l) return sem; l.setUTCDate(l.getUTCDate() + 7 * n + 3); return _btSemaine(l); };
+window.pgBattleAdmin = function(){
+  if(typeof iA==='function' && !iA()) return (typeof na==='function'?na():'');
+  setTimeout(function(){ _btGagnants(window._btSemCourante || ''); }, 0);
+  return '<div class="pgt"><span class="pgt-ico"><svg class="vico vico-19" aria-hidden="true"><use href="#lc-award"/></svg></span>Battle d’Apprendre : gagnants à récompenser</div>'
+    + '<div class="card" style="padding:14px;margin-bottom:12px"><div class="s mb8">Seuls les comptes <b>clients</b> (formule active ou achat réglé) montent au podium. L’élève envoie son code de gain sur WhatsApp : vérifiez-le ici, contrôlez que le compte est toujours client, puis ajoutez le prix <b>sur ce compte</b>. « client : non » = ne rien remettre.</div>'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="btAdmCode" placeholder="Code de gain (10 caractères)" maxlength="12" style="flex:1;min-width:180px;text-transform:uppercase;letter-spacing:2px" onkeydown="if(event.key===\'Enter\')_btVerifier()"><button class="btn bi" onclick="_btVerifier()">Vérifier le code</button></div><div id="btAdmV" class="mt8"></div></div>'
+    + '<div id="btAdm" class="s mut">Chargement…</div>';
+};
 window._btGagnants = function(semaine){
-  M('Battle d’Apprendre','Gagnants à récompenser','<div id="btAdm" class="s mut">Chargement…</div>',
-    '<button class="btn bo" onclick="cm()">Fermer</button><a class="btn bi" href="/apprendre/battle.html" target="_blank" rel="noopener">Voir la page élève</a>', true);
+  var h = _ge('btAdm'); if(!h) return;
+  h.innerHTML = '<div class="s mut">Chargement…</div>';
   _btApi({ action:'gagnants', semaine: semaine || '' }).then(function(j){
-    var h = _ge('btAdm'); if(!h) return;
-    if(!j || !j.ok){ h.innerHTML = 'Liste indisponible (clé Cloud absente ou serveur injoignable).'; return; }
-    var lun = function(s){ var m = /^(\d{4})-W(\d{2})$/.exec(s); return m ? 'semaine ' + (+m[2]) + ' de ' + m[1] : s; };
-    var html = '<div class="s mb8">Gagnants de la <b>' + _esc(lun(j.semaine)) + '</b>. Seuls les comptes clients (formule active ou achat réglé) sont au podium. L’élève envoie son code de gain sur WhatsApp : vérifiez-le ci-dessous, contrôlez que le compte est toujours client, puis ajoutez le prix sur ce compte.</div>'
-      + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px"><input id="btAdmCode" placeholder="Code de gain (10 caractères)" maxlength="12" style="flex:1;min-width:180px;text-transform:uppercase;letter-spacing:2px"><button class="btn bi" onclick="_btVerifier()">Vérifier le code</button></div><div id="btAdmV"></div>';
-    if(!j.classes.length) html += '<div class="s mut">Aucune participation cette semaine-là.</div>';
+    h = _ge('btAdm'); if(!h) return;
+    if(!j || !j.ok){ h.innerHTML = '<div class="card" style="padding:14px">Liste indisponible : clé Cloud absente ou serveur injoignable.</div>'; return; }
+    window._btSemCourante = j.semaine;
+    var cour = _btSemaine(new Date()), lun = _btLundi(j.semaine);
+    var du = lun ? lun.toLocaleDateString('fr-FR', { day:'numeric', month:'long', timeZone:'UTC' }) : '';
+    var au = lun ? new Date(lun.getTime() + 6 * 86400000).toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric', timeZone:'UTC' }) : '';
+    var enCours = j.semaine === cour;
+    var html = '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px">'
+      + '<button class="btn bo sm" onclick="_btGagnants(_btDecaler(\'' + _esc(j.semaine) + '\',-1))">‹ Semaine d’avant</button>'
+      + '<b>Semaine du ' + _esc(du) + ' au ' + _esc(au) + '</b>' + (enCours ? ' <span class="xs2" style="color:#B45309;font-weight:700">en cours : podium provisoire, rien à remettre avant lundi</span>' : '')
+      + (enCours ? '' : '<button class="btn bo sm" onclick="_btGagnants(_btDecaler(\'' + _esc(j.semaine) + '\',1))">Semaine d’après ›</button>')
+      + '</div>';
+    if(!j.classes.length) html += '<div class="card" style="padding:14px;color:var(--ink3)">Aucune participation cette semaine-là.</div>';
     j.classes.forEach(function(c){
-      html += '<div class="card mt12"><div class="ct">' + _esc(c.classe) + ' · ' + c.participants + ' participant(s), dont ' + (c.primables || 0) + ' pouvant primer</div>'
-        + (c.podium.length ? '<div class="tw"><table><thead><tr><th>Rang</th><th>Pseudo</th><th>Score</th><th>Temps</th><th>Prix</th><th>Compte à créditer</th></tr></thead><tbody>'
-          + c.podium.map(function(p){ return '<tr><td>' + p.rang + '</td><td>' + _esc(p.pseudo) + '</td><td>' + p.s + '/10</td><td>' + p.t + ' s</td><td>' + _esc(p.prix) + '</td><td>' + _btCompte(p.compte) + '</td></tr>'; }).join('') + '</tbody></table></div>'
-          : '<div class="s mut">Personne n’a atteint le seuil du podium.</div>')
-        + (c.mois && c.mois.premier ? '<div class="s mt8">En tête de ' + _esc(c.mois.nom) + ' : <b>' + _esc(c.mois.premier.pseudo) + '</b> (' + c.mois.premier.pts + ' pts, ' + c.mois.premier.n + ' semaines) · prix du mois : ' + _esc(c.mois.premier.prix) + ' · compte : ' + _btCompte(c.mois.premier.compte) + '</div>' : '')
+      html += '<div class="card mt12" style="padding:14px"><div class="ct">' + _esc(c.classe) + ' · ' + c.participants + ' participant(s), dont ' + (c.primables || 0) + ' pouvant primer</div>'
+        + (c.podium.length ? '<div class="tw"><table><thead><tr><th>Place</th><th>Pseudo</th><th>Score</th><th>Temps</th><th>Prix</th><th>Compte à créditer</th></tr></thead><tbody>'
+          + c.podium.map(function(p){ return '<tr><td>' + _btPlace(p.rang) + '</td><td>' + _esc(p.pseudo) + '</td><td>' + p.s + '/10</td><td>' + p.t + ' s</td><td>' + _esc(p.prix) + '</td><td>' + _btCompte(p.compte) + '</td></tr>'; }).join('') + '</tbody></table></div>'
+          : '<div class="s mut">Aucun compte client n’a atteint le seuil du podium.</div>')
+        + (c.mois && c.mois.premier ? '<div class="s mt8">Grand prix de ' + _esc(c.mois.nom) + ', en tête : <b>' + _esc(c.mois.premier.pseudo) + '</b> (' + c.mois.premier.pts + ' pts, ' + c.mois.premier.n + ' semaines) · ' + _esc(c.mois.premier.prix) + ' · compte : ' + _btCompte(c.mois.premier.compte) + '<br><span class="xs2">À remettre une fois le mois terminé.</span></div>' : '')
         + '</div>';
     });
     h.innerHTML = html;
@@ -40449,7 +40492,7 @@ window._btVerifier = function(){
     if(!j || !j.ok){ o.innerHTML = '<div class="s" style="color:#AE5353">Vérification impossible.</div>'; return; }
     if(!j.trouve){ o.innerHTML = '<div class="s" style="color:#AE5353">Code inconnu.</div>'; return; }
     o.innerHTML = '<div class="card"><div class="s"><b>' + _esc(j.pseudo) + '</b> · ' + _esc(j.classe) + '</div>'
-      + (j.gains.length ? '<ul class="s" style="margin:6px 0 0 18px">' + j.gains.map(function(g){ return '<li>' + (g.type === 'mois' ? 'Mois de ' + _esc(g.periode) : _esc(g.periode)) + ' : ' + _btPlace(g.rang) + ' · ' + _esc(g.prix) + ' · compte : ' + _btCompte(g.compte) + '</li>'; }).join('') + '</ul>'
+      + (j.gains.length ? '<ul class="s" style="margin:6px 0 0 18px">' + j.gains.map(function(g){ return '<li>' + (g.type === 'mois' ? 'Mois de ' + _esc(g.periode) : (_btLundi(g.periode) ? 'Semaine du ' + _btLundi(g.periode).toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric', timeZone:'UTC' }) : _esc(g.periode))) + ' : ' + _btPlace(g.rang) + ' · ' + _esc(g.prix) + ' · compte : ' + _btCompte(g.compte) + '</li>'; }).join('') + '</ul>'
         : '<div class="s mut">Aucun prix gagné avec ce code.</div>') + '</div>';
   });
 };

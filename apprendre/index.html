@@ -274,6 +274,8 @@ html:root body .aujourdhui div.objectif{background:none!important;padding:0!impo
 .ms-ev p{margin:8px 0 12px 64px;font-size:15px;line-height:1.55;color:#4D5163}
 .ms-ev .ms-go{margin-left:64px}
 @media (max-width:620px){.ms-ev p,.ms-ev .ms-go{margin-left:0}}
+.ms-ep .ms-g{margin:4px 0 14px 64px}
+@media (max-width:620px){.ms-ep .ms-g{margin-left:0}}
 .aujourdhui .ma-semaine .ms-t .vt-n{display:none}
 .aujourdhui .ma-semaine .ms-t .vt .vt-x h2{font-size:21px}
 @media (max-width:560px){
@@ -408,13 +410,13 @@ html:root body .aujourdhui div.objectif{background:none!important;padding:0!impo
 <script src="scenes.js?v=s20261222a"></script>
 <script src="progressions.js?v=20261110g"></script>
 <script src="lecons.js?v=20261216a"></script>
-<script src="ressources.js?v=20261217n"></script>
+<script src="ressources.js?v=20261222q"></script>
 <script src="charge.js?v=9a495840"></script>
 <script src="commun.js?v=z20261221t"></script>
 <script src="jeu.js?v=20261215a"></script>
 <script src="tuteur.js?v=s20261208pm"></script>
 <script src="atelier.js?v=20261110a"></script>
-<script src="calendrier.js?v=s20261218e"></script>
+<script src="calendrier.js?v=s20261222e"></script>
 <script>
 (function(){
   "use strict";
@@ -528,7 +530,7 @@ html:root body .aujourdhui div.objectif{background:none!important;padding:0!impo
     $("#defi").hidden=!pool.length; var faits=0,bons=0;
     function question(){ if(!pool.length) return; var t=pool[Math.floor(Math.random()*pool.length)],x=t[1],L=LE[t[0]];
       var xm=A.melanger(x); $("#defiQ").innerHTML='<div class="q" data-bonne="'+xm.b+'"><p>'+x.q+'</p>'+xm.r.map(function(r){return '<button type="button">'+r+'</button>'}).join("")+'<div class="expl" hidden>'+(x.e||"")+' <a href="lecon.html?id='+t[0]+'">Revoir la leçon « '+esc(L.titre)+' »</a></div></div>';
-      $$("#defiQ button").forEach(function(btn,k){btn.addEventListener("click",function(){var qq=$("#defiQ .q");if(qq.dataset.fait)return;qq.dataset.fait=1;faits++;if(k===x.b){btn.classList.add("ok");bons++;if(VRT.jeu)VRT.jeu.defiReussi()}else{btn.classList.add("ko");$$("#defiQ button")[x.b].classList.add("ok");qq.classList.add("secoue")}$("#defiQ .expl").hidden=false;$("#defiS").textContent=bons+" bonne"+(bons>1?"s":"")+" réponse"+(bons>1?"s":"")+" sur "+faits+(faits>=3?(bons===faits?" · Sans faute !":" · Continue !"):"");if(faits===3&&bons===3)A.noterJour()})});
+      $$("#defiQ button").forEach(function(btn,k){btn.addEventListener("click",function(){var qq=$("#defiQ .q");if(qq.dataset.fait)return;qq.dataset.fait=1;faits++;if(k===xm.b){btn.classList.add("ok");bons++;if(VRT.jeu)VRT.jeu.defiReussi()}else{btn.classList.add("ko");$$("#defiQ button")[xm.b].classList.add("ok");qq.classList.add("secoue")}$("#defiQ .expl").hidden=false;$("#defiS").textContent=bons+" bonne"+(bons>1?"s":"")+" réponse"+(bons>1?"s":"")+" sur "+faits+(faits>=3?(bons===faits?" · Sans faute !":" · Continue !"):"");if(faits===3&&bons===3)A.noterJour()})});
       $("#defiS").textContent=faits?$("#defiS").textContent:"D'après « "+L.titre+" » ("+A.PAR_ID[L.m].nom+")."; }
     $("#defiN").onclick=question; question();
 
