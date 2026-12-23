@@ -12,7 +12,7 @@ Classes : 3e, 1re A, 1re C, 1re D, Tle A, Tle C, Tle D. Rangs du programme : **5
 | lecture | 105 | lecture méthodique ou suivie numérotée (« texte 3 ») : le texte est choisi par le professeur |
 | manquante | 1810 | vraie leçon du programme sans cours |
 
-Parmi les 2838 rangs rédigés, **1760 sont à aligner** : leur leçon n'a pas encore la structure des leçons approfondies (situation-problème résolue par indices, planches 2D/3D, dénouement chiffré).
+Parmi les 2838 rangs rédigés, **1682 sont à aligner** : leur leçon n'a pas encore la structure des leçons approfondies (situation-problème résolue par indices, planches 2D/3D, dénouement chiffré).
 
 ## Tableau par classe et par matière
 
@@ -63,9 +63,9 @@ Parmi les 2838 rangs rédigés, **1760 sont à aligner** : leur leçon n'a pas e
 | 1re A | Orientation-conseil | 31 | 25 | 0 | 0 | 0 | **6** | **0** |
 | 1re C | Français | 84 | 56 | 16 | 1 | 9 | **2** | **56** |
 | 1re C | Anglais | 65 | 35 | 5 | 0 | 0 | **25** | **9** |
-| 1re C | Mathématiques | 95 | 95 | 0 | 0 | 0 | **0** | **84** |
+| 1re C | Mathématiques | 95 | 95 | 0 | 0 | 0 | **0** | **42** |
 | 1re C | Physique | 24 | 24 | 0 | 0 | 0 | **0** | **0** |
-| 1re C | Chimie | 18 | 18 | 0 | 0 | 0 | **0** | **5** |
+| 1re C | Chimie | 18 | 18 | 0 | 0 | 0 | **0** | **0** |
 | 1re C | SVT | 84 | 84 | 0 | 0 | 0 | **0** | **82** |
 | 1re C | Histoire | 26 | 26 | 0 | 0 | 0 | **0** | **26** |
 | 1re C | ECM | 18 | 18 | 0 | 0 | 0 | **0** | **18** |
@@ -75,9 +75,9 @@ Parmi les 2838 rangs rédigés, **1760 sont à aligner** : leur leçon n'a pas e
 | 1re C | Orientation-conseil | 31 | 25 | 0 | 0 | 0 | **6** | **0** |
 | 1re D | Français | 84 | 56 | 16 | 1 | 9 | **2** | **56** |
 | 1re D | Anglais | 65 | 35 | 5 | 0 | 0 | **25** | **9** |
-| 1re D | Mathématiques | 50 | 50 | 0 | 0 | 0 | **0** | **40** |
+| 1re D | Mathématiques | 50 | 50 | 0 | 0 | 0 | **0** | **14** |
 | 1re D | Physique | 24 | 24 | 0 | 0 | 0 | **0** | **0** |
-| 1re D | Chimie | 18 | 18 | 0 | 0 | 0 | **0** | **5** |
+| 1re D | Chimie | 18 | 18 | 0 | 0 | 0 | **0** | **0** |
 | 1re D | SVT | 93 | 93 | 0 | 0 | 0 | **0** | **84** |
 | 1re D | Histoire | 26 | 26 | 0 | 0 | 0 | **0** | **26** |
 | 1re D | ECM | 18 | 18 | 0 | 0 | 0 | **0** | **18** |
@@ -2464,62 +2464,62 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Équations et inéquations de degré deux dans ℝ | rédigée, à aligner | 1re-c-maths-r01 (V) |
+| 1 | Équations et inéquations de degré deux dans ℝ | rédigée | 1re-c-maths-r01 (V) |
 | 2 | Systèmes d’équations à deux inconnues se ramenant à une équationdu second degré… | rédigée | 1re-c-maths-r02 (V) |
-| 3 | Polynômes de degré 3 ; Zéro ou racine d’un polynôme ; Factorisation, divisibili… | rédigée, à aligner | 1re-c-maths-r03 (V) |
-| 4 | Activités d'intégration | rédigée, à aligner | 1re-c-maths-r04 (V) |
-| 5 | Signe d’un polynôme de degré 3 | rédigée, à aligner | 1re-c-maths-r05 (V) |
-| 6 | Équations irrationnelles | rédigée, à aligner | 1re-c-maths-r06 (V) |
-| 7 | Inéquations irrationnelles | rédigée, à aligner | 1re-c-maths-r07 (V) |
-| 8 | Systèmes d’équations linéaires à deux inconnues. | rédigée, à aligner | 1re-c-maths-r08 (V) |
-| 9 | Systèmes d’équations linéaires à trois inconnues | rédigée, à aligner | 1re-c-maths-r09 (V) |
-| 10 | Droites et distance d’un point à une droite | rédigée, à aligner | 1re-c-maths-r10 (V) |
-| 11 | Cercles | rédigée, à aligner | 1re-c-maths-r11 (V) |
-| 12 | Activités d'intégration | rédigée, à aligner | 1re-c-maths-r12 (V) |
+| 3 | Polynômes de degré 3 ; Zéro ou racine d’un polynôme ; Factorisation, divisibili… | rédigée | 1re-c-maths-r03 (V) |
+| 4 | Activités d'intégration | rédigée | 1re-c-maths-r04 (V) |
+| 5 | Signe d’un polynôme de degré 3 | rédigée | 1re-c-maths-r05 (V) |
+| 6 | Équations irrationnelles | rédigée | 1re-c-maths-r06 (V) |
+| 7 | Inéquations irrationnelles | rédigée | 1re-c-maths-r07 (V) |
+| 8 | Systèmes d’équations linéaires à deux inconnues. | rédigée | 1re-c-maths-r08 (V) |
+| 9 | Systèmes d’équations linéaires à trois inconnues | rédigée | 1re-c-maths-r09 (V) |
+| 10 | Droites et distance d’un point à une droite | rédigée | 1re-c-maths-r10 (V) |
+| 11 | Cercles | rédigée | 1re-c-maths-r11 (V) |
+| 12 | Activités d'intégration | rédigée | 1re-c-maths-r12 (V) |
 | 13 | Formules de transformation | rédigée | 1re-c-maths-r13 (V) |
 | 14 | Équations et inéquations trigonométriques | rédigée | 1re-c-maths-r14 (V) |
 | 15 | Droites et distance d’un point à une droite | rédigée, à aligner | 1re-c-maths-r15 (V) |
-| 16 | Cercles | rédigée, à aligner | 1re-c-maths-r16 (V) |
-| 17 | Activités d'intégration | rédigée, à aligner | 1re-c-maths-r17 (V) |
+| 16 | Cercles | rédigée | 1re-c-maths-r16 (V) |
+| 17 | Activités d'intégration | rédigée | 1re-c-maths-r17 (V) |
 | 18 | Premiers outils dénombrement | rédigée | 1re-c-maths-r18 (V) |
 | 19 | Les p-listes, arrangements et combinaisons : p- listes d’éléments d’un ensemble… | rédigée | 1re-c-maths-r19 (V) |
-| 20 | Formules de transformation | rédigée, à aligner | 1re-c-maths-r20 (V) |
-| 21 | Équations et inéquations trigonométriques | rédigée, à aligner | 1re-c-maths-r21 (V) |
+| 20 | Formules de transformation | rédigée | 1re-c-maths-r20 (V) |
+| 21 | Équations et inéquations trigonométriques | rédigée | 1re-c-maths-r21 (V) |
 | 22 | Barycentre | rédigée | 1re-c-maths-r22 (V) |
-| 23 | Ligne de niveau - Arcs capables | rédigée, à aligner | 1re-c-maths-r23 (V) |
+| 23 | Ligne de niveau - Arcs capables | rédigée | 1re-c-maths-r23 (V) |
 | 24 | Premiers outils dénombrement | rédigée | 1re-c-maths-r24 (V) |
 | 25 | Les p-listes, arrangements et combinaisons : p- listes d’éléments d’un ensemble… | rédigée | 1re-c-maths-r25 (V) |
-| 26 | Notion de fonctions et d’applications | rédigée, à aligner | 1re-c-maths-r26 (V) |
+| 26 | Notion de fonctions et d’applications | rédigée | 1re-c-maths-r26 (V) |
 | 27 | Barycentre | rédigée, à aligner | 1re-c-maths-r27 (V) |
 | 28 | Ligne de niveau - Arcs capables | rédigée, à aligner | 1re-c-maths-r28 (V) |
-| 29 | Symétries et translations dans la construction des courbes | rédigée, à aligner | 1re-c-maths-r29 (V) |
-| 30 | Notion de fonctions et d’applications | rédigée, à aligner | 1re-c-maths-r30 (V) |
-| 31 | Activités d'intégration | rédigée, à aligner | 1re-c-maths-r31 (V) |
+| 29 | Symétries et translations dans la construction des courbes | rédigée | 1re-c-maths-r29 (V) |
+| 30 | Notion de fonctions et d’applications | rédigée | 1re-c-maths-r30 (V) |
+| 31 | Activités d'intégration | rédigée | 1re-c-maths-r31 (V) |
 | 32 | limites | rédigée | 1re-c-maths-r32 (V) |
-| 33 | Symétries et translations dans la construction des courbes | rédigée, à aligner | 1re-c-maths-r33 (V) |
-| 34 | Continuité dérivée | rédigée, à aligner | 1re-c-maths-r34 (V) |
+| 33 | Symétries et translations dans la construction des courbes | rédigée | 1re-c-maths-r33 (V) |
+| 34 | Continuité dérivée | rédigée | 1re-c-maths-r34 (V) |
 | 35 | limites | rédigée, à aligner | 1re-c-maths-r35 (V) |
 | 36 | Nombre dérivé et fonction | rédigée | 1re-c-maths-r36 (V) |
-| 37 | Continuité dérivée | rédigée, à aligner | 1re-c-maths-r37 (V) |
-| 38 | Utilisation de la fonction dérivée | rédigée, à aligner | 1re-c-maths-r38 (V) |
-| 39 | Nombre dérivé et fonction | rédigée, à aligner | 1re-c-maths-r39 (V) |
-| 40 | Activités d'intégration | rédigée, à aligner | 1re-c-maths-r40 (V) |
-| 41 | Composée de certaines isométries du plan | rédigée, à aligner | 1re-c-maths-r41 (V) |
-| 42 | Homothéties et composition avec les rotations, translations et réflexions | rédigée, à aligner | 1re-c-maths-r42 (V) |
-| 43 | Utilisation de la fonction dérivée | rédigée, à aligner | 1re-c-maths-r43 (V) |
-| 44 | Transformation du plan et étude analytique | rédigée, à aligner | 1re-c-maths-r44 (V) |
-| 45 | Composée de certaines isométries du plan | rédigée, à aligner | 1re-c-maths-r45 (V) |
-| 46 | Homothéties et composition avec les rotations, translations et réflexions | rédigée, à aligner | 1re-c-maths-r46 (V) |
-| 47 | Représentation des fonctions polynômes | rédigée, à aligner | 1re-c-maths-r47 (V) |
-| 48 | Transformation du plan et étude analytique | rédigée, à aligner | 1re-c-maths-r48 (V) |
-| 49 | Représentation des fonctions rationnelles (4) | rédigée, à aligner | 1re-c-maths-r49 (V) |
-| 50 | Représentation des fonctions polynômes | rédigée, à aligner | 1re-c-maths-r50 (V) |
-| 51 | Espaces et sous espaces vectoriels | rédigée, à aligner | 1re-c-maths-r51 (V) |
-| 52 | Applications linéaires | rédigée, à aligner | 1re-c-maths-r52 (V) |
-| 53 | Représentation des fonctions rationnelles (4) | rédigée, à aligner | 1re-c-maths-r53 (V) |
-| 54 | Leçon : 30 Matrices et applications linéaires | rédigée, à aligner | 1re-c-maths-r54 (V) |
-| 55 | Espaces et sous espaces vectoriels | rédigée, à aligner | 1re-c-maths-r55 (V) |
-| 56 | Applications linéaires | rédigée, à aligner | 1re-c-maths-r56 (V) |
+| 37 | Continuité dérivée | rédigée | 1re-c-maths-r37 (V) |
+| 38 | Utilisation de la fonction dérivée | rédigée | 1re-c-maths-r38 (V) |
+| 39 | Nombre dérivé et fonction | rédigée | 1re-c-maths-r39 (V) |
+| 40 | Activités d'intégration | rédigée | 1re-c-maths-r40 (V) |
+| 41 | Composée de certaines isométries du plan | rédigée | 1re-c-maths-r41 (V) |
+| 42 | Homothéties et composition avec les rotations, translations et réflexions | rédigée | 1re-c-maths-r42 (V) |
+| 43 | Utilisation de la fonction dérivée | rédigée | 1re-c-maths-r43 (V) |
+| 44 | Transformation du plan et étude analytique | rédigée | 1re-c-maths-r44 (V) |
+| 45 | Composée de certaines isométries du plan | rédigée | 1re-c-maths-r45 (V) |
+| 46 | Homothéties et composition avec les rotations, translations et réflexions | rédigée | 1re-c-maths-r46 (V) |
+| 47 | Représentation des fonctions polynômes | rédigée | 1re-c-maths-r47 (V) |
+| 48 | Transformation du plan et étude analytique | rédigée | 1re-c-maths-r48 (V) |
+| 49 | Représentation des fonctions rationnelles (4) | rédigée | 1re-c-maths-r49 (V) |
+| 50 | Représentation des fonctions polynômes | rédigée | 1re-c-maths-r50 (V) |
+| 51 | Espaces et sous espaces vectoriels | rédigée | 1re-c-maths-r51 (V) |
+| 52 | Applications linéaires | rédigée | 1re-c-maths-r52 (V) |
+| 53 | Représentation des fonctions rationnelles (4) | rédigée | 1re-c-maths-r53 (V) |
+| 54 | Leçon : 30 Matrices et applications linéaires | rédigée | 1re-c-maths-r54 (V) |
+| 55 | Espaces et sous espaces vectoriels | rédigée | 1re-c-maths-r55 (V) |
+| 56 | Applications linéaires | rédigée | 1re-c-maths-r56 (V) |
 | 57 | Activités d'intégration | rédigée, à aligner | 1re-c-maths-r57 (V) |
 | 58 | Généralités sur les suites numériques | rédigée, à aligner | 1re-c-maths-r58 (V) |
 | 59 | Leçon : 30 Matrices et applications linéaires | rédigée, à aligner | 1re-c-maths-r59 (V) |
@@ -2605,16 +2605,16 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 6 | Propriétés physiques et Test d’identification des aldéhydes et cétones | rédigée | 1re-c-chimie-r06 (V) |
 | 7 | Généralités | rédigée | 1re-c-chimie-r07 (V) |
 | 8 | Propriétés chimiques | rédigée | 1re-c-chimie-r08 (V) |
-| 9 | Action d'un acide sur un métal, Réaction métal - ion métallique et Concepts clé… | rédigée, à aligner | 1re-c-chimie-r09 (V) |
+| 9 | Action d'un acide sur un métal, Réaction métal - ion métallique et Concepts clé… | rédigée | 1re-c-chimie-r09 (V) |
 | 10 | Notion de couple oxydant - réducteur | rédigée | 1re-c-chimie-r10 (V) |
-| 11 | Classification électrochimique | rédigée, à aligner | 1re-c-chimie-r11 (V) |
+| 11 | Classification électrochimique | rédigée | 1re-c-chimie-r11 (V) |
 | 12 | La pile Daniell (Caractéristiques, notation conventionnelle et schéma) | rédigée | 1re-c-chimie-r12 (V) |
 | 13 | La pile Daniell (classifications et potentiels) | rédigée | 1re-c-chimie-r13 (V) |
-| 14 | Étude des couples autres que les couples ion métallique/métal | rédigée, à aligner | 1re-c-chimie-r14 (V) |
+| 14 | Étude des couples autres que les couples ion métallique/métal | rédigée | 1re-c-chimie-r14 (V) |
 | 15 | Dosages d'oxydoréduction | rédigée | 1re-c-chimie-r15 (V) |
 | 16 | Électrolyse, Corrosion et protection des métaux | rédigée | 1re-c-chimie-r16 (V) |
-| 17 | Notion de nombre d'oxydation | rédigée, à aligner | 1re-c-chimie-r17 (V) |
-| 18 | Utilisation de nombre d'oxydation | rédigée, à aligner | 1re-c-chimie-r18 (V) |
+| 17 | Notion de nombre d'oxydation | rédigée | 1re-c-chimie-r17 (V) |
+| 18 | Utilisation de nombre d'oxydation | rédigée | 1re-c-chimie-r18 (V) |
 
 </details>
 
@@ -3131,41 +3131,41 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 
 | Rang | Intitulé | État | Leçon |
 |---:|---|---|---|
-| 1 | Équations et inéquations de degré deux dans ℝ | rédigée, à aligner | 1re-d-maths-r01 (V) |
+| 1 | Équations et inéquations de degré deux dans ℝ | rédigée | 1re-d-maths-r01 (V) |
 | 2 | Systèmes d’équations à deux inconnues se ramenant à une équationdu second degré… | rédigée | 1re-d-maths-r02 (V) |
-| 3 | Polynômes de degré 3 ; Zéro ou racine d’un polynôme ; Factorisation, divisibili… | rédigée, à aligner | 1re-d-maths-r03 (V) |
-| 4 | Signe d’un polynôme de degré 3 | rédigée, à aligner | 1re-d-maths-r04 (V) |
-| 5 | Équations irrationnelles | rédigée, à aligner | 1re-d-maths-r05 (V) |
-| 6 | Inéquations irrationnelles | rédigée, à aligner | 1re-d-maths-r06 (V) |
-| 7 | Systèmes d’équations linéaires à deux inconnues. | rédigée, à aligner | 1re-d-maths-r07 (V) |
-| 8 | Systèmes d’équations linéaires à trois inconnues | rédigée, à aligner | 1re-d-maths-r08 (V) |
+| 3 | Polynômes de degré 3 ; Zéro ou racine d’un polynôme ; Factorisation, divisibili… | rédigée | 1re-d-maths-r03 (V) |
+| 4 | Signe d’un polynôme de degré 3 | rédigée | 1re-d-maths-r04 (V) |
+| 5 | Équations irrationnelles | rédigée | 1re-d-maths-r05 (V) |
+| 6 | Inéquations irrationnelles | rédigée | 1re-d-maths-r06 (V) |
+| 7 | Systèmes d’équations linéaires à deux inconnues. | rédigée | 1re-d-maths-r07 (V) |
+| 8 | Systèmes d’équations linéaires à trois inconnues | rédigée | 1re-d-maths-r08 (V) |
 | 9 | Formules de transformation | rédigée | 1re-d-maths-r09 (V) |
 | 10 | Équations et inéquations trigonométriques | rédigée | 1re-d-maths-r10 (V) |
 | 11 | Premiers outils dénombrement | rédigée | 1re-d-maths-r11 (V) |
 | 12 | Activités d'intégration | rédigée | 1re-d-maths-r12 (V) |
 | 13 | Les p-listes, arrangements et combinaisons : p- listes d’éléments d’un ensemble… | rédigée | 1re-d-maths-r13 (V) |
 | 14 | Barycentre | rédigée | 1re-d-maths-r14 (V) |
-| 15 | Ligne de niveau | rédigée, à aligner | 1re-d-maths-r15 (V) |
-| 16 | Notion de fonctions et d’applications | rédigée, à aligner | 1re-d-maths-r16 (V) |
-| 17 | Symétries et translations dans la construction des courbes | rédigée, à aligner | 1re-d-maths-r17 (V) |
-| 18 | Activités d'intégration | rédigée, à aligner | 1re-d-maths-r18 (V) |
-| 19 | Notion de fonctions et d’applications | rédigée, à aligner | 1re-d-maths-r19 (V) |
-| 20 | Symétries et translations dans la construction des courbes | rédigée, à aligner | 1re-d-maths-r20 (V) |
+| 15 | Ligne de niveau | rédigée | 1re-d-maths-r15 (V) |
+| 16 | Notion de fonctions et d’applications | rédigée | 1re-d-maths-r16 (V) |
+| 17 | Symétries et translations dans la construction des courbes | rédigée | 1re-d-maths-r17 (V) |
+| 18 | Activités d'intégration | rédigée | 1re-d-maths-r18 (V) |
+| 19 | Notion de fonctions et d’applications | rédigée | 1re-d-maths-r19 (V) |
+| 20 | Symétries et translations dans la construction des courbes | rédigée | 1re-d-maths-r20 (V) |
 | 21 | limites | rédigée | 1re-d-maths-r21 (V) |
-| 22 | Continuité | rédigée, à aligner | 1re-d-maths-r22 (V) |
+| 22 | Continuité | rédigée | 1re-d-maths-r22 (V) |
 | 23 | Nombre dérivé et fonction dérivée | rédigée | 1re-d-maths-r23 (V) |
-| 24 | Utilisation de la fonction dérivée | rédigée, à aligner | 1re-d-maths-r24 (V) |
-| 25 | Activités d'intégration | rédigée, à aligner | 1re-d-maths-r25 (V) |
-| 26 | Utilisation de la fonction dérivée | rédigée, à aligner | 1re-d-maths-r26 (V) |
-| 27 | Composée de deux symétries orthogonales | rédigée, à aligner | 1re-d-maths-r27 (V) |
-| 28 | Composée de deux rotations de même centre | rédigée, à aligner | 1re-d-maths-r28 (V) |
-| 29 | Composée de deux symétries orthogonales | rédigée, à aligner | 1re-d-maths-r29 (V) |
-| 30 | Composée de deux rotations de même centre | rédigée, à aligner | 1re-d-maths-r30 (V) |
-| 31 | Composée de deux homothéties de même centre ; d’une homothétie et d’une transla… | rédigée, à aligner | 1re-d-maths-r31 (V) |
-| 32 | Représentation des fonctions polynômes | rédigée, à aligner | 1re-d-maths-r32 (V) |
-| 33 | Représentation des fonctions rationnelles (4) | rédigée, à aligner | 1re-d-maths-r33 (V) |
-| 34 | Activités d'intégration | rédigée, à aligner | 1re-d-maths-r34 (V) |
-| 35 | Représentation des fonctions rationnelles (4) | rédigée, à aligner | 1re-d-maths-r35 (V) |
+| 24 | Utilisation de la fonction dérivée | rédigée | 1re-d-maths-r24 (V) |
+| 25 | Activités d'intégration | rédigée | 1re-d-maths-r25 (V) |
+| 26 | Utilisation de la fonction dérivée | rédigée | 1re-d-maths-r26 (V) |
+| 27 | Composée de deux symétries orthogonales | rédigée | 1re-d-maths-r27 (V) |
+| 28 | Composée de deux rotations de même centre | rédigée | 1re-d-maths-r28 (V) |
+| 29 | Composée de deux symétries orthogonales | rédigée | 1re-d-maths-r29 (V) |
+| 30 | Composée de deux rotations de même centre | rédigée | 1re-d-maths-r30 (V) |
+| 31 | Composée de deux homothéties de même centre ; d’une homothétie et d’une transla… | rédigée | 1re-d-maths-r31 (V) |
+| 32 | Représentation des fonctions polynômes | rédigée | 1re-d-maths-r32 (V) |
+| 33 | Représentation des fonctions rationnelles (4) | rédigée | 1re-d-maths-r33 (V) |
+| 34 | Activités d'intégration | rédigée | 1re-d-maths-r34 (V) |
+| 35 | Représentation des fonctions rationnelles (4) | rédigée | 1re-d-maths-r35 (V) |
 | 36 | Généralités sur les suites numériques | rédigée, à aligner | 1re-d-maths-r36 (V) |
 | 37 | Suites arithmétiques et suites géométriques | rédigée | 1re-d-maths-r37 (V) |
 | 38 | Caractéristiques de positions et de dispersions | rédigée, à aligner | 1re-d-maths-r38 (V) |
@@ -3227,16 +3227,16 @@ Pour chaque classe et chaque matière : le rang, l'intitulé officiel (abrégé)
 | 6 | Propriétés physiques - Test d’identification des aldéhydes et cétones | rédigée | 1re-d-chimie-r06 (V) |
 | 7 | Généralités | rédigée | 1re-d-chimie-r07 (V) |
 | 8 | Propriétés chimiques | rédigée | 1re-d-chimie-r08 (V) |
-| 9 | Action d'un acide sur un métal, Réaction métal - ion métallique et Concepts clé… | rédigée, à aligner | 1re-d-chimie-r09 (V) |
+| 9 | Action d'un acide sur un métal, Réaction métal - ion métallique et Concepts clé… | rédigée | 1re-d-chimie-r09 (V) |
 | 10 | Notion de couple oxydant - réducteur | rédigée | 1re-d-chimie-r10 (V) |
-| 11 | Classification électrochimique | rédigée, à aligner | 1re-d-chimie-r11 (V) |
+| 11 | Classification électrochimique | rédigée | 1re-d-chimie-r11 (V) |
 | 12 | La pile Daniell (Caractéristiques, notation conventionnelle et schéma) | rédigée | 1re-d-chimie-r12 (V) |
 | 13 | La pile Daniell (Classifications et potentiels) | rédigée | 1re-d-chimie-r13 (V) |
-| 14 | Étude des couples autres que les couples ion métallique/métal | rédigée, à aligner | 1re-d-chimie-r14 (V) |
+| 14 | Étude des couples autres que les couples ion métallique/métal | rédigée | 1re-d-chimie-r14 (V) |
 | 15 | Dosages d'oxydoréduction | rédigée | 1re-d-chimie-r15 (V) |
 | 16 | Électrolyse, Corrosion et protection des métaux | rédigée | 1re-d-chimie-r16 (V) |
-| 17 | Notion de nombre d'oxydation | rédigée, à aligner | 1re-d-chimie-r17 (V) |
-| 18 | Utilisation du nombre d'oxydation | rédigée, à aligner | 1re-d-chimie-r18 (V) |
+| 17 | Notion de nombre d'oxydation | rédigée | 1re-d-chimie-r17 (V) |
+| 18 | Utilisation du nombre d'oxydation | rédigée | 1re-d-chimie-r18 (V) |
 
 </details>
 
