@@ -144,12 +144,16 @@ for (const [id, l] of Object.entries(L)) {
   const m = (MODULES[l.c + "/" + l.m] || []).find(x => x.rangs.some(([d, f]) => l.rang >= d && l.rang <= f));
   if (!m) { err.push(`${id} : rang ${l.rang} sans module APC`); continue; }
   l.apc = { module: m.module, famille: m.famille, agir: m.agir, situation: a.situation, tache: a.tache };
+  /* Champ facultatif `entr: { q: {q, r, b, e}, exo }` : question et exercice propres à l'entraînement, distincts du
+     quiz et de l'exercice de la leçon. Retiré ici : il n'est écrit ni dans l'aperçu public ni dans le JSON. */
+  const entr = l.entr; delete l.entr;
+  if (entr && (!entr.exo || !entr.q || !entr.q.e || !(entr.q.b >= 0 && entr.q.b < (entr.q.r || []).length))) err.push(`${id} : entraînement propre incomplet`);
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const sci = ["pct", "physique", "chimie"].includes(l.m), svt = l.m === "svt" || l.m === "sciences", q0 = (l.quiz || [])[0] || { q: "", r: [], b: 0, e: "" };
+  const sci = ["pct", "physique", "chimie"].includes(l.m), svt = l.m === "svt" || l.m === "sciences", q0 = (entr && entr.q) || (l.quiz || [])[0] || { q: "", r: [], b: 0, e: "" };
   const ex = EXAM[id];
   const lib1 = svt ? "Évaluation des savoirs (QCM)" : sci ? "Vérification des savoirs" : "Question de cours";
   const lib2 = svt ? "Évaluation des savoir-faire" : sci ? "Application directe des savoirs" : "Exercice";
-  const mE = /<em>([\s\S]*?)<\/em>/.exec(l.exo || ""), enonce = String(l.exo || "").replace(/\s*<em>[\s\S]*?<\/em>/, "");
+  const exoE = (entr && entr.exo) || l.exo || "", mE = /<em>([\s\S]*?)<\/em>/.exec(exoE), enonce = String(exoE).replace(/\s*<em>[\s\S]*?<\/em>/, "");
   const cons = l.m === "maths" ? "Tâche" : "Consigne", phrase = l.m === "maths" ? "À l'aide de tes connaissances mathématiques, résous cette tâche." : (svt && /^(Tle|1re)/.test(l.c) ? "Rédige un texte argumenté d'une dizaine de lignes, puis propose un slogan." : "Appuie-toi sur tes connaissances du cours et sur une démarche scientifique : observer, formuler une hypothèse, la vérifier, conclure.");
   /* Matières littéraires : pas de « Partie A / Partie B » (format APC des épreuves de sciences).
      Chaque discipline reprend la forme de SON épreuve (plateforme/minesec.js pour le français ;
