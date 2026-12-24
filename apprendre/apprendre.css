@@ -1362,3 +1362,13 @@ html.amb-ouvert .amb-bulle{display:none}
 .labo-essais .btn-l{border:0;background:none;border-radius:0;padding:4px 0;margin-right:12px;font:600 14px/1.4 var(--sans);color:#1E499B;text-decoration:underline;text-decoration-color:#C5D3EC;text-underline-offset:4px;cursor:pointer}
 .labo-essais .btn-l:hover,.labo-essais .btn-l:focus-visible{text-decoration-color:currentColor}
 .labo-s.vx-on .vx-fixe{opacity:0}
+
+/* Vraies photos libres de droits dans les leçons (24/12/2026) : image, légende, crédit, question d'observation */
+figure.illus.photo{padding:0;overflow:hidden;background:#fff}
+figure.illus.photo img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#12182A}
+figure.illus.photo figcaption{padding:10px 16px 12px;margin:0;text-align:left;color:var(--ink)}
+figure.illus.photo figcaption small{display:block;margin-top:4px;font-size:11.5px;color:var(--gris)}
+figure.illus.photo::after{top:10px;bottom:auto}
+.photo-obs{margin:-8px 0 22px;padding:10px 16px;border-left:3px solid #FFC93C}
+.photo-obs summary{cursor:pointer;font-weight:600}
+.photo-obs p{margin:6px 0 0}

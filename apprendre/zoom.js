@@ -25,6 +25,7 @@
       ".zoom-scene{flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:zoom-in;border-radius:14px;background:#FBFAF7;margin-top:8px}" +
       ".zoom-plan{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transform-origin:center center}" +
       ".zoom-plan svg{display:block!important;width:100%;height:100%;max-width:none;max-height:none}" +
+      ".zoom-plan img{max-width:100%;max-height:100%;object-fit:contain;-webkit-user-drag:none}" +
       ".zoom-leg{color:#fff;text-align:center;font-size:14px;margin:8px 0 0}" +
       ".zoom-aide{color:#C9D6E2;text-align:center;font-size:12px;margin:4px 0 0}" +
       /* la carte mentale annonce qu'elle s'agrandit : curseur et pastille « Agrandir » */
@@ -40,7 +41,7 @@
     if (fig.getAttribute("data-zoom")) return;
     fig.setAttribute("data-zoom", "1"); fig.setAttribute("tabindex", "0"); fig.setAttribute("role", "button");
     var cap = fig.querySelector("figcaption");
-    fig.setAttribute("aria-label", estCarte(fig) ? "Agrandir la carte mentale" : "Agrandir le schéma" + (cap ? " : " + cap.textContent.slice(0, 120) : ""));
+    fig.setAttribute("aria-label", estCarte(fig) ? "Agrandir la carte mentale" : (fig.classList.contains("photo") ? "Agrandir la photo" : "Agrandir le schéma") + (cap ? " : " + cap.textContent.slice(0, 120) : ""));
   }
   function tout() { style(); var f = document.querySelectorAll(CIBLE); for (var i = 0; i < f.length; i++) preparer(f[i]); }
   /* le dessin à agrandir : celui qu'on voit (carte mentale : étoile sur grand écran, arbre au téléphone,
@@ -48,13 +49,13 @@
   function dessin(fig) {
     var t = fig.querySelectorAll("svg");
     for (var i = 0; i < t.length; i++) if (t[i].getBoundingClientRect().width > 0) return t[i];
-    return t[0] || null;
+    return t[0] || fig.querySelector("img.photo-i");   /* vraie photo (24/12/2026) */
   }
   function ouvrir(fig) {
     var svg = dessin(fig); if (!svg || ouvert) return;
     style();
     var cap = fig.querySelector("figcaption"), carte = estCarte(fig);
-    var o = document.createElement("div"); o.className = "zoom-voile"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", carte ? "Carte mentale agrandie" : "Schéma agrandi");
+    var o = document.createElement("div"); o.className = "zoom-voile"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", carte ? "Carte mentale agrandie" : fig.classList.contains("photo") ? "Photo agrandie" : "Schéma agrandi");
     o.innerHTML = '<div class="zoom-barre"><button type="button" data-z="moins" aria-label="Dézoomer">−</button><button type="button" data-z="raz" aria-label="Taille initiale">1:1</button><button type="button" data-z="plus" aria-label="Zoomer">+</button><button type="button" data-z="fermer" class="zoom-x" aria-label="Fermer">×</button></div>' +
       '<div class="zoom-scene"><div class="zoom-plan"></div></div>' + (cap ? '<p class="zoom-leg"></p>' : "") + '<p class="zoom-aide">Molette ou pincement pour zoomer · glisser pour déplacer · double-clic pour agrandir</p>';
     var plan = o.querySelector(".zoom-plan"), scene = o.querySelector(".zoom-scene");

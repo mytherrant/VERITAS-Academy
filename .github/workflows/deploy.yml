@@ -1611,7 +1611,7 @@ jobs:
           #    depuis apprendre/_src/ : les sources restent dans le dépôt, hors ligne.
           #    ÉCHEC BRUYANT si un fichier manque : les quatre pages les chargent tous.
           if [ -d apprendre ]; then
-            for f in index.html niveau.html bilan.html niveau.css niveau-moteur.js battle.html battle.css matiere.html lecon.html manuel.html ressources.html labo.html notes.html ressources.js verrou.js labo.js charge.js apprendre.css jeu.css commun.js jeu.js calendrier.js lecons.js progressions.js scenes.js atelier.js tuteur.js; do
+            for f in index.html niveau.html bilan.html niveau.css niveau-moteur.js battle.html battle.css matiere.html lecon.html manuel.html ressources.html labo.html notes.html ressources.js verrou.js labo.js charge.js apprendre.css jeu.css commun.js jeu.js calendrier.js lecons.js progressions.js scenes.js atelier.js tuteur.js photos.js; do
               if [ ! -f "apprendre/$f" ]; then
                 echo "::error title=Apprendre incomplet::apprendre/$f manque (régénérez avec 'python tools/build_apprendre.py'). Déploiement ANNULÉ."
                 exit 1
@@ -1638,6 +1638,13 @@ jobs:
               fi
               cp -r "apprendre/$d" deploy/apprendre/
             done
+            # Photos libres de droits des leçons (24/12/2026) : photos.js doit suivre
+            # la banque, et chaque image citée doit partir avec lui.
+            if ! node tools/build_apprendre_photos.cjs --controle; then
+              echo "::error title=Photos d'Apprendre périmées::relancez 'node tools/build_apprendre_photos.cjs'. Déploiement ANNULÉ."
+              exit 1
+            fi
+            cp -r apprendre/photos deploy/apprendre/
             echo "  ✓ apprendre/ ($(ls deploy/apprendre | wc -l) fichiers)"
           fi
 

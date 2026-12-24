@@ -1,0 +1,529 @@
+# Clé de leçon | [partie:]code …   (partie 0 = la première). « 1re-histoire-x » vaut pour toutes les séries.
+# Règle par titre : matières ~ expression | codes    (première règle qui convient ; une clé explicite passe avant ; « - » = aucune photo)
+# ── Histoire ──
+6e-histoire-introduction | hieroglyphes 1:biface
+6e-histoire-vestiges | meroe 1:sao
+6e-histoire-premiers-hommes | toumai 1:lucy 2:biface
+6e-histoire-neolithique | biface 1:lascaux
+6e-histoire-egypte-societe | pyramides 1:toutankhamon
+6e-histoire-egypte-sciences | pyramides 1:hieroglyphes
+6e-histoire-egypte-religion | toutankhamon 1:hieroglyphes 2:pyramides
+6e-histoire-meroe-axoum | meroe 1:axoum
+6e-histoire-grece | parthenon 1:pnyx
+6e-histoire-chine | muraille 1:terre-cuite
+6e-histoire-judaisme-christianisme | saint-pierre
+6e-histoire-christianisme-afrique | lalibela augustin
+6e-histoire-islam | kaaba
+6e-histoire-islam-afrique | djenne 2:lamidat
+6e-histoire-metaux | bas-fourneau cuivre
+6e-histoire-td-symboles-pouvoir | trone-bandjoun 1:masque-elephant 1:njoya
+6e-histoire-rome | colisee 1:pont-gard
+6e-histoire-pelerinages | saint-pierre 1:kaaba
+5e-histoire-pygmees-sao | baka 1:sao
+3e-hist-partage | berlin leopold 2:nachtigal
+3e-hist-kamerun | gouvernement-douala 1:police-douala 2:telegraphe
+1re-histoire-renaissance | joconde 1:gutenberg 2:vitruve
+1re-histoire-industrialisation | watt 1:jenny
+1re-histoire-imperialisme | berlin 1:leopold
+1re-histoire-afrique-premiere-guerre | tirailleurs-1916 2:manga-bell
+1re-histoire-cameroun-interets-europeens | gouvernement-douala 2:nachtigal
+1re-histoire-chine-traites | opium 1:sunyatsen
+1re-histoire-inde-indochine | gandhi 2:hochiminh
+1re-histoire-conquetes-anglaises | isandhlwana 1:cetshwayo 2:lugard
+1re-histoire-conquetes-autres-puissances | leopold 2:menelik
+1re-histoire-conquetes-francaises | samori 1:abdelkader 1:behanzin
+1re-histoire-crise-1929 | krach 2:mere-migrante
+1re-histoire-deuxieme-conference-berlin | berlin 2:leopold
+1re-histoire-entite-territoriale-cameroun | soldats-ebolowa 1:arpenteur
+1re-histoire-exploitation-colonies | bananes-tiko 1:palme-bota
+1re-histoire-face-administration-etrangere | police-douala 1:manga-bell 2:samba
+1re-histoire-migrations-peuples | palais-foumban
+1re-histoire-premieres-entites-politiques | lamidat 1:bafut-palais 1:sultan-foumban
+1re-histoire-premiere-guerre | tranchee-verdun 2:garoua-1915
+1re-histoire-reactions-africaines | samori 1:njoya 2:manga-bell 2:samba
+1re-histoire-reglement-premiere-guerre | tirailleurs-1916 2:mora-1916
+1re-histoire-partition-cameroun | mora-1916 1:garoua-1915
+1re-histoire-resolution-crise-1929 | roosevelt
+1re-histoire-td-chefferie | bana 1:trone
+1re-histoire-td-patrimoine | palais-foumban 1:mousgoum 1:bimbia
+1re-histoire-vie-administration-anglaise | cafe 2:parlement-buea 2:foncha
+1re-histoire-vie-administration-francaise | leclerc-douala 2:um-nyobe
+3e-histoire-resistances | samori 1:behanzin 1:cetshwayo 2:manga-bell
+3e-histoire-premiere-guerre | tranchee-verdun 1:taxi-marne 2:mora-1916
+3e-histoire-premiere-guerre-cameroun | garoua-1915 1:mora-1916
+3e-histoire-crise-1929 | krach 1:mere-migrante 2:cacao-seche
+3e-histoire-ethiopie-liberia | menelik 1:roberts 2:selassie
+3e-histoire-exploitation-colonies | bananes-tiko 1:palme-bota
+3e-histoire-deuxieme-guerre | gaulle-bbc 1:leclerc 2:tirailleurs-1940
+3e-histoire-herero | maharero 1:herero
+3e-histoire-genocide-juifs | boycott-1933 1:birkenau-1944 2:birkenau
+3e-histoire-reglement-deuxieme-guerre | yalta 1:nuremberg 2:charte-onu
+3e-histoire-facteurs-decolonisation | bandung 1:tirailleurs-1940
+3e-histoire-decolonisation-anglophone-lusophone | nkrumah 1:neto 2:kenyatta
+3e-histoire-decolonisation-francophone | sekoutoure 2:mbida 2:ahidjo-1962
+3e-histoire-tutelle-francaise | mbida 1:um-nyobe
+3e-histoire-tutelle-anglaise | parlement-buea 1:foncha
+3e-histoire-um-nyobe | um-nyobe 1:upc-leaders 2:um-tombe
+3e-histoire-conference-foumban | foncha 1:ahidjo-1962 2:palais-foumban
+3e-histoire-etat-federal-nos-jours | ahidjo-1962 1:ahidjo 2:biya
+tle-histoire-seconde-guerre | omaha 1:petain-montoire 2:hiroshima
+tle-histoire-consequences-onu | hiroshima 1:nuremberg 2:charte-onu
+tle-histoire-supergrands | yalta 1:mur-berlin
+tle-histoire-vent-est | gorbatchev 1:mur-berlin
+tle-histoire-chine | mao 1:deng 2:shanghai
+tle-histoire-figures-chine | sunyatsen 1:mao 2:deng
+tle-histoire-decolonisation-asie | hochiminh 1:sukarno 2:dienbienphu
+tle-histoire-ghana-kenya | nkrumah 1:mau-mau 1:kenyatta
+tle-histoire-algerie-congo | alger 1:youlou 2:upc-leaders
+tle-histoire-neocolonialisme | cacao-seche 2:sankara
+tle-histoire-afrique-deuxieme-guerre | gaulle-bbc 1:petain-montoire 2:tirailleurs-1940
+tle-histoire-cameroun-deuxieme-guerre | leclerc 2:leclerc-douala
+tle-histoire-israelo-palestinien | oslo
+tle-histoire-moyen-orient-golfe | golfe
+tle-histoire-amerique-revolutions | castro
+tle-histoire-guinee-conakry | sekoutoure
+tle-histoire-angola-guinee-equatoriale | neto
+tle-histoire-congo-belge | lumumba 1:mobutu
+tle-histoire-terrorisme-replis-identitaires | onze-sept
+tle-histoire-grandes-decouvertes | curie 1:pasteur 2:einstein
+tle-histoire-innovations-techniques | apollo 1:eniac
+tle-histoire-tutelle-onu | um-nyobe 1:mbida
+tle-histoire-nationalisme-camerounais | upc-leaders 1:um-nyobe
+tle-histoire-figures-nationalisme | um-nyobe 1:upc-leaders 2:mbida 2:foncha
+tle-histoire-cameroun-1960-1982 | ahidjo-1962 1:foncha
+tle-histoire-ahidjo | ahidjo 1:ahidjo-1962
+tle-histoire-cameroun-1982-nos-jours | biya
+tle-histoire-paul-biya | biya
+# ── Géographie ──
+geo ~ milieux bioclimatiques du cameroun, de | foret 1:waza 2:mangrove
+geo ~ gestion des déchets | decharge 1:compost 2:recyclage
+geo ~ perturbations atmosphériques | cumulonimbus 1:eclair
+geo ~ mécanismes de la pluie | cumulonimbus 1:pluviometre
+geo ~ changements climatiques | lac-tchad 1:secheresse
+geo ~ mouvements des plaques | himalaya 1:san-andreas
+geo ~ instabilité de l'écorce | coulee-1999 1:haiti
+geo ~ séisme ou d'éruption | haiti 1:coulee-1999
+geo ~ expansion urbaine | lagos 1:new-york
+geo ~ problèmes urbains | favela 1:douala
+geo ~ villes et campagnes | marche-mfoundi
+geo ~ élevage dans le monde | zebu 1:bergers-bororos
+geo ~ pêche dans le monde | chalutier 1:pecheurs-kribi
+geo ~ agricultures dans le monde | labour 1:the-rangs
+geo ~ problèmes agropastoraux | cultivatrice 1:bergers-bororos
+geo ~ question, accès | labour
+geo ~ vendre les produits | avocats-mbouda 1:cacao-seche
+geo ~ artisanat | babouches 1:artisan-bamun 1:couturiere
+geo ~ l'industrie dans le monde | siderurgie 1:shenzhen
+geo ~ problèmes de l'industrie | sanaga
+geo ~ présentation générale du cameroun | paysage-bandjoun 1:waza
+geo ~ plateau sud | foret 1:defriche
+geo ~ hautes terres de l'ouest | paysage-bandjoun
+geo ~ adamaoua | adamaoua
+geo ~ basses terres du nord | rhumsiki 1:waza
+geo ~ plaine côtière | kribi 1:the-rangs
+geo ~ diversité physique|carte physique | paysage-bandjoun 1:rhumsiki 2:kribi
+geo ~ groupes humains|le peuplement | baka 1:cavaliers-nord 2:ngondo-pirogues
+geo ~ population du cameroun|répartition de la popul | marche-mfoundi
+geo ~ les villes du cameroun | yaounde 1:douala
+geo ~ agriculture camerounaise | labour 1:cacao 2:the-tole
+geo ~ agriculture traditionnelle | labour 1:cultivatrice 2:sorgho-maroua
+geo ~ élevage et de la pêche | boeufs-yokadouma 1:pecheurs-guere 2:pecheurs-kribi
+geo ~ élevage au cameroun | boeufs-yokadouma 1:zebu
+geo ~ agriculteurs-éleveurs | bergers-bororos
+geo ~ pêche au cameroun | pecheurs-kribi 1:pecheurs-guere
+geo ~ grandes plantations au | the-rangs 1:the-tole
+geo ~ main-d'œuvre | the-tole
+geo ~ industrie au cameroun | sanaga 1:moulin-palme
+geo ~ transports au cameroun | rn3-pluies 1:port-douala 1:train
+geo ~ échanges inter-régionaux|flux inter | marche-mfoundi 1:rn3-pluies
+geo ~ les échanges du cameroun | port-douala 1:cacao-seche
+geo ~ tourisme | kribi 1:waza 1:mousgoum
+geo ~ marchés frontaliers | garoua
+geo ~ commerce équitable | cacao-seche 1:cafe-sechage
+geo ~ rôle de l'état | sorgho-maroua
+geo ~ libéralisation|facteurs de la mondialisation|fonctionnement de la mondialisation | porte-conteneurs
+geo ~ afrique dans la mondialisation | port-douala 1:mobile-money
+geo ~ problèmes liés à la mondialisation | defriche 1:siderurgie
+geo ~ foyers moteurs | new-york
+geo ~ foyers économiques en expansion|foyers de la mondialisation | shanghai 1:shenzhen
+geo ~ décollage économique difficile|facteurs du sous-dév|stratégies de lutte contre le sous | vendeur-douala
+geo ~ manifestations du sous | vendeur-douala
+# ── ECM ──
+ecm ~ droits de l'homme( |$|·) | dudh
+ecm ~ médias et leur impact|protection de l'opinion | telephone
+ecm ~ ^l'extrémisme violent | onze-sept
+ecm ~ notion de paix|stratégies de promotion de la paix | mandela
+ecm ~ règlement pacifique | king
+ecm ~ vivre ensemble | cavaliers-nord 1:ngondo-pirogues
+ecm ~ démocratie | pnyx 1:urne
+ecm ~ élection|électoral|scrutin | urne
+ecm ~ coopérative | cafe-sechage
+ecm ~ généralités sur l'économie|la production | marche-mfoundi 1:bvmac
+ecm ~ entreprises?( |$) | the-tole
+ecm ~ petits métiers | vendeur-douala 1:babouches
+ecm ~ relations internationales|nations unies|missions des nation | onu-siege 1:onu-ag
+ecm ~ union européenne | berlaymont
+ecm ~ asiatiques | shanghai
+ecm ~ pays d'amérique | ahidjo-1962 1:new-york
+ecm ~ diplomatie | ahidjo-1962 1:ahidjo
+ecm ~ union africaine | ua
+# ── Cultures, sciences humaines, orientation, sport ──
+orientation ~ fiabil|digne de confiance|pièges des médias|bien utiliser les médias | telephone
+philo ~ épicurisme|passions? | epicure
+philo ~ devoir|la morale : définition et grandes | kant
+philo ~ inconscient | freud
+philo ~ socrate|origine et objet|définir la philosophie|qu'est-ce que la philosophie|méthode de la philosophie | socrate 1:platon
+philo ~ pharaonique | hieroglyphes
+philo ~ patristique | augustin 1:thomas
+philo ~ cartésienne|la conscience|période moderne | descartes
+philo ~ matérialiste | marx
+philo ~ idéaliste | hegel
+philo ~ autrui|existence et la mort | sartre
+philo ~ logique|raisonnement|syllogisme|démonstration|jugement | aristote
+philo ~ l'état( |$)|finalité de l'état|formes de gouvernement|fondements du droit | hobbes 1:rousseau
+philo ~ violence | king
+philo ~ panafrican|consciencisme|tendances de la philosophie africaine | nkrumah
+philo ~ justice | mandela
+philo ~ philosophie et science|types de science|la science | galilee 1:einstein
+philo ~ l'art et le travail | trone-bandjoun
+philo ~ libert | sartre
+# ── Lettres et langues ──
+francais ~ théâtr | moliere
+francais ~ versification|sonnet|poésie|poétique | baudelaire
+francais ~ argumentatif( |$).*(caract|strat) | zola
+francais ~ ironi|satiri | voltaire
+francais ~ lyrique|épique | hugo
+francais ~ vie de boy|oyono | oyono
+anglais ~ tribes | cavaliers-nord@en 1:lutte@en 1:sawa-danse@en
+# ── Langues et cultures nationales ──
+3e-cultures-mets-traditionnels | achu 1:ndole 1:eru 2:koki
+3e-cultures-interdits-alimentaires | mortier 2:pangolin
+3e-cultures-mariage | mariage-nw 1:kola 2:mariage-bam
+3e-cultures-funerailles-activites | deuil 1:xylophone 2:funerailles-danse
+3e-cultures-rites-funeraires | funerailles-bamoun 1:kougang
+3e-cultures-jeux-traditionnels | awale 1:lutte 2:ngondo-pirogues
+3e-cultures-metiers-traditionnels | artisan-bamun 1:mafa-tisse 2:couturiere
+3e-cultures-industries-traditionnelles | baton 1:moulin-palme 2:bas-fourneau
+3e-cultures-peche-chasse | pecheurs-guere 1:baka-chef 2:pangolin
+3e-cultures-art-vestimentaire | toghu 0:ndop 1:ashetu 2:cavaliers-nord
+3e-cultures-plantes-medicinales-typologie | moringa 2:prunus
+3e-cultures-plantes-medicinales-proprietes | baka-chef 1:moringa-vente
+3e-cultures-code-moral | chefs-foumban 1:griots
+3e-cultures-code-penal | bafut-palais 1:arbre-sacre
+3e-cultures-proverbes-devinettes | griots 2:mvet
+3e-cultures-signes-symboles | tamtam-bam 1:gong 1:cauri 2:njoya-texte
+3e-cultures-symboles-oraux | hutte-bafut 0:tamtam-porte 1:lela 2:mvet
+3e-cultures-symboles-visuels | ndop 1:masque-elephant 1:calebasse 2:bakassa
+6e-ln-carte | sultan-foumban 1:sawa-danse 2:baka 3:syllabaire
+4e-ln-tons | tamtam-bam 1:case-tamtam
+tle-cult-mort | deuil 1:funerailles-danse
+6e-arts-branches | mafa-tisse 1:xylophone 1:hiloung 2:masque-batcham
+tle-a-esf-repas | couscous-gombo 1:bhb
+tle-a-esf-receptions | mariage-bam
+1re-a-francais-balafon-contexte | xylophone
+tle-francais-ngum-a-jemea-contexte | manga-bell 1:ngondo-rite
+3e-francais-synonymes-antonymes | bikutsi
+3e-anglais-speaking-other-cultures | sawa-danse
+# ── Informatique ──
+info ~ biais algorithmiques | turing
+info ~ système d'information|représentation des données | -
+info ~ algorithmes en javascript | ecran-js
+info ~ algorithmes en langage c | ecran-c 1:ritchie
+info ~ algorithmes? simples?|structures alternatives et itératives | scratch 1:lovelace
+info ~ algorigramme|organigramme|algorithm|structures (alternatives|itératives)$|recherche dans un tableau|structures de données$ | khwarizmi
+info ~ systèmes informatiques et logiciels|installation et mise à jour des applications | ecran-logiciels 1:vlc
+info ~ échanger avec une ia|projet scolaire assisté|IA générative | ecran-ia
+info ~ intelligence artificielle | turing 1:ecran-ia
+info ~ l'ia dans les métiers|avantages.*l'ia|usages de l'ia|solution intégrant l'ia | robot 1:ecran-ia
+info ~ l'ia | turing
+info ~ composants|unité centrale|carte mère | cpu 1:ram 2:carte-mere
+info ~ périphériques | imprimante 1:souris 2:clavier
+info ~ besoins matériels et logiciels en infographie | gimp 1:scribus
+info ~ besoins matériels | ram 1:cpu
+info ~ disque|stockage|mémoires?( |$) | disque-dur 1:usb
+info ~ hygiène du numérique|environnement informatique | salle-info
+info ~ mot de passe|sécurité|protection d|cybercriminalité | ecran-motdepasse
+info ~ maintenance|dysfonctionnement | ups 1:ram
+info ~ partage et sauvegarde|cloud|nuage|serveur | serveurs 1:usb
+info ~ virtualisation | virtualbox
+info ~ organisation structurée|dossiers|fichiers et | ecran-dossiers
+info ~ invite de commandes | ecran-commandes 1:terminal
+info ~ système d'exploitation | terminal
+info ~ formules et fonctions|fonctions dans un tableur|fonctions d'un tableur|calculs et exploitation|calculs simples | ecran-tableur 1:calc-fonctions
+info ~ graphiques et impression | ecran-graphique
+info ~ facture | ecran-facture
+info ~ mises? en forme d'une feuille|d'un classeur | ecran-graphique
+info ~ tableur|feuille de calcul | ecran-tableur
+info ~ table des matières|sommaire|rapport ou d'un exposé | ecran-sommaire
+info ~ fonctions d'insertion|insertion d'objets | ecran-insertion
+info ~ traitement de texte|mise en forme dans un document | ecran-texte
+info ~ diapositive|présentation assistée|PréAO | ecran-diapo
+info ~ formulaire | ecran-formulaire
+info ~ css | ecran-css
+info ~ javascript|convertisseur | ecran-js
+info ~ html|page web|site web | ecran-html 1:berners-lee
+info ~ compilateur|en c$|langage c|programme c|programmation en c | ecran-c 1:ritchie
+info ~ requêtes sql|en sql|avec sql|manipulation des données|table$ | ecran-sql
+info ~ création (graphique )?d'une base|sgbd | base 1:base-relations
+info ~ bases? de données|modèle conceptuel|modèle logique | base-relations
+info ~ sons et vidéos | audacity 1:vlc
+info ~ PAO|publication assistée | scribus
+info ~ infographie|images? (numérique|\()|traitement d'images|manipulation des images|images numériques | gimp
+info ~ réseaux sociaux|bonne information|attitude citoyenne | telephone
+info ~ communication électronique|courriel|messagerie | ecran-courriel
+info ~ supports physiques|équipements d'interconnexion | ethernet 1:fibre 1:routeur
+info ~ réseau|internet|adressage | routeur 1:ethernet
+info ~ architecture|structure d'un ordinateur|ordinateur$ | carte-mere 1:cpu
+# ── Mathématiques ──
+maths ~ thalès | thales 1:pont-haubans
+maths ~ pgcd|euclid|divisib|nombres premiers|facteurs premiers | euclide
+maths ~ bézout|fermat | fermat
+maths ~ numération | boulier 1:ishango
+maths ~ angles : | rapporteur
+maths ~ trigonométrie|sinus, cosinus|distances : | theodolite
+maths ~ second degré$|identités | khwarizmi
+maths ~ combinaisons$|triangle de pascal | pascal
+maths ~ probabilité|bernoulli | des
+maths ~ coniques?|parabole | parabole
+maths ~ périmètre du cercle|^cercles$ | compas
+maths ~ suites arithmétiques et géométriques$|statistiques? : | gauss
+maths ~ graphe|exponentielle.*définition|complexes et|notation exponentielle | euler
+maths ~ intégrale | leibniz
+maths ~ colinéarité|quadrilat|symétrie orthogonale | geogebra
+# ── Allemand ──
+allemand ~ die stadt( |$) | cologne
+allemand ~ touris | neuschwanstein
+allemand ~ feste | oktoberfest
+allemand ~ lebensmittel | bretzel
+allemand ~ literatur | goethe 1:brecht
+allemand ~ kulturelle leben | brecht
+allemand ~ deutsch-kamerunische | brandebourg
+# ── Espagnol ──
+espagnol ~ turismo | sagrada 1:machu
+espagnol ~ dos culturas | alhambra
+espagnol ~ poema | cervantes
+espagnol ~ comida|alimentaci | paella
+# ── Anglais ──
+anglais ~ planting trees|environmental issues | maathai
+anglais ~ tourist sites | bigben
+anglais ~ composition about recreational|recreational activities$|leisure activities | cricket
+# ── Orientation ──
+orientation ~ endogènes|matières littéraires|filières de l'enseignement général | bibliotheque
+orientation ~ techni(que|ques) et professionnel|matières professionnelles | soudeur 1:menuisier
+orientation ~ fonction publique|aptitudes intellectuelles | soignante-douala
+orientation ~ auto-emploi|petite activité | vendeur-douala
+orientation ~ exogènes | classe-cameroun
+# ── SVT ──
+svt sciences ~ entraînement | -
+svt sciences ~ paludisme|moustiquaire | anophele 1:moustiquaire
+svt sciences ~ ebola|épidémie | ebola 1:cholera
+svt sciences ~ vih | vih
+svt sciences ~ vaccin|mémoire immunitaire | vaccin
+#svt sciences ~ microscopie électronique | -
+svt sciences ~ microscope au|cellule en microscopie|préparations microscopiques|au microscope optique|observer des microbes | microscope
+svt sciences ~ groupes de microorganismes|reproduction des microbes | bacteries 1:levure
+svt sciences ~ fermentation|boissons ferment | levure
+svt sciences ~ antibioth | fleming
+svt sciences ~ asepsie | pasteur
+svt sciences ~ caryotype|chromosomes de l'espèce|structure et composition d'un chromosome | caryotype
+svt sciences ~ maladies génétiques|autosomi|du gène à la maladie | drepanocytose
+svt sciences ~ anomalies de la vision|hygiène de la vision | cataracte
+svt sciences ~ premiers secours|arrêt cardiaque|porter secours | massage
+svt sciences ~ glycémie|diabète | glucometre
+svt sciences ~ spermaphytes|pollinisati | pollen
+svt sciences ~ fécondation chez les mammifères|la fécondation( |$|·) | spermatozoide
+svt sciences ~ photosynthèse|matière végétale|énergie lumineuse | stomate
+svt sciences ~ sous serre|effet de serre | serre
+svt sciences ~ séismes|ondes sismiques | sismographe 1:haiti
+svt sciences ~ déformations souples | pli 1:faille
+svt sciences ~ coulissage | san-andreas
+svt sciences ~ collision|obduction | himalaya 1:ophiolite
+svt sciences ~ rift | thingvellir 1:coussins
+svt sciences ~ fonds océaniques | fumeur 1:coussins
+svt sciences ~ volcan à surveiller|près d'un volcan|prévention.*volcan|risque volcan | crateres-2000 1:coulee-1999
+svt sciences ~ catastrophes | nyos-1986 1:coulee-1999
+svt sciences ~ mouvements? de terrain|glissement de terrain | glissement
+svt sciences ~ ravinement|altération et érosion|contre l'érosion | ravine
+svt sciences ~ sédiment|chronologie relative | strates
+svt sciences ~ biodiversité|détruisent les écosystèmes | defriche 1:pangolin
+svt sciences ~ reboisement | reboisement
+svt sciences ~ mangue et la tomate|fruits de saison | mangue 1:tomate
+svt sciences ~ mangue | mangue
+svt sciences ~ tomate | tomate
+svt sciences ~ déchets | recyclage 1:decharge
+svt sciences ~ insecte | larves
+svt sciences ~ preuves de l'évolution|hominisation | toumai 1:lucy
+svt sciences ~ changement climatique|réchauffement|climat qui change | lac-tchad 1:secheresse
+# ── Sciences physiques et technologie ──
+pct physique chimie ~ aimants|champ magnétique et flux | aimant
+pct physique chimie ~ mendele | mendeleiev
+pct physique chimie ~ \bph\b | ph
+pct physique chimie ~ transport|courant alternatif | ligne-ht 1:barrage
+pct physique chimie ~ machines simples | poulie
+pct physique chimie ~ moteur électrique | moteur-elec
+pct physique chimie ~ amides, poly | polyethylene 1:savon
+pct physique chimie ~ plastiques | polyethylene
+pct physique chimie ~ lunette | lunette 1:galilee
+pct physique chimie ~ spectres | prisme
+pct physique chimie ~ force de gravitation|lois de newton | newton
+pct physique chimie ~ satellite | iss
+pct physique chimie ~ pendule simple | foucault
+pct physique chimie ~ condensateur | condensateur
+pct physique chimie ~ dipôles commandés|chaînes électroniques | transistor
+pct physique chimie ~ photoélectrique|compton | einstein
+pct physique chimie ~ rutherford|noyau atomique|3e-pct-atome|^l'atome | rutherford
+pct physique chimie ~ hydrogène | bohr
+pct physique chimie ~ radioactivité | curie
+pct physique chimie ~ activité et loi|radioprotection | geiger
+pct physique chimie ~ réactions nucléaires provoquées | centrale 1:hiroshima
+pct physique chimie ~ corrosion | rouille
+pct physique chimie ~ microscope | microscope
+svt ~ groupes sanguins | don-sang 1:hematies
+pct ~ moteur diesel|éléments d.un moteur | moteur-diesel 1:tracteur-atelier
+# ── Leçons gratuites complétées (la vitrine : aucune sans photo) ──
+3e-fr-relative | oyono
+2nde-a-francais-enonciation | griots 1:telephone
+5e-francais-subordonnee-relative | bibliotheque 2:griots
+3e-en-articles | bigben 1:shakespeare
+3e-en-present | cricket
+3e-de-verbes | football@de 2:schoolhouse@de
+3e-de-prepositions | neuschwanstein 1:schoolhouse@de
+1re-a-allemand-r01 | famille@de 1:schoolhouse@de
+1re-a-allemand-r15 | telephone@de
+3e-allemand-r01 | schoolhouse@de
+3e-allemand-r11 | soignante-douala@de 1:couturiere@de 2:train@de
+3e-allemand-r32 | train@de 1:schoolhouse@de
+tle-a-allemand-r01 | couturiere@de 1:soignante-douala@de
+tle-a-allemand-r11 | recyclage@de
+3e-es-familia | famille@es 2:maathai@es
+3e-es-medico | soignante-douala@es
+1re-a-espagnol-r01 | famille-moto@es famille@es
+1re-a-espagnol-r09 | mousgoum@es chefs-foumban@es
+1re-a-espagnol-r16 | telephone@es 1:classe-cameroun@es
+3e-espagnol-r08 | chefs-foumban@es 2:mousgoum@es
+3e-espagnol-r14 | classe-cameroun@es telephone@es
+tle-a-espagnol-r01 | maathai@es famille-moto@es
+1re-it-avverbi | venise 2:colisee
+1re-it-accordo | pizza 1:joconde
+1re-zh-budan | calligraphie 1:shanghai
+1re-zh-ruguo | muraille 1:shenzhen
+tle-ar-khabar | arabe 1:kaaba
+tle-ar-verbes | caire
+tle-cult-naissance | bebe-soins calebasse 1:tamtam-bam
+tle-orient-temps | sablier 1:horloge
+tle-orient-bac | college-leclerc 1:bibliotheque
+6e-la-origine | forum 1:colisee
+6e-la-jours | cesar 1:cadran-solaire 2:horloge
+4e-gr-alphabet | parthenon 1:homere 2:pythagore
+3e-gr-esope-homere | homere 1:esope
+tle-sc-organites | microscope 1:stomate
+tle-a-sciences-r01 | microscope hematies
+tle-a-sciences-r17 | hematies 1:leucocyte 2:frottis
+6e-eps-bras-jambes | course 1:football
+3e-arts-ombre | ombre 1:joconde
+6e-tm-materiel-dessin | crayons 0:compas
+6e-tm-site-pepiniere | pepiniere 1:compost 2:serre
+1re-esf-notions | marche-mfoundi 1:couturiere
+1re-esf-alarme | bebe-soins 1:anophele 2:soignante-douala
+tle-svt-osmose | hematies 1:frottis 2:stomate
+3e-svt-adn | franklin 1:caryotype
+3e-svt-ressemblances | famille 1:jumeaux
+1re-c-svt-r01 | microscope 1:vaccin 2:coulee-1999
+1re-c-svt-r53 | leucocyte 1:vaccin
+1re-c-svt-r64 | ravine 1:strates
+1re-d-svt-r56 | hematies 2:don-sang
+1re-d-svt-r71 | panneau-solaire foret 2:serre
+3e-svt-r01 | microscope 2:pasteur
+tle-c-svt-r23 | leucocyte 1:hematies
+2nde-c-maths-reels | racine2 1:pythagore
+2nde-a-maths-reels | pythagore 2:racine2
+3e-maths-racines | racine2 1:pythagore
+2nde-a-maths-r26 | venn
+2nde-a-maths-r27 | des 2:pascal
+2nde-a-maths-r28 | bhb 1:ndole
+6e-maths-proportionnalite | marche-mfoundi 2:arpenteur
+6e-maths-pave-droit | porte-conteneurs 1:des
+1re-a-maths-r01 | descartes
+1re-a-maths-r23 | cauchy
+1re-a-maths-r41 | leibniz 1:newton
+1re-c-maths-r38 | newton 2:fermat
+1re-d-maths-r24 | newton 2:fermat
+1re-c-maths-r65 | des
+1re-d-maths-r39 | nightingale
+3e-maths-r19 | khwarizmi
+3e-maths-r43 | thales 1:compas
+tle-a-maths-r01 | cardan
+tle-a-maths-r18 | newton
+tle-a-maths-r38 | des 1:pascal
+tle-c-maths-r21 | hamilton
+tle-d-maths-r01 | gauss 1:euler
+tle-d-maths-r21 | leibniz 1:newton
+2nde-a-histoire-disciplines | fouille 2:lucy
+6e-histoire-td-neolithique-cameroun | biface 1:mortier
+6e-histoire-td-temps-localite | cadran-solaire 1:horloge
+6e-histoire-td-mythes-creation | griots 1:arbre-sacre
+2nde-a-geo-cartes | boussole globe 2:arpenteur
+5e-geo-croissance-population | lagos 2:favela
+6e-geo-tp-localiser-lieu | globe 0:boussole
+6e-geo-tp-calcul-heure | bille-bleue 1:cadran-solaire
+6e-geo-notion-environnement | foret 1:defriche 2:reboisement
+6e-geo-atmosphere | bille-bleue 1:aurore 2:cumulonimbus
+6e-geo-structure-interne-globe | crateres-2000 1:sismographe 2:himalaya
+1re-a-geo-croissance-demographique | bebe-soins 2:lagos
+6e-ecm-notion-citoyennete | schoolhouse 2:urne
+6e-ecm-la-famille | famille 1:famille-moto
+6e-ecm-le-mariage | mariage-bam 1:mariage-nw
+6e-ecm-td-dot | mariage-nw 1:kola
+6e-ecm-droits-devoirs-famille | famille 1:schoolhouse
+6e-ecm-dossier-etat-civil | bebe-soins 2:schoolhouse
+1re-ecm-r10 | justice
+3e-ecm-r08 | urne 2:mbida 3:upc-leaders
+1re-a-philo-ethnocentrisme | hegel 2:cesaire
+1re-chimie-r09 | zinc 1:cuivre
+1re-chimie-r17 | rouille 1:cuivre
+1re-physique-r10 | loupe 1:lentille
+3e-pct-r14 | engrenage 2:horloge
+3e-pct-r25 | moteur-diesel 2:tracteur-atelier
+3e-info-r21 | justice ecran-motdepasse
+tle-a-info-r16 | siderurgie 1:marche-mfoundi 2:ecran-facture
+3e-fr-ville-cruelle | cacao-seche 1:bananes-tiko 3:cacao
+3e-ecm-sieges | urne 2:parlement-buea
+tle-philo-passions | epicure 2:descartes 3:hegel
+tle-philo-liberte | sartre 1:kant 2:mandela
+tle-sc-microscopie | microscope 1:loupe
+6e-eps-piste | piste 2:course
+4e-pct-aimants | aimant 2:boussole
+2nde-c-physique-mesure | pesee horloge
+2nde-c-chimie-rutherford | rutherford 2:bohr
+2nde-c-francais-theatre | moliere 1:shakespeare
+4e-maths-facteurs-premiers | euclide 2:gauss
+4e-svt-photosynthese | stomate 1:foret 4:serre
+3e-geo-mangrove | mangrove 1:pecheurs-kribi
+3e-pct-ph | ph savon
+3e-pct-atome | rutherford 1:bohr 3:mendeleiev
+6e-maths-cercle | compas piste
+6e-maths-fractions | rhind pizza@fr
+6e-geo-la-geographie | bille-bleue 1:adamaoua 2:boussole
+6e-geo-notre-planete-terre | bille-bleue globe
+6e-geo-terre-mouvement | bille-bleue foucault 1:cadran-solaire
+6e-geo-tp-representations-terre | bille-bleue globe 2:boussole
+6e-geo-tp-diagramme-ombrothermique | pluviometre 2:secheresse
+6e-geo-agressions-milieux | defriche 1:secheresse 2:reboisement
+6e-geo-td-agressions-localite | defriche decharge 2:recyclage
+6e-geo-circulation-atmospherique | harmattan 1:cumulonimbus
+1re-ecm-r01 | dudh 2:mandela
+1re-a-info-r13 | ecran-diapo 2:ecran-graphique
+1re-a-info-r23 | gimp 1:joconde 2:scribus
+1re-physique-r01 | pesee 1:horloge
+1re-d-svt-r01 | microscope 1:stomate 2:loupe
+3e-svt-r25 | vih 2:leucocyte
+3e-geo-facteurs-sous-developpement | vendeur-douala 1:cacao 2:rn3-pluies
+tle-a-info-r24 | ecran-tableur calc-fonctions
+tle-info-r01 | turing 1:ecran-ia 2:robot
+tle-a-histoire-israelo-palestinien | oslo 1:onu-ag
+tle-geo-facteurs-mondialisation | porte-conteneurs 1:telephone 2:port-douala
+tle-c-svt-r01 | microscope 1:stomate 2:loupe
+tle-philo-africaine | nkrumah pyramides 2:cesaire
+tle-c-info-r14 | ecran-tableur 1:calc-fonctions
+tle-d-info-r14 | ecran-tableur 1:calc-fonctions
+tle-d-maths-r34 | leibniz newton
