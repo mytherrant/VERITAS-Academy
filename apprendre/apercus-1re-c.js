@@ -550,3 +550,6 @@ VRT_L("1re-c-svt-r21",{"titre":"Santé reproductive : les moyens de lutte","dure
 /* ═══ AJOUT lot S9 sciences 1re C-D approfondies (hors build principal : source à verser dans le dossier des sources) ═══ */
 
 /* ═══ FIN lot S9 sciences 1re C-D approfondies ═══ */
+/* ═══ AJOUT lot S10 sciences 1re C-D approfondies (hors build principal : source à verser dans le dossier des sources) ═══ */
+
+/* ═══ FIN lot S10 sciences 1re C-D approfondies ═══ */
