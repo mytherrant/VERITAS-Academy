@@ -230,8 +230,8 @@ info ~ système d'information|représentation des données | -
 info ~ algorithmes en javascript | ecran-js
 info ~ algorithmes en langage c | ecran-c 1:ritchie
 info ~ algorithmes? simples?|structures alternatives et itératives | scratch 1:lovelace
-info ~ algorigramme|organigramme|algorithm|structures (alternatives|itératives)$|recherche dans un tableau|structures de données$ | khwarizmi
-info ~ systèmes informatiques et logiciels|installation et mise à jour des applications | ecran-logiciels 1:vlc
+info ~ algorigramme|organigramme|algorithm|structures (alternatives|itératives)$|recherche dans un tableau|structures de données$ | khwarizmi 1:ecran-algorithme
+info ~ systèmes informatiques et logiciels|installation et mise à jour des applications | ecran-logiciels 1:word-mise-en-forme 1:excel-moyenne 2:vlc
 info ~ échanger avec une ia|projet scolaire assisté|IA générative | ecran-ia
 info ~ intelligence artificielle | turing 1:ecran-ia
 info ~ l'ia dans les métiers|avantages.*l'ia|usages de l'ia|solution intégrant l'ia | robot 1:ecran-ia
@@ -242,22 +242,22 @@ info ~ besoins matériels et logiciels en infographie | gimp 1:scribus
 info ~ besoins matériels | ram 1:cpu
 info ~ disque|stockage|mémoires?( |$) | disque-dur 1:usb
 info ~ hygiène du numérique|environnement informatique | salle-info
-info ~ mot de passe|sécurité|protection d|cybercriminalité | ecran-motdepasse
+info ~ mot de passe|sécurité|protection d|cybercriminalité | ecran-motdepasse 1:ecran-arnaque
 info ~ maintenance|dysfonctionnement | ups 1:ram
 info ~ partage et sauvegarde|cloud|nuage|serveur | serveurs 1:usb
 info ~ virtualisation | virtualbox
 info ~ organisation structurée|dossiers|fichiers et | ecran-dossiers
 info ~ invite de commandes | ecran-commandes 1:terminal
 info ~ système d'exploitation | terminal
-info ~ formules et fonctions|fonctions dans un tableur|fonctions d'un tableur|calculs et exploitation|calculs simples | ecran-tableur 1:calc-fonctions
-info ~ graphiques et impression | ecran-graphique
-info ~ facture | ecran-facture
-info ~ mises? en forme d'une feuille|d'un classeur | ecran-graphique
-info ~ tableur|feuille de calcul | ecran-tableur
-info ~ table des matières|sommaire|rapport ou d'un exposé | ecran-sommaire
-info ~ fonctions d'insertion|insertion d'objets | ecran-insertion
-info ~ traitement de texte|mise en forme dans un document | ecran-texte
-info ~ diapositive|présentation assistée|PréAO | ecran-diapo
+info ~ formules et fonctions|fonctions dans un tableur|fonctions d'un tableur|calculs et exploitation|calculs simples | ecran-tableur 1:excel-moyenne 1:excel-si
+info ~ graphiques et impression | ecran-graphique 1:excel-graphique
+info ~ facture | ecran-facture 1:excel-facture
+info ~ mises? en forme d'une feuille|d'un classeur | excel-graphique 1:ecran-graphique
+info ~ tableur|feuille de calcul | ecran-tableur 1:excel-moyenne
+info ~ table des matières|sommaire|rapport ou d'un exposé | ecran-sommaire 1:word-sommaire
+info ~ fonctions d'insertion|insertion d'objets | ecran-insertion 1:word-tableau
+info ~ traitement de texte|mise en forme dans un document | ecran-texte 1:word-mise-en-forme
+info ~ diapositive|présentation assistée|PréAO | ecran-diapo 1:powerpoint
 info ~ formulaire | ecran-formulaire
 info ~ css | ecran-css
 info ~ javascript|convertisseur | ecran-js
@@ -296,8 +296,9 @@ allemand ~ touris | neuschwanstein
 allemand ~ feste | oktoberfest
 allemand ~ lebensmittel | bretzel
 allemand ~ literatur | goethe 1:brecht
+allemand ~ musik | tamtam-porte 1:brecht
 allemand ~ kulturelle leben | brecht
-allemand ~ deutsch-kamerunische | brandebourg
+allemand ~ deutsch-kamerunische | gouvernement-douala 1:telegraphe
 # ── Espagnol ──
 espagnol ~ turismo | sagrada 1:machu
 espagnol ~ dos culturas | alhambra
@@ -512,18 +513,244 @@ tle-sc-microscopie | microscope 1:loupe
 6e-geo-td-agressions-localite | defriche decharge 2:recyclage
 6e-geo-circulation-atmospherique | harmattan 1:cumulonimbus
 1re-ecm-r01 | dudh 2:mandela
-1re-a-info-r13 | ecran-diapo 2:ecran-graphique
+1re-a-info-r13 | ecran-diapo 1:powerpoint
 1re-a-info-r23 | gimp 1:joconde 2:scribus
 1re-physique-r01 | pesee 1:horloge
 1re-d-svt-r01 | microscope 1:stomate 2:loupe
 3e-svt-r25 | vih 2:leucocyte
 3e-geo-facteurs-sous-developpement | vendeur-douala 1:cacao 2:rn3-pluies
-tle-a-info-r24 | ecran-tableur calc-fonctions
+tle-a-info-r24 | ecran-tableur excel-moyenne 1:excel-si
 tle-info-r01 | turing 1:ecran-ia 2:robot
 tle-a-histoire-israelo-palestinien | oslo 1:onu-ag
 tle-geo-facteurs-mondialisation | porte-conteneurs 1:telephone 2:port-douala
 tle-c-svt-r01 | microscope 1:stomate 2:loupe
 tle-philo-africaine | nkrumah pyramides 2:cesaire
-tle-c-info-r14 | ecran-tableur 1:calc-fonctions
-tle-d-info-r14 | ecran-tableur 1:calc-fonctions
+tle-c-info-r14 | ecran-tableur 1:excel-moyenne 1:excel-si
+tle-d-info-r14 | ecran-tableur 1:excel-moyenne 1:excel-si
 tle-d-maths-r34 | leibniz newton
+# ── Compléments du 24/12 (fusion labos-lecons-cles) : n'agissent que sur les leçons restées sans photo ──
+geo ~ mangrove | mangrove
+geo ~ la géographie : décrire|notre planète|terre, une planète|représentations? de la terre | bille-bleue
+geo ~ agressions contre | defriche
+geo ~ circulation atmosphérique | harmattan
+geo ~ diagramme ombrothermique | pluviometre
+cultures ~ jeux traditionnels | lutte 1:ngondo-pirogues
+cultures ~ métiers traditionnels|industries traditionnelles | babouches 1:moulin-palme
+cultures ~ pêche et la chasse | pecheurs-guere 1:pangolin
+cultures ~ vestimentaire | kente 1:cavaliers-nord
+cultures ~ symboles oraux | djembe
+cultures ~ symboles visuels|signes et les symboles | trone-bandjoun
+eps ~ piste | piste
+francais ~ ville cruelle | cacao-seche
+info ~ disque|stockage | disque-dur 1:ram
+info ~ cloud|nuage|serveur | serveurs
+info ~ réseaux sociaux | telephone
+info ~ logicielle | -
+info ~ topolog|architectures réseaux|carte réseau|généralités sur les réseaux | routeur 1:wifi
+info ~ unité centrale|carte mère|architecture | carte-mere
+svt sciences ~ microscopie électronique | -
+pct physique chimie ~ mesurer une grandeur|mesures et incertitudes | pesee
+info ~ systèmes informatiques et logiciels | word-mise-en-forme 1:excel-moyenne 1:powerpoint 2:linus
+info ~ intelligence artificielle|\bIA\b|apprentissage automatique | ecran-ia 1:turing
+info ~ fonctions? (dans|d'un) (un )?tableur|formules et fonctions|calculs simples dans un tableur|calculs et exploitation | excel-moyenne 1:excel-si
+info ~ notion de tableur|graphiques | excel-moyenne 1:excel-graphique
+info ~ feuille de calcul|classeur|mise en forme d'un tableur | excel-graphique 1:excel-facture
+info ~ table des matières|sommaire | word-sommaire
+info ~ fonctions d'insertion|insertion d'objets|rapport ou d'un exposé | word-tableau 1:word-sommaire
+info ~ diapositive | powerpoint
+info ~ CSS | ecran-css
+info ~ HTML|page web|site web | ecran-html
+info ~ en C$|langage C|programme C|compilateur|en C | ecran-c
+info ~ développement (logiciel|des logiciels) | hopper 1:linus
+info ~ algorithm|structures (de contrôle|itératives|alternatives)|algorigramme|organigramme | ecran-algorithme 1:lovelace
+info ~ SQL|requêtes|manipulation des données | ecran-sql
+info ~ bases? de données|notion de table|SGBD|modèle conceptuel|données structurée | ecran-tables 1:ecran-sql
+info ~ adressage | ecran-commandes
+info ~ cybercriminalité|sécurité|protection (des données|de l'espace)|communication électronique|hygiène du numérique | ecran-arnaque 1:camera-surv
+info ~ sanctions|attitude citoyenne | ecran-arnaque
+info ~ bonne information | telephone 1:doc-journal
+info ~ composants de base|composants et périph|quelques périph | cpu 1:ram 2:souris
+info ~ partage et sauvegarde | serveurs 1:usb
+info ~ dysfonctionnements|maintenance|protection d'un ordinateur|protection et maintenance | ventilateur-pc 1:ups
+info ~ supports (de|physiques) | ethernet 1:fibre
+info ~ système d'exploitation|virtualisation|systèmes informatiques et logiciels|installation et mise | linus
+info ~ PAO|publication assistée|infographie | doc-journal
+info ~ entreprise | excel-facture
+info ~ système d'information|systèmes d'information | ecran-tables
+maths ~ entraînement | -
+maths ~ kermesse|épreuves de bernoulli | des 1:bernoulli
+maths ~ probabilit|vocabulaire des événements|variables aléatoires | des 1:pascal
+maths ~ dénombrement|p-listes|arrangements|combinaisons|permutations | rubik
+maths ~ graphe|réseau de vols | euler
+maths ~ congruences | gauss
+maths ~ nombres premiers|divisibilité|PGCD|division euclidienne|bézout | fermat
+maths ~ népérien|logarithm | napier
+maths ~ intégrale|primitives|nombre dérivé | leibniz
+maths ~ second degré|expressions littérales|équations de la forme | khwarizmi
+maths ~ coniques?|tangente à une conique | tour-refroid
+maths ~ cône | cone-route
+maths ~ pyramide | pyramides
+maths ~ polygones|hexagonal | ruche
+maths ~ rotations? | grande-roue
+maths ~ symétri|motif|réflexions | tuiles
+maths ~ quantité d'eau | cone-route
+maths ~ limites des fonctions|forme trigo|équations trigo | -
+maths ~ trigo|sinus|calculer un angle|échelle du peintre | theodolite
+maths ~ encadrer | pied-coulisse
+maths ~ cercle | compas
+maths ~ statisti|médiane|effectifs cumulés|fréquences cumulées|présenter une enquête|examen blanc | excel-graphique
+maths ~ petit commer|bénéfice|marginal|budget|maximiser une recette | doc-budget
+maths ~ sphère | bille-bleue
+physique ~ calorimétrie | calorimetre
+physique ~ chaleur | feu-camp 1:thermometre
+physique ~ loupe|puissance et grossissement | loupe 1:jumelles
+physique ~ lentille | lentille
+physique ~ l'œil et ses défauts | lunettes
+physique ~ énergie (cinétique|potentielle|mécanique) | montagnes-russes
+physique ~ générateurs électromagnétiques | alternateur 1:faraday
+physique ~ induction | faraday
+physique ~ générateurs électriques | pile 1:panneau-solaire
+physique ~ mouvement dans un champ électrique | cathodique
+physique ~ lorentz|champ magnétique|magnétiques d'un courant | cyclotron
+physique ~ interférences lumineuses | bulle
+physique ~ ondes progressives | vagues
+physique ~ doppler | radar
+physique ~ RLC|circuits RC|du circuit | oscilloscope
+physique ~ incertitude | pied-coulisse
+physique ~ champ de gravitation | newton
+physique ~ charge électrique | eclair
+physique ~ rendement électrique|récepteurs | eolienne
+chimie ~ aromatiques | kekule
+chimie ~ daniell|force électromotrice|classification électrochimique | pile
+chimie ~ alcynes | soudure
+chimie ~ alcanes | bouteille-gaz
+chimie ~ acides carboxyliques|oxydation des alcools | vinaigre
+chimie ~ préparation des alcools | sucre-canne
+chimie ~ dosages? | pipette
+chimie ~ acides forts|acides faibles|bases fortes|tampons|prédomin | ph
+chimie ~ stéréo | pasteur
+chimie ~ action des acides|oxydant-réducteur | rouille
+pct ~ dangers des combustions | feu-camp
+pct ~ réactions chimiques | feu-camp 1:rouille
+pct ~ raffinage|usages du pétrole | plateforme
+pct ~ moteurs? (à|diesel|et leurs)|éléments d'un moteur | bougie
+pct ~ engrenages|transmission du mouvement|systèmes de transmission | engrenages
+pct ~ adaptateur | adaptateur
+pct ~ circuits électriques domestiques|allumage|risques électriques | disjoncteur
+pct ~ bornes d'une prise|dangers du courant | prise 1:tournevis
+pct ~ tensions alternatives | oscilloscope
+pct ~ puissance (électrique|d'un résistor)|énergie et puissance | multimetre
+svt sciences ~ groupe sanguin|groupes sanguins | poche-sang
+svt sciences ~ crise cardiaque|maladies cardiovasculaires et | massage
+svt sciences ~ perte de connaissance | pls
+svt sciences ~ mitose|cellules en division | oignon
+svt sciences ~ multiplier une variété|biotechnolog | in-vitro
+svt sciences ~ ADN|information génétique|acides nucléiques | franklin
+svt sciences ~ hybridisme|caractères héréditaires|ressemblances | mendel
+svt sciences ~ phagocytos|cellules immunitaires|non spécifique | macrophage 1:lymphocyte
+svt sciences ~ lymphocytes|réponse (immunitaire )?spécifique|médiation cell | lymphocyte
+svt sciences ~ OGM|transgéniques?|génie génétique | coton-bt
+svt sciences ~ catalyse enzymatique dans|unité de biotechn|unité de t|production artisanale | manioc 1:pain
+svt sciences ~ respiration des microbes | bacteries 1:levure
+svt sciences ~ jus de canne | sucre-canne
+svt sciences ~ biocarburant|énergie pour le village | jatropha
+svt sciences ~ dérive des continents|mouvements des plaques|plaque litho | wegener
+svt sciences ~ énergie solaire|rayonnement|constante solaire | soleil
+svt sciences ~ grossesse|procréation | echographie
+svt sciences ~ maîtrise de la reproduction|santé reproductive : les moyens|contracepti | preservatif 1:pilule
+svt sciences ~ élimination urinaire|reins | dialyse
+svt sciences ~ contraction musculaire|ATP|effort | sprint
+svt sciences ~ quel traitement | antibiogramme
+svt sciences ~ écosystème | foret 1:termitiere
+svt sciences ~ alimentation équilibrée|menu|cantine|apports énergétiques|malnutrition | marche-mfoundi
+svt sciences ~ recycler le papier | recyclage
+svt sciences ~ adaptation de l'homme | baka
+esf ~ nourrisson | bebe 1:allaitement
+esf ~ contracepti|planification | pilule 1:preservatif
+esf ~ repas | ndole 1:marche-mfoundi
+esf ~ linge|détachage | lave-linge
+esf ~ réceptions | couvert
+cultures ~ mets|interdits alimentaires | ndole
+cultures ~ mariage | kola 1:calebasse
+cultures ~ plantes médicinales | moringa
+cultures ~ proverbes | djembe
+cultures ~ code moral|code pénal | anoblissement
+orientation ~ dossier de recrutement|chercher un emploi | doc-cv
+orientation ~ gérer son temps|emploi du temps|long terme|dernières semaines|trois derniers mois|dernière ligne | doc-emploi-temps
+orientation ~ information|médias | telephone
+orientation ~ sexual | preservatif
+orientation ~ facteurs exogènes|endogènes | bibliotheque
+francais ~ article de journal | doc-journal 1:journal
+francais ~ commentaire de l'image|communication par l'image | mere-migrante
+francais ~ reportage | micro
+francais ~ entretien d'embauche | doc-cv
+francais ~ exposé oral|compte rendu oral|débat | micro
+francais ~ sully prudhomme|stances | prudhomme
+francais ~ conrad|cœur des ténèbres | conrad
+francais ~ vieux nègre | oyono
+francais ~ ngum a jemea | ngondo-pirogues
+francais ~ balafon | kora
+francais ~ narratif | hugo
+francais ~ sens des mots|formation des mots|emprunts|néologie|synonymie|relations lexicales|homophones|lexique | dictionnaire
+francais ~ vie économique | marche-mfoundi
+francais ~ citoyenneté | urne
+francais ~ dissertation : (analyser|rechercher|insérer)|discussion : rechercher | bibliotheque
+francais ~ comparaison, la|figures de style | baudelaire
+anglais ~ indirect|drugs | -
+anglais ~ ICTs | telephone@en 1:cybercafe@en
+anglais ~ restaurant | ndole@en
+anglais ~ training activities | bibliotheque@en
+anglais ~ recreational|leisure|preferences | ngondo-pirogues@en
+anglais ~ celebrat|other cultures | cavaliers-nord@en
+anglais ~ selling|requesting services|determiners and quant|partitives|bargain | marche-mfoundi@en
+anglais ~ best buys|compar | supermarche@en
+anglais ~ financ|banking|fund | mobile-money@en
+anglais ~ diseases|health | vaccin@en 1:moustiquaire@en
+anglais ~ tourist|describing a cel | kribi@en
+anglais ~ trees|environment|habitat | defriche@en 1:reboisement@en
+anglais ~ climate|global warming | secheresse@en
+anglais ~ weather | cumulonimbus@en
+anglais ~ garbage | tri-dechets@en
+anglais ~ democracy|voting|campaign|leaders|polls | urne@en
+anglais ~ freedoms|tolerat|religions | mandela@en
+anglais ~ civic|gender|volunteer|speech | king@en
+anglais ~ internet|smartphones|ICT|information and comm|gadgets|video games | telephone@en 1:cybercafe@en
+anglais ~ media | journal@en
+anglais ~ passport | passeport@en
+anglais ~ work culture|communal work|economic activ | cultivatrice@en 1:vendeur-douala@en
+anglais ~ school|training | bibliotheque@en
+espagnol ~ camerún y españa|diversidad cultural | prado 1:cavaliers-nord
+espagnol ~ relaciones internacionales | madrid
+espagnol ~ deporte|ocios | football
+espagnol ~ médico|salud | vaccin
+espagnol ~ medio ambiente|contaminación|residuos | tri-dechets 1:defriche
+espagnol ~ compras|supermercado|comerciale|consumo | supermarche 1:marche-mfoundi
+espagnol ~ comida|vida sana|fiesta | paella
+espagnol ~ rural | cultivatrice
+espagnol ~ medios|prensa|información|expresión|cuarto poder | journal
+espagnol ~ tecnolog|internet|videojuegos | telephone
+espagnol ~ currículum|currícul|trabajo | doc-cv
+allemand ~ frau | cultivatrice
+allemand ~ neokolonialismus|entwicklungshilfe | cacao-seche
+allemand ~ tourismus | kribi
+allemand ~ landwirtschaft|agrar|aussaat|landflucht | cultivatrice 1:bergers-bororos
+allemand ~ aufforstung|umwelt|klima | defriche 1:reboisement
+allemand ~ abfall | tri-dechets
+allemand ~ energie | panneau-solaire 1:eolienne
+allemand ~ krankheit|gesundheit | vaccin
+allemand ~ lebensmittel|gewichte | bretzel 1:marche-mfoundi
+allemand ~ konsum|budget|wirtschaft|marketing | marche-mfoundi 1:doc-budget
+allemand ~ stadt | berlin-ville 1:douala
+allemand ~ verkehr|schulweg | rn3-pluies
+allemand ~ zeitung|presse|berufe der inf | journal
+allemand ~ radio | micro
+allemand ~ smartphones|internet|elektronische|medien|cyber|digital|fernunterricht | telephone
+allemand ~ auswanderung | passeport
+allemand ~ lebenslauf | doc-cv
+allemand ~ politische (sy|ein) | brandebourg 1:mur-berlin
+allemand ~ freiheiten|friedenskultur | mandela
+allemand ~ kunst und lit | cologne
+allemand ~ musik | djembe
+allemand ~ bergbau | or-artisanal
+allemand ~ familie | bebe
+allemand ~ freizeit | football

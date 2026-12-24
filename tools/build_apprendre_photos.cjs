@@ -2,7 +2,8 @@
 /* Photothèque d'Apprendre : vraies photos libres de droits, une seule fois chacune, pour toutes les matières.
    Entrées : tools/photos_apprendre/banque.txt   code | légende | question | réponse
              « code@de » reprend l'image « code » avec une légende dans la langue du cours (de, es, en, it)
-             tools/photos_apprendre/credits.json { code: { aut, lic, lurl, page, w, h } } (fiche Wikimedia Commons ; « dessin VERITAS » pour les écrans de photos_apprendre/ecrans.cjs)
+             tools/photos_apprendre/credits.json { code: { aut, lic, lurl, page, w, h } } (fiche Wikimedia Commons ; « dessin VERITAS » pour les écrans de photos_apprendre/ecrans.cjs ;
+             captures Microsoft : fenêtre entière, non modifiée, sans nom de compte, « Used with permission from Microsoft »)
              tools/photos_apprendre/lecons.txt   clé de leçon | [partie:]code …   ou   matières ~ expression du titre | codes
    La clé est l'identifiant de la leçon ; « 1re-histoire-x » vaut pour 1re-a, 1re-c et 1re-d. Partie 0 = première partie.
    Sortie : apprendre/photos.js (généré, ne pas modifier) ; images : apprendre/photos/<code>.webp (55 Ko au plus).
@@ -11,7 +12,7 @@ const fs = require("fs"), path = require("path"), vm = require("vm");
 const R = path.join(__dirname, ".."), D = path.join(__dirname, "photos_apprendre"), A = path.join(R, "apprendre"), MAX = 55 * 1024;
 const lignes = f => fs.readFileSync(path.join(D, f), "utf8").split(/\r?\n/).filter(l => l.trim() && l[0] !== "#").map(l => l.split(" | ").map(x => x.trim()));
 const cr = JSON.parse(fs.readFileSync(path.join(D, "credits.json"), "utf8")), err = [], B = {}, L = {}, vus = new Set();
-const LIBRE = /^(public domain|cc0|cc by(-sa)? [\d.]+|cc-by(-sa)?-[\d.]+|no restrictions|ogl|usage libre|attribution$|l?gpl|mpl|fal$|dessin veritas$)/i;
+const LIBRE = /^(public domain|cc0|cc by(-sa)? [\d.]+|cc-by(-sa)?-[\d.]+|no restrictions|ogl|usage libre|attribution$|l?gpl|mpl|fal$|dessin veritas$|création originale$|used with permission from microsoft$)/i;
 lignes("banque.txt").forEach(l => {
   const [c, leg, q, r] = l, i = c.split("@")[0], x = cr[i], img = path.join(A, "photos", i + ".webp");
   if (l.length !== 4) return err.push(c + " : 4 champs attendus");
@@ -46,14 +47,15 @@ if (process.argv.includes("--liste")) Object.entries(ctx.VRT_LECONS).forEach(([i
 const reste = Object.keys(B).filter(c => !vus.has(c));
 const js = '/* Fichier GÉNÉRÉ par tools/build_apprendre_photos.cjs : ne pas modifier à la main. */\n(function(W){"use strict";\nvar B=' + JSON.stringify(B) + ',\nL=' + JSON.stringify(L) + ';\n' +
 `function e(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-function figure(c){var b=B[c];if(!b)return"";
-return'<figure class="illus photo"><img class="photo-i" src="/apprendre/photos/'+c.split("@")[0]+'.webp" width="'+b[7]+'" height="'+b[8]+'" alt="'+e(b[0])+'" loading="lazy" decoding="async"><figcaption>'+e(b[0])+'<small>'+(b[4]==="dessin VERITAS"?"Dessin VERITAS":'Image : '+e(b[3]||"auteur inconnu")+", "+(b[5]?'<a href="'+e(b[5])+'" target="_blank" rel="noopener license">'+e(b[4])+"</a>":e(b[4]))+', <a href="https://commons.wikimedia.org/wiki/'+e(b[6])+'" target="_blank" rel="noopener">Wikimedia Commons</a>, réduite')+'</small></figcaption></figure><details class="photo-obs"><summary>Observe : '+e(b[1])+"</summary><p>"+e(b[2])+"</p></details>"}
+function figure(c){var b=B[c],n;if(!b)return"";n=/^(What|Who|Why|How|Where|When|Which|Is|Are|Do|Does|Did|Can)\\b/.test(b[1])?["Picture: ","resized","Look: "]:/^¿/.test(b[1])?["Imagen: ","reducida","Observa: "]:/^(Was|Wer|Wie|Wo|Warum|Wann|Welche[rsnm]?|Woher|Wohin|Woraus|Womit)\\b/.test(b[1])?["Bild: ","verkleinert","Schau: "]:["Image : ","réduite","Observe : "];
+return'<figure class="illus photo"><img class="photo-i" src="/apprendre/photos/'+c.split("@")[0]+'.webp" width="'+b[7]+'" height="'+b[8]+'" alt="'+e(b[0])+'" loading="lazy" decoding="async"><figcaption>'+e(b[0])+'<small>'+(b[4]==="dessin VERITAS"?"Dessin VERITAS":n[0]+e(b[3]||"auteur inconnu")+", "+(b[5]?'<a href="'+e(b[5])+'" target="_blank" rel="noopener license">'+e(b[4])+"</a>":e(b[4]))+(b[6]?', <a href="https://commons.wikimedia.org/wiki/'+e(b[6])+'" target="_blank" rel="noopener">Wikimedia Commons</a>'+", "+n[1]:""))+'</small></figcaption></figure><details class="photo-obs"><summary>'+n[2]+e(b[1])+"</summary><p>"+e(b[2])+"</p></details>"}
 function pour(id){return L[id]||L[id.replace(/^(1re|tle|2nde)-[acd]-/,"$1-")]||[]}
 /* La première photo d'une partie l'ouvre, les suivantes la ferment. Une partie fermée (abonnés) n'en reçoit pas. */
 function rattacher(id,l){if(!l||l.photosOk)return;l.photosOk=1;var n={};pour(id).forEach(function(x){var p=l.parties&&l.parties[x[0]];if(!p||!p.html)return;if(n[x[0]])p.html+=figure(x[1]);else p.html=figure(x[1])+p.html;n[x[0]]=1})}
 W.VRT=W.VRT||{};W.VRT.photos={rattacher:rattacher,pour:pour,figure:figure}})(window);
 `;
 const S = path.join(A, "photos.js");
+try { new Function(js); } catch (e) { err.push("photos.js illisible : " + e.message); }
 if (process.argv.includes("--controle")) { if (!fs.existsSync(S) || fs.readFileSync(S, "utf8") !== js) err.push("photos.js n'est pas à jour"); }
 if (err.length) { console.log(err.join("\n")); console.log(err.length + " erreur(s)"); process.exit(1); }
 if (!process.argv.includes("--controle")) fs.writeFileSync(S, js);

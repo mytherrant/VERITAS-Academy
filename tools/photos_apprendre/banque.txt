@@ -32,7 +32,7 @@ mere-migrante | Une mère et ses enfants en Californie pendant la crise, photogr
 roosevelt | Franklin D. Roosevelt en décembre 1933, première année du New Deal. | Quel rôle donne-t-il à l'État ? | Un rôle actif : grands travaux, aide aux chômeurs, contrôle des banques.
 tirailleurs-1916 | Arrivée de renforts dits « sénégalais » dans la Somme, en 1916. | Ces soldats viennent-ils tous du Sénégal ? | Non. Le nom « tirailleurs sénégalais » désigne des hommes recrutés dans toute l'Afrique de l'Ouest et au-delà.
 tirailleurs-1940 | Soldats coloniaux de l'armée française prisonniers des Allemands, en mai 1940. | Qui a pris cette photo, et pourquoi est-ce important ? | Un service allemand. Une photo de propagande se lit toujours avec prudence.
-tranchee-verdun | Soldats français du 87e régiment dans une tranchée de la cote 304, à Verdun, en 1916. | Quels éléments rappellent la guerre de position ? | L'abri creusé, la boue, l'attente : on tient le terrain au lieu d'avancer.
+tranchee-verdun | Soldats français du 87e régiment dans une tranchée de la cote 304, à Verdun, en 1916. | Quels éléments rappellent la guerre de position ? | L'abri creusé, le sol bouleversé par les obus, l'attente : on tient le terrain au lieu d'avancer.
 taxi-marne | Un taxi de la Marne exposé aux Invalides, à Paris, en 2005. | Ces taxis ont-ils gagné la bataille à eux seuls ? | Non. Ils ont transporté quelques milliers d'hommes en septembre 1914 ; leur rôle est surtout devenu un symbole.
 menelik | Menelik II, empereur d'Éthiopie, vainqueur des Italiens à Adoua en 1896. | Que proclame cette mise en scène ? | La souveraineté : le trône et la couronne disent un État indépendant, égal aux autres.
 roberts | Joseph Jenkins Roberts, premier président du Libéria indépendant (1848). | À qui ressemble sa tenue ? | À celle d'un homme politique américain : les colons venus des États-Unis en gardent les usages.
@@ -133,7 +133,7 @@ garoua | Un marché de Garoua, dans le Nord, en février 2006. | Pourquoi s'inst
 kribi | La plage de Kribi, sur la côte camerounaise. | Quels atouts vois-tu pour le tourisme ? | La plage, la mer, la végétation. Il faut aussi des routes, des hôtels et la propreté.
 sanaga | La Sanaga à Édéa, en juillet 2018. | À quoi sert ce fleuve ? | À produire de l'électricité, notamment pour l'usine d'aluminium d'Édéa.
 rhumsiki | Le paysage de Rhumsiki, dans les monts Mandara, Extrême-Nord. | Comment s'est formé ce piton ? | C'est de la lave durcie dans une cheminée de volcan. L'érosion a enlevé le reste.
-adamaoua | Paysage du plateau de l'Adamaoua. | Quelle activité convient à cette savane ? | L'élevage de bovins, grâce à l'herbe et au climat d'altitude.
+adamaoua | Savane et collines près de Ngaoundal, dans l'Adamaoua. | Quelle activité convient à ce milieu ? | L'élevage de bovins, grâce à l'herbe et au climat d'altitude.
 paysage-bandjoun | Les hautes terres de l'Ouest, vues de Bandjoun, en 2015. | Que montre l'horizon ? | Une suite de reliefs, sous un climat frais, propice aux cultures et à un peuplement dense.
 waza | Des éléphants sous un arbre, au parc national de Waza, Extrême-Nord. | Quel milieu reconnais-tu ? | La savane sèche : herbe jaune et arbres espacés.
 lac-tchad | Le lac Tchad vu de l'espace. | Que montrent les zones vertes ? | De la végétation et des marais : l'eau libre a beaucoup reculé depuis les années 1960.
@@ -160,12 +160,12 @@ avocats-mbouda | Vente d'avocats à Mbouda, dans l'Ouest, en août 2017. | Quel 
 vendeur-douala | Un vendeur de rue à Douala, en novembre 2006. | Comment appelle-t-on ce secteur ? | Le secteur informel : une activité réelle, souvent sans déclaration ni protection sociale.
 cacao | Des cabosses sur un cacaoyer. | Où poussent les fruits ? | Directement sur le tronc et les grosses branches.
 cacao-seche | Le séchage du cacao devant une maison, au Cameroun, en mars 2025. | Pourquoi étaler les fèves ? | Pour les sécher au soleil : un cacao mal séché moisit et se vend moins cher.
-cabosse | Des cabosses de cacao ouvertes, dans une cacaoyère de la région de Yaoundé, en 2021. | Que devient ce tas ? | Il peut servir de compost, mais il transmet aussi des maladies s'il reste sur place.
+cabosse | Un tas de cabosses vides, dans la région de Yaoundé, en 2021. | Que devient ce tas ? | Il peut servir de compost, mais il transmet aussi des maladies s'il reste sur place.
 cafe-sechage | Le séchage du café au soleil, au Cameroun, en novembre 2019. | Pourquoi faut-il un sol propre ? | La terre et l'humidité abîment le goût et font baisser le prix.
 cafe | Examen de jeunes caféiers à la plantation de Santa, près de Bamenda, dans les années 1950. | Qui sont les visiteurs ? | Une mission venue du dehors : la plantation est alors administrée par les Britanniques.
 the-tole | La plantation de thé de Tole, près de Buea, en avril 2025. | Pourquoi du thé à cet endroit ? | Il y a de la pluie, de l'altitude et un sol volcanique fertile.
 the-rangs | Les rangs de théiers de Tole, au pied du mont Cameroun, en mars 2025. | Qu'est-ce qui distingue cette culture d'un champ vivrier ? | Une seule plante, sur une grande surface, bien alignée, pour la vente.
-palme-bota | L'atelier de l'huilerie de palme de Bota, à l'époque allemande. | Que dit cette usine de l'économie coloniale ? | On transforme sur place un minimum, puis on exporte vers l'Europe.
+palme-bota | L'atelier de l'huilerie de palme de Bota, à l'époque allemande, vers 1900. | Que dit cette image de l'économie coloniale ? | On installe des machines pour traiter le palme, puis on exporte vers l'Europe.
 moulin-palme | Une presse servant à extraire l'huile de palme, au Cameroun, en mars 2024. | Que sépare la machine ? | L'huile, d'un côté, et les fibres des noix écrasées, de l'autre.
 labour | Labour à la houe pour le maïs, dans le Littoral, en 2015. | Quelle est la limite de cet outil ? | Il demande beaucoup d'efforts pour une petite surface.
 cultivatrice | Une cultivatrice camerounaise dans son champ, en octobre 2017. | Quel rôle jouent les femmes ici ? | Elles produisent une grande part de la nourriture des familles.
@@ -180,12 +180,12 @@ bvmac | Le siège de la bourse de l'Afrique centrale (BVMAC), à Douala, en 2021
 mobile-money | Un point de vente de monnaie mobile au Cameroun, en mai 2020. | Quel service remplace-t-il ? | Celui d'un guichet : envoyer, recevoir et garder de l'argent sans compte bancaire.
 or-artisanal | Recherche artisanale de l'or, au Cameroun, en 2011. | Quel danger ce travail présente-t-il ? | Éboulements, eau polluée, et parfois mercure, très toxique.
 trone-bandjoun | Le trône royal de Bandjoun, décoré de cauris. | Que signifient ces coquillages ? | La richesse et le prestige : les cauris servaient de monnaie.
-ngondo-pirogues | Course de pirogues sur le Wouri pendant le Ngondo, à Douala, en décembre 2010. | Pourquoi la fête se tient-elle sur l'eau ? | Le fleuve est au cœur de l'histoire et des croyances des peuples Sawa.
+ngondo-pirogues | Équipages et pirogues sur le Wouri pendant le Ngondo, à Douala, en décembre 2010. | Pourquoi la fête se tient-elle sur l'eau ? | Le fleuve est au cœur de l'histoire et des croyances des peuples Sawa.
 cavaliers-nord | Des cavaliers du Nord invités au Ngondo, à Douala, en décembre 2019. | Quel message porte leur présence ? | L'unité dans la diversité : une région rend visite à une autre.
-anoblissement | Une cérémonie d'anoblissement dans une chefferie de l'Ouest, en juin 2013. | Qu'est-ce qui change pour la personne ? | Elle reçoit un rang, avec des honneurs et des devoirs envers la communauté.
+anoblissement | Un rituel lié à l'élévation d'un homme dans la société traditionnelle, en juin 2013. | Qu'est-ce qui change pour cette personne ? | Elle reçoit un rang, avec des honneurs et des devoirs envers la communauté.
 lutte | Lutte traditionnelle au bord d'un fleuve, au Cameroun. | Que transmet ce jeu ? | La force, mais aussi le respect des règles et de l'adversaire.
-telegraphe | La ligne téléphonique entre Douala et Buea, en janvier 1903. | À qui sert d'abord cette ligne ? | À l'administration allemande, qui veut commander vite et à distance.
-kente | Des tissus kente, tissés à la main par les Ashanti du Ghana. | Qu'est-ce qui rend ce tissu précieux ? | Le temps, la précision du geste et le sens des motifs.
+telegraphe | La ligne téléphonique entre Douala et Buea traverse la forêt, en janvier 1903. | À qui sert d'abord cette ligne ? | À l'administration allemande, qui veut commander vite et à distance.
+kente | Des tissus kente, tissés par bandes chez les Ashanti du Ghana. | Qu'est-ce qui rend ce tissu précieux ? | Le temps, la précision du geste et le sens des motifs.
 djembe | Un tambour parlant d'Afrique de l'Ouest. | Comment un tambour peut-il parler ? | Il imite les hauteurs de ton de la langue.
 socrate | Buste de Socrate, copie romaine en marbre du Ier siècle. | Pourquoi n'avons-nous aucun livre de lui ? | Il enseignait par le dialogue. Nous le connaissons surtout par Platon.
 platon | Buste de Platon, copie romaine. | Quelle école a-t-il fondée ? | L'Académie, à Athènes.
@@ -244,9 +244,9 @@ glucometre | Des lecteurs de glycémie. | Que mesurent ces appareils ? | Le gluc
 fumeur | Un fumeur noir au fond de l'Atlantique. | D'où vient cette « fumée » ? | D'une eau très chaude, chargée de minéraux, qui sort de la croûte.
 coussins | Des laves en coussins au fond de l'océan. | Pourquoi cette forme ronde ? | La lave se refroidit d'un coup au contact de l'eau.
 thingvellir | La vallée de Þingvellir, en Islande. | Que se passe-t-il ici ? | Deux plaques s'écartent : on peut marcher dans un rift.
-ophiolite | Des roches d'une ophiolite. | D'où viennent-elles ? | Du plancher d'un ancien océan, poussé sur un continent.
+ophiolite | Des roches venues des profondeurs d'un ancien océan, à Gros-Morne, au Canada. | Pourquoi les voit-on à l'air libre ? | Une collision a poussé un morceau de plancher océanique sur le continent.
 larves | Une chenille du mopane, mangée en Afrique australe. | Pourquoi parler d'aliment d'avenir ? | Elle est riche en protéines et demande peu d'eau et d'espace.
-drepanocytose | Globules rouges normaux et globules en faucille (dessin médical). | Pourquoi la crise fait-elle mal ? | Les globules déformés bouchent les petits vaisseaux.
+drepanocytose | Globules rouges normaux (A) et globules en faucille (B). Dessin médical, en anglais. | Pourquoi la crise fait-elle mal ? | Les globules déformés bouchent les petits vaisseaux.
 pangolin | Trois espèces de pangolins, animaux protégés. | Quel danger les menace ? | Le braconnage pour sa viande et ses écailles.
 aimant | Un aimant soulève un morceau de magnétite. | Que prouve l'expérience ? | Cette roche contient du fer sous une forme attirée par les aimants.
 mendeleiev | Dmitri Mendeleïev, qui publie sa classification en 1869. | Quelle audace a-t-il eue ? | Il a laissé des cases vides pour des éléments encore inconnus.
@@ -355,7 +355,7 @@ bigben | Big Ben and the Houses of Parliament, London. | What can you see on the
 shakespeare | A portrait said to be of William Shakespeare. | What did he write? | Plays, such as Romeo and Juliet, and poems.
 soyinka | Wole Soyinka, Nigerian writer, in 2018. | Which prize did he win in 1986? | The Nobel Prize in Literature.
 maathai | Wangari Maathai, Kenyan environmentalist. | What did her movement plant? | Millions of trees. She won the Nobel Peace Prize in 2004.
-cricket | A cricket match between Australia and South Africa. | What is the bowler doing? | He is throwing the ball to the batsman.
+cricket | A cricket match between Australia and South Africa. | What is the bowler doing? | He is bowling the ball to the batsman.
 # ── Orientation ──
 bibliotheque | Une étudiante cherche un livre à la bibliothèque. | Comment trouver un livre dans ces rayons ? | Grâce à la cote, inscrite au dos de chaque livre.
 soudeur | Un soudeur au travail. | Quelles protections porte-t-il ? | Un masque, des gants et un vêtement épais.
@@ -495,3 +495,109 @@ college-leclerc | L'entrée du lycée général Leclerc, à Yaoundé. | Que faut
 campost | Un bureau de poste CAMPOST, au Cameroun. | Quel service public voit-on ? | La poste : courrier, colis et mandats, même loin des banques.
 famille-moto | Une famille sur une moto, à Foumban. | Combien sont-ils, et que manque-t-il ? | Quatre, sans casque. La famille voyage ensemble, mais ce trajet est dangereux.
 pizza@fr | Une pizza coupée en huit parts égales. | Quelle fraction représentent deux parts ? | 2/8, c'est-à-dire 1/4 de la pizza.
+# ── Ajouts du 24/12 (fusion labos-lecons-cles) : captures Microsoft réelles, portraits, objets, légendes anglaises ──
+excel-moyenne | Microsoft Excel : calcul d'une moyenne. La cellule E2 est sélectionnée. | Où lis-tu la formule ? | Dans la barre de formule : =MOYENNE(B2:D2). La cellule n'affiche que le résultat.
+excel-si | Microsoft Excel : la fonction SI décide à partir de la moyenne. | Pourquoi Bello est-il « À revoir » ? | Sa moyenne, 9,33, est inférieure à 10. La condition E3>=10 est fausse.
+excel-graphique | Microsoft Excel : un histogramme construit à partir du tableau. | Que devient la barre si une note change ? | Elle change aussi : le graphique reste lié aux données.
+excel-facture | Microsoft Excel : une facture avec quantités, prix et total. | Quelle formule donne le total à payer ? | =SOMME(D4:D6). Si un prix change, le total se recalcule seul.
+word-mise-en-forme | Microsoft Word : un exposé avec titres et paragraphe justifié. | Que montre le volet de gauche ? | Le plan : Word le construit à partir des styles Titre 1. Il aide à circuler dans le document.
+word-tableau | Microsoft Word : un tableau, avec l'onglet Insertion ouvert. | Que peut-on insérer depuis cet onglet ? | Tableau, image, forme, lien, en-tête, numéro de page, symbole.
+word-sommaire | Microsoft Word : un sommaire automatique, avec l'onglet Références ouvert. | Que faire si un titre change de page ? | Cliquer sur « Mettre à jour la table ». On ne retape pas le sommaire.
+powerpoint | Microsoft PowerPoint : une diapositive et les vignettes à gauche. | Pourquoi si peu de texte ? | La diapositive soutient la parole. On écrit l'idée, on explique à l'oral.
+ecran-algorithme | Un algorithme avec une condition, et trois essais. | Pourquoi tester la valeur 10 ? | C'est la limite : on vérifie que >= accepte bien 10.
+ecran-tables | Deux tables reliées par le code de la classe. | Quel champ fait le lien ? | code : clé primaire dans CLASSE, clé étrangère dans ELEVE.
+ecran-arnaque | Un message d'arnaque fabriqué pour le cours, avec cinq indices. | Lequel suffit à lui seul pour refuser ? | La demande du code secret : aucun service honnête ne le demande.
+doc-journal | La une d'un journal de lycée (exemple). | Retrouve qui, quoi, quand et pourquoi. | Élèves et parents ; planter 200 arbres ; samedi ; avoir de l'ombre.
+doc-cv | Un CV d'une page (candidate fictive). | Par quoi commence chaque rubrique ? | Par la date la plus récente.
+doc-emploi-temps | Un emploi du temps du soir pour un élève (exemple). | Que remarques-tu chaque jour ? | Un repos, une matière forte, un repas, puis le sommeil à heure fixe.
+doc-budget | Le budget d'une journée de vente de beignets (exemple). | Comment trouve-t-on le bénéfice ? | Recettes moins dépenses : 10 000 moins 6 000, soit 4 000 FCFA.
+ruche | Les alvéoles d'un nid d'abeilles. | Quelle figure se répète ? | L'hexagone régulier. Il recouvre le plan sans laisser de vide.
+cone-route | Des cônes de signalisation. | Quelle partie du cône manque au sommet ? | La pointe : on a coupé le cône par un plan parallèle à la base.
+pied-coulisse | Un pied à coulisse. | Pourquoi parle-t-on d'encadrement ? | L'instrument a une précision limitée : la vraie longueur est entre deux graduations.
+napier | John Napier, peint en 1616. | À quoi servaient ses logarithmes ? | À remplacer des multiplications par des additions.
+grande-roue | La grande roue Ain Dubaï. | Quelle transformation amène une cabine à la place de la suivante ? | Une rotation autour du centre de la roue.
+tuiles | Un pavage de céramique à Marrakech. | Quelles transformations repères-tu ? | Des symétries et des rotations du même motif.
+rubik | Un cube de Rubik. | Combien de petits cubes vois-tu sur une face ? | Neuf. Compter ses positions est un problème de dénombrement.
+thermometre | Un thermomètre à mercure. | Mesure-t-il la chaleur ? | Non, la température. La chaleur est une énergie échangée.
+calorimetre | Le calorimètre à glace de Lavoisier, planche de 1789. | Comment mesurait-on la chaleur dégagée ? | Par la masse de glace fondue.
+alternateur | Des alternateurs dans une centrale hydroélectrique, photographiés en 1911. | Que transforment-ils ? | L'énergie de l'eau en mouvement en énergie électrique.
+faraday | Michael Faraday, vers 1850. | Quelle découverte de 1831 fait tourner nos centrales ? | L'induction : un aimant qui bouge près d'une bobine crée un courant.
+cathodique | Un tube cathodique et ses bobines. | À quoi servent les bobines ? | Leur champ magnétique dévie les électrons.
+cyclotron | Un cyclotron et son faisceau lumineux. | Quel champ courbe la trajectoire ? | Le champ magnétique. Le champ électrique, lui, accélère.
+bulle | Une bulle de savon. | D'où viennent ces couleurs ? | Des interférences entre la lumière réfléchie par les deux faces du film.
+radar | Un radar de contrôle de vitesse. | Quel effet utilise-t-il ? | L'effet Doppler : la fréquence change quand la voiture bouge.
+multimetre | Un multimètre à aiguille. | Que faire avant de mesurer ? | Choisir la grandeur et le plus grand calibre, puis descendre.
+oscilloscope | Un oscilloscope. | Que lit-on sur l'axe horizontal ? | Le temps. L'axe vertical donne la tension.
+montagnes-russes | Des montagnes russes à Melbourne. | Où la vitesse est-elle la plus grande ? | En bas : l'énergie de hauteur est devenue énergie de vitesse.
+jumelles | Une paire de jumelles. | Que signifie 8 × 42 ? | Grossissement 8, objectif de 42 mm de diamètre.
+lunettes | Des lunettes de vue. | Que corrige un verre divergent ? | La myopie : il recule l'image sur la rétine.
+eolienne | Des éoliennes en mer, au large de la Belgique. | Pourquoi en mer ? | Le vent y est plus fort et plus régulier.
+disjoncteur | Un disjoncteur. | Quand coupe-t-il le courant ? | En cas de surcharge ou de court-circuit.
+prise | Une prise de courant avec terre. | À quoi sert la tige métallique ? | C'est la terre : elle évacue le courant si l'appareil a un défaut.
+plateforme | Une plateforme pétrolière au large de Sakhaline, en Russie. | Que risque-t-on en cas de fuite ? | Une marée noire, qui tue les animaux et ruine la pêche.
+engrenages | Un train d'engrenages, planche de 1911. | Deux roues qui se touchent tournent-elles dans le même sens ? | Non, en sens contraires.
+tournevis | Un tournevis. | Que doit garantir le manche ? | L'isolation, et l'on coupe le courant avant de travailler.
+adaptateur | L'adaptateur secteur d'un ordinateur. | Que fait-il ? | Il abaisse la tension et change l'alternatif en continu.
+feu-camp | Un feu de bois. | Quelle combustion est dangereuse dans une pièce fermée ? | La combustion incomplète : elle produit du monoxyde de carbone, invisible et mortel.
+pile | Des piles de plusieurs tailles. | Que se passe-t-il à l'intérieur ? | Une réaction d'oxydoréduction fait circuler des électrons.
+pipette | Des pipettes de laboratoire. | Pourquoi ne jamais aspirer à la bouche ? | Le liquide peut être toxique ou corrosif : on utilise une poire.
+kekule | August Kekulé, chimiste allemand. | Quelle molécule a-t-il décrite en anneau ? | Le benzène, en 1865.
+soudure | Une leçon de soudage, en 1943. | Quel gaz est souvent brûlé pour souder ? | L'acétylène, avec du dioxygène : la flamme dépasse 3 000 °C.
+vinaigre | Des vinaigres sur un marché, en France. | Quel acide contient le vinaigre ? | L'acide éthanoïque, formé par oxydation de l'éthanol.
+bouteille-gaz | Deux bouteilles de gaz comprimé. | Pourquoi les tenir debout et loin du feu ? | La pression monte avec la chaleur : risque de fuite ou d'explosion.
+sucre-canne | La canne à sucre, planche botanique. | Que donne son jus quand il fermente ? | De l'éthanol et du dioxyde de carbone, grâce aux levures.
+poche-sang | Une poche de globules rouges. | Que vérifie-t-on avant de transfuser ? | La compatibilité des groupes ABO et Rhésus.
+mendel | Gregor Mendel, vers 1862. | Quelle plante a-t-il croisée ? | Le petit pois. Il en a tiré les lois de l'hérédité.
+echographie | Un appareil d'échographie. | Pourquoi l'utiliser pendant la grossesse ? | Il montre l'enfant avec des ultrasons, sans rayons X.
+pls | La position latérale de sécurité (dessin). | Pourquoi mettre la personne sur le côté ? | La langue et les vomissements ne bouchent plus la gorge.
+soleil | Le Soleil et ses taches, en mai 2019. Image prise avec un filtre. | D'où vient son énergie ? | De la fusion de l'hydrogène en hélium, en son centre.
+wegener | Alfred Wegener, vers 1925. | Quelle idée défend-il en 1912 ? | Les continents se sont déplacés. Il lui manquait le moteur.
+jatropha | Le jatropha, plante dont on tire une huile. | Avantage et limite ? | L'huile peut faire tourner un moteur, mais la culture prend des terres.
+coton-bt | Une chenille s'attaque au coton. | Que change une plante Bt ? | Elle produit une protéine toxique pour certaines chenilles. Des résistances peuvent apparaître.
+in-vitro | Des plants de pomme de terre cultivés en boîtes stériles. | Sont-ils différents entre eux ? | Non : ils viennent de mitoses, ils portent les mêmes gènes.
+manioc | Le manioc, planche botanique. | Pourquoi le faire tremper et fermenter ? | Pour éliminer une substance toxique qui libère du cyanure.
+pain | Des pains. | Qu'est-ce qui les fait gonfler ? | Le dioxyde de carbone produit par les levures.
+preservatif | Un préservatif. | Quel est son double rôle ? | Éviter une grossesse et protéger des infections sexuellement transmissibles.
+pilule | Une plaquette de pilules contraceptives. | Protège-t-elle du VIH ? | Non. Seul le préservatif protège aussi des infections.
+dialyse | Une machine de dialyse. | Quel organe remplace-t-elle ? | Le rein : elle filtre le sang, plusieurs heures, plusieurs fois par semaine.
+macrophage | Un macrophage coloré, au microscope. Légendes en anglais. | Que fait cette cellule ? | Elle avale les microbes : c'est la phagocytose.
+lymphocyte | Un lymphocyte T, au microscope électronique. | Que reconnaît-il ? | Un antigène précis, présenté par une autre cellule.
+sprint | Usain Bolt aux Jeux olympiques de Londres, en 2012. | D'où vient l'énergie des premières secondes ? | De réserves immédiates du muscle, l'ATP et la phosphocréatine.
+termitiere | Des termites. | Quel rôle jouent-ils dans le sol ? | Ils décomposent le bois mort et creusent des galeries.
+vagues | Une vague se brise, au Portugal. | L'eau avance-t-elle avec la vague au large ? | Très peu : c'est surtout l'énergie qui se déplace.
+antibiogramme | Un antibiogramme. | Quel disque choisir ? | Celui qui a la plus grande zone claire : les bactéries n'y poussent pas.
+oignon | Des oignons. | Pourquoi les utilise-t-on en TP ? | L'extrémité des racines grandit vite : on y voit des mitoses.
+journal | La une du New York Times, le 11 novembre 1918. | Comment la page montre-t-elle l'importance du fait ? | Par un titre énorme, sur toute la largeur.
+micro | Un microphone des années 1950. | Quelle règle suivre au micro ? | Parler lentement, à une main de distance, en regardant le public.
+prudhomme | Sully Prudhomme, en 1880. | Quel prix reçoit-il en 1901 ? | Le premier prix Nobel de littérature.
+conrad | Joseph Conrad, en 1904. | Quel voyage nourrit Au cœur des ténèbres ? | Son voyage sur le fleuve Congo, en 1890.
+dictionnaire | Une pile de dictionnaires. | Que donne un article en plus du sens ? | La nature du mot, son genre, son origine, des synonymes, des exemples.
+madrid | Madrid, capitale de l'Espagne. | Quelle place occupe-t-elle dans le pays ? | Le centre : routes et trains y convergent.
+tri-dechets | Des poubelles de tri, à Singapour. | Pourquoi plusieurs couleurs ? | Pour séparer dès le départ papier, plastique et métal.
+supermarche | Un supermarché. | Que compares-tu avant d'acheter ? | Le prix au kilo, la date et l'étiquette.
+passeport | Des passeports de plusieurs pays. | Que prouve ce document ? | L'identité et la nationalité de son titulaire.
+lave-linge | Un lave-linge. | Que lit-on sur l'étiquette du vêtement ? | La température et le programme à ne pas dépasser.
+bebe | Un nouveau-né. | Quels signes doivent alerter ? | Fièvre, refus de téter, respiration rapide, mollesse : centre de santé sans attendre.
+kora | Une kora, instrument d'Afrique de l'Ouest. | Combien de cordes a-t-elle ? | Vingt et une, sur une demi-calebasse couverte de peau.
+linus | Linus Torvalds, créateur du noyau Linux, en 2014. | Qu'est-ce qu'un logiciel libre ? | Un logiciel dont on peut lire, modifier et partager le code.
+hopper | Grace Hopper, pionnière de la programmation, en 1984. | Quel outil a-t-elle fait naître ? | Un compilateur, qui traduit un programme pour la machine.
+ngondo-pirogues@en | Crews and canoes on the River Wouri during the Ngondo festival, Douala, December 2010. | What are the people doing? | They are standing in the water beside their long canoes.
+marche-mfoundi@en | Mfoundi market, Yaoundé, January 2017. | How would you ask for a price? | "How much is this, please?" or "How much does it cost?"
+vendeur-douala@en | A street vendor in Douala, November 2006. | What is he doing? | He is getting his goods ready to sell.
+urne@en | Ballot boxes in a polling station, Ukraine, 2019. | Why are they transparent? | So that everyone can see that they are empty at the start.
+secheresse@en | A dry lake bed in France, October 2018. | What does it show? | There has been no rain for months: the ground has cracked.
+cumulonimbus@en | A storm cloud over Warsaw, June 2020. | What is the weather going to be like? | It is going to rain heavily, with thunder and lightning.
+tri-dechets@en | Recycling bins in Singapore. | Why are there different colours? | Each colour is for one kind of waste.
+moustiquaire@en | A treated mosquito net over a bed in Mozambique. | How should you use it? | You should sleep under it every night and repair the holes.
+vaccin@en | A girl is getting a vaccine. | Why do we get vaccinated? | We get vaccinated so that our body can fight the disease.
+telephone@en | A phone showing a Wikipedia page. | What should you check? | Who wrote it, when, and whether another source agrees.
+cybercafe@en | Computers in a public room. | What must you do before leaving? | You must log out and never save your password.
+passeport@en | Passports from several countries. | What do you need one for? | You need a passport to travel abroad.
+supermarche@en | A supermarket. | How can you find the best buy? | Compare the price per kilo, the quality and the date.
+mobile-money@en | A mobile money stand in Cameroon, May 2020. | What can people do here? | They can send, receive and keep money.
+journal@en | The front page of the New York Times, 11 November 1918. | How does it show the news is important? | The headline runs across the whole page.
+mandela@en | Nelson Mandela in Washington, October 1994. | How long was he in prison? | He was in prison for twenty-seven years.
+king@en | Martin Luther King at the White House, March 1966. | How did he fight? | He used peaceful marches and speeches.
+cultivatrice@en | A farmer in her field in Cameroon, October 2017. | What is her role? | She grows food for her family and for the market.
+bibliotheque@en | Shelves in a library. | How do you find a book quickly? | You use the number on its spine.
+ndole@en | Ndolé with fried plantains, a Cameroonian dish. | How would you order it? | "I would like some ndolé with plantains, please."
