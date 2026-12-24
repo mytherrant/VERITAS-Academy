@@ -1373,14 +1373,14 @@ figure.illus.photo::after{top:10px;bottom:auto}
 .photo-obs summary{cursor:pointer;font-weight:600}
 .photo-obs p{margin:6px 0 0}
 /* Liens d'une leçon à l'autre (24/12/2026) */
-.liees{margin-top:32px;padding-top:22px;border-top:1px solid var(--trait)}
-.liees h2{margin:0 0 12px;font-size:20px;color:var(--titre)}
-.liees ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
-.liees li{margin:0}
-.liees a{text-align:left;display:flex;flex-direction:column;gap:3px;height:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--trait);border-radius:10px;background:#fff;text-decoration:none;color:var(--titre)}
-.liees a:hover,.liees a:focus-visible{border-color:var(--m-moy)}
-.liees small,.liees span{font-size:13px;color:var(--gris);font-weight:400}
-.liees b{font-size:15.5px;line-height:1.35;font-weight:600}
+.liees{margin-top:32px;text-align:left}
+.liees h2{margin:0 0 6px;font-size:20px;color:var(--titre)}
+.liees p{margin:14px 0 2px;color:var(--gris);font-size:14px}
+.liees ul{list-style:none;margin:0;padding:0}
+.liees li{text-align:left;hyphens:manual;margin:0;padding:5px 0;line-height:1.45}
+.liees a{color:var(--titre);font-weight:600;text-decoration:underline;text-decoration-color:var(--m-moy);text-decoration-thickness:2px;text-underline-offset:3px}
+.liees a:hover{text-decoration-thickness:3px}
+.liees span{color:var(--gris);font-size:14px}
 a.lien-l{color:inherit;text-decoration:underline;text-decoration-color:var(--m-moy);text-decoration-thickness:2px;text-underline-offset:3px}
 a.lien-l:hover{color:var(--titre);text-decoration-thickness:3px}
 @media print{.liees{display:none}a.lien-l{text-decoration:none}}
