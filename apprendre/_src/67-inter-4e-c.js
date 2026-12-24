@@ -37,17 +37,7 @@
   /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ EPS ═══════════ */
-  /* (leçon intermédiaire : source privée) */
-
-  /* (leçon intermédiaire : source privée) */
-
   /* ═══════════ ARTS ═══════════ */
-  /* (leçon intermédiaire : source privée) */
-
-  /* (leçon intermédiaire : source privée) */
-
-  /* (leçon intermédiaire : source privée) */
-
   /* ═══════════ TRAVAIL MANUEL ═══════════ */
   /* ═══════════ ESF ═══════════ */
   /* ═══════════ ORIENTATION ═══════════ */

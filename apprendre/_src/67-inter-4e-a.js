@@ -67,7 +67,4 @@
   /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ ECM ═══════════ */
-  /* (leçon intermédiaire : source privée) */
-
-  /* (leçon intermédiaire : source privée) */
 })();
