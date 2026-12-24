@@ -780,15 +780,21 @@ allemand ~ freizeit | football
 1re-a-philo-morales-interet | epicure 1:bentham 2:mill
 1re-philo-pharaonique | hieroglyphes 1:ptahhotep
 1re-philo-presocratiques | parmenide
-tle-a-philo-nature-culture | rousseau 1:rousseau-emile
+tle-a-philo-nature-culture | levi-strauss 1:rousseau 2:rousseau-emile
 tle-philo-autrui | sartre 1:levinas
 tle-philo-formes-gouvernement | montesquieu 1:rousseau
 tle-philo-etat | hobbes 1:locke
 tle-philo-droit-justice | mandela 1:juge
-tle-d-svt-r87 | toumai 1:lucy 2:homo-erectus
+tle-d-svt-r87 | laetoli 1:lucy 1:homo-erectus
 tle-d-svt-r92 | larves 2:coccinelle
 tle-d-svt-r93 | larves 1:coccinelle
 tle-d-svt-r42 | cajal
 tle-d-svt-r49 | irm
 tle-a-esf-code-entretien-linge | lave-linge 1:fer
 1re-anglais-prepositions | bus@en
+tle-d-svt-r89 | dmanisi 1:laetoli
+tle-d-svt-r43 | curare
+tle-d-svt-r44 | purkinje
+tle-d-svt-r45 | pavot 1:tabac
+tle-d-svt-r46 | cafe-grains
+tle-a-philo-verite | popper

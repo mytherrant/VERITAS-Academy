@@ -660,3 +660,14 @@ fer | Un fer à repasser électrique et son bouton de réglage. | Que faut-il li
 juge | Un marteau de président de séance et un registre de tribunal, aux États-Unis. | Que symbolisent ces deux objets ? | L'autorité qui décide et la règle écrite qui garde la trace.
 bus | Des voyageurs attendent à un arrêt d'autobus, dans l'État de New York, en 2014. | Que montre leur position ? | Ils forment une file sur le trottoir, à l'écart de la chaussée.
 bus@en | People waiting at a bus stop in New York State, in 2014. | Where are they? Use two prepositions. | They are at the bus stop, on the pavement, next to the shelter.
+
+# ── SVT Tle D et philosophie, 24/12 ──
+pavot | Le pavot à opium : ses capsules vertes contiennent un latex d'où l'on tire la morphine. | Comment agit la morphine sur la synapse ? | Elle imite les endorphines : elle se fixe sur leurs récepteurs et calme la douleur.
+tabac | Un pied de tabac en fleur. | Quelle molécule du tabac agit sur les synapses ? | La nicotine : elle active certains récepteurs de l'acétylcholine et crée vite une dépendance.
+curare | Une liane d'Amérique du Sud dont on tirait un curare, dessinée dans un livre de plantes médicinales. | Pourquoi ce poison paralyse-t-il ? | Il occupe les récepteurs de l'acétylcholine sur le muscle, sans les activer.
+cafe-grains | Des grains de café torréfiés. | Pourquoi le café tient-il éveillé ? | La caféine bloque les récepteurs de l'adénosine, le signal de la fatigue.
+laetoli | Des empreintes de pas conservées dans la cendre durcie, à Laetoli, en Tanzanie. | Que prouvent-elles ? | Des êtres marchaient debout il y a environ 3,7 millions d'années.
+dmanisi | Un crâne de Dmanisi, en Géorgie, exposé au musée de Tbilissi. | Que nous apprend son âge, environ 1,8 million d'années ? | Des humains anciens étaient déjà sortis d'Afrique à cette époque.
+purkinje | Des neurones du cervelet dessinés par Santiago Ramón y Cajal. | Pourquoi ces branches sont-elles si nombreuses ? | Chaque dendrite reçoit des synapses : le neurone additionne tous ces messages.
+levi-strauss | Claude Lévi-Strauss, en 2005. | Que montre cet anthropologue sur les peuples dits « sauvages » ? | Toute société humaine a des règles et une culture : aucune ne vit à l'état de nature.
+popper | Karl Popper, vers 1980. | À quoi reconnaît-il une théorie scientifique ? | Elle peut être réfutée : on sait quelle observation la rendrait fausse.

@@ -4854,5 +4854,77 @@
   "page": "https://commons.wikimedia.org/wiki/File:Teal_and_white_electric_steam_iron_-_side_view.jpg",
   "w": 800,
   "h": 471
+ },
+ "pavot": {
+  "aut": "tanja niggendijker from apeldoorn, the netherlands",
+  "lic": "CC BY 2.0",
+  "lurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Papaver_somniferum_flowers.jpg",
+  "w": 800,
+  "h": 683
+ },
+ "tabac": {
+  "aut": "Jom / Joachim Müllerchen",
+  "lic": "CC BY 2.5",
+  "lurl": "https://creativecommons.org/licenses/by/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Tabak_P9290021.JPG",
+  "w": 515,
+  "h": 688
+ },
+ "curare": {
+  "aut": "Bentley et Trimen, Wellcome Collection",
+  "lic": "CC BY 4.0",
+  "lurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:R._Bentley_%26_H._Trimen,_Medicinal_Plants_Wellcome_L0019166.jpg",
+  "w": 415,
+  "h": 602
+ },
+ "cafe-grains": {
+  "aut": "MarkSweep",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans.jpg",
+  "w": 700,
+  "h": 525
+ },
+ "laetoli": {
+  "aut": "Fidelis T Masao and colleagues",
+  "lic": "CC BY 4.0",
+  "lurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Test-pit_L8_at_Laetoli_Site_S.jpg",
+  "w": 356,
+  "h": 533
+ },
+ "dmanisi": {
+  "aut": "Muhranoff",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:D4500.jpg",
+  "w": 800,
+  "h": 578
+ },
+ "purkinje": {
+  "aut": "Santiago Ramón y Cajal",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg",
+  "w": 588,
+  "h": 688
+ },
+ "levi-strauss": {
+  "aut": "UNESCO/Michel Ravassard",
+  "lic": "CC BY 3.0",
+  "lurl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Levi-strauss_260_(cropped2).jpg",
+  "w": 551,
+  "h": 688
+ },
+ "popper": {
+  "aut": "Franz Barta",
+  "lic": "No restrictions",
+  "lurl": "https://www.flickr.com/commons/usage/",
+  "page": "https://commons.wikimedia.org/wiki/File:Karl_Popper.jpg",
+  "w": 537,
+  "h": 688
  }
 }
