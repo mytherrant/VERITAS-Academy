@@ -25,15 +25,7 @@
 
   /* ═══════════ FRANÇAIS ═══════════ */
   /* ═══════════ ANGLAIS ═══════════ */
-  /* (leçon intermédiaire : source privée) */
-
-  /* (leçon intermédiaire : source privée) */
-
-  /* (leçon intermédiaire : source privée) */
-
   /* ═══════════ MATHÉMATIQUES ═══════════ */
-  /* (leçon intermédiaire : source privée) */
-
   /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ PCT ═══════════ */
