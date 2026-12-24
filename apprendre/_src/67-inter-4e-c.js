@@ -24,12 +24,6 @@
   }
 
   /* ═══════════ CULTURES NATIONALES ═══════════ */
-  /* (leçon intermédiaire : source privée) */
-
-  /* (leçon intermédiaire : source privée) */
-
-  /* (leçon intermédiaire : source privée) */
-
   /* ═══════════ LATIN ═══════════ */
   /* (leçon intermédiaire : source privée) */
 
