@@ -625,3 +625,19 @@ wright | Le premier vol des frères Wright, le 17 décembre 1903. | Combien de t
 benz | La voiture à moteur de Carl Benz, de 1886. | Que manque-t-il par rapport à une voiture actuelle ? | Une roue, un toit, un volant et des ceintures : elle a trois roues et une manette.
 yaounde-univ | Un match de basket en fauteuil roulant à l'Université de Yaoundé, vers 1989. | Que raconte le public ? | L'université est aussi un lieu de vie, où des milliers d'étudiants se rencontrent.
 fru-ndi | John Fru Ndi, fondateur du SDF, en janvier 2011. | Quel vêtement porte-t-il ? | Une tenue brodée des Grassfields, dans le Nord-Ouest : elle affirme son attachement à sa région.
+
+# ── Géographie de 1re A et de 3e, 24/12 ──
+edea | Édéa vue du ciel : la Sanaga, le barrage et la zone industrielle. | Pourquoi l'usine d'aluminium est-elle ici ? | Le barrage voisin lui fournit l'électricité, qu'elle consomme en très grande quantité.
+jakarta | Le centre de Jakarta, en Indonésie, en mars 2025. | Que dit ce paysage du centre d'une très grande ville ? | On y trouve des tours de bureaux et des hôtels ; les logements modestes sont repoussés plus loin.
+feedlot | Un parc d'engraissement (feedlot) au Texas, aux États-Unis. | Où est l'herbe ? | Hors des enclos : les bovins mangent un aliment apporté par camion. C'est un élevage intensif.
+kibera | Le quartier de Kibera, à Nairobi, au Kenya, en 2000. | Que manque-t-il entre les maisons ? | Des rues assez larges : ambulances, camions et canalisations passent mal.
+collecte | Un camion de ramassage des ordures, en Thaïlande, en 2007. | Pourquoi n'entre-t-il pas dans tous les quartiers ? | Il lui faut une rue large et solide ; ailleurs, on organise une précollecte à la main.
+embouteillage | Des taxis bloqués à Times Square, à New York, en 2011. | Les embouteillages touchent-ils seulement les pays pauvres ? | Non : ils apparaissent quand trop de véhicules veulent passer au même moment.
+tanger | Le port de Tanger Med, au Maroc, vu d'avion en 2019. | Quels atouts vois-tu ? | De longues digues, des quais et une position sur le détroit de Gibraltar, près de l'Europe.
+bourse | La Bourse de New York, en 2015. | Quel lien avec un planteur camerounais ? | Des marchés financiers de New York et de Londres fixent la référence du prix du cacao.
+sechage | Des poissons sèchent au soleil, à Madagascar, en 2006. | Pourquoi les sécher ? | Sans glace, le poisson frais pourrit vite. Séché, il se garde et voyage.
+bafoussam | L'entrée du marché de Bafoussam, dans l'Ouest, en janvier 2014. | Que fait la ville pour les campagnes voisines ? | Elle rassemble leurs récoltes et leur offre des clients, des transports et des services.
+limbe | Limbe et sa baie, au pied des montagnes, dans le Sud-Ouest. | Quels métiers ce site permet-il ? | La pêche, le tourisme, le port et l'agriculture sur des sols volcaniques.
+ngaoundere | Une rue de Ngaoundéré, dans l'Adamaoua. | Que montre l'immeuble du fond ? | La ville construit en hauteur : elle grandit et se densifie.
+tilapia-nil | Un tilapia du Nil. | Pourquoi plaît-il aux pisciculteurs ? | Il est robuste, mange de tout et grandit bien en étang.
+transhumance | Un troupeau de moutons en transhumance, dans le sud de la France. | Que montre la voiture arrêtée ? | La transhumance existe aussi en Europe, et il faut y partager l'espace.

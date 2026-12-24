@@ -754,3 +754,23 @@ allemand ~ musik | djembe
 allemand ~ bergbau | or-artisanal
 allemand ~ familie | bebe
 allemand ~ freizeit | football
+
+# ── Géographie de 1re A et de 3e, 24/12 ──
+1re-a-geo-industrie-monde | siderurgie 1:edea 2:shenzhen
+1re-a-geo-td-solutions-industrie | sanaga 1:tanger
+1re-a-geo-incidences-migrations | rn3-pluies 1:minawao 2:soignante-douala
+1re-a-geo-reglement-migrations | passeport 1:minawao
+1re-a-geo-ville-expansion | lagos 1:new-york 1:ngaoundere 2:jakarta
+1re-a-geo-problemes-urbains | favela 1:kibera 1:embouteillage 2:collecte
+1re-a-geo-relations-villes-campagnes | marche-mfoundi 1:avocats-mbouda 2:bafoussam
+1re-a-geo-tp-carte-repartition-population | marche-mfoundi 2:rhumsiki
+1re-a-geo-politiques-demographiques | tiananmen 1:bebe 2:soignante-douala
+1re-a-geo-elevage | zebu 1:feedlot 1:bergers-bororos 2:transhumance
+1re-a-geo-peche | chalutier 1:pecheurs-kribi 2:sechage 2:mangrove
+1re-a-geo-td-problemes-agropastoraux | cultivatrice 1:tilapia-nil 2:bergers-bororos
+1re-a-geo-question-fonciere | labour 1:the-rangs
+1re-a-geo-commercialisation-produits-agricoles | avocats-mbouda 1:bourse 2:cacao-seche
+3e-geo-manifestations-sous-developpement | vendeur-douala 1:rn3-pluies
+3e-geo-migrations-clandestines | passeport 1:soignante-douala 2:artisan-bamun
+3e-geo-strategies-developpement | sanaga 1:port-douala 2:couturiere
+3e-geo-elevage | boeufs-yokadouma 1:bergers-bororos

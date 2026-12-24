@@ -4614,5 +4614,117 @@
   "page": "https://commons.wikimedia.org/wiki/File:Mo%C3%AFse_Tshombe_at_the_Belgo-Congolese_Round_Table_Conference.jpg",
   "w": 452,
   "h": 688
+ },
+ "edea": {
+  "aut": "Sosojam",
+  "lic": "CC BY-SA 3.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Edea_vue_a%C3%A9rienne.jpg",
+  "w": 800,
+  "h": 593
+ },
+ "jakarta": {
+  "aut": "Medelam",
+  "lic": "CC BY 4.0",
+  "lurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bundaran_Hotel_Indonesia_(2025)_(cropped).jpg",
+  "w": 620,
+  "h": 349
+ },
+ "feedlot": {
+  "aut": "H20",
+  "lic": "CC BY-SA 3.0",
+  "lurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Feedlot-1.jpg",
+  "w": 800,
+  "h": 501
+ },
+ "kibera": {
+  "aut": "Schreibkraft",
+  "lic": "CC BY-SA 3.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nairobi_Kibera_04.JPG",
+  "w": 540,
+  "h": 333
+ },
+ "collecte": {
+  "aut": "User:Mattes",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Waste_collection_vehicle-Thai.JPG",
+  "w": 760,
+  "h": 570
+ },
+ "embouteillage": {
+  "aut": "joiseyshowaa from Freehold, NJ, USA",
+  "lic": "CC BY-SA 2.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:World_Class_Traffic_Jam_2_(7454479488).jpg",
+  "w": 800,
+  "h": 582
+ },
+ "tanger": {
+  "aut": "Adam Cli",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:PortofTangerMed1.jpg",
+  "w": 800,
+  "h": 399
+ },
+ "bourse": {
+  "aut": "Jeffrey Zeldman from Manhattan, USA",
+  "lic": "CC BY 2.0",
+  "lurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_Facade_2015.jpg",
+  "w": 435,
+  "h": 653
+ },
+ "sechage": {
+  "aut": "Jean-Louis Vandevivère",
+  "lic": "CC BY-SA 2.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fish_drying_in_the_sun_poisson_seche_Madagascar.jpg",
+  "w": 540,
+  "h": 323
+ },
+ "bafoussam": {
+  "aut": "Geugeor",
+  "lic": "CC BY-SA 3.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_principale_march%C3%A9_-_Bafoussam.jpg",
+  "w": 800,
+  "h": 550
+ },
+ "limbe": {
+  "aut": "",
+  "lic": "CC0",
+  "lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Limb%C3%A9.jpg",
+  "w": 700,
+  "h": 394
+ },
+ "ngaoundere": {
+  "aut": "Ruediger Nassauer",
+  "lic": "CC0",
+  "lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Street_scene_in_Ngaound%C3%A9r%C3%A9.jpg",
+  "w": 620,
+  "h": 465
+ },
+ "tilapia-nil": {
+  "aut": "Germano Roberto Schüür",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Til%C3%A1pia_ou_Sarotherodon_niloticus_2.jpg",
+  "w": 620,
+  "h": 443
+ },
+ "transhumance": {
+  "aut": "Jpmgir",
+  "lic": "CC BY-SA 3.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mouton_sur_la_route_de_Entrevaux_a_Annot_0566.JPG",
+  "w": 540,
+  "h": 405
  }
 }
