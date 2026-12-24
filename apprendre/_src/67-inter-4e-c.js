@@ -25,15 +25,7 @@
 
   /* ═══════════ CULTURES NATIONALES ═══════════ */
   /* ═══════════ LATIN ═══════════ */
-  /* (leçon intermédiaire : source privée) */
-
-  /* (leçon intermédiaire : source privée) */
-
-  /* (leçon intermédiaire : source privée) */
-
   /* ═══════════ GREC ═══════════ */
-  /* (leçon intermédiaire : source privée) */
-
   /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ EPS ═══════════ */
