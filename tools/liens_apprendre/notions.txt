@@ -1,0 +1,271 @@
+# Notions communes à plusieurs leçons : c'est ce qui fabrique les liens d'une leçon à l'autre.
+# notion | matières (* = toutes sauf langues) | expression cherchée dans le titre de la leçon | mots du texte qui deviennent des liens (- = aucun)
+# Chaque expression du titre est cherchée au début d'un mot. Les mots de maths, physique, chimie, techno et informatique ne deviennent des liens
+# que dans une leçon scientifique ; ceux du français, que dans une leçon de français ou de philosophie.
+# ── Histoire, géographie, citoyenneté, philosophie ──
+partage | histoire | partage de l.afrique|impérialisme européen$|fondements de l.impérialisme|conquêtes|résistances africaines|réactions africaines | conférence de Berlin|partage de l'Afrique
+resistances | histoire | résistances africaines|réactions africaines | Samori|Béhanzin|Ménélik|résistances africaines
+allemand | histoire | cameroun allemand|administration allemande|centre des intérêts | protectorat allemand|traité germano-duala|Rudolf Douala Manga Bell
+gm1 | histoire allemand | première guerre mondiale | Première Guerre mondiale|traité de Versailles
+mandat | histoire | sous mandat|partition du cameroun|administration (française|anglaise) | mandat de la SDN|Société des Nations
+crise29 | histoire | crise (économique )?de 1929 | crise de 1929|krach
+gm2 | histoire | deuxième guerre mondiale|génocide | Deuxième Guerre mondiale|Seconde Guerre mondiale|nazisme
+shoah | histoire ecm | génocide|extrémisme violent | génocide|antisémitisme
+onu | histoire ecm | naissance de l.onu|nations unies|tutelle de l.onu|relations internationales | ONU|Organisation des Nations unies
+tutelle | histoire | tutelle | régime de tutelle|tutelle de l'ONU
+nationalisme | histoire | nationalisme camerounais|tutelle française | Um Nyobè|Union des populations du Cameroun|nationalisme camerounais
+decolonisation | histoire | décolonisation|émancipation des | décolonisation|conférence de Bandung
+neocolonialisme | histoire geo ecm philo | néocolonialisme|décollage économique|panafricanisme|union africaine | néocolonialisme|panafricanisme
+cameroun-indep | histoire ecm | cameroun de 19|cameroun : réunification|réunification | réunification|1er octobre 1961
+migrations-cam | histoire geo | mouvements migratoires|peuplement du cameroun|grands groupes humains|population du cameroun|pygmées | Bantou|Pygmées
+chefferies | histoire cultures ecm | lamidats|chefferies|code moral traditionnel|code pénal traditionnel | lamidat|chefferie|sultanat
+islam | histoire | islam | islam
+christianisme | histoire | christianisme | christianisme|missionnaires
+industrialisation | histoire geo | industrialisation de|industrie dans le monde|innovations techniques|industrie au cameroun | révolution industrielle|industrialisation
+chine | histoire geo ecm | la chine|expansion|pays asiatiques | Chine populaire|Mao Zedong
+moyen-orient | histoire | israélo|moyen-orient | conflit israélo-palestinien|golfe Persique
+mondialisation | geo ecm | mondialisation|échanges mondiaux|foyers moteurs | mondialisation
+sousdev | geo | sous-développement|décollage économique | sous-développement
+demographie | geo svt sciences | démograph|croissance rapide de la population|population du cameroun|santé reproductive|maîtrise de la reproduction | croissance démographique|transition démographique|taux de natalité
+migrations | geo | migrations|migratoires | migrations internationales|exode rural|émigration
+villes | geo | ville|urbain | urbanisation|étalement urbain|bidonvilles
+elevage | geo | élevage | transhumance|élevage extensif|élevage intensif
+peche | geo cultures | pêche | pêche artisanale|pêche industrielle|aquaculture
+agriculture | geo | agricultur|plantations | agriculture vivrière|cultures de rente|agriculture itinérante
+artisanat | geo cultures ecm | artisanat|métiers traditionnels|industries traditionnelles|petits métiers | artisanat
+echanges | geo | échanges|transports | balance commerciale|port de Kribi|port de Douala
+relief-cam | geo | diversité physique|plateau|hautes terres|basses terres|plaine côtière|milieux bioclimatiques | plateau sud-camerounais|Adamaoua|monts Mandara
+climat | geo svt | changements climatiques|réchauffement|effet de serre|couche d.ozone|cycle du carbone | effet de serre|changement climatique|changements climatiques|réchauffement climatique
+atmosphere | geo svt | atmosph|océaniques|harmattan | harmattan|mousson|alizés
+environnement | geo svt francais | notion d.environnement|agressions contre|restaurer et conserver|détruisent les écosystèmes|vocabulaire de la citoyenneté et de l.environnement|mangrove | déforestation|biodiversité|reboisement|désertification
+dechets | svt sciences francais | déchets|biocarburants | recyclage|compostage
+interne | geo svt | structure interne|enveloppes|ondes sismiques | croûte terrestre|manteau terrestre|ondes sismiques
+plaques | geo svt | plaque|dérive des continents|rift|convergence|collision|coulissage|fonds océaniques | tectonique des plaques|dérive des continents|subduction|plaques lithosphériques
+seismes | geo svt sciences | séisme|instabilité de l.écorce|catastrophe|mouvements de terrain | séisme|séismes|lac Nyos|mont Cameroun
+erosion | geo svt | érosion|altération|sédiment|diagenèse | érosion
+orientation-carte | geo maths | lire une carte|coordonnées géographiques|représentation de la terre|proportionnalité|angles : nommer | échelle de la carte|échelle numérique|latitude|longitude
+terre | geo | planète la terre|terre, une planète|calcul de l.heure | fuseaux horaires|rotation de la Terre
+democratie | ecm philo | démocratie|formes de gouvernement | démocratie|suffrage universel
+elections | ecm maths | élections|électoral|sièges|scrutin | ELECAM|scrutin proportionnel|scrutin majoritaire
+partis | ecm | partis politiques|syndicats | multipartisme|partis politiques|syndicats
+droits | ecm philo | droits de l.homme|droits et les devoirs|fondements du droit|le droit et la justice|formes de justice | droits de l'homme|Déclaration universelle des droits de l'homme|droit naturel|droit positif
+famille | ecm cultures esf | la famille|membres d.une famille|économie sociale et familiale | famille nucléaire|famille élargie
+mariage | ecm cultures | mariage|dot | mariage coutumier|dot
+funerailles | cultures philo | funér|existence et la mort | veuvage|funérailles
+naissance | cultures esf svt sciences | naissance :|nourrisson|grossesse | grossesse
+paix | ecm histoire philo | paix|règlement pacifique|vivre ensemble|la violence | vivre ensemble|non-violence
+extremisme | ecm philo | extrémisme|la violence | Boko Haram|radicalisation|terrorisme
+integrite | ecm | intégrité|atteintes à | corruption|CONAC|détournement de fonds
+medias | ecm info orientation francais | médias|opinion publique|bonne information|critères d.une bonne information|article de journal|s.y fier|digne de confiance | fake news|fausses nouvelles|réseaux sociaux
+economie | ecm geo info orientation | entreprise|généralités sur l.économie|petite activité|créer son propre emploi|la production | entreprise individuelle|société anonyme|secteur informel
+tontines | ecm | tontines|coopératives | tontine|tontines|coopérative|coopératives
+emploi | orientation francais ecm | chercher un emploi|entretien d.embauche|travailler pour l.état|petits métiers|dossier de recrutement | curriculum vitae|entretien d'embauche|lettre de motivation
+diplomatie | ecm | diplomatie|coopération internationale|le cameroun et |cameroun dans sa sous-région | non-alignement|CEMAC|Commonwealth|Francophonie|Union africaine
+etat | philo ecm | l.état|fondements de la démocratie | contrat social|séparation des pouvoirs
+liberte | philo | liberté | libre arbitre|déterminisme
+conscience | philo | conscience(?!isme)|inconscient | l'inconscient|cogito|psychanalyse
+autrui | philo | autrui|intersubjectivité|personnalité, personnage | intersubjectivité
+morale | philo cultures | morale|devoir | impératif catégorique|utilitarisme
+passion | philo | passion | les passions
+raison | philo | cartésienne|philosophie : une|méthode de la philosophie|socrate et platon | doute méthodique|maïeutique|allégorie de la caverne
+logique | philo maths info | logique|raisonnement|démonstration|éléments d.un algorithme | syllogisme|modus ponens
+science | philo histoire | la science|esprit scientifique|types de science|philosophie et science|découvertes scientifiques | obstacle épistémologique|obstacles épistémologiques
+philo-afr | philo | philosophie africaine|ethnocentr|consciencisme|towa|njoh-mouelle|panafricanisme | ethnophilosophie|négritude|Marcien Towa|Njoh-Mouelle
+egypte | histoire philo | égypte ancienne|pharaonique | Égypte ancienne|pharaon|Imhotep
+grece | histoire philo grec | grèce antique|présocratiques|socrate et platon|homère|alphabet grec | Grèce antique|Socrate
+religion | philo histoire | dieu et la religion|sentiment religieux|mythes de la création | monothéisme|polythéisme
+drogues | orientation svt | psychoactives|stupéfiants|drogues | stupéfiants|cannabis|tramadol
+hominisation | svt histoire | évolution de l.homme|hominisation|premiers hommes | australopithèque|Homo sapiens|hominisation
+neolithique | histoire | néolithique|travail des métaux | Néolithique|pierre polie
+# ── Langue et cultures ──
+figures | francais | figures | métaphore|hyperbole|euphémisme|anaphore
+tonalites | francais | tonalité | tonalité lyrique|tonalité pathétique|registre comique
+dissertation | francais philo | dissertation | antithèse|problématique
+commentaire | francais | commentaire (composé|de l.image)|communication par l.image | commentaire composé
+argumentatif | francais philo | argumentati(f|on)|types d.arguments | connecteurs logiques|texte argumentatif
+narratif | francais | narratif|valeurs du présent|modes et des temps | schéma narratif|narrateur
+theatre | francais | théâtral | didascalies|aparté|tirade
+enonciation | francais | énonciation|situations de communication|actes de (langage|parole)|performatifs | déictiques|énonciation
+relative | francais | relative|complétive|subordonnée|structures? de (la )?phrase | proposition subordonnée|pronom relatif
+lexique | francais | sens des mots|relations lexicales|synonymie|emprunts|néologie|sémantique | polysémie|synonymes|antonymes
+discours | francais | style direct|dialogues | discours direct|discours indirect|discours rapporté
+resume | francais | contraction de texte | contraction de texte
+rites | cultures philo francais | rites|cérémonies|dieu et la religion|ngum|vieux nègre | rites funéraires|libation
+proverbes | cultures francais | proverbes|signes et symboles|signes et les symboles|communication par l.image|balafon | proverbe|proverbes|tam-tam
+mets | cultures svt | mets|interdits alimentaires|alimentation équilibrée|équilibrée | ndolé|interdits alimentaires|aliments bâtisseurs
+plantes | cultures svt | plantes médicinales|biotechnologie | plantes médicinales|pharmacopée
+# ── Sciences de la vie ──
+cellule | svt sciences | cellule en microscopie|cellules? animale|organites|ultrastructure | mitochondrie|mitochondries|réticulum endoplasmique|membrane plasmique
+adn | svt sciences | adn|chromosome|gènes humains|génétique|acides nucléiques | ADN|caryotype|chromosomes homologues
+proteines | svt sciences | protéine | ARN messager|biosynthèse des protéines|traduction de l'ARN
+mitose | svt sciences | division cellulaire|mitose|méiose | mitose|méiose
+heredite | svt | hérédit|monohybridisme|dihybridisme|transmissions?|généalogique|ressemblances|brassage | allèle dominant|allèle récessif|hétérozygote
+enzymes | svt chimie | enzyma|facteurs cinétiques | enzymes|biocatalyseur
+respiration | svt chimie | respiration|fermentation|dépense énergétique | respiration cellulaire|fermentation alcoolique
+photosynthese | svt | photosynthèse|matière végétale|énergie lumineuse | photosynthèse|chlorophylle
+ecosysteme | svt | écosystème|cycle (naturel )?du carbone|cycle de l.azote|biodiversité | écosystème|chaîne alimentaire
+immunite | svt sciences | immunitaire|soi |le soi|non-soi|phagocytose|réponse spécifique|auto-immunes|vaccin | anticorps|lymphocytes|phagocytose|vaccination
+vih | svt sciences | vih | VIH|sida
+microbes | svt sciences | microb|microorganismes|contamination|épidémi|endémie | bactéries|antibiotiques|paludisme|choléra
+glycemie | svt | glycémie|diabète | insuline|glycémie|diabète
+coeur | svt | cœur|cardi|pression artérielle|tension|avc|vaisseaux | hypertension artérielle|athérosclérose|AVC
+sang | svt sciences | sang$|du sang|groupes sanguins|hémorragies|milieu intérieur | hématies|plasma sanguin|groupe sanguin
+nerveux | svt sciences | nerveu|potentiel|synap|réflexe|encéphale|motricité|neuronale | neurone|neurones|influx nerveux|synapse
+muscle | svt | muscul | myofibrilles
+reproduction | svt sciences | fécondation|gonades|gamétogenèse|cycles sexuels|hormones|procréation|stérilité|testostérone | ovulation|testostérone|œstrogènes|fécondation
+sexualite | svt orientation | sexualité|sexuel(s|les)? |mutilations|santé reproductive | grossesses précoces|IST
+oeil | svt physique | œil|vision|lentille|image donnée par | myopie|hypermétropie|cristallin|vergence
+osmose | svt | osmose|échanges d.eau|dialyse|échanges de substances|endocytose | osmose|turgescence|plasmolyse
+transformer | svt sciences | mangue|tomate|agroalimentaire | déshydratation des fruits|pasteurisation
+# ── Physique, chimie, technologie ──
+atome | pct physique chimie | atome|noyau atomique|molécules et ions|rutherford|mendele | électrons|numéro atomique|protons
+radioactivite | physique histoire | radioactiv|nucléaire|rayonnements | radioactivité|demi-vie|fission nucléaire
+mole | pct chimie | la mole|réactions chimiques|concentration molaire | quantité de matière|nombre d'Avogadro
+ph | pct chimie | concentration molaire et ph|le ph$|acides? (fort|faible)|bases? (fort|faible)|dosage|tampon | pH|solution tampon
+redox | pct chimie | oxyd|pile|électrolyse|corrosion | électrolyse|oxydoréduction
+organique | pct chimie | alcane|alcène|pétrole|plastique|aromatique|polycondensation | hydrocarbures|alcanes|polymères
+alcools | chimie | alcool|estérification|acides carboxyliques|saponification|oxygénés | estérification|saponification
+energie | pct physique | énergie|travail d.une force|puissance d.une force|rendement | énergie cinétique|énergie potentielle
+electricite | pct physique | électrique|résistor|circuit|alternatif|sinusoïdales|allumage | loi d'Ohm|court-circuit|tension alternative
+magnetisme | pct physique | aimant|magnétique|induction | champ magnétique|induction électromagnétique
+forces | physique | newton|gravitation|cinématique|mouvement (rectiligne|plan|d.un satellite) | loi de Newton|lois de Newton|gravitation
+oscillations | physique maths | oscill|pendule|rlc|équations? différentielle|y'' | équation différentielle|oscillateur
+ondes | physique | ondes progressives|interférences|diffraction|doppler|stroboscop | longueur d'onde|diffraction
+optique | physique svt | loupe|microscope|lunette|spectres|lumière | loupe|télescope
+moteurs | pct histoire | moteur|machines simples|engrenages|poulies|transmission du mouvement | moteur à combustion|machine à vapeur|engrenages
+chaleur | physique svt | chaleur|calorimétrie|énergie interne | chaleur massique|conduction thermique
+mesure | physique pct maths | mesure|incertitude|encadrer un nombre | incertitude absolue|chiffres significatifs
+solaire | svt physique geo | solaire|rayonnement solaire|circulation atmos | constante solaire|rayonnement solaire
+# ── Mathématiques ──
+arithmetique | maths | pgcd|ppcm|division euclidienne|divisib|premiers$|facteurs premiers|bézout|nombres premiers | PGCD|PPCM|nombres premiers|division euclidienne
+thales | maths | thalès|homothétie|agrandissement|section d | théorème de Thalès|homothétie
+trigo | maths | trigonométri|sinus | cosinus|formules d'addition
+second-degre | maths | second degré|trinôme|factoriser|degré 3 | discriminant|forme canonique
+derivee | maths | dériv|sens de variation|tangente|optimisation | nombre dérivé|fonction dérivée
+limites | maths | limite|asymptote|continuité | asymptote|asymptotes
+primitives | maths | primitive|intégrale|aires et de volumes|inégalité de la moyenne | fonction primitive|calcul intégral
+expo | maths | exponentiel|logarithm|ln|aˣ | logarithme népérien|fonction exponentielle
+complexes | maths | complexe|dans ℂ|similitude | nombre complexe|nombres complexes|affixe
+denombrement | maths | dénombrement|p-listes|arrangements|combinaisons|permutations|arbre de choix|probabilit|événements|bernoulli | arrangements|permutations|combinaisons
+statistiques | maths info geo | statisti|moyenne|médiane|écart type|variance|effectifs|ajustement|insertion des graphiques | écart type|médiane|ajustement linéaire
+vecteurs | maths | vecteur|barycentre|colinéaire|vectoriel | vecteurs colinéaires|barycentre
+espace | maths | espace|sphère|plans|pavé droit|cône|pyramide | plan médiateur
+cercle | maths | cercle|disque|angles? inscrit|arcs? capable|polygones | angle inscrit|angle au centre
+reels | maths | réels|sous-ensembles|racine carrée|radical|intervalles | valeur absolue|nombre irrationnel|racine carrée
+equations1 | maths | premier degré|ax \+ b|systèmes|homographique | système d'équations
+fonctions | maths | fonctions? (polynômes|rationnelles|affine|et app)|applications affines|parité|symétrie d.une courbe | fonction affine|fonction paire
+suites | maths | suites|récurrence | suite arithmétique|suite géométrique|raisonnement par récurrence
+fractions | maths | fractions|proportionnalité|quotient de | fraction irréductible|règle de trois
+binaire | maths info | binaire|représentation des données|codification|adressage | système binaire|base 2
+# ── Informatique ──
+algo | info | algorithmes?( |$|:)|algorigramme|organigramme|structures de contrôle|itératives|alternatives | algorithme|algorithmes|organigramme
+langage-c | info | en c|langage c|compilateur|programme c | langage C|compilateur
+javascript | info | javascript|convertisseur | JavaScript
+web | info | html|css|page web|formulaire|site web | HTML|CSS|navigateur web
+tableur | info maths ecm | tableur|classeur|feuille de calcul|facture | tableur|Excel
+texte | info | traitement de texte|document(?! html)|sommaire|table des matières|rapport ou | traitement de texte
+images | info francais | infographie|images|sons|vidéos|pao|publication | pixel|pixels|infographie
+ia | info | l.ia$|ia |intelligence artificielle|apprentissage automatique|générative|l.ia  | intelligence artificielle|apprentissage automatique
+securite | info ecm orientation | sécurité|protection d|cybercrim|sanctions|hygiène du numérique|données face | cybercriminalité|mot de passe|hameçonnage|cybersécurité
+reseaux | info | réseaux(?! sociaux)|réseau |topologies|adressage|transmission et équip|cloud|communication électronique | adresse IP|routeur|réseau local
+bdd | info | base(s)? de données|sgbd|sql|table$|modèle (conceptuel|logique)|requêtes | base de données|bases de données|SQL
+systeme-info | info ecm | système(s)? d.information|systèmes d.une entreprise|notion d.entreprise|fonctionnement d.une entreprise | système d'information
+materiel | info | composants|architecture|périphériques|maintenance|dysfonctionnement|système d.exploitation|invite de commandes|virtualisation | processeur|mémoire vive|système d'exploitation
+# ── Méthode et examen ──
+temps | orientation | gérer son temps|préparer le|dernière|derniers|l.année du | planning de révision
+epreuve | orientation | avant l.épreuve|pendant l.épreuve|après l.épreuve | -
+stress | orientation | stress|santé mentale|trouble|estime | anxiété|estime de soi
+projet | orientation | projet|après la 3e|s.orienter|aptitudes|matières (litt|prof) | projet professionnel
+# ── Langues : mêmes thèmes d'une classe à l'autre et d'une langue à l'autre ──
+l-famille | allemand espagnol anglais ecm cultures | famili|eheformen|witwenriten|erbschaft|en familia|mi familia|celebrar una fiesta|marriage|family|la famille|le mariage | -
+l-environnement | allemand espagnol anglais geo | aufforstung|umwelt|klima|abfallwirtschaft|lärm|energiemanagement|medio ?ambiente|contaminación|residuos|cuidar el|garbage|planting trees|environment|pollution|waste|agressions contre|gestion des déchets | -
+l-medias | allemand espagnol anglais info ecm | presse|zeitung|radiomitteilung|medien|internet|netzwerke|smartphones|elektronische|cyber|informationsmanagement|digitale|medios|tecnologías|videojuegos|ntic|libertad de expresión|cuarto poder|artículo de prensa|media|technolog|exploitation des réseaux sociaux|exemples et services | -
+l-sante | allemand espagnol anglais | krankheiten|gesundheit|salud|médico|vida sana|riesgo|comida|health|disease|hygiene|soziale plagen | -
+l-travail | allemand espagnol anglais orientation | berufe|lebenslauf|wirtschaft|projektmanagement|mundo del trabajo|currículum|emprendimiento|profesional|job|career|work culture|chercher un emploi|dossier de recrutement | -
+l-achats | allemand espagnol anglais | budget|konsum|lebensmittel|marketing|handel|compras|presupuesto|consumo|buying|finances|market|publicidad | -
+l-culture | allemand espagnol anglais cultures arts | feste|kulturelle|geschichte|patriotismo|dos culturas|emblemas|celebrat|cultur|tribes|traditional|jeux traditionnels|art vestimentaire|branches des arts|carte linguistique | -
+l-droits | allemand espagnol anglais ecm | frau|minderheiten|freiheiten|mujer|minorías|derechos|discriminaciones|rights|women|gender|droits de l.homme | -
+l-paix | allemand espagnol anglais ecm | friedenskultur|vandalismus|cultura de paz|convivencia|convivir|tolerancia|dispute|peace|conflict|toleran|vivre ensemble | -
+l-ecole | allemand espagnol anglais | schul|colegio|saludar|relacionarse|haus|school|education | -
+l-campagne | allemand espagnol geo | landflucht|agrar|landwirtschaft|jahreszeiten|bergbau|mundo rural|agriculture camerounaise | -
+l-monde | allemand espagnol ecm histoire | neokolonialismus|entwicklungshilfe|korruption|relaciones internacionales|ayudas al desarrollo|néocolonialisme|relations internationales | -
+l-lettre | allemand espagnol anglais | briefe|beschwerdebriefe|correspondencia|carta abierta|letter|dialog oder|beschreibenden|ensayo|essay|composition | -
+l-loisirs | espagnol allemand anglais eps | deporte|ocios|recreational|sport|relaxing|coordination bras|piste d.athlétisme | -
+l-voyage | allemand anglais espagnol | schulweg|verkehrsmittel|straßenverkehr|en la calle|touris|travel|ökotourismus | -
+g-adjektiv | allemand | adjektiv|vergleichen | -
+g-verbe-de | allemand | verbes faibles|modalverben|infinitivsätze|passiv|reflexive | -
+g-lieu-de | allemand | wo\?|woher|akkusativ|ergänzung|besitz|maskulina | -
+g-es | espagnol | traducir|subordinada|comparativo|superlativo|concordancia|imperativa|estilo indirecto|condición|ser y estar|prohibición|acuerdo|adverbiales|defectivos | -
+g-cond | anglais | conditionals|modals|unreal | -
+g-comp | anglais | compar|adjectives|articles | -
+g-lien | anglais | relative clauses|adjuncts|purpose|sequence markers|complex sentences|linking words|ellipsis | -
+g-question | anglais | question|word order|polite requests | -
+g-temps | anglais | tenses|passive|reported | -
+g-prep | anglais | preposition|phrasal | -
+accord | francais italien espagnol | discussion|débat|esprimere accordo|acuerdo y el desacuerdo | -
+adverbes | francais italien | adverbes|avverbi|liaisons|phonétique combinatoire | -
+condition | francais chinois | condition|cause et de conséquence|第一 | -
+# ── Leçons restées seules ──
+langues-nat | ln cultures histoire geo | carte linguistique|tons de nos langues|signes et les symboles|grands groupes humains | langues nationales
+antiquite | latin grec histoire | latin$|en latin|rome|alphabet grec|grèce antique|renaissance | Rome antique|latin
+nil | histoire | méroé|égypte ancienne|éthiopie | Méroé|Axoum
+temps-histoire | histoire | sources et le temps|vestiges|compter le temps|disciplines affinitaires|chronologie | archéologie|tradition orale
+pouvoir | histoire ecm cultures | chefferie|pouvoir traditionnel|patrimoine culturel|code pénal traditionnel | -
+kamerun | histoire | estuaire au lac tchad|cameroun allemand|partition du cameroun | Kamerun
+guerre-froide | histoire | supergrands|vent de l.est|marxistes|vietnam|révolution culturelle | guerre froide|bloc de l'Est
+citoyen | ecm info francais | éducation à la citoyenneté|citoyenne|vocabulaire de la citoyenneté | citoyenneté
+tourisme | geo | tourisme|présentation générale|carte physique | -
+pluie | geo | pluie|ombrothermique|milieux bioclimatiques | diagramme ombrothermique
+dechets-geo | geo svt sciences | gestion des déchets|déchets | -
+dessin | arts tm pct francais | ombre|branches des arts|matériel de dessin|coupe simple|commentaire de l.image | -
+plante | tm svt | pépinière|matière végétale|biosynthèse végétale|spermaphytes|insectes comestibles | pépinière
+estime | orientation | décision|décider|affirm|dire non|réparer le lien|trahison|problème|attitudes scolaires | -
+information | orientation info | information|à échanger avec une ia | -
+expression | maths | expression|monômes|développer|factoriser|polynômes | -
+geometrie | maths | demi-tours|transformation|réflexions|symétrie orthogonale|composée de | symétrie orthogonale|symétrie centrale
+droites | maths | équation d.une droite|lignes de niveau|droites et distance|coniques|cercles | coefficient directeur
+stat2 | maths | regroup(és|ement) en classes|caractéristiques de position|fréquences|variables aléatoires|loi binomiale | -
+ensembles | maths | ensembles finis|venn|graphe | diagramme de Venn
+digestion | svt sciences esf | digestion|absor|apports énergétiques|mauvaise alimentation|les repas|alimentation équilibrée|éléments absorbés|métabolisme | absorption intestinale
+urine | sciences svt | urinaire|milieu intérieur|régulation | -
+contraception | esf svt sciences | contracept|planification|maîtrise de la reproduction|la sexualité précoce | contraception|planning familial
+linge | esf | linge|vêtements|réceptions|repas | -
+secours | svt | étouffement|perte de connaissance|arrêt cardiaque | massage cardiaque
+barriere | svt | peau et les muqueuses|antibiothérapie|réaction inflammatoire|vaccination | -
+tectonique2 | svt | déformations|séismes|collision | -
+soleil | svt physique | terre ne reçoit|constante solaire|spectres lumineux | -
+atp | svt | restauration de l.atp|respiration|contraction musculaire | ATP
+isomerie | chimie | isomérie|alcanes|alcènes | isomères|isomérie
+amines | chimie svt | acides α|polypeptides|amines|biosynthèse des protéines | -
+aldehydes | chimie | aldéhydes|cétones|composés oxygénés|oxydation des alcools | aldéhydes|cétones
+cinetique | chimie | vitesse de réaction|facteurs cinétiques | vitesse de réaction
+acidebase | chimie | couples acide|solutions tampons|acides faibles | -
+electro | chimie | classification électrochimique|couples oxydant|pile daniell | pile Daniell
+solutions | pct chimie | solutions aqueuses|concentration molaire|dosage | -
+electronique | pct physique | adaptateur|dipôles|chaînes électroniques|prise et le|effet photo|condensateur | -
+grandeurs | physique | dimensions et|notion de modèle|mesures et|erreur et incertitude | analyse dimensionnelle
+grossissement | physique | grossissement|loupe|microscope|lunette | -
+logiciel | info | développement logiciel|développement des logiciels|applications simples|systèmes informatiques et logiciels|système d.exploitation | logiciel libre
+stockage | info | stockage|sauvegarde|organisation structurée|cloud | -
+donnees | info | définition et de manipulation|données en sql|manipulation des données | -
+equipement | info | interconnexion|supports de transmission|carte réseau | -
+parametres | info | paramètres|fonctions et procédures | -
+invite | info ecm | citoyenne vis|réseaux sociaux|hygiène du numérique | -
+art | philo arts | l.art|nature et la culture | -
+temps-ph | philo | l.espace|le temps|homme et l.histoire|existence et la mort | -
+verite | philo | la vérité|la connaissance|la science|raisonnement | -
+periodes | philo | période (moderne|patristique)|cartésienne|présocratiques|origine et objet | rationalisme|empirisme
+debat-afr | philo | débat philosophique africain|tendances de la philosophie|ethnocentr | -
+mots | francais | formation des mots|lexique|abréviations|sigles|emprunts|synonymes|niveaux de langue|sentiments|homophones | -
+coherence | francais | cohésion|substituts|ponctuation|progression | anaphorique
+contraction2 | francais | reformuler|contraction de texte | -
+enum | francais | gradation|figures de | gradation
+reportage | francais | reportage|compte rendu oral|exposé oral|article de journal | -
+explicatif | francais | explicatif | texte explicatif
+accord2 | francais | accord du|pluriel des | -
+oeuvres | francais | ville cruelle|vieux nègre|balafon|ngum|ténèbres | Ferdinand Oyono|Mongo Beti|Eza Boto
+pelerinages | histoire | pèlerinages|islam|judaïsme | pèlerinage
+geographie | geo | la géographie|représentation de la terre|planète la terre | -
+cc | svt | codominance|monohybridisme|monogénie | codominance
+arabe | arabe | . | -
+transmission-pct | pct | transmission|engrenages|poulies | -

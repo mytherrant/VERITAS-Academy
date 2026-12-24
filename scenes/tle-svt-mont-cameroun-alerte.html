@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La coulée de Bakingili — Scènes vivantes | VÉRITAS</title>
+<meta name="description" content="Scène animée de SVT (Tle D) : le mont Cameroun, l’éruption de 1999, les signes précurseurs, la différence entre aléa, enjeux et risque, la prévision et la prévention.">
+<link rel="icon" href="../VERITAS_favicon_512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="scene.css?v=20261113a">
+<!-- scene-tete -->
+<link rel="canonical" href="https://veritas-school.com/scenes/tle-svt-mont-cameroun-alerte.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La coulée de Bakingili — Scènes vivantes | VÉRITAS">
+<meta property="og:description" content="Scène animée de SVT (Tle D) : le mont Cameroun, l’éruption de 1999, les signes précurseurs, la différence entre aléa, enjeux et risque, la prévision et la prévention.">
+<meta property="og:url" content="https://veritas-school.com/scenes/tle-svt-mont-cameroun-alerte.html">
+<meta property="og:image" content="https://veritas-school.com/og-image.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"La coulée de Bakingili","description":"Scène animée de SVT (Tle D) : le mont Cameroun, l’éruption de 1999, les signes précurseurs, la différence entre aléa, enjeux et risque, la prévision et la prévention.","url":"https://veritas-school.com/scenes/tle-svt-mont-cameroun-alerte.html","inLanguage":"fr","learningResourceType":"Simulation interactive","educationalLevel":"Tle D","about":"SVT","teaches":"Expliquer les signes qui annoncent une éruption, distinguer l’aléa, les enjeux, la vulnérabilité et le risque, séparer prévision et prévention, et justifier des mesures de protection.","isAccessibleForFree":true,"interactivityType":"active","provider":{"@type":"EducationalOrganization","name":"Centre VÉRITAS","url":"https://veritas-school.com/"},"isPartOf":{"@type":"CollectionPage","name":"Scènes vivantes","url":"https://veritas-school.com/scenes/"}}</script>
+<!-- /scene-tete -->
+</head>
+<body>
+<noscript>Cette scène a besoin de JavaScript pour se jouer.</noscript>
+<script>
+window.SCENE = {
+  id: 'tle-svt-mont-cameroun',
+  discipline: 'SVT', niveau: 'Tle D',
+  titre: 'La coulée de Bakingili',
+  tableau: ['Risque volcanique', 'aléa × enjeux × vulnérabilité'],
+  decor: 'village', lieu: 'Bakingili, au pied du mont Cameroun', moment: 'Avril 1999',
+  objectif: 'Expliquer les signes qui annoncent une éruption, distinguer l’aléa, les enjeux, la vulnérabilité et le risque, séparer prévision et prévention, et justifier des mesures de protection.',
+  programme: 'Progression harmonisée Tle D · SVT : le volcanisme, la prévision et la prévention du risque volcanique',
+  avertissement: 'Dialogue fictif écrit pour la leçon. Les faits et les dates de l’éruption de 1999 sont exacts.',
+  jauges: [
+    { id: 'savoir', nom: 'Compréhension du volcan', val: 10, couleur: '#1E499B' },
+    { id: 'securite', nom: 'Sécurité du village', val: 25, couleur: '#0E7C86' }
+  ],
+  personnages: {
+    geologue: { nom: 'Mme Enow, volcanologue', couleur: '#2E5A7A', look: { metier: 'enseignant', tenue: 'jupe', peau: 'fonce', cheveux: 'chignon' } },
+    ewane: { nom: 'Ewane, élève de Tle D', couleur: '#1E499B', look: { metier: 'eleve', peau: 'tresfonce', cheveux: 'ras' } },
+    chef: { nom: 'Le chef du village', couleur: '#C2551F', look: { tenue: 'boubou', peau: 'brun', cheveux: 'ras', coiffe: 'chechia' } },
+    mere: { nom: 'Mama Sarah, planteuse', couleur: '#B03A6E', look: { tenue: 'robe', peau: 'fonce', coiffe: 'foulard', couleurCoiffe: '#B03A6E', objet: 'sac' } }
+  },
+  etapes: [
+    { t: 'recit', entre: ['chef', 'mere', 'ewane'], txt: 'Depuis le 28 mars 1999, le mont Cameroun est en éruption. Une coulée de lave descend le flanc sud-ouest, vers la mer. Bakingili et la route de Limbé à Idenau sont sur son chemin.' },
+    { t: 'dit', qui: 'mere', emo: 'peur', txt: 'Mes palmiers, ma maison, mes chèvres… Tout est ici. On me demande de partir pour une lave que je ne vois même pas !' },
+    { t: 'recit', entre: ['geologue'], txt: 'Une volcanologue arrive avec une carte et des relevés de sismomètre.', objet: { i: 'document', lib: 'Relevés du sismomètre' } },
+    { t: 'dit', qui: 'geologue', txt: 'Avant de sortir, le magma a prévenu. En montant, il a cassé des roches : la terre a tremblé plus souvent. Il a aussi gonflé le sol et laissé échapper des gaz.' },
+    { t: 'atelier', mode: 'tri', titre: 'Atelier · quel instrument pour quel signe ?', consigne: 'Range chaque observation avec l’instrument qui la mesure.',
+      cats: ['Sismomètre', 'GPS et inclinomètre', 'Analyseur de gaz'],
+      items: [
+        { txt: 'Les petites secousses deviennent plus nombreuses', cat: 0 },
+        { txt: 'La profondeur des foyers diminue', cat: 0 },
+        { txt: 'Le flanc du volcan se soulève de quelques centimètres', cat: 1 },
+        { txt: 'La pente du terrain change légèrement', cat: 1 },
+        { txt: 'Le dioxyde de soufre augmente dans l’air', cat: 2 }
+      ],
+      bravo: 'Un seul signe ne suffit pas : on cherche plusieurs signes qui vont dans le même sens.', jauges: { savoir: 40 } },
+    { t: 'dit', qui: 'ewane', emo: 'doute', txt: 'Donc on peut savoir exactement quand la lave arrivera ici ?' },
+    { t: 'question', q: 'Que permet la surveillance d’un volcan ?',
+      options: [
+        { txt: 'D’estimer une probabilité et une zone menacée.', ok: true, retour: 'C’est la prévision. Elle garde une part d’incertitude : le magma peut ralentir, ou s’arrêter.' },
+        { txt: 'De donner à l’avance la date et l’heure exactes.', retour: 'Non : aucun instrument ne donne une date exacte. On estime une probabilité.' },
+        { txt: 'D’empêcher la lave de sortir du volcan.', retour: 'Non : on ne peut pas supprimer l’éruption, seulement réduire ses dommages.' }
+      ], jauges: { savoir: 55 } },
+    { t: 'remarque', titre: 'Aléa, enjeux, vulnérabilité, risque', txt: 'L’aléa est le phénomène dangereux : ici, la coulée. Les enjeux sont les personnes, les maisons, la route, les plantations. La vulnérabilité mesure leur fragilité. Le risque existe quand un aléa menace des enjeux vulnérables : une coulée dans un désert est un aléa, presque sans risque.' },
+    { t: 'question', q: 'La lave avance de 10 m par heure sur la pente douce. Le village est à 1 200 m. Combien de temps reste-t-il, si la vitesse ne change pas ?',
+      options: [
+        { txt: '120 heures, soit 5 jours.', ok: true, retour: '1 200 ÷ 10 = 120 h, et 120 ÷ 24 = 5 jours. (Vitesse choisie pour l’exercice : dans la réalité, elle varie beaucoup.)' },
+        { txt: '12 heures, soit une demi-journée.', retour: 'Non : 1 200 ÷ 10 = 120, pas 12.' },
+        { txt: '12 000 heures, soit plus d’un an.', retour: 'Non : il faut diviser la distance par la vitesse, pas les multiplier.' }
+      ], jauges: { savoir: 70 } },
+    { t: 'dit', qui: 'mere', txt: 'Cinq jours ! Alors j’ai le temps de tout récolter avant de partir.' },
+    { t: 'choix', qui: 'chef', q: 'Tu es le chef du village. Que décides-tu ?',
+      options: [
+        { txt: 'Évacuer tout de suite les plus fragiles, puis le reste du village, avec un point de rassemblement et une liste des familles.', consequence: 'Les anciens, les malades et les enfants partent les premiers. Chacun sait où aller, et personne n’est oublié.', jauges: { securite: 55 } },
+        { txt: 'Attendre de voir la lave au bout du village.', consequence: 'Si la vitesse augmente ou si la route est coupée, le village est pris au piège. On n’évacue pas au dernier moment.', jauges: { securite: -15 } },
+        { txt: 'Laisser chaque famille décider seule.', consequence: 'Des familles partent, d’autres restent, et les secours ne savent plus qui chercher.', jauges: { securite: 5 } }
+      ],
+      oeuvre: 'En avril 1999, environ 600 habitants de Bakingili ont été évacués. Des villageois sont restés un temps pour protéger leurs cultures et leur bétail.' },
+    { t: 'recit', txt: 'À la mi-avril, la lave coupe la route entre Limbé et Idenau. Elle s’arrête à environ 200 mètres de la côte. L’éruption prend fin le 22 avril.' },
+    { t: 'atelier', mode: 'ordre', titre: 'Atelier · un plan de prévention', consigne: 'Remets les actions dans l’ordre, de la plus ancienne à la plus tardive.',
+      items: [
+        'Des années avant : dessiner la carte des zones exposées.',
+        'Avant toute alerte : faire des exercices dans les écoles.',
+        'Dès l’alerte : suivre les mesures et informer le village.',
+        'Quand le danger se confirme : évacuer vers le lieu prévu.',
+        'Après : contrôler l’eau, réparer la route, aider les familles.'
+      ],
+      bravo: 'La prévention commence longtemps avant l’éruption : c’est elle qui sauve des vies.', jauges: { securite: 90 } },
+    { t: 'dit', qui: 'mere', emo: 'triste', txt: 'J’ai perdu une partie de ma plantation. Mais mes enfants sont là. Pourquoi vivre encore près de cette montagne ?' },
+    { t: 'dit', qui: 'geologue', txt: 'Parce que ses sols sont parmi les plus fertiles du pays : en s’altérant, le basalte libère du calcium, du magnésium, du potassium. On peut vivre ici, à condition de connaître le volcan et de s’y préparer.' },
+    { t: 'dit', qui: 'ewane', emo: 'fier', txt: 'Au lycée, nous allons dessiner la carte des zones exposées et l’afficher à l’entrée. La prochaine fois, chacun saura où aller.', jauges: { savoir: 85 } }
+  ],
+  labo: {
+    titre: 'Laboratoire · du danger au risque',
+    intro: 'Règle l’éruption et la préparation du village : à quel moment un danger devient-il une catastrophe ?',
+    persos: ['geologue', 'chef', 'mere', 'ewane'],
+    curseurs: [
+      { id: 'alea', nom: 'Force de la coulée', val: 60, bas: 'faible', haut: 'forte' },
+      { id: 'enjeux', nom: 'Habitants et biens exposés', val: 60, bas: 'zone vide', haut: 'zone peuplée' },
+      { id: 'preparation', nom: 'Préparation du village', val: 30, bas: 'aucune', haut: 'plan connu de tous' }
+    ],
+    scenarios: [
+      { nom: 'Village non préparé', icone: 'groupe', valeurs: { alea: 80, enjeux: 80, preparation: 10 } },
+      { nom: 'Même coulée, village prêt', icone: 'diplome', valeurs: { alea: 80, enjeux: 80, preparation: 90 } },
+      { nom: 'Coulée dans une zone vide', icone: 'nuage', valeurs: { alea: 90, enjeux: 5, preparation: 10 } }
+    ],
+    liens: [
+      { a: 'geologue', b: 'chef', type: 'confiance', lib: 'alerte', base: .3, poids: { preparation: .6 } },
+      { a: 'chef', b: 'mere', type: 'alliance', lib: 'organise le départ', base: .3, poids: { preparation: .6 } },
+      { a: 'geologue', b: 'ewane', type: 'confiance', lib: 'explique', base: .5, poids: { preparation: .3 } }
+    ],
+    issue: function(v){
+      var r = v.alea * v.enjeux / 100 * (1 - .85 * v.preparation / 100);
+      if(v.enjeux < 15){ return { niveau: 'ok', badge: 'Un aléa, presque sans risque', recit: 'La coulée avance, mais elle ne rencontre ni maison ni champ.', apres: 'Sans enjeux, l’aléa le plus fort ne crée presque pas de risque.', themes: ['aléa', 'enjeux'] }; }
+      if(r < 25){ return { niveau: 'ok', badge: 'Risque maîtrisé', recit: 'Le village connaît la carte, l’alerte et le lieu de rassemblement. Des biens sont perdus, pas des vies.', apres: 'La préparation réduit la vulnérabilité ; elle ne change pas la force de la coulée.', themes: ['prévention', 'vulnérabilité'] }; }
+      if(r < 50){ return { niveau: 'moyen', badge: 'Risque sérieux', recit: 'L’évacuation a lieu, mais dans la hâte : du bétail et des documents sont abandonnés.', apres: 'Quelques exercices de plus feraient basculer la situation.', themes: ['risque'] }; }
+      return { niveau: 'ko', badge: 'Risque de catastrophe', recit: 'Beaucoup d’habitants, une coulée forte et aucun plan : personne ne sait quand partir ni où aller.', apres: 'Garde la même coulée et augmente seulement la préparation : que devient le risque ?', themes: ['risque', 'vulnérabilité'] };
+    }
+  },
+  quiz: [
+    { q: 'Avant une éruption, la montée du magma provoque souvent…', options: [
+      { txt: 'des séismes plus nombreux.', ok: true, retour: 'Le magma fracture les roches sur son passage.' },
+      { txt: 'une baisse de la température des sources.', retour: 'Non : les sources proches se réchauffent plutôt.' } ] },
+    { q: 'L’aléa, c’est…', options: [
+      { txt: 'le phénomène dangereux lui-même.', ok: true, retour: 'Ici, la coulée de lave.' },
+      { txt: 'l’ensemble des maisons et des personnes menacées.', retour: 'Non : ce sont les enjeux.' } ] },
+    { q: 'Interdire de bâtir une école dans un couloir de coulée relève de…', options: [
+      { txt: 'la prévention.', ok: true, retour: 'On agit à l’avance pour réduire les dommages.' },
+      { txt: 'la prévision scientifique.', retour: 'Non : prévoir, c’est estimer quand et où l’éruption peut se produire.' } ] },
+    { q: 'En 1999, la coulée du mont Cameroun a coupé…', options: [
+      { txt: 'la route de Limbé à Idenau.', ok: true, retour: 'Elle s’est arrêtée à environ 200 m de la côte.' },
+      { txt: 'la voie ferrée de Douala à Yaoundé.', retour: 'Non : cette voie est loin du volcan.' } ] },
+    { q: 'Pourquoi cultive-t-on au pied du volcan ?', options: [
+      { txt: 'Le basalte altéré donne des sols fertiles.', ok: true, retour: 'Il libère notamment du calcium, du magnésium et du potassium.' },
+      { txt: 'La lave encore chaude chauffe les cultures en saison sèche.', retour: 'Non : ce sont les éléments minéraux qui comptent.' } ] }
+  ],
+  bilan: {
+    retenir: [
+      'Signes précurseurs : séismes plus nombreux, gonflement du sol, gaz plus abondants. On les compare à l’état habituel du volcan.',
+      'Risque = un aléa qui menace des enjeux vulnérables. On n’agit pas sur l’aléa, on agit sur les enjeux et la vulnérabilité.',
+      'Prévoir, c’est estimer quand et où. Prévenir, c’est agir à l’avance : carte, exercices, plan d’évacuation.',
+      'Mont Cameroun, 28 mars au 22 avril 1999 : environ 600 personnes évacuées à Bakingili, route Limbé-Idenau coupée.'
+    ],
+    ecrire: 'Rédige l’affiche de prévention de ton établissement : trois signes à signaler, trois gestes à faire, et le lieu de rassemblement.'
+  }
+};
+</script>
+<script src="decors.js?v=20261113c"></script>
+<script src="scene.js?v=20261223auto"></script>
+<!-- scene-texte -->
+<details id="scene-texte" style="max-width:860px;margin:28px auto 40px;padding:0 16px;font:15px/1.6 Poppins,system-ui,sans-serif;color:#0C2A6A">
+<summary style="cursor:pointer;font-weight:600;padding:12px 0">Lire la scène en texte</summary>
+<article lang="fr">
+<h1>La coulée de Bakingili</h1>
+<p><b>SVT · Tle D</b></p>
+<p><i>Dialogue fictif écrit pour la leçon. Les faits et les dates de l’éruption de 1999 sont exacts.</i></p>
+<h3>Objectif</h3><p>Expliquer les signes qui annoncent une éruption, distinguer l’aléa, les enjeux, la vulnérabilité et le risque, séparer prévision et prévention, et justifier des mesures de protection.</p>
+<p>Programme : Progression harmonisée Tle D · SVT : le volcanisme, la prévision et la prévention du risque volcanique</p>
+<p>Lieu : Bakingili, au pied du mont Cameroun · Avril 1999</p>
+<h3>Personnages</h3><ul><li>Mme Enow, volcanologue</li><li>Ewane, élève de Tle D</li><li>Le chef du village</li><li>Mama Sarah, planteuse</li></ul>
+<h3>La scène</h3>
+<p>Depuis le 28 mars 1999, le mont Cameroun est en éruption. Une coulée de lave descend le flanc sud-ouest, vers la mer. Bakingili et la route de Limbé à Idenau sont sur son chemin.</p>
+<p><b>Mama Sarah, planteuse</b> : Mes palmiers, ma maison, mes chèvres… Tout est ici. On me demande de partir pour une lave que je ne vois même pas !</p>
+<p>Une volcanologue arrive avec une carte et des relevés de sismomètre.</p>
+<p><b>Mme Enow, volcanologue</b> : Avant de sortir, le magma a prévenu. En montant, il a cassé des roches : la terre a tremblé plus souvent. Il a aussi gonflé le sol et laissé échapper des gaz.</p>
+<h4>Atelier · quel instrument pour quel signe ?</h4><p>Range chaque observation avec l’instrument qui la mesure.</p>
+<ul><li><b>Sismomètre</b> : Les petites secousses deviennent plus nombreuses ; La profondeur des foyers diminue</li><li><b>GPS et inclinomètre</b> : Le flanc du volcan se soulève de quelques centimètres ; La pente du terrain change légèrement</li><li><b>Analyseur de gaz</b> : Le dioxyde de soufre augmente dans l’air</li></ul>
+<p>Un seul signe ne suffit pas : on cherche plusieurs signes qui vont dans le même sens.</p>
+<p><b>Ewane, élève de Tle D</b> : Donc on peut savoir exactement quand la lave arrivera ici ?</p>
+<p><b>Question :</b> Que permet la surveillance d’un volcan ?</p><ul><li>D’estimer une probabilité et une zone menacée. <b>(bonne réponse)</b></li><li>De donner à l’avance la date et l’heure exactes.</li><li>D’empêcher la lave de sortir du volcan.</li></ul><p>C’est la prévision. Elle garde une part d’incertitude : le magma peut ralentir, ou s’arrêter.</p>
+<h4>Aléa, enjeux, vulnérabilité, risque</h4><p>L’aléa est le phénomène dangereux : ici, la coulée. Les enjeux sont les personnes, les maisons, la route, les plantations. La vulnérabilité mesure leur fragilité. Le risque existe quand un aléa menace des enjeux vulnérables : une coulée dans un désert est un aléa, presque sans risque.</p>
+<p><b>Question :</b> La lave avance de 10 m par heure sur la pente douce. Le village est à 1 200 m. Combien de temps reste-t-il, si la vitesse ne change pas ?</p><ul><li>120 heures, soit 5 jours. <b>(bonne réponse)</b></li><li>12 heures, soit une demi-journée.</li><li>12 000 heures, soit plus d’un an.</li></ul><p>1 200 ÷ 10 = 120 h, et 120 ÷ 24 = 5 jours. (Vitesse choisie pour l’exercice : dans la réalité, elle varie beaucoup.)</p>
+<p><b>Mama Sarah, planteuse</b> : Cinq jours ! Alors j’ai le temps de tout récolter avant de partir.</p>
+<p><b>À toi de décider :</b> Tu es le chef du village. Que décides-tu ?</p><ul><li>Évacuer tout de suite les plus fragiles, puis le reste du village, avec un point de rassemblement et une liste des familles. — Les anciens, les malades et les enfants partent les premiers. Chacun sait où aller, et personne n’est oublié.</li><li>Attendre de voir la lave au bout du village. — Si la vitesse augmente ou si la route est coupée, le village est pris au piège. On n’évacue pas au dernier moment.</li><li>Laisser chaque famille décider seule. — Des familles partent, d’autres restent, et les secours ne savent plus qui chercher.</li></ul>
+<p>À la mi-avril, la lave coupe la route entre Limbé et Idenau. Elle s’arrête à environ 200 mètres de la côte. L’éruption prend fin le 22 avril.</p>
+<h4>Atelier · un plan de prévention</h4><p>Remets les actions dans l’ordre, de la plus ancienne à la plus tardive.</p>
+<ol><li>Des années avant : dessiner la carte des zones exposées.</li><li>Avant toute alerte : faire des exercices dans les écoles.</li><li>Dès l’alerte : suivre les mesures et informer le village.</li><li>Quand le danger se confirme : évacuer vers le lieu prévu.</li><li>Après : contrôler l’eau, réparer la route, aider les familles.</li></ol>
+<p>La prévention commence longtemps avant l’éruption : c’est elle qui sauve des vies.</p>
+<p><b>Mama Sarah, planteuse</b> : J’ai perdu une partie de ma plantation. Mais mes enfants sont là. Pourquoi vivre encore près de cette montagne ?</p>
+<p><b>Mme Enow, volcanologue</b> : Parce que ses sols sont parmi les plus fertiles du pays : en s’altérant, le basalte libère du calcium, du magnésium, du potassium. On peut vivre ici, à condition de connaître le volcan et de s’y préparer.</p>
+<p><b>Ewane, élève de Tle D</b> : Au lycée, nous allons dessiner la carte des zones exposées et l’afficher à l’entrée. La prochaine fois, chacun saura où aller.</p>
+<h3>Quiz</h3><ol><li>Avant une éruption, la montée du magma provoque souvent… — <b>des séismes plus nombreux.</b> Le magma fracture les roches sur son passage.</li><li>L’aléa, c’est… — <b>le phénomène dangereux lui-même.</b> Ici, la coulée de lave.</li><li>Interdire de bâtir une école dans un couloir de coulée relève de… — <b>la prévention.</b> On agit à l’avance pour réduire les dommages.</li><li>En 1999, la coulée du mont Cameroun a coupé… — <b>la route de Limbé à Idenau.</b> Elle s’est arrêtée à environ 200 m de la côte.</li><li>Pourquoi cultive-t-on au pied du volcan ? — <b>Le basalte altéré donne des sols fertiles.</b> Il libère notamment du calcium, du magnésium et du potassium.</li></ol>
+<h3>À retenir</h3><ul><li>Signes précurseurs : séismes plus nombreux, gonflement du sol, gaz plus abondants. On les compare à l’état habituel du volcan.</li><li>Risque = un aléa qui menace des enjeux vulnérables. On n’agit pas sur l’aléa, on agit sur les enjeux et la vulnérabilité.</li><li>Prévoir, c’est estimer quand et où. Prévenir, c’est agir à l’avance : carte, exercices, plan d’évacuation.</li><li>Mont Cameroun, 28 mars au 22 avril 1999 : environ 600 personnes évacuées à Bakingili, route Limbé-Idenau coupée.</li></ul>
+<h3>À écrire</h3><p>Rédige l’affiche de prévention de ton établissement : trois signes à signaler, trois gestes à faire, et le lieu de rassemblement.</p>
+<p><a href="index.html">Toutes les Scènes vivantes</a> · <a href="tle-svt-mont-cameroun-alerte.html">Jouer la scène</a></p>
+</article>
+<!-- /scene-texte -->
+</body>
+</html>

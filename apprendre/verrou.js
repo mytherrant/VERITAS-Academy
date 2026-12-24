@@ -19,6 +19,8 @@
     L.revision = s.revision || []; L.exo = s.exo || ""; L.quiz = s.quiz || []; L.verrou = false;
     /* leçon approfondie (16/11/2026) : la situation résolue n'existe que dans la suite payante */
     if (s.denouement) L.denouement = s.denouement;
+    /* leçon clé (23/12/2026) : la suite désigne la scène vivante qui lui correspond */
+    if (s.scenes && s.scenes.length) L.scenes = s.scenes;
   }
 
   /* cb(null) : leçon complète ; cb({raison}) : on affiche les objectifs et le mur. */
