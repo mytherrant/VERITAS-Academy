@@ -355,7 +355,7 @@ bigben | Big Ben and the Houses of Parliament, London. | What can you see on the
 shakespeare | A portrait said to be of William Shakespeare. | What did he write? | Plays, such as Romeo and Juliet, and poems.
 soyinka | Wole Soyinka, Nigerian writer, in 2018. | Which prize did he win in 1986? | The Nobel Prize in Literature.
 maathai | Wangari Maathai, Kenyan environmentalist. | What did her movement plant? | Millions of trees. She won the Nobel Peace Prize in 2004.
-cricket | A cricket match between Australia and South Africa. | What is the bowler doing? | He is throwing the ball to the batsman.
+cricket | A cricket match between Australia and South Africa. | What is the bowler doing? | He is bowling the ball to the batsman.
 # ── Orientation ──
 bibliotheque | Une étudiante cherche un livre à la bibliothèque. | Comment trouver un livre dans ces rayons ? | Grâce à la cote, inscrite au dos de chaque livre.
 soudeur | Un soudeur au travail. | Quelles protections porte-t-il ? | Un masque, des gants et un vêtement épais.
