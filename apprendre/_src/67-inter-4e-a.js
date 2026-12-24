@@ -24,12 +24,6 @@
   }
 
   /* ═══════════ FRANÇAIS ═══════════ */
-  /* (leçon intermédiaire : source privée) */
-
-  /* (leçon intermédiaire : source privée) */
-
-  /* (leçon intermédiaire : source privée) */
-
   /* ═══════════ ANGLAIS ═══════════ */
   /* (leçon intermédiaire : source privée) */
 
