@@ -101,10 +101,7 @@
     });
     return o;
   }
-  completer("2nde-a-maths-r26", [[1, [{ type: "3d", titre: "La classe rangée dans le tableau", legende: "Tourne la cour : les 48 élèves se sont rangés sur quatre tapis, comme dans les quatre cases du tableau à double entrée. Violet : lecture et danse (7) ; bleu : lecture seulement (13) ; orange : danse seulement (11) ; gris : aucun club (17). Chaque élève est sur un seul tapis.",
-    modele: { h: 360, rx: -40, ry: 18, echelle: 0.85, alt: "Quatre tapis de couleur avec 7, 13, 11 et 17 élèves debout", objets: classeTriee3D(),
-      etiquettes: [{ p: [-70, 24, -60], t: "lecture et danse : 7", cote: "g" }, { p: [70, 24, -60], t: "lecture seulement : 13", cote: "d" }, { p: [-70, 24, 60], t: "danse seulement : 11", cote: "g" }, { p: [70, 24, 60], t: "aucun club : 17", cote: "d" }] } }]]],
-    [q("Dans le tableau à double entrée, le total général vaut…", "l'effectif de la classe, 48", "20 + 18 = 38", "7", "Chaque élève est compté une seule fois."), q("La case « lecture : non ; danse : non » contient…", "les élèves sans club", "les élèves des deux clubs", "les élèves de danse", "48 − 31 = 17.")]);
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ 2nde A — ARBRE DE CHOIX ET ARBRE DES PARTIES ═══════════ */
   var PAGNES = [["ndop", "#1F2A5A"], ["kaba", "#E8A33D"], ["wax", "#C62828"]];
@@ -124,13 +121,10 @@
     });
     return o;
   }
-  completer("2nde-a-maths-r27", [[1, [{ type: "3d", titre: "Les 12 tenues sur leurs mannequins", legende: "Tourne le défilé : trois rangées de pagnes (ndop indigo, kaba orange, wax rouge) ; dans chaque rangée, deux robes puis deux ensembles, chacun avec ou sans coiffe. 3 rangées × 4 colonnes = 12 tenues, toutes différentes : une par fille.",
-    modele: { h: 360, rx: -30, ry: 24, echelle: 0.85, alt: "Douze mannequins en trois rangées de pagnes, robes et ensembles, avec ou sans coiffe", objets: tenues3D(),
-      etiquettes: [{ p: [-180, 30, -80], t: "ndop", cote: "g" }, { p: [-180, 30, 0], t: "kaba", cote: "g" }, { p: [-180, 30, 80], t: "wax", cote: "g" }, { p: [-135, 70, -80], t: "robe + coiffe", cote: "d" }, { p: [135, 50, -80], t: "ensemble sans coiffe", cote: "d" }] } }]]],
-    [q("Avec 3 pagnes, 2 modèles et une coiffe obligatoire (1 option) :", "6 tenues", "12 tenues", "5 tenues", "3 × 2 × 1 = 6."), q("Un arbre de choix à 3 étapes de 2 branches chacune a…", "8 chemins", "6 chemins", "3 chemins", "2 × 2 × 2 = 8.")]);
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ 2nde A — INTÉGRATION : LA KERMESSE ═══════════ */
-  completer("2nde-a-maths-r28", null, [q("75 au stand, 50 aux dames, 30 aux deux : dames seulement ?", "20", "50", "45", "50 − 30 = 20."), q("Pour 30 tickets et 4 × 3 × 2 plateaux :", "les tickets suffisent (24 ≤ 30)", "il en manque 6", "il faut 9 tickets", "4 × 3 × 2 = 24.")]);
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ 3e HISTOIRE — LE KAMERUN ═══════════ */
   completer("3e-hist-kamerun", null, null);
@@ -148,25 +142,10 @@
   })() }]]], null);
 
   /* ═══════════ 6e EPS — LA PISTE ═══════════ */
-  completer("6e-eps-piste", [[2, [{ type: "2D", titre: "Le relais 4 × 100 m et sa zone de transmission", legende: "Au relais, le témoin passe de main en main à l'intérieur de la zone de transmission (30 m depuis 2018 : elle commence 10 m avant la ligne des 100 m et finit 20 m après). Un témoin passé hors de la zone entraîne la disqualification de l'équipe.", svg: (function () {
-    var s = "<rect width='640' height='200' fill='#6E9B45'/><rect y='60' width='640' height='90' fill='#B5442C'/><path d='M0 60H640M0 90H640M0 120H640M0 150H640' stroke='#F4F1EA' stroke-width='2'/>";
-    s += "<rect x='200' y='90' width='300' height='30' fill='#F7C948' opacity='.45'/><path d='M200 84V126M500 84V126' stroke='#F7C948' stroke-width='4'/><path d='M300 84V126' stroke='#fff' stroke-width='3' stroke-dasharray='4 3'/>";
-    s += txt(350, 40, "zone de transmission : 30 m", { s: 13, c: "#fff" }) + "<path d='M200 50H500' stroke='#fff' stroke-width='2'/><path d='M200 44V56M500 44V56' stroke='#fff' stroke-width='2'/>" + txt(250, 176, "10 m", { s: 12, c: "#fff" }) + txt(400, 176, "20 m", { s: 12, c: "#fff" }) + txt(300, 192, "ligne des 100 m", { s: 11, c: "#fff", w: 500 });
-    s += "<g transform='translate(250 105)'><circle cx='0' cy='-24' r='6' fill='#5A3A1E'/><path d='M0 -18V2M0 2l-8 14M0 2l8 14M0 -12l12 4' stroke='#1E499B' stroke-width='4' fill='none'/><rect x='12' y='-12' width='12' height='4' fill='#F7C948'/></g><g transform='translate(282 105)'><circle cx='0' cy='-24' r='6' fill='#6B4423'/><path d='M0 -18V2M0 2l-8 14M0 2l8 14M0 -12l-12 4' stroke='#C62828' stroke-width='4' fill='none'/></g>";
-    s += "<path d='M60 105H170' stroke='#fff' stroke-width='3' marker-end='url(#rlF)'/>" + txt(115, 100, "sens de course", { s: 11, c: "#fff" });
-    return svg(640, 200, "Couloir de piste avec la zone de transmission de 30 m en jaune et deux relayeurs qui se passent le témoin", fleche("rlF", "#fff"), s);
-  })() }]]], null);
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ 2nde C ECM — LA PRODUCTION ═══════════ */
-  completer("2nde-c-ecm-production", [[1, [{ type: "2D", titre: "Les trois facteurs de production de la chocolaterie", legende: "Pour fabriquer des tablettes, Nadège combine la nature (fèves, eau, énergie), le travail (planteurs, ouvrières, vendeuse) et le capital (séchoir, broyeur, moules, argent investi). Sans l'un des trois, pas de production.", svg: (function () {
-    var s = "<rect width='640' height='250' fill='#FBF8F2'/>";
-    [[30, VERT, "NATURE", ["fèves de cacao", "eau, terre", "énergie (bois, électricité)"]], [236, BLEU, "TRAVAIL", ["planteurs", "ouvrières de l'atelier", "vendeuse, comptable"]], [442, "#7A4A1E", "CAPITAL", ["séchoir, broyeur", "moules, emballages", "argent investi"]]].forEach(function (c) {
-      s += "<rect x='" + c[0] + "' y='20' width='170' height='170' rx='14' fill='#fff' stroke='" + c[1] + "' stroke-width='2.5'/><rect x='" + c[0] + "' y='20' width='170' height='34' rx='12' fill='" + c[1] + "'/>" + txt(c[0] + 85, 43, c[2], { s: 14, c: "#fff" });
-      c[3].forEach(function (t, i) { s += txt(c[0] + 14, 84 + i * 30, "• " + t, { s: 12, a: "start", w: 500 }); });
-    });
-    s += "<path d='M115 196V214H527V196M321 196V214' stroke='" + NUIT + "' stroke-width='2' fill='none'/><path d='M321 214V226' stroke='" + NUIT + "' stroke-width='2' marker-end='url(#pfF)'/>" + txt(321, 246, "tablettes de chocolat (biens) vendues à Yaoundé (service)", { s: 12, c: NUIT });
-    return svg(640, 255, "Trois colonnes : nature, travail, capital, qui se combinent pour produire des tablettes de chocolat", fleche("pfF", NUIT), s);
-  })() }]]], null);
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════════════════ SIMULATIONS ═══════════════════════ */
   VRT_A("2nde-a-maths-r26", 0, "Règle les effectifs, le diagramme se met à jour", function (el) {

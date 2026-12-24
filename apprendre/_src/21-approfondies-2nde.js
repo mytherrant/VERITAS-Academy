@@ -98,53 +98,7 @@
     [[-180, -180, 180, -180], [180, -180, 180, 180], [180, 180, -180, 180], [-180, 180, -180, -180]].forEach(function (l) { for (k = 0; k <= 20; k++) { var t = k / 20; o.push({ f: "sphere", c: [l[0] + (l[2] - l[0]) * t, 46, l[1] + (l[3] - l[1]) * t], r: 1.4, coul: "#E9E2D2" }); } });
     return o;
   }
-  remplacer("2nde-c-maths-reels", {
-    c: "2nde C", m: "maths", titre: "ℝ et ses sous-ensembles", duree: 35,
-    accroche: "« 0,8333333 : la calculatrice l'affiche, donc c'est un décimal ! » Le trésorier de la coopérative de Santa se trompe-t-il ?",
-    intro: "Les partages et les mesures d'une coopérative agricole te servent de fil rouge : à chaque partie, un indice t'aide à trancher entre trois affirmations.",
-    objectifs: ["connaître ℕ, ℤ, 𝔻, ℚ, ℝ et leurs inclusions", "reconnaître un décimal grâce à la règle des dénominateurs", "reconnaître un irrationnel", "choisir le plus petit ensemble qui contient un nombre"],
-    enquete: {
-      titre: "Les comptes de la coopérative de Santa",
-      svg: svg(640, 220, "Un trésorier montre une calculatrice affichant 0,8333333 près de sacs de pommes de terre", lin("mrC", ["#DCEBF5", "#F4F1EA"], true), "<rect width='640' height='220' fill='url(#mrC)'/><rect y='176' width='640' height='44' fill='#7A5530'/>" + [0, 1, 2, 3, 4].map(function (k) { return "<path d='M" + (60 + k * 40) + " 176c-6 -40 -2 -54 18 -58c20 4 24 18 18 58Z' fill='#C9B28A' stroke='#8A6E4B'/>"; }).join("") + perso(320, 80, "#5A3A1E", "#2E7D32", "#2E3445") + "<rect x='336' y='110' width='34' height='50' rx='5' fill='#1F2328'/><rect x='340' y='114' width='26' height='12' fill='#B8D8A8'/>" + "<rect x='400' y='40' width='210' height='70' rx='10' fill='#1F2328'/><rect x='410' y='50' width='190' height='40' fill='#B8D8A8'/>" + txt(590, 80, "0,8333333", { s: 24, a: "end", c: "#1F2328" }) + txt(505, 104, "5 ÷ 6", { s: 11, c: "#B8D8A8", w: 500 })),
-      legende: "À Santa, dans le Nord-Ouest : la coopérative des producteurs de pommes de terre répartit sa récolte et mesure ses parcelles.",
-      contexte: "<p>Cette saison, la coopérative partage <strong>5 tonnes</strong> entre <strong>6 familles</strong> ; la saison dernière, c'était entre 8. Le trésorier tape 5 ÷ 6 et lit 0,8333333 : « C'est un décimal, c'est écrit ! » Un membre ajoute : « 6 = 2 × 3 contient un 2, donc ça doit tomber juste. » Le géomètre, lui, doit planter des piquets le long de la diagonale d'une parcelle carrée de <strong>1 hectomètre</strong> de côté.</p>",
-      documents: [{ t: "Le carnet du trésorier", html: "<table class='donnees'><tr><th>Saison</th><th>Partage</th><th>Calculatrice</th></tr><tr><td>2025</td><td>5 ÷ 8</td><td>0,625</td></tr><tr><td>2026</td><td>5 ÷ 6</td><td>0,8333333</td></tr><tr><td>Parcelle</td><td>diagonale d'un carré de 1 hm</td><td>1,4142136</td></tr></table>" }],
-      question: "Lesquels de ces nombres sont décimaux, et peut-on écrire exactement la diagonale ?",
-      tache: "Classe 5/8, 5/6 et la diagonale dans le plus petit ensemble possible, en justifiant chaque classement.",
-      hypotheses: ["Tout nombre affiché par la calculatrice est un décimal.", "5/6 est décimal parce que 6 contient le facteur 2.", "Une fraction irréductible est décimale si son dénominateur n'a que 2 et 5 comme facteurs premiers ; la diagonale √2 est irrationnelle."]
-    },
-    parties: [
-      { t: "Les cinq ensembles de nombres", html: partie(MR_OLD, 0),
-        planches: [{ type: "2D", titre: "ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ", legende: "Chaque ensemble est contenu dans le suivant : 3 est dans tous ; −2 n'est pas dans ℕ ; 0,625 est décimal ; 5/6 est rationnel sans être décimal ; √2 et π sont seulement réels.", svg: (function () {
-          var E = [["ℝ", 600, 280, "#EEF1F6"], ["ℚ", 500, 230, "#DCE6F2"], ["𝔻", 400, 180, "#C9DAF0"], ["ℤ", 290, 130, "#AFC7EA"], ["ℕ", 170, 80, "#8FB2E3"]], s = "<rect width='640' height='300' fill='#fff'/>";
-          E.forEach(function (e, i) { s += "<rect x='" + (20 + i * 30) + "' y='" + (10 + i * 25) + "' width='" + e[1] + "' height='" + e[2] + "' rx='22' fill='" + e[3] + "' stroke='#7E9BC8'/>" + txt(38 + i * 30, 38 + i * 25, e[0], { s: 20, a: "start", c: BLEU }); });
-          [["3", 200, 150], ["0", 240, 170], ["−2", 300, 210], ["−7", 330, 175], ["0,625", 420, 230], ["2,35", 410, 200], ["5/6", 500, 250], ["1/3", 520, 225], ["√2", 590, 280], ["π", 600, 250]].forEach(function (n) { s += txt(n[1], n[2], n[0], { s: 16, c: NUIT }); });
-          return svg(640, 300, "Cinq rectangles emboîtés N, Z, D, Q, R avec des nombres placés dans le plus petit ensemble", "", s);
-        })() }],
-        labo: { type: "ensembles" },
-        fil: { html: "<p>5/8 = 0,625 = 625/1000 : c'est un <strong>décimal</strong>. Mais la calculatrice n'affiche que 8 ou 10 chiffres : « 0,8333333 » est un <strong>arrondi</strong> de 5/6, dont l'écriture décimale continue sans fin. Ce qui s'affiche n'est pas toujours le nombre exact.</p>", verdicts: [[0, "rejetee", "La calculatrice tronque ou arrondit : 5/6 = 0,8333… n'est pas décimal."]] },
-        retenir: "ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ." },
-      { t: "Décimal ou pas ? La règle des dénominateurs", html: partie(MR_OLD, 1),
-        fil: { html: "<p>5/6 est irréductible et 6 = 2 × 3 : le facteur <strong>3</strong> interdit l'écriture décimale finie. Il ne suffit pas qu'il y ait un 2 : il faut qu'il n'y ait <strong>que</strong> des 2 et des 5. 5/6 ∈ ℚ mais 5/6 ∉ 𝔻.</p>", verdicts: [[1, "rejetee", "Le facteur 3 de 6 interdit le décimal : seuls 2 et 5 sont permis."]] },
-        retenir: "p/q irréductible ∈ 𝔻 ⟺ q = 2ᵃ × 5ᵇ." },
-      { t: "Les irrationnels", html: partie(MR_OLD, 2),
-        planches: [{ type: "3d", titre: "La parcelle carrée et sa diagonale", legende: "Tourne la parcelle : un carré de 1 hm de côté, avec ses rangs de pommes de terre et ses quatre piquets d'angle. La corde rouge suit la diagonale : sa longueur, √2 hm ≈ 141,42 m, ne s'écrit exactement avec aucun nombre décimal.",
-          modele: { h: 360, rx: -38, ry: 30, echelle: 0.8, alt: "Parcelle carrée de pommes de terre avec quatre piquets et une corde rouge en diagonale", objets: champ3D(),
-            etiquettes: [{ p: [0, 52, 0], t: "diagonale : √2 hm" }, { p: [180, 52, -180], t: "côté : 1 hm", cote: "d" }] } }],
-        fil: { html: "<p>D'après Pythagore, la diagonale d'un carré de côté 1 vaut √2. Or 2 n'est pas un carré parfait : √2 est <strong>irrationnel</strong>, son écriture décimale est infinie et non périodique. Le géomètre utilisera une valeur approchée, 141,42 m.</p>", verdicts: [[2, "validee", "Règle des dénominateurs pour 𝔻 ; √2 irrationnel."]] },
-        retenir: "Irrationnel : écriture décimale infinie non périodique (√2, π)." },
-      MR_OLD && MR_OLD.parties[3] ? MR_OLD.parties[3] : { t: "Entraînement", html: "" }
-    ],
-    denouement: {
-      titre: "Le classement du trésorier",
-      etapes: ["5/8 = 0,625 ∈ 𝔻 (indice 1).", "5/6 : 6 = 2 × 3, donc 5/6 ∈ ℚ mais ∉ 𝔻 (indice 2).", "Diagonale √2 hm : irrationnelle, ∈ ℝ seulement (indice 3)."],
-      reponse: "<p>5/8 est une fraction irréductible dont le dénominateur 8 = 2³ ne contient que le facteur 2 : c'est un décimal, 0,625, et chaque famille a reçu exactement 625 kg. Pour 5/6, le dénominateur 6 = 2 × 3 contient le facteur 3 : 5/6 = 0,8333… a une écriture décimale infinie (périodique) ; c'est un rationnel mais pas un décimal, et « 0,8333333 » n'est qu'un arrondi de la calculatrice. Enfin, la diagonale de la parcelle mesure √2 hm, car 1² + 1² = 2 : √2 est irrationnel, son écriture décimale est infinie et non périodique ; le géomètre prendra une valeur approchée, environ 141,42 m.</p>",
-      transfert: "<p>Classe dans le plus petit ensemble : 21/35 ; 7/12 ; −18/6 ; √50 ; 3/40. <em>(3/5 = 0,6 ∈ 𝔻 ; 7/12 ∈ ℚ ; −3 ∈ ℤ ; 5√2 ∈ ℝ ; 0,075 ∈ 𝔻.)</em></p>"
-    },
-    revision: (MR_OLD ? MR_OLD.revision : []).concat(["La calculatrice affiche des arrondis : 0,8333333 n'est pas la valeur exacte de 5/6."]),
-    exo: MR_OLD ? MR_OLD.exo : "",
-    quiz: MR_OLD ? MR_OLD.quiz : []
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════════════════ 2nde C FRANÇAIS — LE TEXTE THÉÂTRAL ═══════════════════════ */
   var FT_OLD = ancien("2nde-c-francais-theatre");
@@ -163,60 +117,7 @@
     o.forEach(function (x) { if (x.c) x.c[1] -= 70; });
     return o;
   }
-  remplacer("2nde-c-francais-theatre", {
-    c: "2nde C", m: "francais", titre: "Le texte théâtral : ses caractéristiques", duree: 35,
-    accroche: "Le club théâtre répète. « Pourquoi lis-tu les phrases en italique ? » « Et pourquoi parles-tu au public alors que ton père est à côté ? »",
-    intro: "La répétition d'une pièce par le club théâtre te sert de fil rouge : à chaque partie, un indice t'aide à trancher entre trois idées.",
-    objectifs: ["distinguer répliques et didascalies ; comprendre la double énonciation", "reconnaître tirade, stichomythie, monologue et aparté", "repérer actes, scènes, exposition, nœud et dénouement", "lire une page de théâtre comme un metteur en scène"],
-    enquete: {
-      titre: "La répétition du club théâtre de Mbalmayo",
-      svg: svg(640, 230, "Une scène de théâtre aux rideaux rouges ; une élève lit à voix haute une indication en italique", lin("ftS", ["#2B1E14", "#3B2A1A"], true), "<rect width='640' height='230' fill='url(#ftS)'/><path d='M0 0h120v200c-40 -20 -80 -10 -120 10Z' fill='#B32424'/><path d='M640 0h-120v200c40 -20 80 -10 120 10Z' fill='#B32424'/><rect x='0' y='180' width='640' height='50' fill='#6B4423'/>" + perso(240, 92, "#5A3A1E", "#F7C948", "#7B3F99") + perso(380, 92, "#6B4423", "#1E499B", "#2E3445") + bulle(150, 30, 200, "« … en colère. — Assez ! »", "#F2C94C") + bulle(330, 30, 200, "On ne lit pas l'italique !", "#9FC5E8")),
-      legende: "Au lycée classique de Mbalmayo : le club théâtre répète une comédie de mariage pour la journée culturelle.",
-      contexte: "<p>Pendant la répétition, Béatrice lit à voix haute : « LA FILLE, <em>en colère</em>. — Assez ! », y compris les mots en italique. Le metteur en scène l'arrête. Puis Paul, qui joue le prétendant, se tourne vers le public pour dire « <em>à part</em> » qu'il n'a pas un franc, alors que le père est juste à côté : « Mais le père va l'entendre ! » s'étonne une camarade. Un troisième affirme : « Une pièce, c'est juste une histoire écrite avec des tirets. »</p>",
-      documents: [{ t: "Une page du texte de la répétition", html: "<p><strong>LE PÈRE</strong>, <em>s'asseyant</em>. — Alors, jeune homme, combien apportes-tu pour la dot ?<br><strong>LE PRÉTENDANT</strong>, <em>à part</em>. — Pas un franc… <em>(Haut.)</em> Tout ce qu'il faudra, Papa !<br><strong>LA FILLE</strong>, <em>en colère</em>. — Assez !</p>" }],
-      question: "Comment lire et jouer correctement cette page de théâtre ?",
-      tache: "Annote la page pour les acteurs : répliques, didascalies, aparté, et explique au club la double énonciation.",
-      hypotheses: ["Les mots en italique se lisent à voix haute comme le reste.", "Un aparté est impossible : le père, à côté, l'entendrait forcément.", "Les didascalies guident le jeu sans être dites ; l'aparté est une convention : le public l'entend, pas les autres personnages."]
-    },
-    parties: [
-      { t: "Un texte fait pour la scène", html: partie(FT_OLD, 0),
-        planches: [{ type: "2D", titre: "Lire une page de théâtre", legende: "Le nom du personnage (en capitales), sa réplique, et les didascalies en italique : elles indiquent gestes, tons et apartés, mais ne se disent pas sur scène.", svg: (function () {
-          var s = "<rect width='640' height='250' fill='#F4EFE4'/><rect x='30' y='16' width='380' height='220' rx='6' fill='#FFFDF6' stroke='#D9CFBC'/>", L = [["LE PÈRE", "s'asseyant", "Alors, jeune homme, combien apportes-tu ?"], ["LE PRÉTENDANT", "à part", "Pas un franc…"], ["", "(Haut.)", "Tout ce qu'il faudra, Papa !"], ["LA FILLE", "en colère", "Assez !"]];
-          L.forEach(function (l, i) { var y = 50 + i * 46; s += (l[0] ? txt(46, y, l[0], { s: 12, a: "start", c: "#7A1F1F" }) : "") + txt(l[0] ? 46 + l[0].length * 8.6 : 46, y, l[1], { s: 12, a: "start", c: "#1E88E5", i: true }) + txt(46, y + 18, "— " + l[2], { s: 12.5, a: "start", w: 500 }); });
-          s += "<rect x='440' y='30' width='180' height='40' rx='10' fill='#7A1F1F'/>" + txt(530, 55, "nom du personnage", { s: 12, c: "#fff" }) + "<rect x='440' y='90' width='180' height='40' rx='10' fill='#1E88E5'/>" + txt(530, 115, "didascalie (italique)", { s: 12, c: "#fff" }) + "<rect x='440' y='150' width='180' height='40' rx='10' fill='" + NUIT + "'/>" + txt(530, 175, "réplique (dite)", { s: 12, c: "#fff" });
-          return svg(640, 250, "Page de théâtre annotée : noms des personnages, didascalies en bleu italique, répliques", "", s);
-        })() }],
-        fil: { html: "<p>« <em>en colère</em> » est une <strong>didascalie</strong> : elle dit à Béatrice <strong>comment</strong> jouer la réplique, pas ce qu'elle doit dire. Sur scène, on joue la colère ; on ne la lit pas.</p>", verdicts: [[0, "rejetee", "Les didascalies guident le jeu ; elles ne sont pas prononcées."]] },
-        retenir: "Répliques (dites) + didascalies (jouées) ; double énonciation : l'auteur parle au public à travers les personnages." },
-      { t: "Les formes de la parole", html: partie(FT_OLD, 1),
-        planches: [{ type: "3d", titre: "La scène du club théâtre", legende: "Tourne la scène : le décor vert, la table, trois comédiens, les projecteurs, le cadre doré. Le curseur ouvre les rideaux. Face au public, l'acteur peut dire un aparté que les autres personnages, par convention, n'entendent pas.",
-          modele: { h: 360, rx: -12, ry: 12, echelle: 0.82, alt: "Scène de théâtre avec rideaux rouges, décor, table, trois comédiens et projecteurs", eclate: "Ouvrir les rideaux", jouer: "Lever de rideau", objets: scene3D(),
-            etiquettes: [{ p: [0, 140, -30], t: "Projecteurs" }, { p: [40, 34, 20], t: "Le prétendant (aparté)", cote: "d" }, { p: [-110, 50, -44], t: "Rideau", ec: [-90, 0, 0] }] } }],
-        fil: { html: "<p>L'<strong>aparté</strong> est une <strong>convention</strong> acceptée par tous : le personnage parle « à part », le public l'entend, les autres personnages sont censés ne pas l'entendre. C'est même un ressort comique : le public sait que le prétendant n'a pas un franc, le père l'ignore.</p>", verdicts: [[1, "rejetee", "L'aparté est une convention théâtrale : le père ne l'entend pas."]] },
-        retenir: "Tirade, stichomythie, monologue, aparté." },
-      { t: "La structure d'une pièce", html: partie(FT_OLD, 2),
-        planches: [{ type: "2D", titre: "Exposition, nœud, dénouement", legende: "La tension monte pendant le nœud (obstacles, rivalités entre prétendants) puis retombe au dénouement : heureux dans la comédie, malheureux dans la tragédie.", svg: (function () {
-          var X = function (t) { return 60 + t * 540; }, d = "", t;
-          for (t = 0; t <= 1; t += 0.02) d += (t ? "L" : "M") + X(t).toFixed(1) + " " + (230 - 170 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.8)), 1.4)).toFixed(1);
-          var s = "<rect width='640' height='270' fill='#fff'/><rect x='60' y='30' width='130' height='210' fill='#EEF3FC'/><rect x='190' y='30' width='300' height='210' fill='#FCEDEA'/><rect x='490' y='30' width='110' height='210' fill='#EEF8F1'/><path d='" + d + "' fill='none' stroke='#7A1F1F' stroke-width='4'/>";
-          s += txt(125, 254, "exposition", { s: 13, c: BLEU }) + txt(340, 254, "nœud", { s: 13, c: "#A31238" }) + txt(545, 254, "dénouement", { s: 13, c: VERT }) + txt(70, 24, "tension", { s: 11.5, a: "start", c: GRIS });
-          ["Acte I", "Acte II", "Acte III"].forEach(function (a, i) { s += "<path d='M" + (60 + (i + 1) * 180) + " 30V240' stroke='#C9D2E3' stroke-dasharray='4 4'/>" + txt(150 + i * 180, 48, a, { s: 11, c: GRIS }); });
-          return svg(640, 270, "Courbe de tension d une pièce : exposition, nœud, dénouement, sur trois actes", "", s);
-        })() }],
-        fil: { html: "<p>Une pièce n'est pas « une histoire avec des tirets » : elle est construite pour la scène, en actes et en scènes, avec une exposition, un nœud et un dénouement, et chaque mot écrit sert le jeu.</p>", verdicts: [[2, "validee", "Didascalies jouées, aparté conventionnel, structure pour la scène."]] },
-        retenir: "Actes, scènes ; exposition, nœud, dénouement." },
-      FT_OLD && FT_OLD.parties[3] ? FT_OLD.parties[3] : { t: "Entraînement", html: "" }
-    ],
-    denouement: {
-      titre: "La page annotée pour le club",
-      etapes: ["Didascalies : jouer la colère, s'asseoir, parler « à part », sans les dire (indice 1).", "Aparté : convention ; le public entend, le père non (indice 2).", "Une page construite pour la scène, dans une structure en actes (indice 3)."],
-      reponse: "<p>Dans cette page, les noms en capitales indiquent qui parle, les répliques sont les paroles à dire, et les mots en italique sont des didascalies : « s'asseyant », « à part », « Haut », « en colère » indiquent des gestes et des tons à jouer, jamais à prononcer. « Pas un franc… » est un aparté : par convention, le prétendant parle au public, que les autres personnages sont censés ne pas entendre ; c'est ce qui crée le comique, puisque le spectateur en sait plus que le père. C'est la double énonciation : l'auteur s'adresse au public à travers les personnages. Enfin, cette scène appartient au nœud d'une comédie : les obstacles au mariage s'accumulent avant un dénouement heureux.</p>",
-      transfert: "<p>Écris une courte scène de six répliques (un vendeur et un client au marché) avec trois didascalies et un aparté, puis joue-la avec un camarade.</p>"
-    },
-    revision: (FT_OLD ? FT_OLD.revision : []).concat(["Les didascalies se jouent, elles ne se disent pas.", "L'aparté est une convention : le public l'entend, pas les autres personnages."]),
-    exo: FT_OLD ? FT_OLD.exo : "",
-    quiz: FT_OLD ? FT_OLD.quiz : []
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════════════════ 2nde C ECM — LA PRODUCTION ═══════════════════════ */
   var EP_OLD = ancien("2nde-c-ecm-production");
@@ -238,46 +139,7 @@
     [[-80, -18], [-80, 18], [-20, -18], [-20, 18]].forEach(function (p) { o.push({ f: "cylindre", c: [p[0], 0, p[1]], r: 7, h: 4, n: 12, axe: "z", coul: "#1F2328" }); });
     return o;
   }
-  remplacer("2nde-c-ecm-production", {
-    c: "2nde C", m: "ecm", titre: "La production : facteurs et secteurs", duree: 35,
-    accroche: "Vendre ses fèves brutes ou fabriquer du chocolat à Ebolowa ? Le projet de Nadège fait débattre la coopérative.",
-    intro: "Le projet d'une jeune entrepreneuse de la filière cacao te sert de fil rouge : à chaque partie, un indice t'aide à trancher entre trois idées.",
-    objectifs: ["définir la production de biens et de services", "identifier les facteurs de production (nature, travail, capital)", "classer une activité dans le secteur primaire, secondaire ou tertiaire", "expliquer l'intérêt de transformer sur place"],
-    enquete: {
-      titre: "Le projet de chocolaterie de Nadège",
-      svg: svg(640, 230, "Une cacaoyère, un petit atelier de transformation et une boutique qui vend des tablettes de chocolat", "", "<rect width='640' height='230' fill='#E9F1DC'/><rect y='186' width='640' height='44' fill='#8FB35A'/>" + [70, 120, 170].map(function (x) { return "<path d='M" + x + " 186v-60' stroke='#5D3A1E' stroke-width='8'/><circle cx='" + x + "' cy='110' r='30' fill='#2E6B34'/><ellipse cx='" + (x + 6) + "' cy='150' rx='6' ry='10' fill='#E07A1F'/>"; }).join("") + "<rect x='260' y='120' width='120' height='66' fill='#C9C1B2'/><path d='M252 120h136l-68 -30Z' fill='#8E96A6'/><rect x='350' y='70' width='12' height='50' fill='#7A6A55'/>" + "<rect x='450' y='120' width='140' height='66' fill='#F2C94C'/><path d='M444 120h152l-10 -20h-132Z' fill='#C62828'/><rect x='480' y='140' width='40' height='26' fill='#5A2E0A'/><rect x='526' y='140' width='40' height='26' fill='#5A2E0A'/>" + txt(115, 210, "primaire", { s: 12, c: "#1B5E20" }) + txt(320, 210, "secondaire", { s: 12, c: "#5C6478" }) + txt(520, 210, "tertiaire", { s: 12, c: "#C62828" }) + "<path d='M210 160h40M394 160h46' stroke='" + NUIT + "' stroke-width='2.5' marker-end='url(#epF)'/>").replace("</defs>", fleche("epF", NUIT) + "</defs>"),
-      legende: "À Ebolowa : Nadège, fille de cacaoculteur, a appris à fabriquer du chocolat et présente son projet à la coopérative.",
-      contexte: "<p>La coopérative vend chaque année ses fèves séchées à un exportateur. Nadège propose d'en transformer une partie en <strong>tablettes de chocolat</strong> vendues dans les supermarchés de Yaoundé. Un aîné objecte : « Nous sommes des planteurs, la production, c'est le champ ; le reste n'est pas de la production. » Un autre : « Pour produire, il suffit d'avoir de la terre et des bras. »</p>",
-      documents: [{ t: "Ce dont Nadège a besoin (exemple)", html: "<table class='donnees'><tr><td>Fèves de cacao, sucre, eau</td><td>nature</td></tr><tr><td>Trois ouvriers, un comptable</td><td>travail</td></tr><tr><td>Torréfacteur, broyeuse, moules, local, fonds de départ</td><td>capital</td></tr><tr><td>Un plan d'affaires, la recherche de clients</td><td>esprit d'entreprise</td></tr></table>" }],
-      question: "La transformation et la vente du chocolat sont-elles de la production, et de quoi Nadège a-t-elle besoin ?",
-      tache: "Présente la filière du cacao à chocolat en trois secteurs et justifie l'intérêt de transformer sur place.",
-      hypotheses: ["Seul le travail des champs est de la production.", "Pour produire, la terre et les bras suffisent.", "Produire, c'est créer des biens ou des services ; il faut nature, travail et capital ; la filière couvre les trois secteurs."]
-    },
-    parties: [
-      { t: "Qu'est-ce que produire ?", html: partie(EP_OLD, 0),
-        fil: { html: "<p>La tablette de chocolat est un <strong>bien</strong> ; son transport et sa vente au supermarché sont des <strong>services</strong>. Ce sont aussi des productions : l'aîné confond production et agriculture.</p>", verdicts: [[0, "rejetee", "Transformer et vendre, c'est aussi produire (biens et services)."]] },
-        retenir: "Produire = créer des biens ou des services pour satisfaire des besoins." },
-      { t: "Les facteurs de production", html: partie(EP_OLD, 1),
-        fil: { html: "<p>Le document le montre : sans torréfacteur, broyeuse, moules et local (le <strong>capital</strong>), les fèves (la <strong>nature</strong>) et les ouvriers (le <strong>travail</strong>) ne donnent pas de chocolat. Il faut aussi l'esprit d'entreprise de Nadège pour combiner le tout.</p>", verdicts: [[1, "rejetee", "Sans capital (machines, local, fonds), pas de transformation."]] },
-        retenir: "Nature, travail, capital (+ esprit d'entreprise)." },
-      { t: "Les trois secteurs d'activité", html: partie(EP_OLD, 2),
-        planches: [{ type: "3d", titre: "La filière cacao, du champ à la boutique", legende: "Tourne la scène de gauche à droite : les cacaoyers et leurs cabosses (primaire), l'atelier de transformation et sa cheminée (secondaire), le camion de livraison et la boutique (tertiaire).",
-          modele: { h: 340, rx: -24, ry: 18, echelle: 0.85, alt: "Paysage avec cacaoyers, un atelier de transformation, un camion et une boutique", objets: filiere3D(),
-            etiquettes: [{ p: [-220, 96, -100], t: "Primaire : cacaoculture" }, { p: [0, 70, -90], t: "Secondaire : chocolaterie", cote: "d" }, { p: [210, 60, -90], t: "Tertiaire : commerce", cote: "d" }, { p: [-40, 34, 0], t: "Tertiaire : transport" }] } }],
-        fil: { html: "<p>La filière traverse les trois secteurs : cacaoculture (primaire), fabrication du chocolat (secondaire), transport et vente (tertiaire). Transformer sur place fait passer une partie de la valeur ajoutée du secondaire et du tertiaire au Cameroun, et crée des emplois.</p>", verdicts: [[2, "validee", "Biens et services, trois facteurs, trois secteurs."]] },
-        retenir: "Primaire : nature ; secondaire : transformation ; tertiaire : services." },
-      EP_OLD && EP_OLD.parties[3] ? EP_OLD.parties[3] : { t: "Entraînement", html: "" }
-    ],
-    denouement: {
-      titre: "La filière du cacao à chocolat",
-      etapes: ["Le chocolat est un bien, sa vente un service : deux productions (indice 1).", "Nature, travail, capital, esprit d'entreprise (indice 2).", "Primaire, secondaire, tertiaire ; valeur ajoutée gardée sur place (indice 3)."],
-      reponse: "<p>Produire, c'est créer des biens ou des services pour satisfaire des besoins : la tablette de chocolat est un bien, son transport et sa vente sont des services ; ce sont donc bien des productions, et pas seulement le travail des champs. Pour produire, Nadège combine les facteurs de production : la nature (fèves, sucre, eau), le travail (ouvriers, comptable) et le capital (torréfacteur, broyeuse, moules, local, fonds), organisés par son esprit d'entreprise ; la terre et les bras ne suffisent pas. La filière couvre les trois secteurs : primaire (cacaoculture), secondaire (chocolaterie), tertiaire (transport, commerce). Transformer sur place garde au Cameroun une plus grande part de la valeur ajoutée et crée des emplois.</p>",
-      transfert: "<p>Choisis une autre filière camerounaise (bois, café, manioc, poisson) et présente-la en trois secteurs, avec un exemple de chaque facteur de production.</p>"
-    },
-    revision: (EP_OLD ? EP_OLD.revision : []).concat(["Une filière traverse les trois secteurs ; transformer sur place garde la valeur ajoutée."]),
-    exo: EP_OLD ? EP_OLD.exo : "",
-    quiz: EP_OLD ? EP_OLD.quiz : []
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════════════════ 2nde A FRANÇAIS — L'ÉNONCIATION ═══════════════════════ */
   var FE_OLD = ancien("2nde-a-francais-enonciation");
@@ -297,51 +159,7 @@
     o.push({ f: "boite", c: [-160, 30, 97], d: [30, 22, 1], coul: "#FBF8F2", div: false });
     return o;
   }
-  remplacer("2nde-a-francais-enonciation", {
-    c: "2nde A", m: "francais", titre: "L'énonciation : les marques explicites", duree: 35,
-    accroche: "« Je t'attends ici demain, sans doute à 8 h. Ne sois pas en retard ! » Un billet sans nom ni date, trouvé dans un cahier : qui, où, quand ?",
-    intro: "Un billet mystérieux trouvé au lycée te sert de fil rouge : à chaque partie, un indice t'aide à trancher entre trois lectures.",
-    objectifs: ["identifier la situation d'énonciation (qui, à qui, où, quand)", "relever les marques explicites : pronoms, déictiques, temps, modalisateurs", "distinguer énoncé ancré et énoncé coupé", "transformer un énoncé ancré en énoncé coupé"],
-    enquete: {
-      titre: "Le billet trouvé dans le cahier",
-      svg: svg(640, 220, "Un petit billet manuscrit plié trouvé dans un cahier, et deux élèves intriguées", "", "<rect width='640' height='220' fill='#EEF3F9'/><g transform='rotate(-4 200 110)'><rect x='70' y='30' width='270' height='150' rx='4' fill='#FFFBEA' stroke='#E3D7A6'/><path d='M80 60h250M80 90h250M80 120h250M80 150h250' stroke='#D7E3F2'/>" + txt(90, 74, "Je t'attends ici demain,", { s: 15, a: "start", c: BLEU, i: true }) + txt(90, 104, "sans doute à 8 h.", { s: 15, a: "start", c: BLEU, i: true }) + txt(90, 134, "Ne sois pas en retard !", { s: 15, a: "start", c: BLEU, i: true }) + "</g>" + perso(440, 100, "#5A3A1E", "#DCE6F2", "#1E499B") + perso(530, 104, "#6B4423", "#DCE6F2", "#1E499B") + bulle(400, 30, 200, "Ici ? Demain ? Qui ?", "#9FC5E8")),
-      legende: "Au lycée de Kribi, en 2nde A : Grâce trouve un billet glissé dans un cahier emprunté à la bibliothèque.",
-      contexte: "<p>Le billet dit : « Je t'attends ici demain, sans doute à 8 h. Ne sois pas en retard ! » Ni nom, ni date, ni lieu. Grâce dit : « Ici, c'est la bibliothèque, et demain, c'est mercredi. » Sa voisine répond : « Impossible de le savoir : ces mots ne veulent rien dire tout seuls. » Le professeur propose d'en faire un exercice sur l'énonciation.</p>",
-      documents: [{ t: "La même information, racontée", html: "<p>« La veille de la kermesse, Atangana avait donné rendez-vous à son cousin dans la cour du lycée, à huit heures. »</p>" }],
-      question: "Peut-on savoir qui a écrit le billet, à qui, où et quand ? Pourquoi le second texte est-il clair ?",
-      tache: "Relève les marques de l'énonciation du billet, puis réécris-le en énoncé coupé.",
-      hypotheses: ["« Ici » désigne forcément la bibliothèque, et « demain » forcément mercredi.", "Ces mots n'ont aucun sens.", "Ce sont des déictiques : ils ne se comprennent qu'avec la situation d'énonciation ; le récit utilise des repères absolus."]
-    },
-    parties: [
-      { t: "La situation d'énonciation", html: partie(FE_OLD, 0),
-        planches: [{ type: "2D", titre: "Qui ? À qui ? Où ? Quand ?", legende: "Les quatre questions de la situation d'énonciation : l'énonciateur (je), le destinataire (tu), le lieu (ici) et le moment (demain). Sans elles, le billet reste muet.", svg: (function () {
-          var s = "<rect width='640' height='240' fill='#F5F7FB'/>" + perso(120, 70, "#5A3A1E", "#DCE6F2", "#1E499B") + perso(520, 70, "#6B4423", "#F7C948", "#2E3445") + "<path d='M150 110H480' stroke='" + NUIT + "' stroke-width='3' marker-end='url(#feF)'/><rect x='250' y='88' width='140' height='34' rx='10' fill='#fff' stroke='#C9D2E3'/>" + txt(320, 110, "énoncé", { s: 13 });
-          s += bloc(30, 186, 130, 40, BLEU, "Qui ? je") + bloc(176, 186, 130, 40, "#7B3F99", "À qui ? tu") + bloc(322, 186, 130, 40, VERT, "Où ? ici") + bloc(468, 186, 140, 40, "#C2540A", "Quand ? demain");
-          return svg(640, 240, "Un énonciateur adresse un énoncé à un destinataire ; quatre étiquettes : qui, à qui, où, quand", fleche("feF", NUIT), s);
-        })() }],
-        fil: { html: "<p>« Je », « t' », « ici », « demain » renvoient à une personne, un lieu et un moment que seuls connaissent l'auteur et le destinataire. Sans la situation, on ne peut pas les remplir. Ils ont un sens, mais un sens qui dépend de la situation.</p>", verdicts: [[1, "rejetee", "Ils ont un sens, qui dépend de la situation d'énonciation."]] },
-        retenir: "Qui parle, à qui, où, quand." },
-      { t: "Les marques explicites", html: partie(FE_OLD, 1),
-        planches: [{ type: "3d", titre: "« Ici », c'est où ?", legende: "Tourne la cour du lycée : le bâtiment des classes, le mât et le drapeau, le banc, le panneau d'affichage. « Ici » peut désigner n'importe lequel de ces endroits : seul l'auteur du billet le sait.",
-          modele: { h: 340, rx: -26, ry: 22, echelle: 0.85, alt: "Cour de lycée avec un bâtiment, un mât au drapeau camerounais, un banc et un panneau d affichage", objets: cour3D(),
-            etiquettes: [{ p: [164, 144, 40], t: "le mât ?", cote: "d" }, { p: [-120, 12, 60], t: "le banc ?" }, { p: [-160, 60, 100], t: "le panneau ?" }] } }],
-        fil: { html: "<p>Grâce suppose que « ici » est la bibliothèque parce qu'elle y a trouvé le billet ; mais le billet a pu être écrit ailleurs, et « demain » dépend du jour où il a été écrit, pas du jour où on le lit.</p>", verdicts: [[0, "rejetee", "« Ici » et « demain » renvoient au lieu et au moment de l'écriture, inconnus."]] },
-        retenir: "Pronoms je / tu, déictiques (ici, demain), temps de l'énonciation, modalisateurs (sans doute), ponctuation expressive." },
-      { t: "Énoncé ancré, énoncé coupé", html: partie(FE_OLD, 2),
-        fil: { html: "<p>Le second texte est un <strong>énoncé coupé</strong> : 3ᵉ personne (Atangana), plus-que-parfait, repères absolus (« la veille de la kermesse », « dans la cour du lycée »). On le comprend sans connaître la situation de celui qui raconte.</p>", verdicts: [[2, "validee", "Déictiques liés à la situation ; repères absolus dans le récit."]] },
-        retenir: "Ancré : je, tu, ici, demain ; coupé : il, passé simple, la veille, le lendemain." },
-      FE_OLD && FE_OLD.parties[3] ? FE_OLD.parties[3] : { t: "Entraînement", html: "" }
-    ],
-    denouement: {
-      titre: "Le billet décodé",
-      etapes: ["Je, tu, ici, demain : situation d'énonciation inconnue (indice 1).", "Marques : pronoms, déictiques, modalisateur, ponctuation (indice 2).", "Énoncé coupé : repères absolus (indice 3)."],
-      reponse: "<p>Le billet est un énoncé ancré dans sa situation d'énonciation : « je » (l'auteur) et « t' » (le destinataire) sont des pronoms de 1ʳᵉ et 2ᵉ personne ; « ici » et « demain » sont des déictiques de lieu et de temps ; « sans doute » est un modalisateur qui exprime une incertitude ; le point d'exclamation est une ponctuation expressive. Toutes ces marques ne prennent leur sens que si l'on sait qui a écrit, à qui, où et quand : faute de cela, Grâce ne peut pas affirmer que « ici » est la bibliothèque ni que « demain » est mercredi. Le second texte est un énoncé coupé, à la 3ᵉ personne et au passé, avec des repères absolus : il se comprend seul. Réécrit ainsi, le billet devient : « Il lui avait donné rendez-vous dans la cour du lycée le lendemain, probablement à huit heures, en lui demandant de ne pas être en retard. »</p>",
-      transfert: "<p>Écris un message ancré de trois lignes à un camarade (avec quatre marques de l'énonciation), puis réécris-le en énoncé coupé.</p>"
-    },
-    revision: (FE_OLD ? FE_OLD.revision : []).concat(["Un déictique se comprend seulement avec la situation d'énonciation."]),
-    exo: FE_OLD ? FE_OLD.exo : "",
-    quiz: FE_OLD ? FE_OLD.quiz : []
-  });
+  /* (leçon intermédiaire : source privée) */
 
   /* ═══════════════════════ SIMULATIONS ═══════════════════════ */
   VRT_A("2nde-c-maths-reels", 1, "Le testeur de décimaux : entre une fraction", function (el) {
