@@ -518,3 +518,6 @@ VRT_L("1re-d-svt-r65",{"duree":20,"titre":"Intégration : sensibiliser à la san
 /* ═══ AJOUT lot svtc1 sciences 1re C-D approfondies (hors build principal : source à verser dans le dossier des sources) ═══ */
 
 /* ═══ FIN lot svtc1 sciences 1re C-D approfondies ═══ */
+/* ═══ AJOUT lot svtc2 sciences 1re C-D approfondies (hors build principal : source à verser dans le dossier des sources) ═══ */
+
+/* ═══ FIN lot svtc2 sciences 1re C-D approfondies ═══ */
