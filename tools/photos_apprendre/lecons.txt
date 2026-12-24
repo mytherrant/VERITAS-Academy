@@ -218,7 +218,7 @@ anglais ~ tribes | cavaliers-nord@en 1:lutte@en 1:sawa-danse@en
 4e-ln-tons | tamtam-bam 1:case-tamtam
 tle-cult-mort | deuil 1:funerailles-danse
 6e-arts-branches | mafa-tisse 1:xylophone 1:hiloung 2:masque-batcham
-tle-a-esf-repas | couscous-gombo 1:bhb
+tle-a-esf-repas | couscous-gombo 1:sorgho 2:bhb
 tle-a-esf-receptions | mariage-bam
 1re-a-francais-balafon-contexte | xylophone
 tle-francais-ngum-a-jemea-contexte | manga-bell 1:ngondo-rite
@@ -774,3 +774,21 @@ allemand ~ freizeit | football
 3e-geo-migrations-clandestines | passeport 1:soignante-douala 2:artisan-bamun
 3e-geo-strategies-developpement | sanaga 1:port-douala 2:couturiere
 3e-geo-elevage | boeufs-yokadouma 1:bergers-bororos
+
+# ── Philosophie, SVT, ESF, 24/12 ──
+1re-a-philo-connaissance-autrui | sartre 2:levinas
+1re-a-philo-morales-interet | epicure 1:bentham 2:mill
+1re-philo-pharaonique | hieroglyphes 1:ptahhotep
+1re-philo-presocratiques | parmenide
+tle-a-philo-nature-culture | rousseau 1:rousseau-emile
+tle-philo-autrui | sartre 1:levinas
+tle-philo-formes-gouvernement | montesquieu 1:rousseau
+tle-philo-etat | hobbes 1:locke
+tle-philo-droit-justice | mandela 1:juge
+tle-d-svt-r87 | toumai 1:lucy 2:homo-erectus
+tle-d-svt-r92 | larves 2:coccinelle
+tle-d-svt-r93 | larves 1:coccinelle
+tle-d-svt-r42 | cajal
+tle-d-svt-r49 | irm
+tle-a-esf-code-entretien-linge | lave-linge 1:fer
+1re-anglais-prepositions | bus@en

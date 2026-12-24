@@ -4726,5 +4726,133 @@
   "page": "https://commons.wikimedia.org/wiki/File:Mouton_sur_la_route_de_Entrevaux_a_Annot_0566.JPG",
   "w": 540,
   "h": 405
+ },
+ "parmenide": {
+  "aut": "Sergio Spolti",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Busto_di_Parmenide_(cropped).jpg",
+  "w": 566,
+  "h": 688
+ },
+ "levinas": {
+  "aut": "Bracha L. Ettinger",
+  "lic": "CC BY-SA 2.5",
+  "lurl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Emmanuel_Levinas.jpg",
+  "w": 480,
+  "h": 688
+ },
+ "mill": {
+  "aut": "London Stereoscopic Company",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:John_Stuart_Mill_by_London_Stereoscopic_Company,_c1870.jpg",
+  "w": 548,
+  "h": 688
+ },
+ "bentham": {
+  "aut": "Henry William Pickersgill",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Jeremy_Bentham_by_Henry_William_Pickersgill.jpg",
+  "w": 466,
+  "h": 688
+ },
+ "montesquieu": {
+  "aut": "After Jacques-Antoine Dassier",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Charles_Montesquieu.jpg",
+  "w": 569,
+  "h": 688
+ },
+ "locke": {
+  "aut": "Godfrey Kneller",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Godfrey_Kneller_-_Portrait_of_John_Locke_(Hermitage).jpg",
+  "w": 565,
+  "h": 688
+ },
+ "ptahhotep": {
+  "aut": "Zunkir",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Papyrus_Prisse_187.jpg",
+  "w": 620,
+  "h": 232
+ },
+ "cajal": {
+  "aut": "Original photo is anonymous although published by Clark University in ",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Santiago_Ram%C3%B3n_y_Cajal_(1852-1934)_portrait_(restored).jpg",
+  "w": 506,
+  "h": 688
+ },
+ "irm": {
+  "aut": "Asnaebsa",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:MRI_of_Human_Brain.jpg",
+  "w": 642,
+  "h": 688
+ },
+ "coccinelle": {
+  "aut": "Francisco Welter-Schultes",
+  "lic": "CC0",
+  "lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Coccinella-septempunctata-15-fws.jpg",
+  "w": 800,
+  "h": 592
+ },
+ "sorgho": {
+  "aut": "Paresh Jai from Nairobi, Kenya",
+  "lic": "CC BY 2.0",
+  "lurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ugali_%26_Sukuma_Wiki.jpg",
+  "w": 576,
+  "h": 380
+ },
+ "homo-erectus": {
+  "aut": "Eduard Pop et al.",
+  "lic": "CC BY 4.0",
+  "lurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Java_Man_holotype.jpg",
+  "w": 451,
+  "h": 688
+ },
+ "bus": {
+  "aut": "Frank Hank",
+  "lic": "CC BY-SA 3.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:People_waiting_at_bus_stop.jpg",
+  "w": 700,
+  "h": 549
+ },
+ "juge": {
+  "aut": "Jonathunder",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:CourtGavel.JPG",
+  "w": 464,
+  "h": 464
+ },
+ "rousseau-emile": {
+  "aut": "Jean-Jacques Rousseau (1712-1778)",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:EmileTitle.jpeg",
+  "w": 394,
+  "h": 688
+ },
+ "fer": {
+  "aut": "Sokolikmawwer0",
+  "lic": "CC BY-SA 3.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Teal_and_white_electric_steam_iron_-_side_view.jpg",
+  "w": 800,
+  "h": 471
  }
 }

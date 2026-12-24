@@ -641,3 +641,22 @@ limbe | Limbe et sa baie, au pied des montagnes, dans le Sud-Ouest. | Quels mét
 ngaoundere | Une rue de Ngaoundéré, dans l'Adamaoua. | Que montre l'immeuble du fond ? | La ville construit en hauteur : elle grandit et se densifie.
 tilapia-nil | Un tilapia du Nil. | Pourquoi plaît-il aux pisciculteurs ? | Il est robuste, mange de tout et grandit bien en étang.
 transhumance | Un troupeau de moutons en transhumance, dans le sud de la France. | Que montre la voiture arrêtée ? | La transhumance existe aussi en Europe, et il faut y partager l'espace.
+
+# ── Philosophie, SVT, ESF, 24/12 ──
+parmenide | Un buste de Parménide, à Velia (l'ancienne Élée), en Italie. | Que défend ce penseur face à Héraclite ? | L'être est, il ne change pas : le mouvement que montrent nos sens est trompeur.
+levinas | Emmanuel Levinas, en 1991. | Que veut dire pour lui « le visage d'autrui » ? | Un appel : devant l'autre, je suis responsable avant même de le connaître.
+mill | John Stuart Mill, vers 1870. | Que change-t-il à l'utilitarisme de Bentham ? | Il distingue la qualité des plaisirs, et pas seulement leur quantité.
+bentham | Jeremy Bentham, peint par Henry William Pickersgill. | Quel est le critère de sa morale ? | Le plus grand bonheur du plus grand nombre.
+montesquieu | Montesquieu, portrait du XVIIIe siècle. | Pourquoi veut-il séparer les pouvoirs ? | Pour que le pouvoir arrête le pouvoir et que personne ne puisse en abuser.
+locke | John Locke, peint par Godfrey Kneller en 1697. | À quoi sert l'État selon lui ? | À protéger la vie, la liberté et les biens de chacun.
+ptahhotep | Le papyrus Prisse, qui conserve les maximes de Ptahhotep. | Pourquoi est-ce un document rare ? | Il transmet un enseignement moral écrit en Égypte environ quatre mille ans avant nous.
+rousseau-emile | La page de titre de l'Émile, de Rousseau, en 1762. | De quoi parle ce livre ? | De l'éducation : comment former un être humain sans étouffer sa nature.
+cajal | Santiago Ramón y Cajal, en 1899. | Qu'a-t-il montré au microscope ? | Le tissu nerveux est fait de cellules séparées, les neurones, qui communiquent entre elles.
+irm | Une coupe du cerveau obtenue par IRM. | Que permet cette image sans opérer ? | De voir l'intérieur du cerveau et d'y chercher une lésion.
+coccinelle | Une coccinelle à sept points. | Pourquoi l'appelle-t-on « l'amie du jardinier » ? | Elle mange les pucerons : c'est un exemple de lutte biologique.
+homo-erectus | Les fossiles de Java, premiers restes décrits d'Homo erectus : dent, calotte crânienne et fémur. | Que révèle le long fémur droit ? | Cet être humain ancien marchait debout.
+sorgho | Une boule de farine de maïs et des légumes verts, au Kenya. | Quels rôles nutritifs reconnais-tu ? | La farine donne l'énergie ; les légumes apportent vitamines et fibres. Il manque un aliment riche en protéines.
+fer | Un fer à repasser électrique et son bouton de réglage. | Que faut-il lire avant de s'en servir ? | L'étiquette du vêtement : le nombre de points indique la chaleur permise.
+juge | Un marteau de président de séance et un registre de tribunal, aux États-Unis. | Que symbolisent ces deux objets ? | L'autorité qui décide et la règle écrite qui garde la trace.
+bus | Des voyageurs attendent à un arrêt d'autobus, dans l'État de New York, en 2014. | Que montre leur position ? | Ils forment une file sur le trottoir, à l'écart de la chaussée.
+bus@en | People waiting at a bus stop in New York State, in 2014. | Where are they? Use two prepositions. | They are at the bus stop, on the pavement, next to the shelter.
