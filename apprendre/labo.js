@@ -1022,6 +1022,117 @@
       } dess();
     },
     /* SVT Tle · le cycle sexuel de la femme : hormones et utérus */
+    /* ── Lot 4 (23/12/2026) : tectonique, cœur et pression, géographie ── */
+    /* Coupe d'une subduction : la profondeur des foyers se lit au-dessus de la plaque (tangente du pendage). */
+    subduction: function (b, o) {
+      var f = cadre(b), a = o.angle || 27, v = o.v || 7, t = o.t || 5, s = plan(f.z, 440, 250), id = "sb" + Math.floor(Math.random() * 1e6);
+      curseur(f.c, "Vitesse de convergence (cm/an)", 2, 12, 0.5, v, function (x) { v = x; dess(); });
+      curseur(f.c, "Pendage de la plaque (°)", 15, 60, 1, a, function (x) { a = x; dess(); });
+      curseur(f.c, "Durée (millions d'années)", 0, 10, 0.5, t, function (x) { t = x; dess(); });
+      function dess() {
+        var r = a * Math.PI / 180, X0 = 110, Y0 = 62, K = 0.42, km = v * t * 10, L = 90 + km, ux = Math.cos(r), uy = Math.sin(r), e = 16, xb = X0 + ux * L * K, yb = Y0 + uy * L * K, d = L * uy, xv = X0 + 100 / Math.tan(r) * K, fond = d >= 100, h = "";
+        h += '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D99A6C"/><stop offset="1" stop-color="#B4573A"/></linearGradient><clipPath id="' + id + 'c"><rect x="0" y="0" width="440" height="250" rx="12"/></clipPath></defs><g clip-path="url(#' + id + 'c)">';
+        h += '<rect width="440" height="250" fill="#EAF3FA"/><rect y="62" width="440" height="190" fill="url(#' + id + ')"/>';
+        h += '<path d="M0 48 H' + (X0 - 8) + ' L' + X0 + ' 62 H0Z" fill="#7FB6DA"/>';
+        h += '<path d="M' + X0 + ' 62 C' + (X0 + 14) + ' 52 ' + (X0 + 26) + ' 44 ' + (X0 + 46) + ' 42 H440 V88 H' + Math.min(440, X0 + 30 / Math.tan(r)).toFixed(0) + 'Z" fill="#B7A27C"/><path d="M' + (X0 + 20) + ' 49 C' + (X0 + 28) + ' 44 ' + (X0 + 34) + ' 42 ' + (X0 + 46) + ' 42 H440 V47 H' + (X0 + 46) + 'Z" fill="#7FA66A"/>';
+        h += '<path d="M0 62 H' + X0 + ' L' + xb.toFixed(1) + " " + yb.toFixed(1) + " l" + (-uy * e).toFixed(1) + " " + (ux * e).toFixed(1) + " L" + (X0 - Math.tan(r / 2) * e).toFixed(1) + " " + (62 + e) + ' H0Z" fill="#34566E"/>';
+        for (var q = 30; q < L - 8; q += 38) h += '<circle cx="' + (X0 + ux * q * K).toFixed(1) + '" cy="' + (Y0 + uy * q * K + 3).toFixed(1) + '" r="3.4" fill="#FFC93C" stroke="#7A2A12" stroke-width="1"/>';
+        if (fond && xv < 425) {
+          h += '<path d="M' + (xv - 5) + " " + (62 + 100 * K) + " C" + (xv - 16) + " " + (52 + 60 * K) + " " + (xv - 3) + " 70 " + (xv - 3) + " 30 h6 C" + (xv + 3) + " 70 " + (xv + 16) + " " + (52 + 60 * K) + " " + (xv + 5) + " " + (62 + 100 * K) + 'Z" fill="#E4572E" opacity=".9"/>';
+          h += '<path d="M' + (xv - 26) + " 42 L" + (xv - 5) + " 22 h10 L" + (xv + 26) + ' 42Z" fill="#8C6A4F"/><path d="M' + (xv - 5) + " 22 h10 l3 4 h-16Z" + '" fill="#E4572E"/>';
+        }
+        h += "</g>" + trait(X0, Y0, X0 + 26, Y0, "#fff", 1, true) + txt(8, 40, "océan", BL) + txt(430, 38, "continent", NU, "end") + txt(430, 240, "manteau", "#fff", "end") + txt(X0 - 6, 100, "plaque", "#fff", "end");
+        s.innerHTML = h;
+        f.r.innerHTML = "En " + nb(t, 1) + " million" + (t >= 2 ? "s" : "") + " d'années, <b>" + nb(km, 0) + " km</b> de plancher ont plongé (" + nb(v, 1) + " cm/an, soit " + nb(v * 10, 0) + " km par million d'années). À 200 km de la fosse, un foyer se trouve vers <b>" + nb(200 * Math.tan(r), 0) + " km</b> de profondeur." + (fond ? " Au-dessus de 100 km de profondeur, l'eau libérée fait fondre le manteau : un volcan apparaît à environ <b>" + nb(100 / Math.tan(r), 0) + " km</b> de la fosse." : " La plaque n'atteint pas encore 100 km de profondeur : pas de volcan.");
+      } dess();
+    },
+    /* Expansion océanique : bandes d'âge et inversions magnétiques (limites : 0,78 ; 2,58 ; 3,6 Ma ; Gilbert 5,3 Ma, simplifié). */
+    expansion: function (b, o) {
+      var f = cadre(b), v = o.v || 3, t = o.t || 4, s = plan(f.z, 440, 210);
+      curseur(f.c, "Écartement des plaques (cm/an)", 1, 12, 0.5, v, function (x) { v = x; dess(); });
+      curseur(f.c, "Âge mesuré (millions d'années)", 0, 5, 0.1, t, function (x) { t = x; dess(); });
+      function dess() {
+        var B = [[0, 0.78, 1], [0.78, 2.58, 0], [2.58, 3.6, 1], [3.6, 5.3, 0]], K = 190 / (5.3 * 60), c = 220, h = '<rect width="440" height="210" rx="12" fill="#EAF3FA"/><rect y="34" width="440" height="60" fill="#9CC9E6"/><path d="M0 126 H440 V198 Q440 210 428 210 H12 Q0 210 0 198Z" fill="#C9683F"/>', d = v * t * 5;
+        B.forEach(function (x) { [1, -1].forEach(function (g) { var x1 = c + g * x[0] * v * 5 * K, x2 = c + g * x[1] * v * 5 * K; h += '<rect x="' + Math.min(x1, x2).toFixed(1) + '" y="94" width="' + Math.abs(x2 - x1).toFixed(1) + '" height="32" fill="' + (x[2] ? "#2B3F52" : "#C9D3DC") + '" stroke="#fff" stroke-width=".6"/>'; }); });
+        var lim = 5.3 * v * 5 * K; h += '<rect y="94" x="0" width="' + Math.max(0, c - lim).toFixed(1) + '" height="32" fill="#7C8B99"/><rect y="94" x="' + (c + lim).toFixed(1) + '" width="' + Math.max(0, c - lim).toFixed(1) + '" height="32" fill="#7C8B99"/>';
+        h += '<path d="M' + (c - 34) + ' 94 L' + (c - 7) + ' 72 L' + c + ' 84 L' + (c + 7) + " 72 L" + (c + 34) + ' 94Z" fill="#3E5B73"/><path d="M' + (c - 14) + " 168 C" + (c - 14) + " 130 " + (c - 3) + " 120 " + c + " 84 C" + (c + 3) + " 120 " + (c + 14) + " 130 " + (c + 14) + ' 168Z" fill="#FF8A3D"/>';
+        h += fleche(c - 60, 150, c - 110, 150, "#fff", 3) + fleche(c + 60, 150, c + 110, 150, "#fff", 3);
+        [-1, 1].forEach(function (g) { var x = c + g * d * K; if (d > 0) h += trait(x, 52, x, 94, OR, 2, true) + point(x, 94, OR); });
+        h += txt(c, 26, "dorsale", NU, "middle") + txt(12, 56, "océan", BL) + txt(12, 192, "manteau", "#fff") + (d > 0 ? txt(c, 64, nb(d * 2, 0) + " km", OR, "middle") : "");
+        s.innerHTML = h;
+        var B0 = B.filter(function (x) { return t >= x[0] && t < x[1]; })[0];
+        f.r.innerHTML = "Un basalte âgé de " + nb(t, 1) + " Ma se trouve à <b>" + nb(d, 0) + " km</b> de l'axe, de chaque côté : deux roches nées ensemble sont séparées de <b>" + nb(d * 2, 0) + " km</b>. Son aimantation est " + (B0 && B0[2] ? "<b>normale</b> (bande sombre)." : "<b>inverse</b> (bande claire).");
+      } dess();
+    },
+    /* Pression artérielle moyenne = débit cardiaque × résistance des artérioles (unités : L/min et mmHg·min/L). */
+    tension: function (b, o) {
+      var f = cadre(b), n = o.n || 70, r = o.r || 19, s = plan(f.z, 440, 210), id = "tn" + Math.floor(Math.random() * 1e6);
+      curseur(f.c, "Fréquence cardiaque (battements/min)", 40, 160, 5, n, function (x) { n = x; dess(); });
+      curseur(f.c, "Resserrement des artérioles", 10, 34, 1, r, function (x) { r = x; dess(); });
+      function dess() {
+        var Q = n * 0.07, P = Q * r, c = P > 110 ? "#C62828" : P < 65 ? "#6C5A9C" : VE, w = 30 - (r - 10) * 0.85, y = 172 - Math.min(180, P) / 180 * 140, h = '<rect width="440" height="210" rx="12" fill="#F6F9FD"/>';
+        h += '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0A08E"/><stop offset=".5" stop-color="#D9573F"/><stop offset="1" stop-color="#A93A2A"/></linearGradient></defs>';
+        h += '<path d="M66 128 C26 100 24 62 48 62 C58 62 64 69 66 76 C68 69 74 62 84 62 C108 62 106 100 66 128Z" fill="#C8412F" stroke="#8E2A1D" stroke-width="1.5"/>';
+        h += '<path d="M92 76 H170 C200 76 200 ' + (95 - w / 2).toFixed(1) + " 226 " + (95 - w / 2).toFixed(1) + " H318 V" + (95 + w / 2).toFixed(1) + " H226 C200 " + (95 + w / 2).toFixed(1) + ' 200 114 170 114 H92Z" fill="url(#' + id + ')" stroke="#8E2A1D" stroke-width="1.2"/>';
+        h += '<rect x="378" y="32" width="18" height="140" rx="9" fill="#fff" stroke="' + GR + '"/><rect x="380" y="' + y.toFixed(1) + '" width="14" height="' + (172 - y).toFixed(1) + '" rx="7" fill="' + c + '"/>';
+        [65, 110].forEach(function (g) { var z = 172 - g / 180 * 140; h += trait(372, z, 402, z, NU, 1, true) + txt(368, z + 5, g, NU, "end"); });
+        h += txt(66, 150, "cœur", NU, "middle") + txt(130, 136, "artère", NU, "middle") + txt(272, 136, "artériole", NU, "middle") + txt(387, 194, "mmHg", NU, "middle");
+        s.innerHTML = h;
+        f.r.innerHTML = "Débit : " + nb(n, 0) + " × 70 mL = <b>" + nb(Q, 1) + " L/min</b>. Pression moyenne : " + nb(Q, 1) + " × " + r + " = <b style='color:" + c + "'>" + nb(P, 0) + " mmHg</b>. " + (P > 110 ? "Trop haute : les barorécepteurs s'activent davantage, l'organisme freine le cœur et dilate les artérioles." : P < 65 ? "Trop basse : les organes, dont le cerveau, sont mal irrigués ; l'organisme accélère le cœur et resserre les artérioles." : "Zone habituelle au repos (modèle simplifié, volume éjecté fixe).");
+      } dess();
+    },
+    /* Termes de l'échange : combien de tonnes pour acheter la même machine ? Prix choisis par l'élève, sans valeur d'actualité. */
+    termes: function (b, o) {
+      var f = cadre(b), p = o.p || 1500, m = o.m || 30, tr = o.tr || 0, s = plan(f.z, 440, 210), pr = o.produit || "cacao";
+      curseur(f.c, "Prix du " + pr + " brut (milliers de F la tonne)", 500, 5000, 100, p, function (x) { p = x; dess(); });
+      curseur(f.c, "Prix d'un tracteur importé (millions de F)", 10, 60, 1, m, function (x) { m = x; dess(); });
+      curseur(f.c, "Gain de valeur si on transforme sur place (%)", 0, 150, 10, tr, function (x) { tr = x; dess(); });
+      function dess() {
+        var n = m * 1000 / (p * (1 + tr / 100)), k = Math.min(60, Math.ceil(n)), h = '<rect width="440" height="210" rx="12" fill="#F7F4EC"/>', i;
+        for (i = 0; i < k; i++) { var x = 26 + (i % 12) * 20, y = 164 - Math.floor(i / 12) * 26; h += '<path d="M' + x + " " + y + " q8 -5 16 0 q3 10 0 20 q-8 4 -16 0 q-3 -10 0 -20Z" + '" fill="#C08A4E" stroke="#7B5226" stroke-width="1"/>' + trait(x + 5, y - 2, x + 11, y - 2, "#7B5226", 2); }
+        h += fleche(276, 140, 306, 140, NU, 3) + '<rect x="330" y="118" width="58" height="26" rx="5" fill="#2F6E9B"/><path d="M364 118 V92 H392 V130" fill="none" stroke="#24506F" stroke-width="6"/><circle cx="386" cy="154" r="24" fill="#2B2F36"/><circle cx="386" cy="154" r="11" fill="#FFC93C"/><circle cx="336" cy="164" r="14" fill="#2B2F36"/><circle cx="336" cy="164" r="6" fill="#FFC93C"/>';
+        h += txt(26, 30, "1 sac dessiné = 1 tonne" + (n > 60 ? " (60 au plus sont dessinés)" : ""), NU);
+        s.innerHTML = h;
+        f.r.innerHTML = "Il faut vendre <b>" + nb(n, 1) + " tonnes</b> de " + pr + (tr ? " transformé" : " brut") + " pour acheter un tracteur. " + (tr ? "En transformant sur place, le pays vend moins de tonnes pour le même achat." : "Si le prix du " + pr + " baisse ou si celui de la machine monte, il en faut davantage : les termes de l'échange se dégradent.") + " <small>Prix d'exercice, à régler soi-même.</small>";
+      } dess();
+    },
+    /* Du tableau au diagramme circulaire : chaque part × 360 / total. */
+    secteurs: function (b, o) {
+      var f = cadre(b), D = (o.items || [["A", 40], ["B", 35], ["C", 25]]).map(function (x) { return x.slice(); }), C = ["#2F6E9B", "#B8533F", "#4F8A66", "#B27718", "#6C5A9C", "#2E8486"], M = o.max || 100, s = plan(f.z, 440, 230);
+      D.forEach(function (x) { curseur(f.c, x[0], 0, M, o.pas || 1, x[1], function (v) { x[1] = v; dess(); }); });
+      function dess() {
+        var T = D.reduce(function (z, x) { return z + x[1]; }, 0), a = -Math.PI / 2, h = "", l = [];
+        if (!T) { s.innerHTML = ""; f.r.textContent = "Donne au moins une valeur."; return; }
+        D.forEach(function (x, i) {
+          var g = x[1] / T * 2 * Math.PI, z = a + g, c = C[i % 6];
+          if (g > 6.283) h += '<circle cx="112" cy="115" r="96" fill="' + c + '"/>';
+          else if (g > 0) h += '<path d="M112 115 L' + (112 + 96 * Math.cos(a)).toFixed(1) + " " + (115 + 96 * Math.sin(a)).toFixed(1) + " A96 96 0 " + (g > Math.PI ? 1 : 0) + " 1 " + (112 + 96 * Math.cos(z)).toFixed(1) + " " + (115 + 96 * Math.sin(z)).toFixed(1) + 'Z" fill="' + c + '" stroke="#fff" stroke-width="2"/>';
+          if (g > 0.35) h += txt((112 + 62 * Math.cos(a + g / 2)).toFixed(1), (120 + 62 * Math.sin(a + g / 2)).toFixed(1), nb(g * 180 / Math.PI, 0) + "°", "#fff", "middle");
+          h += '<rect x="232" y="' + (30 + i * 30) + '" width="14" height="14" rx="3" fill="' + c + '"/>' + txt(254, 42 + i * 30, x[0] + " : " + nb(x[1] / T * 100, 1) + " %");
+          l.push(x[0] + " : " + nb(x[1], 1) + " × 360 ÷ " + nb(T, 1) + " = <b>" + nb(x[1] / T * 360, 0) + "°</b>"); a = z;
+        });
+        s.innerHTML = h; f.r.innerHTML = l.join(" ; ") + ". La somme des angles fait toujours 360°.";
+      } dess();
+    },
+    /* Chronologie à reconstruire de mémoire : [[date, événement], …] dans l'ordre. Les dates n'apparaissent qu'une fois l'événement placé. */
+    chrono: function (b, o) {
+      var f = cadre(b), E = o.items || [], n = E.length, k = 0, faux = 0, ordre = E.map(function (_, i) { return (i * 3 + 1) % n; });
+      if (n % 3 === 0) ordre = E.map(function (_, i) { return i; }).sort(function (x, y) { return (x % 2 - y % 2) || y - x; });
+      var bts = ordre.map(function (i) {
+        var bt = el("button", "btn-l", E[i][1]); bt.type = "button"; f.c.appendChild(bt);
+        bt.onclick = function () {
+          if (i === k) { k++; bt.disabled = true; dess(k === n ? "Chronologie complète" + (faux ? ", avec " + faux + " erreur" + (faux > 1 ? "s" : "") + " : recommence pour la réussir d'une traite." : " sans une seule erreur. Bravo !") : "Juste : <b>" + E[i][0] + "</b>, " + E[i][1] + "."); }
+          else { faux++; dess("Pas encore : un autre événement vient avant « " + E[i][1] + " »."); }
+        };
+        return bt;
+      });
+      var re = el("button", "btn-l", "Recommencer"); re.type = "button"; re.onclick = function () { k = 0; faux = 0; bts.forEach(function (x) { x.disabled = false; }); dess(); }; f.c.appendChild(re);
+      f.r.setAttribute("aria-live", "polite");
+      function dess(m) {
+        f.z.innerHTML = '<ol class="labo-l">' + E.map(function (e, i) { return "<li>" + (i < k ? "<b>" + e[0] + "</b> : " + e[1] : "…") + "</li>"; }).join("") + "</ol>";
+        f.r.innerHTML = (m || "Touche les événements du plus ancien au plus récent.") + (k < n ? " <small>" + k + " / " + n + " placés</small>" : "");
+      } dess();
+    },
     cycle: function (b, o) {
       var f = cadre(b), j = o.j || 14, g = o.g || 0, s = plan(f.z, 440, 280);
       curseur(f.c, "Jour du cycle", 1, 28, 1, j, function (v) { j = v; dess(); });
@@ -1364,6 +1475,26 @@
     },
     strates: {
       essais: [{ t: "Une faille", v: [5, 1], x: "La faille casse A, B et C, mais pas D : elle s'est produite entre le dépôt de C et celui de D." }, { t: "Un filon", v: [5, 2], x: "Le magma a traversé A, B et C en remontant : le filon est plus récent que les couches qu'il recoupe." }, { t: "Une discordance", v: [5, 3], x: "Couches plissées, rabotées, puis recouvertes à plat : une longue histoire tient dans cette seule surface." }]
+    },
+    subduction: {
+      essais: [{ t: "Nord du Chili", v: [7, 27, 5], x: "Pendage moyen d'environ 27° : à 200 km de la fosse, les foyers sont vers 100 km de profondeur, et les volcans des Andes se trouvent à cette distance." }, { t: "Plaque très inclinée", v: [7, 55, 5], x: "Comme aux Mariannes : la plaque descend presque à pic, l'arc volcanique se forme tout près de la fosse." }, { t: "Début de la plongée", v: [3, 20, 1], x: "La plaque n'a pas encore atteint la profondeur où l'eau est libérée : il y a des séismes, mais pas de volcan." }],
+      guide: [{ t: "Fais apparaître le volcan", x: "La plaque doit dépasser 100 km de profondeur.", ok: function (v) { return (90 + v[0] * v[2] * 10) * Math.sin(v[1] * Math.PI / 180) >= 100; } }, { t: "Rapproche le volcan de la fosse", x: "Quel réglage déplace le volcan sans changer la vitesse ?", ok: function (v) { return v[1] >= 45; } }]
+    },
+    expansion: {
+      essais: [{ t: "Dorsale lente (Atlantique)", v: [3, 4], x: "Environ 3 cm par an : en 4 millions d'années, les deux bords ne s'éloignent que de 120 km. La dorsale lente a un rift bien marqué." }, { t: "Dorsale rapide (Pacifique Est)", v: [12, 4], x: "Plus de 10 cm par an : les bandes d'âge sont larges, le relief est plus doux." }, { t: "Dernière inversion", v: [3, 0.8], x: "Il y a environ 0,78 million d'années, le champ magnétique s'est inversé : les basaltes plus anciens gardent l'aimantation opposée." }],
+      dit: function (v) { return v[0] <= 4 ? "Expansion lente : bandes étroites." : v[0] >= 9 ? "Expansion rapide : bandes larges." : "La même bande se retrouve des deux côtés : la dorsale fabrique le plancher de façon symétrique."; },
+      guide: [{ t: "Écarte les plaques de 200 km", x: "Trouve une vitesse et un âge qui conviennent.", ok: function (v) { return Math.abs(v[0] * v[1] * 10 - 200) <= 10; } }]
+    },
+    tension: {
+      essais: [{ t: "Au repos", v: [70, 19], x: "Débit d'environ 4,9 L/min et artérioles normales : la pression moyenne est proche de 93 mmHg." }, { t: "Artérioles resserrées", v: [70, 30], x: "Le débit n'a pas changé, mais la résistance augmente : la pression monte. C'est le mécanisme le plus fréquent de l'hypertension permanente." }, { t: "Réponse du baroréflexe", v: [50, 24], x: "Face à une pression trop haute, le nerf vague ralentit le cœur et les artérioles se relâchent : la pression revient vers sa valeur de consigne." }, { t: "Effort modéré", v: [120, 12], x: "Le cœur accélère, mais les artérioles des muscles se dilatent : la pression moyenne monte peu." }],
+      guide: [{ t: "Provoque une hypertension sans toucher au cœur", x: "Seules les artérioles doivent changer.", ok: function (v) { return v[0] <= 80 && v[0] * 0.07 * v[1] > 110; } }, { t: "Corrige-la", x: "Ramène la pression entre 85 et 100 mmHg.", ok: function (v, m) { var P = v[0] * 0.07 * v[1]; vu(m, "haut", P > 110); return m.haut && P >= 85 && P <= 100; } }]
+    },
+    termes: {
+      essais: [{ t: "Le prix du produit brut chute", v: [800, 30, 0], x: "Le tracteur n'a pas changé de prix, mais il coûte bien plus de sacs : c'est la détérioration des termes de l'échange." }, { t: "La machine renchérit", v: [1500, 50, 0], x: "Même effet par l'autre bout : l'importation devient plus lourde." }, { t: "Transformer sur place", v: [1500, 30, 100], x: "En doublant la valeur de chaque tonne, le pays divise par deux la quantité à vendre." }],
+      guide: [{ t: "Achète le tracteur avec 10 tonnes ou moins", x: "Trois réglages y mènent : lequel dépend du pays ?", ok: function (v) { return v[1] * 1000 / (v[0] * (1 + v[2] / 100)) <= 10; } }]
+    },
+    secteurs: {
+      guide: [{ t: "Obtiens un angle droit", x: "Une part qui vaut le quart du total occupe 90°.", ok: function (v) { var T = v.reduce(function (a, x) { return a + (+x); }, 0); return v.some(function (x) { return Math.abs(+x / T - 0.25) < 0.006; }); } }]
     },
     cycle: {
       essais: [{ t: "Pic de LH", v: [14, 0], x: "Le pic de LH déclenche l'ovulation, environ 14 jours avant les règles suivantes." }, { t: "Phase lutéale", v: [21, 0], x: "La progestérone du corps jaune prépare la muqueuse utérine à une nidation." }, { t: "Début de grossesse", v: [27, 1], x: "L'hormone hCG de l'embryon maintient le corps jaune : la progestérone reste haute et les règles n'ont pas lieu. C'est cette hormone que détectent les tests de grossesse." }],

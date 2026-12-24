@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Huit minutes au stade — Scènes vivantes | VÉRITAS</title>
+<meta name="description" content="Scène animée de SVT (Tle D) : l’arrêt cardiaque, reconnaître, alerter, masser, défibriller, et comprendre pourquoi le massage irrigue le cerveau.">
+<link rel="icon" href="../VERITAS_favicon_512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="scene.css?v=20261113a">
+<!-- scene-tete -->
+<link rel="canonical" href="https://veritas-school.com/scenes/tle-svt-massage-cardiaque.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Huit minutes au stade — Scènes vivantes | VÉRITAS">
+<meta property="og:description" content="Scène animée de SVT (Tle D) : l’arrêt cardiaque, reconnaître, alerter, masser, défibriller, et comprendre pourquoi le massage irrigue le cerveau.">
+<meta property="og:url" content="https://veritas-school.com/scenes/tle-svt-massage-cardiaque.html">
+<meta property="og:image" content="https://veritas-school.com/og-image.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Huit minutes au stade","description":"Scène animée de SVT (Tle D) : l’arrêt cardiaque, reconnaître, alerter, masser, défibriller, et comprendre pourquoi le massage irrigue le cerveau.","url":"https://veritas-school.com/scenes/tle-svt-massage-cardiaque.html","inLanguage":"fr","learningResourceType":"Simulation interactive","educationalLevel":"Tle D","about":"SVT","teaches":"Reconnaître un arrêt cardiaque, alerter, pratiquer le massage cardiaque externe sur mannequin, utiliser un défibrillateur, et relier chaque geste à la physiologie de la circulation.","isAccessibleForFree":true,"interactivityType":"active","provider":{"@type":"EducationalOrganization","name":"Centre VÉRITAS","url":"https://veritas-school.com/"},"isPartOf":{"@type":"CollectionPage","name":"Scènes vivantes","url":"https://veritas-school.com/scenes/"}}</script>
+<!-- /scene-tete -->
+</head>
+<body>
+<noscript>Cette scène a besoin de JavaScript pour se jouer.</noscript>
+<script>
+window.SCENE = {
+  id: 'tle-svt-massage-cardiaque',
+  discipline: 'SVT', niveau: 'Tle D',
+  titre: 'Huit minutes au stade',
+  tableau: ['Arrêt cardiaque', '100 à 120 par minute · 5 à 6 cm'],
+  decor: 'ville', lieu: 'Le bord du terrain, stade de Limbé', moment: 'Un samedi après-midi, finale interlycées',
+  objectif: 'Reconnaître un arrêt cardiaque, alerter, pratiquer le massage cardiaque externe sur mannequin, utiliser un défibrillateur, et relier chaque geste à la physiologie de la circulation.',
+  programme: 'Progression harmonisée Tle D · SVT : activité cardiaque, secourisme, le massage cardiaque externe et la chaîne de survie',
+  avertissement: 'Dialogue fictif écrit pour la leçon. Les gestes suivent les recommandations internationales ; on ne s’exerce que sur un mannequin, avec un formateur.',
+  jauges: [
+    { id: 'cerveau', nom: 'Irrigation du cerveau', val: 100, couleur: '#1E499B' },
+    { id: 'chaine', nom: 'Chaîne de survie', val: 0, couleur: '#0E7C86' }
+  ],
+  personnages: {
+    comfort: { nom: 'Comfort, élève secouriste', couleur: '#B03A6E', look: { metier: 'eleve', peau: 'fonce', cheveux: 'tresses' } },
+    temoin: { nom: 'Bih, spectateur en chemise bleue', couleur: '#1E499B', look: { tenue: 'costume', habit: '#2F6EC4', peau: 'tresfonce', cheveux: 'ras' } },
+    arbitre: { nom: 'L’arbitre', couleur: '#2B3A55', look: { tenue: 'costume', habit: '#20262E', peau: 'brun', cheveux: 'court' } },
+    pompier: { nom: 'Le sergent, sapeur-pompier', couleur: '#C2551F', look: { metier: 'medecin', peau: 'fonce', cheveux: 'court' } }
+  },
+  etapes: [
+    { t: 'recit', entre: ['arbitre', 'temoin'], txt: 'Vingtième minute. M. Tabe, un entraîneur de 52 ans, s’effondre sans un mot au bord du terrain. La foule se rapproche. Personne ne bouge.' },
+    { t: 'dit', qui: 'arbitre', emo: 'peur', txt: 'Il est tombé d’un coup ! De l’air, reculez ! Quelqu’un a de l’eau ?', entre: ['comfort'] },
+    { t: 'question', q: 'Comfort s’agenouille. Que vérifie-t-elle d’abord ?',
+      options: [
+        { txt: 'S’il répond, puis s’il respire normalement.', ok: true, retour: 'Elle parle fort, lui serre l’épaule, bascule doucement la tête et regarde la poitrine, 10 secondes au plus.' },
+        { txt: 'S’il a mangé et à quelle heure il l’a fait.', retour: 'Non : ces questions font perdre des secondes vitales.' },
+        { txt: 'S’il avale une gorgée d’eau fraîche.', retour: 'Non : jamais à boire à une personne inconsciente, elle peut s’étouffer.' }
+      ], jauges: { chaine: 15, cerveau: 90 } },
+    { t: 'dit', qui: 'comfort', txt: 'Il ne répond pas. Il ne respire pas normalement. C’est un arrêt cardiaque.' },
+    { t: 'question', q: 'Comment faire partir l’alerte à coup sûr ?',
+      options: [
+        { txt: '« Vous, en chemise bleue, appelez le 118 et revenez me dire. »', ok: true, retour: 'Une personne désignée se sent responsable, et elle confirme que l’appel est fait.' },
+        { txt: '« S’il vous plaît, que quelqu’un appelle vite les secours ! »', retour: 'Non : dans une foule, chacun croit qu’un autre appelle.' }
+      ], jauges: { chaine: 35 } },
+    { t: 'dit', qui: 'temoin', txt: 'Le 118, les sapeurs-pompiers ! Stade de Limbé, un homme inconscient, il ne respire pas. On commence le massage. Je reste en ligne !', objet: { i: 'telephone', lib: 'Appel au 118' } },
+    { t: 'remarque', titre: 'Pourquoi le temps compte', txt: 'Le cœur ne pompe plus : le sang ne circule plus, et le cerveau ne reçoit plus de dioxygène. Les neurones ont très peu de réserves. Sans aucun geste, des lésions apparaissent en quelques minutes.' },
+    { t: 'atelier', mode: 'ordre', titre: 'Atelier · le bon geste', consigne: 'Remets le massage cardiaque dans l’ordre.',
+      items: [
+        'Allonger la victime sur le dos, sur un sol dur.',
+        'Poser le talon d’une main au centre de la poitrine, l’autre main par-dessus.',
+        'Tendre les bras, épaules au-dessus des mains.',
+        'Appuyer de 5 à 6 cm, puis relâcher complètement.',
+        'Garder un rythme de 100 à 120 compressions par minute.'
+      ],
+      bravo: 'Relâcher est aussi un geste : c’est à ce moment que le cœur se remplit.', jauges: { chaine: 60, cerveau: 75 } },
+    { t: 'question', q: 'Comfort masse à 110 compressions par minute pendant 8 minutes. Combien de compressions en tout ?',
+      options: [
+        { txt: '880, d’où l’intérêt de se relayer.', ok: true, retour: '110 × 8 = 880. On change de sauveteur toutes les deux minutes environ, en quelques secondes.' },
+        { txt: '118, comme le numéro des pompiers du pays.', retour: 'Non : il faut multiplier le rythme par la durée, 110 × 8.' }
+      ] },
+    { t: 'dit', qui: 'arbitre', emo: 'doute', txt: 'J’ai rapporté l’appareil de la tribune. Et si je lui fais du mal avec un choc électrique ?', objet: { i: 'amour', lib: 'Défibrillateur (DAE)' } },
+    { t: 'dit', qui: 'comfort', txt: 'Impossible de se tromper : l’appareil analyse le rythme et ne propose un choc que s’il est utile. Collez les électrodes, suivez la voix. Et pendant l’analyse, personne ne le touche !' },
+    { t: 'choix', qui: 'comfort', q: 'Le choc est donné. Que fait Comfort tout de suite après ?',
+      options: [
+        { txt: 'Elle reprend le massage aussitôt.', consequence: 'Le sang circule de nouveau vers le cerveau pendant que le cœur cherche son rythme.', jauges: { chaine: 25, cerveau: 5 } },
+        { txt: 'Elle s’arrête et attend de voir s’il se réveille.', consequence: 'Pendant cette attente, plus rien n’irrigue le cerveau. Chaque interruption compte.', jauges: { cerveau: -20 } }
+      ],
+      oeuvre: 'Les recommandations sont claires : on masse jusqu’à ce que la victime respire normalement ou que les secours prennent le relais.' },
+    { t: 'recit', entre: ['pompier'], txt: 'Huit minutes après la chute, les sapeurs-pompiers arrivent. M. Tabe a de nouveau un pouls. Il respire faiblement.', jauges: { chaine: 95 } },
+    { t: 'dit', qui: 'pompier', txt: 'Vous avez alerté, massé et défibrillé sans perdre de temps. Nous prenons le relais. Il n’est pas encore sauvé, mais il a une vraie chance.' },
+    { t: 'dit', qui: 'temoin', emo: 'fier', txt: 'Lundi, je m’inscris à la formation. La prochaine fois, je ne resterai pas les bras ballants.' }
+  ],
+  labo: {
+    titre: 'Laboratoire · la qualité du massage',
+    intro: 'Règle le geste de Comfort : quand le massage est-il vraiment efficace ?',
+    persos: ['comfort', 'temoin', 'arbitre', 'pompier'],
+    curseurs: [
+      { id: 'delai', nom: 'Délai avant le premier massage', val: 10, bas: 'aussitôt', haut: '10 minutes' },
+      { id: 'rythme', nom: 'Rythme des compressions', val: 50, bas: 'trop lent', haut: 'trop rapide' },
+      { id: 'force', nom: 'Profondeur', val: 50, bas: 'trop faible', haut: 'trop forte' }
+    ],
+    scenarios: [
+      { nom: 'Le geste de Comfort', icone: 'diplome', valeurs: { delai: 5, rythme: 50, force: 50 } },
+      { nom: 'On attend les secours', icone: 'groupe', valeurs: { delai: 95, rythme: 50, force: 50 } },
+      { nom: 'Trop vite, trop léger', icone: 'personne', valeurs: { delai: 10, rythme: 95, force: 10 } }
+    ],
+    liens: [
+      { a: 'comfort', b: 'temoin', type: 'confiance', lib: 'désigne', base: .7, poids: { delai: -.5 } },
+      { a: 'arbitre', b: 'comfort', type: 'alliance', lib: 'apporte le DAE', base: .6, poids: { delai: -.4 } },
+      { a: 'comfort', b: 'pompier', type: 'confiance', lib: 'passe le relais', base: .7, poids: { delai: -.4 } }
+    ],
+    issue: function(v){
+      var bonR = v.rythme >= 35 && v.rythme <= 65, bonF = v.force >= 35 && v.force <= 65;
+      if(v.delai > 60){ return { niveau: 'ko', badge: 'Trop tard', recit: 'Le cerveau est resté plusieurs minutes sans dioxygène. Même un geste parfait arrive tard.', apres: 'Le premier geste vaut mieux que le geste parfait : il faut commencer aussitôt.', themes: ['temps', 'neurones'] }; }
+      if(bonR && bonF){ return { niveau: v.delai > 30 ? 'moyen' : 'ok', badge: 'Massage efficace', recit: '100 à 120 compressions par minute, 5 à 6 cm, relâchement complet : une partie du débit normal est maintenue.', apres: 'Une partie seulement, mais elle retarde la mort des neurones jusqu’au choc électrique.', themes: ['débit cardiaque'] }; }
+      return { niveau: 'moyen', badge: 'Massage peu efficace', recit: (bonR ? '' : (v.rythme > 65 ? 'Trop rapide : le cœur n’a plus le temps de se remplir. ' : 'Trop lent : le débit est insuffisant. ')) + (bonF ? '' : (v.force < 35 ? 'Trop léger : le cœur n’est pas assez comprimé.' : 'Trop fort : le risque de blessure augmente.')), apres: 'Débit = volume éjecté × fréquence : les deux réglages comptent.', themes: ['volume', 'fréquence'] };
+    }
+  },
+  quiz: [
+    { q: 'On reconnaît un arrêt cardiaque quand la personne…', options: [
+      { txt: 'ne répond pas et ne respire pas normalement.', ok: true, retour: 'Inutile de chercher longtemps le pouls : on alerte et on masse.' },
+      { txt: 'est pâle, transpire et parle avec difficulté.', retour: 'Non : si elle parle, son cœur bat. Il faut tout de même alerter.' } ] },
+    { q: 'Rythme recommandé du massage chez l’adulte :', options: [
+      { txt: '100 à 120 par minute.', ok: true, retour: 'Avec une profondeur de 5 à 6 cm.' },
+      { txt: '60 à 70 par minute, comme au repos.', retour: 'Non : chaque compression éjecte moins de sang qu’un battement, il faut donc un rythme plus élevé.' } ] },
+    { q: 'Pourquoi relâcher complètement entre deux compressions ?', options: [
+      { txt: 'Pour que le cœur se remplisse.', ok: true, retour: 'Sans remplissage, la compression suivante éjecte peu de sang.' },
+      { txt: 'Pour que la victime puisse enfin respirer seule.', retour: 'Non : elle ne respire pas. Le relâchement sert au remplissage du cœur.' } ] },
+    { q: 'Le défibrillateur…', options: [
+      { txt: 'ne propose un choc que s’il est utile.', ok: true, retour: 'Il analyse lui-même le rythme du cœur.' },
+      { txt: 'est réservé aux médecins et aux infirmiers.', retour: 'Non : il guide à la voix toute personne présente.' } ] },
+    { q: 'On s’exerce au massage cardiaque…', options: [
+      { txt: 'sur un mannequin.', ok: true, retour: 'Avec un formateur, jamais sur une personne qui va bien.' },
+      { txt: 'sur un camarade volontaire et en bonne santé.', retour: 'Non : ce serait dangereux.' } ] }
+  ],
+  bilan: {
+    retenir: [
+      'Ne répond pas, ne respire pas normalement : arrêt cardiaque. On alerte (118), on masse, on défibrille.',
+      'Massage : centre de la poitrine, 5 à 6 cm, 100 à 120 par minute, relâchement complet, relais toutes les deux minutes environ.',
+      'Le massage remplace une partie du débit cardiaque : il irrigue le cerveau en attendant que le choc rétablisse le rythme.',
+      'On désigne une personne précise pour appeler, une autre pour chercher le défibrillateur.'
+    ],
+    ecrire: 'Rédige la fiche réflexe à afficher au stade de ton établissement : cinq gestes dans l’ordre, le numéro à appeler, et une phrase qui explique le rôle du massage.'
+  }
+};
+</script>
+<script src="decors.js?v=20261113c"></script>
+<script src="scene.js?v=20261223auto"></script>
+<!-- scene-texte -->
+<details id="scene-texte" style="max-width:860px;margin:28px auto 40px;padding:0 16px;font:15px/1.6 Poppins,system-ui,sans-serif;color:#0C2A6A">
+<summary style="cursor:pointer;font-weight:600;padding:12px 0">Lire la scène en texte</summary>
+<article lang="fr">
+<h1>Huit minutes au stade</h1>
+<p><b>SVT · Tle D</b></p>
+<p><i>Dialogue fictif écrit pour la leçon. Les gestes suivent les recommandations internationales ; on ne s’exerce que sur un mannequin, avec un formateur.</i></p>
+<h3>Objectif</h3><p>Reconnaître un arrêt cardiaque, alerter, pratiquer le massage cardiaque externe sur mannequin, utiliser un défibrillateur, et relier chaque geste à la physiologie de la circulation.</p>
+<p>Programme : Progression harmonisée Tle D · SVT : activité cardiaque, secourisme, le massage cardiaque externe et la chaîne de survie</p>
+<p>Lieu : Le bord du terrain, stade de Limbé · Un samedi après-midi, finale interlycées</p>
+<h3>Personnages</h3><ul><li>Comfort, élève secouriste</li><li>Bih, spectateur en chemise bleue</li><li>L’arbitre</li><li>Le sergent, sapeur-pompier</li></ul>
+<h3>La scène</h3>
+<p>Vingtième minute. M. Tabe, un entraîneur de 52 ans, s’effondre sans un mot au bord du terrain. La foule se rapproche. Personne ne bouge.</p>
+<p><b>L’arbitre</b> : Il est tombé d’un coup ! De l’air, reculez ! Quelqu’un a de l’eau ?</p>
+<p><b>Question :</b> Comfort s’agenouille. Que vérifie-t-elle d’abord ?</p><ul><li>S’il répond, puis s’il respire normalement. <b>(bonne réponse)</b></li><li>S’il a mangé et à quelle heure il l’a fait.</li><li>S’il avale une gorgée d’eau fraîche.</li></ul><p>Elle parle fort, lui serre l’épaule, bascule doucement la tête et regarde la poitrine, 10 secondes au plus.</p>
+<p><b>Comfort, élève secouriste</b> : Il ne répond pas. Il ne respire pas normalement. C’est un arrêt cardiaque.</p>
+<p><b>Question :</b> Comment faire partir l’alerte à coup sûr ?</p><ul><li>« Vous, en chemise bleue, appelez le 118 et revenez me dire. » <b>(bonne réponse)</b></li><li>« S’il vous plaît, que quelqu’un appelle vite les secours ! »</li></ul><p>Une personne désignée se sent responsable, et elle confirme que l’appel est fait.</p>
+<p><b>Bih, spectateur en chemise bleue</b> : Le 118, les sapeurs-pompiers ! Stade de Limbé, un homme inconscient, il ne respire pas. On commence le massage. Je reste en ligne !</p>
+<h4>Pourquoi le temps compte</h4><p>Le cœur ne pompe plus : le sang ne circule plus, et le cerveau ne reçoit plus de dioxygène. Les neurones ont très peu de réserves. Sans aucun geste, des lésions apparaissent en quelques minutes.</p>
+<h4>Atelier · le bon geste</h4><p>Remets le massage cardiaque dans l’ordre.</p>
+<ol><li>Allonger la victime sur le dos, sur un sol dur.</li><li>Poser le talon d’une main au centre de la poitrine, l’autre main par-dessus.</li><li>Tendre les bras, épaules au-dessus des mains.</li><li>Appuyer de 5 à 6 cm, puis relâcher complètement.</li><li>Garder un rythme de 100 à 120 compressions par minute.</li></ol>
+<p>Relâcher est aussi un geste : c’est à ce moment que le cœur se remplit.</p>
+<p><b>Question :</b> Comfort masse à 110 compressions par minute pendant 8 minutes. Combien de compressions en tout ?</p><ul><li>880, d’où l’intérêt de se relayer. <b>(bonne réponse)</b></li><li>118, comme le numéro des pompiers du pays.</li></ul><p>110 × 8 = 880. On change de sauveteur toutes les deux minutes environ, en quelques secondes.</p>
+<p><b>L’arbitre</b> : J’ai rapporté l’appareil de la tribune. Et si je lui fais du mal avec un choc électrique ?</p>
+<p><b>Comfort, élève secouriste</b> : Impossible de se tromper : l’appareil analyse le rythme et ne propose un choc que s’il est utile. Collez les électrodes, suivez la voix. Et pendant l’analyse, personne ne le touche !</p>
+<p><b>À toi de décider :</b> Le choc est donné. Que fait Comfort tout de suite après ?</p><ul><li>Elle reprend le massage aussitôt. — Le sang circule de nouveau vers le cerveau pendant que le cœur cherche son rythme.</li><li>Elle s’arrête et attend de voir s’il se réveille. — Pendant cette attente, plus rien n’irrigue le cerveau. Chaque interruption compte.</li></ul>
+<p>Huit minutes après la chute, les sapeurs-pompiers arrivent. M. Tabe a de nouveau un pouls. Il respire faiblement.</p>
+<p><b>Le sergent, sapeur-pompier</b> : Vous avez alerté, massé et défibrillé sans perdre de temps. Nous prenons le relais. Il n’est pas encore sauvé, mais il a une vraie chance.</p>
+<p><b>Bih, spectateur en chemise bleue</b> : Lundi, je m’inscris à la formation. La prochaine fois, je ne resterai pas les bras ballants.</p>
+<h3>Quiz</h3><ol><li>On reconnaît un arrêt cardiaque quand la personne… — <b>ne répond pas et ne respire pas normalement.</b> Inutile de chercher longtemps le pouls : on alerte et on masse.</li><li>Rythme recommandé du massage chez l’adulte : — <b>100 à 120 par minute.</b> Avec une profondeur de 5 à 6 cm.</li><li>Pourquoi relâcher complètement entre deux compressions ? — <b>Pour que le cœur se remplisse.</b> Sans remplissage, la compression suivante éjecte peu de sang.</li><li>Le défibrillateur… — <b>ne propose un choc que s’il est utile.</b> Il analyse lui-même le rythme du cœur.</li><li>On s’exerce au massage cardiaque… — <b>sur un mannequin.</b> Avec un formateur, jamais sur une personne qui va bien.</li></ol>
+<h3>À retenir</h3><ul><li>Ne répond pas, ne respire pas normalement : arrêt cardiaque. On alerte (118), on masse, on défibrille.</li><li>Massage : centre de la poitrine, 5 à 6 cm, 100 à 120 par minute, relâchement complet, relais toutes les deux minutes environ.</li><li>Le massage remplace une partie du débit cardiaque : il irrigue le cerveau en attendant que le choc rétablisse le rythme.</li><li>On désigne une personne précise pour appeler, une autre pour chercher le défibrillateur.</li></ul>
+<h3>À écrire</h3><p>Rédige la fiche réflexe à afficher au stade de ton établissement : cinq gestes dans l’ordre, le numéro à appeler, et une phrase qui explique le rôle du massage.</p>
+<p><a href="index.html">Toutes les Scènes vivantes</a> · <a href="tle-svt-massage-cardiaque.html">Jouer la scène</a></p>
+</article>
+<!-- /scene-texte -->
+</body>
+</html>

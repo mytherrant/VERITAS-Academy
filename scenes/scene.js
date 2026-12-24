@@ -116,7 +116,7 @@
   /* Thème clair (défaut, celui de la vitrine) ou sombre, au choix de l'élève (13/11/2026).
      Mémorisé pour toutes les scènes. La scène illustrée garde ses couleurs : seule
      la page autour (onglets, cartes, texte, quiz, laboratoire) change. */
-  var CLE_THEME = 'vrt_scene_theme';
+  var CLE_THEME = 'vrt_scene_theme', CLE_AUTO = 'vrt_scene_auto';
   function theme(){ return lire(CLE_THEME) === 'sombre' ? 'sombre' : 'clair'; }
   function majTheme(){
     var sombre = theme() === 'sombre', b = document.getElementById('bTheme');
@@ -183,6 +183,7 @@
     aide: '<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
     voix: '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>',
     muet: '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/>',
+    pause: '<path d="M8 5v14M16 5v14"/>',
     lecture: '<polygon points="6 3 20 12 6 21 6 3"/>',
     gauche: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
     droite: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
@@ -434,7 +435,7 @@
       + '<div class="sc-cmd">'
       +   '<button class="sc-btn" id="bPrec" aria-label="Étape précédente">' + ico('gauche') + '<span class="lib">Retour</span></button>'
       +   '<button class="sc-btn" id="bVoix" aria-pressed="false" title="Lecture à voix haute">' + ico('voix') + '<span class="lib">Lire</span></button>'
-      +   '<button class="sc-btn" id="bAuto" aria-pressed="false" title="Défilement automatique">' + ico('lecture') + '<span class="lib">Auto</span></button>'
+      +   '<button class="sc-btn" id="bAuto" aria-pressed="false" ></button>'
       +   '<span class="sc-compteur" id="compteur"></span>'
       +   '<button class="sc-btn principal" id="bSuiv">Suivant</button>'
       + '</div>'
@@ -466,7 +467,13 @@
 
     $('bPrec').onclick = function(){ aller(i - 1); };
     $('bSuiv').onclick = suivant;
-    $('bAuto').onclick = function(){ auto = !auto; marquer(this, auto); if(auto){ planifier(); } else { clearTimeout(minuterie); } };
+    $('bAuto').onclick = function(){
+      auto = !auto; ecrire(CLE_AUTO, auto ? 'oui' : 'non'); majAuto();
+      if(!auto){ clearTimeout(minuterie); }
+      else if($('bilan').hidden && !frappe && !bloque()){ suivant(); } // reprise : l'élève vient de lire, on enchaîne tout de suite
+      else { planifier(); }
+    };
+    auto = veutAuto(); majAuto();
     $('bVoix').onclick = function(){ voix = !voix; marquer(this, voix); if(voix){ parler(etapes[i]); } else { taire(); } };
     if(!('speechSynthesis' in window)){ $('bVoix').hidden = true; }
     $('role').onchange = function(){ role = this.value; afficher(true); };
@@ -487,6 +494,16 @@
       if(e.t === 'question' || e.t === 'choix'){ return '<p class="sc-l q"><span class="sc-pp qc">?</span><span>' + esc(e.q) + '</span></p>'; }
       return '';
     }).join('');
+  }
+  /* Lecture automatique (23/12/2026) : la scène se joue seule dès l'ouverture, comme les simulations.
+     L'élève peut mettre en pause, son choix est retenu sur l'appareil. Sous « réduire les animations »,
+     rien ne démarre sans lui. Les questions, choix et ateliers attendent toujours sa réponse. */
+  function veutAuto(){ var v = lire(CLE_AUTO); return v ? v === 'oui' : !CALME; }
+  function majAuto(){
+    var b = $('bAuto'); marquer(b, auto);
+    b.innerHTML = ico(auto ? 'pause' : 'lecture') + '<span class="lib">' + (auto ? 'Pause' : 'Lecture') + '</span>';
+    b.title = auto ? 'Mettre la lecture automatique en pause' : 'Jouer la scène automatiquement';
+    b.setAttribute('aria-label', 'Lecture automatique');
   }
   function marquer(b, on){ b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
 
@@ -917,18 +934,39 @@
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   }
   function taire(){ tourVoix++; if('speechSynthesis' in window){ speechSynthesis.cancel(); } }
+  /* La scène attend quand l'élève regarde ailleurs : autre onglet, fenêtre ouverte, laboratoire,
+     ou page descendue sous la scène (lecture du texte intégral). */
+  function ailleurs(){
+    if(document.hidden || $('vueScene').hidden || !$('modal').hidden){ return true; }
+    if(document.querySelector('#bulle .sc-trad[open]')){ return true; } // il lit la traduction
+    var c = document.querySelector('.sc-scene').getBoundingClientRect(); return c.bottom < 0 || c.top > window.innerHeight;
+  }
+  /* Temps de lecture de ce qui est affiché : texte, traduction, source, retour de la réponse.
+     Le chinois n'a pas d'espaces : deux signes comptent pour un mot. */
+  function motsVisibles(){
+    var e = etapes[i], r = $('retourQ'), t = i in reponses && r && r.textContent ? r.textContent
+      : (e.txt || e.q || '') + ' ' + [].map.call($('bulle').querySelectorAll('.sc-h3, .sc-cite, .sc-pron'), function(x){ return x.textContent; }).join(' ');
+    var cjk = (t.match(/[\u3400-\u9fff]/g) || []).length;
+    return t.replace(/[\u3400-\u9fff]/g, ' ').split(/\s+/).filter(Boolean).length + cjk / 2;
+  }
+  function avancer(){
+    if(!auto){ return; }
+    if(ailleurs()){ minuterie = setTimeout(function(){ if(ailleurs()){ avancer(); } else { planifier(); } }, 600); return; }
+    if(frappe){ finirFrappe(); planifier(); return; }
+    suivant();
+  }
   function planifier(){
     clearTimeout(minuterie);
     if(bloque()){ return; }
-    var e = etapes[i], mots = String(e.txt || e.q || '').split(/\s+/).length;
-    var lu = voix && 'speechSynthesis' in window && !(role && e.qui === role);
+    var e = etapes[i], mots = motsVisibles(), aToi = role && e.qui === role;
+    var lu = voix && 'speechSynthesis' in window && !aToi;
     // voix active : la fin de la réplique fait avancer ; ce minuteur long n'est qu'un filet si elle ne se signale pas
-    minuterie = setTimeout(function(){ if(auto){ suivant(); } }, lu ? Math.max(9000, mots * 900) : Math.max(2800, mots * 430));
+    minuterie = setTimeout(avancer, lu ? Math.max(9000, mots * 900) : Math.max(3200, 1200 + mots * (aToi ? 600 : 400)));
   }
 
   /* ---------- Bilan ---------- */
   function montrerBilan(){
-    taire(); clearTimeout(minuterie); auto = false; marquer($('bAuto'), false);
+    taire(); clearTimeout(minuterie); auto = false; majAuto();
     var notes = etapes.map(function(e, k){ return (e.t === 'question' || (e.t === 'atelier' && e.mode !== 'vote')) ? k : -1; }).filter(function(k){ return k >= 0; });
     var bons = notes.filter(function(k){ return reponses[k] && reponses[k].ok; }).length;
     var pct = notes.length ? Math.round(bons / notes.length * 100) : 100;
@@ -949,7 +987,7 @@
     bl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     afficherPrix();
     if($('bVersOeuvre')){ $('bVersOeuvre').onclick = function(){ var o = document.querySelector('.sc-onglet[data-vue=oeuvre]'); if(o){ o.click(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }; }
-    $('bRejouer').onclick = function(){ reponses = {}; etapes.forEach(function(e){ delete e._essai; }); presentsAvant = {}; aller(0); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    $('bRejouer').onclick = function(){ reponses = {}; etapes.forEach(function(e){ delete e._essai; }); presentsAvant = {}; auto = veutAuto(); majAuto(); aller(0); window.scrollTo({ top: 0, behavior: 'smooth' }); };
     var ta = $('redac');
     if(ta){
       ta.value = lire(cle()) || '';
@@ -1170,7 +1208,7 @@
     var c = $('modalC');
     if(quoi === 'guide'){
       c.innerHTML = '<h2 id="modalT">Mode d’emploi</h2>'
-        + '<ol class="sc-guide"><li><b>' + ico('scene') + 'La scène</b> se joue réplique après réplique : « Suivant », la flèche → ou la barre d’espace. Les personnages entrent, réagissent, et les <b>jauges</b> évoluent avec l’histoire.</li>'
+        + '<ol class="sc-guide"><li><b>' + ico('scene') + 'La scène</b> se joue toute seule. « Pause » l’arrête, « Lecture » la relance ; « Suivant », la flèche → ou la barre d’espace passent à la réplique suivante. Les personnages entrent, réagissent, et les <b>jauges</b> évoluent avec l’histoire.</li>'
         + '<li><b>Arrêts sur image</b> et <b>ateliers</b> (remettre dans l’ordre, classer, peser des arguments…) bloquent la suite jusqu’à ta réponse.</li>'
         + '<li><b>Et si… ?</b> Tu décides à la place d’un personnage, tu vois la conséquence, puis ce qui se passe vraiment dans l’œuvre.</li>'
         + (S.labo ? '<li><b>' + ico('labo') + 'Le laboratoire</b> : règle les traits des personnages avec les curseurs ; le réseau des relations, l’issue et l’analyse changent en direct. Essaie les scénarios tout prêts et compare « côte à côte » avec l’œuvre.</li>' : '')
@@ -1215,4 +1253,9 @@
   if(window.VRT_SANS_SCENE){ return; }
   construire();
   aller(0);
+  // la bulle tombe souvent sous le bas de l'écran : la page glisse une fois jusqu'à la scène, si l'élève n'a pas déjà bougé
+  setTimeout(function(){
+    if(!auto || i || window.scrollY || $('vueScene').hidden || !$('modal').hidden || $('bulle').getBoundingClientRect().bottom <= window.innerHeight){ return; }
+    document.querySelector('.sc-scene').scrollIntoView({ behavior: CALME ? 'auto' : 'smooth', block: 'start' });
+  }, 1200);
 })();
