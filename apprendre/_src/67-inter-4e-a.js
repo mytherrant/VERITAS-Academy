@@ -26,16 +26,8 @@
   /* ═══════════ FRANÇAIS ═══════════ */
   /* ═══════════ ANGLAIS ═══════════ */
   /* ═══════════ MATHÉMATIQUES ═══════════ */
-  /* (leçon intermédiaire : source privée) */
-
   /* ═══════════ PCT ═══════════ */
-  /* (leçon intermédiaire : source privée) */
-
-  /* (leçon intermédiaire : source privée) */
-
   /* ═══════════ SVT ═══════════ */
-  /* (leçon intermédiaire : source privée) */
-
   /* (leçon intermédiaire : source privée) */
 
   /* ═══════════ HISTOIRE ═══════════ */
