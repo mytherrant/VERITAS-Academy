@@ -69,31 +69,31 @@
 tle-histoire-seconde-guerre | omaha 1:petain-montoire 2:hiroshima
 tle-histoire-consequences-onu | hiroshima 1:nuremberg 2:charte-onu
 tle-histoire-supergrands | yalta 1:mur-berlin
-tle-histoire-vent-est | gorbatchev 1:mur-berlin
+tle-histoire-vent-est | gorbatchev 1:mur-1989 2:fru-ndi
 tle-histoire-chine | mao 1:deng 2:shanghai
-tle-histoire-figures-chine | sunyatsen 1:mao 2:deng
-tle-histoire-decolonisation-asie | hochiminh 1:sukarno 2:dienbienphu
+tle-histoire-figures-chine | sunyatsen 1:zhou 1:deng 2:xi
+tle-histoire-decolonisation-asie | hochiminh 1:sukarno 1:dienbienphu 2:bandung
 tle-histoire-ghana-kenya | nkrumah 1:mau-mau 1:kenyatta
 tle-histoire-algerie-congo | alger 1:youlou 2:upc-leaders
 tle-histoire-neocolonialisme | cacao-seche 2:sankara
 tle-histoire-afrique-deuxieme-guerre | gaulle-bbc 1:petain-montoire 2:tirailleurs-1940
 tle-histoire-cameroun-deuxieme-guerre | leclerc 2:leclerc-douala
 tle-histoire-israelo-palestinien | oslo
-tle-histoire-moyen-orient-golfe | golfe
-tle-histoire-amerique-revolutions | castro
-tle-histoire-guinee-conakry | sekoutoure
-tle-histoire-angola-guinee-equatoriale | neto
-tle-histoire-congo-belge | lumumba 1:mobutu
-tle-histoire-terrorisme-replis-identitaires | onze-sept
+tle-histoire-moyen-orient-golfe | golfe 1:khomeini 1:saddam 2:ormuz
+tle-histoire-amerique-revolutions | castro 1:allende 2:guevara
+tle-histoire-guinee-conakry | sekoutoure 2:nkrumah
+tle-histoire-angola-guinee-equatoriale | neto 1:savimbi 2:macias
+tle-histoire-congo-belge | lumumba 1:tshombe 1:hammarskjold 2:mobutu
+tle-histoire-terrorisme-replis-identitaires | onze-sept 2:minawao
 tle-histoire-grandes-decouvertes | curie 1:pasteur 2:einstein
-tle-histoire-innovations-techniques | apollo 1:eniac
-tle-histoire-tutelle-onu | um-nyobe 1:mbida
-tle-histoire-nationalisme-camerounais | upc-leaders 1:um-nyobe
-tle-histoire-figures-nationalisme | um-nyobe 1:upc-leaders 2:mbida 2:foncha
-tle-histoire-cameroun-1960-1982 | ahidjo-1962 1:foncha
-tle-histoire-ahidjo | ahidjo 1:ahidjo-1962
-tle-histoire-cameroun-1982-nos-jours | biya
-tle-histoire-paul-biya | biya
+tle-histoire-innovations-techniques | wright 1:bell 1:eniac 2:mobile-money
+tle-histoire-tutelle-onu | charte-onu 1:um-nyobe 2:onu-ag
+tle-histoire-nationalisme-camerounais | upc-leaders 1:mbida 2:um-nyobe
+tle-histoire-figures-nationalisme | upc-leaders 1:mbida 1:foncha 2:um-tombe
+tle-histoire-cameroun-1960-1982 | ahidjo-1962 1:yaounde-univ 2:ahidjo
+tle-histoire-ahidjo | ahidjo 1:ahidjo-1962 1:palais-foumban
+tle-histoire-cameroun-1982-nos-jours | biya 1:olembe 2:minawao
+tle-histoire-paul-biya | biya 2:fru-ndi
 # ── Géographie ──
 geo ~ milieux bioclimatiques du cameroun, de | foret 1:waza 2:mangrove
 geo ~ gestion des déchets | decharge 1:compost 2:recyclage

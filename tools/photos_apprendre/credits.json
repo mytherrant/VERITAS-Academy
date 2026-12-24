@@ -4430,5 +4430,189 @@
   "page": "https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper,_USN_(covered)_head_and_shoulders_crop.jpg",
   "w": 517,
   "h": 688
+ },
+ "macias": {
+  "aut": "Anefo",
+  "lic": "CC0",
+  "lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Don_Francisco_Macias.jpg",
+  "w": 468,
+  "h": 688
+ },
+ "savimbi": {
+  "aut": "Michael Geissinger",
+  "lic": "CC0",
+  "lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Johnas_Savimbi,_leader_of_Unita,_the_Angolan_Rebels_(larger_picture)_(cropped).png",
+  "w": 455,
+  "h": 688
+ },
+ "kasavubu": {
+  "aut": "unknown photographer / Anefo",
+  "lic": "CC0",
+  "lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Joseph_Kasa-Vubu_at_the_Belgo-Congolese_Round_Table_Conference.jpg",
+  "w": 355,
+  "h": 521
+ },
+ "hammarskjold": {
+  "aut": "",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Dag_Hammarskj%C3%B6ld.jpg",
+  "w": 485,
+  "h": 688
+ },
+ "minawao": {
+  "aut": "Salade art",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Minawao_zamay,_camp_r%C3%A9fugi%C3%A9s.jpg",
+  "w": 800,
+  "h": 471
+ },
+ "guevara": {
+  "aut": "Alberto Korda, restored by Adam Cuerden",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Che_Guevara_-_Guerrillero_Heroico_by_Alberto_Korda.jpg",
+  "w": 594,
+  "h": 688
+ },
+ "allende": {
+  "aut": "Biblioteca del Congreso Nacional de Chile",
+  "lic": "CC BY 3.0 cl",
+  "lurl": "https://creativecommons.org/licenses/by/3.0/cl/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Salvador_Allende_Gossens-.jpg",
+  "w": 325,
+  "h": 421
+ },
+ "zhou": {
+  "aut": "President (1969-1974 : Nixon). White House Photo Office. 1969-1974; Ge",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Premier_Chou_En-Lai_in_the_Great_Hall_of_the_People%27s_Banquet_Hall_-_DPLA_-_a40021a8100507bc7a244420481bf488.jpg",
+  "w": 513,
+  "h": 688
+ },
+ "xi": {
+  "aut": "Simon Dawson / No 10 Downing Street",
+  "lic": "CC BY 4.0",
+  "lurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Keir_Starmer_visits_China_(55066713683)_(cropped%2Bangle).jpg",
+  "w": 516,
+  "h": 688
+ },
+ "mur-1989": {
+  "aut": "photographer, Reproduction by Lear 21 at English Wikipedia.",
+  "lic": "CC BY-SA 3.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg",
+  "w": 661,
+  "h": 498
+ },
+ "giap": {
+  "aut": "",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Mr._Vo_Nguyen_Giap_(cropped).jpg",
+  "w": 536,
+  "h": 688
+ },
+ "olembe": {
+  "aut": "Franco237",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Complexe_sportif_d%27Olembe_(1).jpg",
+  "w": 620,
+  "h": 413
+ },
+ "khomeini": {
+  "aut": "",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Ruhollah_Khomeini_by_Jamaran_1.jpg",
+  "w": 459,
+  "h": 688
+ },
+ "saddam": {
+  "aut": "INA (Iraqi News Agency)",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Saddam_Hussein_1979.jpg",
+  "w": 489,
+  "h": 688
+ },
+ "ormuz": {
+  "aut": "MODIS Land Rapid Response Team, NASA GSFC",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Strait_of_Hormuz_and_Musandam_Peninsula_(MODIS_2018-12-10).jpg",
+  "w": 800,
+  "h": 642
+ },
+ "bell": {
+  "aut": "",
+  "lic": "CC0",
+  "lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Alexander_Graham_Bell_1895_NPG_77_363.jpg",
+  "w": 464,
+  "h": 688
+ },
+ "spoutnik": {
+  "aut": "Andrey Butko",
+  "lic": "CC BY-SA 3.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg",
+  "w": 800,
+  "h": 600
+ },
+ "ford-t": {
+  "aut": "ModelTMitch",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:1925_Ford_Model_T_touring.jpg",
+  "w": 480,
+  "h": 360
+ },
+ "wright": {
+  "aut": "John T. Daniels",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:First_flight2.jpg",
+  "w": 800,
+  "h": 518
+ },
+ "benz": {
+  "aut": "supplied by Carl Benz to William Worby Beaumont",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Benz_Patent-Motorwagen_Nr_2.jpg",
+  "w": 540,
+  "h": 363
+ },
+ "yaounde-univ": {
+  "aut": "Walkuraxx",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:University_of_Yaound%C3%A9,_1988,_2.jpg",
+  "w": 760,
+  "h": 526
+ },
+ "fru-ndi": {
+  "aut": "Mbiele Happi",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:GedFruNdi.JPG",
+  "w": 461,
+  "h": 688
+ },
+ "tshombe": {
+  "aut": "unknown photographer / Anefo",
+  "lic": "CC0",
+  "lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Mo%C3%AFse_Tshombe_at_the_Belgo-Congolese_Round_Table_Conference.jpg",
+  "w": 452,
+  "h": 688
  }
 }

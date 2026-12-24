@@ -601,3 +601,27 @@ king@en | Martin Luther King at the White House, March 1966. | How did he fight?
 cultivatrice@en | A farmer in her field in Cameroon, October 2017. | What is her role? | She grows food for her family and for the market.
 bibliotheque@en | Shelves in a library. | How do you find a book quickly? | You use the number on its spine.
 ndole@en | Ndolé with fried plantains, a Cameroonian dish. | How would you order it? | "I would like some ndolé with plantains, please."
+# ── Histoire de Terminale A, 24/12 ──
+macias | Francisco Macías Nguema, en octobre 1968. | Que se passe-t-il ce mois-là dans son pays ? | La Guinée équatoriale devient indépendante, le 12 octobre 1968, et il en est le premier président.
+savimbi | Jonas Savimbi, chef de l'UNITA, à Washington en octobre 1990. | Que révèle le lieu de cette photo ? | Les États-Unis soutiennent l'UNITA : la guerre civile angolaise est aussi un front de la guerre froide.
+kasavubu | Joseph Kasa-Vubu à la table ronde de Bruxelles, le 27 janvier 1960. | Quelle fonction occupe-t-il cinq mois plus tard ? | Il est le premier président du Congo indépendant.
+tshombe | Moïse Tshombe à la table ronde de Bruxelles, le 27 janvier 1960. | Quel territoire dirige-t-il en juillet 1960 ? | Le Katanga, riche en cuivre, dont il proclame la sécession.
+hammarskjold | Dag Hammarskjöld, secrétaire général de l'ONU, dans les années 1950. | Quel lien a-t-il avec la crise congolaise ? | Il y envoie des casques bleus et meurt en septembre 1961, pendant une mission pour la paix.
+minawao | Un point d'eau du camp de réfugiés de Minawao, à l'Extrême-Nord du Cameroun, en mars 2021. | Que montre la file de bidons ? | L'eau est rare et l'attente longue : fuir la violence ne met pas fin aux difficultés.
+guevara | Ernesto « Che » Guevara photographié par Alberto Korda à La Havane, le 5 mars 1960. | D'où vient la force de ce portrait ? | Du regard au loin et du cadrage serré, un peu en contre-plongée. L'image a fait oublier l'événement : une cérémonie funèbre.
+allende | Salvador Allende, président du Chili de 1970 à 1973. | Comment est-il arrivé au pouvoir ? | Par une élection. Un coup d'État le renverse le 11 septembre 1973.
+zhou | Zhou Enlai à Pékin, en février 1972, pendant la visite du président américain Nixon. | Que montre cette visite ? | Deux pays rivaux se parlent de nouveau : c'est le travail d'un diplomate.
+xi | Xi Jinping à Pékin, en janvier 2026. | Quel projet lance-t-il en 2013 ? | Les nouvelles routes de la soie : ports, routes et voies ferrées financés dans de nombreux pays.
+mur-1989 | Des Allemands debout sur le mur, devant la porte de Brandebourg, à Berlin, en 1989. | Pourquoi cette scène était-elle impossible un an plus tôt ? | S'approcher du mur du côté est pouvait coûter la vie. La foule sur le mur montre que la peur a changé de camp.
+giap | Le général Võ Nguyên Giáp, en 1957. | Quelle victoire a-t-il dirigée trois ans plus tôt ? | Diên Biên Phu, prise le 7 mai 1954 après 56 jours de siège.
+olembe | Le stade d'Olembé, à Yaoundé, en avril 2022. | Quelles questions poser sur un tel équipement ? | Combien a-t-il coûté, qui l'utilise et qui l'entretient après la compétition ?
+khomeini | L'ayatollah Khomeini, chef de la révolution iranienne de 1979. | Que dit sa tenue ? | C'est celle d'un religieux chiite : en Iran, le pouvoir religieux dirige aussi l'État.
+saddam | Saddam Hussein, président de l'Irak, en 1979. | Quelles guerres a-t-il déclenchées ? | L'attaque de l'Iran en 1980 et l'invasion du Koweït en 1990.
+ormuz | Le détroit d'Ormuz vu par satellite, en décembre 2018 : l'Iran au nord, la péninsule de Musandam au sud. | Pourquoi ce passage est-il stratégique ? | Il est étroit, et c'est la seule sortie par mer du golfe Persique.
+bell | Alexander Graham Bell, vers 1895. | Quel brevet dépose-t-il en 1876 ? | Celui du téléphone, qui transporte la voix par un fil.
+spoutnik | Une reproduction de Spoutnik 1 dans un musée de Saint-Pétersbourg. | À quoi servaient les quatre longues tiges ? | Ce sont des antennes : le satellite envoyait un signal radio que l'on captait au sol.
+ford-t | Une Ford T de 1925. | Pourquoi des millions de gens ont-ils pu l'acheter ? | La fabrication à la chaîne a réduit le temps de travail, donc le prix.
+wright | Le premier vol des frères Wright, le 17 décembre 1903. | Combien de temps dure-t-il ? | Douze secondes, sur 37 mètres environ.
+benz | La voiture à moteur de Carl Benz, de 1886. | Que manque-t-il par rapport à une voiture actuelle ? | Une roue, un toit, un volant et des ceintures : elle a trois roues et une manette.
+yaounde-univ | Un match de basket en fauteuil roulant à l'Université de Yaoundé, vers 1989. | Que raconte le public ? | L'université est aussi un lieu de vie, où des milliers d'étudiants se rencontrent.
+fru-ndi | John Fru Ndi, fondateur du SDF, en janvier 2011. | Quel vêtement porte-t-il ? | Une tenue brodée des Grassfields, dans le Nord-Ouest : elle affirme son attachement à sa région.
