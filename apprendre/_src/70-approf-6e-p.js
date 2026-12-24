@@ -37,9 +37,10 @@
 
   /* ═══════════ 4e TM r2 — IMPORTANCE DU TRAVAIL MANUEL, MODULES ═══════════ */
   var ETAPES = [["étude", 2, "#1E499B"], ["préparation", 3, "#17784D"], ["réalisation", 6, "#C2540A"], ["finition", 2, "#7B3F99"], ["présentation", 1, "#D4A017"]];
+  function clair(h) { return "#" + [1, 3, 5].map(function (i) { return Math.round(parseInt(h.substr(i, 2), 16) * 0.5 + 127).toString(16); }).join(""); } /* dessus des blocs : même teinte, éclaircie */
   function escalier3D() {
     var o = solFin(300, 130, "#ECEFF1", ETAPES.map(function (e, i) { return [-104 + i * 52, 0, 26, 32]; }));
-    ETAPES.forEach(function (e, i) { var h = 20 + i * 20; o.push({ f: "boite", c: [-104 + i * 52, h / 2, 0], d: [50, h, 60], coul: e[2], dessus: "#F5F7FB", ec: [(i - 2) * 9, 0, 0] }); });
+    ETAPES.forEach(function (e, i) { var h = 20 + i * 20; o.push({ f: "boite", c: [-104 + i * 52, h / 2, 0], d: [50, h, 60], coul: e[2], dessus: clair(e[2]), ec: [(i - 2) * 9, 0, 0] }); });
     o.push({ f: "boite", c: [104, 117, 0], d: [30, 34, 6], coul: "#8D6E63", dessus: "#A1887F", ec: [18, 0, 0] }, { f: "boite", c: [104, 117, -4], d: [24, 28, 2], coul: "#64B5F6", ombre: false, ec: [18, 0, 0] });
     return o;
   }
