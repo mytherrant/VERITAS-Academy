@@ -15,13 +15,16 @@
   }
   function acces(x) { return x[4] ? "Séquence " + x[4] : "Offerte"; }
   function bloc(T, id, L, A) {
-    var l = (T.L[id] || []).map(function (i, k) { var x = T.C[i]; return { x: x, o: (rang(x[3]) < rang(L.c) ? 0 : rang(x[3]) > rang(L.c) ? 2 : 1) * 10 + k }; }).sort(function (a, b) { return a.o - b.o; }).map(function (y) { return y.x; });
+    var l = (T.L[id] || []).map(function (i, k) { var x = T.C[i]; return { x: x, o: (rang(x[3]) < rang(L.c) ? 0 : rang(x[3]) > rang(L.c) ? 3 : x[2] === L.m ? 1 : 2) * 10 + k }; }).sort(function (a, b) { return a.o - b.o; }).map(function (y) { return y.x; });
     if (!l.length) return null;
     var s = document.createElement("section"); s.className = "liees";
-    s.innerHTML = '<h2>Fais le lien</h2><ul>' + l.map(function (x) {
-      var m = A.PAR_ID[x[2]] || { nom: x[2] };
-      return '<li><a href="lecon.html?id=' + x[0] + '"><small>' + etiquette(x, L) + '</small><b>' + A.esc(x[1]) + '</b><span>' + A.esc(m.nom) + " · " + A.esc(x[3]) + " · " + acces(x) + '</span></a></li>';
-    }).join("") + "</ul>";
+    var avant = "", h = "<h2>Fais le lien</h2>";
+    l.forEach(function (x) {
+      var m = A.PAR_ID[x[2]] || { nom: x[2] }, e = etiquette(x, L);
+      if (e !== avant) { h += (avant ? "</ul>" : "") + "<p>" + e + "</p><ul>"; avant = e; }
+      h += '<li><a href="lecon.html?id=' + x[0] + '">' + A.esc(x[1]) + "</a> <span>" + A.esc(m.nom) + ", " + A.esc(x[3]) + ", " + acces(x).toLowerCase() + "</span></li>";
+    });
+    s.innerHTML = h + "</ul>";
     return s;
   }
   /* Au plus 2 mots par partie et 8 par leçon ; une notion n'est liée qu'une fois, jamais vers la leçon ouverte. */
