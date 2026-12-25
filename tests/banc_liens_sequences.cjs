@@ -27,6 +27,9 @@ fs.writeFileSync(path.join(BAC, 'api/payment_config.php'), "<?php define('API_SE
 const classes = ['3e', '1re-c', 'tle-a'], pwd = u => 'S256$' + crypto.createHash('sha256').update('secret123$' + u + '$2026').digest('hex');
 fs.writeFileSync(path.join(BAC, 'data/veritas_db.json'), JSON.stringify({ studentAccounts: [], visitorAccounts: classes.map((c, i) => ({ id: 's' + i, user: 'seq4' + i, pwd: pwd('seq4' + i), plans: ['pack_seq' + N] })), elearning: { plans: [], abonnements: [] } }));
 const depose = id => fs.writeFileSync(path.join(BAC, 'uploads/protected/apprendre/' + id + '.json'), JSON.stringify({ parties: [{ t: 'Suite', html: '<p>SECRET</p>' }], quiz: [] }));
+/* Leçon commune à un niveau (« 1re-zh-… », sans série) : vrt_classe_de_lecon() la rend à toutes les classes de ce niveau,
+   ce n'est donc pas une « autre classe » pour un élève de 1re C. Toute autre série reste contrôlée. */
+const commune = (id, c) => !/^(2nde|1re|tle)-[a-z]-/.test(id) && /^(2nde|1re|tle)-/.test(id) && id.split('-')[0] === c.split('-')[0];
 const poste = async c => (await fetch(BASE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(c) })).json();
 
 (async () => {
@@ -38,7 +41,7 @@ const poste = async c => (await fetch(BASE, { method: 'POST', headers: { 'Conten
       /* tout ce qu'un élève de la séquence 4 peut cliquer : fin de cours et mots du texte */
       Object.keys(d.L).filter(i => SEQ[i] === N).forEach(i => d.L[i].forEach(x => liens[d.C[x][0]] = 1)); Object.values(d.M).forEach(m => liens[d.C[m[0]][0]] = 1);
       const t = Object.keys(liens), pas = l => l.filter((_, i) => i % Math.max(1, Math.floor(l.length / 12)) === 0).slice(0, 12);
-      const dedans = pas(t.filter(i => i.startsWith(prefixe) && SEQ[i] === N)), dehors = pas(t.filter(i => i.startsWith(prefixe) && SEQ[i] !== N)), ailleurs = pas(t.filter(i => !i.startsWith(prefixe)));
+      const dedans = pas(t.filter(i => i.startsWith(prefixe) && SEQ[i] === N)), dehors = pas(t.filter(i => i.startsWith(prefixe) && SEQ[i] !== N)), ailleurs = pas(t.filter(i => !i.startsWith(prefixe) && !commune(i, c)));
       [...dedans, ...dehors, ...ailleurs].forEach(depose);
       let r = await poste({ id: dedans[0], login: 'seq4' + k, password: 'secret123' }); const token = r.token;
       if (r.raison === 'classe_a_choisir') await poste({ id: dedans[0], token, retenir: true });
