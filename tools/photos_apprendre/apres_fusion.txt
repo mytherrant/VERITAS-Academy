@@ -6,6 +6,11 @@
 1re-d-svt-r61 | 2:test-vih
 1re-d-svt-r60 | vih 2:lymphocyte 4:preservatif
 1re-d-svt-r62 | 2:echographie 3:vaccin 4:preservatif 4:pilule
+# r56 : remplace la ligne 1re-d-svt-r56 de lecons.txt (les parties ont changé)
+1re-d-svt-r56 | hematies 4:don-sang
+1re-d-svt-r57 | 2:macrophage 4:vaccin
+1re-d-svt-r66 | bhb
+1re-d-svt-r69 | 1:tension
 # Leçons gratuites de 4e et 2nde (branche des classes intermédiaires)
 4e-hist-esclavage-cameroun | 1:bimbia 2:esclave-age
 4e-geo-afrique-intro | bille-bleue
