@@ -923,3 +923,32 @@ tle-a-francais-plan-dialectique | senghor 0:baudelaire
 tle-a-francais-tonalites | voltaire 0:racine 1:cesaire
 tle-c-francais-tonalites | voltaire 0:oyono 1:cesaire
 tle-d-francais-tonalites | voltaire 0:oyono 1:cesaire
+
+# ── Français 1re : contraction, stylistique, dissertation ──
+1re-a-francais-contraction-resume | telephone 2:marche-mfoundi
+1re-a-francais-contraction-redaction-resume | griots
+1re-a-francais-contraction-amelioration-resume | griots
+1re-a-francais-contraction-amelioration-analyse | classe-cameroun 3:marche-mfoundi
+1re-a-francais-contraction-techniques-redaction-resume | bibliotheque 3:reboisement
+1re-a-francais-integration-contraction-redaction-resume | telephone
+1re-a-francais-integration-contraction-redaction-analyse | telephone
+1re-a-francais-integration-contraction-reformulation | telephone 3:tri-dechets
+1re-a-francais-integration-contraction-structure-analyse | telephone
+1re-a-francais-integration-contraction-structure-resume | telephone
+1re-a-francais-integration-contraction-technique-analyse | telephone 3:defriche
+1re-a-francais-integration-commentaire-plan-detaille | albatros 1:baudelaire 3:pont-mirabeau
+1re-a-francais-tonalites | voltaire 0:racine 1:cesaire
+1re-c-francais-communication | telephone
+1re-c-francais-denotation-connotation | dictionnaire
+1re-c-francais-integration-dissertation-idees-plan | la-fontaine 0:voltaire 1:hugo 2:oyono
+1re-c-francais-introduction-dissertation | moliere
+1re-c-francais-narratif | oyono 1:defriche
+1re-c-francais-plan-detaille | moliere 2:telephone
+1re-c-francais-texte-descriptif | kribi
+1re-d-francais-communication | telephone
+1re-d-francais-denotation-connotation | dictionnaire
+1re-d-francais-integration-dissertation-idees-plan | la-fontaine 0:voltaire 1:hugo 2:oyono
+1re-d-francais-introduction-dissertation | moliere
+1re-d-francais-narratif | oyono 1:defriche
+1re-d-francais-plan-detaille | moliere 2:telephone
+1re-d-francais-texte-descriptif | kribi
