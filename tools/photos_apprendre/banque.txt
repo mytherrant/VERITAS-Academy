@@ -718,7 +718,7 @@ classe-cameroun@en | Pupils sharing a tablet in Cameroon, 2021. | How would you 
 # ── Leçons gratuites d'examen (25/12) ──
 labo-lycee | Des lycéens camerounais en séance de laboratoire, en janvier 2016. | À quelle étape de la démarche scientifique sont-ils ? | À l'expérience : on teste l'hypothèse, on observe et on note, avant de conclure.
 formation-pro | Une femme assemble une pièce à la main, pendant une formation professionnelle, en 2017. | Qu'apprend-on ici qu'un livre ne donne pas ? | Le geste : couper, coller et assembler avec précision, en répétant.
-ecriture-bamoun | Un panneau de bois gravé en écriture bamoun, au musée de Foumban, en 1991. | Quelle affirmation cet objet contredit-il ? | L'idée d'une Afrique sans écriture : ces signes ont été créés à Foumban.
+ecriture-bamoun | Un panneau de bois gravé en trois écritures : bamoun, arabe et français. Il est daté de mars 1917 et porte le nom du sultan Njoya (musée de Foumban, photo de 1991). | Quelle affirmation cet objet contredit-il ? | L'idée d'une Afrique sans écriture : les signes du haut ont été créés à Foumban, à la demande du sultan Njoya.
 lavage-mains | Un point de lavage des mains, avec un seau à robinet, pendant la lutte contre la Covid-19. | Que manque-t-il pour un lavage efficace ? | Le savon, qui n'est pas visible. Il aide à décoller les microbes de la peau.
 marti@es | José Martí, escritor cubano, en Jamaica, en 1892. | ¿Qué libro suyo leemos en esta lección? | « Versos sencillos », publicado en 1891.
 pont-wouri@de | Blick auf den Fluss Wouri in Douala. Hinten sieht man eine Brücke. | Was macht Marie auf der Brücke? | Sie geht zwanzig Minuten zu Fuß.
