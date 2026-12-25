@@ -798,3 +798,128 @@ tle-d-svt-r44 | purkinje
 tle-d-svt-r45 | pavot 1:tabac
 tle-d-svt-r46 | cafe-grains
 tle-a-philo-verite | popper
+
+# ── Français 1re A, 24/12 ──
+1re-a-francais-commentaire-ameliorer-paragraphe | pont-mirabeau 1:apollinaire
+1re-a-francais-commentaire-ameliorer-plan-detaille | pont-mirabeau
+1re-a-francais-conditionnel | marche-mfoundi
+1re-a-francais-dissertation-amelioration-conclusion | verne 1:camus
+1re-a-francais-dissertation-amelioration-introduction | dumas 1:oyono
+1re-a-francais-dissertation-analyse-sujet-dialectique | rimbaud
+1re-a-francais-dissertation-plan-detaille-dialectique | hugo 1:apollinaire
+1re-a-francais-dissertation-recherche-idees-dialectique | hugo 1:gautier 2:rimbaud
+1re-a-francais-integration-commentaire-analyse-texte | baudelaire 1:albatros
+1re-a-francais-integration-commentaire-conclusion | baudelaire 2:hugo
+1re-a-francais-integration-commentaire-idee-generale | baudelaire 1:albatros
+1re-a-francais-integration-commentaire-introduction | baudelaire 1:albatros
+1re-a-francais-integration-commentaire-paragraphe | albatros 1:baudelaire
+1re-a-francais-integration-dissertation-conclusion | lamartine 1:micro
+1re-a-francais-integration-dissertation-introduction | hugo
+1re-a-francais-integration-dissertation-paragraphe | hugo 1:cesaire
+1re-a-francais-integration-dissertation-plan-detaille | hugo 1:eluard
+1re-a-francais-integration-dissertation-recherche-idees | hugo 1:cesaire 1:eluard 2:birago-diop
+1re-a-francais-introduction-commentaire | senghor
+1re-a-francais-metrique | hugo 1:la-fontaine
+1re-a-francais-plan-dialectique | senghor 1:baudelaire
+
+# ── Philosophie, anglais et français : compléments ──
+1re-c-philo-importance | socrate 0:descartes
+1re-c-philo-pharaonique | hieroglyphes 1:ptahhotep 1:pesee-coeur 2:chabaka
+1re-c-philo-raisonnement | aristote 1:hume
+tle-c-philo-droit-justice | mandela 1:antigone 1:juge
+tle-c-philo-etat | hobbes 1:locke 2:spinoza
+tle-c-philo-formes-gouvernement | montesquieu 1:rousseau 1:arendt 2:tocqueville
+tle-c-philo-liberte-responsabilite | sartre 1:spinoza 1:durkheim
+1re-d-philo-importance | socrate 0:descartes
+1re-d-philo-pharaonique | hieroglyphes 1:ptahhotep 1:pesee-coeur 2:chabaka
+1re-d-philo-raisonnement | aristote 1:hume
+tle-d-philo-droit-justice | mandela 1:antigone 1:juge
+tle-d-philo-etat | hobbes 1:locke 2:spinoza
+tle-d-philo-formes-gouvernement | montesquieu 1:rousseau 1:arendt 2:tocqueville
+tle-d-philo-liberte-responsabilite | sartre 1:spinoza 1:durkheim
+1re-a-anglais-modals | kribi@en
+1re-a-anglais-polite-requests | classe-cameroun@en
+1re-c-anglais-modals | kribi@en
+1re-c-anglais-polite-requests | classe-cameroun@en
+1re-d-anglais-modals | kribi@en
+1re-d-anglais-polite-requests | classe-cameroun@en
+1re-a-philo-personne | kant
+1re-a-anglais-passive-voice | cacao@en
+3e-anglais-passive-voice | cacao@en
+1re-a-anglais-used-to | embouteillage@en
+3e-anglais-adjuncts | football@en
+3e-anglais-conditionals | decharge@en
+3e-anglais-relative-clauses | pepiniere@en
+3e-anglais-reported-speech | pecheurs-kribi@en
+1re-a-francais-texte-injonctif | moustiquaire
+1re-a-francais-paragraphe-commentaire | sanaga
+3e-geo-pyramide-ages | marche-mfoundi
+
+# ── Français 1re C/D, 2nde C, Tle : écrivains et objets étudiés ──
+1re-c-francais-conclusion-dissertation | moliere 1:balzac
+1re-c-francais-figures-construction | moliere 2:reboisement
+1re-c-francais-fonctions-langage | telephone 1:marche-mfoundi
+1re-c-francais-integration-contraction-analyse | robot 2:reboisement
+1re-c-francais-integration-contraction-resume | robot
+1re-c-francais-integration-contraction-structure-analyse | robot 3:tri-dechets
+1re-c-francais-integration-contraction-structure-resume | robot
+1re-c-francais-integration-discussion-analyse-sujet | robot 1:telephone
+1re-c-francais-integration-discussion-conclusion | robot 1:telephone
+1re-c-francais-integration-discussion-introduction | robot 0:irm 2:telephone
+1re-c-francais-integration-discussion-paragraphe | robot
+1re-c-francais-integration-discussion-plan-detaille | robot
+1re-c-francais-integration-dissertation-conclusion | mongo-beti 1:zola
+1re-c-francais-integration-dissertation-introduction | hugo 2:lamartine 3:la-fontaine
+1re-c-francais-integration-dissertation-paragraphe | hugo 1:voltaire 2:ronsard
+1re-c-francais-paragraphe-dissertation | senghor 0:eluard 2:birago-diop
+1re-c-francais-structures-phrase | marche-mfoundi
+1re-c-francais-texte-argumentatif | telephone 1:hugo
+1re-d-francais-conclusion-dissertation | moliere 1:balzac
+1re-d-francais-figures-construction | moliere 2:reboisement
+1re-d-francais-fonctions-langage | telephone 1:marche-mfoundi
+1re-d-francais-integration-contraction-analyse | robot 2:reboisement
+1re-d-francais-integration-contraction-resume | robot
+1re-d-francais-integration-contraction-structure-analyse | robot 3:tri-dechets
+1re-d-francais-integration-contraction-structure-resume | robot
+1re-d-francais-integration-discussion-analyse-sujet | robot 1:telephone
+1re-d-francais-integration-discussion-conclusion | robot 1:telephone
+1re-d-francais-integration-discussion-introduction | robot 0:irm 2:telephone
+1re-d-francais-integration-discussion-paragraphe | robot
+1re-d-francais-integration-discussion-plan-detaille | robot
+1re-d-francais-integration-dissertation-conclusion | mongo-beti 1:zola
+1re-d-francais-integration-dissertation-introduction | hugo 2:lamartine 3:la-fontaine
+1re-d-francais-integration-dissertation-paragraphe | hugo 1:voltaire 2:ronsard
+1re-d-francais-paragraphe-dissertation | senghor 0:eluard 2:birago-diop
+1re-d-francais-structures-phrase | marche-mfoundi
+1re-d-francais-texte-argumentatif | telephone 1:hugo
+2nde-c-francais-discussion-analyse-sujet | classe-cameroun 0:football 3:micro
+2nde-c-francais-discussion-plan-detaille | classe-cameroun
+2nde-c-francais-integration-discussion-analyse-idees | moliere 0:la-fontaine
+tle-a-francais-commentaire-ameliorer-paragraphe | pont-mirabeau 1:apollinaire 3:rimbaud
+tle-a-francais-commentaire-ameliorer-plan-detaille | pont-mirabeau 3:albatros
+tle-a-francais-commentaire-idee-generale-centres | pont-mirabeau 0:apollinaire 2:rimbaud
+tle-a-francais-contraction-resume | telephone 2:reboisement
+tle-c-francais-contraction-resume | telephone 2:reboisement
+tle-d-francais-contraction-resume | telephone 2:reboisement
+tle-a-francais-dissertation-amelioration-conclusion | camus
+tle-a-francais-dissertation-amelioration-introduction | bibliotheque 3:zola
+tle-a-francais-dissertation-analyse-sujet-analytique | balzac 1:mongo-beti 3:moliere
+tle-a-francais-dissertation-analyse-sujet-dialectique | rimbaud 1:hugo
+tle-a-francais-dissertation-plan-detaille-dialectique | rimbaud 0:hugo 1:pont-mirabeau 3:moliere
+tle-a-francais-dissertation-recherche-idees-dialectique | rimbaud 1:hugo 3:mongo-beti
+tle-a-francais-integration-commentaire-analyse-texte | albatros 1:baudelaire
+tle-a-francais-integration-commentaire-conclusion | albatros 0:baudelaire 3:lamartine
+tle-a-francais-integration-commentaire-idee-generale | albatros 1:baudelaire
+tle-a-francais-integration-commentaire-introduction | albatros 2:baudelaire 3:apollinaire
+tle-a-francais-integration-commentaire-paragraphe | albatros 1:baudelaire
+tle-a-francais-integration-commentaire-plan-detaille | albatros 0:baudelaire 3:pont-mirabeau
+tle-a-francais-integration-dissertation-analyse-sujet | bibliotheque 1:hugo 2:gautier
+tle-a-francais-integration-dissertation-conclusion | senghor 1:eluard 2:hugo
+tle-a-francais-integration-dissertation-introduction | baudelaire 1:hugo 2:albatros
+tle-a-francais-integration-dissertation-paragraphe | cesaire 1:hugo 3:eluard
+tle-a-francais-integration-dissertation-plan-detaille | baudelaire 0:rimbaud 2:hugo 2:cesaire
+tle-a-francais-integration-dissertation-recherche-idees | hugo 0:eluard 1:cesaire 2:gautier
+tle-a-francais-plan-dialectique | senghor 0:baudelaire
+tle-a-francais-tonalites | voltaire 0:racine 1:cesaire
+tle-c-francais-tonalites | voltaire 0:oyono 1:cesaire
+tle-d-francais-tonalites | voltaire 0:oyono 1:cesaire
