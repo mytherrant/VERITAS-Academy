@@ -952,3 +952,22 @@ tle-d-francais-tonalites | voltaire 0:oyono 1:cesaire
 1re-d-francais-narratif | oyono 1:defriche
 1re-d-francais-plan-detaille | moliere 2:telephone
 1re-d-francais-texte-descriptif | kribi
+
+# ── Français 2nde, 3e, Tle : objets et écrivains étudiés ──
+2nde-c-francais-discussion-introduction | football
+2nde-c-francais-discussion-paragraphe | football
+2nde-c-francais-discussion-conclusion | football
+2nde-c-francais-integration-discussion-introduction | marche-mfoundi 1:la-fontaine
+2nde-c-francais-integration-discussion-paragraphe | marche-mfoundi
+3e-francais-argumentation | classe-cameroun 2:reboisement
+3e-francais-expression-argumentative | football 1:classe-cameroun
+3e-francais-cause-consequence | rn3-pluies
+3e-francais-present-futur | garoua 0:reboisement
+3e-francais-types-phrases | arbre-sacre 1:reboisement
+3e-francais-subjonctif | tri-dechets
+3e-francais-participe-passe | mangue
+tle-a-francais-introduction-commentaire | senghor 2:mongo-beti
+tle-a-francais-metrique | hugo 1:baudelaire
+tle-a-francais-paragraphe-commentaire | sanaga 1:edea
+tle-a-francais-referent-substituts | um-nyobe 1:oyono
+tle-a-francais-variations-lexicales | marche-mfoundi
