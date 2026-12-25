@@ -641,3 +641,9 @@ limbe | Limbe et sa baie, au pied des montagnes, dans le Sud-Ouest. | Quels mét
 ngaoundere | Une rue de Ngaoundéré, dans l'Adamaoua. | Que montre l'immeuble du fond ? | La ville construit en hauteur : elle grandit et se densifie.
 tilapia-nil | Un tilapia du Nil. | Pourquoi plaît-il aux pisciculteurs ? | Il est robuste, mange de tout et grandit bien en étang.
 transhumance | Un troupeau de moutons en transhumance, dans le sud de la France. | Que montre la voiture arrêtée ? | La transhumance existe aussi en Europe, et il faut y partager l'espace.
+# ── Informatique, 1re, « L'IA dans les métiers » : mêmes images, questions propres à la leçon ──
+soignante-douala@ia | Une infirmière de l'hôpital Laquintinie, à Douala, en 2021. | Quelles tâches de son métier une machine ne peut-elle pas faire seule ? | Écouter le malade, le rassurer, réagir à un imprévu.
+robot@ia | Un robot industriel dans une fonderie. | Ce robot fait-il un métier ou une tâche ? | Une tâche, toujours la même. Des personnes le règlent, le surveillent et le réparent.
+ecran-facture@ia | Une facture calculée par un tableur. | Un logiciel lit 52 500 F au total hors taxes. Comment voir l'erreur ? | On refait l'addition : 10 000 + 5 000 + 10 500 = 25 500 F. Deux chiffres ont été inversés.
+serveurs@ia | Des baies de serveurs, dans une salle informatique, aux États-Unis. | Où part la photo d'une facture envoyée à une IA en ligne ? | Vers des machines comme celles-ci, souvent dans un autre pays. Il faut donc savoir qui pourra la lire.
+ecran-ia@ia | Un élève interroge un assistant d'IA (écran reconstitué). | Pourquoi l'écran affiche-t-il l'avertissement n° 4 ? | L'IA donne la réponse la plus probable, pas une réponse sûre. C'est à l'élève de vérifier dans son cours.
