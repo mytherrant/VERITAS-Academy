@@ -340,7 +340,7 @@ svt sciences ~ premiers secours|arrêt cardiaque|porter secours | massage
 svt sciences ~ glycémie|diabète | glucometre
 svt sciences ~ spermaphytes|pollinisati | pollen
 svt sciences ~ fécondation chez les mammifères|la fécondation( |$|·) | spermatozoide
-svt sciences ~ énergie lumineuse|photochimique | foret
+svt sciences ~ énergie lumineuse|photochimique | feuille-mousse
 svt sciences ~ photosynthèse|matière végétale | stomate
 svt sciences ~ sous serre|effet de serre | serre
 svt sciences ~ séismes|ondes sismiques | sismographe 1:haiti
@@ -785,6 +785,11 @@ allemand ~ freizeit | football
 3e-geo-elevage | boeufs-yokadouma 1:bergers-bororos
 # ── Compléments du 25/12 (« enrichis les photos partout ») : seulement si la photo montre la notion ; agit sur les leçons restées sans photo ──
 svt sciences ~ dépense énergétique | sprint
+svt sciences ~ cycle naturel du carbone | calcaire-coquilles
+svt sciences ~ cycle de l'azote | nodosite
+svt sciences ~ ^le cœur$|cœur de mammifère | coeur-mouton
+svt sciences ~ pression artérielle : mesure|permanentes de la tension | tension
+svt sciences ~ tissu nerveux|intégration neuronale | neurones
 svt sciences ~ modifications du cycle du carbone | defriche 1:plateforme
 svt sciences ~ préserver la fertilité | compost
 svt sciences ~ mouvements atmosphériques | harmattan
@@ -832,4 +837,4 @@ allemand ~ schulordnung | schoolhouse@de
 allemand ~ familiale et sociale | famille@de
 orientation ~ 168 heures | doc-emploi-temps
 # ── Leçons approfondies d'informatique ──
-1re-info-r01 | soignante-douala@ia robot@ia 1:ecran-ia@ia 2:ecran-facture@ia 3:serveurs@ia
+1re-info-r01 | radiologue robot@ia 1:ecran-ia@ia 2:ecran-facture@ia 3:serveurs@ia
