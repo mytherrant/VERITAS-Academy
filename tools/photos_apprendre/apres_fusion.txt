@@ -1,0 +1,22 @@
+# À copier à la fin de lecons.txt quand les leçons concernées seront dans la même branche
+# (retirer alors la ligne provisoire 1re-d-svt-r54 | 1:nodosite de lecons.txt), puis relancer build_apprendre_photos.cjs.
+# SVT 1re D étoffée (parties de la version approfondie)
+1re-d-svt-r52 | 1:foret 3:calcaire-coquilles
+1re-d-svt-r54 | 1:nodosite 3:compost
+1re-d-svt-r60 | vih 2:lymphocyte 4:preservatif
+1re-d-svt-r62 | 2:echographie 3:vaccin 4:preservatif 4:pilule
+# Leçons gratuites de 4e et 2nde (branche des classes intermédiaires)
+4e-hist-esclavage-cameroun | 1:bimbia
+4e-geo-afrique-intro | bille-bleue
+4e-zh-pinyin | calligraphie
+4e-ar-fournitures | 2:arabe
+2nde-a-ecm-production | 2:cacao-seche 2:siderurgie
+2nde-a-info-apprendre-ia | ecran-ia@ia 2:classe-cameroun
+2nde-a-de-familienfeste | famille@de
+2nde-a-es-familia-ser-estar | famille@es
+2nde-a-it-famiglia-possessivi | famille
+2nde-a-cultures-naissance-typologie | bebe 1:jumeaux
+2nde-a-sciences-cellule-chlorophyllienne | feuille-mousse
+2nde-a-arts-lecture-oeuvre | masque-batcham 2:masque-elephant
+2nde-a-esf-impact | 1:doc-budget
+2nde-c-hist-disciplines-affinitaires | fouille 2:lucy
