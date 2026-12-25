@@ -26,6 +26,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const VRT_CM = require(path.join(__dirname, '..', 'apprendre', '_src', '00-carte-mentale.js'));
 
 const RACINE = path.join(__dirname, '..');
 const A = path.join(RACINE, 'apprendre');
@@ -298,7 +299,9 @@ Object.keys(LECONS).forEach(id => {
     corps += `<h2>${esc(net(p.t))}</h2>\n${p.html || ''}\n`;
     if (p.illus && p.illus.svg) corps += fig(p.illus.svg, p.illus.legende);
     (p.planches || []).forEach(pl => {
-      if (pl.svg) corps += fig(pl.svg, pl.legende, `Planche · ${pl.titre || '2D'}`);
+      /* carte mentale : seule la version étroite, lisible sur téléphone comme sur ordinateur */
+      const dessin = pl.svg || (pl.carte ? (/<svg class='cm-etroit'[\s\S]*?<\/svg>/.exec(VRT_CM(pl.carte)) || [''])[0].replace("<svg class='cm-etroit'", "<svg style='display:block;max-width:460px;margin:auto;width:100%;height:auto'") : '');
+      if (dessin) corps += fig(dessin, pl.legende, `Planche · ${pl.titre || '2D'}`);
       else if (pl.modele) corps += `<div class="ap-encart"><b>Planche 3D : ${esc(net(pl.titre || ''))}</b>${pl.legende || ''} <a href="/apprendre/lecon.html?id=${encodeURIComponent(id)}">La manipuler dans Apprendre</a>.</div>\n`;
     });
     if (p.anim || p.labo) corps += `<p><a href="/apprendre/lecon.html?id=${encodeURIComponent(id)}">${p.labo ? 'Laboratoire' : 'Simulation'} interactive${p.animT ? ' : ' + esc(p.animT) : ''} (dans Apprendre)</a></p>\n`;

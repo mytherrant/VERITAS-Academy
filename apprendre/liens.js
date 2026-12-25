@@ -4,7 +4,7 @@
    séquence (api/apprendre.php) ; hors de ses packs, l'élève lit le message d'abonnement. */
 (function (W) {
   "use strict";
-  var D = {"6e":"49c5e0a9","3e":"a77896f8","tle-a":"e251e63f","1re-a":"c42a0adc","4e":"31ca1c46","5e":"331d28d8","tle-c":"e9bed841","tle-d":"24280a45","2nde-c":"463487e7","2nde-a":"99306788","1re-c":"df6de477","1re-d":"7986287c"}, RANG = { "6e": 0, "5e": 1, "4e": 2, "3e": 3, "2nde": 4, "1re": 5, "Tle": 6 };
+  var D = {"6e":"49c5e0a9","3e":"a77896f8","tle-a":"bee82dc8","1re-a":"b6fd2024","4e":"31ca1c46","5e":"331d28d8","tle-c":"51547a2a","tle-d":"b70ae6ad","2nde-c":"463487e7","2nde-a":"99306788","1re-c":"25d56343","1re-d":"923292b0"}, RANG = { "6e": 0, "5e": 1, "4e": 2, "3e": 3, "2nde": 4, "1re": 5, "Tle": 6 };
   var SCIENCE = /^(maths|info|physique|pct|chimie|svt|sciences)$/, LETTRES = /^(francais|philo)$/, LANGUE = /^(anglais|allemand|espagnol|italien|chinois|arabe|latin|grec|ln)$/;
   function rang(c) { return RANG[String(c).split(" ")[0]]; }
   function etiquette(x, L) {
