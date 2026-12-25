@@ -22,12 +22,12 @@
 5e-histoire-pygmees-sao | baka 1:sao
 3e-hist-partage | berlin leopold 2:nachtigal
 3e-hist-kamerun | gouvernement-douala 1:police-douala 2:telegraphe
-1re-histoire-renaissance | joconde 1:gutenberg 2:vitruve
+1re-histoire-renaissance | joconde 1:gutenberg 1:vitruve 3:bimbia
 1re-histoire-industrialisation | watt 1:jenny
 1re-histoire-imperialisme | berlin 1:leopold
 1re-histoire-afrique-premiere-guerre | tirailleurs-1916 2:manga-bell
 1re-histoire-cameroun-interets-europeens | gouvernement-douala 2:nachtigal
-1re-histoire-chine-traites | opium 1:sunyatsen
+1re-histoire-chine-traites | opium 2:sunyatsen
 1re-histoire-inde-indochine | gandhi 2:hochiminh
 1re-histoire-conquetes-anglaises | isandhlwana 1:cetshwayo 2:lugard
 1re-histoire-conquetes-autres-puissances | leopold 2:menelik
@@ -36,7 +36,7 @@
 1re-histoire-deuxieme-conference-berlin | berlin 2:leopold
 1re-histoire-entite-territoriale-cameroun | soldats-ebolowa 1:arpenteur
 1re-histoire-exploitation-colonies | bananes-tiko 1:palme-bota
-1re-histoire-face-administration-etrangere | police-douala 1:manga-bell 2:samba
+1re-histoire-face-administration-etrangere | police-douala 1:manga-bell 2:samba 2:njoya
 1re-histoire-migrations-peuples | palais-foumban
 1re-histoire-premieres-entites-politiques | lamidat 1:bafut-palais 1:sultan-foumban
 1re-histoire-premiere-guerre | tranchee-verdun 2:garoua-1915
@@ -58,10 +58,10 @@
 3e-histoire-herero | maharero 1:herero
 3e-histoire-genocide-juifs | boycott-1933 1:birkenau-1944 2:birkenau
 3e-histoire-reglement-deuxieme-guerre | yalta 1:nuremberg 2:charte-onu
-3e-histoire-facteurs-decolonisation | bandung 1:tirailleurs-1940
+3e-histoire-facteurs-decolonisation | um-nyobe 1:tirailleurs-1940 1:bandung 2:dienbienphu
 3e-histoire-decolonisation-anglophone-lusophone | nkrumah 1:neto 2:kenyatta
 3e-histoire-decolonisation-francophone | sekoutoure 2:mbida 2:ahidjo-1962
-3e-histoire-tutelle-francaise | mbida 1:um-nyobe
+3e-histoire-tutelle-francaise | mbida 1:um-nyobe 2:ahidjo-1962
 3e-histoire-tutelle-anglaise | parlement-buea 1:foncha
 3e-histoire-um-nyobe | um-nyobe 1:upc-leaders 2:um-tombe
 3e-histoire-conference-foumban | foncha 1:ahidjo-1962 2:palais-foumban
@@ -398,21 +398,21 @@ pct ~ moteur diesel|éléments d.un moteur | moteur-diesel 1:tracteur-atelier
 3e-en-present | cricket
 3e-de-verbes | football@de 2:schoolhouse@de
 3e-de-prepositions | neuschwanstein 1:schoolhouse@de
-1re-a-allemand-r01 | famille@de 1:schoolhouse@de
-1re-a-allemand-r15 | telephone@de
-3e-allemand-r01 | schoolhouse@de
+1re-a-allemand-r01 | famille@de 1:famille-moto@de
+1re-a-allemand-r15 | telephone@de 1:femmes-ordi@de
+3e-allemand-r01 | ecole-paille@de 1:pont-wouri@de
 3e-allemand-r11 | soignante-douala@de 1:couturiere@de 2:train@de
-3e-allemand-r32 | train@de 1:schoolhouse@de
-tle-a-allemand-r01 | couturiere@de 1:soignante-douala@de
-tle-a-allemand-r11 | recyclage@de
+3e-allemand-r32 | train@de 1:camrail@de 2:famille-moto@de
+tle-a-allemand-r01 | couturiere@de 1:cultivatrice@de 1:soignante-douala@de
+tle-a-allemand-r11 | recyclage@de 1:tri-dechets@de 1:decharge@de 3:compost@de
 3e-es-familia | famille@es 2:maathai@es
 3e-es-medico | soignante-douala@es
-1re-a-espagnol-r01 | famille-moto@es famille@es
-1re-a-espagnol-r09 | mousgoum@es chefs-foumban@es
-1re-a-espagnol-r16 | telephone@es 1:classe-cameroun@es
-3e-espagnol-r08 | chefs-foumban@es 2:mousgoum@es
+1re-a-espagnol-r01 | famille@es 1:famille-moto@es
+1re-a-espagnol-r09 | mousgoum@es chefs-foumban@es 2:defile-eleves@es 3:ngondo-pirogues@es
+1re-a-espagnol-r16 | telephone@es 2:journal@es
+3e-espagnol-r08 | defile-eleves@es 2:ngondo-pirogues@es
 3e-espagnol-r14 | classe-cameroun@es telephone@es
-tle-a-espagnol-r01 | maathai@es
+tle-a-espagnol-r01 | maathai@es 1:cultivatrice@es
 1re-it-avverbi | venise 2:colisee
 1re-it-accordo | pizza 1:joconde
 1re-zh-budan | calligraphie 1:shanghai
@@ -427,7 +427,7 @@ tle-orient-bac | college-leclerc 1:bibliotheque
 4e-gr-alphabet | parthenon 1:homere 2:pythagore
 3e-gr-esope-homere | homere 1:esope
 tle-sc-organites | microscope 1:stomate
-tle-a-sciences-r01 | microscope hematies
+tle-a-sciences-r01 | microscope hematies 1:labo-lycee 3:lavage-mains
 tle-a-sciences-r17 | hematies 1:leucocyte 2:frottis
 6e-eps-bras-jambes | course 1:football
 3e-arts-ombre | ombre 1:joconde
@@ -438,9 +438,9 @@ tle-a-sciences-r17 | hematies 1:leucocyte 2:frottis
 tle-svt-osmose | hematies 1:frottis 2:stomate
 3e-svt-adn | franklin 1:caryotype
 3e-svt-ressemblances | famille 1:jumeaux
-1re-c-svt-r01 | microscope 1:vaccin
-1re-c-svt-r53 | leucocyte 1:vaccin
-1re-c-svt-r64 | ravine 1:strates
+1re-c-svt-r01 | microscope 1:vaccin 2:coulee-1999 3:labo-lycee
+1re-c-svt-r53 | leucocyte 1:vaccin 3:poche-sang
+1re-c-svt-r64 | ravine 1:strates 3:reboisement
 1re-d-svt-r56 | hematies 2:don-sang
 1re-d-svt-r71 | soleil 2:panneau-solaire 2:serre
 3e-svt-r01 | microscope 2:pasteur
@@ -479,23 +479,23 @@ tle-d-maths-r21 | leibniz 1:newton
 6e-geo-notion-environnement | foret 1:defriche 2:reboisement
 6e-geo-atmosphere | bille-bleue 1:aurore 2:cumulonimbus
 6e-geo-structure-interne-globe | crateres-2000 1:sismographe 2:himalaya
-1re-a-geo-croissance-demographique | bebe-soins 2:lagos
+1re-a-geo-croissance-demographique | bebe-soins 1:vaccin 2:lagos 3:lele-classe
 6e-ecm-notion-citoyennete | schoolhouse 2:urne
 6e-ecm-la-famille | famille 1:famille-moto
 6e-ecm-le-mariage | mariage-bam 1:mariage-nw
 6e-ecm-td-dot | mariage-nw 1:kola
 6e-ecm-droits-devoirs-famille | famille 1:schoolhouse
 6e-ecm-dossier-etat-civil | bebe-soins 2:schoolhouse
-1re-ecm-r10 | justice
-3e-ecm-r08 | urne 2:mbida 3:upc-leaders
-1re-a-philo-ethnocentrisme | hegel 2:cesaire
+1re-ecm-r10 | 2:ecran-arnaque 3:juge
+3e-ecm-r08 | urne 1:bureau-vote 2:mbida 3:upc-leaders
+1re-a-philo-ethnocentrisme | hegel 2:ecriture-bamoun 2:cesaire 2:levi-strauss
 1re-chimie-r09 | zinc 1:cuivre
 1re-chimie-r17 | rouille 1:cuivre
 1re-physique-r10 | loupe 1:lentille
 3e-pct-r14 | engrenage 2:horloge
 3e-pct-r25 | moteur-diesel 2:tracteur-atelier
-3e-info-r21 | justice ecran-motdepasse
-tle-a-info-r16 | siderurgie 1:marche-mfoundi 2:ecran-facture
+3e-info-r21 | ecran-motdepasse 1:juge 3:ecran-arnaque
+tle-a-info-r16 | boulangerie 1:marche-mfoundi 2:ecran-facture
 3e-fr-ville-cruelle | cacao-seche 1:bananes-tiko 3:cacao
 3e-ecm-sieges | urne 2:parlement-buea
 tle-philo-passions | epicure 2:descartes 3:hegel
@@ -521,17 +521,17 @@ tle-sc-microscopie | microscope 1:loupe
 6e-geo-agressions-milieux | defriche 1:secheresse 2:reboisement
 6e-geo-td-agressions-localite | defriche decharge 2:recyclage
 6e-geo-circulation-atmospherique | harmattan 1:cumulonimbus
-1re-ecm-r01 | dudh 2:mandela
+1re-ecm-r01 | dudh 1:bureau-vote 2:mandela 3:juge
 1re-a-info-r13 | ecran-diapo 1:powerpoint
 1re-a-info-r23 | gimp 1:joconde 2:scribus
 1re-physique-r01 | pesee 1:horloge
 1re-d-svt-r01 | microscope 1:stomate 2:loupe
 3e-svt-r25 | vih 2:leucocyte
-3e-geo-facteurs-sous-developpement | vendeur-douala 1:cacao 2:rn3-pluies
-tle-a-info-r24 | ecran-tableur excel-moyenne 1:excel-si
-tle-info-r01 | turing 1:ecran-ia 2:robot
-tle-a-histoire-israelo-palestinien | oslo 1:onu-ag
-tle-geo-facteurs-mondialisation | porte-conteneurs 1:telephone 2:port-douala
+3e-geo-facteurs-sous-developpement | vendeur-douala 1:cacao 2:rn3-pluies 3:formation-pro
+tle-a-info-r24 | ecran-tableur 1:excel-moyenne 3:excel-facture
+tle-info-r01 | turing 1:ecran-ia
+tle-a-histoire-israelo-palestinien | onu-ag 2:oslo
+tle-geo-facteurs-mondialisation | porte-conteneurs 1:telephone 2:port-douala 3:nkouloulou
 tle-c-svt-r01 | microscope 1:stomate 2:loupe
 tle-philo-africaine | nkrumah pyramides 2:cesaire
 tle-c-info-r14 | ecran-tableur 1:excel-moyenne 1:excel-si
@@ -1065,3 +1065,19 @@ orientation ~ 168 heures | doc-emploi-temps
 # ── Leçons approfondies d'informatique ──
 1re-info-r01 | radiologue robot@ia 1:ecran-ia@ia 2:ecran-facture@ia 3:serveurs@ia
 1re-d-svt-r54 | niebe 1:nodosite
+
+# ── Leçons gratuites d'examen (25/12) ──
+1re-a-geo-agriculture-monde | labour 1:arachide 1:the-rangs 2:compost
+1re-a-geo-artisanat-monde | babouches 1:artisan-bamun 1:couturiere 2:formation-pro
+1re-philo-definitions | socrate 1:platon 2:athenes
+3e-ecm-r17 | marche-mfoundi 1:pecheurs-kribi 2:campost 3:boulangerie
+3e-geo-agriculture | labour 1:cacaoyere 1:the-tole 2:rn3-pluies
+3e-info-r15 | ecran-tableur 1:excel-moyenne 2:excel-si
+tle-a-allemand-r22 | goethe 1:brecht 1:oyono@de 3:cuir-zahab@de
+tle-ecm-r01 | onu-siege 1:onu-ag 2:minawao
+tle-a-espagnol-r12 | marti@es 1:cervantes 2:bureau-vote@es
+tle-geo-diversite-physique | paysage-bandjoun 1:rhumsiki 2:kribi 3:rn3-pluies
+tle-a-histoire-grandes-decouvertes | pasteur 1:curie 1:einstein 2:hiroshima
+tle-a-histoire-seconde-guerre | 1:omaha 1:hiroshima 2:leclerc-douala 3:gaulle-bbc
+tle-a-philo-patristique-medievale | augustin 1:thomas 2:averroes
+tle-a-sciences-r31 | nyos-1986 1:coulee-1999 3:glissement

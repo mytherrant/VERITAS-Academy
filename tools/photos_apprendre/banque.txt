@@ -731,3 +731,34 @@ feuille-mousse | Les cellules d'une feuille de mousse, au microscope. | Que sont
 test-vih | Deux modèles de test rapide du VIH (photo recadrée). Celui de gauche cherche aussi la syphilis. | À quoi sert la zone marquée « control » ? | Elle prouve que le test a fonctionné. Si elle ne se colore pas, il faut le refaire.
 esclave-age | Une femme âgée, esclave de la reine mère Njapundunke, au royaume bamoun, entre 1911 et 1915. | Que nous apprend cette photo ? | L'esclavage existait aussi dans des royaumes du Cameroun, encore au début du XXe siècle. La légende d'origine ne donne pas le nom de cette femme.
 niebe | Des gousses fraîches de niébé dans un panier. | Pourquoi le niébé pousse-t-il bien dans un sol pauvre en azote ? | Ses racines abritent des bactéries qui captent l'azote de l'air.
+
+# ── Leçons gratuites d'examen (25/12) ──
+labo-lycee | Des lycéens camerounais en séance de laboratoire, en janvier 2016. | À quelle étape de la démarche scientifique sont-ils ? | À l'expérience : on teste l'hypothèse, on observe et on note, avant de conclure.
+formation-pro | Une femme assemble une pièce à la main, pendant une formation professionnelle, en 2017. | Qu'apprend-on ici qu'un livre ne donne pas ? | Le geste : couper, coller et assembler avec précision, en répétant.
+ecriture-bamoun | Un panneau de bois gravé en trois écritures : bamoun, arabe et français. Il est daté de mars 1917 et porte le nom du sultan Njoya (musée de Foumban, photo de 1991). | Quelle affirmation cet objet contredit-il ? | L'idée d'une Afrique sans écriture : les signes du haut ont été créés à Foumban, à la demande du sultan Njoya.
+lavage-mains | Un point de lavage des mains, avec un seau à robinet, pendant la lutte contre la Covid-19. | Que manque-t-il pour un lavage efficace ? | Le savon, qui n'est pas visible. Il aide à décoller les microbes de la peau.
+marti@es | José Martí, escritor cubano, en Jamaica, en 1892. | ¿Qué libro suyo leemos en esta lección? | « Versos sencillos », publicado en 1891.
+pont-wouri@de | Blick auf den Fluss Wouri in Douala. Hinten sieht man eine Brücke. | Was macht Marie auf der Brücke? | Sie geht zwanzig Minuten zu Fuß.
+camrail@de | Eine Halle für Lokomotiven der Bahn in Kamerun (Camrail). | Womit fahren viele Leute von Yaoundé nach Ngaoundéré? | Sie fahren mit dem Zug.
+ecole-paille@de | Eine Schule mit Strohdach an der Straße nach Foumban, im November 2010. | Woraus ist das Dach? | Es ist aus Stroh.
+lele-classe | Les salles de classe d'un collège, à Nkongsamba. | Si le nombre d'élèves double, que faut-il prévoir ? | Des salles, des tables-bancs et des enseignants, plusieurs années à l'avance.
+femmes-ordi@de | Junge Leute arbeiten am Computer, im November 2017. | Ist das Internet nur zum Spielen da? | Nein, man kann damit auch lernen und arbeiten.
+arachide | Un champ d'arachide à Tayap, au Cameroun. | Quel type d'agriculture reconnais-tu ? | Une petite parcelle gagnée sur la forêt : elle sert souvent à nourrir la famille et à vendre un peu.
+cacaoyere | Une cacaoyère à Tayap, au Cameroun. | Que vois-tu derrière les cacaoyers ? | De grands arbres : cette parcelle est installée près de la forêt.
+cuir-zahab@de | Die Gründerin einer Marke für Ledersandalen in Kamerun. | Was liegt in den Regalen? | Dort liegen Sandalen aus Leder.
+bureau-vote | Une agente dans un bureau de vote, devant un registre. | À quoi sert ce registre ? | À vérifier que chaque électeur est inscrit et ne vote qu'une fois.
+bureau-vote@es | Una mujer trabaja en una mesa electoral. | ¿Qué derecho ejercen los ciudadanos aquí? | El derecho a votar, según la ley.
+defile-eleves@es | Alumnas desfilan en Duala el 20 de mayo de 2019, día de la fiesta nacional. | ¿Qué llevan? | Llevan uniforme: falda de cuadros, camisa blanca y calcetines blancos.
+nkouloulou | Des vêtements suspendus au marché de Nkouloulou, à Yaoundé, en mars 2026. Ce marché est connu pour la friperie. | Qui gagne et qui perd avec la friperie importée ? | L'acheteur paie moins cher et le vendeur gagne sa vie, mais les couturiers et les usines du pays vendent moins.
+athenes | L'École d'Athènes, peinte par Raphaël vers 1510. Au centre, Platon montre le ciel et Aristote tend la main vers la terre. | Que font les personnages ? | Ils discutent, lisent, écrivent : la philosophie se fait en échangeant des raisons.
+averroes | Averroès, imaginé par un peintre italien au XIVe siècle. | Pourquoi un peintre chrétien le représente-t-il ? | Ses commentaires d'Aristote, traduits en latin, étaient lus et discutés en Europe.
+boulangerie | Un étal de baguettes au bord de la route, à Dschang. | Quels métiers a-t-il fallu avant la vente ? | Des producteurs de blé, un meunier, un transporteur et un boulanger.
+famille-moto@de | Eine Familie auf einem Motorrad in Foumban. | Ist das sicher? | Nein. Niemand trägt einen Helm.
+ngondo-pirogues@es | Equipos y piraguas en el río Wuri durante el Ngondo, en Duala, en diciembre de 2010. | ¿Dónde se celebra esta fiesta? | En el río, muy importante para los pueblos sawa.
+journal@es | La portada del New York Times del 11 de noviembre de 1918. | ¿Qué datos ayudan a verificar esta noticia? | El nombre del periódico y la fecha.
+tri-dechets@de | Mülltonnen in Singapur, mit drei Farben. | Was kommt in die blaue Tonne? | In die blaue Tonne kommt Papier.
+decharge@de | Eine offene Mülldeponie in Kanada. | Was wurde hier nicht gemacht? | Der Müll wurde nicht getrennt.
+compost@de | Eine Kompostanlage in Deutschland. | Was wird aus dem Biomüll? | Er wird zu Kompost, einem natürlichen Dünger.
+cultivatrice@de | Eine Bäuerin auf ihrem Feld in Kamerun, im Oktober 2017. | Wo arbeitet sie? | Sie arbeitet auf dem Feld, auf dem Land.
+cultivatrice@es | Una agricultora en su campo, en Camerún, en octubre de 2017. | ¿Por qué se habla poco de su trabajo? | Porque muchas veces no se paga ni se reconoce.
+oyono@de | Ferdinand Oyono, Schriftsteller aus Kamerun, im Mai 2004. | Welchen Roman hat er geschrieben? | Er hat « Une vie de boy » geschrieben.

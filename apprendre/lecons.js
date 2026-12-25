@@ -1617,7 +1617,7 @@ VRT_L("3e-hist-kamerun", {
       "<p>Le <strong>12 juillet 1884</strong>, les rois douala <strong>Ndumbé Lobé Bell</strong> et <strong>Ngando Akwa</strong> signent un traité avec des représentants de maisons de commerce allemandes. Le <strong>14 juillet 1884</strong>, l'explorateur <strong>Gustav Nachtigal</strong> hisse le drapeau allemand : c'est le début du protectorat.</p><p>Les Douala avaient posé des conditions (garder leurs terres et leur rôle d'intermédiaires du commerce) ; elles ne seront pas respectées.</p>",
       retenir: "12 juillet 1884 : traité germano-douala." },
     { t: "Exploiter le territoire", html:
-      "<ul><li><strong>Plantations</strong> autour du mont Cameroun (cacao, banane, hévéa), avec un travail forcé très dur.</li><li><strong>Voies de communication</strong> : chemin de fer du Nord (Douala-Nkongsamba) et du Centre (vers Eséka), routes, wharfs.</li><li><strong>Administration</strong> : capitale à Buea, puis à Douala ; gouverneurs comme Jesko von Puttkamer.</li><li>En 1911, l'accord franco-allemand agrandit la colonie vers l'est et le sud (le « Neukamerun »).</li></ul>",
+      "<ul><li><strong>Plantations</strong> autour du mont Cameroun (cacao, banane, hévéa), avec un travail forcé très dur.</li><li><strong>Voies de communication</strong> : chemin de fer du Nord (Douala-Nkongsamba) et du Centre (vers Eséka), routes, wharfs.</li><li><strong>Administration</strong> : capitale à Douala, puis à Buea à partir de 1901 ; gouverneurs comme Jesko von Puttkamer.</li><li>En 1911, l'accord franco-allemand agrandit la colonie vers l'est et le sud (le « Neukamerun »).</li></ul>",
       illus: { legende: "Repères du Kamerun : naissance, expansion, résistances, fin.", svg:
       "<svg viewBox='0 0 460 150' role='img' aria-label='Frise du Cameroun allemand'><line x1='20' y1='72' x2='440' y2='72' stroke='#A84200' stroke-width='4'/><g fill='#FFC93C' stroke='#6B2A00' stroke-width='2'><circle cx='30' cy='72' r='8'/><circle cx='280' cy='72' r='8'/><circle cx='355' cy='72' r='8'/><circle cx='430' cy='72' r='8'/></g><g font-size='13' font-weight='700' fill='#142554' text-anchor='middle'><text x='36' y='52'>1884</text><text x='280' y='52'>1911</text><text x='355' y='104'>1914</text><text x='424' y='52'>1916</text></g><g font-size='11.5' fill='#636A80' text-anchor='middle'><text x='60' y='32'>traité germano-douala</text><text x='280' y='32'>Neukamerun</text><text x='355' y='122'>Rudolf Duala Manga Bell</text><text x='355' y='138'>et Martin-Paul Samba exécutés</text><text x='410' y='32'>départ des Allemands</text></g></svg>" },
       retenir: "Infrastructures réelles, mais construites par le travail forcé." },
@@ -1755,7 +1755,7 @@ VRT_L("tle-philo-liberte", {
       "<div class='def'><b>Liberté</b>Pouvoir de se déterminer soi-même, de choisir et d'agir sans contrainte.</div><div class='def'><b>Responsabilité</b>Obligation de répondre de ses actes et d'en assumer les conséquences (du latin <em>respondere</em>, répondre).</div>",
       retenir: "Être responsable, c'est devoir « répondre » de ce que l'on a choisi." },
     { t: "Pas de responsabilité sans liberté", html:
-      "<p>On ne punit pas un fou, ni celui qui a agi sous la menace d'une arme : sans liberté, il n'y a pas de faute. Kant fonde la morale sur l'<strong>autonomie</strong> de la volonté : parce que l'homme peut se donner sa propre loi, il est responsable. Pour Sartre, l'homme est « condamné à être libre » : il ne peut se cacher derrière sa nature, son milieu ou les autres ; il porte le poids de ses choix.</p>",
+      "<p>On ne punit pas une personne qu'un trouble mental prive de discernement, ni celui qui a agi sous la menace d'une arme : sans liberté, il n'y a pas de faute. Kant fonde la morale sur l'<strong>autonomie</strong> de la volonté : parce que l'homme peut se donner sa propre loi, il est responsable. Pour Sartre, l'homme est « condamné à être libre » : il ne peut se cacher derrière sa nature, son milieu ou les autres ; il porte le poids de ses choix.</p>",
       illus: { legende: "Chaîne de la responsabilité : sans choix libre, la chaîne se rompt.", svg:
       "<svg viewBox='0 0 460 120' role='img' aria-label='Liberté, choix, acte, responsabilité'><g font-size='13' font-weight='700' text-anchor='middle'><rect x='10' y='36' width='96' height='46' rx='23' fill='#ADA4DE'/><text x='58' y='64' fill='#352C72'>liberté</text><rect x='126' y='36' width='96' height='46' rx='23' fill='#EAE7F7' stroke='#5B4FA8'/><text x='174' y='64' fill='#352C72'>choix</text><rect x='242' y='36' width='96' height='46' rx='23' fill='#EAE7F7' stroke='#5B4FA8'/><text x='290' y='64' fill='#352C72'>acte</text><rect x='358' y='36' width='96' height='46' rx='23' fill='#FFC93C'/><text x='406' y='64' fill='#142554'>répondre</text></g><g stroke='#5B4FA8' stroke-width='3'><path d='M106 59h20M222 59h20M338 59h20'/></g></svg>" },
       retenir: "La responsabilité suppose la liberté : on n'accuse pas une pierre qui tombe." },
@@ -1767,7 +1767,7 @@ VRT_L("tle-philo-liberte", {
   exo: "<p>Sujet : « Suis-je responsable de ce que je suis ? » Propose un plan dialectique en trois parties.</p>",
   quiz: [
     { q: "Respondere signifie…", r: ["répondre", "respecter", "reposer"], b: 0, e: "Être responsable, c'est répondre de ses actes." },
-    { q: "Pourquoi ne condamne-t-on pas un fou de la même façon ?", r: ["Il n'est pas libre de ses actes", "Il est trop pauvre", "Il est absent"], b: 0, e: "Sans discernement, pas de liberté réelle." },
+    { q: "Pourquoi ne condamne-t-on pas de la même façon une personne privée de discernement par un trouble mental ?", r: ["Il n'est pas libre de ses actes", "Il est trop pauvre", "Il est absent"], b: 0, e: "Sans discernement, pas de liberté réelle." },
     { q: "Qui a dit que l'homme est « condamné à être libre » ?", r: ["Sartre", "Descartes", "Platon"], b: 0, e: "Dans L'existentialisme est un humanisme." }
   ]
 });
@@ -5118,7 +5118,7 @@ VRT_PLUS("3e-en-articles", [
         return svg(640, 220, "À gauche, une perfusion avec un flacon d eau distillée ; à droite, un étal du marché : bottes de ndolè aspergées d eau et tranches de concombre salées", lin(id + "fl", ["#EAF4FB", "#CFE3F3"], true), s);
       })(),
       legende: "À Douala : le service de pédiatrie de l'hôpital Laquintinie, puis l'étal de la mère de Brenda au marché Sandaga.",
-      contexte: "<p>Brenda, élève infirmière en stage à l'hôpital Laquintinie, doit poser une perfusion à un enfant déshydraté. Le flacon de <strong>sérum physiologique</strong> est fini ; elle propose de le remplacer par de l'<strong>eau distillée</strong>, « puisque c'est l'eau la plus pure ». L'infirmière-major l'arrête net : « Tu veux faire éclater ses globules rouges ? »</p><p>Le soir, au marché Sandaga, Brenda voit sa mère <strong>asperger d'eau</strong> ses bottes de ndolè pour qu'elles restent fermes, tandis que la voisine <strong>sale</strong> des tranches de concombre qui ramollissent et rendent leur eau.</p>",
+      contexte: "<p>Brenda, élève infirmière en stage dans un hôpital de Douala, doit poser une perfusion à un enfant déshydraté. Le flacon de <strong>sérum physiologique</strong> est fini ; elle propose de le remplacer par de l'<strong>eau distillée</strong>, « puisque c'est l'eau la plus pure ». L'infirmière-major l'arrête net : « Tu veux faire éclater ses globules rouges ? »</p><p>Le soir, au marché Sandaga, Brenda voit sa mère <strong>asperger d'eau</strong> ses bottes de ndolè pour qu'elles restent fermes, tandis que la voisine <strong>sale</strong> des tranches de concombre qui ramollissent et rendent leur eau.</p>",
       documents: [
         { t: "L'étiquette du sérum physiologique", html: "<p>Solution de chlorure de sodium à <strong>9 g/L</strong> (0,9 %), stérile, pour perfusion. <em>Même concentration en substances dissoutes que le plasma sanguin.</em></p>" },
         { t: "Expérience des frites de pomme de terre (TP du lycée de Bonabéri)", html: "<table class='donnees'><tr><th>Saccharose (mol/L)</th><td>0</td><td>0,1</td><td>0,2</td><td>0,3</td><td>0,4</td><td>0,5</td><td>0,6</td></tr><tr><th>Variation de masse (%)</th><td>+12</td><td>+7,5</td><td>+3,2</td><td>−0,6</td><td>−4,1</td><td>−8</td><td>−11</td></tr></table><p>Frites de même taille pesées avant et après 1 h dans chaque solution.</p>" }
@@ -6620,7 +6620,7 @@ VRT_PLUS("3e-en-articles", [
       legende: "À Ngaoundéré : Aïcha, en Terminale A, note pendant une semaine ce qu'elle fait heure par heure, comme le conseille le conseiller d'orientation.",
       contexte: "<p>À six mois du baccalauréat, Aïcha se sent débordée. Son bilan d'une journée de semaine est sans appel : <strong>4 h 30 de téléphone</strong>, <strong>1 h de révision</strong>, <strong>6 h de sommeil</strong>. Sa camarade Ramatou lui conseille de « travailler la nuit jusqu'à 2 h comme les grands ». Son cousin, lui, a eu le bac en « révisant tout la dernière semaine ».</p>",
       documents: [
-        { t: "Ce que dit la recherche sur la mémoire", html: "<p>Sans révision, on oublie environ <strong>la moitié</strong> d'une leçon en quelques jours. Chaque révision espacée (le lendemain, une semaine après, un mois après) ralentit l'oubli. Le sommeil consolide ce qui a été appris dans la journée.</p>" },
+        { t: "Ce que dit la recherche sur la mémoire", html: "<p>Sans révision, on oublie environ <strong>la moitié</strong> d'une leçon en quelques jours. Chaque révision espacée (le lendemain, une semaine après, trois semaines après) ralentit l'oubli. Le sommeil consolide ce qui a été appris dans la journée.</p>" },
         { t: "Les coefficients (exemple d'une série littéraire)", html: "<table class='donnees'><tr><th>Matière</th><td>Philosophie</td><td>Français</td><td>Anglais</td><td>Histoire-géo</td><td>Autres</td></tr><tr><th>Coefficient</th><td>5</td><td>4</td><td>3</td><td>3</td><td>1 à 2</td></tr></table><p><em>Exemple pour le calcul ; vérifie les coefficients de ta série auprès de ton établissement.</em></p>" }
       ],
       question: "Comment Aïcha doit-elle réorganiser son temps pour être prête au bac sans s'épuiser ?",
@@ -6629,7 +6629,7 @@ VRT_PLUS("3e-en-articles", [
     },
     parties: [
       { t: "Faire le bilan", html: partie(OT_OLD, 0) +
-        "<div class='ex'><b>Le calcul d'Aïcha</b>4 h 30 de téléphone par jour, c'est 31 h 30 par semaine, plus que ses heures de cours. En ramenant l'écran à 1 h 30, elle récupère 3 h par jour : de quoi dormir enfin 8 h et ajouter une heure de révision chaque soir.</div>",
+        "<div class='ex'><b>Le calcul d'Aïcha</b>4 h 30 de téléphone par jour, c'est 31 h 30 par semaine, à peu près autant que ses heures de cours. En ramenant l'écran à 1 h 30, elle récupère 3 h par jour : de quoi dormir enfin 8 h et ajouter une heure de révision chaque soir.</div>",
         fil: { html: "<p>Le temps existe : il est caché dans les 4 h 30 d'écran. Il n'est pas nécessaire de le prendre sur le sommeil.</p>" },
         retenir: "On ne gère bien que ce que l'on mesure." },
       { t: "Construire un planning", html: partie(OT_OLD, 1) +
@@ -6640,7 +6640,7 @@ VRT_PLUS("3e-en-articles", [
         fil: { html: "<p>Travailler jusqu'à 2 h du matin réduirait encore un sommeil déjà trop court : fatigue en classe, mémoire moins efficace (document 1). Le simulateur montre qu'avec 8 h de sommeil et 1 h 30 de téléphone par jour, Aïcha dispose de plus de 15 h de révision par semaine.</p>", verdicts: [[0, "rejetee", "Le sommeil consolide la mémoire : on prend le temps sur l'écran, pas sur la nuit."]] },
         retenir: "Un planning réaliste vaut mieux qu'un planning parfait jamais suivi." },
       { t: "Réviser au bon moment et vaincre la procrastination", html: partie(OT_OLD, 2) +
-        "<div class='def'><b>Révision espacée</b>Revoir une leçon le lendemain, puis une semaine après, puis un mois après : chaque rappel remonte la mémoire et la fait baisser moins vite ensuite.</div>",
+        "<div class='def'><b>Révision espacée</b>Revoir une leçon le lendemain, puis une semaine après, puis trois semaines après : chaque rappel remonte la mémoire et la fait baisser moins vite ensuite.</div>",
         planches: [{ type: "2D", titre: "La courbe de l'oubli et les révisions espacées", legende: "Sans révision (pointillés rouges), la mémoire d'une leçon chute à environ 50 % en quelques jours. Avec trois révisions espacées (courbe verte), elle reste haute jusqu'à l'examen.", svg: (function () {
           var X = function (j) { return 70 + j / 30 * 530; }, Y = function (p) { return 250 - p * 2; }, s = "", d1 = "", d2 = "", j;
           for (j = 0; j <= 30; j += 0.5) { d1 += (j ? "L" : "M") + X(j).toFixed(1) + " " + Y(100 * Math.exp(-j / 4) * 0.62 + 30).toFixed(1); }
@@ -6657,8 +6657,8 @@ VRT_PLUS("3e-en-articles", [
     ],
     denouement: {
       titre: "Une semaine type pour Aïcha",
-      etapes: ["Bilan : 4 h 30 de téléphone, 1 h de révision, 6 h de sommeil (indice 1).", "Sommeil à 8 h, téléphone ramené à 1 h 30, séances de 45 min réparties selon les coefficients : au moins 15 h par semaine (indice 2).", "Révisions espacées à J1, J7, J21 ; démarrer par 5 minutes (indice 3)."],
-      reponse: "<p>Le bilan d'Aïcha montre que le temps ne manque pas : il est absorbé par 4 h 30 d'écran par jour, soit plus de 31 h par semaine. Elle ne doit pas le prendre sur ses nuits, car le sommeil consolide la mémoire : elle se couchera assez tôt pour dormir 7 à 8 h. En ramenant le téléphone à 1 h 30 par jour, elle dégage au moins 15 h de révision par semaine, qu'elle découpe en séances de 40 à 50 minutes suivies de pauses, réparties selon les coefficients (la philosophie et le français d'abord) et ses points faibles. Plutôt que de tout réviser la dernière semaine, elle revoit chaque leçon le lendemain, une semaine puis trois semaines après, pour contrer la courbe de l'oubli. Pour démarrer chaque soir, elle commence par une tâche de cinq minutes, téléphone rangé dans une autre pièce.</p>",
+      etapes: ["Bilan : 4 h 30 de téléphone, 1 h de révision, 6 h de sommeil (indice 1).", "Sommeil à 8 h, téléphone ramené à 1 h 30, séances de 45 min réparties selon les coefficients : environ 15 h par semaine (indice 2).", "Révisions espacées à J1, J7, J21 ; démarrer par 5 minutes (indice 3)."],
+      reponse: "<p>Le bilan d'Aïcha montre que le temps ne manque pas : il est absorbé par 4 h 30 d'écran par jour, soit plus de 31 h par semaine. Elle ne doit pas le prendre sur ses nuits, car le sommeil consolide la mémoire : elle se couchera assez tôt pour dormir 7 à 8 h. En ramenant le téléphone à 1 h 30 par jour, elle arrive à environ 15 h de révision par semaine, à raison de deux heures par soir et un peu plus le week-end, qu'elle découpe en séances de 40 à 50 minutes suivies de pauses, réparties selon les coefficients (la philosophie et le français d'abord) et ses points faibles. Plutôt que de tout réviser la dernière semaine, elle revoit chaque leçon le lendemain, une semaine puis trois semaines après, pour contrer la courbe de l'oubli. Pour démarrer chaque soir, elle commence par une tâche de cinq minutes, téléphone rangé dans une autre pièce.</p>",
       transfert: "<p>Fais ton propre bilan d'une journée (en heures), puis utilise le simulateur pour calculer combien d'heures de révision tu peux dégager chaque semaine sans réduire ton sommeil.</p>"
     },
     revision: (OT_OLD ? OT_OLD.revision : []).concat(["Répartition des révisions au prorata des coefficients.", "Révisions espacées : J1, J7, J21."]),
@@ -9130,7 +9130,7 @@ VRT_PLUS("3e-en-articles", [
       contexte: "<p>Brenda writes a leaflet for the visitors: « <em>A sun</em> is hot in <em>the Cameroon</em>. Swim in <em>Atlantic Ocean</em>. Visit <em>an university</em> and <em>a Lobé Falls</em>. Tourists love <em>the mangoes</em>. » Her brother says: « Put “the” everywhere, like “le, la, les” in French. » Her friend says: « Use “an” before every word that starts with a vowel letter. »</p>",
       documents: [{ t: "Three questions to ask", html: "<ol><li>Is the noun singular and countable, mentioned for the first time? → <strong>a / an</strong> (choose by the first <strong>sound</strong>).</li><li>Do we know which one, or is it unique? → <strong>the</strong>.</li><li>Is it a plural or an uncountable noun in general, a country, a city, a language? → <strong>no article (Ø)</strong>.</li></ol>" }],
       question: "Which article does each noun of the leaflet need?",
-      tache: "Correct the five mistakes of the leaflet and justify each correction with one of the three questions.",
+      tache: "Correct the six mistakes of the leaflet and justify each correction with one of the three questions.",
       hypotheses: ["Put « the » everywhere, like « le / la / les » in French.", "Use « an » before every word that starts with a vowel letter.", "Choose a / an by the first sound, « the » for known or unique things, and no article for general plurals and countries."]
     },
     parties: [
@@ -14197,7 +14197,7 @@ VRT_PLUS("3e-en-articles", [
   enrichir("1re-zh-ruguo", {
     blocs: [[0, def("Phrase conditionnelle", "La condition vient toujours <strong>en premier</strong> en chinois, la conséquence ensuite.") + ex("如果你累了，就休息一下。Rúguǒ nǐ lèi le, jiù xiūxi yíxià. — Si tu es fatigué, repose-toi un peu.") + astuce("就 se place <strong>après le sujet</strong> de la conséquence, juste avant le verbe : 我们<strong>就</strong>不去 (et non 就我们不去).")],
       [1, formule("如果 + condition，(那么) + sujet + 就 + verbe") + ex("如果明天不下雨，我们就去克里比。Rúguǒ míngtiān bú xià yǔ, wǒmen jiù qù Kèlǐbǐ. — S'il ne pleut pas demain, nous irons à Kribi.")],
-      [2, formule("名词 + 有的 + A，有的 + B") + attention("有的 se place après le groupe dont on parle : 学生有的……（et non 有的学生有的……）.")]],
+      [2, formule("名词 + 有的 + A，有的 + B") + attention("deux constructions justes : 学生有的……，有的…… ou 有的学生……，有的学生…… ; ne les mélange pas dans la même phrase.")]],
     planches: [[2, { type: "2D", titre: "有的……有的…… : partager un groupe", legende: "Les élèves du club : certains (有的) lisent, d'autres (有的) font du sport. 有的 répété découpe le groupe en sous-groupes.", svg: (function () {
       var s = "<rect width='640' height='240' fill='#FBF8F2'/><rect x='20' y='20' width='290' height='170' rx='14' fill='#DCE6F2'/><rect x='330' y='20' width='290' height='170' rx='14' fill='#DDEFE3'/>";
       [0, 1, 2].forEach(function (k) { s += perso(70 + k * 80, 50, "#5A3A1E", "#1E499B", "#2E3445") + "<rect x='" + (58 + k * 80) + "' y='86' width='24' height='18' fill='#F4F1EA' stroke='#9AA3AF'/>"; });
@@ -14367,10 +14367,10 @@ VRT_PLUS("3e-en-articles", [
 
   /* ═══════════ Tle ORIENTATION — GÉRER SON TEMPS ═══════════ */
   enrichir("tle-orient-temps", {
-    blocs: [[0, formule("temps d'écran par semaine = heures par jour × 7") + ex("Aïcha : 4,5 h × 7 = 31,5 h d'écran par semaine, plus que ses heures de cours.") + astuce("Note pendant une semaine ce que tu fais heure par heure : les « heures perdues » apparaissent tout de suite.")],
+    blocs: [[0, formule("temps d'écran par semaine = heures par jour × 7") + ex("Aïcha : 4,5 h × 7 = 31,5 h d'écran par semaine, à peu près autant que ses heures de cours.") + astuce("Note pendant une semaine ce que tu fais heure par heure : les « heures perdues » apparaissent tout de suite.")],
       [1, formule("heures d'une matière = heures de révision × coefficient ÷ somme des coefficients") + ex("15 h × 5/15 = 5 h de philosophie ; 15 h × 4/15 = 4 h de français ; 3 h d'anglais ; 3 h d'histoire-géographie.", "Répartition d'Aïcha") + attention("Ne prends jamais le temps de révision sur le sommeil : il consolide la mémoire. Prends-le sur l'écran.")]],
     planches: [[1, { type: "2D", titre: "15 heures de révision selon les coefficients", legende: "Les 15 heures hebdomadaires d'Aïcha réparties au prorata des coefficients (5, 4, 3, 3 : total 15) : 5 h, 4 h, 3 h et 3 h. On peut ensuite ajouter un bonus aux matières faibles.", svg: barres("Répartition des révisions de la semaine", [["Philosophie (coef. 5)", 5, "#7B3F99", "5 h"], ["Français (coef. 4)", 4, BLEU, "4 h"], ["Anglais (coef. 3)", 3, VERT, "3 h"], ["Histoire-géo (coef. 3)", 3, "#C2540A", "3 h"]], "h", 210, "Barres : 5 h de philosophie, 4 h de français, 3 h d’anglais, 3 h d’histoire-géographie") }]],
-    formules: [F("Faire le bilan", "écran par semaine = h par jour × 7", "4,5 × 7 = 31,5 h"), F("Libérer du temps sans toucher au sommeil", "gain = (4,5 − 1,5) h × 7", "3 × 7 = 21 h libérées → au moins 15 h de révision"), F("Répartir selon les coefficients", "h matière = 15 × coef ÷ 15", "philo 5 h · français 4 h · anglais 3 h · histoire-géo 3 h")]
+    formules: [F("Faire le bilan", "écran par semaine = h par jour × 7", "4,5 × 7 = 31,5 h"), F("Libérer du temps sans toucher au sommeil", "gain = (4,5 − 1,5) h × 7", "3 × 7 = 21 h libérées, partagées entre le sommeil et la révision"), F("Répartir selon les coefficients", "h matière = 15 × coef ÷ 15", "philo 5 h · français 4 h · anglais 3 h · histoire-géo 3 h")]
   });
 
   /* ═══════════ Tle ORIENTATION — PRÉPARER LE BAC ═══════════ */
@@ -14392,7 +14392,7 @@ VRT_PLUS("3e-en-articles", [
   /* ═══════════ Tle PHILOSOPHIE — LES PASSIONS ═══════════ */
   enrichir("tle-philo-passions", {
     blocs: [[0, formule("émotion = choc bref et intense · passion = inclination durable, exclusive, qui oriente toute la vie") + ex("La colère d'un supporter après un but : émotion. L'amour du football qui organise toutes ses journées : passion.")],
-      [1, ex("Junior ne pense plus qu'au jeu vidéo, néglige ses devoirs et trouve des excuses à tout ; Sali, passionnée de musique, répète des heures et joue au festival du lycée.", "Mêmes signes, deux destins") + astuce("Exclusivité, cristallisation, aveuglement : reconnais ces trois mots dans un sujet et tu sauras que l'on parle de passion.")]],
+      [1, ex("Junior ne pense plus qu'aux paris, néglige ses devoirs et trouve des excuses à tout ; Sali, passionnée de musique, répète des heures et joue au festival de Garoua.", "Mêmes signes, deux destins") + astuce("Exclusivité, cristallisation, aveuglement : reconnais ces trois mots dans un sujet et tu sauras que l'on parle de passion.")]],
     formules: [F("Distinguer", "passion (durable, exclusive) ≠ émotion (brève)", "le jeu de Junior dure des mois : passion"), F("Repérer les manifestations", "exclusivité + cristallisation + aveuglement", "Junior et Sali : mêmes signes"), F("Juger", "servitude si la passion gouverne la raison ; grandeur si la raison la gouverne", "Junior : servitude · Sali : grandeur (Hegel)")]
   });
 
@@ -21177,7 +21177,7 @@ VRT_PLUS("3e-en-articles", [
       F("Écrire le bilan de la respiration cellulaire", "glucose + dioxygène → dioxyde de carbone + eau + énergie (ATP)", "C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + énergie")
     ],
     ajouts: {
-      1: def("Définition", "Un <strong>organite</strong> est un compartiment de la cellule, limité par une ou deux membranes, qui remplit une fonction précise : la <strong>mitochondrie</strong> produit l'énergie, le <strong>ribosome</strong> fabrique les protéines, l'<strong>appareil de Golgi</strong> les emballe et les exporte, le <strong>chloroplaste</strong> (cellule végétale) réalise la photosynthèse.") +
+      1: def("Définition", "Un <strong>organite</strong> est un compartiment de la cellule, le plus souvent limité par une ou deux membranes (le ribosome n'en a pas), qui remplit une fonction précise : la <strong>mitochondrie</strong> produit l'énergie, le <strong>ribosome</strong> fabrique les protéines, l'<strong>appareil de Golgi</strong> les emballe et les exporte, le <strong>chloroplaste</strong> (cellule végétale) réalise la photosynthèse.") +
         formule("Respiration : C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + énergie") +
         ex("Exemple", "Les cellules du foie, très actives, comptent environ 2 000 mitochondries ; un spermatozoïde en concentre une cinquantaine dans sa pièce intermédiaire pour faire battre son flagelle.") +
         ex("Exemple", "Les cellules du pancréas qui sécrètent l'insuline ont un réticulum endoplasmique et un appareil de Golgi très développés.") +

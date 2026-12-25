@@ -115,7 +115,7 @@
       contexte: "<p>Brenda writes a leaflet for the visitors: « <em>A sun</em> is hot in <em>the Cameroon</em>. Swim in <em>Atlantic Ocean</em>. Visit <em>an university</em> and <em>a Lobé Falls</em>. Tourists love <em>the mangoes</em>. » Her brother says: « Put “the” everywhere, like “le, la, les” in French. » Her friend says: « Use “an” before every word that starts with a vowel letter. »</p>",
       documents: [{ t: "Three questions to ask", html: "<ol><li>Is the noun singular and countable, mentioned for the first time? → <strong>a / an</strong> (choose by the first <strong>sound</strong>).</li><li>Do we know which one, or is it unique? → <strong>the</strong>.</li><li>Is it a plural or an uncountable noun in general, a country, a city, a language? → <strong>no article (Ø)</strong>.</li></ol>" }],
       question: "Which article does each noun of the leaflet need?",
-      tache: "Correct the five mistakes of the leaflet and justify each correction with one of the three questions.",
+      tache: "Correct the six mistakes of the leaflet and justify each correction with one of the three questions.",
       hypotheses: ["Put « the » everywhere, like « le / la / les » in French.", "Use « an » before every word that starts with a vowel letter.", "Choose a / an by the first sound, « the » for known or unique things, and no article for general plurals and countries."]
     },
     parties: [

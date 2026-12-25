@@ -373,7 +373,7 @@
       legende: "À Ngaoundéré : Aïcha, en Terminale A, note pendant une semaine ce qu'elle fait heure par heure, comme le conseille le conseiller d'orientation.",
       contexte: "<p>À six mois du baccalauréat, Aïcha se sent débordée. Son bilan d'une journée de semaine est sans appel : <strong>4 h 30 de téléphone</strong>, <strong>1 h de révision</strong>, <strong>6 h de sommeil</strong>. Sa camarade Ramatou lui conseille de « travailler la nuit jusqu'à 2 h comme les grands ». Son cousin, lui, a eu le bac en « révisant tout la dernière semaine ».</p>",
       documents: [
-        { t: "Ce que dit la recherche sur la mémoire", html: "<p>Sans révision, on oublie environ <strong>la moitié</strong> d'une leçon en quelques jours. Chaque révision espacée (le lendemain, une semaine après, un mois après) ralentit l'oubli. Le sommeil consolide ce qui a été appris dans la journée.</p>" },
+        { t: "Ce que dit la recherche sur la mémoire", html: "<p>Sans révision, on oublie environ <strong>la moitié</strong> d'une leçon en quelques jours. Chaque révision espacée (le lendemain, une semaine après, trois semaines après) ralentit l'oubli. Le sommeil consolide ce qui a été appris dans la journée.</p>" },
         { t: "Les coefficients (exemple d'une série littéraire)", html: "<table class='donnees'><tr><th>Matière</th><td>Philosophie</td><td>Français</td><td>Anglais</td><td>Histoire-géo</td><td>Autres</td></tr><tr><th>Coefficient</th><td>5</td><td>4</td><td>3</td><td>3</td><td>1 à 2</td></tr></table><p><em>Exemple pour le calcul ; vérifie les coefficients de ta série auprès de ton établissement.</em></p>" }
       ],
       question: "Comment Aïcha doit-elle réorganiser son temps pour être prête au bac sans s'épuiser ?",
@@ -382,7 +382,7 @@
     },
     parties: [
       { t: "Faire le bilan", html: partie(OT_OLD, 0) +
-        "<div class='ex'><b>Le calcul d'Aïcha</b>4 h 30 de téléphone par jour, c'est 31 h 30 par semaine, plus que ses heures de cours. En ramenant l'écran à 1 h 30, elle récupère 3 h par jour : de quoi dormir enfin 8 h et ajouter une heure de révision chaque soir.</div>",
+        "<div class='ex'><b>Le calcul d'Aïcha</b>4 h 30 de téléphone par jour, c'est 31 h 30 par semaine, à peu près autant que ses heures de cours. En ramenant l'écran à 1 h 30, elle récupère 3 h par jour : de quoi dormir enfin 8 h et ajouter une heure de révision chaque soir.</div>",
         fil: { html: "<p>Le temps existe : il est caché dans les 4 h 30 d'écran. Il n'est pas nécessaire de le prendre sur le sommeil.</p>" },
         retenir: "On ne gère bien que ce que l'on mesure." },
       { t: "Construire un planning", html: partie(OT_OLD, 1) +
@@ -393,7 +393,7 @@
         fil: { html: "<p>Travailler jusqu'à 2 h du matin réduirait encore un sommeil déjà trop court : fatigue en classe, mémoire moins efficace (document 1). Le simulateur montre qu'avec 8 h de sommeil et 1 h 30 de téléphone par jour, Aïcha dispose de plus de 15 h de révision par semaine.</p>", verdicts: [[0, "rejetee", "Le sommeil consolide la mémoire : on prend le temps sur l'écran, pas sur la nuit."]] },
         retenir: "Un planning réaliste vaut mieux qu'un planning parfait jamais suivi." },
       { t: "Réviser au bon moment et vaincre la procrastination", html: partie(OT_OLD, 2) +
-        "<div class='def'><b>Révision espacée</b>Revoir une leçon le lendemain, puis une semaine après, puis un mois après : chaque rappel remonte la mémoire et la fait baisser moins vite ensuite.</div>",
+        "<div class='def'><b>Révision espacée</b>Revoir une leçon le lendemain, puis une semaine après, puis trois semaines après : chaque rappel remonte la mémoire et la fait baisser moins vite ensuite.</div>",
         planches: [{ type: "2D", titre: "La courbe de l'oubli et les révisions espacées", legende: "Sans révision (pointillés rouges), la mémoire d'une leçon chute à environ 50 % en quelques jours. Avec trois révisions espacées (courbe verte), elle reste haute jusqu'à l'examen.", svg: (function () {
           var X = function (j) { return 70 + j / 30 * 530; }, Y = function (p) { return 250 - p * 2; }, s = "", d1 = "", d2 = "", j;
           for (j = 0; j <= 30; j += 0.5) { d1 += (j ? "L" : "M") + X(j).toFixed(1) + " " + Y(100 * Math.exp(-j / 4) * 0.62 + 30).toFixed(1); }
@@ -410,8 +410,8 @@
     ],
     denouement: {
       titre: "Une semaine type pour Aïcha",
-      etapes: ["Bilan : 4 h 30 de téléphone, 1 h de révision, 6 h de sommeil (indice 1).", "Sommeil à 8 h, téléphone ramené à 1 h 30, séances de 45 min réparties selon les coefficients : au moins 15 h par semaine (indice 2).", "Révisions espacées à J1, J7, J21 ; démarrer par 5 minutes (indice 3)."],
-      reponse: "<p>Le bilan d'Aïcha montre que le temps ne manque pas : il est absorbé par 4 h 30 d'écran par jour, soit plus de 31 h par semaine. Elle ne doit pas le prendre sur ses nuits, car le sommeil consolide la mémoire : elle se couchera assez tôt pour dormir 7 à 8 h. En ramenant le téléphone à 1 h 30 par jour, elle dégage au moins 15 h de révision par semaine, qu'elle découpe en séances de 40 à 50 minutes suivies de pauses, réparties selon les coefficients (la philosophie et le français d'abord) et ses points faibles. Plutôt que de tout réviser la dernière semaine, elle revoit chaque leçon le lendemain, une semaine puis trois semaines après, pour contrer la courbe de l'oubli. Pour démarrer chaque soir, elle commence par une tâche de cinq minutes, téléphone rangé dans une autre pièce.</p>",
+      etapes: ["Bilan : 4 h 30 de téléphone, 1 h de révision, 6 h de sommeil (indice 1).", "Sommeil à 8 h, téléphone ramené à 1 h 30, séances de 45 min réparties selon les coefficients : environ 15 h par semaine (indice 2).", "Révisions espacées à J1, J7, J21 ; démarrer par 5 minutes (indice 3)."],
+      reponse: "<p>Le bilan d'Aïcha montre que le temps ne manque pas : il est absorbé par 4 h 30 d'écran par jour, soit plus de 31 h par semaine. Elle ne doit pas le prendre sur ses nuits, car le sommeil consolide la mémoire : elle se couchera assez tôt pour dormir 7 à 8 h. En ramenant le téléphone à 1 h 30 par jour, elle arrive à environ 15 h de révision par semaine, à raison de deux heures par soir et un peu plus le week-end, qu'elle découpe en séances de 40 à 50 minutes suivies de pauses, réparties selon les coefficients (la philosophie et le français d'abord) et ses points faibles. Plutôt que de tout réviser la dernière semaine, elle revoit chaque leçon le lendemain, une semaine puis trois semaines après, pour contrer la courbe de l'oubli. Pour démarrer chaque soir, elle commence par une tâche de cinq minutes, téléphone rangé dans une autre pièce.</p>",
       transfert: "<p>Fais ton propre bilan d'une journée (en heures), puis utilise le simulateur pour calculer combien d'heures de révision tu peux dégager chaque semaine sans réduire ton sommeil.</p>"
     },
     revision: (OT_OLD ? OT_OLD.revision : []).concat(["Répartition des révisions au prorata des coefficients.", "Révisions espacées : J1, J7, J21."]),

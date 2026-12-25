@@ -158,7 +158,7 @@
   enrichir("1re-zh-ruguo", {
     blocs: [[0, def("Phrase conditionnelle", "La condition vient toujours <strong>en premier</strong> en chinois, la conséquence ensuite.") + ex("如果你累了，就休息一下。Rúguǒ nǐ lèi le, jiù xiūxi yíxià. — Si tu es fatigué, repose-toi un peu.") + astuce("就 se place <strong>après le sujet</strong> de la conséquence, juste avant le verbe : 我们<strong>就</strong>不去 (et non 就我们不去).")],
       [1, formule("如果 + condition，(那么) + sujet + 就 + verbe") + ex("如果明天不下雨，我们就去克里比。Rúguǒ míngtiān bú xià yǔ, wǒmen jiù qù Kèlǐbǐ. — S'il ne pleut pas demain, nous irons à Kribi.")],
-      [2, formule("名词 + 有的 + A，有的 + B") + attention("有的 se place après le groupe dont on parle : 学生有的……（et non 有的学生有的……）.")]],
+      [2, formule("名词 + 有的 + A，有的 + B") + attention("deux constructions justes : 学生有的……，有的…… ou 有的学生……，有的学生…… ; ne les mélange pas dans la même phrase.")]],
     planches: [[2, { type: "2D", titre: "有的……有的…… : partager un groupe", legende: "Les élèves du club : certains (有的) lisent, d'autres (有的) font du sport. 有的 répété découpe le groupe en sous-groupes.", svg: (function () {
       var s = "<rect width='640' height='240' fill='#FBF8F2'/><rect x='20' y='20' width='290' height='170' rx='14' fill='#DCE6F2'/><rect x='330' y='20' width='290' height='170' rx='14' fill='#DDEFE3'/>";
       [0, 1, 2].forEach(function (k) { s += perso(70 + k * 80, 50, "#5A3A1E", "#1E499B", "#2E3445") + "<rect x='" + (58 + k * 80) + "' y='86' width='24' height='18' fill='#F4F1EA' stroke='#9AA3AF'/>"; });
