@@ -971,3 +971,31 @@ tle-a-francais-metrique | hugo 1:baudelaire
 tle-a-francais-paragraphe-commentaire | sanaga 1:edea
 tle-a-francais-referent-substituts | um-nyobe 1:oyono
 tle-a-francais-variations-lexicales | marche-mfoundi
+
+# ── Français Tle : contraction, dissertation, langue ──
+tle-a-francais-contraction-analyse | telephone
+tle-a-francais-contraction-techniques-redaction-resume | bibliotheque
+tle-a-francais-contraction-amelioration-resume | griots
+tle-a-francais-contraction-amelioration-analyse | classe-cameroun 3:reboisement
+tle-a-francais-integration-contraction-structure-resume | telephone
+tle-a-francais-integration-contraction-reformulation | telephone 1:hugo 3:reboisement
+tle-a-francais-integration-contraction-redaction-resume | telephone
+tle-a-francais-integration-contraction-structure-analyse | telephone
+tle-a-francais-integration-contraction-technique-analyse | telephone 3:reboisement
+tle-a-francais-integration-contraction-redaction-analyse | telephone
+tle-c-francais-contraction-analyse | telephone
+tle-c-francais-narratif | pecheurs-kribi
+tle-c-francais-plan-detaille | moliere 2:telephone
+tle-c-francais-introduction-dissertation | verne
+tle-c-francais-paragraphe-dissertation | senghor 2:oyono
+tle-c-francais-conclusion-dissertation | moliere
+tle-c-francais-referent | um-nyobe 1:kribi
+tle-c-francais-emprunts | dictionnaire 0:ndole
+tle-d-francais-contraction-analyse | telephone
+tle-d-francais-narratif | pecheurs-kribi
+tle-d-francais-plan-detaille | moliere 2:telephone
+tle-d-francais-introduction-dissertation | verne
+tle-d-francais-paragraphe-dissertation | senghor 2:oyono
+tle-d-francais-conclusion-dissertation | moliere
+tle-d-francais-referent | um-nyobe 1:kribi
+tle-d-francais-emprunts | dictionnaire 0:ndole
