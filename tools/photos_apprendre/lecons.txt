@@ -783,5 +783,53 @@ allemand ~ freizeit | football
 3e-geo-migrations-clandestines | passeport 1:soignante-douala
 3e-geo-strategies-developpement | sanaga 1:port-douala 2:couturiere
 3e-geo-elevage | boeufs-yokadouma 1:bergers-bororos
+# ── Compléments du 25/12 (« enrichis les photos partout ») : seulement si la photo montre la notion ; agit sur les leçons restées sans photo ──
+svt sciences ~ dépense énergétique | sprint
+svt sciences ~ modifications du cycle du carbone | defriche 1:plateforme
+svt sciences ~ préserver la fertilité | compost
+svt sciences ~ mouvements atmosphériques | harmattan
+svt sciences ~ transport des produits d'altération | ravine
+svt sciences ~ énergie interne de la terre | coulee-1999
+svt sciences ~ composition et propriétés des enveloppes | ophiolite
+svt sciences ~ santé reproductive (sans|des)|sensibiliser à la santé reproductive | preservatif
+svt sciences ~ prévenir les maladies cardio|inactivité | course
+svt sciences ~ pêche et vents | pecheurs-kribi
+svt sciences ~ chromosomes homologues|gènes humains|applications de la génétique humaine | caryotype
+svt sciences ~ plaie infectée|endocytose | macrophage
+svt sciences ~ le soi et le non-soi | hematies
+svt sciences ~ le non-soi$ | bacteries
+svt sciences ~ reconnaissance du non-soi|auto-immunes | lymphocyte
+svt sciences ~ hémorragies | poche-sang
+svt sciences ~ dépistage visuel | lunettes
+svt sciences ~ choisir un terrain | glissement
+svt sciences ~ projet vert | reboisement
+svt sciences ~ osmose | hematies
+svt sciences ~ gamétogenèse chez les mammifères|continuité de l'espèce | spermatozoide
+svt sciences ~ arbre généalogique|caractère héréditaire dans la famille | famille
+svt sciences ~ unicité de chaque individu | jumeaux
+svt sciences ~ protéine et caractère|les mutations | drepanocytose
+svt sciences ~ sécurité routière | famille-moto
+svt sciences ~ ce que nous apprend notre histoire | toumai 1:lucy
+physique ~ généralités sur les systèmes oscillants | horloge
+physique ~ notion de modèle | globe
+chimie ~ composés oxygénés | vinaigre
+chimie ~ vitesse de réaction | rouille
+ecm ~ extrémisme violent au cameroun|assistance humanitaire | minawao
+ecm ~ problèmes des partis politiques | fru-ndi
+ecm ~ micro-projet | doc-budget
+ecm ~ coopération internationale | onu-ag
+ecm ~ sous-région | bvmac
+geo ~ problèmes démographiques | lagos
+geo ~ migrations dans le monde | passeport 1:minawao
+philo ~ dieu et la religion|conceptions de dieu | saint-pierre 1:kaaba
+philo ~ ^le temps | sablier
+maths ~ graphiques des séries|série regroupée en classes|représentations graphiques d'une série | excel-graphique
+maths ~ meilleure parcelle|terrain carré | arpenteur
+espagnol ~ en el colegio | classe-cameroun@es
+espagnol ~ familiar|la familia y sus | famille@es
+espagnol ~ derechos de las mujeres|la mujer | maathai@es
+allemand ~ schulordnung | schoolhouse@de
+allemand ~ familiale et sociale | famille@de
+orientation ~ 168 heures | doc-emploi-temps
 # ── Leçons approfondies d'informatique ──
 1re-info-r01 | soignante-douala@ia robot@ia 1:ecran-ia@ia 2:ecran-facture@ia 3:serveurs@ia
