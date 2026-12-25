@@ -838,4 +838,4 @@ allemand ~ familiale et sociale | famille@de
 orientation ~ 168 heures | doc-emploi-temps
 # ── Leçons approfondies d'informatique ──
 1re-info-r01 | radiologue robot@ia 1:ecran-ia@ia 2:ecran-facture@ia 3:serveurs@ia
-1re-d-svt-r54 | 1:nodosite
+1re-d-svt-r54 | niebe 1:nodosite

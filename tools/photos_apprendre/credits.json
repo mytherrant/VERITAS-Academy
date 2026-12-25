@@ -4782,5 +4782,29 @@
   "page": "https://commons.wikimedia.org/wiki/File:Bryophyte_Leaf_Cells.jpg",
   "w": 640,
   "h": 401
+ },
+ "test-vih": {
+  "aut": "Wambui Mash",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hiv_and_syphilis_test_kit.jpg",
+  "w": 415,
+  "h": 640
+ },
+ "esclave-age": {
+  "aut": "Anna Wuhrmann",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Old_slave,_in_Cameroon_(IMP-DEFAP_CMCFGB-CP010_2).jpg",
+  "w": 469,
+  "h": 640
+ },
+ "niebe": {
+  "aut": "MakaLeanne",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cow_peas._Indumba.jpg",
+  "w": 480,
+  "h": 640
  }
 }
