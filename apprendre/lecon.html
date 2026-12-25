@@ -83,7 +83,7 @@
 <script src="/api/apprendre_config.php"></script>
 <script src="scenes.js?v=s20261223a"></script>
 <script src="progressions.js?v=20261110g"></script>
-<script src="leger.js?v=20261225a" data-mode="lecon" data-lecons="lecons.js?v=20261225c" data-charge="charge.js?v=13300ee4"></script>
+<script src="leger.js?v=20261225a" data-mode="lecon" data-lecons="lecons.js?v=20261225d" data-charge="charge.js?v=6807f784"></script>
 <script src="ressources.js?v=20261222q"></script>
 <script src="atelier.js?v=20261110a"></script>
 <script src="commun.js?v=z20261221t"></script>
@@ -91,8 +91,8 @@
 <script src="/assets/veritas-labfx.js?v=20261221a"></script>
 <script src="labo.js?v=l20261223a"></script>
 <script src="photos.js?v=p20261225h"></script>
-<script src="liens.js?v=k20261225c"></script>
-<script src="planche3d.js?v=20261116e"></script>
+<script src="liens.js?v=k20261225d"></script>
+<script src="planche3d.js?v=20261225a"></script>
 <script src="verrou.js?v=m20261223b"></script>
 <script src="tuteur.js?v=s20261208pm"></script>
 <script>
@@ -122,7 +122,7 @@
   var ouvertes=L.parties.filter(function(p){return !p.verrou}), nPl=0, nFil=ouvertes.filter(function(p){return p.fil}).length, kFil=0;
   function planche(pl,k,i){ nPl++; var tag='<div class="pl-t"><span class="pl-tag">Planche '+nPl+'</span>'+esc(pl.titre||"")+'</div>';
     if(pl.type==="3d") return '<figure class="p3d">'+tag+'<div data-p3d="'+k+'-'+i+'"></div>'+(pl.legende?'<figcaption>'+esc(pl.legende)+'</figcaption>':'')+'</figure>';
-    return '<figure class="illus planche">'+tag+pl.svg+(pl.legende?'<figcaption>'+esc(pl.legende)+'</figcaption>':'')+'</figure>'; }
+    return '<figure class="illus planche">'+tag+(pl.svg||(pl.carte&&window.VRT_CM?VRT_CM(pl.carte):''))+(pl.legende?'<figcaption>'+esc(pl.legende)+'</figcaption>':'')+'</figure>'; }
   /* Situation-problème structurée : contexte, documents, problème, tâche, hypothèses (tranchées par les indices). */
   var E=L.enquete, ETAT={rejetee:"Rejetée",validee:"Validée",precisee:"Précisée"};
   var enquete=E?'<section class="enquete" id="enquete"><div class="enq-t"><span class="pl-tag">Situation-problème</span><h2>'+esc(E.titre)+'</h2></div>'+

@@ -762,3 +762,4 @@ compost@de | Eine Kompostanlage in Deutschland. | Was wird aus dem Biomüll? | E
 cultivatrice@de | Eine Bäuerin auf ihrem Feld in Kamerun, im Oktober 2017. | Wo arbeitet sie? | Sie arbeitet auf dem Feld, auf dem Land.
 cultivatrice@es | Una agricultora en su campo, en Camerún, en octubre de 2017. | ¿Por qué se habla poco de su trabajo? | Porque muchas veces no se paga ni se reconoce.
 oyono@de | Ferdinand Oyono, Schriftsteller aus Kamerun, im Mai 2004. | Welchen Roman hat er geschrieben? | Er hat « Une vie de boy » geschrieben.
+papyrus-homere | Fac-similé d'un papyrus de l'Iliade, chant XVIII, copié vers le Ier siècle avant J.-C. | Que manque-t-il entre les mots et sur les lettres ? | Les espaces et les accents. Le lecteur reconnaissait les mots, notamment grâce à leurs terminaisons.
