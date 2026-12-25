@@ -131,10 +131,10 @@
 
   /* ═══════════ Tle ORIENTATION — GÉRER SON TEMPS ═══════════ */
   enrichir("tle-orient-temps", {
-    blocs: [[0, formule("temps d'écran par semaine = heures par jour × 7") + ex("Aïcha : 4,5 h × 7 = 31,5 h d'écran par semaine, plus que ses heures de cours.") + astuce("Note pendant une semaine ce que tu fais heure par heure : les « heures perdues » apparaissent tout de suite.")],
+    blocs: [[0, formule("temps d'écran par semaine = heures par jour × 7") + ex("Aïcha : 4,5 h × 7 = 31,5 h d'écran par semaine, à peu près autant que ses heures de cours.") + astuce("Note pendant une semaine ce que tu fais heure par heure : les « heures perdues » apparaissent tout de suite.")],
       [1, formule("heures d'une matière = heures de révision × coefficient ÷ somme des coefficients") + ex("15 h × 5/15 = 5 h de philosophie ; 15 h × 4/15 = 4 h de français ; 3 h d'anglais ; 3 h d'histoire-géographie.", "Répartition d'Aïcha") + attention("Ne prends jamais le temps de révision sur le sommeil : il consolide la mémoire. Prends-le sur l'écran.")]],
     planches: [[1, { type: "2D", titre: "15 heures de révision selon les coefficients", legende: "Les 15 heures hebdomadaires d'Aïcha réparties au prorata des coefficients (5, 4, 3, 3 : total 15) : 5 h, 4 h, 3 h et 3 h. On peut ensuite ajouter un bonus aux matières faibles.", svg: barres("Répartition des révisions de la semaine", [["Philosophie (coef. 5)", 5, "#7B3F99", "5 h"], ["Français (coef. 4)", 4, BLEU, "4 h"], ["Anglais (coef. 3)", 3, VERT, "3 h"], ["Histoire-géo (coef. 3)", 3, "#C2540A", "3 h"]], "h", 210, "Barres : 5 h de philosophie, 4 h de français, 3 h d’anglais, 3 h d’histoire-géographie") }]],
-    formules: [F("Faire le bilan", "écran par semaine = h par jour × 7", "4,5 × 7 = 31,5 h"), F("Libérer du temps sans toucher au sommeil", "gain = (4,5 − 1,5) h × 7", "3 × 7 = 21 h libérées → au moins 15 h de révision"), F("Répartir selon les coefficients", "h matière = 15 × coef ÷ 15", "philo 5 h · français 4 h · anglais 3 h · histoire-géo 3 h")]
+    formules: [F("Faire le bilan", "écran par semaine = h par jour × 7", "4,5 × 7 = 31,5 h"), F("Libérer du temps sans toucher au sommeil", "gain = (4,5 − 1,5) h × 7", "3 × 7 = 21 h libérées, partagées entre le sommeil et la révision"), F("Répartir selon les coefficients", "h matière = 15 × coef ÷ 15", "philo 5 h · français 4 h · anglais 3 h · histoire-géo 3 h")]
   });
 
   /* ═══════════ Tle ORIENTATION — PRÉPARER LE BAC ═══════════ */
@@ -156,7 +156,7 @@
   /* ═══════════ Tle PHILOSOPHIE — LES PASSIONS ═══════════ */
   enrichir("tle-philo-passions", {
     blocs: [[0, formule("émotion = choc bref et intense · passion = inclination durable, exclusive, qui oriente toute la vie") + ex("La colère d'un supporter après un but : émotion. L'amour du football qui organise toutes ses journées : passion.")],
-      [1, ex("Junior ne pense plus qu'au jeu vidéo, néglige ses devoirs et trouve des excuses à tout ; Sali, passionnée de musique, répète des heures et joue au festival du lycée.", "Mêmes signes, deux destins") + astuce("Exclusivité, cristallisation, aveuglement : reconnais ces trois mots dans un sujet et tu sauras que l'on parle de passion.")]],
+      [1, ex("Junior ne pense plus qu'aux paris, néglige ses devoirs et trouve des excuses à tout ; Sali, passionnée de musique, répète des heures et joue au festival de Garoua.", "Mêmes signes, deux destins") + astuce("Exclusivité, cristallisation, aveuglement : reconnais ces trois mots dans un sujet et tu sauras que l'on parle de passion.")]],
     formules: [F("Distinguer", "passion (durable, exclusive) ≠ émotion (brève)", "le jeu de Junior dure des mois : passion"), F("Repérer les manifestations", "exclusivité + cristallisation + aveuglement", "Junior et Sali : mêmes signes"), F("Juger", "servitude si la passion gouverne la raison ; grandeur si la raison la gouverne", "Junior : servitude · Sali : grandeur (Hegel)")]
   });
 
