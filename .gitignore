@@ -219,3 +219,5 @@ premier_cycle/_sources/
 
 # Illustrations des annales (photos de documents des sujets)
 !/ressources/annales/img/*.jpg
+# Apprendre : leçons par paquets, fabriquées par la CI (tools/build_apprendre_leger.cjs)
+/apprendre/leger/

@@ -27,7 +27,7 @@ const ctx = { console, VRT: {}, VRT_LECONS: {} }; ctx.window = ctx; vm.createCon
 for (const f of ["lecons.js", ...fs.readdirSync(A).filter(f => /^apercus-.*\.js$/.test(f)).sort()]) vm.runInContext(fs.readFileSync(path.join(A, f), "utf8"), ctx, { filename: f });
 const cle = id => id.replace(/^(1re|tle|2nde)-[acd]-/, "$1-"), ids = {};
 Object.entries(ctx.VRT_LECONS).forEach(([id, l]) => { [id, cle(id)].forEach(k => { ids[k] = Math.max(ids[k] || 0, (l.parties || []).length); }); });
-const REGLES = [], placer = (v, n, qui) => { const l = v.split(/\s+/).map(x => { const m = x.match(/^(?:(\d+):)?(.+)$/), p = +(m[1] || 0); if (!B[m[2]]) err.push(qui + " : photo inconnue " + m[2]); if (n && p >= n) err.push(qui + " : partie " + p + " absente"); return [p, m[2]]; }); if (l.length > 4) err.push(qui + " : plus de 4 photos"); return l; };
+const REGLES = [], placer = (v, n, qui) => { const l = v.split(/\s+/).map(x => { const m = x.match(/^(?:(\d+):)?(.+)$/), p = +(m[1] || 0); if (!B[m[2]]) err.push(qui + " : photo inconnue " + m[2]); if (n && p >= n) err.push(qui + " : partie " + p + " absente"); return [p, m[2]]; }); if (l.length > 6) err.push(qui + " : plus de 6 photos"); return l; };
 lignes("lecons.txt").forEach(x => {
   const r = x[0].match(/^([a-z ]+) ~ (.+)$/), v = x[1] || "";
   if (r) return REGLES.push({ m: r[1].split(" "), re: new RegExp(r[2], "i"), v, n: 0, t: x[0] });

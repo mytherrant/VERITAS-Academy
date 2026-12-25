@@ -5191,6 +5191,86 @@
   "w": 700,
   "h": 440
  },
+ "radiologue": {
+  "aut": "The Medical Futurist editors",
+  "lic": "CC BY 4.0",
+  "lurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Radiologist_interpreting_MRI.jpg",
+  "w": 640,
+  "h": 427
+ },
+ "calcaire-coquilles": {
+  "aut": "Lumasella",
+  "lic": "CC BY-SA 3.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bivalve_coquina_limestone_Odessa.jpg",
+  "w": 640,
+  "h": 480
+ },
+ "coeur-mouton": {
+  "aut": "brittgow",
+  "lic": "CC BY 2.0",
+  "lurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sheep%27s_heart_ready_for_dissection_(4782577484).jpg",
+  "w": 640,
+  "h": 480
+ },
+ "tension": {
+  "aut": "myUpchar",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_woman_suffering_from_Hypertension_getting_her_blood_pressure_checked.png",
+  "w": 640,
+  "h": 410
+ },
+ "neurones": {
+  "aut": "Jason Snyder",
+  "lic": "CC BY 2.0",
+  "lurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:4-week-old_neurons_(7184654817).jpg",
+  "w": 640,
+  "h": 640
+ },
+ "nodosite": {
+  "aut": "Ninjatacoshell",
+  "lic": "CC BY-SA 3.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Closeup_of_a_Dissected_Medicago_Root_Nodule_1.JPG",
+  "w": 640,
+  "h": 424
+ },
+ "feuille-mousse": {
+  "aut": "KarlGaff",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bryophyte_Leaf_Cells.jpg",
+  "w": 640,
+  "h": 401
+ },
+ "test-vih": {
+  "aut": "Wambui Mash",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hiv_and_syphilis_test_kit.jpg",
+  "w": 415,
+  "h": 640
+ },
+ "esclave-age": {
+  "aut": "Anna Wuhrmann",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Old_slave,_in_Cameroon_(IMP-DEFAP_CMCFGB-CP010_2).jpg",
+  "w": 469,
+  "h": 640
+ },
+ "niebe": {
+  "aut": "MakaLeanne",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cow_peas._Indumba.jpg",
+  "w": 480,
+  "h": 640
+ },
  "arachide": {
   "aut": "Eric Freyssinge",
   "lic": "CC BY-SA 4.0",

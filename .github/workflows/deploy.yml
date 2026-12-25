@@ -1147,6 +1147,8 @@ jobs:
           # (la séquence est affichée sur chaque lien). Une photo sans crédit ou une leçon inconnue arrête tout.
           node tools/build_apprendre_photos.cjs
           node tools/build_apprendre_liens.cjs
+          # Chargement léger (25/12/2026) : apprendre/leger/ n'est pas versionné, il naît ici, APRÈS toute leçon.
+          node tools/build_apprendre_leger.cjs
           # Interro express (16/12/2026) : leçons interrogeables, APRÈS les séquences.
           node tools/interro_lecons.cjs
           # Évaluation par lien (03/12/2026) : catalogue des épreuves publiables
@@ -1617,7 +1619,7 @@ jobs:
           #    depuis apprendre/_src/ : les sources restent dans le dépôt, hors ligne.
           #    ÉCHEC BRUYANT si un fichier manque : les quatre pages les chargent tous.
           if [ -d apprendre ]; then
-            for f in index.html niveau.html bilan.html niveau.css niveau-moteur.js battle.html battle.css matiere.html lecon.html manuel.html ressources.html labo.html notes.html ressources.js verrou.js labo.js charge.js apprendre.css jeu.css commun.js jeu.js calendrier.js lecons.js progressions.js scenes.js atelier.js tuteur.js photos.js liens.js; do
+            for f in index.html niveau.html bilan.html niveau.css niveau-moteur.js battle.html battle.css matiere.html lecon.html manuel.html ressources.html labo.html notes.html ressources.js verrou.js labo.js leger.js charge.js apprendre.css jeu.css commun.js jeu.js calendrier.js lecons.js progressions.js scenes.js atelier.js tuteur.js photos.js liens.js; do
               if [ ! -f "apprendre/$f" ]; then
                 echo "::error title=Apprendre incomplet::apprendre/$f manque (régénérez avec 'python tools/build_apprendre.py'). Déploiement ANNULÉ."
                 exit 1
@@ -1646,6 +1648,8 @@ jobs:
             done
             # Photos libres de droits des leçons (24/12/2026) : photos.js est régénéré plus haut.
             cp -r apprendre/photos deploy/apprendre/
+            # Leçons par paquets (25/12/2026) : sans ce dossier, les pages se replient sur lecons.js (lent mais complet).
+            cp -r apprendre/leger deploy/apprendre/
             echo "  ✓ apprendre/ ($(ls deploy/apprendre | wc -l) fichiers)"
           fi
 
