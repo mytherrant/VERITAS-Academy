@@ -4726,5 +4726,469 @@
   "page": "https://commons.wikimedia.org/wiki/File:Mouton_sur_la_route_de_Entrevaux_a_Annot_0566.JPG",
   "w": 540,
   "h": 405
+ },
+ "parmenide": {
+  "aut": "Sergio Spolti",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Busto_di_Parmenide_(cropped).jpg",
+  "w": 566,
+  "h": 688
+ },
+ "levinas": {
+  "aut": "Bracha L. Ettinger",
+  "lic": "CC BY-SA 2.5",
+  "lurl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Emmanuel_Levinas.jpg",
+  "w": 480,
+  "h": 688
+ },
+ "mill": {
+  "aut": "London Stereoscopic Company",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:John_Stuart_Mill_by_London_Stereoscopic_Company,_c1870.jpg",
+  "w": 548,
+  "h": 688
+ },
+ "bentham": {
+  "aut": "Henry William Pickersgill",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Jeremy_Bentham_by_Henry_William_Pickersgill.jpg",
+  "w": 466,
+  "h": 688
+ },
+ "montesquieu": {
+  "aut": "After Jacques-Antoine Dassier",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Charles_Montesquieu.jpg",
+  "w": 569,
+  "h": 688
+ },
+ "locke": {
+  "aut": "Godfrey Kneller",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Godfrey_Kneller_-_Portrait_of_John_Locke_(Hermitage).jpg",
+  "w": 565,
+  "h": 688
+ },
+ "ptahhotep": {
+  "aut": "Zunkir",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Papyrus_Prisse_187.jpg",
+  "w": 620,
+  "h": 232
+ },
+ "cajal": {
+  "aut": "Original photo is anonymous although published by Clark University in ",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Santiago_Ram%C3%B3n_y_Cajal_(1852-1934)_portrait_(restored).jpg",
+  "w": 506,
+  "h": 688
+ },
+ "irm": {
+  "aut": "Asnaebsa",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:MRI_of_Human_Brain.jpg",
+  "w": 642,
+  "h": 688
+ },
+ "coccinelle": {
+  "aut": "Francisco Welter-Schultes",
+  "lic": "CC0",
+  "lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Coccinella-septempunctata-15-fws.jpg",
+  "w": 800,
+  "h": 592
+ },
+ "sorgho": {
+  "aut": "Paresh Jai from Nairobi, Kenya",
+  "lic": "CC BY 2.0",
+  "lurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ugali_%26_Sukuma_Wiki.jpg",
+  "w": 576,
+  "h": 380
+ },
+ "homo-erectus": {
+  "aut": "Eduard Pop et al.",
+  "lic": "CC BY 4.0",
+  "lurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Java_Man_holotype.jpg",
+  "w": 451,
+  "h": 688
+ },
+ "bus": {
+  "aut": "Frank Hank",
+  "lic": "CC BY-SA 3.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:People_waiting_at_bus_stop.jpg",
+  "w": 700,
+  "h": 549
+ },
+ "juge": {
+  "aut": "Jonathunder",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:CourtGavel.JPG",
+  "w": 464,
+  "h": 464
+ },
+ "rousseau-emile": {
+  "aut": "Jean-Jacques Rousseau (1712-1778)",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:EmileTitle.jpeg",
+  "w": 394,
+  "h": 688
+ },
+ "fer": {
+  "aut": "Sokolikmawwer0",
+  "lic": "CC BY-SA 3.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Teal_and_white_electric_steam_iron_-_side_view.jpg",
+  "w": 800,
+  "h": 471
+ },
+ "pavot": {
+  "aut": "tanja niggendijker from apeldoorn, the netherlands",
+  "lic": "CC BY 2.0",
+  "lurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Papaver_somniferum_flowers.jpg",
+  "w": 800,
+  "h": 683
+ },
+ "tabac": {
+  "aut": "Jom / Joachim Müllerchen",
+  "lic": "CC BY 2.5",
+  "lurl": "https://creativecommons.org/licenses/by/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Tabak_P9290021.JPG",
+  "w": 515,
+  "h": 688
+ },
+ "curare": {
+  "aut": "Bentley et Trimen, Wellcome Collection",
+  "lic": "CC BY 4.0",
+  "lurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:R._Bentley_%26_H._Trimen,_Medicinal_Plants_Wellcome_L0019166.jpg",
+  "w": 415,
+  "h": 602
+ },
+ "cafe-grains": {
+  "aut": "MarkSweep",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans.jpg",
+  "w": 700,
+  "h": 525
+ },
+ "laetoli": {
+  "aut": "Fidelis T Masao and colleagues",
+  "lic": "CC BY 4.0",
+  "lurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Test-pit_L8_at_Laetoli_Site_S.jpg",
+  "w": 356,
+  "h": 533
+ },
+ "dmanisi": {
+  "aut": "Muhranoff",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:D4500.jpg",
+  "w": 800,
+  "h": 578
+ },
+ "purkinje": {
+  "aut": "Santiago Ramón y Cajal",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg",
+  "w": 588,
+  "h": 688
+ },
+ "levi-strauss": {
+  "aut": "UNESCO/Michel Ravassard",
+  "lic": "CC BY 3.0",
+  "lurl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Levi-strauss_260_(cropped2).jpg",
+  "w": 551,
+  "h": 688
+ },
+ "popper": {
+  "aut": "Franz Barta",
+  "lic": "No restrictions",
+  "lurl": "https://www.flickr.com/commons/usage/",
+  "page": "https://commons.wikimedia.org/wiki/File:Karl_Popper.jpg",
+  "w": 537,
+  "h": 688
+ },
+ "apollinaire": {
+  "aut": "",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Guillaume_Apollinaire_foto.jpg",
+  "w": 452,
+  "h": 688
+ },
+ "pont-mirabeau": {
+  "aut": "ignis",
+  "lic": "CC BY-SA 3.0",
+  "lurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Pont_Mirabeau_Paris_FRA_002.JPG",
+  "w": 760,
+  "h": 507
+ },
+ "lamartine": {
+  "aut": "François Gérard",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Alphonse_de_Lamartine_par_Fran%C3%A7ois_G%C3%A9rard.jpg",
+  "w": 539,
+  "h": 688
+ },
+ "rimbaud": {
+  "aut": "Étienne Carjat",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Rimbaud.PNG",
+  "w": 523,
+  "h": 688
+ },
+ "gautier": {
+  "aut": "Nadar",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Th%C3%A9ophile_Gautier_by_Nadar_c1856-1.jpg",
+  "w": 552,
+  "h": 688
+ },
+ "camus": {
+  "aut": "Photograph by United Press International",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Albert_Camus,_gagnant_de_prix_Nobel,_portrait_en_buste,_pos%C3%A9_au_bureau,_faisant_face_%C3%A0_gauche,_cigarette_de_tabagisme.jpg",
+  "w": 573,
+  "h": 688
+ },
+ "racine": {
+  "aut": "After Jean-Baptiste Santerre",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_de_Jean_Racine_d%27apr%C3%A8s_Jean-Baptiste_Santerre.jpg",
+  "w": 638,
+  "h": 653
+ },
+ "corneille": {
+  "aut": "After Charles Le Brun",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Pierre_Corneille_2.jpg",
+  "w": 685,
+  "h": 688
+ },
+ "la-fontaine": {
+  "aut": "Hyacinthe Rigaud",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Jean_de_La_Fontaine.PNG",
+  "w": 538,
+  "h": 688
+ },
+ "diderot": {
+  "aut": "",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Denis_Diderot_by_Louis-Michel_van_Loo.jpg",
+  "w": 551,
+  "h": 688
+ },
+ "dumas": {
+  "aut": "Nadar",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Nadar_-_Alexander_Dumas_p%C3%A8re_(1802-1870)_-_Google_Art_Project_2.jpg",
+  "w": 522,
+  "h": 688
+ },
+ "verne": {
+  "aut": "Étienne Carjat / Adam Cuerden",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Jules_Verne_by_%C3%89tienne_Carjat.jpg",
+  "w": 485,
+  "h": 688
+ },
+ "albatros": {
+  "aut": "JJ Harrison (https://www.jjharrison.com.au/)",
+  "lic": "CC BY-SA 3.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Diomedea_exulans_-_SE_Tasmania.jpg",
+  "w": 800,
+  "h": 533
+ },
+ "mongo-beti": {
+  "aut": "Stollama",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mongo_Beti.jpg",
+  "w": 412,
+  "h": 541
+ },
+ "balzac": {
+  "aut": "Louis-Auguste Bisson",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:%E5%A5%A5%C2%B7%E5%B7%B4%E5%B0%94%E6%89%8E%E5%85%8B.png",
+  "w": 516,
+  "h": 688
+ },
+ "flaubert": {
+  "aut": "Nadar",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Gustave_Flaubert.jpg",
+  "w": 624,
+  "h": 688
+ },
+ "maupassant": {
+  "aut": "Nadar",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Maupassant_par_Nadar.jpg",
+  "w": 489,
+  "h": 688
+ },
+ "ronsard": {
+  "aut": "Benjamin Foulon",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_de_Ronsard_par_Benjamin_Foulon.jpg",
+  "w": 454,
+  "h": 688
+ },
+ "la-bruyere": {
+  "aut": "Élisabeth Louise Vigée Le Brun / After Pierre Drevet / After Jean Dieu",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Jean_de_la_Bruy%C3%A8re_-_Versailles_MV_2940.png",
+  "w": 568,
+  "h": 688
+ },
+ "beaumarchais": {
+  "aut": "JackyM59",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Pierre-Augustin_Caron_de_Beaumarchais_par_Jean-Marc_Nattier.jpg",
+  "w": 538,
+  "h": 688
+ },
+ "stendhal": {
+  "aut": "Olof Johan Södermark",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Stendhal.jpg",
+  "w": 537,
+  "h": 688
+ },
+ "musset": {
+  "aut": "Charles Landelle",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Alfred_de_Musset.jpg",
+  "w": 540,
+  "h": 688
+ },
+ "eluard": {
+  "aut": "Studio Harcourt",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Eluard_Harcourt_1945.jpg",
+  "w": 467,
+  "h": 650
+ },
+ "mariama-ba": {
+  "aut": "",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Mariama_B%C3%A2_vers_1958_Unesco_Domaine_public.jpg",
+  "w": 407,
+  "h": 542
+ },
+ "birago-diop": {
+  "aut": "Thierno I. Kane",
+  "lic": "CC BY-SA 3.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Birago_sketch_tik.jpg",
+  "w": 516,
+  "h": 688
+ },
+ "chabaka": {
+  "aut": "Sanjay ach",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Shabaka_Stone_at_the_British_Museum.jpg",
+  "w": 800,
+  "h": 521
+ },
+ "antigone": {
+  "aut": "Nikiforos Lytras",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Lytras_nikiforos_antigone_polynices.jpeg",
+  "w": 800,
+  "h": 544
+ },
+ "spinoza": {
+  "aut": "anonymous",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Spinoza.jpg",
+  "w": 592,
+  "h": 688
+ },
+ "hume": {
+  "aut": "Allan Ramsay",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:David_Hume_Ramsay.jpg",
+  "w": 568,
+  "h": 688
+ },
+ "durkheim": {
+  "aut": "",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:%C3%89mile_Durkheim.jpg",
+  "w": 506,
+  "h": 688
+ },
+ "arendt": {
+  "aut": "Barbara Niggl Radloff",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hannah_Arendt_auf_dem_1._Kulturkritikerkongress,_Barbara_Niggl_Radloff,_FM-2019-1-5-9-16_(cropped).jpg",
+  "w": 496,
+  "h": 653
+ },
+ "tocqueville": {
+  "aut": "Théodore Chassériau",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Alexis_de_Tocqueville.jpg",
+  "w": 509,
+  "h": 688
+ },
+ "pesee-coeur": {
+  "aut": "Hunefer",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:El_pesado_del_coraz%C3%B3n_en_el_Papiro_de_Hunefer.jpg",
+  "w": 700,
+  "h": 440
  }
 }

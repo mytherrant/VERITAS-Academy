@@ -641,3 +641,76 @@ limbe | Limbe et sa baie, au pied des montagnes, dans le Sud-Ouest. | Quels mét
 ngaoundere | Une rue de Ngaoundéré, dans l'Adamaoua. | Que montre l'immeuble du fond ? | La ville construit en hauteur : elle grandit et se densifie.
 tilapia-nil | Un tilapia du Nil. | Pourquoi plaît-il aux pisciculteurs ? | Il est robuste, mange de tout et grandit bien en étang.
 transhumance | Un troupeau de moutons en transhumance, dans le sud de la France. | Que montre la voiture arrêtée ? | La transhumance existe aussi en Europe, et il faut y partager l'espace.
+
+# ── Philosophie, SVT, ESF, 24/12 ──
+parmenide | Un buste de Parménide, à Velia (l'ancienne Élée), en Italie. | Que défend ce penseur face à Héraclite ? | L'être est, il ne change pas : le mouvement que montrent nos sens est trompeur.
+levinas | Emmanuel Levinas, en 1991. | Que veut dire pour lui « le visage d'autrui » ? | Un appel : devant l'autre, je suis responsable avant même de le connaître.
+mill | John Stuart Mill, vers 1870. | Que change-t-il à l'utilitarisme de Bentham ? | Il distingue la qualité des plaisirs, et pas seulement leur quantité.
+bentham | Jeremy Bentham, peint par Henry William Pickersgill. | Quel est le critère de sa morale ? | Le plus grand bonheur du plus grand nombre.
+montesquieu | Montesquieu, portrait du XVIIIe siècle. | Pourquoi veut-il séparer les pouvoirs ? | Pour que le pouvoir arrête le pouvoir et que personne ne puisse en abuser.
+locke | John Locke, peint par Godfrey Kneller en 1697. | À quoi sert l'État selon lui ? | À protéger la vie, la liberté et les biens de chacun.
+ptahhotep | Le papyrus Prisse, qui conserve les maximes de Ptahhotep. | Pourquoi est-ce un document rare ? | Il transmet un enseignement moral écrit en Égypte environ quatre mille ans avant nous.
+rousseau-emile | La page de titre de l'Émile, de Rousseau, en 1762. | De quoi parle ce livre ? | De l'éducation : comment former un être humain sans étouffer sa nature.
+cajal | Santiago Ramón y Cajal, en 1899. | Qu'a-t-il montré au microscope ? | Le tissu nerveux est fait de cellules séparées, les neurones, qui communiquent entre elles.
+irm | Une coupe du cerveau obtenue par IRM. | Que permet cette image sans opérer ? | De voir l'intérieur du cerveau et d'y chercher une lésion.
+coccinelle | Une coccinelle à sept points. | Pourquoi l'appelle-t-on « l'amie du jardinier » ? | Elle mange les pucerons : c'est un exemple de lutte biologique.
+homo-erectus | Les fossiles de Java, premiers restes décrits d'Homo erectus : dent, calotte crânienne et fémur. | Que révèle le long fémur droit ? | Cet être humain ancien marchait debout.
+sorgho | Une boule de farine de maïs et des légumes verts, au Kenya. | Quels rôles nutritifs reconnais-tu ? | La farine donne l'énergie ; les légumes apportent vitamines et fibres. Il manque un aliment riche en protéines.
+fer | Un fer à repasser électrique et son bouton de réglage. | Que faut-il lire avant de s'en servir ? | L'étiquette du vêtement : le nombre de points indique la chaleur permise.
+juge | Un marteau de président de séance et un registre de tribunal, aux États-Unis. | Que symbolisent ces deux objets ? | L'autorité qui décide et la règle écrite qui garde la trace.
+bus | Des voyageurs attendent à un arrêt d'autobus, dans l'État de New York, en 2014. | Que montre leur position ? | Ils forment une file sur le trottoir, à l'écart de la chaussée.
+bus@en | People waiting at a bus stop in New York State, in 2014. | Where are they? Use two prepositions. | They are at the bus stop, on the pavement, next to the shelter.
+
+# ── SVT Tle D et philosophie, 24/12 ──
+pavot | Le pavot à opium : ses capsules vertes contiennent un latex d'où l'on tire la morphine. | Comment agit la morphine sur la synapse ? | Elle imite les endorphines : elle se fixe sur leurs récepteurs et calme la douleur.
+tabac | Un pied de tabac en fleur. | Quelle molécule du tabac agit sur les synapses ? | La nicotine : elle active certains récepteurs de l'acétylcholine et crée vite une dépendance.
+curare | Une liane d'Amérique du Sud dont on tirait un curare, dessinée dans un livre de plantes médicinales. | Pourquoi ce poison paralyse-t-il ? | Il occupe les récepteurs de l'acétylcholine sur le muscle, sans les activer.
+cafe-grains | Des grains de café torréfiés. | Pourquoi le café tient-il éveillé ? | La caféine bloque les récepteurs de l'adénosine, le signal de la fatigue.
+laetoli | Des empreintes de pas conservées dans la cendre durcie, à Laetoli, en Tanzanie. | Que prouvent-elles ? | Des êtres marchaient debout il y a environ 3,7 millions d'années.
+dmanisi | Un crâne de Dmanisi, en Géorgie, exposé au musée de Tbilissi. | Que nous apprend son âge, environ 1,8 million d'années ? | Des humains anciens étaient déjà sortis d'Afrique à cette époque.
+purkinje | Des neurones du cervelet dessinés par Santiago Ramón y Cajal. | Pourquoi ces branches sont-elles si nombreuses ? | Chaque dendrite reçoit des synapses : le neurone additionne tous ces messages.
+levi-strauss | Claude Lévi-Strauss, en 2005. | Que montre cet anthropologue sur les peuples dits « sauvages » ? | Toute société humaine a des règles et une culture : aucune ne vit à l'état de nature.
+popper | Karl Popper, vers 1980. | À quoi reconnaît-il une théorie scientifique ? | Elle peut être réfutée : on sait quelle observation la rendrait fausse.
+
+# ── Écrivains, 24/12 ──
+apollinaire | Guillaume Apollinaire en uniforme, au printemps 1916, après une blessure à la tête. | Quel recueil publie-t-il en 1913 ? | Alcools, où se trouve « Le Pont Mirabeau ». Il en supprime toute la ponctuation.
+pont-mirabeau | Le pont Mirabeau, sur la Seine, à Paris. | Que devient cette eau qui coule dans le poème d'Apollinaire ? | L'image du temps et de l'amour qui s'en vont.
+lamartine | Alphonse de Lamartine, peint par François Gérard. | Quel mouvement ouvre-t-il en France avec les Méditations poétiques (1820) ? | Le romantisme : le poète y dit ses sentiments, comme dans « Le Lac ».
+rimbaud | Arthur Rimbaud vers dix-sept ans, photographié par Étienne Carjat. | Que doit devenir le poète, selon lui ? | Un « voyant », qui montre ce que l'habitude cache.
+gautier | Théophile Gautier, photographié par Nadar vers 1856. | Quelle idée défend-il ? | L'art pour l'art : une œuvre n'a pas besoin d'être utile pour être belle.
+camus | Albert Camus, prix Nobel de littérature en 1957. | Quel roman l'a fait connaître en 1942 ? | L'Étranger.
+racine | Jean Racine, d'après Jean-Baptiste Santerre. | Quel genre a fait sa gloire ? | La tragédie en alexandrins : Andromaque, Britannicus, Phèdre.
+corneille | Pierre Corneille, d'après Charles Le Brun. | Quel choix déchire Rodrigue dans Le Cid ? | L'amour pour Chimène ou l'honneur de son père.
+la-fontaine | Jean de La Fontaine, peint par Hyacinthe Rigaud. | Pourquoi fait-il parler des animaux ? | Pour instruire et critiquer les hommes en amusant.
+diderot | Denis Diderot, peint par Louis-Michel van Loo en 1767. | Quelle grande œuvre collective a-t-il dirigée ? | L'Encyclopédie, avec d'Alembert.
+dumas | Alexandre Dumas, photographié par Nadar. | Quel roman d'aventures publie-t-il en 1844 ? | Les Trois Mousquetaires.
+verne | Jules Verne, photographié par Étienne Carjat. | Que mêle-t-il dans ses romans ? | Le voyage, l'aventure et les découvertes de la science.
+albatros | Un albatros hurleur posé sur la mer, au large de la Tasmanie. | Pourquoi Baudelaire lui compare-t-il le poète ? | Superbe en vol, maladroit au sol : le poète vit mal parmi ceux qui se moquent de lui.
+mongo-beti | L'écrivain camerounais Mongo Beti (1932-2001), sur une affiche. | Que dénonce-t-il dans Ville cruelle (1954) ? | L'injustice de la ville coloniale.
+balzac | Honoré de Balzac, daguerréotype de Louis-Auguste Bisson, en 1842. | Quel titre réunit ses romans ? | La Comédie humaine, un tableau de toute la société.
+flaubert | Gustave Flaubert, photographié par Nadar. | Quel roman lui valut un procès en 1857 ? | Madame Bovary.
+maupassant | Guy de Maupassant, photographié par Nadar. | Dans quel genre bref excelle-t-il ? | La nouvelle, comme La Parure ou Boule de suif.
+ronsard | Pierre de Ronsard, dessiné par Benjamin Foulon. | À quel groupe de poètes du XVIe siècle appartient-il ? | La Pléiade, avec Du Bellay.
+la-bruyere | Jean de La Bruyère. | Que peint-il dans Les Caractères (1688) ? | Les défauts des hommes et de la société de son temps, par des portraits.
+beaumarchais | Beaumarchais, peint par Jean-Marc Nattier. | Quel valet ose critiquer son maître dans ses comédies ? | Figaro.
+stendhal | Stendhal, peint par Olof Johan Södermark. | Quel roman publie-t-il en 1830 ? | Le Rouge et le Noir, l'ascension et la chute de Julien Sorel.
+musset | Alfred de Musset, peint par Charles Landelle. | À quel mouvement appartient-il ? | Le romantisme : il chante la passion et la douleur.
+eluard | Paul Éluard, photographié en 1945 par le studio Harcourt. | Pourquoi son poème « Liberté » a-t-il compté en 1942 ? | Il circulait en secret et donnait du courage sous l'Occupation.
+birago-diop | L'écrivain sénégalais Birago Diop, dessiné par Thierno I. Kane. | D'où viennent Les Contes d'Amadou Koumba (1947) ? | Des récits oraux d'un griot, qu'il met par écrit en français.
+mariama-ba | L'écrivaine sénégalaise Mariama Bâ, vers 1958. | De quoi parle Une si longue lettre (1979) ? | Une veuve y raconte sa vie, la polygamie et sa volonté d'être libre.
+chabaka | La pierre de Chabaka (Égypte, vers 710 avant J.-C.), au British Museum. | D'où viennent les traits en étoile gravés au centre ? | La pierre a servi de meule : une partie du texte, qui raconte la création du monde par la pensée et la parole de Ptah, a été effacée.
+pesee-coeur | La pesée du cœur, papyrus de Hounefer (vers 1275 avant J.-C.). | Que met-on dans les deux plateaux ? | Le cœur du mort et la plume de Maât. Un cœur juste ne pèse pas plus lourd que la vérité.
+antigone | Antigone devant le corps de Polynice, peinture de Nikiforos Lytras (1865). | Quelles deux lois s'opposent ici ? | L'ordre du roi Créon, qui interdit d'enterrer Polynice, et la loi non écrite qui oblige à honorer ses morts.
+spinoza | Le philosophe Baruch Spinoza, portrait anonyme, vers 1665. | Pourquoi nous croyons-nous libres, selon lui ? | Parce que nous connaissons nos désirs, mais ignorons les causes qui les produisent.
+hume | Le philosophe écossais David Hume, peint par Allan Ramsay (1766). | Le soleil se lèvera-t-il demain ? | Nous l'attendons par habitude : le passé ne le prouve pas de façon absolue. C'est la limite de l'induction.
+durkheim | Le sociologue français Émile Durkheim. | Agissons-nous toujours seuls ? | Non : la société nous transmet des règles et exerce sur nous une contrainte que nous sentons rarement.
+arendt | La philosophe Hannah Arendt en 1958, par Barbara Niggl Radloff. | Quel type de régime a-t-elle étudié ? | Le totalitarisme, qui veut dominer toute la vie par l'idéologie et la terreur.
+tocqueville | Alexis de Tocqueville, peint par Théodore Chassériau (1850). | Quel danger voit-il dans la démocratie ? | La tyrannie de la majorité, qui peut étouffer les avis minoritaires.
+decharge@en | An open dump in Canada, full of plastic waste. | What would you do if you were the Minister of Environment? | If I were the Minister, I would ban plastic bags. The situation is imaginary: second conditional.
+cacao@en | Cocoa pods growing on a tree. | Who picks them? Do we need to say it? | The pods are picked by hand. We do not say who picks them, because the action matters more: passive voice.
+kribi@en | The seaside at Kribi. | What must we do to keep a beach clean? | We must take our rubbish home. We mustn't leave plastic on the sand.
+pecheurs-kribi@en | Fishermen near Kribi. | The radio said: "Fishermen must stay on shore." How do you report it? | The radio said that fishermen had to stay on shore.
+pepiniere@en | A plant nursery in the United States. | Join the sentences: "This is a nursery. It sells young plants." | "This is a nursery which sells young plants." We use "which" or "that" for things.
+football@en | A football match. | Why would you join a sports club? | To keep fit and to make friends: "to" introduces a purpose.
+embouteillage@en | A traffic jam in New York, 2011. | What has changed for someone who grew up in a village? | He used to walk to the river. Now he is getting used to the noise of the town.
+classe-cameroun@en | Pupils sharing a tablet in Cameroon, 2021. | How would you ask the principal to use this room on Saturday? | Could we use this classroom on Saturday, please?
