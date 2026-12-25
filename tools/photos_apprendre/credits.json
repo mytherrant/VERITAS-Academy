@@ -5190,5 +5190,157 @@
   "page": "https://commons.wikimedia.org/wiki/File:El_pesado_del_coraz%C3%B3n_en_el_Papiro_de_Hunefer.jpg",
   "w": 700,
   "h": 440
+ },
+ "arachide": {
+  "aut": "Eric Freyssinge",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Champ_d%27arachide_(Cameroun).jpg",
+  "w": 520,
+  "h": 390
+ },
+ "athenes": {
+  "aut": "Raphael",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
+  "w": 600,
+  "h": 466
+ },
+ "averroes": {
+  "aut": "Andrea di Bonaiuto",
+  "lic": "Public domain",
+  "lurl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:AverroesColor.jpg",
+  "w": 330,
+  "h": 259
+ },
+ "boulangerie": {
+  "aut": "SarahTz",
+  "lic": "CC BY 2.0",
+  "lurl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Baguettes_stall,_Dschang,_Cameroon.jpg",
+  "w": 520,
+  "h": 390
+ },
+ "bureau-vote": {
+  "aut": "Simbanematick",
+  "lic": "CC BY 4.0",
+  "lurl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Femme_de_bureaux_de_vote.jpg",
+  "w": 960,
+  "h": 640
+ },
+ "cacaoyere": {
+  "aut": "Eric Freyssinge",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cacaoy%C3%A8re_(Cameroun).jpg",
+  "w": 600,
+  "h": 450
+ },
+ "camrail": {
+  "aut": "Simbanematick",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Garage_locomotive_et_ravitaillement_CAMRAIL.jpg",
+  "w": 960,
+  "h": 640
+ },
+ "cuir-zahab": {
+  "aut": "Simbanematick",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ange_Patritia_DEMGNE_promotrice_de_la_sandale_Zahab_made_In_Cameroon.jpg",
+  "w": 840,
+  "h": 560
+ },
+ "defile-eleves": {
+  "aut": "Happiraphael",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:El%C3%A8ves_au_d%C3%A9fil%C3%A9.jpg",
+  "w": 720,
+  "h": 480
+ },
+ "ecole-paille": {
+  "aut": "WILLAV-FR",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:CAM-Sur_la_route_Bagno-Foumban-Ecole_en_paille.jpg",
+  "w": 520,
+  "h": 390
+ },
+ "ecriture-bamoun": {
+  "aut": "Albert Backer",
+  "lic": "CC BY-SA 3.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Foumban-Museum-Bamoum.jpg",
+  "w": 709,
+  "h": 820
+ },
+ "femmes-ordi": {
+  "aut": "Minette Lontsie",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:African_Women_working_on_computers.jpg",
+  "w": 960,
+  "h": 514
+ },
+ "formation-pro": {
+  "aut": "Jmbabou",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Formation_professionnelle.jpg",
+  "w": 840,
+  "h": 560
+ },
+ "labo-lycee": {
+  "aut": "Agbor2017",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Students_in_Science_Laboratory_01.jpg",
+  "w": 960,
+  "h": 540
+ },
+ "lavage-mains": {
+  "aut": "Minette Lontsie",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dispositif_de_lavage_de_mains_%C3%A0_Douala.jpg",
+  "w": 522,
+  "h": 820
+ },
+ "lele-classe": {
+  "aut": "Bile rene",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:College_Lele_a_Nkongsamba_05.jpg",
+  "w": 840,
+  "h": 471
+ },
+ "marti": {
+  "aut": "Cuba. Secretaría de Instrucción Pública y Bellas Artes.",
+  "lic": "CC0",
+  "lurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Mart%C3%AD_retrato_m%C3%A1s_conocido_Jamaica_1892.jpg",
+  "w": 432,
+  "h": 600
+ },
+ "nkouloulou": {
+  "aut": "Dohsen Margaret",
+  "lic": "CC BY-SA 4.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cameroon_Market_(Nkouloulou).jpg",
+  "w": 450,
+  "h": 600
+ },
+ "pont-wouri": {
+  "aut": "Z. NGNOGUE",
+  "lic": "CC BY-SA 3.0",
+  "lurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pont_sur_le_Wouri_Douala.JPG",
+  "w": 840,
+  "h": 558
  }
 }
