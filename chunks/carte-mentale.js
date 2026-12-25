@@ -12,7 +12,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function f1(v) { return Math.round(v * 10) / 10; }
   function couper(s, n) {
-    var mots = String(s).replace(/\s+([»:;!?])/g, "\u00a0$1").replace(/«\s+/g, "«\u00a0").split(/[ \t\n\r]+/), l = [], c = "";
+    var mots = String(s).replace(/\s+([»:;!?])/g, "\u00a0$1").replace(/«\s+/g, "«\u00a0").replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").split(/[ \t\n\r]+/), l = [], c = "";
     mots.forEach(function (m) { if (c && (c + " " + m).length > n) { l.push(c); c = m; } else c = c ? c + " " + m : m; });
     if (c) l.push(c);
     return l;
@@ -407,11 +407,18 @@
       head += "<circle cx='364' cy='" + f1(hy + 16) + "' r='6' fill='#fff'/><circle cx='365' cy='" + f1(hy + 17) + "' r='3' fill='#001136'/>";
       return svgDe("cm-etroit", Wd, hy + hh + 40, alt, B, out + dessus + head);
     }
-    var haut = B.filter(function (b, i) { return i % 2 === 0; }), bas = B.filter(function (b, i) { return i % 2 === 1; }), m = Math.max(haut.length, bas.length), x0 = 40, xh = 680, S = (xh - x0) / m, NC = Math.max(14, Math.floor((S - 130) / 8.2));
+    var haut = B.filter(function (b, i) { return i % 2 === 0; }), bas = B.filter(function (b, i) { return i % 2 === 1; }), m = Math.max(haut.length, bas.length), x0 = 40, xh = 680, S = (xh - x0) / m, NC = Math.max(16, Math.floor((S - 130) / 8.2));
     function hBras(b) { return couper(b.label, NC + 2).length * 19 + 22 + hListe(b.items, NC) + 26; }
-    var Ht = Math.max.apply(null, haut.map(hBras).concat([90])), Hb = bas.length ? Math.max.apply(null, bas.map(hBras).concat([90])) : 60, cy = Ht + 30, H = cy + Hb + 30, dessus = "";
+    var Ht = Math.max.apply(null, haut.map(hBras).concat([90])), Hb = bas.length ? Math.max.apply(null, bas.map(hBras).concat([90])) : 60, nl = function (L) { return Math.max.apply(null, L.map(function (b) { return couper(b.label, NC + 2).length; }).concat([1])); }, cy = Ht + 14 + nl(haut) * 19, H = cy + Hb + 20 + nl(bas) * 19, dessus = "";
+    /* 25/12/2026 (« texte collé sur la branche ») : pente commune à toutes les arêtes, assez raide pour que le texte de la première tienne dans le cadre */
+    var pente = .42;
+    [haut[0], bas[0]].forEach(function (b) {
+      if (!b) return;
+      var lt = Math.max.apply(null, couper(b.label, NC + 2).map(function (l) { return l.length; })) * 9 + 48, li = Math.max.apply(null, b.items.map(function (it) { return Math.max.apply(null, couper(it, NC).map(function (l) { return l.length; })); })) * 7.6;
+      pente = Math.max(.08, Math.min(pente, (x0 + S - 12 - lt / 2 - 6) / hBras(b), (x0 + S - 12 - 34 - li - 6) / hBras(b)));
+    });
     function bras(b, j, sg) {
-      var i = B.indexOf(b), bx = x0 + S * (j + 1) - 12, Lb = hBras(b) - 6, ex = bx - .42 * Lb, ey = cy - sg * Lb, Lt = couper(b.label, NC + 2), col = b.color;
+      var i = B.indexOf(b), bx = x0 + S * (j + 1) - 12, Lb = hBras(b) - 6, ex = bx - pente * Lb, ey = cy - sg * Lb, Lt = couper(b.label, NC + 2), col = b.color;
       s += "<path class='cm-t' d='M" + f1(bx) + " " + f1(cy) + " L" + f1(ex) + " " + f1(ey + sg * 8) + "' stroke='" + trait(col) + "' stroke-width='5.5' stroke-linecap='round'/>";
       var tw = Math.max.apply(null, Lt.map(function (l) { return l.length; })) * 9 + 30, lx = ex - tw / 2, ly = ey - (sg > 0 ? Lt.length * 19 + 2 : -8);
       dessus += "<g class='cm-h'><rect x='" + f1(lx) + "' y='" + f1(ly - 4) + "' width='" + f1(tw) + "' height='" + f1(Lt.length * 19 + 10) + "' rx='9' fill='" + (STYLE === "colore" ? col : "#fff") + "' stroke='" + col + "' stroke-width='2'/>";
@@ -419,8 +426,9 @@
       dessus += "</g>";
       var yy = sg > 0 ? ey + Lt.length * 19 + 30 : ey - Lt.length * 19 - 22 - hListe(b.items, NC) + 4;
       b.items.forEach(function (it) {
-        var L = couper(it, NC), xb = bx - .42 * Math.abs(cy - (yy - 5));
-        s += "<path class='cm-l' d='M" + f1(xb - 2) + " " + f1(yy - 5) + " H" + f1(xb - 18) + "' stroke='" + clair(trait(col), .3) + "' stroke-width='2'/>" + texte(xb - 24, yy, L, { t: T2, a: "end" });
+        /* le trait part de la ligne la plus proche de l'arête : la première en haut, la dernière en bas (l'arête s'éloigne vers la gauche) */
+        var L = couper(it, NC), yt = yy - 5 + (sg > 0 ? 0 : (L.length - 1) * T2 * 1.24), xb = bx - pente * Math.abs(cy - yt);
+        s += "<path class='cm-l' d='M" + f1(xb - 2) + " " + f1(yt) + " H" + f1(xb - 18) + "' stroke='" + clair(trait(col), .3) + "' stroke-width='2'/>" + texte(xb - 24, yy, L, { t: T2, a: "end" });
         yy += L.length * LH2 + 8;
       });
     }

@@ -714,3 +714,20 @@ pepiniere@en | A plant nursery in the United States. | Join the sentences: "This
 football@en | A football match. | Why would you join a sports club? | To keep fit and to make friends: "to" introduces a purpose.
 embouteillage@en | A traffic jam in New York, 2011. | What has changed for someone who grew up in a village? | He used to walk to the river. Now he is getting used to the noise of the town.
 classe-cameroun@en | Pupils sharing a tablet in Cameroon, 2021. | How would you ask the principal to use this room on Saturday? | Could we use this classroom on Saturday, please?
+
+# ── Informatique, 1re, « L'IA dans les métiers » : mêmes images, questions propres à la leçon ──
+robot@ia | Un robot industriel dans une fonderie. | Ce robot fait-il un métier ou une tâche ? | Une tâche, toujours la même. Des personnes le règlent, le surveillent et le réparent.
+ecran-facture@ia | Une facture calculée par un tableur. | Un logiciel lit 52 500 F au total hors taxes. Comment voir l'erreur ? | On refait l'addition : 10 000 + 5 000 + 10 500 = 25 500 F. Deux chiffres ont été inversés.
+serveurs@ia | Des baies de serveurs, dans une salle informatique, aux États-Unis. | Où part la photo d'une facture envoyée à une IA en ligne ? | Vers des machines comme celles-ci, souvent dans un autre pays. Il faut donc savoir qui pourra la lire.
+ecran-ia@ia | Un élève interroge un assistant d'IA (écran reconstitué). | Pourquoi l'écran affiche-t-il l'avertissement n° 4 ? | L'IA donne la réponse la plus probable, pas une réponse sûre. C'est à l'élève de vérifier dans son cours.
+# ── Photos du 25/12 (Wikimedia Commons, accord de Jacques) ──
+radiologue | Des médecins lisent des images d'IRM du cerveau. | Une IA peut signaler une tache suspecte sur ces images. Que reste-t-il à faire au médecin ? | Examiner le malade, poser le diagnostic, l'annoncer, choisir le traitement et en répondre.
+calcaire-coquilles | Un calcaire formé de coquilles soudées, près d'Odessa. | D'où vient le carbone de cette roche ? | Du CO₂ dissous dans l'eau de mer : les coquillages s'en sont servis pour bâtir leur coquille.
+coeur-mouton | Un cœur de mouton, prêt à être disséqué. | Pourquoi étudier ce cœur pour comprendre le nôtre ? | Le mouton est un mammifère : son cœur a aussi deux oreillettes et deux ventricules.
+tension | La mesure de la pression artérielle, avec un brassard et un manomètre (dessin). | Où place-t-on le brassard ? | Autour du bras, à la hauteur du cœur, la personne étant assise et au repos.
+neurones | Des neurones au microscope (en blanc), avec les noyaux des cellules voisines (en bleu). | Que sont les longs filaments blancs ? | Des dendrites, prolongements du corps cellulaire qui reçoivent les messages.
+nodosite | Une nodosité sur la racine d'une luzerne, coupée et vue de très près. | Qui vit dans cette petite boule ? | Des bactéries, les rhizobiums : elles transforment le diazote de l'air en azote utilisable par la plante.
+feuille-mousse | Les cellules d'une feuille de mousse, au microscope. | Que sont les grains verts ? | Des chloroplastes : la chlorophylle qu'ils contiennent capte l'énergie de la lumière.
+test-vih | Deux modèles de test rapide du VIH (photo recadrée). Celui de gauche cherche aussi la syphilis. | À quoi sert la zone marquée « control » ? | Elle prouve que le test a fonctionné. Si elle ne se colore pas, il faut le refaire.
+esclave-age | Une femme âgée, esclave de la reine mère Njapundunke, au royaume bamoun, entre 1911 et 1915. | Que nous apprend cette photo ? | L'esclavage existait aussi dans des royaumes du Cameroun, encore au début du XXe siècle. La légende d'origine ne donne pas le nom de cette femme.
+niebe | Des gousses fraîches de niébé dans un panier. | Pourquoi le niébé pousse-t-il bien dans un sol pauvre en azote ? | Ses racines abritent des bactéries qui captent l'azote de l'air.

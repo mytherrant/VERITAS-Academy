@@ -179,6 +179,7 @@ philo ~ cartésienne|la conscience|période moderne | descartes
 philo ~ matérialiste | marx
 philo ~ idéaliste | hegel
 philo ~ autrui|existence et la mort | sartre
+philo ~ esprit scientifique | galilee
 philo ~ logique|raisonnement|syllogisme|démonstration|jugement | aristote
 philo ~ l'état( |$)|finalité de l'état|formes de gouvernement|fondements du droit | hobbes 1:rousseau
 philo ~ violence | king
@@ -225,7 +226,9 @@ tle-francais-ngum-a-jemea-contexte | manga-bell 1:ngondo-rite
 3e-francais-synonymes-antonymes | bikutsi
 3e-anglais-speaking-other-cultures | sawa-danse
 # ── Informatique ──
-info ~ biais algorithmiques | turing
+info ~ biais algorithmiques | -
+info ~ architecture logicielle | ecran-logiciels 1:terminal
+info ~ cadre (juridique|éthique).*l'ia | justice
 info ~ système d'information|représentation des données | -
 info ~ algorithmes en javascript | ecran-js
 info ~ algorithmes en langage c | ecran-c 1:ritchie
@@ -234,7 +237,7 @@ info ~ algorigramme|organigramme|algorithm|structures (alternatives|itératives)
 info ~ systèmes informatiques et logiciels|installation et mise à jour des applications | ecran-logiciels 1:word-mise-en-forme 1:excel-moyenne 2:vlc
 info ~ échanger avec une ia|projet scolaire assisté|IA générative | ecran-ia
 info ~ intelligence artificielle | turing 1:ecran-ia
-info ~ l'ia dans les métiers|avantages.*l'ia|usages de l'ia|solution intégrant l'ia | robot 1:ecran-ia
+info ~ l'ia dans les métiers|avantages.*l'ia|usages de l'ia|solution intégrant l'ia | ecran-ia
 info ~ l'ia | turing
 info ~ composants|unité centrale|carte mère | cpu 1:ram 2:carte-mere
 info ~ périphériques | imprimante 1:souris 2:clavier
@@ -292,16 +295,19 @@ maths ~ intégrale | leibniz
 maths ~ colinéarité|quadrilat|symétrie orthogonale | geogebra
 # ── Allemand ──
 allemand ~ die stadt( |$) | cologne
+allemand ~ ökotourismus | reboisement
 allemand ~ touris | neuschwanstein
 allemand ~ feste | oktoberfest
 allemand ~ lebensmittel | bretzel
 allemand ~ literatur | goethe 1:brecht
-allemand ~ musik | tamtam-porte 1:brecht
+allemand ~ musik | tamtam-porte
 allemand ~ kulturelle leben | brecht
 allemand ~ deutsch-kamerunische | gouvernement-douala 1:telegraphe
 # ── Espagnol ──
 espagnol ~ turismo | sagrada 1:machu
 espagnol ~ dos culturas | alhambra
+espagnol ~ poema : comida | paella
+espagnol ~ saludar | -
 espagnol ~ poema | cervantes
 espagnol ~ comida|alimentaci | paella
 # ── Anglais ──
@@ -311,7 +317,8 @@ anglais ~ composition about recreational|recreational activities$|leisure activi
 # ── Orientation ──
 orientation ~ endogènes|matières littéraires|filières de l'enseignement général | bibliotheque
 orientation ~ techni(que|ques) et professionnel|matières professionnelles | soudeur 1:menuisier
-orientation ~ fonction publique|aptitudes intellectuelles | soignante-douala
+orientation ~ aptitudes intellectuelles | classe-cameroun
+orientation ~ fonction publique | soignante-douala
 orientation ~ auto-emploi|petite activité | vendeur-douala
 orientation ~ exogènes | classe-cameroun
 # ── SVT ──
@@ -333,7 +340,8 @@ svt sciences ~ premiers secours|arrêt cardiaque|porter secours | massage
 svt sciences ~ glycémie|diabète | glucometre
 svt sciences ~ spermaphytes|pollinisati | pollen
 svt sciences ~ fécondation chez les mammifères|la fécondation( |$|·) | spermatozoide
-svt sciences ~ photosynthèse|matière végétale|énergie lumineuse | stomate
+svt sciences ~ énergie lumineuse|photochimique | feuille-mousse
+svt sciences ~ photosynthèse|matière végétale | stomate
 svt sciences ~ sous serre|effet de serre | serre
 svt sciences ~ séismes|ondes sismiques | sismographe 1:haiti
 svt sciences ~ déformations souples | pli 1:faille
@@ -371,7 +379,8 @@ pct physique chimie ~ satellite | iss
 pct physique chimie ~ pendule simple | foucault
 pct physique chimie ~ condensateur | condensateur
 pct physique chimie ~ dipôles commandés|chaînes électroniques | transistor
-pct physique chimie ~ photoélectrique|compton | einstein
+pct physique chimie ~ compton | -
+pct physique chimie ~ photoélectrique | einstein
 pct physique chimie ~ rutherford|noyau atomique|3e-pct-atome|^l'atome | rutherford
 pct physique chimie ~ hydrogène | bohr
 pct physique chimie ~ radioactivité | curie
@@ -403,7 +412,7 @@ tle-a-allemand-r11 | recyclage@de
 1re-a-espagnol-r16 | telephone@es 1:classe-cameroun@es
 3e-espagnol-r08 | chefs-foumban@es 2:mousgoum@es
 3e-espagnol-r14 | classe-cameroun@es telephone@es
-tle-a-espagnol-r01 | maathai@es famille-moto@es
+tle-a-espagnol-r01 | maathai@es
 1re-it-avverbi | venise 2:colisee
 1re-it-accordo | pizza 1:joconde
 1re-zh-budan | calligraphie 1:shanghai
@@ -429,11 +438,11 @@ tle-a-sciences-r17 | hematies 1:leucocyte 2:frottis
 tle-svt-osmose | hematies 1:frottis 2:stomate
 3e-svt-adn | franklin 1:caryotype
 3e-svt-ressemblances | famille 1:jumeaux
-1re-c-svt-r01 | microscope 1:vaccin 2:coulee-1999
+1re-c-svt-r01 | microscope 1:vaccin
 1re-c-svt-r53 | leucocyte 1:vaccin
 1re-c-svt-r64 | ravine 1:strates
 1re-d-svt-r56 | hematies 2:don-sang
-1re-d-svt-r71 | panneau-solaire foret 2:serre
+1re-d-svt-r71 | soleil 2:panneau-solaire 2:serre
 3e-svt-r01 | microscope 2:pasteur
 tle-c-svt-r23 | leucocyte 1:hematies
 2nde-c-maths-reels | racine2 1:pythagore
@@ -673,7 +682,7 @@ esf ~ réceptions | couvert
 cultures ~ mets|interdits alimentaires | ndole
 cultures ~ mariage | kola 1:calebasse
 cultures ~ plantes médicinales | moringa
-cultures ~ proverbes | djembe
+cultures ~ proverbes | griots
 cultures ~ code moral|code pénal | anoblissement
 orientation ~ dossier de recrutement|chercher un emploi | doc-cv
 orientation ~ gérer son temps|emploi du temps|long terme|dernières semaines|trois derniers mois|dernière ligne | doc-emploi-temps
@@ -689,7 +698,7 @@ francais ~ sully prudhomme|stances | prudhomme
 francais ~ conrad|cœur des ténèbres | conrad
 francais ~ vieux nègre | oyono
 francais ~ ngum a jemea | ngondo-pirogues
-francais ~ balafon | kora
+francais ~ balafon | xylophone
 francais ~ narratif | hugo
 francais ~ sens des mots|formation des mots|emprunts|néologie|synonymie|relations lexicales|homophones|lexique | dictionnaire
 francais ~ vie économique | marche-mfoundi
@@ -771,7 +780,7 @@ allemand ~ freizeit | football
 1re-a-geo-question-fonciere | labour 1:the-rangs
 1re-a-geo-commercialisation-produits-agricoles | avocats-mbouda 1:bourse 2:cacao-seche
 3e-geo-manifestations-sous-developpement | vendeur-douala 1:rn3-pluies
-3e-geo-migrations-clandestines | passeport 1:soignante-douala 2:artisan-bamun
+3e-geo-migrations-clandestines | passeport 1:soignante-douala
 3e-geo-strategies-developpement | sanaga 1:port-douala 2:couturiere
 3e-geo-elevage | boeufs-yokadouma 1:bergers-bororos
 
@@ -999,3 +1008,60 @@ tle-d-francais-paragraphe-dissertation | senghor 2:oyono
 tle-d-francais-conclusion-dissertation | moliere
 tle-d-francais-referent | um-nyobe 1:kribi
 tle-d-francais-emprunts | dictionnaire 0:ndole
+
+# ── Compléments du 25/12 (« enrichis les photos partout ») : seulement si la photo montre la notion ; agit sur les leçons restées sans photo ──
+svt sciences ~ dépense énergétique | sprint
+svt sciences ~ cycle naturel du carbone | calcaire-coquilles
+svt sciences ~ cycle de l'azote | nodosite
+svt sciences ~ ^le cœur$|cœur de mammifère | coeur-mouton
+svt sciences ~ pression artérielle : mesure|permanentes de la tension | tension
+svt sciences ~ tissu nerveux|intégration neuronale | neurones
+svt sciences ~ modifications du cycle du carbone | defriche 1:plateforme
+svt sciences ~ préserver la fertilité | compost
+svt sciences ~ mouvements atmosphériques | harmattan
+svt sciences ~ transport des produits d'altération | ravine
+svt sciences ~ énergie interne de la terre | coulee-1999
+svt sciences ~ composition et propriétés des enveloppes | ophiolite
+svt sciences ~ santé reproductive (sans|des)|sensibiliser à la santé reproductive | preservatif
+svt sciences ~ prévenir les maladies cardio|inactivité | course
+svt sciences ~ pêche et vents | pecheurs-kribi
+svt sciences ~ chromosomes homologues|gènes humains|applications de la génétique humaine | caryotype
+svt sciences ~ plaie infectée|endocytose | macrophage
+svt sciences ~ le soi et le non-soi | hematies
+svt sciences ~ le non-soi$ | bacteries
+svt sciences ~ reconnaissance du non-soi|auto-immunes | lymphocyte
+svt sciences ~ hémorragies | poche-sang
+svt sciences ~ dépistage visuel | lunettes
+svt sciences ~ choisir un terrain | glissement
+svt sciences ~ projet vert | reboisement
+svt sciences ~ osmose | hematies
+svt sciences ~ gamétogenèse chez les mammifères|continuité de l'espèce | spermatozoide
+svt sciences ~ arbre généalogique|caractère héréditaire dans la famille | famille
+svt sciences ~ unicité de chaque individu | jumeaux
+svt sciences ~ protéine et caractère|les mutations | drepanocytose
+svt sciences ~ sécurité routière | famille-moto
+svt sciences ~ ce que nous apprend notre histoire | toumai 1:lucy
+physique ~ généralités sur les systèmes oscillants | horloge
+physique ~ notion de modèle | globe
+chimie ~ composés oxygénés | vinaigre
+chimie ~ vitesse de réaction | rouille
+ecm ~ extrémisme violent au cameroun|assistance humanitaire | minawao
+ecm ~ problèmes des partis politiques | fru-ndi
+ecm ~ micro-projet | doc-budget
+ecm ~ coopération internationale | onu-ag
+ecm ~ sous-région | bvmac
+geo ~ problèmes démographiques | lagos
+geo ~ migrations dans le monde | passeport 1:minawao
+philo ~ dieu et la religion|conceptions de dieu | saint-pierre 1:kaaba
+philo ~ ^le temps | sablier
+maths ~ graphiques des séries|série regroupée en classes|représentations graphiques d'une série | excel-graphique
+maths ~ meilleure parcelle|terrain carré | arpenteur
+espagnol ~ en el colegio | classe-cameroun@es
+espagnol ~ familiar|la familia y sus | famille@es
+espagnol ~ derechos de las mujeres|la mujer | maathai@es
+allemand ~ schulordnung | schoolhouse@de
+allemand ~ familiale et sociale | famille@de
+orientation ~ 168 heures | doc-emploi-temps
+# ── Leçons approfondies d'informatique ──
+1re-info-r01 | radiologue robot@ia 1:ecran-ia@ia 2:ecran-facture@ia 3:serveurs@ia
+1re-d-svt-r54 | niebe 1:nodosite
