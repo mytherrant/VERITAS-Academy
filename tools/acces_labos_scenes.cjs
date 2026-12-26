@@ -147,7 +147,9 @@ Object.keys(exports.GRATUITS).forEach(t => Object.keys(exports.GRATUITS[t]).forE
 LABOS.forEach(l => { if (!!l.gratuit !== !!gratuit.labo[l.id]) alerte(l.id + ' : gratuit = ' + !!l.gratuit + ' dans chunks/labo.js, ' + !!gratuit.labo[l.id] + ' dans la liste'); });
 
 /* ---------- Leçon gratuite → scènes à montrer ---------- */
-const LE = ctx.window.VRT_LECONS, vitrine = {}, offertes = {}, net = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
+/* lecons.js peut contenir aussi l'aperçu de leçons payantes (verrou) : elles ne sont pas la vitrine. */
+const TOUTES = ctx.window.VRT_LECONS, LE = {}; Object.keys(TOUTES).forEach(i => { const L = TOUTES[i]; if (!L.verrou && !(L.parties || []).some(p => p && p.verrou)) LE[i] = L; });
+const vitrine = {}, offertes = {}, net = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
 Object.keys(LE).forEach(id => {
   const L = LE[id], l = [].concat(...(PAR[L.m] || []).map(x => lecons(L.c, x))).find(x => L.rang ? x.n === L.rang : net(x.t).indexOf(net(L.cle)) >= 0);
   offertes[id] = l ? l.s : 0;
@@ -156,7 +158,7 @@ Object.keys(LE).forEach(id => {
   o.sort((a, b) => !!gratuit.scene[b] - !!gratuit.scene[a]);
   if (o.length) vitrine[id] = o.slice(0, 2);
 });
-Object.keys(VITRINE).forEach(id => { if (!LE[id]) alerte('vitrine : leçon gratuite inconnue ' + id); VITRINE[id].forEach(s => { if (!table.scene[s]) alerte('vitrine : scène inconnue ' + s); }); });
+Object.keys(VITRINE).forEach(id => { if (!TOUTES[id]) alerte('vitrine : leçon gratuite inconnue ' + id); else if (!LE[id]) console.log('  vitrine : ' + id + ' est devenue payante, à remplacer'); VITRINE[id].forEach(s => { if (!table.scene[s]) alerte('vitrine : scène inconnue ' + s); }); });
 exports.vitrine = vitrine; exports.lecons = LE;
 exports.table = table; exports.gratuit = gratuit; exports.discipline = discipline;
 
