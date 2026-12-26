@@ -13,7 +13,7 @@
  *      note hors bornes refusée ;
  *   2. classes virtuelles : planning visible de tous, inscription réservée à
  *      Élite, places comptées, lien remis seulement à l'inscrit et dans la fenêtre ;
- *   3. labos premium : refusés sans formule après l'essai, servis en Pro.
+ *   3. labos premium : refusés sans formule, servis en Pro.
  */
 declare(strict_types=1);
 
@@ -58,7 +58,7 @@ foreach ($comptes as $c) $jeton[$c['user']] = vrt_issue_token($c, 'visiteur');
 $port = 8300 + random_int(0, 500);
 $racine = realpath(__DIR__ . '/..');
 $srv = proc_open([PHP_BINARY, '-d', 'auto_prepend_file=' . $prepend, '-S', "127.0.0.1:$port", '-t', $racine],
-    [['pipe', 'r'], ['file', '/dev/null', 'w'], ['file', '/dev/null', 'w']], $pipes);
+    [['pipe', 'r'], ['file', PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null', 'w'], ['file', PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null', 'w']], $pipes);
 register_shutdown_function(function () use ($srv, $TMP) {
     @proc_terminate($srv);
     $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($TMP, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
@@ -137,7 +137,8 @@ $r = post('apprendre.php', ['action' => 'labo', 'id' => 'lv10', 'token' => $jeto
 ok('Pro : protocole et quiz servis', !empty($r['ok']) && !empty($r['labo']['quiz']), array_slice($r, 0, 2));
 $a = post('apprendre.php', ['action' => 'labo', 'id' => 'lv10', 'token' => $jeton['rien1']]);
 $b = post('apprendre.php', ['action' => 'labo', 'id' => 'lv11', 'token' => $jeton['rien1']]);
-ok('sans formule : 1 labo à l’essai, le 2ᵉ refusé', !empty($a['ok']) && ($b['raison'] ?? '') === 'essais', [$a['ok'] ?? null, $b]);
+// 26/12/2026 : 1 ou 2 labos gratuits par matière ; les autres demandent une formule ou le pack de leur séquence.
+ok('sans formule : aucun labo d’abonné', ($a['raison'] ?? '') === 'abonnement' && ($b['raison'] ?? '') === 'abonnement', [$a, $b]);
 $s1 = post('apprendre.php', ['action' => 'labo', 'id' => 'lv14', 'token' => $jeton['starter1']]);
 $s2 = post('apprendre.php', ['action' => 'labo', 'id' => 'lv16', 'token' => $jeton['starter1']]);
 $s3 = post('apprendre.php', ['action' => 'labo', 'id' => 'lv18', 'token' => $jeton['starter1']]);
