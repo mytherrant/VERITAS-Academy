@@ -260,7 +260,10 @@
      l'allemand) ; .no3d : varier3d.js ne la remplace pas par un objet sans rapport. */
   function matiereScene(s) { var t = String(s).replace(/^(3e|1re|tle)-/, ""); return MATIERES.filter(function (m) { return (m.scenes || []).some(function (p) { return t === p || t.indexOf(p + "-") === 0; }); })[0] || null; }
   function icoScene(s) { var m = matiereScene(s); return '<span class="pl no3d">' + (m && M3D[m.ico] ? img3d(M3D[m.ico], 46) : pic("masques", 46)) + '</span>'; }
+  /* 26/12/2026 — la leçon gratuite montre la scène qui l'illustre (apprendre/acces.js, champ f). */
   function scenesPour(L) {
+    var vf = W.VRT_ACCES && W.VRT_ACCES.f[L.id];
+    if (vf && vf.length) return vf;
     if (L.scenes && L.scenes.length) return L.scenes;
     var m = PAR_ID[L.m], pre = CLASSE_SCENE[L.c];
     if (!m || !pre || !W.VRT_SCENES) return [];
@@ -441,11 +444,11 @@
   var SEQ_N = sequenceEnCours(), TRI_N = Math.ceil(SEQ_N / 2), NT = TRI_N === 1 ? "1ᵉʳ" : TRI_N + "ᵉ";
   var FORMULES = [
     { g: "examen", id: "pack_examen", pack: true, nom: "Pack spécial examen", pour: "Pour l'année d'examen", prix: "5 000", cle: "Les révisions de toute l'année",
-      av: ["Révisions de toute l'année : fiches, exercices et quiz de chaque leçon", "Épreuves traitées et annales corrigées", "Les examens blancs des trois trimestres", "Bulletins blancs : copies notées sur 20", "Tuteur : 30 questions par jour"], non: [] },
+      av: ["Révisions de toute l'année : fiches, exercices et quiz de chaque leçon", "Tous les labos 3D et les scènes vivantes de ta classe", "Épreuves traitées et annales corrigées", "Les examens blancs des trois trimestres", "Bulletins blancs : copies notées sur 20", "Tuteur : 30 questions par jour"], non: [] },
     { g: "trim", id: "pack_trim" + TRI_N, pack: true, nom: "Pack " + NT + " trimestre", pour: "Le trimestre en cours", prix: "3 000", cle: "Les séquences " + (2 * TRI_N - 1) + " et " + (2 * TRI_N),
-      av: ["Toutes les leçons des séquences " + (2 * TRI_N - 1) + " et " + (2 * TRI_N) + " de ta classe", "Exercices, quiz et fiches de révision", "3 examens blancs du trimestre", "Tuteur : 5 questions par jour"], non: [] },
+      av: ["Toutes les leçons des séquences " + (2 * TRI_N - 1) + " et " + (2 * TRI_N) + " de ta classe", "Leurs labos 3D et leurs scènes vivantes", "Exercices, quiz et fiches de révision", "3 examens blancs du trimestre", "Tuteur : 5 questions par jour"], non: [] },
     { g: "seq", id: "pack_seq" + SEQ_N, pack: true, nom: "Pack séquence " + SEQ_N, pour: "La séquence en cours", prix: "1 500", cle: "Les leçons de la séquence " + SEQ_N,
-      av: ["Toutes les leçons de la séquence " + SEQ_N + " de ta classe", "Exercices, quiz et fiches de révision", "Tuteur : 5 questions par jour"], non: [] }
+      av: ["Toutes les leçons de la séquence " + SEQ_N + " de ta classe", "Leurs labos 3D et leurs scènes vivantes", "Exercices, quiz et fiches de révision", "Tuteur : 5 questions par jour"], non: [] }
   ];
   /* Formules : nom, public, prix de repli, avantages, masquage — réglés dans l'admin. */
   (function reglerFormules() {
@@ -699,6 +702,36 @@
     });
   })();
   function RES() { return W.VRT_RES || { items: {}, lec: {}, mat: {}, cl: {} }; }
+  /* VITRINE (26/12/2026, « ces leçons gratuites doivent être la vitrine pour pousser à s'abonner ») :
+     en tête du cours, le labo 3D d'une matière scientifique, la scène vivante d'une matière littéraire. */
+  var SCIENCES = /^(maths|pct|physique|chimie|svt|sciences|info|geo)$/;
+  function estLabo(i) { return (RES().items[i] || {}).t === "labo"; }
+  function vitrine(L) {
+    var X = W.VRT_ACCES; if (!X) return "";
+    var libre = function (a, b) { return (b[2] === 1) - (a[2] === 1); };
+    var lb = resLecon(L.c, L.m, L.n).filter(estLabo).map(function (i) { return ["labo", i, X.l[i]]; }).sort(libre).slice(0, 1);
+    var sc = (X.f[L.id] || L.scenes || []).map(function (s) { return ["scene", s, X.s[s]]; }).sort(libre).slice(0, 1);
+    var l = SCIENCES.test(L.m) ? lb.concat(sc) : sc.concat(lb); if (!l.length) return "";
+    var une = function (x, k) {
+      var labo = x[0] === "labo", it = labo ? RES().items[x[1]] : null, ouvert = x[2] === 1;
+      var img = labo ? "photos/labo3d/" + x[1] + ".webp?v=s20261226f" : X.d[x[1]] ? "photos/scenes/" + x[1] + ".webp?v=s20261226h" : "";
+      return '<a class="vit-c' + (k ? " vit-2" : "") + '" href="' + esc(labo ? it.u : "/scenes/" + x[1] + ".html") + '">' + (img ? '<img src="' + esc(img) + '" width="640" height="400" loading="lazy" decoding="async" alt="">' : "") +
+        '<span class="vit-x"><small>' + (labo ? "Laboratoire 3D" : "Scène vivante") + '</small><strong>' + esc(net(labo ? it.ti : (W.VRT_SCENES_TITRES || {})[x[1]] || x[1])) + '</strong>' +
+        (labo && !k ? '<span class="vit-d">' + esc(net(it.d)) + '</span>' : "") +
+        '<em>' + (ouvert ? (labo ? "Manipuler maintenant" : "Jouer la scène") + ' <span aria-hidden="true">›</span>' : si("i-lock", 12) + X.dire(labo ? "l" : "s", x[1], L.c)) + '</em></span></a>';
+    };
+    return '<section class="vitrine" aria-label="À vivre dans cette leçon">' + l.map(une).join("") + '</section>';
+  }
+  /* Fin d'une leçon offerte : ce que le pack de SA séquence ouvre en plus, compté dans les données. */
+  function suitePack(L) {
+    var X = W.VRT_ACCES, n = X && X.o ? X.o[L.id] : 0; if (!n || jetonLa()) return "";
+    var c = String(L.c).toLowerCase().replace(" ", "-"), compte = function (t) { return Object.keys(X[t]).filter(function (i) { return X[t][i] !== 1 && X[t][i].some(function (x) { return x[0] === c && x[1].indexOf(n) >= 0; }); }).length; };
+    var nl = compte("l"), ns = compte("s"), p = ["toutes les leçons de la séquence"];
+    if (nl) p.push(nl + " labo" + (nl > 1 ? "s" : "") + " 3D"); if (ns) p.push(ns + " scène" + (ns > 1 ? "s vivantes" : " vivante"));
+    return '<section class="suite-pack"><h2>Cette leçon t\'a plu ? La séquence ' + n + ' continue.</h2><p>Le pack Séquence ' + n + ' ouvre en ' + esc(L.c) + ' : ' + p.join(", ") + ', plus les quiz et les fiches de révision.</p>' +
+      '<a href="/app.html#abonnement?plan=pack_seq' + n + '">Continuer la séquence ' + n + '</a></section>';
+  }
+  function jetonLa() { try { return !!W.localStorage.getItem("vrt_app_jeton"); } catch (e) { return false; } }
   function resLecon(c, m, n) { return RES().lec[c + "|" + m + "|" + n] || []; }
   function resDeMatiere(c, m) {
     var R0 = RES(), o = (R0.mat[c + "|" + m] || []).slice(), p = c + "|" + m + "|";
@@ -752,7 +785,7 @@
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
   /* 11/11/2026 : le gratuit se voit (pastille verte), le payant garde son cadenas. */
-  function marque(it) { return it.ab ? '<span class="res-tag ab">' + si("i-lock", 12) + 'Abonnement</span>' : it.compte ? '<span class="res-tag gr">Gratuit · avec un compte</span>' : '<span class="res-tag gr">Gratuit</span>'; }
+  function marque(it, id) { return it.ab ? '<span class="res-tag ab">' + si("i-lock", 12) + (W.VRT_ACCES && it.t === "labo" ? W.VRT_ACCES.dire("l", id, lire("classe", "")) : W.VRT_ACCES && it.t === "scene" ? W.VRT_ACCES.dire("s", String(id).slice(3), lire("classe", "")) : 'Abonnement') + '</span>' : it.compte ? '<span class="res-tag gr">Gratuit · avec un compte</span>' : '<span class="res-tag gr">Gratuit</span>'; }
   /* Le gratuit d'abord : l'élève goûte, l'envie vient, l'abonnement suit. Ordre stable sinon. */
   function gratuitDabord(ids) { var R0 = RES(); function r(id) { var it = R0.items[id] || {}; return it.an ? 0 : it.ab ? 2 : 1; }   /* annales, puis gratuit, puis payant */
     function an(id) { var m = /_(\d{4})$/.exec(id); return R0.items[id] && R0.items[id].an ? (m ? +m[1] : 9999) : 0; }   /* session la plus récente d'abord */
@@ -771,7 +804,9 @@
     var it = RES().items[id]; if (!it) return "";
     var f = LIB_F[it.t] || LIB_F.aide, m = typeof mid === "string" ? PAR_ID[mid] : null;
     var ic = m && M3D[m.ico] ? img3d(M3D[m.ico], 22, "si") : si(f[2], 22);
-    return '<a class="res-c' + (typeof mid === "string" ? ' res-cm' : '') + '" href="' + esc(it.u) + '" style="' + f[5] + '"><span class="res-p">' + ic + '</span><span class="res-x"><strong>' + esc(net(it.ti)) + '</strong>' + (it.d ? '<small>' + esc(net(it.d)) + '</small>' : '') + marque(it) + '</span></a>';
+    /* labo en 3D : la carte montre la scène (images de tools/vignettes_labos_3d.cjs) */
+    if (it.t === "labo" && /^lv([1-6]|9|1\d|2[789]|3[0-3]|4[0-2]|4[45]|[56]\d|7[01])$/.test(id)) return '<a class="res-c res-3d" href="' + esc(it.u) + '" style="' + f[5] + '"><img src="photos/labo3d/' + id + '.webp?v=s20261226f" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="res-x"><strong>' + esc(net(it.ti)) + '</strong>' + (it.d ? '<small>' + esc(net(it.d)) + '</small>' : '') + marque(it, id) + '</span></a>';
+    return '<a class="res-c' + (typeof mid === "string" ? ' res-cm' : '') + '" href="' + esc(it.u) + '" style="' + f[5] + '"><span class="res-p">' + ic + '</span><span class="res-x"><strong>' + esc(net(it.ti)) + '</strong>' + (it.d ? '<small>' + esc(net(it.d)) + '</small>' : '') + marque(it, id) + '</span></a>';
   }
   function pastilles(ids) {
     return ids.length ? '<div class="res-pa">' + ids.map(function (id) {
@@ -883,6 +918,6 @@
   })();
 
   W.VRT.app = { cfg: CFG, FORMULES: FORMULES, HUMAIN: HUMAIN, WA: WA_VERITAS, cahierDefaut: cahierDefaut, replier: replier, titreL: titreL, si: si, net: net, ton: ton, GROUPES: GROUPES, chargerCatalogue: chargerCatalogue, FAMILLES: FAMILLES, famDe: famDe, resLecon: resLecon, resDeMatiere: resDeMatiere, resClasse: resClasse, gratuitDabord: gratuitDabord, selectionGratuite: selectionGratuite, leconsDeRes: leconsDeRes, carteRes: carteRes, pastilles: pastilles, MATIERES: MATIERES, PAR_ID: PAR_ID, CLASSES: CLASSES, lire: lire, ecrire: ecrire, noterJour: noterJour, serie: serie,
-    marquerLu: marquerLu, noterQuiz: noterQuiz, teinter: teinter, ico: ico, en3d: en3d, img3d: img3d, icoM: icoM, pic: pic, etoiles: etoiles, esc: esc, slug: slug, rail: rail, chiffreSerie: chiffreSerie, scenesPour: scenesPour, matiereScene: matiereScene, icoScene: icoScene, jour: jour,
+    marquerLu: marquerLu, noterQuiz: noterQuiz, teinter: teinter, ico: ico, en3d: en3d, img3d: img3d, icoM: icoM, pic: pic, etoiles: etoiles, esc: esc, slug: slug, rail: rail, chiffreSerie: chiffreSerie, scenesPour: scenesPour, vitrine: vitrine, suitePack: suitePack, matiereScene: matiereScene, icoScene: icoScene, jour: jour,
     exporterImage: exporterImage, offre: offre, carteFormule: carteFormule, examen: examen, CL_PAYANTES: CL_PAYANTES, seqEnCours: SEQ_N, cahierPour: cahierPour, melanger: melanger, boutonsImage: boutonsImage, filigraneCanvas: filigraneCanvas };
 })(window);

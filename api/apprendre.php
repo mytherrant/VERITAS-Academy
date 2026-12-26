@@ -145,6 +145,18 @@ if (($in['action'] ?? '') === 'labo' && $accesLabo === 'ouvert') {
     if (!is_array($labosO) || !isset($labosO[$id])) appr_rep(['ok' => false, 'raison' => 'introuvable']);
     appr_rep(['ok' => true, 'labo' => $labosO[$id], 'ouvert' => true]);
 }
+/* SCÈNE VIVANTE (26/12/2026) : la suite d'une scène d'abonnés, retirée de la page publique au
+   déploiement (tools/verrouiller_scenes.cjs). Même porte que les labos. */
+$accesScene = vrt_acces_ressource($db, 'scenes');
+function appr_scene(string $id): ?array {
+    $f = __DIR__ . '/_scenes_abonnes.php';
+    $t = is_file($f) ? require $f : [];
+    return is_array($t) && isset($t[$id]) ? $t[$id] : null;
+}
+if (($in['action'] ?? '') === 'scene' && $accesScene === 'ouvert') {
+    $sO = appr_scene($id);
+    appr_rep($sO === null ? ['ok' => false, 'raison' => 'introuvable'] : ['ok' => true, 'scene' => $sO, 'ouvert' => true]);
+}
 if ($accesL === 'ouvert' && !isset($in['action']) && !isset($in['pdf'])) {
     $fO = dirname(__DIR__) . '/uploads/protected/apprendre/' . $id . '.json';
     $suiteO = is_file($fO) ? json_decode((string) file_get_contents($fO), true) : null;
@@ -183,7 +195,7 @@ $role = strtolower((string) ($acc['role'] ?? ''));
 if (vrt_compte_equipe($acc)) $droits['classes'] = -1;
 
 $equipe = vrt_compte_equipe($acc);
-if (!$equipe && (($estLecon && $accesL === 'ferme') || (($in['action'] ?? '') === 'labo' && $accesLabo === 'ferme'))) appr_refus('ferme', $nouveau);
+if (!$equipe && (($estLecon && $accesL === 'ferme') || (($in['action'] ?? '') === 'labo' && $accesLabo === 'ferme') || (($in['action'] ?? '') === 'scene' && $accesScene === 'ferme'))) appr_refus('ferme', $nouveau);
 if ($accesLabo === 'payant') $droits['labosEssai'] = 0;
 /* Période ouverte par les packs (séquence, trimestre, examen). */
 $periode = $equipe ? ['toutes' => true, 'seq' => [], 'revision' => false] : vrt_sequences_compte($acc, $db);
@@ -197,16 +209,38 @@ if (($in['action'] ?? '') === 'droits') {
 }
 
 /* LABO PREMIUM : protocole et quiz, sortis du module public le 12/11/2026.
-   Ouverts avec le droit « labos » (Pro et au-dessus), sinon à l'essai
-   (labosEssai labos distincts par 7 jours : 2 en Starter, 1 sans formule). */
+   Ouverts avec le droit « labos » (Pro et au-dessus, pack examen). Un pack Séquence ou
+   Trimestre ouvre les labos de ses leçons (26/12/2026, vrt_ressource_couverte) ; la formule
+   Starter au mois garde ses 2 labos à l'essai par semaine. Sans formule : les gratuits. */
+function appr_refus_ressource(array $c, string $nouveau): void {
+    $r = ['ok' => false, 'raison' => $c['etat']] + array_diff_key($c, ['etat' => 1]);
+    if ($nouveau !== '') $r['token'] = $nouveau;
+    appr_rep($r);
+}
+$choixClasse = !empty($in['retenir']) ? (string) ($in['classe'] ?? '') : '';
 if (($in['action'] ?? '') === 'labo') {
     $labos = require __DIR__ . '/_labos_premium.php';
     if (!is_array($labos) || !isset($labos[$id])) appr_rep(['ok' => false, 'raison' => 'introuvable']);
-    $admin = vrt_compte_equipe($acc);
-    if (!$admin && empty($droits['labos']) && !vrt_labo_essai($acc, $id, (int) ($droits['labosEssai'] ?? 0))) {
-        appr_refus((int) ($droits['labosEssai'] ?? 0) > 0 ? 'essais' : 'abonnement', $nouveau);
+    if (!$equipe && empty($droits['labos'])) {
+        /* D'abord les packs du compte ; une formule au mois (Starter) essaie ensuite. */
+        $c = vrt_ressource_couverte($acc, $droits, ['toutes' => false] + $periode, vrt_ressource_lecons('labo', $id), $choixClasse);
+        if ($c['etat'] !== 'ok' && $periode['toutes']) {
+            $c = ['etat' => vrt_labo_essai($acc, $id, (int) ($droits['labosEssai'] ?? 0)) ? 'ok' : ((int) ($droits['labosEssai'] ?? 0) > 0 ? 'essais' : 'abonnement')];
+        }
+        if ($c['etat'] !== 'ok') appr_refus_ressource($c, $nouveau);
     }
     $r = ['ok' => true, 'labo' => $labos[$id]];
+    if ($nouveau !== '') $r['token'] = $nouveau;
+    appr_rep($r);
+}
+if (($in['action'] ?? '') === 'scene') {
+    $scene = appr_scene($id);
+    if ($scene === null) appr_refus('introuvable', $nouveau);
+    if (!$equipe) {
+        $c = vrt_ressource_couverte($acc, $droits, $periode, vrt_ressource_lecons('scene', $id), $choixClasse);
+        if ($c['etat'] !== 'ok') appr_refus_ressource($c, $nouveau);
+    }
+    $r = ['ok' => true, 'scene' => $scene];
     if ($nouveau !== '') $r['token'] = $nouveau;
     appr_rep($r);
 }

@@ -146,7 +146,7 @@ function teteBloc(S, url, description) {
     educationalLevel: niveau(S.niveau),
     about: S.discipline,
     teaches: net(S.objectif),
-    isAccessibleForFree: true,
+    isAccessibleForFree: !!require('./acces_labos_scenes.cjs').gratuit.scene[url.replace(/^.*\/|\.html$/g, '')],
     interactivityType: 'active',
     provider: { '@type': 'EducationalOrganization', name: 'Centre VÉRITAS', url: BASE },
     isPartOf: { '@type': 'CollectionPage', name: 'Scènes vivantes', url: BASE + 'scenes/' }
@@ -175,6 +175,10 @@ function poser(page, debut, fin, bloc, avant) {
   if (k < 0) return null;
   return page.slice(0, k) + bloc + '\n' + page.slice(k);
 }
+
+/* Réutilisé par tools/verrouiller_scenes.cjs (extrait public des scènes d'abonnés). */
+module.exports = { texteBloc, poser };
+if (require.main !== module) return;
 
 const ecrits = [], sm = [BASE + 'scenes/'];
 let enEchec = 0;

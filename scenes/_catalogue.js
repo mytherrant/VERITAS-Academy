@@ -3,6 +3,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const dir = __dirname;
 const ECARTER = /^(narrateur|narratrice|prof|moderatrice|geographe|urbaniste)$/;
+const { gratuit, table } = require('../tools/acces_labos_scenes.cjs');
 const out = [];
 for(const f of fs.readdirSync(dir).filter(f => f.endsWith('.html') && !/^(index|personnages)\.html$/.test(f)).sort()){
   const h = fs.readFileSync(path.join(dir, f), 'utf8');
@@ -20,7 +21,8 @@ for(const f of fs.readdirSync(dir).filter(f => f.endsWith('.html') && !/^(index|
   out.push({
     f, titre: S.titre, niveau: S.niveau, discipline: S.discipline,
     oeuvre: S.oeuvre ? S.oeuvre + (S.auteur ? ', ' + S.auteur : '') : '',
-    desc, couleur: (P[cle] && P[cle].couleur) || '#1E499B', look: (P[cle] && P[cle].look) || {}
+    desc, couleur: (P[cle] && P[cle].couleur) || '#1E499B', look: (P[cle] && P[cle].look) || {},
+    a: gratuit.scene[f.replace('.html', '')] ? 1 : table.scene[f.replace('.html', '')].map(x => [x.c, x.s.filter(Boolean)])   // 1 = gratuite, sinon classes et séquences
   });
 }
 fs.writeFileSync(path.join(dir, 'catalogue.js'),
@@ -32,7 +34,7 @@ const idx = path.join(dir, 'index.html');
 let page = fs.readFileSync(idx, 'utf8');
 const DEB = '<!--catalogue-->', FIN = '<!--/catalogue-->';
 if(page.indexOf(DEB) < 0 || page.indexOf(FIN) < 0){ throw new Error('index.html : marqueurs ' + DEB + ' / ' + FIN + ' introuvables'); }
-const liste = '<ul class="hub-plan">' + out.map(s => '<li><a href="' + esc(s.f) + '">' + esc(s.titre) + '</a> — ' + esc(s.niveau + ' · ' + s.discipline) + '</li>').join('') + '</ul>';
+const liste = '<ul class="hub-plan">' + out.map(s => '<li><a href="' + esc(s.f) + '">' + esc(s.titre) + '</a> — ' + esc(s.niveau + ' · ' + s.discipline + (s.a === 1 ? ' · gratuite' : '')) + '</li>').join('') + '</ul>';
 page = page.slice(0, page.indexOf(DEB) + DEB.length) + liste + page.slice(page.indexOf(FIN));
 fs.writeFileSync(idx, page);
 console.log(out.length + ' scènes au catalogue (catalogue.js et liens statiques de index.html)');

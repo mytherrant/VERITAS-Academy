@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratoire virtuel | VÉRITAS</title>
-<meta name="description" content="Un laboratoire virtuel relié au programme de ta classe : théorie, simulation, protocole et quiz.">
+<meta name="description" content="Un laboratoire virtuel en 3D relié au programme de ta classe : simulation, théorie, protocole et quiz.">
 <link rel="icon" href="../VERITAS_favicon_512.png">
 <link rel="preload" href="/assets/polices/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="apprendre.css?v=s20261224f">
+<link rel="stylesheet" href="apprendre.css?v=s20261226h">
 <link rel="stylesheet" href="/assets/panneaux-abo.css?v=20261208i">
 <link rel="stylesheet" href="jeu.css?v=20261112v">
 <link rel="stylesheet" href="modele.css?v=20261120a">
@@ -26,8 +26,9 @@
 <script src="/api/apprendre_config.php"></script>
 <script src="progressions.js?v=20261225s"></script>
 <script src="leger.js?v=20261226a" data-mode="titres" data-lecons="lecons.js?v=20261226a"></script>
-<script src="ressources.js?v=20261222q"></script>
-<script src="commun.js?v=z20261221t"></script>
+<script src="ressources.js?v=20261226h"></script>
+<script src="acces.js?v=s20261226h"></script>
+<script src="commun.js?v=z20261226h"></script>
 <script src="jeu.js?v=20261215a"></script>
 <script src="tuteur.js?v=s20261208pm"></script>
 <script>
@@ -41,7 +42,8 @@ function _simLoop(){if(!window._sim.running)return;window._sim.t+=0.016;if(windo
 function _simUpdateControls(){var cw=document.getElementById('simControls');if(!cw||!window._sim.controlsDef)return;var a=document.activeElement;if(a&&cw.contains(a))return;var h=window._sim.controlsDef();if(window._sim._lastCtrlHtml===h)return;window._sim._lastCtrlHtml=h;cw.innerHTML=h;}
 if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=typeof r==='number'?r:5;this.moveTo(x+r,y);this.lineTo(x+w-r,y);this.quadraticCurveTo(x+w,y,x+w,y+r);this.lineTo(x+w,y+h-r);this.quadraticCurveTo(x+w,y+h,x+w-r,y+h);this.lineTo(x+r,y+h);this.quadraticCurveTo(x,y+h,x,y+h-r);this.lineTo(x,y+r);this.quadraticCurveTo(x,y,x+r,y);return this;};}
 </script>
-<script src="../chunks/labo.js?v=20261118ch"></script>
+<script src="../chunks/labo.js?v=s20261226h"></script>
+<script src="../chunks/labo3d.js?v=s20261226f"></script>
 <script>
 (function(){
   "use strict";
@@ -60,22 +62,36 @@ if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prot
   var classes={}; liens.forEach(function(x){classes[x.c]=1});
   zone.innerHTML='<p class="ariane"><a href="index.html">Apprendre</a><span>›</span><a href="ressources.html?c='+encodeURIComponent(classe)+'&f=labo">Laboratoires</a><span>›</span>'+esc(lv.titre)+'</p>'+
     '<h1 class="res-h1">'+esc(lv.titre)+'</h1><p class="res-chapo">'+esc(net(lv.desc))+'</p>'+
-    '<p class="labo-cl">Au programme en : '+Object.keys(classes).map(esc).join(", ")+'</p>'+
-    '<div class="formats" role="tablist" aria-label="Étapes du laboratoire">'+[["theorie","Théorie"],["experience","Expérience"],["quiz","Quiz"],["carnet","Mon carnet"]].map(function(t,i){return '<button type="button" role="tab" aria-selected="'+(i===0)+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join("")+'</div>'+
+    '<div class="formats" role="tablist" aria-label="Étapes du laboratoire">'+[["experience","Simulation"],["theorie","Théorie"],["quiz","Quiz"],["carnet","Mon carnet"]].map(function(t,i){return '<button type="button" role="tab" aria-selected="'+(i===0)+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join("")+'</div>'+
     '<article class="carte labo-c" id="panneau"></article>'+
-    (liens.length?'<section class="res-fam"><h2>'+A.pic("livre",22)+'Dans le programme</h2>'+(ici.length?'<p class="res-int">Dans ta classe ('+esc(classe)+')</p><ul class="labo-prog">'+ici.map(ligneProg).join("")+'</ul>':'')+
+    (liens.length?'<section class="res-fam"><h2>'+A.pic("livre",22)+'Dans le programme</h2><p class="labo-cl">Au programme en : '+Object.keys(classes).map(esc).join(", ")+'</p>'+(ici.length?'<p class="res-int">Dans ta classe ('+esc(classe)+')</p><ul class="labo-prog">'+ici.map(ligneProg).join("")+'</ul>':'')+
       (autres.length?'<details class="labo-d"><summary>Autres classes ('+autres.length+')</summary><ul class="labo-prog">'+autres.map(ligneProg).join("")+'</ul></details>':'')+'</section>':'');
   var P=$("#panneau");
-  function stop(){window._sim.running=false;if(window._sim.raf)cancelAnimationFrame(window._sim.raf)}
+  var relief=null, tour=0;   /* la scène 3D affichée ; tour : annule un chargement si l'élève a changé d'onglet */
+  function stop(){tour++;if(relief){relief.detruire();relief=null}window._sim.running=false;if(window._sim.raf)cancelAnimationFrame(window._sim.raf)}
   /* « TITRE : texte » → titre en couleur ; une teinte de la charte par bloc, en alternance */
   var nTon=0;
   function titre(t){var m=/^([^:\n]{2,60}?)\s*:\s+([\s\S]*)$/.exec(t);return m?'<b class="labo-t">'+esc(m[1])+'</b> '+esc(m[2]):esc(t)}
   function para(s){nTon=0;return net(s).split(/\n{2,}/).map(function(b){return '<p style="'+A.ton(nTon++)+'">'+b.split("\n").map(titre).join("<br>")+'</p>'}).join("")}
   function theorie(){stop();P.innerHTML=para(lv.theorie)}
+  function protocole(){
+    return '<h2 class="labo-h2">Protocole</h2><ol class="labo-ol">'+lv.experience.map(function(e,i){return '<li style="'+A.ton(i)+'">'+titre(net(e).replace(/^\d+[.)]?\s*/,""))+'</li>'}).join("")+'</ol>';
+  }
+  /* 25/12/2026 : la simulation s'ouvre en premier, et en 3D (chunks/labo3d.js). Sans WebGL 2,
+     si le module ne vient pas ou si la carte graphique lâche, on retombe sur le schéma 2D. */
   function experience(){
+    stop();
+    var R=window.VRT3D; if(!R||!R.a(id)||!R.possible()) return schema();
+    P.innerHTML='<div id="labo3d"><p class="labo-att" role="status">La simulation se prépare…</p></div><p class="labo-suite labo-ap"><button type="button" class="btn-l" id="versTheo">Comprendre la théorie</button><button type="button" class="labo-lien" id="versPlan">Voir le schéma en 2D</button></p>'+protocole();
+    $("#versTheo").onclick=function(){aller("theorie");P.scrollIntoView({block:"start"})}; $("#versPlan").onclick=schema;
+    var n=tour;
+    R.monter($("#labo3d"),lv,{perdu:function(){relief=null;if(n===tour) schema()}}).then(function(i){if(n!==tour) i.detruire(); else relief=i},function(){if(n===tour) schema()});
+  }
+  function schema(){
+    stop();
     P.innerHTML='<div class="labo-scene" id="laboScene"><div class="labo-sim"><div class="labo-sim-b"><span>Simulation</span><span><button type="button" id="simPlayBtn">Pause</button><button type="button" id="simRaz">Recommencer</button><button type="button" id="simPlein" aria-label="Afficher la simulation en plein écran">Plein écran</button></span></div><canvas id="laboCnv" width="680" height="340"></canvas><div id="simValues"></div></div><div id="simControls"></div></div>'+
       '<button type="button" class="labo-agr" id="simAgr">Agrandir la simulation (plein écran, téléphone à l\'horizontale)</button>'+
-      '<h2 class="labo-h2">Protocole</h2><ol class="labo-ol">'+lv.experience.map(function(e,i){return '<li style="'+A.ton(i)+'">'+titre(net(e).replace(/^\d+[.)]?\s*/,""))+'</li>'}).join("")+'</ol>';
+      protocole();
     $("#simPlayBtn").onclick=_simToggle; $("#simRaz").onclick=_simReset;
     window._sim.running=true; window._sim._lastCtrlHtml=null;
     if(window._initLaboSim) window._initLaboSim(lv);
@@ -134,8 +150,9 @@ if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prot
     $$("textarea",P).forEach(function(t){t.oninput=function(){var m=A.lire("labo_notes",{});m[id]=m[id]||{};m[id][t.getAttribute("data-k")]=t.value;A.ecrire("labo_notes",m)}});
   }
   var V={theorie:theorie,experience:experience,quiz:quiz,carnet:carnet};
-  $$(".formats button").forEach(function(b){b.onclick=function(){$$(".formats button").forEach(function(x){x.setAttribute("aria-selected",x===b)});V[b.getAttribute("data-t")]()}});
-  theorie();
+  function aller(t){$$(".formats button").forEach(function(x){x.setAttribute("aria-selected",x.getAttribute("data-t")===t)});V[t]()}
+  $$(".formats button").forEach(function(b){b.onclick=function(){aller(b.getAttribute("data-t"))}});
+  aller("experience");
 })();
 </script>
 </body>

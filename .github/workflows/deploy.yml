@@ -1133,6 +1133,9 @@ jobs:
           node tools/sequentielles.cjs --controle
           node tools/methodes_examens.cjs --controle
           node tools/scenes_statiques.js --controle
+          # Labos et scènes → classe et séquence (26/12/2026) : régénéré, et en échec si un rattachement
+          # ne tient plus ou si une matière dépasse deux gratuits.
+          node tools/acces_labos_scenes.cjs
           # Chaque leçon citée par une scène existe-t-elle sous ce numéro dans la progression officielle ?
           node tools/controle_scenes_programme.cjs
           # Apprendre : RÉGÉNÉRÉ ici plutôt que contrôlé. lecons.js change souvent
@@ -1596,12 +1599,12 @@ jobs:
             if [ -d "$d" ]; then cp -r "$d" deploy/; echo "  ✓ $d/"; fi
           done
           # ── Scènes vivantes (scenes/, 03/11/2026) ─────────────────────────
-          #    Pages statiques autonomes (moteur scene.js + decors.js +
+          #    Pages statiques autonomes (moteur scene.js + scene3d.js + decors3d.js + personnages.js +
           #    catalogue.js, généré par scenes/_catalogue.js). Les fichiers en
           #    « _ » sont les bancs et le générateur : ils restent dans le dépôt.
           #    ÉCHEC BRUYANT si le moteur manque : 80 pages le chargent.
           if [ -d scenes ]; then
-            for f in scene.js decors.js scene.css catalogue.js index.html; do
+            for f in scene.js scene3d.js decors3d.js personnages.js scene.css catalogue.js index.html; do
               if [ ! -f "scenes/$f" ]; then
                 echo "::error title=Scènes vivantes incomplètes::scenes/$f manque. Déploiement ANNULÉ."
                 exit 1
@@ -1609,6 +1612,9 @@ jobs:
             done
             mkdir -p deploy/scenes
             find scenes -maxdepth 1 -type f ! -name '_*' -exec cp {} deploy/scenes/ \;
+            #    Scènes d'abonnés (26/12/2026) : la page publique ne garde que le début ; la suite
+            #    part dans api/_scenes_abonnes.php, servie après contrôle du pack. Échec bruyant.
+            node tools/verrouiller_scenes.cjs deploy/scenes deploy/api/_scenes_abonnes.php
             echo "  ✓ scenes/ ($(ls deploy/scenes | wc -l) fichiers)"
           fi
 
@@ -1619,7 +1625,7 @@ jobs:
           #    depuis apprendre/_src/ : les sources restent dans le dépôt, hors ligne.
           #    ÉCHEC BRUYANT si un fichier manque : les quatre pages les chargent tous.
           if [ -d apprendre ]; then
-            for f in index.html niveau.html bilan.html niveau.css niveau-moteur.js battle.html battle.css matiere.html lecon.html manuel.html ressources.html labo.html notes.html ressources.js verrou.js labo.js leger.js charge.js apprendre.css jeu.css commun.js jeu.js calendrier.js lecons.js progressions.js scenes.js atelier.js tuteur.js photos.js liens.js; do
+            for f in index.html niveau.html bilan.html niveau.css niveau-moteur.js battle.html battle.css matiere.html lecon.html manuel.html ressources.html labo.html notes.html ressources.js verrou.js labo.js leger.js charge.js apprendre.css jeu.css commun.js jeu.js calendrier.js lecons.js progressions.js scenes.js atelier.js tuteur.js photos.js liens.js bd.js; do
               if [ ! -f "apprendre/$f" ]; then
                 echo "::error title=Apprendre incomplet::apprendre/$f manque (régénérez avec 'python tools/build_apprendre.py'). Déploiement ANNULÉ."
                 exit 1
@@ -1760,7 +1766,7 @@ jobs:
             api/_lecons_sequences.php             api/evaluer.php             api/_evaluer_lib.php             api/_evaluer_ia.php             api/_evaluer_catalogue.php \
             api/_evaluer_interro.php api/_interro_lecons.php api/_interro_quiz.php \
             api/battle.php api/_battle_lib.php \
-            api/_labos_premium.php \
+            api/_labos_premium.php api/_acces_ressources.php \
             api/examens.php \
             api/direct.php \
             api/plateforme.php \

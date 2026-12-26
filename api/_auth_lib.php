@@ -826,7 +826,8 @@ if (!defined('VRT_AUTH_LIB')) {
         };
         for ($s = 1; $s <= 6; $s++) {
             $ajout('pack_seq' . $s, 'seq', $s, 'PACK SÉQUENCE ' . $s, 1500, [$s], 'Élève · 1 classe · séquence ' . $s,
-                ['Toutes les leçons de la séquence ' . $s . ' dans ta classe', 'Exercices, quiz et fiches de révision de ces leçons',
+                ['Toutes les leçons de la séquence ' . $s . ' dans ta classe', 'Les labos 3D et les scènes vivantes de ces leçons',
+                 'Exercices, quiz et fiches de révision de ces leçons',
                  '5 questions par jour au tuteur IA', 'Valable jusqu’à la fin de l’année scolaire']);
         }
         $nomT = [1 => '1ᵉʳ', 2 => '2ᵉ', 3 => '3ᵉ'];
@@ -834,11 +835,13 @@ if (!defined('VRT_AUTH_LIB')) {
             $ajout('pack_trim' . $t, 'trim', $t, 'PACK ' . ($t === 1 ? '1ER' : $t . 'E') . ' TRIMESTRE', 3000, [2 * $t - 1, 2 * $t],
                 'Élève · 1 classe · ' . $nomT[$t] . ' trimestre',
                 ['Les séquences ' . (2 * $t - 1) . ' et ' . (2 * $t) . ' : toutes les leçons du ' . $nomT[$t] . ' trimestre',
+                 'Les labos 3D et les scènes vivantes de ces leçons',
                  'Exercices, quiz et fiches de révision de ces leçons', '3 examens blancs du trimestre',
                  '5 questions par jour au tuteur IA', 'Valable jusqu’à la fin de l’année scolaire']);
         }
         $ajout('pack_examen', 'examen', 0, 'PACK SPÉCIAL EXAMEN', 5000, [], 'Classes d’examen · 3ᵉ, 1ʳᵉ, Tˡᵉ',
-            ['Révisions de toute l’année : fiches, exercices et quiz de chaque leçon', 'Épreuves traitées et annales corrigées',
+            ['Révisions de toute l’année : fiches, exercices et quiz de chaque leçon', 'Tous les labos 3D et les scènes vivantes de ta classe',
+             'Épreuves traitées et annales corrigées',
              'Les examens blancs des trois trimestres, chronométrés', 'Bulletins blancs : copies notées sur 20 par le tuteur',
              '30 questions par jour au tuteur IA', 'Valable jusqu’à la fin de l’année scolaire']);
         return $out;
@@ -985,6 +988,46 @@ if (!defined('VRT_AUTH_LIB')) {
      *   ferme   : fermé à tous, sauf l'équipe.
      * Types : oeuvres, lecons, scenes, jeux, quiz, labos, elearning, epreuves.
      */
+    /* LABOS ET SCÈNES PAR SÉQUENCE (26/12/2026) — api/_acces_ressources.php, généré par
+       tools/acces_labos_scenes.cjs : true = gratuit ; sinon [[classe, matière, [séquences]], …] ;
+       [] = ressource sans leçon officielle, ouverte à toute formule ; null = inconnue. */
+    function vrt_ressource_lecons(string $type, string $id) {
+        static $t = null;
+        if ($t === null) { $f = __DIR__ . '/_acces_ressources.php'; $t = is_file($f) ? require $f : []; }
+        return $t[$type][$id] ?? null;
+    }
+
+    /** Ce compte ouvre-t-il ce labo ou cette scène ? ['etat' => ok|sequence|classe_a_choisir|classe_hors_formule|matiere_hors_formule|abonnement, …].
+     *  Même règle que les leçons : la classe (ou la matière) de la formule, et la séquence du pack.
+     *  $choix : la classe que l'élève vient de confirmer (elle prend la place de sa formule). */
+    function vrt_ressource_couverte(array $acc, array $droits, array $periode, $lecons, string $choix = ''): array {
+        if ($lecons === true) return ['etat' => 'ok'];
+        if (!$periode['toutes'] && !$periode['seq'] && !$periode['revision']) return ['etat' => 'abonnement'];
+        if (!is_array($lecons)) return ['etat' => 'abonnement'];
+        if (!$lecons) return ['etat' => 'ok'];
+        $fermees = []; $choisir = []; $horsMatiere = false;
+        foreach ($lecons as $l) {
+            $seqs = $l[2];
+            $ouverte = $periode['toutes'] || $periode['revision'] || in_array(0, $seqs, true) || array_intersect($seqs, $periode['seq']);
+            $prendre = $ouverte && $choix !== '' && $choix === $l[0];
+            $c = vrt_lecon_couverte($acc, $droits, $l[0], vrt_matiere_famille($l[1]), $prendre);
+            if ($c['etat'] === 'ok') {
+                if ($ouverte) return ['etat' => 'ok'];
+                $fermees = array_merge($fermees, $seqs);
+            } elseif ($c['etat'] === 'a_choisir' && $c['quoi'] === 'classe') {
+                if ($ouverte) $choisir[$l[0]] = 1; else $fermees = array_merge($fermees, $seqs);
+            } elseif ($c['quoi'] === 'matiere') {
+                $horsMatiere = true;
+            }
+        }
+        if ($choisir) return ['etat' => 'classe_a_choisir', 'classes' => array_keys($choisir)];
+        if ($fermees) {
+            $s = array_values(array_unique(array_filter($fermees))); sort($s);
+            return ['etat' => 'sequence', 'sequences' => $s, 'achetees' => $periode['seq']];
+        }
+        return ['etat' => $horsMatiere ? 'matiere_hors_formule' : 'classe_hors_formule', 'classes' => array_values(array_unique(array_column($lecons, 0)))];
+    }
+
     function vrt_acces_ressource(array $db, string $type): string {
         $v = $db['paywall']['acces'][$type] ?? 'normal';
         return in_array($v, ['normal', 'ouvert', 'payant', 'ferme'], true) ? $v : 'normal';
@@ -1010,7 +1053,7 @@ if (!defined('VRT_AUTH_LIB')) {
        ══════════════════════════════════════════════════════════════════════ */
     function vrt_droits_formules(array $db = []): array {
         $d = [
-            'decouverte' => ['classes' => 0,  'iaJour' => 5,   'fichesJour' => 0,  'fichesSemaine' => 0,   'labos' => false, 'labosEssai' => 1, 'bulletins' => false, 'direct' => false, 'orientation' => false],
+            'decouverte' => ['classes' => 0,  'iaJour' => 5,   'fichesJour' => 0,  'fichesSemaine' => 0,   'labos' => false, 'labosEssai' => 0, 'bulletins' => false, 'direct' => false, 'orientation' => false],
             'starter'    => ['classes' => 1,  'iaJour' => 5,   'fichesJour' => 3,  'fichesSemaine' => 10,  'labos' => false, 'labosEssai' => 2, 'bulletins' => false, 'direct' => false, 'orientation' => false],
             'pro'        => ['classes' => 1,  'iaJour' => 30,  'fichesJour' => 5,  'fichesSemaine' => 20,  'labos' => true,  'labosEssai' => 0, 'bulletins' => true, 'direct' => false, 'orientation' => false],
             'elite'      => ['classes' => 2,  'iaJour' => 100, 'fichesJour' => 10, 'fichesSemaine' => 40,  'labos' => true,  'labosEssai' => 0, 'bulletins' => true, 'direct' => true, 'orientation' => true],

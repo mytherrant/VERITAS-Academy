@@ -516,3 +516,83 @@ html[data-scene-theme="sombre"] .sc-prog{color:var(--v-texte)}
 html[data-scene-theme="sombre"] .sc-script b[style*="color"],
 html[data-scene-theme="sombre"] .sc-bulle-qui b[style*="color"]{filter:brightness(1.9) saturate(.85)}
 html[data-scene-theme="sombre"] .sc-l.q{color:#5CC8D2}
+
+/* ══ Scène et textes sur l'image (25/12/2026) ══
+   Le plateau porte le décor en volume, les personnages dessinés et, par-dessus, les paroles
+   en bulles, le récit et les explications en cartouche. */
+.sc-plateau{height:clamp(440px,52vw,540px);background:linear-gradient(180deg,#8CC4EC,#DDEFF2 60%,#C98F5C)}
+.sc-3d-toile{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.sc-photo{position:absolute;inset:0;background:50% 100%/cover no-repeat}
+[data-jour="nuit"] .sc-photo{filter:brightness(.62) saturate(.8)}
+[data-jour="nuit"] .sc-photo+.sc-gens{filter:brightness(.8) saturate(.9)}
+[data-jour="orage"] .sc-photo,[data-jour="deuil"] .sc-photo{filter:brightness(.7) saturate(.7)}
+.sc-gens{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.vs-p{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.vs-p svg{display:block;overflow:visible}
+.vs-c{transition:transform .25s}
+.vs-sol{fill:#1E0F08;opacity:.3}
+.vd-ouvre,.vd-paup{opacity:0}
+.vs-p .vd-paup{animation:vd-cligne 4.6s step-end infinite var(--d)}
+.vs-p .vd-yeux{animation:vd-regard 4.6s step-end infinite var(--d)}
+.vs-p .vd-tete{animation:vd-souffle 3.4s ease-in-out infinite alternate var(--d)}
+.vs-p.parle:not(.muet) .vd-ouvre{animation:vd-dit .34s step-end infinite}
+.vs-p.parle:not(.muet) .vd-ferme{animation:vd-tait .34s step-end infinite}
+.vs-p.parle:not(.muet) .vd-brasD{transform-origin:29px -201px;animation:vd-geste .9s ease-in-out infinite alternate}
+.vs-p.marche .vs-c{animation:vs-pas .2s ease-in-out infinite alternate}
+@keyframes vd-cligne{0%,100%{opacity:0}95%{opacity:1}98%{opacity:0}}
+@keyframes vd-regard{0%,100%{opacity:1}95%{opacity:0}98%{opacity:1}}
+@keyframes vd-souffle{to{transform:translateY(-2.4px)}}
+@keyframes vd-dit{0%{opacity:1}55%{opacity:0}}
+@keyframes vd-tait{0%{opacity:0}55%{opacity:1}}
+@keyframes vd-geste{to{transform:rotate(-7deg)}}
+@keyframes vs-pas{to{translate:0 -9px}}
+@media (prefers-reduced-motion:reduce){.vs-c{transition:none}.vs-p *{animation:none!important}}
+.sc-3d .sc-decor,.sc-3d .sc-avatar{display:none}
+.sc-3d .sc-amb{opacity:0}
+.sc-3d .sc-amb.orage.on{opacity:1;background:none}
+.sc-3d .sc-troupe{display:block;inset:0;padding:0;pointer-events:none}
+.sc-3d .sc-perso{position:absolute;left:0;top:0;width:auto;opacity:1;animation:none!important;transition:none}
+.sc-3d .sc-perso .sc-emo{display:none}
+.sc-3d .sc-nom{margin:0;white-space:nowrap}
+.sc-phy{position:absolute;left:0;top:0;z-index:5;box-sizing:border-box;width:max-content;max-width:min(520px,calc(100% - 16px));max-height:calc(62% - 40px);overflow:visible;
+  padding:12px 18px 14px;border-radius:20px;background:#fff;color:#142554;box-shadow:0 8px 26px rgba(10,20,50,.28);will-change:transform}
+.sc-phy[hidden]{display:none}
+.sc-phy .sc-texte{font-size:16.5px;line-height:1.45;color:#142554;text-align:left;hyphens:manual;-webkit-hyphens:manual;background:none;padding:0}
+.sc-phy .sc-bulle-qui{margin-bottom:2px}
+.sc-phy .sc-bulle-qui b{color:#1E499B;font-size:14px}
+.sc-phy .sc-jeu{color:#4A5675;font-size:13px}
+.sc-phy .sc-pron{color:#3A4560}
+.sc-phy .sc-cite{display:block;margin-top:5px;padding:0;background:none;font-size:12px;color:#4A5675}
+.sc-phy.recit .sc-cite{color:#DCE6FA}
+/* queue de la bulle, tournée vers celui qui parle */
+.sc-phy.dit::after{content:"";position:absolute;left:var(--qx,50%);top:calc(100% - 1px);width:26px;height:18px;margin-left:-13px;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%)}
+.sc-phy.pense{border-radius:34px;background:#F4F8FF}
+.sc-phy.pense::before,.sc-phy.pense::after{content:"";position:absolute;left:var(--qx,50%);border-radius:50%;background:#F4F8FF}
+.sc-phy.pense::before{top:calc(100% + 1px);width:13px;height:13px;margin-left:-9px}
+.sc-phy.pense::after{top:calc(100% + 12px);width:7px;height:7px;margin-left:0}
+.sc-phy.sans-queue::before,.sc-phy.sans-queue::after{display:none}
+.sc-phy.dit.vers .sc-texte{white-space:pre-line}
+/* récit et explications : cartouches */
+.sc-phy.recit,.sc-phy.note{max-width:min(660px,calc(100% - 16px));border-radius:12px}
+.sc-phy.recit{background:rgba(20,37,84,.92)}
+.sc-phy.recit .sc-texte{color:#fff;font-style:italic}
+.sc-phy.recit .sc-pron,.sc-phy.recit .sc-trad p{color:#DCE6FA}
+.sc-phy.note{background:#FFF6DC}
+.sc-phy .sc-remarque{background:none;padding:0}
+.sc-phy .sc-remarque .sc-h3{margin:0 0 4px;color:#142554;font-size:16px}
+.sc-phy .sc-trad summary{color:#1E499B;background:#E6EEF9}
+.sc-phy .sc-trad p{color:#3A4560}
+@media (max-width:560px){
+  .sc-plateau{height:clamp(500px,74vh,620px)}
+  .sc-lieu>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .sc-phy{padding:10px 14px 12px;border-radius:16px;max-height:none}
+  .sc-phy .sc-texte{font-size:15px;line-height:1.38}
+  .sc-3d .sc-nom{font-size:11.5px;padding:2px 7px}
+}
+.sc-plateau .sc-objet{top:42px}
+/* Fin d'extrait : connexion d'un abonné (26/12/2026) */
+.sc-cx{margin-top:14px;font-size:15px}
+.sc-cx summary{cursor:pointer;font-weight:600;padding:8px 0}
+.sc-cx form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.sc-cx label{display:flex;flex-direction:column;gap:4px;font-size:14px;flex:1 1 180px}
+.sc-cx input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--v-gris2);border-radius:9px;background:var(--v-blanc);color:inherit}
