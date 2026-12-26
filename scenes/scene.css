@@ -590,3 +590,9 @@ html[data-scene-theme="sombre"] .sc-l.q{color:#5CC8D2}
   .sc-3d .sc-nom{font-size:11.5px;padding:2px 7px}
 }
 .sc-plateau .sc-objet{top:42px}
+/* Fin d'extrait : connexion d'un abonné (26/12/2026) */
+.sc-cx{margin-top:14px;font-size:15px}
+.sc-cx summary{cursor:pointer;font-weight:600;padding:8px 0}
+.sc-cx form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.sc-cx label{display:flex;flex-direction:column;gap:4px;font-size:14px;flex:1 1 180px}
+.sc-cx input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--v-gris2);border-radius:9px;background:var(--v-blanc);color:inherit}

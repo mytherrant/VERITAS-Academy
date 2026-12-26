@@ -25127,21 +25127,6 @@ var _origVShowSecEl=window.vShowSec;
 // ── LABORATOIRES VIRTUELS ENRICHIS ─────────────────────────────────
 /* window.LABO_DB → chunks/labo.js (88 Ko, chargé à la demande). */
 
-// ─ PACKS LABOS ─
-var LABO_PACKS=[
-  {id:"lp_base",nom:"Pack Découverte",prix:0,couleur:"#6B7A99",
-   labos:["lv1","lv2","lv3","lv4","lv5","lv6","lv7","lv9","lv12","lv13","lv15","lv17","lv19","lv20"],
-   avantages:["14 labos gratuits","Quiz interactifs (5-6 questions/labo)","Simulations animées","Carnet de notes"],
-   badge:"GRATUIT"},
-  {id:"lp_science",nom:"Pack Sciences",prix:8000,duree:"Mensuel",couleur:"#0891B2",
-   labos:["lv1","lv2","lv3","lv4","lv5","lv6","lv7","lv8","lv9","lv10","lv11","lv12","lv13","lv14","lv15","lv16","lv17","lv18","lv19","lv20"],
-   avantages:["20 labos complets","Quiz illimités","Fiches de synthèse","Corrigés détaillés","Physique + Chimie + SVT + Maths"],
-   badge:"8 000 FCFA/mois"},
-  {id:"lp_premium",nom:"Pack Premium Complet",prix:15000,duree:"Mensuel",couleur:"#6C56A6",
-   labos:"*",
-   avantages:["Tous les labos (20+)","Épreuves officielles BEPC/BAC","Simulateur d'examen","Coaching personnalisé","Accès prioritaire nouveaux contenus","Support WhatsApp"],
-   badge:"15 000 FCFA/mois",populaire:true},
-];
 
 // ═══════════════════════════════════════════════════════════════════════
 // MODULE : CLASSES VIRTUELLES — Forum interactif type Microsoft Teams
@@ -26074,6 +26059,8 @@ function showLabosVirtuels(){
   var _visibleLabo=window.LABO_DB.filter(function(l){return _hiddenLV.indexOf(l.id)<0&&_purgedLV.indexOf(l.id)<0;});
   var list=_visibleLabo.filter(function(l){return cat==="tous"||l.cat===cat;});
   var gratuits=list.filter(function(l){return l.gratuit;}).length;
+  // Le labo offert d'abord dans chaque liste : on goûte, puis on choisit son pack (26/12/2026).
+  list=list.filter(function(l){return l.gratuit;}).concat(list.filter(function(l){return !l.gratuit;}));
 
   // 08/11/2026 : la page reprend la charte de la vitrine (fond blanc, filet fin,
   // icônes SVG de couleur tournante, liens légers) — styles .lvx-* dans theme-lws.css.
@@ -26104,32 +26091,23 @@ function showLabosVirtuels(){
     var locked=!lv.gratuit&&!SES;
     var img=_LV3D.test(lv.id);
     h+="<div class='lvx-card c"+(k%5+1)+(img?" lvx-im":"")+"' role='button' tabindex='0' onkeydown=\"if(event.key==='Enter')this.click()\" onclick='lancerLabo(\""+lv.id+"\")'>";
-    h+="<span class='lvx-badge"+(lv.gratuit?"":" prem")+"'>"+(lv.gratuit?"Gratuit":_esc(lv.plan||"Premium"))+"</span>";
+    h+="<span class='lvx-badge"+(lv.gratuit?"":" prem")+"'>"+(lv.gratuit?"Gratuit":_esc(window.VRT_ACCES?window.VRT_ACCES.dire('l',lv.id):"Abonnés"))+"</span>";
     h+=img?"<img class='lvx-img' src='apprendre/photos/labo3d/"+lv.id+".webp?v="+(window._VRT_ASSET_VER||"1")+"' width='640' height='400' loading='lazy' decoding='async' alt=''>":_sv(_lvIco[lv.cat]||"lc-flask","lvx-ico");
     h+="<div class='lvx-titre'>"+_esc(lv.titre)+"</div>";
     h+="<div class='lvx-mat'>"+_esc(lv.matiere)+" · "+_esc(lv.classe)+"</div>";
     h+="<div class='lvx-desc'>"+_esc(lv.desc)+"</div>";
     h+="<div class='lvx-foot'><span class='lvx-meta'>"+(lv.nExp||lv.experience.length)+" étapes · "+(lv.nQuiz||lv.quiz.length)+" quiz</span>";
-    h+="<span class='lvx-go"+(locked?" prem":"")+"'>"+(locked?_sv("lc-lock")+"Premium":"Lancer"+_sv("lc-arrow-right"))+"</span></div>";
+    h+="<span class='lvx-go"+(locked?" prem":"")+"'>"+(locked?_sv("lc-lock")+"Abonnés":"Lancer"+_sv("lc-arrow-right"))+"</span></div>";
     h+="</div>";
   });
   h+="</div>";
 
-  // Abonnements
+  // Abonnements : les vrais packs (les anciens « packs labos » au mois ne se vendent plus)
   h+="<div class='lvx-packs'>";
-  h+="<div class='lvx-kick'>"+_sv("lc-star")+"Abonnements labos</div>";
-  h+="<div class='lvx-packs-sub'>Accède à tous les labos, quiz et fiches de révision</div>";
-  h+="<div class='lvx-packs-grid'>";
-  LABO_PACKS.forEach(function(pk){
-    h+="<div class='lvx-pack"+(pk.populaire?" pop":"")+"'>";
-    if(pk.populaire) h+="<span class='lvx-pop'>Plus populaire</span>";
-    h+="<div class='lvx-pack-nom'>"+_esc(pk.nom)+"</div>";
-    h+="<div class='lvx-pack-prix'>"+(pk.prix===0?"Gratuit":_esc(pk.badge))+"</div>";
-    h+=pk.avantages.map(function(a){return "<div class='lvx-av'>"+_sv("lc-check")+"<span>"+_esc(a)+"</span></div>";}).join("");
-    h+="<button type='button' class='lvx-pack-btn' onclick=\"vShowSec('contact',null)\">"+(pk.prix===0?"Commencer gratuitement":"S'abonner")+"</button>";
-    h+="</div>";
-  });
-  h+="</div></div>";
+  h+="<div class='lvx-kick'>"+_sv("lc-star")+"Ouvre les labos de ta séquence</div>";
+  h+="<div class='lvx-packs-sub'>Un pack ouvre, pour ta classe, les leçons de la séquence, leurs labos 3D et leurs scènes vivantes, avec les quiz et les fiches de révision.</div>";
+  h+="<button type='button' class='lvx-pack-btn' onclick=\"vShowSec('tarifs',null)\">Voir les packs</button>";
+  h+="</div>";
 
   // Lien MINESEC
   h+="<div class='lvx-minesec'>"+_sv("lc-globe","lvx-ico")+"<div>";
@@ -26192,25 +26170,40 @@ function lancerLabo(id){
 /* LABO PREMIUM (12/11/2026) : son protocole et son quiz ne sont plus dans le
    module public (chunks/labo.js) ; api/apprendre.php les sert après contrôle
    des droits de la formule (ou d'un essai : 2 labos par semaine en Starter). */
-function _labosPremiumCharger(lv){
+function _labosPremiumCharger(lv, classe){
   var tok = (typeof _contentToken==='function') ? _contentToken() : '';
   if(!tok){ try{ tok = localStorage.getItem('vrt_app_jeton') || ''; }catch(e){} }
   return fetch('/api/apprendre.php', { method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ action:'labo', id: lv.id, token: tok }) })
+      body: JSON.stringify(classe ? { action:'labo', id: lv.id, token: tok, retenir:1, classe: classe } : { action:'labo', id: lv.id, token: tok }) })
     .then(function(r){ return r.json(); })
     .then(function(j){
       if(j && j.ok && j.labo){ lv.experience = j.labo.experience || []; lv.quiz = j.labo.quiz || []; lv.verrou = false; return true; }
+      if(j && /^(sequence|classe_|matiere_)/.test(j.raison||'')) return j;
       return (j && j.raison) || 'reseau';
     });
+}
+/* 26/12/2026 : un pack ouvre les labos de ses leçons (api/_acces_ressources.php). */
+function _laboRefus(r){
+  if(r.raison === 'sequence') return 'Ce laboratoire s’ouvre avec le pack Séquence '+((r.sequences||[]).join(' ou '))+'. Ton pack couvre une autre séquence.';
+  if(r.raison === 'matiere_hors_formule') return 'Ce laboratoire appartient à une matière que ta formule n’ouvre pas.';
+  return 'Ce laboratoire est au programme d’une autre classe que celle de ta formule.';
+}
+function _laboChoisirClasse(lv, classes){
+  var nom=function(c){ return String(c).replace(/-([a-d])$/,function(_,l){return ' '+l.toUpperCase();}).replace('tle','Tle'); };
+  window._laboClasse=function(c){ cm(); _labosPremiumCharger(lv, c).then(function(r){ if(r===true) _lancerLaboComplet(lv); else toast(r&&r.raison?_laboRefus(r):'Laboratoire momentanément indisponible — réessayez.','warn'); }); };
+  M('Quelle est ta classe ?', '', "<p>Ta formule ouvre ce laboratoire. Il prend la place d’une classe dans ta formule : choisis la tienne.</p>",
+    classes.map(function(c){ return "<button class='btn bp' onclick=\"_laboClasse('"+_esc(c)+"')\">"+_esc(nom(c))+"</button>"; }).join('')+"<button class='btn bo' onclick='cm()'>Annuler</button>");
 }
 function _lancerLaboComplet(lv){
   if(lv && lv.verrou){
     _labosPremiumCharger(lv).then(function(r){
       if(r === true){ _lancerLaboComplet(lv); return; }
+      if(r && r.raison === 'classe_a_choisir'){ _laboChoisirClasse(lv, r.classes||[]); return; }
+      if(r && r.raison){ toast(_laboRefus(r),'warn'); return; }
       if(r === 'connexion'){ toast('Connectez-vous pour ouvrir ce laboratoire premium.','warn'); return; }
-      if(r === 'essais'){ toast('Vos 2 labos premium à l’essai de la semaine sont utilisés. Tous les labos s’ouvrent avec la formule Pro.','warn'); }
+      if(r === 'essais'){ toast('Vos 2 labos premium à l’essai de la semaine sont utilisés. Le pack de la séquence ouvre tous les labos de ses leçons.','warn'); }
       if(typeof _relancePremium==='function'){ _relancePremium({ titre: lv.titre, sous: lv.matiere + ' · ' + lv.classe, ico: lv.ico, role:'eleve', feature:'labos', aussi:'' }); }
-      else toast('Ce laboratoire est réservé à la formule Pro et au-dessus.','warn');
+      else toast('Ce laboratoire s’ouvre avec le pack de sa séquence.','warn');
     }).catch(function(){ toast('Laboratoire momentanément indisponible — vérifiez votre connexion.','err'); });
     return;
   }
@@ -51569,8 +51562,8 @@ function _accOffre(){
   return '<div class="acc-head"><h2 class="acc-pill gold"><span class="ic">'
     +'<svg class="acc-pill-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#lc-sparkles"/></svg></span>'
     +' Ce que débloque l\'abonnement</h2>'
-    +'<div class="acc-sub">Les corrigés, les jeux, les labos et le Professeur Ambassa restent gratuits. '
-    +'L\'abonnement ouvre les cours en PDF et vidéo, les épreuves corrigées et le suivi WhatsApp.</div></div>'
+    +'<div class="acc-sub">Les corrigés, les jeux et le Professeur Ambassa restent gratuits, avec un ou deux labos et scènes vivantes par matière. '
+    +'L\'abonnement ouvre tous les autres, les cours en PDF et vidéo, les épreuves corrigées et le suivi WhatsApp.</div></div>'
     +'<div class="vpa-grille vpa-g4">'+cartes+'</div>'
     +'<div class="acc-plans-note">Paiement Mobile Money (MTN / Orange) · Sans engagement · '
     +'<button class="acc-lien-sec" onclick="vShowSec(\'tarifs\',null)">Comparer tous les plans →</button></div>';
@@ -52039,7 +52032,7 @@ function pgTarifs(){
   //    pas aux objections laisse le visiteur les résoudre tout seul — et il
   //    les résout toujours en défaveur de l'achat.
   var faq = [
-    ['Et si ça ne me sert pas ?','L\'essentiel est déjà gratuit et sans compte : corrigés, Professeur Ambassa, jeux, labos, outils. Servez-vous d\'abord. On ne s\'abonne que si le gratuit a déjà rendu service.'],
+    ['Et si ça ne me sert pas ?','L\'essentiel est déjà gratuit et sans compte : corrigés, Professeur Ambassa, jeux, un ou deux labos par matière, outils. Servez-vous d\'abord. On ne s\'abonne que si le gratuit a déjà rendu service.'],
     ['Je n\'ai pas de carte bancaire.','Aucune n\'est demandée. MTN Mobile Money et Orange Money suffisent, depuis un téléphone camerounais.'],
     ['Je suis à l\'étranger, je paie pour un enfant au pays.','C\'est prévu : la cagnotte de scolarité permet de payer depuis l\'étranger, et le plan Famille couvre plusieurs enfants.'],
     ['Suis-je engagé pour longtemps ?','Non. Au mois, vous payez un mois à la fois ; à l\'année, vous payez un peu plus de huit mois pour douze (Starter : 10 000 F au lieu de 14 400 F). Rien ne se reconduit dans votre dos : l\'accès s\'arrête à l\'échéance, et vous êtes prévenu avant.'],
@@ -58864,18 +58857,21 @@ function _packsDefaut(){
   };
   for(var s = 1; s <= 6; s++){
     ajout('pack_seq'+s, 'seq', s, 'PACK SÉQUENCE '+s, 1500, [s], 'Élève · 1 classe · séquence '+s,
-      ['Toutes les leçons de la séquence '+s+' dans ta classe', 'Exercices, quiz et fiches de révision de ces leçons',
+      ['Toutes les leçons de la séquence '+s+' dans ta classe', 'Les labos 3D et les scènes vivantes de ces leçons',
+       'Exercices, quiz et fiches de révision de ces leçons',
        '5 questions par jour au tuteur IA', 'Valable jusqu’à la fin de l’année scolaire']);
   }
   var nomT = {1:'1ᵉʳ', 2:'2ᵉ', 3:'3ᵉ'};
   for(var t = 1; t <= 3; t++){
     ajout('pack_trim'+t, 'trim', t, 'PACK '+(t === 1 ? '1ER' : t+'E')+' TRIMESTRE', 3000, [2*t-1, 2*t], 'Élève · 1 classe · '+nomT[t]+' trimestre',
       ['Les séquences '+(2*t-1)+' et '+(2*t)+' : toutes les leçons du '+nomT[t]+' trimestre',
+       'Les labos 3D et les scènes vivantes de ces leçons',
        'Exercices, quiz et fiches de révision de ces leçons', '3 examens blancs du trimestre',
        '5 questions par jour au tuteur IA', 'Valable jusqu’à la fin de l’année scolaire']);
   }
   ajout('pack_examen', 'examen', 0, 'PACK SPÉCIAL EXAMEN', 5000, [], 'Classes d’examen · 3ᵉ, 1ʳᵉ, Tˡᵉ',
-    ['Révisions de toute l’année : fiches, exercices et quiz de chaque leçon', 'Épreuves traitées et annales corrigées',
+    ['Révisions de toute l’année : fiches, exercices et quiz de chaque leçon', 'Tous les labos 3D et les scènes vivantes de ta classe',
+     'Épreuves traitées et annales corrigées',
      'Les examens blancs des trois trimestres, chronométrés', 'Bulletins blancs : copies notées sur 20 par le tuteur',
      '30 questions par jour au tuteur IA', 'Valable jusqu’à la fin de l’année scolaire']);
   return out;

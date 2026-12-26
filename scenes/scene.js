@@ -13,11 +13,13 @@
  * reproduit le texte de l'auteur. */
 (function(){
   'use strict';
+  var MOI = (document.currentScript && document.currentScript.src) || 'scene.js';
   /* ACCÈS RÉGLÉ PAR L'ADMINISTRATION (01/12/2026) — DB.paywall.acces.scenes,
      servi par /api/apprendre_config.php : « ferme » masque la scène à tous,
      « payant » la réserve aux comptes qui ont une formule ou un pack (droits
      lus sur api/apprendre.php). Garde-fou de vitrine : le texte reste dans la page. */
   (function accesScenes(){
+    if(window.VRT_ACCES_SCENE_VU){ return; } window.VRT_ACCES_SCENE_VU = 1;
     function voile(titre, texte, lien){
       var v = document.createElement('div');
       v.setAttribute('role', 'dialog');
@@ -47,6 +49,27 @@
     (document.head || document.documentElement).appendChild(sc);
   })();
   var S = window.SCENE;
+  /* SCÈNE D'ABONNÉS (26/12/2026) : la page publique ne porte que les premières étapes (S.verrou).
+     Avec un jeton, on demande la suite au serveur, puis ce fichier est rejoué sur la scène entière. */
+  function demanderSuite(corps){
+    corps.action = 'scene'; corps.id = S.verrou.id;
+    return fetch('/api/apprendre.php', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(corps) })
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(j && j.token){ try{ localStorage.setItem('vrt_app_jeton', j.token); }catch(e){} }
+        return j || {};
+      });
+  }
+  function rejouer(){ var s = document.createElement('script'); s.src = MOI; document.head.appendChild(s); }
+  function jeton(){ try{ return localStorage.getItem('vrt_app_jeton') || ''; }catch(e){ return ''; } }
+  if(S && S.verrou && !S.verrou.vu && jeton() && window.fetch){
+    S.verrou.vu = 1;
+    demanderSuite({ token: jeton() }).then(function(j){
+      if(j.ok && j.scene){ window.SCENE = j.scene; } else { S.verrou.refus = j; }
+      rejouer();
+    }).catch(function(){ S.verrou.refus = { raison:'reseau' }; rejouer(); });
+    return;
+  }
   // Sans SCENE, le fichier sert de bibliothèque : window.VRT_PERSO.iso(perso) rend un personnage.
   if(!S){ S = { etapes: [], personnages: {} }; window.VRT_SANS_SCENE = true; }
 
@@ -490,7 +513,7 @@
   }
   function majSuivant(){
     $('bSuiv').disabled = bloque();
-    $('bSuiv').innerHTML = (i >= etapes.length - 1 ? 'Bilan' : 'Suivant') + ico('droite');
+    $('bSuiv').innerHTML = (i >= etapes.length - 1 ? (S.verrou ? 'La suite' : 'Bilan') : 'Suivant') + ico('droite');
   }
   function valider(ok, k, txt, classe){
     if(!(i in reponses)){ reponses[i] = { ok: !!ok, k: k }; }
@@ -832,8 +855,50 @@
     minuterie = setTimeout(avancer, lu ? Math.max(9000, mots * 900) : Math.max(3200, 1200 + mots * (aToi ? 600 : 400)));
   }
 
+  /* ---------- Fin de l'extrait : ce que le pack ouvre ---------- */
+  function montrerOffre(){
+    taire(); clearTimeout(minuterie); auto = false; majAuto();
+    var V = S.verrou, R = V.refus || {}, bl = $('bilan'), cl = (V.l[0] || [''])[0], seqs = [];
+    try{ var ma = (JSON.parse(localStorage.getItem('vrt_app_classe') || '""') || '').toLowerCase().replace(' ', '-'); V.l.forEach(function(x){ if(x[0] === ma){ cl = ma; } }); }catch(e){}
+    V.l.forEach(function(x){ if(x[0] === cl){ seqs = x[1]; } });
+    if(R.raison === 'sequence' && R.sequences){ seqs = R.sequences; }
+    var nom = function(c){ return c.replace(/-([a-d])$/, function(_, l){ return ' ' + l.toUpperCase(); }).replace('tle', 'Tle'); };
+    var pack = seqs.length ? 'pack Séquence ' + seqs[0] : 'pack de ta séquence';
+    var dit = {
+      sequence: 'Ton pack ouvre une autre séquence. Celle-ci s’ouvre avec le ' + pack + '.',
+      classe_hors_formule: 'Cette scène est au programme d’une autre classe que celle de ta formule.',
+      matiere_hors_formule: 'Cette scène appartient à une matière que ta formule n’ouvre pas.',
+      reseau: 'La connexion a manqué. Recharge la page pour continuer.',
+      identifiants: 'Identifiant ou mot de passe incorrect. Vérifie-les puis réessaie.',
+      debit: 'Trop de demandes en même temps. Réessaie dans une minute.', ferme: 'Les scènes vivantes reviennent très vite.'
+    }[R.raison] || 'La suite s’ouvre avec le ' + pack + (cl ? ' de ' + nom(cl) : '') + ', en même temps que les leçons et les labos 3D de la séquence.';
+    var h = '<h2>La suite est pour les abonnés</h2><p class="sc-objectif">Il reste ' + (V.n - etapes.length) + ' étapes' + (V.quiz ? ', un quiz de ' + V.quiz + ' questions' : '') + ' et le bilan à garder. ' + esc(dit) + '</p>';
+    if(R.raison === 'classe_a_choisir'){
+      h = '<h2>Ta formule ouvre cette scène</h2><p class="sc-objectif">Elle prend la place d’une classe dans ta formule. Choisis la tienne.</p><div class="sc-cmd">'
+        + R.classes.map(function(c){ return '<button class="sc-btn principal" data-classe="' + esc(c) + '">' + esc(nom(c)) + '</button>'; }).join('') + '</div>';
+    } else {
+      h += '<div class="sc-cmd" style="margin-top:12px"><a class="sc-btn principal" href="/app.html#' + (seqs.length ? 'abonnement?plan=pack_seq' + seqs[0] : 'tarifs') + '" style="text-decoration:none">' + (seqs.length ? 'Prendre le pack Séquence ' + seqs[0] : 'Voir les packs') + ico('droite') + '</a><a class="sc-btn" href="index.html" style="text-decoration:none">Scènes gratuites</a></div>';
+      if(!jeton() || R.raison === 'connexion' || R.raison === 'identifiants'){
+        h += '<details class="sc-cx"' + (R.raison === 'identifiants' ? ' open' : '') + '><summary>Déjà abonné ? Je me connecte</summary><form id="scCx"><label>Identifiant<input name="login" autocomplete="username" required></label>'
+          + '<label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label><button class="sc-btn principal">Ouvrir la scène</button></form></details>';
+      }
+    }
+    h += '<p class="sc-note-enr" id="scMsg" role="status"></p>';
+    bl.innerHTML = h; bl.hidden = false; bl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var suite = function(corps){
+      $('scMsg').textContent = 'Un instant…';
+      demanderSuite(corps).then(function(j){
+        if(j.ok && j.scene){ window.location.reload(); return; }
+        V.refus = j; montrerOffre();
+      }).catch(function(){ $('scMsg').textContent = 'La connexion a manqué. Réessaie.'; });
+    };
+    [].forEach.call(bl.querySelectorAll('[data-classe]'), function(b){ b.onclick = function(){ suite({ token: jeton(), retenir: 1, classe: b.getAttribute('data-classe') }); }; });
+    var f = $('scCx'); if(f){ f.onsubmit = function(ev){ ev.preventDefault(); suite({ login: f.login.value.trim(), password: f.password.value }); }; }
+  }
+
   /* ---------- Bilan ---------- */
   function montrerBilan(){
+    if(S.verrou){ return montrerOffre(); }
     taire(); clearTimeout(minuterie); auto = false; majAuto();
     var notes = etapes.map(function(e, k){ return (e.t === 'question' || (e.t === 'atelier' && e.mode !== 'vote')) ? k : -1; }).filter(function(k){ return k >= 0; });
     var bons = notes.filter(function(k){ return reponses[k] && reponses[k].ok; }).length;
@@ -1168,6 +1233,7 @@
   window.VRT_PERSO = { iso: iso, avatar: avatar, icone: ico, metiers: window.VRT_METIERS, genre: profilVoix };
   if(window.VRT_SANS_SCENE){ return; }
   construire();
+  if(S.texte){ document.body.insertAdjacentHTML('beforeend', S.texte); }
   monterScene();
   aller(0);
   window.addEventListener('resize', placerBulle);

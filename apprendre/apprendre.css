@@ -1395,3 +1395,23 @@ a.lien-l:hover{color:var(--titre);text-decoration-thickness:3px}
 .labo-lien{border:0;background:none;padding:10px 0;font:600 15px var(--sans);color:#1E499B;text-decoration:underline;text-decoration-color:#C5D3EC;text-underline-offset:4px;cursor:pointer}
 .labo-lien:hover{text-decoration-color:currentColor}
 @media (prefers-reduced-motion:reduce){.res-3d img{transition:none}.res-3d:hover img{transform:none}}
+
+/* ════════ Vitrine de la leçon : labo 3D ou scène vivante (26/12/2026) ════════ */
+.vitrine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin:26px 0 30px}
+.vit-c{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#142554;color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(20,37,84,.16)}
+.vit-c img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#EDF4FD;transition:transform .35s ease}
+.vit-c:hover img{transform:scale(1.03)}
+.vit-c:focus-visible{outline:3px solid #FFC93C;outline-offset:3px}
+.vit-x{display:flex;flex-direction:column;gap:6px;padding:16px 20px 18px;position:relative;background:#142554;flex:1}
+.vit-x small{font:600 13px var(--sans);color:#FFC93C}
+.vitrine .vit-x strong{font:700 20px/1.3 var(--sans);color:#fff;text-wrap:balance}
+.vit-d{font-size:14.5px;line-height:1.55;color:#D5DEF2}
+.vit-x em{font:600 15px var(--sans);display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:6px;color:#fff}
+.vit-x em svg{color:#FFC93C}
+.suite-pack{margin:32px 0;padding:24px 26px;border-radius:18px;background:#EDF4FD}
+.suite-pack h2{margin:0 0 8px;font-size:21px;color:#142554;text-wrap:balance}
+.suite-pack a{display:inline-block;padding:13px 22px;border-radius:12px;background:#142554;color:#fff;font:600 16px var(--sans);text-decoration:none}
+.suite-pack a:hover{background:#1E499B}
+.suite-pack a:focus-visible{outline:3px solid #FFC93C;outline-offset:3px}
+.suite-pack p{margin:0 0 16px;color:#3B4F7C;line-height:1.6}
+@media (prefers-reduced-motion:reduce){.vit-c img{transition:none}.vit-c:hover img{transform:none}}
