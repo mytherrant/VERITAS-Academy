@@ -110,7 +110,8 @@ ok('… le même labo se rouvre', vrt_labo_essai($accL, 'lv10', 2));
 ok('… un 3ᵉ est refusé', !vrt_labo_essai($accL, 'lv14', 2));
 ok('sans essai prévu, refusé', !vrt_labo_essai(compte('essai2', []), 'lv10', 0));
 $prem = require __DIR__ . '/../api/_labos_premium.php';
-ok('protocole et quiz des 9 labos payants servis par le serveur', is_array($prem) && count($prem) === 9 && !empty($prem['lv10']['quiz']));
+$creux = array_keys(array_filter((array) $prem, fn($l) => empty($l['quiz'])));
+ok('quiz des 26 labos payants servis par le serveur', is_array($prem) && count($prem) === 26 && !$creux, implode(', ', $creux));
 $chunk = (string) file_get_contents(__DIR__ . '/../chunks/labo.js');
 $fuite = [];
 foreach ($prem as $id => $l) { foreach ($l['quiz'] as $q) if (strpos($chunk, (string) $q['q']) !== false) { $fuite[] = $id; break; } }

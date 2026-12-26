@@ -771,6 +771,8 @@
     var it = RES().items[id]; if (!it) return "";
     var f = LIB_F[it.t] || LIB_F.aide, m = typeof mid === "string" ? PAR_ID[mid] : null;
     var ic = m && M3D[m.ico] ? img3d(M3D[m.ico], 22, "si") : si(f[2], 22);
+    /* labo en 3D : la carte montre la scène (images de tools/vignettes_labos_3d.cjs) */
+    if (it.t === "labo" && /^lv([1-6]|9|1\d|2[789]|3[0-3]|4[0-2]|4[45]|[56]\d|7[01])$/.test(id)) return '<a class="res-c res-3d" href="' + esc(it.u) + '" style="' + f[5] + '"><img src="photos/labo3d/' + id + '.webp?v=s20261226f" width="640" height="400" loading="lazy" decoding="async" alt=""><span class="res-x"><strong>' + esc(net(it.ti)) + '</strong>' + (it.d ? '<small>' + esc(net(it.d)) + '</small>' : '') + marque(it) + '</span></a>';
     return '<a class="res-c' + (typeof mid === "string" ? ' res-cm' : '') + '" href="' + esc(it.u) + '" style="' + f[5] + '"><span class="res-p">' + ic + '</span><span class="res-x"><strong>' + esc(net(it.ti)) + '</strong>' + (it.d ? '<small>' + esc(net(it.d)) + '</small>' : '') + marque(it) + '</span></a>';
   }
   function pastilles(ids) {

@@ -26035,7 +26035,12 @@ function _cvModeratePanel(clsId){
 // FIN MODULE CLASSES VIRTUELLES
 // ═══════════════════════════════════════════════════════════════════
 
+/* Labos qui ont une scène 3D, donc une image dans le catalogue (apprendre/photos/labo3d/,
+   générées par tools/vignettes_labos_3d.cjs). lv7 et lv43 restent en 2D. */
+var _LV3D=/^lv([1-6]|9|1\d|2[789]|3[0-3]|4[0-2]|4[45]|[56]\d|7[01])$/;
 function showLabosVirtuels(){
+  if(window._labo3d){ try{ window._labo3d.detruire(); }catch(e){} window._labo3d=null; }
+  window._labo3dTour=(window._labo3dTour||0)+1;
   // Porte d'entrée du module : la base des labos est chargée à la demande.
   // On la récupère puis on rejoue l'appel — l'utilisateur ne voit qu'un
   // court message d'attente au lieu de payer 88 Ko à chaque visite du site.
@@ -26097,9 +26102,10 @@ function showLabosVirtuels(){
   h+="<div class='lvx-grid'>";
   list.forEach(function(lv,k){
     var locked=!lv.gratuit&&!SES;
-    h+="<div class='lvx-card c"+(k%5+1)+"' role='button' tabindex='0' onkeydown=\"if(event.key==='Enter')this.click()\" onclick='lancerLabo(\""+lv.id+"\")'>";
+    var img=_LV3D.test(lv.id);
+    h+="<div class='lvx-card c"+(k%5+1)+(img?" lvx-im":"")+"' role='button' tabindex='0' onkeydown=\"if(event.key==='Enter')this.click()\" onclick='lancerLabo(\""+lv.id+"\")'>";
     h+="<span class='lvx-badge"+(lv.gratuit?"":" prem")+"'>"+(lv.gratuit?"Gratuit":_esc(lv.plan||"Premium"))+"</span>";
-    h+=_sv(_lvIco[lv.cat]||"lc-flask","lvx-ico");
+    h+=img?"<img class='lvx-img' src='apprendre/photos/labo3d/"+lv.id+".webp?v="+(window._VRT_ASSET_VER||"1")+"' width='640' height='400' loading='lazy' decoding='async' alt=''>":_sv(_lvIco[lv.cat]||"lc-flask","lvx-ico");
     h+="<div class='lvx-titre'>"+_esc(lv.titre)+"</div>";
     h+="<div class='lvx-mat'>"+_esc(lv.matiere)+" · "+_esc(lv.classe)+"</div>";
     h+="<div class='lvx-desc'>"+_esc(lv.desc)+"</div>";
@@ -26215,6 +26221,8 @@ function _lancerLaboComplet(lv){
   var savedNote=DB.laboNotes&&DB.laboNotes[lv.id];
 
   function render(){
+    if(window._labo3d){ try{ window._labo3d.detruire(); }catch(e){} window._labo3d=null; }
+    var tour3d=window._labo3dTour=(window._labo3dTour||0)+1;
     var h="<div class='vsec'>";
     h+="<button class='back-btn' onclick='showLabosVirtuels()'>← Laboratoires</button>";
 
@@ -26227,13 +26235,13 @@ function _lancerLaboComplet(lv){
 
     // Onglets
     h+="<div class='fl2 g8 mb16'>";
-    [{k:"theorie",l:"📖 Théorie"},{k:"experience",l:"🔬 Expérience"},{k:"quiz",l:"🧠 Quiz"},{k:"notes",l:"📓 Notes"}].forEach(function(tab){
-      var active=window._laboTab===tab.k||((!window._laboTab)&&tab.k==="theorie");
+    [{k:"experience",l:"Simulation"},{k:"theorie",l:"Théorie"},{k:"quiz",l:"Quiz"},{k:"notes",l:"Notes"}].forEach(function(tab){
+      var active=window._laboTab===tab.k||((!window._laboTab)&&tab.k==="experience");
       h+="<button onclick=\"window._laboTab='"+tab.k+"';window._laboQIdx=0;window._laboScore=0;_lancerLaboComplet(window._laboDBItem)\" style='padding:9px 18px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:none;transition:.2s;background:"+(active?"#142554":"#F0F4FF")+";color:"+(active?"#fff":"#142554")+"'>"+tab.l+"</button>";
     });
     h+="</div>";
 
-    var activeTab=window._laboTab||"theorie";
+    var activeTab=window._laboTab||"experience";
 
     if(activeTab==="theorie"){
       h+="<div class='card'>";
@@ -26241,14 +26249,13 @@ function _lancerLaboComplet(lv){
       h+="<div style='font-family:Georgia,serif;font-size:14px;color:#374151;line-height:1.9;padding:16px;background:linear-gradient(135deg,#F8FAFF,#EDE9FE1A);border-radius:12px;'>";
       h+=lv.theorie;
       h+="</div>";
-      h+="<button class='btn bi mt14' onclick=\"window._laboTab='experience';_lancerLaboComplet(window._laboDBItem)\">Passer à l'expérience →</button>";
+      h+="<button class='btn bi mt14' onclick=\"window._laboTab='quiz';window._laboQIdx=0;window._laboScore=0;_lancerLaboComplet(window._laboDBItem)\">Passer au quiz →</button>";
       h+="</div>";
     } else if(activeTab==="experience"){
       h+="<div class='card'>";
-      h+="<div class='ct mb12'><span class='ct-ico'><svg class='vico' aria-hidden='true'><use href='#lc-flask'/></svg></span>Protocole expérimental</div>";
-      h+="<div class='ib ibt mb14'><span>🥽</span><span>Observe la simulation animée puis suis le protocole étape par étape.</span></div>";
-
-      // ── SIMULATION ANIMÉE ──
+      // ── SIMULATION : la 3D (chunks/labo3d.js) d'abord, le schéma 2D en secours ──
+      h+="<div id='labo3d' hidden></div>";
+      h+="<div id='laboPlan'>";
       h+="<div id='laboSimWrap' style='background:linear-gradient(135deg,#0F172A,#1E293B);background-color:#0F172A;border-radius:16px;overflow:hidden;margin-bottom:18px;position:relative'>";
       h+="<div style='padding:10px 16px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.06)'>";
       h+="<div style='font-family:Montserrat,sans-serif;font-size:12px;font-weight:700;color:rgba(255,255,255,.7)'>"+lv.ico+" Simulation — "+_esc(lv.titre)+"</div>";
@@ -26262,6 +26269,8 @@ function _lancerLaboComplet(lv){
 
       // Contrôle interactif
       h+="<div id='simControls' style='display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;padding:12px;background:#F0F4FF;border-radius:12px'></div>";
+      h+="</div>";
+      h+="<div class='ct mb12 mt14'><span class='ct-ico'><svg class='vico' aria-hidden='true'><use href='#lc-flask'/></svg></span>Protocole expérimental</div>";
 
       lv.experience.forEach(function(e,i){
         h+="<div style='display:flex;align-items:flex-start;gap:12px;padding:12px;background:"+(i%2===0?"#F8FAFF":"#fff")+";border-radius:10px;margin-bottom:8px;'>";
@@ -26270,7 +26279,7 @@ function _lancerLaboComplet(lv){
         h+="</div>";
       });
       h+="<div class='fl2 g8 mt14'>";
-      h+="<button class='btn' style='background:#F0F4FF;color:#142554;border-radius:12px;padding:9px 18px;font-weight:700' onclick=\"window._laboTab='theorie';_lancerLaboComplet(window._laboDBItem)\">← Théorie</button>";
+      h+="<button class='btn' style='background:#F0F4FF;color:#142554;border-radius:12px;padding:9px 18px;font-weight:700' onclick=\"window._laboTab='theorie';_lancerLaboComplet(window._laboDBItem)\">Comprendre la théorie</button>";
       h+="<button class='btn bi' onclick=\"window._laboTab='quiz';window._laboQIdx=0;window._laboScore=0;_lancerLaboComplet(window._laboDBItem)\">Passer au quiz →</button>";
       h+="</div></div>";
     } else if(activeTab==="quiz"){
@@ -26319,11 +26328,28 @@ function _lancerLaboComplet(lv){
     // Le moteur de simulation vit désormais dans chunks/labo.js. On ne peut
     // arriver ici qu'en passant par lancerLabo(), qui a chargé le module — le
     // repli ne sert que si un appel direct court-circuitait cette porte.
-    if(activeTab==="experience") setTimeout(function(){
+    function plan(){
+      if(tour3d!==window._labo3dTour) return;
+      var b=document.getElementById('labo3d'), s=document.getElementById('laboPlan');
+      if(b) b.hidden=true;
+      if(s) s.hidden=false;
       if(typeof window._initLaboSim==='function'){ window._initLaboSim(lv); return; }
       _lazyChunk('labo').then(function(){ window._initLaboSim && window._initLaboSim(lv); })
                         .catch(function(){ toast('Simulation indisponible','err'); });
-    },50);
+    }
+    if(activeTab==="experience"){
+      if(window._sim){ window._sim.running=false; if(window._sim.raf) cancelAnimationFrame(window._sim.raf); }
+      var s0=document.getElementById('laboPlan'); if(s0) s0.hidden=true;
+      _lazyChunk('labo3d').then(function(){
+        var b=document.getElementById('labo3d');
+        if(tour3d!==window._labo3dTour || !b) return;
+        if(!window.VRT3D || !VRT3D.a(lv.id) || !VRT3D.possible()){ plan(); return; }
+        b.hidden=false;
+        return VRT3D.monter(b, lv, { perdu:function(){ window._labo3d=null; plan(); } }).then(function(i){
+          if(tour3d!==window._labo3dTour) i.detruire(); else window._labo3d=i;
+        });
+      }).catch(plan);
+    }
   }
 
   window._laboAnswer=function(i){

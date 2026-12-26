@@ -21,7 +21,7 @@ const EXAMENS = "3e," + TOUTES_1RE + "," + TOUTES_TLE;
 
 exports.TOUTES = TOUTES;
 
-// id du labo (chunks/labo.js) → liens. lv33, lv40-45 : série TI, GCE, technique, hors de ces progressions.
+// id du labo (chunks/labo.js) → liens. lv33, lv40-45 : série TI, GCE, technique, hors de ces progressions ; lv51 et lv65 : aucun titre propre au tir ou aux saisons.
 exports.labos = {
   lv1:  [["4e","pct",[15,16,18,19,21],/circuit|intensité|tension|Ohm/i], ["3e","pct",[20],/puissance/i], ["2nde C","physique",[21,22],/résistor/i]],
   lv2:  [["4e","pct",[33,34],/poids/i], ["2nde C","physique",[7,12],/mouvement|force/i], [S1,"physique",[3,4],/force/i], ["Tle C","physique",[9,10],/Newton|rectiligne/i], ["Tle D","physique",[10,11],/Newton|rectiligne/i]],
@@ -46,7 +46,28 @@ exports.labos = {
   lv30: [["Tle C","physique",[35,36,37],/nucléaire|radioact/i], ["Tle D","physique",[26,27,28],/nucléaire|radioact/i]],
   lv31: [[TS,"chimie",[4,7],/estérif/i]],
   lv7:  [["6e","geo",[3],/localiser/i], ["3e","geo",[1],/cameroun/i]],
-  lv32: [["6e","geo",[18],/climat/i], ["2nde A","geo",[16],/climat/i]]
+  lv32: [["6e","geo",[18],/climat/i], ["2nde A","geo",[16],/climat/i]],
+  // 22 laboratoires 3D du 26/12/2026
+  lv50: [["Tle C","physique",[18],/pendule simple/i], ["Tle D","physique",[17],/pendule simple/i]],
+  lv52: [["3e","pct",[14],/séance 14/i]],
+  lv53: [["4e","pct",[5,6],/aimant|usages/i], [S1,"physique",[21],/champ magnétique/i]],
+  lv54: [["Tle C","physique",[20],/condensateur/i], ["Tle D","physique",[18],/décharge/i]],
+  lv55: [["4e","pct",[35,36],/archim|évidence/i]],
+  lv56: [["Tle C","physique",[28],/interf/i], ["Tle D","physique",[22],/interf/i]],
+  lv57: [["3e","pct",[1,2],/atome|ions/i], ["2nde C","chimie",[2,4,5],/atom|électrons|ions/i]],
+  lv58: [["3e","pct",[7],/[ée]lectrolyse/i], [S1,"chimie",[16],/électrolyse/i]],
+  lv59: [[S1,"chimie",[12,13],/pile daniell/i]],
+  lv60: [[TS,"chimie",[16],/cinétique/i]],
+  lv61: [["5e","sciences",[13],/vaporisation/i]],
+  lv62: [["4e","svt",[22],/système nerveux/i], ["Tle C","svt",[20],/message n/i], ["Tle D","svt",[33,34],/réflexe/i]],
+  lv63: [["4e","svt",[37,38,39],/éruption|dynamisme|magma/i], ["2nde A","geo",[6],/volcan/i]],
+  lv64: [["4e","svt",[15],/muscle/i]],
+  lv66: [["4e","geo",[12],/pyramide/i], ["3e","geo",[9,10],/population|pyramide/i], ["1re A","geo",[1],/démographique/i]],
+  lv67: [["4e","maths",[18,19],/pythagore/i], ["3e","maths",[4,5],/thalès/i]],
+  lv68: [["1re C","maths",[60],/suites arith/i], ["1re D","maths",[37],/suites arith/i]],
+  lv69: [["5e","maths",[37],/symétries/i], ["4e","maths",[32,33],/translation/i], ["3e","maths",[51],/homothétie/i], ["2nde C","maths",[46,47],/homothétie|rotation/i]],
+  lv70: [["6e","info",[6,7],/composants/i], ["5e","info",[8],/unité centrale/i], ["4e","info",[5],/composants/i]],
+  lv71: [["2nde A","info",[21],/internet/i], ["Tle A","info",[11,12],/réseaux/i], [TS,"info",[17,19],/TOPOLOGIES|PROTOCOLES/i]]
 };
 
 // id du jeu → liens. Absents : L'Enfant noir, Antigone, Huis clos, Les Bouts de bois de Dieu et

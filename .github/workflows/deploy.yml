@@ -1596,12 +1596,12 @@ jobs:
             if [ -d "$d" ]; then cp -r "$d" deploy/; echo "  ✓ $d/"; fi
           done
           # ── Scènes vivantes (scenes/, 03/11/2026) ─────────────────────────
-          #    Pages statiques autonomes (moteur scene.js + decors.js +
+          #    Pages statiques autonomes (moteur scene.js + scene3d.js + decors3d.js + personnages.js +
           #    catalogue.js, généré par scenes/_catalogue.js). Les fichiers en
           #    « _ » sont les bancs et le générateur : ils restent dans le dépôt.
           #    ÉCHEC BRUYANT si le moteur manque : 80 pages le chargent.
           if [ -d scenes ]; then
-            for f in scene.js decors.js scene.css catalogue.js index.html; do
+            for f in scene.js scene3d.js decors3d.js personnages.js scene.css catalogue.js index.html; do
               if [ ! -f "scenes/$f" ]; then
                 echo "::error title=Scènes vivantes incomplètes::scenes/$f manque. Déploiement ANNULÉ."
                 exit 1
@@ -1619,7 +1619,7 @@ jobs:
           #    depuis apprendre/_src/ : les sources restent dans le dépôt, hors ligne.
           #    ÉCHEC BRUYANT si un fichier manque : les quatre pages les chargent tous.
           if [ -d apprendre ]; then
-            for f in index.html niveau.html bilan.html niveau.css niveau-moteur.js battle.html battle.css matiere.html lecon.html manuel.html ressources.html labo.html notes.html ressources.js verrou.js labo.js leger.js charge.js apprendre.css jeu.css commun.js jeu.js calendrier.js lecons.js progressions.js scenes.js atelier.js tuteur.js photos.js liens.js; do
+            for f in index.html niveau.html bilan.html niveau.css niveau-moteur.js battle.html battle.css matiere.html lecon.html manuel.html ressources.html labo.html notes.html ressources.js verrou.js labo.js leger.js charge.js apprendre.css jeu.css commun.js jeu.js calendrier.js lecons.js progressions.js scenes.js atelier.js tuteur.js photos.js liens.js bd.js; do
               if [ ! -f "apprendre/$f" ]; then
                 echo "::error title=Apprendre incomplet::apprendre/$f manque (régénérez avec 'python tools/build_apprendre.py'). Déploiement ANNULÉ."
                 exit 1

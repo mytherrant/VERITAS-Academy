@@ -1384,3 +1384,14 @@ figure.illus.photo::after{top:10px;bottom:auto}
 a.lien-l{color:inherit;text-decoration:underline;text-decoration-color:var(--m-moy);text-decoration-thickness:2px;text-underline-offset:3px}
 a.lien-l:hover{color:var(--titre);text-decoration-thickness:3px}
 @media print{.liees{display:none}a.lien-l{text-decoration:none}}
+
+/* ── Labos en 3D (25/12/2026) : cartes illustrées, et liens sous la simulation ── */
+.res-c.res-3d{flex-direction:column;gap:0;padding:0;overflow:hidden;border:0;box-shadow:0 6px 18px rgba(20,37,84,.08)}
+.res-3d img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;background:#EDF4FD;transition:transform .35s ease}
+.res-3d:hover img{transform:scale(1.035)}
+.res-c.res-3d .res-x{padding:14px 16px 16px;position:relative;background:#fff;width:100%;box-sizing:border-box}
+.labo-att{display:grid;place-items:center;aspect-ratio:16/9;min-height:280px;margin:0;border-radius:18px;background:#EDF4FD;font:500 15px var(--sans);color:#3B4F7C}
+.labo-ap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:22px 0 8px}
+.labo-lien{border:0;background:none;padding:10px 0;font:600 15px var(--sans);color:#1E499B;text-decoration:underline;text-decoration-color:#C5D3EC;text-underline-offset:4px;cursor:pointer}
+.labo-lien:hover{text-decoration-color:currentColor}
+@media (prefers-reduced-motion:reduce){.res-3d img{transition:none}.res-3d:hover img{transform:none}}
