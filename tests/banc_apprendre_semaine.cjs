@@ -48,7 +48,10 @@ for (const c of A.CLASSES) for (const m of A.MATIERES) {
   /* Dans chaque séquence qui a au moins 5 leçons, aucune semaine de cours vide. */
   for (let q = 1; q <= 6; q++) {
     const ks = Y.SEMAINES.filter(w => w.type === 'cours' && w.seq === q).map(w => w.k);
-    const nq = ks.reduce((x, k) => x + P[k].length, 0);
+    /* 25/12/2026 : par intitulé MINESEC. Les options de travail manuel (artisanat, animale,
+       végétale) se répartissent chacune de leur côté : leur somme ne garnit pas la séquence. */
+    const titres = m.minesec.map(s => new Set(((W.VRT_PROG[c] || {})[s] || []).flatMap(ch => ch[1].map(l => l[1]))));
+    const nq = Math.max(...titres.map(T => ks.reduce((x, k) => x + P[k].filter(L => T.has(L.o)).length, 0)));
     if (nq >= ks.length && ks.some(k => !P[k].length)) vides++;
   }
 }

@@ -356,6 +356,11 @@
     var cle = c + "|" + intitule;
     if (SEQS[cle]) return SEQS[cle];
     var chaps = ((W.VRT_PROG || {})[c] || {})[intitule] || [], parT = { 1: [], 2: [], 3: [] }, t = 0, seq = {};
+    /* 25/12/2026 : la séquence officielle (dates de la fiche MINESEC) est écrite dans la
+       progression, [rang, titre, séquence] ; la coupe en deux moitiés ne sert plus qu'aux
+       matières dont la fiche n'a pas de dates sûres. */
+    chaps.forEach(function (ch) { (ch[1] || []).forEach(function (l) { if (l[2]) seq[l[0]] = l[2]; }); });
+    if (Object.keys(seq).length) return (SEQS[cle] = seq);
     chaps.forEach(function (ch) {
       var lu = TRIM[sansAcc(ch[2])];
       if (lu) t = lu;

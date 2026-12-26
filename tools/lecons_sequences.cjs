@@ -12,7 +12,8 @@
  *   - la table MATIERES d'apprendre/commun.js (matière → intitulés MINESEC).
  * Le rattachement est celui de commun.js (fonction rattacher) : à garder égal.
  *
- * Règle : dans un trimestre T, les leçons officielles de la matière sont
+ * Règle : la séquence officielle écrite dans la progression (dates des fiches MINESEC,
+ * tools/sequences_minesec.py). Matières sans dates sûres : dans un trimestre T, les leçons officielles de la matière sont
  * coupées en deux moitiés dans l'ordre de la progression : la première moitié
  * est la séquence 2T-1, la seconde la séquence 2T. Un chapitre sans trimestre
  * hérite de celui du chapitre précédent. Une leçon introuvable vaut 0 : le
@@ -70,6 +71,10 @@ function sequencesDe(classe, intitule) {
   const k = classe + '|' + intitule;
   if (cacheSeq[k]) return cacheSeq[k];
   const chaps = ((PROG[classe] || {})[intitule]) || [];
+  /* 25/12/2026 : séquence officielle écrite dans la progression par tools/sequences_minesec.py. */
+  const dates = {};
+  chaps.forEach((ch) => (ch[1] || []).forEach((l) => { if (l[2]) dates[l[0]] = l[2]; }));
+  if (Object.keys(dates).length) return (cacheSeq[k] = dates);
   const parT = { 1: [], 2: [], 3: [] };
   let t = 0;
   chaps.forEach((ch) => {

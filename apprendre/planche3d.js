@@ -173,7 +173,7 @@
     var leg = null;
     if (M.etiquettes) {
       leg = document.createElement("ol"); leg.className = "p3d-leg";
-      leg.innerHTML = M.etiquettes.map(function (e) { return "<li>" + esc(e.t) + "</li>" }).join("");
+      leg.innerHTML = M.etiquettes.map(function (e, i) { return "<li>" + esc(e.t.replace(/^(\d+)\. /, function (m, n) { return +n === i + 1 ? "" : m; })) + "</li>" }).join("");
       boite.insertBefore(leg, boite.querySelector(".p3d-cmd"));
       /* en mode étroit, l'objet occupe toute la largeur : on récupère la place des marges */
       if (etroit()) { cx = LARG / 2; ech *= 1.35; }
