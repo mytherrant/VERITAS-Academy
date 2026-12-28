@@ -103,6 +103,25 @@
     return '';
   }
 
+  /* Le niveau d'un texte (« 3e », « 5e - 4e », « 1ere F/AF/CI - STT ») face à
+     une classe : 2 = son niveau exact, 1 = une tranche qui la contient, 0 = non. */
+  var RANGS = { '6e': 1, '5e': 2, '4e': 3, '3e': 4, '2nde': 5, 'seconde': 5, '1ere': 6, 'premiere': 6, 'tle': 7, 'terminale': 7 };
+  function rangsNiveau(niveau) {
+    return (pli(niveau).match(/\b(6e|5e|4e|3e|2nde|seconde|1ere|premiere|tle|terminale)\b/g) || []).map(function (x) { return RANGS[x]; });
+  }
+  function rangClasse(progId) {
+    var m = /^est-([1-4])-annee/.exec(progId) || null;
+    if (m) return +m[1];
+    m = /^esg-([3-6])$/.exec(progId);
+    return m ? 7 - m[1] : /seconde/.test(progId) ? 5 : /premiere/.test(progId) ? 6 : /terminale/.test(progId) ? 7 : 0;
+  }
+  function accord(niveau, progId) {
+    var r = rangsNiveau(niveau), c = rangClasse(String(progId || ''));
+    if (!r.length || !c) return 0;
+    var a = Math.min.apply(null, r), b = Math.max.apply(null, r);
+    return c < a || c > b ? 0 : a === b ? 2 : 1;
+  }
+
   /* Les semaines d'une classe à la file, séquences confondues : « semaine
      précédente / suivante » ne doit pas s'arrêter au bord d'une séquence. */
   function semaines(cls) {
@@ -135,7 +154,7 @@
   }
 
   var API = { pli: pli, duree: duree, nettoyer: nettoyer, cycle: cycle, gabarit: gabarit,
-    typeTexte: typeTexte, semaines: semaines, lecons: lecons };
+    typeTexte: typeTexte, accord: accord, semaines: semaines, lecons: lecons };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   racine.VRT_SEMAINE = API;
 })(typeof window !== 'undefined' ? window : globalThis);

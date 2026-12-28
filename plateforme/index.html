@@ -53,7 +53,7 @@
      tools/versionner_atelier.cjs, qui les cherche dans toute la page. -->
 <script>
 window.VRT_DIFFERE=(function(){
-  var L=['./progressions.js?v=6fedeb24','./semaine.js?v=b99de0b6','./generateur.js?v=355c6046','./docx.js?v=857dffca','./lecteur-textes.js?v=4153b09f'],p=null;
+  var L=['./progressions.js?v=6fedeb24','./semaine.js?v=1d5e147e','./generateur.js?v=355c6046','./docx.js?v=857dffca','./lecteur-textes.js?v=4153b09f'],p=null;
   function un(u){return new Promise(function(ok,ko){var e=document.createElement('script');e.src=u;e.async=true;
     e.onload=ok;e.onerror=function(){e.remove();ko(new Error(u));};document.head.appendChild(e);});}
   return {charger:function(){
@@ -3997,32 +3997,6 @@ window.VRT_COQUE=(function(){
       <div style="display:flex;flex-direction:column;gap:16px">
         <!-- En-tête officiel -->
         <section style="background:var(--cffffff,#fff);border:1px solid var(--ce2eaf3,#e2eaf3);border-radius:12px;padding:22px 24px;box-shadow:0 2px 10px rgba(20,55,95,.05)">
-      <section data-noprint="1" style="{{ coConfWrap }}">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <span style="{{ coConfDot }}"></span>
-          <span style="font-family:Poppins;font-size:13.5px;font-weight:700;color:var(--c14375f,#14375f)">{{ coConfTitre }}</span>
-          <span style="font-size:12px;color:var(--c8b97a8,#8b97a8)">{{ coConfSous }}</span>
-          <button onClick="{{ coConfAmbassa }}" style="{{ coConfAmbassaStyle }}">{{ coConfAmbassaLabel }}</button>
-          <button onClick="{{ coConfToggle }}" style="background:var(--cffffff,#fff);border:1px solid var(--cd5e0ec,#d5e0ec);color:var(--c5a6678,#5a6678);padding:6px 13px;font-size:12px;cursor:pointer;border-radius:8px;font-weight:600;font-family:Poppins">{{ coConfToggleLabel }}</button>
-        </div>
-        <div style="{{ coConfErrStyle }}">{{ coConfErr }}</div>
-        <sc-if value="{{ coConfOpen }}" hint-placeholder-val="{{ true }}">
-          <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
-            <sc-for list="{{ coConfEcarts }}" as="e" hint-placeholder-count="3">
-              <div style="{{ e.rowStyle }}">
-                <span style="flex:none;margin-top:1px">{{ e.sceau }}</span>
-                <span style="flex:1;min-width:0">
-                  <span style="{{ e.titreStyle }}">{{ e.titre }}</span>
-                  <div style="{{ e.detailStyle }}">{{ e.detail }}</div>
-                  <div style="{{ e.actionStyle }}">{{ icSuite }} {{ e.quoiFaire }}</div>
-                </span>
-              </div>
-            </sc-for>
-            <div style="{{ coConfVideStyle }}">La leçon respecte le gabarit MINESEC sur tous les contrôles automatiques.</div>
-          </div>
-        </sc-if>
-      </section>
-
           <h3 style="{{ secHead }}">En-tête officiel</h3>
           <div class="vrt-champs" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
             <label style="{{ fieldLbl }}">Classe<input value="{{ co.classe }}" onChange="{{ setCoField }}" data-k="classe" disabled="{{ co.locked }}" placeholder="6ᵉ" style="{{ fieldIn }}"></label>
@@ -4127,6 +4101,37 @@ window.VRT_COQUE=(function(){
             <label style="{{ fieldLbl }};grid-column:span 2">Contraintes<input value="{{ co.intContraintes }}" onChange="{{ setCoField }}" data-k="intContraintes" disabled="{{ co.locked }}" placeholder="Au moins 3 raisons assorties d'exemples…" style="{{ fieldIn }}"></label>
           </div>
         </section>
+
+        <!-- Le contrôle vient APRÈS le travail (28/12/2026) : placé en tête, il
+             accueillait un cours neuf par « 3 écarts à la norme » avant le
+             premier mot. Il attend que l'enseignant ait commencé. -->
+        <sc-if value="{{ coCommence }}" hint-placeholder-val="{{ false }}">
+      <section data-noprint="1" style="{{ coConfWrap }}">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span style="{{ coConfDot }}"></span>
+          <span style="font-family:Poppins;font-size:13.5px;font-weight:700;color:var(--c14375f,#14375f)">{{ coConfTitre }}</span>
+          <span style="font-size:12px;color:var(--c8b97a8,#8b97a8)">{{ coConfSous }}</span>
+          <button onClick="{{ coConfAmbassa }}" style="{{ coConfAmbassaStyle }}">{{ coConfAmbassaLabel }}</button>
+          <button onClick="{{ coConfToggle }}" style="background:var(--cffffff,#fff);border:1px solid var(--cd5e0ec,#d5e0ec);color:var(--c5a6678,#5a6678);padding:6px 13px;font-size:12px;cursor:pointer;border-radius:8px;font-weight:600;font-family:Poppins">{{ coConfToggleLabel }}</button>
+        </div>
+        <div style="{{ coConfErrStyle }}">{{ coConfErr }}</div>
+        <sc-if value="{{ coConfOpen }}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+            <sc-for list="{{ coConfEcarts }}" as="e" hint-placeholder-count="3">
+              <div style="{{ e.rowStyle }}">
+                <span style="flex:none;margin-top:1px">{{ e.sceau }}</span>
+                <span style="flex:1;min-width:0">
+                  <span style="{{ e.titreStyle }}">{{ e.titre }}</span>
+                  <div style="{{ e.detailStyle }}">{{ e.detail }}</div>
+                  <div style="{{ e.actionStyle }}">{{ icSuite }} {{ e.quoiFaire }}</div>
+                </span>
+              </div>
+            </sc-for>
+            <div style="{{ coConfVideStyle }}">La leçon respecte le gabarit MINESEC sur tous les contrôles automatiques.</div>
+          </div>
+        </sc-if>
+      </section>
+        </sc-if>
       </div>
 
       <!-- Colonne collaboration -->
@@ -9721,20 +9726,27 @@ class Component extends DCLogic {
     return(this.meta||[]).some(m=>m.cycle===v)?v:'';}
   /* Première entrée dans les textes : ceux du cycle de la classe. Le filtre se
      voit (puce allumée) et s'enlève d'un geste ; on ne le repose jamais. */
+  /* Le filtre de la classe : son niveau, ou tout son cycle quand le
+     répertoire a trop peu de textes à ce niveau. */
+  _filtreClasse(){const id=this._classeActive(),S=this._sem(),c=this._cycleCorpus();if(!c)return{};
+    return(this.all||[]).filter(x=>x.cycle===c&&S.accord(x.level,id)).length>=5?{cycle:c,niveau:id}:{cycle:c};}
   _ouvrirTextes(){
-    const f=this.state.filters||{},libre=!Object.keys(f).some(k=>f[k]);
-    const c=!this._textesVus&&libre?this._cycleCorpus():'';this._textesVus=true;
-    this.setState({screen:'liste',notifOpen:false,listeMax:30,filters:c?{...f,cycle:c}:f},()=>window.scrollTo(0,0));
+    let f=this.state.filters||{};
+    /* On a changé de classe depuis : le filtre suit. */
+    if(f.niveau&&f.niveau!==this._classeActive())f={...f,cycle:'',niveau:'',group:'',...this._filtreClasse()};
+    const libre=!Object.keys(f).some(k=>f[k]);
+    const c=!this._textesVus&&libre?this._filtreClasse():{};this._textesVus=true;
+    this.setState({screen:'liste',notifOpen:false,listeMax:30,filters:{...f,...c}},()=>window.scrollTo(0,0));
   }
   /* Les textes d'une leçon : on resserre tant qu'il en reste assez à choisir. */
   _textesPour(l){
-    const vide={q:'',cycle:'',group:'',type:'',subkind:'',length:'',source:''},c=this._cycleCorpus();
-    const n=(cy,ty)=>(this.all||[]).filter(x=>(!cy||x.cycle===cy)&&(!ty||x.type===ty)).length;
-    const f=l.type&&n(c,l.type)>=5?{cycle:c,type:l.type}:l.type&&n('',l.type)>=5?{type:l.type}:{cycle:c};
+    const vide={q:'',cycle:'',niveau:'',group:'',type:'',subkind:'',length:'',source:''},cl=this._filtreClasse(),cy={cycle:cl.cycle||''},S=this._sem();
+    const n=o=>(this.all||[]).filter(x=>(!o.cycle||x.cycle===o.cycle)&&(!o.niveau||S.accord(x.level,o.niveau))&&(!o.type||x.type===o.type)).length;
+    const f=[{...cl,type:l.type},{...cy,type:l.type},{type:l.type}].find(o=>o.type&&n(o)>=5)||cl;
     this._textesVus=true;
     this.setState({screen:'liste',listeMax:30,filters:{...vide,...f}},()=>window.scrollTo(0,0));
   }
-  _semIcone(g){return{langue:'pen',langue2:'pen',typologie:'layers',ee:'file',eo:'mic',integ:'puzzle',remediation:'check',image:'star',resume:'file',analyse:'file',
+  _semIcone(g){return{langue:'pen',langue2:'pen',typologie:'layers',ee:'file',eo:'mic',integ:'diff',remediation:'check',image:'star',resume:'file',analyse:'file',
     discussion:'chat',dissertation:'file',commentaire:'file',cultureGen:'bulb',exposeCR:'mic',ecritsPro:'send',augurales:'sparkle',contexte:'clock',gt:'layers'}[g]||'book';}
   _coursDe(cle){const me=this._me();return(this.state.cours||[]).find(c=>c&&c.lecon===cle&&(c.ownerId===me.id||(c.editorIds||[]).indexOf(me.id)>=0))||null;}
   _leconLibre(){const c=this._progClasse(this._classeActive());return c?{classe:c.atelier||''}:{};}
@@ -9762,9 +9774,10 @@ class Component extends DCLogic {
     const f=st.filters||{},cc=this._cycleCorpus(),me=this._me()||{};
     const cls=S&&P?this._progClasse(this._classeActive()):null;
     const cap=t=>t.charAt(0)+t.slice(1).toLowerCase();
+    const cfc=cc&&st.screen==='liste'?this._filtreClasse():{},txOn=!!cc&&(cfc.niveau?f.niveau===cfc.niveau:f.cycle===cc&&!f.niveau);
     const out={
-      txClasseStyle:cc?'':non,txClasseOn:cc&&f.cycle===cc?'true':'false',txClasseLabel:cls?'Pour la '+cls.libelle:'',
-      txClasse:()=>this.setState({listeMax:30,filters:{...f,cycle:f.cycle===cc?'':cc,group:''}}),
+      txClasseStyle:cc?'':non,txClasseOn:txOn?'true':'false',txClasseLabel:cls?'Pour la '+cls.libelle:'',
+      txClasse:()=>this.setState({listeMax:30,filters:{...f,cycle:'',niveau:'',group:'',...(txOn?{}:cfc)}}),
       txTypes:(this.types||[]).map(t=>({label:cap(t),on:f.type===t?'true':'false',go:()=>this._setF('type',f.type===t?'':t)})),
       smOn:false,smChoix:false,smChoixGroupes:[],smChoixOk:rien,smChoixOkStyle:non,smClasses:[],smModifier:rien,smQuand:'',smTitre:'',smSous:'',smAvant:rien,smApres:rien,
       smAvantNon:true,smApresNon:true,smRetour:rien,smRetourStyle:non,smLecons:[],smCompte:'',smEval:rien,smEvalLabel:'',smEvalStyle:non,smEleve:rien,smEleveStyle:non,
@@ -10177,6 +10190,9 @@ class Component extends DCLogic {
     else if(f.source==='base')r=r.filter(x=>!x._custom&&x.src!=='libre');
     else if(f.source==='import')r=r.filter(x=>x._custom);
     if(f.cycle)r=r.filter(x=>x.cycle===f.cycle);
+    /* « Pour la 3e » : le niveau exact d'abord, puis les tranches qui la
+       contiennent (« 4e - 3e »). Jamais un texte de 6e. */
+    if(f.niveau&&this._sem()){const S=this._sem(),g=[[],[],[]];r.forEach(x=>g[S.accord(x.level,f.niveau)].push(x));r=g[2].concat(g[1]);}
     if(f.group)r=r.filter(x=>x.group===f.group);
     if(f.type)r=r.filter(x=>x.type===f.type);
     if(f.subkind)r=r.filter(x=>(x.subkind||'corpus')===f.subkind);
@@ -11503,7 +11519,8 @@ class Component extends DCLogic {
     const coTexte=cActive&&cActive.corpusN?all.find(x=>String(x.n)===String(cActive.corpusN)):null;
     const coEcarts=cActive?CONFORMITE.verifierCours(cActive,coTexte?coTexte.text:'',coTexte):[];
     const coEcartsTous=coEcarts.concat((st.coConfIA&&st.coConfIA.ecarts)||[]);
-    const coRes=CONFORMITE.resume(coEcartsTous);;
+    const coRes=CONFORMITE.resume(coEcartsTous);
+    const coARevoir=coEcartsTous.filter(e=>e.severite==='bloquant'||e.severite==='ecart').length;
     const OUTILS=[['surligner','Surligner'],['souligner','Souligner'],['barrer','Barrer']];
     const COULEURS=['#fff3a3','#bfe3ff','#c9f5d4','#ffd2d2'];
     const cLocked=cActive?(cActive.status==='valide'&&!perm.validate):false;
@@ -12090,8 +12107,8 @@ plansView,goAbo:()=>this._go('abo'),goLogin:()=>{if(!this._estInvite()){this._po
       nbLibres:all.filter(x=>x.src==="libre").length,
       nbMinesec:all.filter(x=>!x._custom&&x.src!=="libre").length,hasResults:filtered.length>0,noResults:filtered.length===0,truncated:filtered.length>(st.listeMax||30),txPlus:()=>this.setState({listeMax:(st.listeMax||30)+30}),txPlusLabel:'Voir plus de textes ('+(filtered.length-(st.listeMax||30))+')',
       cycleOptions,groupOptions,typeOptions:this.types||[],
-      setQ:e=>this._setF('q',val(e)),setSource:e=>this._setF('source',val(e)),setCycle:e=>this.setState({filters:{...st.filters,cycle:val(e),group:''},listeMax:30}),setGroup:e=>this._setF('group',val(e)),setType:e=>this._setF('type',val(e)),setSubkind:e=>this._setF('subkind',val(e)),setLength:e=>this._setF('length',val(e)),
-      resetFilters:()=>this.setState({filters:{q:'',cycle:'',group:'',type:'',subkind:'',length:'',source:''},listeMax:30}),
+      setQ:e=>this._setF('q',val(e)),setSource:e=>this._setF('source',val(e)),setCycle:e=>this.setState({filters:{...st.filters,cycle:val(e),niveau:'',group:''},listeMax:30}),setGroup:e=>this._setF('group',val(e)),setType:e=>this._setF('type',val(e)),setSubkind:e=>this._setF('subkind',val(e)),setLength:e=>this._setF('length',val(e)),
+      resetFilters:()=>this.setState({filters:{q:'',cycle:'',niveau:'',group:'',type:'',subkind:'',length:'',source:''},listeMax:30}),
       filterLbl,fieldIn,
       activeEpPill:active?'font-size:11px;font-weight:700;color:var(--c1a72bb,#1a72bb);background:var(--ce7f1fb,#e7f1fb);padding:3px 11px;border-radius:999px;font-family:Poppins':hidden,activeEpTitle:active?ep.title:'',
       importAutorise:perm.importer,openImport:()=>{if(!perm.importer)return;this.setState({importOpen:true,importErrorMsg:'',importPreviewMsg:''});},closeImport:()=>this.setState({importOpen:false}),stop:e=>{e&&e.stopPropagation&&e.stopPropagation();},
@@ -12722,7 +12739,8 @@ plansView,goAbo:()=>this._go('abo'),goLogin:()=>{if(!this._estInvite()){this._po
       /* --- garde-fou de la lecon --- */
       coConfWrap:'background:var(--cffffff,#fff);border:1px solid var(--ce6ecf3,#e6ecf3);border-radius:12px;padding:14px 16px;margin-bottom:16px;box-shadow:0 2px 10px rgba(20,55,95,.05)',
       coConfDot:'width:9px;height:9px;border-radius:50%;flex:none;background:'+coRes.couleur,
-      coConfTitre:coRes.libelle,
+      coCommence:!!cActive&&(!!st.coConfIA||!!st.coConfIAErr||cActive.status!=='brouillon'||['objAgir','objContexte','objFonction','regle','intContexte','intProduction','intConsignes','intContraintes','corpusN'].concat(cActive.lecon?[]:['intTache']).some(k=>String(cActive[k]||'').trim())||Object.values(cActive.phaseContent||{}).some(t=>String(t||'').trim())),
+      coConfTitre:coARevoir?'Avant de terminer : '+coARevoir+(coARevoir>1?' points \u00e0 revoir':' point \u00e0 revoir'):coRes.libelle,
       coConfSous:cDef?(cDef.nom+' \u00b7 '+cDef.phases.length+' phases'):'',
       coConfOpen:st.coConfOpen,
       coConfToggle:()=>this.setState({coConfOpen:!st.coConfOpen}),
@@ -13046,7 +13064,7 @@ plansView,goAbo:()=>this._go('abo'),goLogin:()=>{if(!this._estInvite()){this._po
         ?'display:flex;align-items:center;gap:7px;background:var(--c1a72bb,#1a72bb);color:var(--cffffff,#fff);border:none;padding:10px 17px;border-radius:10px;font-size:13px;font-weight:700;font-family:Poppins;cursor:pointer;flex:none'
         :hidden,
       topIconBtn:'width:40px;height:40px;border-radius:10px;border:1px solid var(--ce6ecf3,#e6ecf3);background:var(--cffffff,#fff);cursor:pointer;display:grid;place-items:center;position:relative;flex:none',
-      searchGlobal:e=>{const v=val(e);/* Depuis un autre écran, la recherche porte sur TOUT le corpus : un filtre laissé là cacherait la réponse. */this.setState(s2=>({listeMax:30,filters:s2.screen==='liste'?{...s2.filters,q:v}:{q:v,cycle:'',group:'',type:'',subkind:'',length:'',source:''},screen:v&&s2.screen!=='liste'?'liste':s2.screen}));},
+      searchGlobal:e=>{const v=val(e);/* Depuis un autre écran, la recherche porte sur TOUT le corpus : un filtre laissé là cacherait la réponse. */this.setState(s2=>({listeMax:30,filters:s2.screen==='liste'?{...s2.filters,q:v}:{q:v,cycle:'',niveau:'',group:'',type:'',subkind:'',length:'',source:''},screen:v&&s2.screen!=='liste'?'liste':s2.screen}));},
       goCollab:()=>this.setState({screen:'collab',chatOpen:false,notifOpen:false},()=>window.scrollTo(0,0)),
       goActivite:()=>this.setState({screen:'activite',notifOpen:false,chatOpen:false,
         notifVu:this._notifsVues(echeancesUrgentes.map(cleEch))},()=>window.scrollTo(0,0)),
