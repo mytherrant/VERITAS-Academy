@@ -134,7 +134,19 @@
 
   /* ---------- mémoire locale ---------- */
   function lire(k, def) { try { var v = W.localStorage.getItem("vrt_app_" + k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
-  function ecrire(k, v) { try { W.localStorage.setItem("vrt_app_" + k, JSON.stringify(v)); } catch (e) { } }
+  /* 28/12/2026 : chaque écriture est datée et signalée ; assets/compte.js partage la
+     progression du compte entre ses appareils (liste fermée, api/compte.php). */
+  function ecrire(k, v) {
+    try {
+      W.localStorage.setItem("vrt_app_" + k, JSON.stringify(v));
+      if (/^(classe|niveau|edt|edtFait|objectif|derniere)$/.test(k)) {
+        var m = JSON.parse(W.localStorage.getItem("vrt_app__maj") || "{}"); m[k] = Date.now(); W.localStorage.setItem("vrt_app__maj", JSON.stringify(m));
+      }
+      W.dispatchEvent(new Event("vrt-progression-ecrite"));
+    } catch (e) { }
+  }
+  if (typeof document !== "undefined" && document.head && document.head.appendChild) (function () { var c = document.createElement("script"); c.src = "/assets/compte.js?v=20261228a"; c.async = true; document.head.appendChild(c); })();
+  if (typeof document !== "undefined" && document.head && document.head.appendChild) (function () { var c = document.createElement("script"); c.src = "/assets/recherche-lecon.js?v=20261228a"; c.async = true; document.head.appendChild(c); })();
   function jour(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function noterJour() {
     var j = lire("jours", []), a = jour();
@@ -527,15 +539,15 @@
   function cartePack(f, conseillee, c, court) {
     return panneau({ court: court, teinte: TEINTE_G[f.g], ruban: conseillee ? "Conseillé pour toi" : "", nom: f.nom, metr: f.cle,
       lib: "Le pack", prix: '<b data-vrt-prix="' + f.id + '">' + prixConnu(f.id, f.prix) + '</b>', unite: "jusqu’au 31 juillet",
-      av: avantages(f, c).map(esc), non: f.non, href: "/app.html#abonnement?plan=" + f.id, cta: "Acheter" });
+      av: avantages(f, c).map(esc), non: f.non, href: "/compte/#abonnement?plan=" + f.id, cta: "Acheter" });
   }
   function carteFormule(f, conseillee, c, court) {
     if (f.pack) return cartePack(f, conseillee, c, court);
     var idM = "abo_" + f.g + "_m", idA = "abo_" + f.g + "_a";
     return panneau({ court: court, teinte: TEINTE_G[f.g] || "bleu", ruban: conseillee ? "Conseillée pour toi" : "", haut: [f.pour], nom: f.nom, metr: f.base || "",
       lib: "Au mois", prix: '<b data-vrt-prix="' + idM + '">' + prixConnu(idM, f.mois) + '</b>', unite: "sans engagement",
-      alt: '<a class="vpa-alt" href="/app.html#abonnement?plan=' + idA + '">ou <b><span data-vrt-prix="' + idA + '">' + prixConnu(idA, f.an) + '</span> F</b> l’année</a>',
-      av: avantages(f, c).map(esc), non: f.non, href: "/app.html#abonnement?plan=" + idM, cta: "Choisir " + f.nom });
+      alt: '<a class="vpa-alt" href="/compte/#abonnement?plan=' + idA + '">ou <b><span data-vrt-prix="' + idA + '">' + prixConnu(idA, f.an) + '</span> F</b> l’année</a>',
+      av: avantages(f, c).map(esc), non: f.non, href: "/compte/#abonnement?plan=" + idM, cta: "Choisir " + f.nom });
   }
   /* 14/12/2026 — « Pour les packs, évite la surcharge : mets les panneaux principaux et,
      pour les séquences, juste les liens sans panneaux » (Jacques). Les panneaux restent
@@ -546,7 +558,7 @@
     if (!fs) return "";
     var l = [2 * TRI_N - 1, 2 * TRI_N].map(function (n) {
       var id = "pack_seq" + n;
-      return '<a class="vsq-l" href="/app.html#abonnement?plan=' + id + '"><b>Séquence ' + n + '</b>' +
+      return '<a class="vsq-l" href="/compte/#abonnement?plan=' + id + '"><b>Séquence ' + n + '</b>' +
         (n === SEQ_N ? '<span class="vsq-now">en cours</span>' : '') +
         '<em><span data-vrt-prix="' + id + '">' + prixConnu(id, fs.prix) + '</span> F</em><i aria-hidden="true">›</i></a>';
     }).join("");

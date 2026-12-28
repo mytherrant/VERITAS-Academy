@@ -57,6 +57,7 @@ on:
       - 'plateforme/**'
       - 'scenes/**'
       - 'apprendre/**'
+      - 'compte/**'
       # NOTE : les corpus (corpus_minesec.json, citations_minesec.json) ne
       # figurent PAS ici. Ils sont gitignores — 1040 textes et 137 citations,
       # c'est la marchandise, et ce depot est PUBLIC. Ils n'arrivent donc
@@ -151,7 +152,7 @@ jobs:
           fi
           js_fail=0
           echo "→ Lint JS (node --check) sur app.js, sw.js, assets/*.js et chunks/*.js"
-          for j in app.js sw.js gestion/app.js gestion/sw.js $(ls assets/*.js 2>/dev/null) $(ls chunks/*.js 2>/dev/null) $(ls scenes/*.js 2>/dev/null) $(ls apprendre/*.js 2>/dev/null); do
+          for j in app.js sw.js gestion/app.js gestion/sw.js $(ls assets/*.js 2>/dev/null) $(ls chunks/*.js 2>/dev/null) $(ls scenes/*.js 2>/dev/null) $(ls apprendre/*.js 2>/dev/null) $(ls compte/*.js 2>/dev/null); do
             [ -f "$j" ] || continue
             if ! node --check "$j"; then js_fail=1; fi
           done
@@ -587,6 +588,11 @@ jobs:
       #    SURVIT à une synchronisation administrateur (api/db.php).
       - name: 🪪 Le compte créé sur le site atteint-il le serveur ?
         run: node tests/banc_compte_serveur.cjs
+
+      # ── 🔗 UN COMPTE, TROIS ESPACES (28/12/2026) : le jeton de /compte/ ouvre
+      #    Apprendre, l'Atelier et l'App ; la progression se partage sans mélange.
+      - name: 🔗 Le compte commun ouvre-t-il Apprendre, l'Atelier et l'App ?
+        run: node tests/banc_compte_commun.cjs
 
       # ── 🚪 ON ENTRE SANS MOT DE PASSE, ET L'ESSAI NE SE RELANCE PAS.
       #    Le 09/09/2026, l'Atelier a cessé de demander un compte à l'entrée :
@@ -1149,6 +1155,7 @@ jobs:
           node tools/build_apprendre_liens.cjs
           # Chargement léger (25/12/2026) : apprendre/leger/ n'est pas versionné, il naît ici, APRÈS toute leçon.
           node tools/build_apprendre_leger.cjs
+          node tests/banc_recherche_lecon.cjs
           # Interro express (16/12/2026) : leçons interrogeables, APRÈS les séquences.
           node tools/interro_lecons.cjs
           # Évaluation par lien (03/12/2026) : catalogue des épreuves publiables
@@ -1611,6 +1618,13 @@ jobs:
             find scenes -maxdepth 1 -type f ! -name '_*' -exec cp {} deploy/scenes/ \;
             echo "  ✓ scenes/ ($(ls deploy/scenes | wc -l) fichiers)"
           fi
+
+          # ── Compte commun (compte/, 28/12/2026) : l'App y renvoie connexion,
+          #    inscription et abonnement. Son absence les mettrait en 404.
+          for f in index.html compte-page.js; do
+            if [ ! -f "compte/$f" ]; then echo "::error title=Compte incomplet::compte/$f manque. Déploiement ANNULÉ."; exit 1; fi
+          done
+          mkdir -p deploy/compte && cp compte/index.html compte/compte-page.js deploy/compte/ && echo "  ✓ compte/"
 
           # ── Apprendre (apprendre/, 07/11/2026) ────────────────────────────
           #    Cours par classe et matière (progressions MINESEC 2026-27), leçons

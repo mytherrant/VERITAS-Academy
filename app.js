@@ -11844,7 +11844,7 @@ async function _studentSyncFetch(login,password){
     var j=await r.json();
     // S3 v1.2.x (Étape 3) : mémoriser le token par compte émis par le serveur
     // → permet à content.php d'authentifier sans renvoyer le mot de passe.
-    if(j&&j.token){try{window._vrtContentToken=j.token;sessionStorage.setItem('_vrtCT',j.token);}catch(e){}}
+    if(j&&j.token){try{window._vrtContentToken=j.token;sessionStorage.setItem('_vrtCT',j.token);if(window.VRT_COMPTE)VRT_COMPTE.poser(j.token);}catch(e){}}
     // Le profil du compte (matières enseignées) redescend ici : c'est ce qui
     // rend le réglage valable sur TOUS les appareils, et pas seulement sur
     // celui où l'on a coché.
@@ -11924,6 +11924,39 @@ function _studentSyncBg(login,password){
   }catch(e){}
 }
 
+/* Session d'un compte connu du SERVEUR (appareil neuf, ou compte ouvert dans
+   Apprendre, l'Atelier ou /compte/). Rend le rôle. Partagé par doLogin et _initApp. */
+function _sessionCompteServeur(_slice){
+  var _ac=_slice.account, _acId=_ac.id||_ac.user;
+  /* Le rôle venait à manquer ici : un parent ou un enseignant qui se
+     connectait sur un appareil neuf tombait dans l'espace élève. */
+  var _acRole=_ac.role||(_ac.isParent?'parent':(_ac.isPartner?'partenaire':''));
+  _createSession({id:_acId,nom:_ac.nom||'',pre:_ac.pre||'',mat:_ac.user,cls:_ac.cls||'',type:'visiteur_inscrit',accountId:_acId,plans:_ac.plans||[],
+    role:_acRole||'eleve', isParent:_acRole==='parent', isPartner:!!_ac.isPartner, isTeacher:_acRole==='enseignant', childMat:_ac.childMat||'', childId:null});
+  if(_acRole==='parent'){ try{ _parentAppliquer(_slice); }catch(e){} }
+  return _acRole;
+}
+/* COMPTE COMMUN (28/12/2026) : connecté dans Apprendre, l'Atelier ou /compte/,
+   on l'est aussi ici. Le jeton vient du serveur et c'est lui qui le vérifie.
+   Un ÉLÈVE DU CENTRE qui suit un lien précis (#labos…) garde sa page : sa
+   session ouvrirait le tableau de bord à la place. */
+async function _vrtReprendreCompte(){
+  var C=window.VRT_COMPTE, t=C&&C.jeton(), url=_studentSyncUrl();
+  if(!t||!url||/[?&]direct=1/.test(location.search)) return null;
+  try{ window._vrtContentToken=t; sessionStorage.setItem('_vrtCT',t); }catch(e){}
+  try{
+    var ctrl=new AbortController(), m=setTimeout(function(){ctrl.abort();},7000);
+    var r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'fetch',token:t}),signal:ctrl.signal});
+    clearTimeout(m);
+    if(r.status===401){ C.quitter(); return null; }        // compte révoqué ou supprimé
+    var j=r.ok?await r.json():null;
+    if(!j||!j.ok) return null;
+    if(j.token) C.poser(j.token);
+    try{ if(j.account) _compteAppliquerProfil(j.account); if(j.contenusAutorises) _studentApplyContenus(j.contenusAutorises); }catch(e){}
+    return j;
+  }catch(e){ return null; }
+}
+
 async function doLogin(){
   // [SEC v1.2] Rate limiting global (bloque après 5 tentatives toutes cibles)
   if(!_checkLoginRateLimit())return;
@@ -11986,13 +12019,7 @@ async function doLogin(){
       /* Même correction que le chemin élève ci-dessus, et elle aligne enfin ce
          chemin sur le chemin local : là, `id` a toujours été l'identifiant du
          compte et `mat` le login. Ici les deux valaient le login. */
-      var _acId=_ac.id||_ac.user;
-      /* Le rôle venait à manquer ici : un parent ou un enseignant qui se
-         connectait sur un appareil neuf tombait dans l'espace élève. */
-      var _acRole=_ac.role||(_ac.isParent?'parent':(_ac.isPartner?'partenaire':''));
-      _createSession({id:_acId,nom:_ac.nom||'',pre:_ac.pre||'',mat:_ac.user,cls:_ac.cls||'',type:'visiteur_inscrit',accountId:_acId,plans:_ac.plans||[],
-        role:_acRole||'eleve', isParent:_acRole==='parent', isPartner:!!_ac.isPartner, isTeacher:_acRole==='enseignant', childMat:_ac.childMat||'', childId:null});
-      if(_acRole==='parent'){ try{ _parentAppliquer(_slice); }catch(e){} }
+      var _acRole=_sessionCompteServeur(_slice);
       hideAll();$('VISITOR').style.display='flex';initVisitor();setTimeout(_updateVisitorHeader,120);
       if(_acRole==='parent'||_acRole==='enseignant'||_acRole==='partenaire'){ setTimeout(function(){ try{ _espacePerso(_acRole); }catch(e){} },500); }
       else setTimeout(function(){try{_vEspaceSiFondVide();}catch(e){}},650);
@@ -12269,6 +12296,7 @@ function go2SES(acc){
    17/10/2026 — _destroySession() : SES=null seul laissait la session dans
    sessionStorage, et le rechargement suivant RECONNECTAIT le compte. */
 function logout(rester){
+  try{ if(window.VRT_COMPTE) VRT_COMPTE.quitter(); window._vrtContentToken=''; }catch(e){}   // se déconnecter vaut pour les trois espaces
   try{ _destroySession(); }catch(e){ SES=null; }
   pg="dashboard";
   if(rester){ goToVisitor(); return; }
@@ -29781,11 +29809,25 @@ setTimeout(_addVisitorAccountsToNav,300);
     SES=_ses; SESSION_TOKEN=_ses._token||null; SESSION_EXPIRY=_ses._exp||0;
   }
 
+  var _repris=null;
+  if(!_ses){
+    var _ancre=(location.hash||'').length>1, _slc=await _vrtReprendreCompte();
+    if(_slc&&_slc.student&&_slc.student.id){
+      if(!_ancre){
+        try{
+          _studentApplySlice(_slc);
+          go2SES({..._slc.student,type:'eleve',sid:_slc.student.id,accountId:(_slc.account&&(_slc.account.id||_slc.account.user))||'',plans:(_slc.account&&_slc.account.plans)||[]});
+          return;
+        }catch(e){ SES=null; }
+      }
+    } else if(_slc&&_slc.account&&!SES){ _repris=_sessionCompteServeur(_slc)||'eleve'; }
+  }
   // Show visitor portal by default
   goToVisitor();
   // On load visitor
   initVisitor();
   swLR('visiteur');
+  if(_repris&&!(location.hash||'').replace(/^#/,'')) setTimeout(function(){ try{ _espacePerso(_repris); }catch(e){} },500);
   if(SES&&SES.type==='visiteur_inscrit'){ try{ setTimeout(_updateVisitorHeader,60); }catch(e){} }
 
   /* ── Rejouer le routage APRES le rendu du portail (v1.19.20) ──────────────
@@ -51180,7 +51222,7 @@ window._parentSynchroniser = function(opts){
     .then(function(r){ return r.ok?r.json():null; })
     .then(function(j){
       if(!j||!j.ok) return null;
-      if(j.token){ try{ window._vrtContentToken=j.token; sessionStorage.setItem('_vrtCT',j.token); }catch(e){} }
+      if(j.token){ try{ window._vrtContentToken=j.token; sessionStorage.setItem('_vrtCT',j.token); if(window.VRT_COMPTE)VRT_COMPTE.poser(j.token); }catch(e){} }
       var refus=_parentAppliquer(j);
       if(!opts.silencieux && window._vCurrentSec==='espace-parent'){ try{ _espacePerso('parent'); }catch(e){} }
       return {j:j, refus:refus};
