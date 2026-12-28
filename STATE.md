@@ -1,3 +1,9 @@
+## Corpus libre : auteurs et œuvres rétablis (28/12/2026, branche corpus-attributions)
+
+- `tools/preciser_corpus.cjs` + `tools/corpus_attributions.json` : 179 fiches (12 dont l'AUTEUR était faux : notes d'éditeur, préfaces, citations prises pour l'œuvre). Même outil à passer sur `corpus_minesec.json`, copie du SERVEUR.
+- À trancher par Jacques : n° 286, 700, 724, 826, 843, 857, 901. 55 fiches gardent un titre vague (« Œuvres complètes »…).
+- Constat, non traité : 193 questions types pour environ 6 000 questions ; certaines ne vont pas au texte.
+
 ## Atelier rangé autour de la semaine, casier personnel (28/12/2026, branche atelier-structure)
 
 Jacques : « la structure, l'organisation, l'utilisation n'est pas très facile et ne ressort pas tout le potentiel ».
