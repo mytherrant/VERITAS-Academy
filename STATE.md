@@ -8,6 +8,7 @@ Jacques : « la structure, l'organisation, l'utilisation n'est pas très facile 
 - **Classe en cours** : `_classeActive()` (retenue sur le poste) filtre modèles et textes ; `prefs.mesClasses` suit le compte.
 - **Casier personnel** `?action=perso` (`api/data/_atelier_perso/`) : un enseignant SANS équipe ne synchronisait rien. Même fusion que l'équipe ; seul son propre travail part.
 - Bancs : `banc_semaine_atelier.cjs`.
+- Retouches (même jour, branche atelier-retouches) : le contrôle de conformité d'un cours est en fin de page et attend que l'enseignant ait commencé (`coCommence`) ; « Pour la 3e » filtre sur le niveau (`filters.niveau`, `VRT_SEMAINE.accord`), niveau exact d'abord, repli sur le cycle sous 5 textes.
 
 ## Finances réunies, encaissement SkySMS seul (28/12/2026, branche finances-admin)
 

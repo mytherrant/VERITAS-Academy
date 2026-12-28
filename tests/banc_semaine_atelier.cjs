@@ -42,6 +42,10 @@ dire(!sales.length, 'les intitulés sont nets : ni durée, ni puce', sales.slice
 dire(S.nettoyer('Apprentissa ge de l’intégratio n') === 'Apprentissage de l’intégration', 'les mots coupés à l’import sont recollés', S.nettoyer('Apprentissa ge de l’intégratio n'));
 dire(S.duree('Le récit (1h)') === '1 h' && S.duree('Le CV (lh)') === '1 h' && S.duree('Le récit') === '', 'la durée est lue dans l’intitulé');
 
+[['3e', 'esg-3', 2], ['4e - 3e', 'esg-3', 1], ['6e - 5e', 'esg-3', 0], ['1ere - Tle', 'esg-terminale-litteraire', 1], ['2nde', 'esg-terminale-litteraire', 0],
+ ['Tle F/AF/CI - STT', 'est-terminale-ses', 2], ['5e', 'est-2-annee-ti', 2], ['—', 'esg-3', 0]
+].forEach(([n, c, v]) => dire(S.accord(n, c) === v, 'texte « ' + n + ' » pour ' + c + ' : ' + ['écarté', 'ensuite', 'd’abord'][v], S.accord(n, c)));
+
 console.log('\n② Le casier personnel, d’un appareil à l’autre');
 const PORT = 8800 + (process.pid % 300), BASE = 'http://127.0.0.1:' + PORT, BAC = fs.mkdtempSync(path.join(os.tmpdir(), 'vrt-perso-'));
 const req = async (u, o) => { const r = await fetch(BASE + u, o); const t = await r.text(); try { return { http: r.status, j: JSON.parse(t) }; } catch (e) { return { http: r.status, j: { brut: t.slice(0, 200) } }; } };
