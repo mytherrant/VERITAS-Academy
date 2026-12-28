@@ -1,3 +1,14 @@
+## Atelier rangé autour de la semaine, casier personnel (28/12/2026, branche atelier-structure)
+
+Jacques : « la structure, l'organisation, l'utilisation n'est pas très facile et ne ressort pas tout le potentiel ».
+
+- **Ma semaine** (accueil) : classe en cours + semaine de la progression ; chaque leçon ouvre son modèle prérempli (`_preparerLecon`), ses textes (`_textesPour`), l'évaluation de la séquence. Le cours porte `lecon` (clé `progId|séquence|semaine|intitulé`) et `pret`.
+- **`plateforme/semaine.js`** : intitulé → modèle, durée, type de texte ; fonctions pures. Son `?v=` est vérifié par la CI.
+- **Menu** : Ma semaine, Mon année (onglets Séquences / Échéances = `#progressions` / `#suivi`), Mes cours, Mes épreuves, Textes, Équipe, Mon compte. Les anciennes adresses marchent. Les structures d'examen sont passées de Cours à Mes épreuves.
+- **Classe en cours** : `_classeActive()` (retenue sur le poste) filtre modèles et textes ; `prefs.mesClasses` suit le compte.
+- **Casier personnel** `?action=perso` (`api/data/_atelier_perso/`) : un enseignant SANS équipe ne synchronisait rien. Même fusion que l'équipe ; seul son propre travail part.
+- Bancs : `banc_semaine_atelier.cjs`.
+
 ## Finances réunies, encaissement SkySMS seul (28/12/2026, branche finances-admin)
 
 - **`chunks/finances.js`** (chargé à la demande, administration seule) : vue d'ensemble, entrées, à traiter, planning, dépenses, partenaires, codes et SMS, journal. Les clés `finance`, `autredep`, `a_valider`, `suivi_skysms` mènent à ses onglets.

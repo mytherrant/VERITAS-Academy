@@ -373,6 +373,17 @@ const serveur = http.createServer((req, res) => {
        recopiait tel quel, et n'importe quel membre pouvait ainsi expulser
        les autres. Un banc qui l'accepterait encore validerait un contrat
        que la production a cesse d'honorer. */
+    /* Casier personnel (28/12/2026) : le travail d'un enseignant sans equipe. */
+    if (u.pathname.indexOf('plateforme.php') >= 0 && action === 'perso') {
+      let brut = '';
+      req.on('data', c => { brut += c; });
+      return req.on('end', () => {
+        noter('perso ' + req.method);
+        if (req.method === 'POST') ETATS.__perso = { contenu: JSON.parse(brut).etat, revision: ((ETATS.__perso || {}).revision || 0) + 1 };
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify(req.method === 'POST' ? { ok: true, revision: ETATS.__perso.revision } : { ok: true, etat: ETATS.__perso || null }));
+      });
+    }
     if (u.pathname.indexOf('plateforme.php') >= 0 && action === 'etat') {
       const gid = u.searchParams.get('groupe') || '';
       const moi = 'acc_banc_001';   // meme identifiant que ?action=session
