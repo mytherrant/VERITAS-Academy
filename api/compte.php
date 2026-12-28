@@ -161,6 +161,186 @@ if ($action === 'profil' && $method === 'POST') {
     cpt_out(['ok' => true, 'matieres' => $mats]);
 }
 
+/* ──────────────────────────────────────────────────────────────
+   LE COMPTE COMMUN (28/12/2026) — Apprendre, l'Atelier et l'App
+   ──────────────────────────────────────────────────────────────
+   Une seule porte légère pour les trois espaces (page /compte/, script
+   assets/compte.js). Le jeton rendu est CELUI de student_data.php et de
+   plateforme.php (vrt_issue_token) : chaque espace sait déjà le vérifier.
+
+     POST ?action=connexion   {login, password}      → jeton + profil + droits
+     POST ?action=moi         {token}                → jeton renouvelé + profil + droits
+     POST ?action=progression {token, donnees?}      → progression fusionnée d'Apprendre
+
+   ⚠️ UN REFUS ORDINAIRE REPOND 200 AVEC ok:false. L'hébergeur bannit une
+   adresse à six réponses 401/403/429 par minute, et un lycée entier sort par
+   une seule adresse : trois fautes de frappe ne doivent pas fermer le site. */
+function cpt_profil(array $acc, string $type, array $db): array {
+    $noms = [];
+    foreach (vrt_plans_catalogue_code() as $id => $p) $noms[(string) $id] = (string) ($p['nom'] ?? $id);
+    foreach ((array) ($db['elearning']['plans'] ?? []) as $p) {
+        if (is_array($p) && !empty($p['id']) && !empty($p['nom'])) $noms[(string) $p['id']] = (string) $p['nom'];
+    }
+    $plans = [];
+    foreach (vrt_account_active_plans($acc, $db) as $id) {
+        if (is_string($id) && $id !== '') $plans[] = ['id' => $id, 'nom' => $noms[$id] ?? $id];
+    }
+    $eleve = null;
+    if ($type === 'eleve') {
+        $eid = (string) ($acc['eid'] ?? '');
+        foreach ((array) ($db['students'] ?? []) as $s) {
+            if (is_array($s) && $eid !== '' && (string) ($s['id'] ?? '') === $eid) { $eleve = $s; break; }
+        }
+    }
+    $role = strtolower((string) ($acc['role'] ?? ''));
+    if ($role === '') $role = !empty($acc['isParent']) ? 'parent' : (!empty($acc['isTeacher']) ? 'enseignant' : (!empty($acc['isPartner']) ? 'partenaire' : 'eleve'));
+    return [
+        'id'      => (string) ($acc['id'] ?? ''),
+        'user'    => (string) ($acc['user'] ?? ''),
+        'type'    => $type,
+        'role'    => $role,
+        'nom'     => (string) ($acc['nom'] ?? ($eleve['nom'] ?? '')),
+        'pre'     => (string) ($acc['pre'] ?? ($eleve['pre'] ?? '')),
+        'cls'     => (string) ($acc['cls'] ?? ($eleve['cls'] ?? '')),
+        'serie'   => (string) ($acc['serie'] ?? ($eleve['serie'] ?? '')),
+        'tel'     => (string) ($acc['tel'] ?? ''),
+        'attente' => (($acc['statut'] ?? '') === 'en_attente_paiement'),
+        'plans'   => $plans,
+        'classes' => array_keys(vrt_classes_compte($acc)),
+    ];
+}
+
+/** Corps JSON borné ; un corps illisible arrête la requête. */
+function cpt_corps(int $max): array {
+    $r = (string) file_get_contents('php://input');
+    $j = ($r === '' || strlen($r) > $max) ? null : json_decode($r, true);
+    if (!is_array($j)) cpt_out(['ok' => false, 'raison' => 'requete', 'error' => 'Requête invalide'], 400);
+    return $j;
+}
+
+/* PROGRESSION D'APPRENDRE — ce qui se partage d'un appareil à l'autre, et
+   RIEN d'autre : la liste est fermée. Les notes personnelles (« Mes notes »),
+   les réponses de labo, les codes de cahier et de battle restent sur
+   l'appareil, comme la page le promet à l'élève. */
+const CPT_PROG_MAX = ['lus', 'xp_lecons', 'xp_jours', 'xp_quiz', 'badges'];   // id → nombre : le plus grand gagne
+const CPT_PROG_NB  = ['xp', 'defi_ok'];                                       // un nombre : le plus grand gagne
+const CPT_PROG_SCO = ['quiz', 'labos'];                                       // id → [bonnes, total] : le meilleur gagne
+const CPT_PROG_REC = ['classe', 'niveau', 'edt', 'edtFait', 'objectif', 'derniere']; // {v, t} : le plus récent gagne
+
+function cpt_prog_cle($k): bool { return is_string($k) || is_int($k) ? (bool) preg_match('/^[\p{L}\p{N} _.:|\/-]{1,120}$/u', (string) $k) : false; }
+
+function cpt_prog_fusion(array $a, array $b): array {
+    $o = [];
+    foreach (CPT_PROG_MAX as $c) {
+        $m = [];
+        foreach ([$a[$c] ?? [], $b[$c] ?? []] as $src) {
+            if (!is_array($src)) continue;
+            foreach ($src as $k => $v) {
+                if ($v === true) $v = 1;
+                if (!cpt_prog_cle($k) || !is_numeric($v)) continue;
+                $v = max(0, min(4e12, $v + 0));
+                if (!isset($m[$k]) || $v > $m[$k]) $m[$k] = $v;
+            }
+        }
+        if ($m) $o[$c] = array_slice($m, 0, 4000, true);
+    }
+    foreach (CPT_PROG_NB as $c) {
+        $v = max(is_numeric($a[$c] ?? null) ? $a[$c] : 0, is_numeric($b[$c] ?? null) ? $b[$c] : 0);
+        if ($v > 0) $o[$c] = (int) min(10000000, $v);
+    }
+    foreach (CPT_PROG_SCO as $c) {
+        $m = [];
+        foreach ([$a[$c] ?? [], $b[$c] ?? []] as $src) {
+            if (!is_array($src)) continue;
+            foreach ($src as $k => $v) {
+                if (!cpt_prog_cle($k) || !is_array($v) || !is_numeric($v[0] ?? null) || !is_numeric($v[1] ?? null)) continue;
+                $n = [max(0, min(500, (int) $v[0])), max(1, min(500, (int) $v[1]))];
+                if (!isset($m[$k]) || $n[0] / $n[1] > $m[$k][0] / $m[$k][1]) $m[$k] = $n;
+            }
+        }
+        if ($m) $o[$c] = array_slice($m, 0, 4000, true);
+    }
+    // Interrogations de la semaine : la meilleure note, avec sa date.
+    $m = [];
+    foreach ([$a['evalSem'] ?? [], $b['evalSem'] ?? []] as $src) {
+        if (!is_array($src)) continue;
+        foreach ($src as $k => $v) {
+            if (!cpt_prog_cle($k) || !is_array($v) || !is_numeric($v['n'] ?? null)) continue;
+            $n = ['n' => max(0, min(20, $v['n'] + 0)), 'b' => (int) ($v['b'] ?? 0), 't' => (int) ($v['t'] ?? 0),
+                  'd' => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) ($v['d'] ?? '')) ? (string) $v['d'] : ''];
+            if (!isset($m[$k]) || $n['n'] > $m[$k]['n']) $m[$k] = $n;
+        }
+    }
+    if ($m) $o['evalSem'] = array_slice($m, 0, 2000, true);
+    // Jours de travail : la réunion, les soixante derniers.
+    $j = [];
+    foreach ([$a['jours'] ?? [], $b['jours'] ?? []] as $src) {
+        foreach ((array) $src as $d) if (is_string($d) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $d)) $j[$d] = 1;
+    }
+    if ($j) { ksort($j); $o['jours'] = array_slice(array_keys($j), -60); }
+    $plafond = (int) round(microtime(true) * 1000) + 60000;   // une horloge en avance ne gagne pas à vie
+    foreach (CPT_PROG_REC as $c) {
+        $x = null;
+        foreach ([$a[$c] ?? null, $b[$c] ?? null] as $v) {
+            if (!is_array($v) || !array_key_exists('v', $v) || !is_numeric($v['t'] ?? null)) continue;
+            if (strlen((string) json_encode($v['v'])) > 20000) continue;
+            $v = ['v' => $v['v'], 't' => (int) min($plafond, $v['t'])];
+            if ($x === null || $v['t'] > $x['t']) $x = $v;
+        }
+        if ($x !== null) $o[$c] = $x;
+    }
+    return $o;
+}
+
+if (in_array($action, ['connexion', 'moi', 'progression'], true) && $method === 'POST') {
+    if (vrt_rate_exceeded('compte_' . $action, $action === 'connexion' ? 40 : 240)) {
+        cpt_out(['ok' => false, 'raison' => 'debit', 'error' => 'Trop de demandes depuis cette connexion : réessayez dans une minute.']);
+    }
+    $in = cpt_corps($action === 'progression' ? 400000 : 4096);
+    $db = vrt_load_db();
+    if (!is_array($db)) cpt_out(['ok' => false, 'raison' => 'base', 'error' => 'Service momentanément indisponible'], 503);
+
+    if ($action === 'connexion') {
+        $login = trim((string) ($in['login'] ?? ''));
+        $mdp   = (string) ($in['password'] ?? '');
+        $t = ($login !== '' && $mdp !== '' && strlen($login) <= 64 && strlen($mdp) <= 200) ? vrt_find_account($db, $login) : null;
+        $maj = false;
+        if (!$t || !vrt_verify_password($mdp, (string) ($t['acc']['pwd'] ?? ''), (string) ($t['acc']['user'] ?? ''), $maj)) {
+            // Même phrase dans les deux cas : on ne dit pas quels comptes existent.
+            cpt_out(['ok' => false, 'raison' => 'identifiants', 'error' => 'Identifiant ou mot de passe incorrect.']);
+        }
+        if ($maj) { @vrt_upgrade_password_bcrypt((string) $t['acc']['user'], $mdp); }
+    } else {
+        $t = vrt_verify_token((string) ($in['token'] ?? ''), $db);
+        if (!$t) cpt_out(['ok' => false, 'raison' => 'session', 'error' => 'Session expirée : reconnectez-vous.']);
+    }
+    $acc = $t['acc']; $type = (string) $t['type'];
+    $rep = ['ok' => true, 'token' => vrt_issue_token($acc, $type)];
+
+    if ($action !== 'progression') {
+        $rep['compte'] = cpt_profil($acc, $type, $db);
+        cpt_out($rep);
+    }
+
+    $dossier = __DIR__ . '/data/_progression';
+    if (!is_dir($dossier)) @mkdir($dossier, 0750, true);
+    if (!is_file($dossier . '/.htaccess')) @file_put_contents($dossier . '/.htaccess', "Require all denied\n");
+    // Le nom du fichier vient du JETON vérifié, jamais de la requête.
+    $fp = @fopen($dossier . '/' . hash('sha256', 'progression|' . strtolower((string) $acc['user'])) . '.json', 'c+');
+    if (!$fp || !flock($fp, LOCK_EX)) cpt_out(['ok' => false, 'raison' => 'base', 'error' => 'Service momentanément indisponible'], 503);
+    $avant = json_decode((string) stream_get_contents($fp), true);
+    if (!is_array($avant)) $avant = [];
+    $apres = cpt_prog_fusion($avant, is_array($in['donnees'] ?? null) ? $in['donnees'] : []);
+    if ($apres != $avant) {
+        $enc = json_encode($apres, JSON_UNESCAPED_UNICODE);
+        if ($enc !== false && strlen($enc) < 900000) { ftruncate($fp, 0); rewind($fp); fwrite($fp, $enc); fflush($fp); }
+    }
+    flock($fp, LOCK_UN); fclose($fp);
+    $rep['user'] = (string) $acc['user'];
+    $rep['donnees'] = $apres ?: new stdClass();
+    cpt_out($rep);
+}
+
 if ($action !== 'inscription' || $method !== 'POST') {
     cpt_out(['ok' => false, 'error' => 'Action inconnue'], 400);
 }

@@ -1,3 +1,12 @@
+## Compte commun Apprendre + Atelier + App, page légère /compte/ (28/12/2026, branche compte-commun)
+
+Demande de Jacques : « connecte et synchronise tout avec apprendre », « allégement de App, inscription et abonnement ».
+
+- **`/compte/`** (`compte/index.html`, `compte/compte-page.js`) : connexion, inscription, abonnement, mon compte. L'App y renvoie avant de charger `app.js` (tête de `VERITAS_v1.2.html`) ; `?direct=1` garde les formulaires de l'App (personnel, administration, auteurs, partenaires).
+- **`assets/compte.js`** : jeton serveur partagé `localStorage.vrt_app_jeton` (+ `_vrtCT`), déconnexion commune, progression d'Apprendre entre appareils. Son `?v=` figure dans 4 fichiers : `banc_compte_commun.cjs` vérifie qu'ils concordent.
+- **`api/compte.php`** : actions `connexion`, `moi`, `progression` (stockage `api/data/_progression/`). « Mes notes », réponses de labo, codes de cahier et de battle ne partent PAS.
+- App : `_vrtReprendreCompte()` ; Atelier : `_alignerCompte()` (le travail d'invité est repris par le compte).
+
 ## Apprendre : ECM de 6e, lot 2 gratuit (09/12/2026, branche ecm-6e-lot2)
 
 Fichier `apprendre/_src/52-ecm-6e-2.js` (en-tête de 51 jusqu'au rang 1), 3 leçons GRATUITES avec évaluation APC : rang 4 `6e-ecm-td-dot` (Bertoua, étapes, consentement, la dot n'est pas une condition du mariage civil, 450 000 ÷ 150 000 = 3 mois), rang 5 `6e-ecm-droits-devoirs-famille` (Edéa, Brenda fait 91 % des tâches, partage équitable 11,5 h), rang 6 `6e-ecm-dossier-etat-civil` (Moïse sans acte, déclaration sous 30 jours, jugement supplétif, BUNEC). Suite : rangs 7 à 22.
