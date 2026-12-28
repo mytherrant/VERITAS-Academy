@@ -597,6 +597,11 @@ jobs:
       - name: 🔗 Le compte commun ouvre-t-il Apprendre, l'Atelier et l'App ?
         run: node tests/banc_compte_commun.cjs
 
+      # ── 📅 MA SEMAINE (28/12/2026) : chaque leçon du programme trouve son
+      #    modèle, et le travail d'un enseignant seul suit d'un appareil à l'autre.
+      - name: 📅 Ma semaine et le casier personnel de l'Atelier
+        run: node tests/banc_semaine_atelier.cjs
+
       # ── 🚪 ON ENTRE SANS MOT DE PASSE, ET L'ESSAI NE SE RELANCE PAS.
       #    Le 09/09/2026, l'Atelier a cessé de demander un compte à l'entrée :
       #    trop d'enseignants s'arrêtaient devant le formulaire d'inscription
@@ -1892,7 +1897,7 @@ jobs:
           # minesec.js, c'est un ecran blanc, et le job serait vert.
           # Quatre incidents passes ont cette meme cause (fichier ecrit,
           # jamais « git add » — la CI ne le voit pas au checkout).
-          for m in index.html support.js minesec.js conformite.js exercices.js generateur.js texte.js docx.js progressions.js lecteur-textes.js; do
+          for m in index.html support.js minesec.js conformite.js exercices.js generateur.js texte.js docx.js progressions.js semaine.js lecteur-textes.js; do
             if [ ! -f "deploy/plateforme/$m" ]; then
               echo "::error title=Module manquant::plateforme/$m absent du checkout (oubli de git add ?) — deploiement interrompu."
               exit 1
@@ -1907,7 +1912,7 @@ jobs:
           # refuse un deploiement pour cet ecart-la, alors que les six modules
           # etaient rigoureusement identiques. git stocke du LF et le serveur
           # sert du LF : c'est le LF qui fait foi, ici comme dans le versionneur.
-          for m in support minesec conformite exercices generateur texte docx progressions lecteur-textes; do
+          for m in support minesec conformite exercices generateur texte docx progressions semaine lecteur-textes; do
             reel=$(tr -d '\r' < "deploy/plateforme/$m.js" | sha1sum | cut -c1-8)
             html=$(grep -oE "$m\.js\?v=[0-9a-f]+" deploy/plateforme/index.html | head -1 | sed 's/.*v=//')
             if [ "$reel" != "$html" ]; then
@@ -2203,7 +2208,7 @@ jobs:
           # valide un fichier qu'une etape ulterieure a ensuite reecrit, et la
           # production est partie fausse avec un job vert. On revalide ici, sur
           # les octets qui vont reellement etre televerses.
-          for m in support minesec conformite exercices generateur texte docx progressions lecteur-textes; do
+          for m in support minesec conformite exercices generateur texte docx progressions semaine lecteur-textes; do
             reel=$(tr -d '\r' < "deploy/plateforme/$m.js" | sha1sum | cut -c1-8)
             html=$(grep -oE "$m\.js\?v=[0-9a-f]+" deploy/plateforme/index.html | head -1 | sed 's/.*v=//')
             if [ "$reel" != "$html" ]; then

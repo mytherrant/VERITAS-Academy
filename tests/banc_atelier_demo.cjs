@@ -217,9 +217,9 @@ console.log(`\n${G}⑤ Le décor ne revient pas par la synchronisation${R}`);
    démonstration à toute l'équipe, et la fusion les RÉINSTALLAIT chez ceux qui
    venaient de les perdre. Le filtre existait pour les messages ; il manquait
    pour les épreuves et les cours. */
-dire(/_sansDecor\(st\.epreuves,\/\^e\[1-3\]\$\/\)/.test(src),
+dire(/_sansDecor\(mien\(st\.epreuves\),\/\^e\[1-3\]\$\/\)/.test(src),
   'l’instantané envoyé à l’équipe est débarrassé des épreuves du décor');
-dire(/cours:this\._sansDecor\(st\.cours,\/\^k\[1-2\]\$\/\)/.test(src),
+dire(/cours:this\._sansDecor\(mien\(st\.cours\),\/\^k\[1-2\]\$\/\)/.test(src),
   'et des cours du décor');
 dire(/this\._fusionner\(this\.state\.epreuves,this\._sansDecor\(c\.epreuves/.test(src),
   'et ce qui ARRIVE d’un coéquipier est filtré aussi — les deux versions vont cohabiter');

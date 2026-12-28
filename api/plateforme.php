@@ -1571,6 +1571,71 @@ if (($action === 'corpus' || $action === 'citations') && $method === 'GET') {
    4. ÉTAT DU GROUPE — épreuves, cours et annotations partagés
    ───────────────────────────────────────────────────────────────────────── */
 
+/* ──────────────────────────────────────────────────────────────
+   CASIER PERSONNEL (28/12/2026) — GET|POST ?action=perso
+
+   Un enseignant SANS équipe ne synchronisait rien : `etat` exige un groupe.
+   Ses cours et ses épreuves restaient dans un seul navigateur, sans qu'aucun
+   voyant ne le dise ; changer de téléphone les perdait. Chaque compte a
+   maintenant son casier, un fichier à part (la console d'administration
+   pousse la base entière et l'écraserait), nommé d'après le JETON vérifié,
+   jamais d'après la requête. Même fusion que l'équipe : le plus récent gagne,
+   rien ne s'efface par omission. Le jeton d'appareil (invité) n'y a pas
+   droit : il ne se retrouve pas d'un appareil à l'autre.
+   ────────────────────────────────────────────────────────────── */
+if ($action === 'perso') {
+    $db = vrt_load_db();
+    if (!is_array($db)) jsonResponse(['ok' => false, 'error' => 'Base indisponible'], 503);
+    $v     = plat_compte($db);
+    $accId = (string) ($v['acc']['id'] ?? '');
+    if (($v['type'] ?? '') === 'invite' || $accId === '') {
+        jsonResponse(['ok' => false, 'error' => 'Un compte est nécessaire.', 'code' => 'invite'], 403);
+    }
+    if (!in_array($method, ['GET', 'POST'], true)) jsonResponse(['ok' => false, 'error' => 'Méthode non permise'], 405);
+    $dossier = __DIR__ . '/data/_atelier_perso';
+    if (!is_dir($dossier)) @mkdir($dossier, 0750, true);
+    if (!is_file($dossier . '/.htaccess')) @file_put_contents($dossier . '/.htaccess', "Require all denied\n");
+    $chemin = $dossier . '/' . hash('sha256', 'atelier|' . ($v['type'] ?? '') . '|' . $accId) . '.json';
+
+    if ($method === 'GET') {
+        $etat = is_file($chemin) ? json_decode((string) @file_get_contents($chemin), true) : null;
+        jsonResponse(['ok' => true, 'etat' => is_array($etat) ? $etat : null]);
+    }
+    $in = plat_input();
+    if (!isset($in['etat']) || !is_array($in['etat'])) jsonResponse(['ok' => false, 'error' => 'État manquant'], 400);
+    // Seulement ce qu'un enseignant seul produit : ni discussions ni propositions.
+    $recu = array_intersect_key($in['etat'], ['epreuves' => 1, 'cours' => 1, 'annot' => 1, 'epSuppr' => 1, 'prefsComptes' => 1]);
+    $fp = @fopen($chemin, 'c+');
+    if (!$fp || !flock($fp, LOCK_EX)) jsonResponse(['ok' => false, 'error' => 'Service momentanément indisponible'], 503);
+    $brut = (string) stream_get_contents($fp);
+    $etat = json_decode($brut, true);
+    if ($brut !== '' && !is_array($etat)) {   // fichier abîmé : on ne l'écrase pas
+        flock($fp, LOCK_UN); fclose($fp);
+        jsonResponse(['ok' => false, 'error' => 'Casier illisible'], 503);
+    }
+    $avant = is_array($etat['contenu'] ?? null) ? $etat['contenu'] : null;
+    [$contenu, , $fusionnes, $suppRefusees] = plat_garder_statuts($recu, $avant, $accId, true, true);
+    foreach (['annot', 'prefsComptes'] as $k) {
+        $contenu[$k] = (object) array_replace((array) ($avant[$k] ?? []), is_array($contenu[$k] ?? null) ? $contenu[$k] : []);
+    }
+    // Les classes tenues : la date la plus récente décide, pas le dernier poste à écrire.
+    foreach ((array) ($avant['prefsComptes'] ?? []) as $id => $x) {
+        $n = ((array) $contenu['prefsComptes'])[$id] ?? null;
+        if (is_array($x) && is_array($n) && (int) ($x['le'] ?? 0) > (int) ($n['le'] ?? 0)) $contenu['prefsComptes']->{$id} = $x;
+    }
+    $rev = (int) ($etat['revision'] ?? 0) + 1;
+    $enc = json_encode(['contenu' => $contenu, 'majLe' => time(), 'revision' => $rev], JSON_UNESCAPED_UNICODE);
+    if ($enc === false || strlen($enc) > 4000000) {
+        flock($fp, LOCK_UN); fclose($fp);
+        jsonResponse(['ok' => false, 'error' => 'Casier plein', 'code' => 'plein'], 413);
+    }
+    ftruncate($fp, 0); rewind($fp);
+    $ecrit = fwrite($fp, $enc); fflush($fp);
+    flock($fp, LOCK_UN); fclose($fp);
+    if ($ecrit !== strlen($enc)) jsonResponse(['ok' => false, 'error' => 'Écriture incomplète'], 503);
+    jsonResponse(['ok' => true, 'revision' => $rev, 'corriges' => 0, 'fusionnes' => $fusionnes, 'suppRefusees' => $suppRefusees]);
+}
+
 if ($action === 'etat') {
     $db = vrt_load_db();
     if (!is_array($db)) jsonResponse(['ok' => false, 'error' => 'Base indisponible'], 503);
