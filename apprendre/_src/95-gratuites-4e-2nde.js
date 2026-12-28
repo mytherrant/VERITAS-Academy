@@ -1,0 +1,23 @@
+// 22 leçons gratuites de 4e et 2nde, récrites (démarche enrichie). Planches « carte » : demande le moteur 00-carte-mentale.js de décembre 2026.
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */
+/* (leçon intermédiaire : source privée) */

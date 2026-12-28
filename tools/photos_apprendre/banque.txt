@@ -763,3 +763,52 @@ cultivatrice@de | Eine Bäuerin auf ihrem Feld in Kamerun, im Oktober 2017. | Wo
 cultivatrice@es | Una agricultora en su campo, en Camerún, en octubre de 2017. | ¿Por qué se habla poco de su trabajo? | Porque muchas veces no se paga ni se reconoce.
 oyono@de | Ferdinand Oyono, Schriftsteller aus Kamerun, im Mai 2004. | Welchen Roman hat er geschrieben? | Er hat « Une vie de boy » geschrieben.
 papyrus-homere | Fac-similé d'un papyrus de l'Iliade, chant XVIII, copié vers le Ier siècle avant J.-C. | Que manque-t-il entre les mots et sur les lettres ? | Les espaces et les accents. Le lecteur reconnaissait les mots, notamment grâce à leurs terminaisons.
+# ── Même photo, légende adaptée à la leçon (26/12/2026) ──
+olembe@ecm | Le stade d'Olembé, à Yaoundé, en avril 2022. | Que partagent les supporters venus de toutes les régions ? | Un drapeau, un hymne et une équipe : le sport rassemble des citoyens différents.
+classe-cameroun@intro-en | Pupils sharing a tablet in Cameroon, 2021. | How can they introduce themselves? | "Hello! My name is Awa. I am twelve. What's your name?"
+chefs-foumban@en | Chiefs lined up at a festival in Foumban, 2018. | Is this meeting formal or informal? | Formal: everyone stands in line, in ceremonial dress. You would say "How do you do?"
+ecriture-bamoun@ln | Un panneau de bois gravé en bamoun, en arabe et en français, daté de mars 1917 (musée de Foumban). | Combien de langues vois-tu sur le même objet ? | Trois. La diversité des langues se voit aussi à l'écrit.
+marche-mfoundi@esf | Le marché du Mfoundi, à Yaoundé, en janvier 2017. | Que décide-t-on avant de venir ici ? | La liste des besoins et le budget. On compare ensuite les prix et la qualité.
+marche-mfoundi@m | Le marché du Mfoundi, à Yaoundé, en janvier 2017. | Deux achats différents, deux totaux connus : comment retrouver le prix de chaque produit ? | Chaque achat donne une équation. Il en faut autant que de prix inconnus.
+arachide@svt | Un champ d'arachide à Tayap, au Cameroun. | Que prennent ces plantes dans le sol et dans l'air ? | De l'eau et des sels minéraux dans le sol, du CO₂ dans l'air, avec la lumière du Soleil.
+boeufs-yokadouma@svt | Un troupeau de bœufs sur une route de terre, à Yokadouma, en août 2011. | De quoi ces bœufs ont-ils besoin pour marcher et grandir ? | D'eau et d'aliments qui apportent énergie, protéines, sels minéraux et vitamines.
+classe-cameroun@de | Schülerinnen und Schüler mit einem Tablet in Kamerun, 2021. | Was sagst du am ersten Tag? | Guten Morgen! Ich heiße Awa. Und du? Wie heißt du?
+classe-cameroun@saludo-es | Alumnos con una tableta, en Camerún, en 2021. | ¿Cómo se presentan? | ¡Hola! Me llamo Awa. ¿Y tú, cómo te llamas?
+classe-cameroun@it | Alunni con un tablet, in Camerun, nel 2021. | Come si presentano? | Ciao! Mi chiamo Awa. E tu, come ti chiami?
+classe-cameroun@m | Des élèves travaillent sur une tablette, au Cameroun, en 2021. | Pourquoi regrouper les notes de toute l'école en classes ? | Il y a trop de valeurs. Avec [0 ; 5[, [5 ; 10[ et ainsi de suite, on lit la répartition d'un coup d'œil.
+dictionnaire@ln | Une pile de dictionnaires. | Dans une langue à classes, sous quelle forme chercher un nom ? | Beaucoup de dictionnaires le rangent d'après sa base : il faut savoir en détacher le préfixe.
+djenne@traite | La grande mosquée de Djenné, au Mali, ville liée au commerce transsaharien. | Que transportaient les caravanes vers le nord ? | De l'or, et aussi des captifs vendus comme esclaves.
+lac-tchad@climat | Le lac Tchad vu de l'espace. | Pourquoi une étendue verte au milieu d'un pays beige ? | Il pleut peu et la chaleur évapore l'eau : la végétation se serre près du lac.
+clavier@de | Eine französische Tastatur (AZERTY). | Wie buchstabierst du deinen Namen? | Buchstabe für Buchstabe, zum Beispiel A, W, A.
+clavier@octet | Un clavier français, dit AZERTY. | Que reçoit l'ordinateur quand tu tapes A ? | Un nombre : 65, soit 01000001 en binaire sur un octet.
+passeport@es | Pasaportes de varios países. | ¿Qué información hay en un pasaporte? | El nombre, la nacionalidad y la fecha de nacimiento.
+soignante-douala@en | A nurse at Laquintinie Hospital, Douala, 2021. | What do you say when you call for help? | Say where you are, what happened and how many people are hurt.
+tri-dechets@es | Contenedores de reciclaje en Singapur. | ¿Qué hay que hacer con el papel? | ¡Tíralo en el contenedor azul!
+bebe@cult | Un nouveau-né. | Que marquent les rites de la naissance ? | L'accueil de l'enfant dans la famille : il reçoit un nom et une place dans la lignée.
+serre@fleurs | Des nénuphars dans un bassin de jardin botanique. | Que t'apprend ce bassin pour composer un décor ? | Varier les tailles et les hauteurs, et laisser du vide pour que chaque fleur se voie.
+globe@en | A large globe in an American university. | Which continent can you see at the centre? | Africa. Europe is to the north of it.
+globe@m | Un grand globe terrestre, dans une université des États-Unis. | Quelle figure obtient-on en coupant la sphère par un plan ? | Un cercle, comme un parallèle. S'il passe par le centre, c'est un grand cercle, comme l'équateur.
+thermometre@m | Un thermomètre à mercure. | Que change le passage par zéro ? | Le signe : au-dessus de 0 les nombres sont positifs, en dessous ils sont négatifs.
+cone-route@m | Des cônes de signalisation. | Deux cônes sont aux abscisses 2 et 5 d'une route : quelle distance les sépare ? | |5 − 2| = |2 − 5| = 3. Une distance n'est jamais négative.
+train@ref | Une locomotive de Camrail. | Le voyageur assis bouge-t-il ? | Cela dépend du référentiel : immobile par rapport au wagon, en mouvement par rapport à la gare.
+parabole@m | Une antenne parabolique, en Allemagne. | Quelle équation décrit son profil ? | Une équation du type y = ax² + bx + c : la courbe est une parabole.
+pont-haubans@m | Un grand pont à haubans, sur le Yangtsé, en Chine. | Autour d'un pylône, que remarques-tu ? | Les câbles se répondent des deux côtés, comme la courbe d'une fonction paire autour de son axe.
+montagnes-russes@m | Des montagnes russes à Melbourne. | Que vaut la pente tout en haut d'une bosse ? | Zéro : la tangente y est horizontale. La dérivée est positive avant, négative après.
+campost@es | Una oficina de correos en Camerún. | ¿Qué se necesita para enviar una carta? | Un sobre, un sello y la dirección completa del destinatario.
+rubik@m | Un cube de Rubik. | Que peut-on dire de deux faces voisines ? | Elles sont dans des plans perpendiculaires. Deux faces opposées sont dans des plans parallèles.
+theodolite@m | Un théodolite de 1958. | Quel est le plus court chemin d'un point à un plan ? | La perpendiculaire au plan : sa longueur est la distance cherchée.
+euler@m | Leonhard Euler, peint en 1753. | Quel problème de ponts a-t-il étudié en 1736 ? | Celui des sept ponts de Königsberg, à l'origine de la théorie des graphes.
+cologne@de | Der Kölner Dom, 2022. | Ist er höher als die Häuser? | Ja, er ist viel höher. Die Türme sind über 150 Meter hoch.
+brandebourg@de | Das Brandenburger Tor in Berlin. | Was kannst du beschreiben? | Das Tor hat sechs Säulen. Oben stehen vier Pferde und ein Wagen.
+gauss@m | Carl Friedrich Gauss, peint en 1840. | Quelle méthode porte la marque de ses travaux ? | Les moindres carrés : trouver la droite qui passe au plus près d'un nuage de points.
+leibniz@m | Gottfried Wilhelm Leibniz, peint en 1695. | Quelle notation de la dérivée vient de lui ? | dy/dx. Elle aide à retenir la dérivée d'une fonction composée.
+levure@m | Des levures de boulanger au microscope électronique. | Si leur nombre double à chaque étape, combien en a-t-on après x étapes ? | 2 à la puissance x pour une levure au départ : une fonction exponentielle de base 2.
+machu@es | Machu Picchu, en Perú, 2023. | ¿Quiénes construyeron esta ciudad? | Fueron los incas quienes la construyeron, en el siglo XV.
+bureau-vote@de | Eine Frau in einem Wahllokal, vor einem Register. | Was machen Bürger hier? | Sie wählen. Jeder hat nur eine Stimme.
+foucault@m | Le pendule de Foucault, au Panthéon, à Paris. | Quel lien avec une équation différentielle ? | L'écart y du pendule vérifie, pour de petites oscillations, une équation y″ = −ω²y.
+baka@de | Baka-Tänzer im Osten Kameruns, im Juni 2006. | Was braucht eine Minderheit? | Sie braucht gleiche Rechte, Schulen und Respekt für ihre Sprache und Kultur.
+rn3-pluies@de | Eine Nationalstraße in Kamerun, zwischen Yaoundé und Douala. | Wer bezahlt den Bau einer Straße? | Der Staat, mit öffentlichem Geld. Darum muss der Auftrag transparent sein.
+port-douala@syndicat | Un navire à quai au port de Douala, en mars 2019. | Pourquoi des travailleurs du port se réunissent-ils en syndicat ? | Pour négocier ensemble les salaires, les horaires et la sécurité.
+doc-cv@es | Un currículum de una página, en francés (candidata ficticia). | ¿Qué añade la carta de motivación? | Explica por qué te interesa el puesto y qué puedes aportar.
+moulin-palme@svt | Une presse servant à extraire l'huile de palme, au Cameroun, en mars 2024. | Que faut-il prévoir pour en faire une petite unité ? | La matière première, l'hygiène, l'énergie, le coût et la vente du produit.
+soyinka@fr | Wole Soyinka, écrivain nigérian, en 2018. | Quel prix reçoit-il en 1986 ? | Le prix Nobel de littérature. Le Lion et la perle a été joué dès 1959, vingt-sept ans plus tôt.

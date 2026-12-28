@@ -172,19 +172,9 @@
   /* ═══════════════════════ Tle — NAISSANCE : TRADITION ET VIE MODERNE ═══════════════════════ */
   var CN_OLD = ancien("tle-cult-naissance");
   function naissance3D() {
-    var o = [], k;
-    o.push({ f: "boite", c: [0, -10, 0], d: [600, 8, 280], coul: "#A9B46A", dessus: "#BCC77A" });
-    o.push({ f: "cylindre", c: [-160, -2, 0], r: 60, h: 60, n: 28, coul: "#B98A55", dessus: "#C99A65" });
-    o.push({ f: "cone", c: [-160, 58, 0], r: 78, h: 64, n: 28, coul: "#C9A86B" });
-    o.push({ f: "boite", c: [-160, 0, -60], d: [26, 40, 4], coul: "#5D3A1E", div: false });
-    o.push({ f: "boite", c: [140, -2, 0], d: [200, 90, 110], coul: "#F1ECE2", dessus: "#E3DED2", div: false });
-    o.push({ f: "boite", c: [140, 88, 0], d: [210, 8, 120], coul: "#B33A2C", dessus: "#C44A3C", div: false });
-    o.push({ f: "boite", c: [140, 50, -56], d: [30, 8, 2], coul: "#C62828", div: false });
-    o.push({ f: "boite", c: [140, 40, -56], d: [8, 28, 2], coul: "#C62828", div: false });
-    for (k = 0; k < 3; k++) o.push({ f: "boite", c: [70 + k * 70, 20, -56], d: [34, 26, 2], coul: "#9FC5E8", div: false });
-    o.push({ f: "boite", c: [140, -2, -60], d: [40, 46, 4], coul: "#1E499B", div: false });
-    o.push({ f: "boite", c: [0, -4, -80], d: [140, 4, 30], coul: "#C9B28A", div: false });
-    return o;
+    return [{ f: "boite", c: [0, -8, 0], d: [600, 10, 270], coul: "#B98F5E", dessus: "#9CC765", div: false, mat: 6 },
+      { f: "case", c: [-170, -3, 15], r: 58, h: 56 }, { f: "maison", c: [130, -3, 20], croix: true }, { f: "arbre", c: [-25, -3, 90], h: 125 },
+      { f: "personne", c: [-82, -3, -78], robe: true, habit: "#C43B4E", coiffe: "foulard", bras: "tend", angle: -25 }, { f: "personne", c: [-30, -3, -80], habit: "#3D85D6", bas: "#24407F", bras: "salut" }];
   }
   remplacer("tle-cult-naissance", {
     c: "Tle A", m: "cultures", titre: "Naissance : pratiques traditionnelles et vie moderne", duree: 30,
@@ -205,7 +195,7 @@
       { t: "Les pratiques traditionnelles", html: partie(CN_OLD, 0),
         planches: [{ type: "3d", titre: "La case du village et la maternité", legende: "Tourne la scène : à gauche, la case familiale où l'on accueille l'enfant et sa mère ; à droite, la maternité, avec sa croix rouge. Le chemin entre les deux, c'est le dialogue entre tradition et vie moderne.",
           modele: { h: 320, rx: -22, ry: 18, echelle: 0.9, alt: "Case ronde au toit de paille et bâtiment de maternité au toit rouge avec une croix", objets: naissance3D(),
-            etiquettes: [{ p: [-160, 124, 0], t: "La case familiale" }, { p: [140, 96, 0], t: "La maternité", cote: "d" }] } }],
+            etiquettes: [{ p: [-170, 100, 15], t: "La case familiale" }, { p: [175, 88, 0], t: "La maternité", cote: "d" }] } }],
         fil: { html: "<p>La protection de la mère, la présentation de l'enfant, le choix du nom et la solidarité autour de la jeune mère ont une vraie valeur : ils inscrivent l'enfant dans une famille et une histoire. Mais ils ne protègent pas contre une hémorragie ou une infection.</p>" },
         retenir: "Protection de la mère, accueil de l'enfant, nom, solidarité." },
       { t: "La rencontre avec la vie moderne", html: partie(CN_OLD, 1),
@@ -248,14 +238,10 @@
   var CM_OLD = ancien("tle-cult-mort");
   var BUDGET = [["Morgue et transport", 450000, "#5C6478"], ["Cercueil", 400000, "#6B4423"], ["Réception (repas, boissons)", 1200000, "#C2540A"], ["Chaises, bâches, sonorisation", 350000, "#1E88E5"], ["Tenues (pagne commun)", 400000, "#7B3F99"], ["Cérémonies (veillée, rites, culte)", 200000, "#2E7D32"]];
   function tamtam3D() {
-    var o = [], k;
-    o.push({ f: "boite", c: [0, -10, 0], d: [520, 8, 240], coul: "#B9905E", dessus: "#C9A06E" });
-    o.push({ f: "cylindre", c: [-200, 30, -40], r: 40, h: 300, n: 30, axe: "x", coul: "#6B3E1E", dessus: "#8B5A2B" });
-    o.push({ f: "boite", c: [-50, 70, -40], d: [220, 2, 10], coul: "#1F1209", div: false });
-    [[-180, -40], [80, -40]].forEach(function (p) { o.push({ f: "boite", c: [p[0], -6, p[1] - 30], d: [10, 30, 10], coul: "#5D3A1E", div: false }); o.push({ f: "boite", c: [p[0], -6, p[1] + 30], d: [10, 30, 10], coul: "#5D3A1E", div: false }); });
-    [-1, 1].forEach(function (sg) { o.push({ f: "cylindre", c: [-60 + sg * 70, 76, 30], r: 3, h: 80, n: 6, axe: "z", coul: "#8B5A2B" }); });
-    for (k = 0; k < 8; k++) { o.push({ f: "boite", c: [-200 + k * 52, 0, 100], d: [36, 26, 34], coul: "#E9EEF3", dessus: "#F7F9FB", div: false }); o.push({ f: "boite", c: [-200 + k * 52, 26, 116], d: [36, 34, 4], coul: "#E9EEF3", div: false }); }
-    o.push({ f: "boite", c: [0, 110, 100], d: [460, 4, 90], coul: "#1E88E5", dessus: "#2F9BEF", op: 0.85, div: false });
+    var o = [{ f: "boite", c: [0, -10, 0], d: [540, 8, 260], coul: "#B98D5C", mat: 7 }, { f: "tamtam", c: [-120, -6, -78], t: 0.82 }], k;
+    [-182, -58].forEach(function (x) { o.push({ f: "boite", c: [x, 1, -78], d: [17, 14, 48], coul: "#5D3A1E", mat: 19 }); });
+    for (k = 0; k < 8; k++) o.push({ f: "monobloc", c: [-196 + k * 56, -6, 78], t: 0.86, angle: (k % 3 - 1) * 5 });
+    o.push({ f: "tente", c: [0, -6, 74], l: 480, p: 100, h: 104 });
     return o;
   }
   remplacer("tle-cult-mort", {
@@ -277,7 +263,7 @@
       { t: "Les étapes", html: partie(CM_OLD, 0),
         planches: [{ type: "3d", titre: "Le tam-tam d'appel et la place des funérailles", legende: "Tourne la scène : le tambour à fente, taillé dans un tronc évidé, annonçait autrefois le décès d'un village à l'autre ; sous la bâche bleue, les rangées de chaises louées pour la veillée et la réception.",
           modele: { h: 320, rx: -22, ry: 22, echelle: 0.85, alt: "Grand tambour à fente en bois sur des supports, rangées de chaises blanches sous une bâche bleue", objets: tamtam3D(),
-            etiquettes: [{ p: [-60, 74, -40], t: "Tambour à fente (tam-tam)" }, { p: [120, 30, 100], t: "Chaises louées", cote: "d" }, { p: [200, 114, 100], t: "Bâche", cote: "d" }] } }],
+            etiquettes: [{ p: [-196, 58, -78], t: "Tambour à fente (tam-tam)" }, { p: [138, 22, 66], t: "Chaises louées", cote: "d" }, { p: [214, 122, 74], t: "Bâche", cote: "d" }] } }],
         fil: { html: "<p>Annonce, veillée, inhumation, deuil, funérailles : chaque étape a un sens. Elles honorent le défunt, réunissent la famille dispersée et transmettent la mémoire du lignage. Supprimer tout cela, comme le propose le cousin, ferait perdre ce sens.</p>", verdicts: [[1, "rejetee", "Les rites ont un sens (honorer, réunir, transmettre) ; il n'est pas nécessaire de tout supprimer."]] },
         retenir: "Annonce, veillée, inhumation, deuil, funérailles." },
       { t: "Ce qui change", html: partie(CM_OLD, 1),

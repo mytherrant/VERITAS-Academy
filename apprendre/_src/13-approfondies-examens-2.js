@@ -148,27 +148,15 @@
 
   /* ═══════════════════════ 3e HISTOIRE — LE CAMEROUN ALLEMAND ═══════════════════════ */
   var HK_OLD = ancien("3e-hist-kamerun");
+  /* 26/12/2026 : objets de planche3d-objets.js (locomotive, wagons, gare), pour que l'élève les reconnaisse */
   function train3D() {
-    var o = [], k;
-    o.push({ f: "boite", c: [0, -10, 0], d: [600, 8, 220], coul: "#6E5B3E", dessus: "#8A7350" });
-    for (k = 0; k < 24; k++) o.push({ f: "boite", c: [-276 + k * 24, -4, 0], d: [8, 4, 70], coul: "#5A3E26", dessus: "#6B4A2D", div: false });
-    [-22, 22].forEach(function (z) { o.push({ f: "boite", c: [0, 0, z], d: [580, 3, 4], coul: "#8E96A6", dessus: "#C9CED6", div: false }); });
-    /* locomotive à vapeur */
-    o.push({ f: "cylindre", c: [-200, 26, 0], r: 22, h: 110, n: 20, axe: "x", coul: "#1F2328", dessus: "#2C3138" });
-    o.push({ f: "boite", c: [-80, 4, 0], d: [44, 70, 54], coul: "#2C3138", dessus: "#3A4048", div: false });
-    o.push({ f: "boite", c: [-80, 74, 0], d: [54, 6, 62], coul: "#7A1F1F", dessus: "#8E2A2A", div: false });
-    o.push({ f: "cylindre", c: [-185, 48, 0], r: 7, r2: 10, h: 34, n: 14, coul: "#1F2328" });
-    o.push({ f: "cylindre", c: [-150, 48, 0], r: 8, h: 12, n: 14, coul: "#B08D57", dessus: "#D2B07A" });
-    [-190, -150, -110].forEach(function (x) { [-26, 26].forEach(function (z) { o.push({ f: "cylindre", c: [x, 14, z], r: 14, h: 4, n: 18, axe: "z", coul: "#7A1F1F" }); }); });
-    for (k = 0; k < 6; k++) o.push({ f: "sphere", c: [-185 + k * 4, 96 + k * 16, -k * 3], r: 10 + k * 3, coul: "#E9ECEF", op: 0.55 - k * 0.06 });
-    /* deux wagons de sacs de cacao */
-    [20, 140].forEach(function (x) {
-      o.push({ f: "boite", c: [x, 6, 0], d: [100, 30, 56], coul: "#6B4A2D", dessus: "#7C5836", div: false });
-      [[-30, -14], [0, -14], [30, -14], [-30, 14], [0, 14], [30, 14], [-15, 0], [15, 0]].forEach(function (p, i) { o.push({ f: "sphere", c: [x + p[0], 44 + (i > 5 ? 14 : 0), p[1]], r: [16, 9, 12], n: 12, m: 7, coul: "#C9B28A" }); });
-      [-34, 34].forEach(function (dx) { [-26, 26].forEach(function (z) { o.push({ f: "cylindre", c: [x + dx, 10, z], r: 10, h: 4, n: 16, axe: "z", coul: "#3A4048" }); }); });
-    });
-    o.push({ f: "boite", c: [250, 0, -80], d: [60, 40, 40], coul: "#E6D8BE", dessus: "#B33A2C", div: false });
-    return o;
+    return [{ f: "boite", c: [0, -17, 0], d: [600, 10, 240], coul: "#B98F5E", dessus: "#8DBB5A", div: false, mat: 6 },
+      { f: "voie", c: [0, 0, 0], l: 590 }, { f: "locomotive", c: [-195, 0, 0], coul: "#2B3036" },
+      { f: "wagon", c: [-62, 0, 0], charge: "sacs" }, { f: "wagon", c: [56, 0, 0], charge: "sacs" },
+      { f: "maison", c: [215, -12, 78], l: 120, p: 56, h: 46 },
+      { f: "boite", c: [150, -9, -84], d: [230, 7, 42], coul: "#C9B89A", dessus: "#DCCDB2", div: false, mat: 10 },
+      { f: "personne", c: [90, -5.5, -84], habit: "#E9E2D0", bas: "#5B4A36", bras: "tend", t: .9 }, { f: "sac", c: [118, -5.5, -88] }, { f: "sac", c: [146, -5.5, -80] }, { f: "sac", c: [60, -5.5, -90] },
+      { f: "arbre", c: [-60, -12, 88], h: 96 }, { f: "cocotier", c: [90, -12, 98], h: 100 }];
   }
   var PLANCHE_RAILS = (function () {
     var X = function (l) { return 40 + (l - 8.4) * 150; }, Y = function (l) { return 360 - (l - 2.6) * 120; }, s = "<rect width='640' height='380' fill='#DCEBF5'/>";
@@ -225,7 +213,7 @@
           { type: "2D", titre: "Les chemins de fer allemands", legende: "Deux lignes partent de la côte : celle du Nord (Bonabéri-Nkongsamba, 160 km, achevée en 1911) et celle du Centre (vers Eséka). Elles servent d'abord à évacuer les produits des plantations vers le port.", svg: PLANCHE_RAILS },
           { type: "3d", titre: "Un train du chemin de fer du Nord", legende: "Tourne le convoi : une locomotive à vapeur et deux wagons chargés de sacs de cacao, sur des traverses en bois. Ces voies ont été posées à la main par des travailleurs recrutés de force.",
             modele: { h: 320, rx: -20, ry: 30, echelle: 0.85, alt: "Locomotive à vapeur et deux wagons de sacs de cacao en trois dimensions", objets: train3D(),
-              etiquettes: [{ p: [-200, 60, 0], t: "Locomotive à vapeur" }, { p: [80, 64, 0], t: "Sacs de cacao", cote: "d" }, { p: [250, 40, -80], t: "Gare", cote: "d" }] } }
+              etiquettes: [{ p: [-215, 66, 0], t: "Locomotive à vapeur" }, { p: [56, 62, 0], t: "Sacs de cacao", cote: "d" }, { p: [215, 72, 78], t: "Gare", cote: "d" }] } }
         ],
         fil: { html: "<p>Les rails, les ports et les plantations existent bel et bien : Grace ne peut pas dire que rien n'a été construit. Mais le document 2 rappelle le prix : recrutement forcé et mortalité élevée sur les chantiers. Et ces lignes allaient de la côte vers les zones de production, pour exporter, plus que pour relier les Camerounais entre eux.</p>", verdicts: [[1, "rejetee", "Chemins de fer, wharfs, plantations : des infrastructures réelles ont été construites."], [0, "rejetee", "Ces infrastructures ont coûté le travail forcé et de nombreuses vies."]] },
         retenir: "Infrastructures réelles, mais construites par le travail forcé et tournées vers l'exportation." },
@@ -259,17 +247,9 @@
   /* ═══════════════════════ 3e FRANÇAIS — LA SUBORDONNÉE RELATIVE ═══════════════════════ */
   var FR_OLD = ancien("3e-fr-relative");
   function wagon3D() {
-    var o = [], ec = [130, 0, 0];
-    o.push({ f: "boite", c: [0, -10, 0], d: [560, 8, 160], coul: "#7A6A55", dessus: "#97866D" });
-    [-20, 20].forEach(function (z) { o.push({ f: "boite", c: [0, -4, z], d: [540, 3, 4], coul: "#8E96A6", dessus: "#C9CED6", div: false }); });
-    o.push({ f: "boite", c: [-130, 6, 0], d: [150, 60, 60], coul: "#1E499B", dessus: "#2F5FBF", div: false });
-    o.push({ f: "boite", c: [-170, 66, 0], d: [60, 30, 60], coul: "#163A7C", dessus: "#1E499B", div: false });
-    o.push({ f: "cylindre", c: [-90, 66, 0], r: 8, h: 26, n: 12, coul: "#1F2328" });
-    o.push({ f: "boite", c: [-50, 20, 0], d: [14, 6, 10], coul: "#5C6478", div: false });
-    o.push({ f: "boite", c: [70, 6, 0], d: [140, 50, 56], coul: "#C2540A", dessus: "#D9772E", div: false, ec: ec });
-    o.push({ f: "boite", c: [10, 20, 0], d: [14, 6, 10], coul: "#5C6478", div: false, ec: ec });
-    [-185, -130, -75, 25, 115].forEach(function (x, i) { [-26, 26].forEach(function (z) { o.push({ f: "cylindre", c: [x, 10, z], r: 10, h: 4, n: 16, axe: "z", coul: "#2C3138", ec: i > 2 ? ec : [0, 0, 0] }); }); });
-    return o;
+    var ec = [130, 0, 0];
+    return [{ f: "boite", c: [30, -14, 0], d: [620, 12, 150], coul: "#8FA85A", mat: 6 }, { f: "voie", c: [30, -2, 0], l: 610 },
+      { f: "locomotive", c: [-130, 0, 0], coul: "#1E499B" }, { f: "wagon", c: [30, 0, 0], l: 120, coul: "#C2540A", charge: "sacs", ec: ec }];
   }
   remplacer("3e-fr-relative", {
     c: "3e", m: "francais", titre: "La proposition subordonnée relative", duree: 35,
@@ -295,7 +275,7 @@
       { t: "Reconnaître la relative", html: partie(FR_OLD, 0),
         planches: [{ type: "3d", titre: "L'antécédent et sa relative, une locomotive et son wagon", legende: "La locomotive bleue est l'antécédent (le taxi) ; le wagon orange est la relative (« dans lequel j'ai oublié mon sac »), accrochée par le pronom relatif. Le curseur décroche le wagon : la phrase reste correcte, mais on ne sait plus de quel taxi il s'agit.",
           modele: { h: 300, rx: -18, ry: 26, echelle: 0.95, alt: "Locomotive bleue et wagon orange attelés en trois dimensions", eclate: "Décrocher la relative", jouer: "Décrocher le wagon", objets: wagon3D(),
-            etiquettes: [{ p: [-130, 80, 0], t: "Antécédent : le taxi" }, { p: [70, 60, 0], t: "Relative : dans lequel j'ai oublié mon sac", cote: "d", ec: [130, 0, 0] }, { p: [10, 26, 0], t: "Pronom relatif = attelage", cote: "d", ec: [130, 0, 0] }] } }],
+            etiquettes: [{ p: [-88, 76, 0], t: "Antécédent : le taxi" }, { p: [60, 62, 0], t: "Relative : dans lequel j'ai oublié mon sac", cote: "d", ec: [130, 0, 0] }, { p: [-36, 20, 0], t: "Pronom relatif = attelage", cote: "d", ec: [130, 0, 0] }] } }],
         fil: { html: "<p>Dans l'avis, chaque passage en italique complète un nom : <em>le taxi</em>, <em>le chauffeur</em>, <em>les papiers</em>, <em>les passagers</em>. Ce sont quatre relatives, et ces quatre noms sont leurs antécédents.</p>" },
         retenir: "Pas d'antécédent, pas de relative : on cherche d'abord le nom complété." },
       { t: "Choisir le pronom relatif", html: partie(FR_OLD, 1) +

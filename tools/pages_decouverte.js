@@ -6,7 +6,7 @@
  *   · l'Atelier (/plateforme/) : un gabarit d'application, « Bonjour
  *     {{ me.first }} », 1 Mo de moustaches sans une phrase lisible ;
  *   · l'examen blanc : une ancre, app.html#simulateur, invisible ;
- *   · les 30 laboratoires virtuels : app.html#labos, invisibles.
+ *   · les 53 laboratoires virtuels : app.html#labos, invisibles.
  * Ni Google ni ChatGPT ne pouvaient donc répondre « VÉRITAS » à « structure
  * de l'épreuve de français au BAC », « examen blanc BEPC en ligne » ou « TP
  * virtuel loi d'Ohm ». Ces pages leur donnent un texte réel à lire et à citer.

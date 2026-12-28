@@ -240,19 +240,7 @@
   /* ═══════════════════════ Tle PHILOSOPHIE — LES PASSIONS ═══════════════════════ */
   var PP_OLD = ancien("tle-philo-passions");
   function balance3D() {
-    var o = [], H = 150, D = 26, k;
-    o.push({ f: "boite", c: [0, -10, 0], d: [420, 8, 200], coul: "#6B4423", dessus: "#8B5A2B" });
-    o.push({ f: "cylindre", c: [0, -2, 0], r: 46, r2: 34, h: 16, n: 24, coul: "#B08D57", dessus: "#D2B07A" });
-    o.push({ f: "cylindre", c: [0, 14, 0], r: 7, h: H - 14, n: 14, coul: "#B08D57", dessus: "#D2B07A" });
-    o.push({ f: "cone", c: [0, H - 4, 0], r: 12, h: 22, n: 12, coul: "#D2B07A" });
-    for (k = -30; k <= 30; k++) { var x = k * 5, dy = -x / 150 * D; o.push({ f: "sphere", c: [x, H + dy, 0], r: 4.2, coul: "#C9A66B", ec: [0, -dy, 0] }); }
-    [[-150, D, "#C62828"], [150, -D, "#1E499B"]].forEach(function (p) {
-      var y0 = H - p[1], ec = [0, p[1], 0];
-      [[-24, 0], [24, 0], [0, 24], [0, -24]].forEach(function (d) { for (k = 0; k <= 8; k++) { var t = k / 8; o.push({ f: "sphere", c: [p[0] + d[0] * t, y0 - 80 * t, d[1] * t], r: 1.2, coul: "#8E96A6", ec: ec }); } });
-      o.push({ f: "cylindre", c: [p[0], y0 - 88, 0], r: 46, r2: 30, h: 8, n: 26, coul: "#B08D57", dessus: "#E0C38B", ec: ec });
-      o.push({ f: "sphere", c: [p[0], y0 - 64, 0], r: 16, coul: p[2], ec: ec });
-    });
-    return o;
+    return [{ f: "boite", c: [0, -10, 0], d: [420, 8, 200], coul: "#7A4C28", mat: 19 }, { f: "balance", c: [0, -6, 0] }];
   }
   remplacer("tle-philo-passions", {
     c: "Tle A", m: "philo", titre: "Les passions : définition et manifestations", duree: 35,
@@ -301,7 +289,7 @@
       { t: "Le problème : grandeur ou servitude ?", html: partie(PP_OLD, 2),
         planches: [{ type: "3d", titre: "La balance de la raison et de la passion", legende: "Le plateau rouge (la passion) l'emporte sur le plateau bleu (la raison) : c'est l'état de Junior. Le curseur rééquilibre la balance : la passion reste, mais la raison la gouverne, comme le veut Descartes.",
           modele: { h: 340, rx: -12, ry: 18, echelle: 0.95, alt: "Balance en laiton à deux plateaux, l un rouge plus bas que l autre bleu", eclate: "Rééquilibrer", jouer: "Rééquilibrer", objets: balance3D(),
-            etiquettes: [{ p: [-150, 76, 0], t: "Passion", ec: [0, 26, 0] }, { p: [150, 128, 0], t: "Raison", cote: "d", ec: [0, -26, 0] }] } }],
+            etiquettes: [{ p: [-197, 47, 0], t: "Passion", ec: [0, 26, 0] }, { p: [197, 99, 0], t: "Raison", cote: "d", ec: [0, -26, 0] }] } }],
         fil: { html: "<p>Chez Junior, la passion a pris le pouvoir : il ment, vend ses biens, ne maîtrise plus rien ; Kant a raison de parler de « maladie de l'âme ». Chez Sali, la passion fournit l'énergie, mais sa raison l'organise (horaires, objectifs, concours) : Hegel a raison. Ni « toujours servitude » ni « toujours grandeur » : tout dépend de qui gouverne.</p>", verdicts: [[0, "rejetee", "Sali montre que la passion peut produire une œuvre."], [1, "rejetee", "Junior montre que la passion peut asservir."], [2, "validee", "Énergie gouvernée par la raison : grandeur ; raison asservie : servitude."]] },
         retenir: "Thèse 1 : la passion asservit ; thèse 2 : elle grandit ; dépassement : la régler par la raison (Descartes)." }
     ],
@@ -333,16 +321,11 @@
     var o = [], fils = [0, 70, -40];
     o.push({ f: "boite", c: [0, -10, 0], d: [360, 8, 200], coul: "#7A4A22", dessus: "#A8703A" });
     o.push({ f: "boite", c: [0, 0, 0], d: [60, 10, 30], coul: "#5D3A1E", div: false });
-    o.push({ f: "boite", c: [0, 60, 0], d: [44, 60, 24], coul: "#C2540A", dessus: "#D9772E", div: false });
-    o.push({ f: "sphere", c: [0, 140, 0], r: 18, coul: "#8B5A2B" });
-    o.push({ f: "boite", c: [-12, 10, 0], d: [12, 50, 12], coul: "#1E499B", div: false });
-    o.push({ f: "boite", c: [12, 10, 0], d: [12, 50, 12], coul: "#1E499B", div: false });
-    o.push({ f: "boite", c: [-30, 70, 0], d: [10, 46, 10], coul: "#8B5A2B", div: false });
-    o.push({ f: "boite", c: [30, 70, 0], d: [10, 46, 10], coul: "#8B5A2B", div: false });
+    o.push({ f: "personne", c: [0, -5, 0], t: 1.95, habit: "#D9772E", bas: "#1E499B" });
     o.push({ f: "boite", c: [0, 250, 0], d: [140, 8, 10], coul: "#6B4423", dessus: "#8B5A2B", div: false, ec: fils });
     o.push({ f: "boite", c: [0, 250, 0], d: [10, 8, 90], coul: "#6B4423", dessus: "#8B5A2B", div: false, ec: fils });
-    [[-60, 0, -30, 116], [60, 0, 30, 116], [0, 40, 0, 158], [0, -40, 0, 120]].forEach(function (f) {
-      for (var k = 0; k < 10; k++) { var t = k / 9; o.push({ f: "sphere", c: [f[0] + (f[2] - f[0]) * t, 250 - (250 - f[3]) * t, f[1] * (1 - t)], r: 1.4, coul: "#E9ECEF", ec: [fils[0], fils[1] * (1 - t), fils[2] * (1 - t)] }); }
+    [[-60, 0, -19, 60], [60, 0, 19, 62], [0, 40, 0, 148], [0, -40, 0, 148]].forEach(function (f) {
+      o.push({ f: "fil", c: [f[2], f[3], 0], v: [f[0] - f[2], 247 - f[3], f[1]], r: 0.9, coul: "#8C8371", ec: fils });
     });
     o.forEach(function (x) { if (x.c) x.c[1] -= 110; });
     return o;

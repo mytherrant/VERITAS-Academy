@@ -332,11 +332,10 @@
       Object.keys(LE).forEach(function (k) { var x = LE[k]; if (x && x.n) (REDIGEES[x.c + "|" + x.m + "|" + x.n] = REDIGEES[x.c + "|" + x.m + "|" + x.n] || []).push(k); });
     }
     var ids = REDIGEES[c + "|" + m + "|" + L.n] || [];
-    if (ids.length > 1) {   // PCT, SVT… : deux progressions, deux rangs 1 ; on départage par l'intitulé
-      var LE2 = W.VRT_LECONS, juste = ids.filter(function (k) { return LE2[k].officiel === L.o; });
-      if (juste.length) return juste[0];
-    }
-    return ids[0] || "";
+    /* PCT, SVT, travail manuel… : plusieurs progressions, donc plusieurs « leçon 17 ». La leçon n'est à sa place
+       que sur la ligne dont elle porte l'intitulé officiel (26/12/2026 : le portrait s'affichait aussi chez les porcs). */
+    var LE2 = W.VRT_LECONS, juste = ids.filter(function (k) { return !LE2[k].officiel || LE2[k].officiel === L.o; });
+    return juste[0] || "";
   }
 
   /* Plan d'une matière : un tableau de NB_COURS semaines, chacune portant ses leçons. */

@@ -13,11 +13,13 @@
  * reproduit le texte de l'auteur. */
 (function(){
   'use strict';
+  var MOI = (document.currentScript && document.currentScript.src) || 'scene.js';
   /* ACCÈS RÉGLÉ PAR L'ADMINISTRATION (01/12/2026) — DB.paywall.acces.scenes,
      servi par /api/apprendre_config.php : « ferme » masque la scène à tous,
      « payant » la réserve aux comptes qui ont une formule ou un pack (droits
      lus sur api/apprendre.php). Garde-fou de vitrine : le texte reste dans la page. */
   (function accesScenes(){
+    if(window.VRT_ACCES_SCENE_VU){ return; } window.VRT_ACCES_SCENE_VU = 1;
     function voile(titre, texte, lien){
       var v = document.createElement('div');
       v.setAttribute('role', 'dialog');
@@ -47,6 +49,27 @@
     (document.head || document.documentElement).appendChild(sc);
   })();
   var S = window.SCENE;
+  /* SCÈNE D'ABONNÉS (26/12/2026) : la page publique ne porte que les premières étapes (S.verrou).
+     Avec un jeton, on demande la suite au serveur, puis ce fichier est rejoué sur la scène entière. */
+  function demanderSuite(corps){
+    corps.action = 'scene'; corps.id = S.verrou.id;
+    return fetch('/api/apprendre.php', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(corps) })
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(j && j.token){ try{ localStorage.setItem('vrt_app_jeton', j.token); }catch(e){} }
+        return j || {};
+      });
+  }
+  function rejouer(){ var s = document.createElement('script'); s.src = MOI; document.head.appendChild(s); }
+  function jeton(){ try{ return localStorage.getItem('vrt_app_jeton') || ''; }catch(e){ return ''; } }
+  if(S && S.verrou && !S.verrou.vu && jeton() && window.fetch){
+    S.verrou.vu = 1;
+    demanderSuite({ token: jeton() }).then(function(j){
+      if(j.ok && j.scene){ window.SCENE = j.scene; } else { S.verrou.refus = j; }
+      rejouer();
+    }).catch(function(){ S.verrou.refus = { raison:'reseau' }; rejouer(); });
+    return;
+  }
   // Sans SCENE, le fichier sert de bibliothèque : window.VRT_PERSO.iso(perso) rend un personnage.
   if(!S){ S = { etapes: [], personnages: {} }; window.VRT_SANS_SCENE = true; }
 
@@ -83,7 +106,7 @@
     var j = document.createElement('script'); j.id = 'vfxJs'; j.src = '/assets/veritas-labfx.js?v=20261221a'; j.async = true; document.head.appendChild(j);
   })();
   function effet(b, ok){ if(!window.VFX || !b){ return; } if(ok){ VFX.bonne(b); } else { VFX.mauvaise(b); } }
-  var frappe = null, minuterie = null, decorCourant = null, presentsAvant = {};
+  var frappe = null, minuterie = null, presentsAvant = {};
 
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
@@ -242,9 +265,7 @@
     return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
   }
 
-  /* ---------- Personnages en 3D isométrique (SVG, sans bibliothèque) ----------
-   * Même fiche `look` que l'avatar rond. Trois faces visibles par volume :
-   * dessus (clair), face gauche (ombre), face droite (lumière). */
+  /* ---------- Personnages dessinés : personnages.js fait le trait, VRT_METIERS habille ---------- */
   function teinte(hex, f){
     var h = String(hex).replace('#', '');
     if(h.length === 3){ h = h.replace(/(.)/g, '$1$1'); }
@@ -252,144 +273,13 @@
     function m(c){ return Math.round(f < 0 ? c * (1 + f) : c + (255 - c) * f); }
     return 'rgb(' + m(r) + ',' + m(g) + ',' + m(b) + ')';
   }
-  function poly(pts, c){ return '<polygon points="' + pts + '" fill="' + c + '" stroke="' + c + '" stroke-width="1.6" stroke-linejoin="round"/>'; }
-  function boite(x, y, l, p, h, c){ // prisme iso : sommet arrière (x,y), largeur l (droite), profondeur p (gauche), hauteur h
-    var A = x + ',' + y, B = (x + l) + ',' + (y + l / 2), C = x + l - p + ',' + (y + l / 2 + p / 2), D = (x - p) + ',' + (y + p / 2);
-    var B2 = (x + l) + ',' + (y + l / 2 + h), C2 = (x + l - p) + ',' + (y + l / 2 + p / 2 + h), D2 = (x - p) + ',' + (y + p / 2 + h);
-    return poly(D + ' ' + C + ' ' + C2 + ' ' + D2, teinte(c, -.28)) + poly(C + ' ' + B + ' ' + B2 + ' ' + C2, c) + poly(A + ' ' + B + ' ' + C + ' ' + D, teinte(c, .22));
-  }
-  var METIERS = {
-    medecin:    { tenue: 'blouse', habit: '#F4F6FA', chemise: '#7FA7D9', bas: '#2B3A55', extra: ['stetho'] },
-    infirmier:  { habit: '#5AA9C9', bas: '#4B93B2', coiffe: 'calot', extra: ['badge'] },
-    policier:   { habit: '#1E3A6E', bas: '#14254A', coiffe: 'kepi', couleurCoiffe: '#14254A', extra: ['badge', 'ceinture'] },
-    soldat:     { habit: '#5B6B3A', bas: '#4A5830', coiffe: 'beret', couleurCoiffe: '#3A4A28', extra: ['ceinture', 'epaulettes'] },
-    enseignant: { habit: '#7A5A3A', bas: '#3A3A44', tenue: 'costume', col: '#2F5E9E', objet: 'livre' },
-    pretre:     { tenue: 'boubou', habit: '#1A1A1A', extra: ['col_romain', 'croix'] },
-    juge:       { tenue: 'boubou', habit: '#121212', extra: ['jabot'], objet: 'dossier' },
-    paysan:     { habit: '#9C6B3A', bas: '#4A3A2A', coiffe: 'chapeau', objet: 'houe' },
-    commercant: { habit: '#C2551F', bas: '#3A3A44', extra: ['tablier'] },
-    cuisinier:  { habit: '#F4F4F4', bas: '#2B2B2B', coiffe: 'toque_chef', extra: ['tablier'] },
-    eleve:      { habit: '#F4F6FA', bas: '#1E499B', extra: ['cartable'] },
-    ouvrier:    { habit: '#E07B39', bas: '#2B3A55', coiffe: 'casque_chantier', extra: ['gilet'] }
-  };
-  function iso(p){
-    // Personnage « flat isométrique » : silhouette élancée vue de trois quarts, sans traits du visage,
-    // deux tons par pièce (ombre à gauche), ombre douce au sol. viewBox 80 × 200, pieds vers y = 186.
-    var L = p.look || {};
-    if(L.metier && METIERS[L.metier]){ L = Object.assign({}, METIERS[L.metier], L); }
-    var X = L.extra || [], a = function(n){ return X.indexOf(n) >= 0; };
-    var peau = PEAUX[L.peau] || PEAUX.brun, peauO = teinte(peau, -.22);
-    var ch = L.vieux ? '#D6D6D6' : (L.couleurCheveux || (L.peau === 'clair' ? '#6B4A2B' : '#1E1410')), chO = teinte(ch, -.25);
-    var habit = L.habit || '#2B3A67', habitO = teinte(habit, -.25);
-    var tenue = L.tenue || 'pantalon';
-    var bas = L.bas || (tenue === 'costume' ? habit : teinte(habit, -.55));
-    var cheveux = L.cheveux || 'court', cf = L.coiffe, cc = L.couleurCoiffe;
-    function P(d, c, cls){ return '<path' + (cls ? ' class="' + cls + '"' : '') + ' d="' + d + '" fill="' + c + '"/>'; }
-    var s = '<ellipse class="iso-socle" cx="40" cy="187" rx="25" ry="8"/>';
-    s += '<g class="iso-corps">';
-    // jambes (ou bas de robe longue)
-    var jambe = (tenue === 'robe' || tenue === 'jupe') ? peau : bas;
-    if(tenue !== 'boubou'){
-      s += '<g class="iso-jb">' + P('M31.5 106 L39 106 L37.6 179 L33 179 Z', teinte(jambe, -.2)) + P('M31 178.5 h7.2 q3 0 3.6 2.6 v1.6 h-11.3 z', '#1F2233') + '</g>'
-        + '<g class="iso-jf">' + P('M39 107 L48 107 L47.2 181 L41.8 181 Z', jambe) + P('M41 180.5 h7.4 q3.6 0 4.3 2.8 v1.6 h-12.2 z', '#2A2E44') + '</g>';
-    } else {
-      s += P('M30 178.5 h7.2 q3 0 3.6 2.6 v1.6 h-11.3 z', '#1F2233') + P('M42 180.5 h7.4 q3.6 0 4.3 2.8 v1.6 h-12.2 z', '#2A2E44');
-    }
-    // cheveux longs : derrière le corps
-    if(cheveux === 'long' || cheveux === 'tresses'){ s += P('M30.5 40 Q30 30 41 30 Q51.5 30 50.5 42 L50 68 Q43 72 31 67 Z', chO); }
-    if(cheveux === 'perruque'){ s += P('M27 42 Q26 28 41 28 Q55 28 54 42 Q57 52 54 60 Q56 68 49 70 L33 70 Q25 68 27 60 Q24 52 27 42 Z', chO); }
-    if(cf === 'voile'){ s += P('M28.5 46 Q28 29 40.5 29 Q53.5 29 52.5 46 L55 70 Q41 76 26 70 Z', teinte(cc || '#EDE6D6', -.12)); }
-    if(a('cartable')){ s += P('M26 66 L34 64 L34 98 L24 100 Z', '#C0392B') + P('M24 74 L28 73 L28 95 L24 96 Z', '#962D22'); }
-    if(L.objet === 'houe'){ s += '<path d="M27 80 L23 182" stroke="#8A5A2B" stroke-width="2.4" stroke-linecap="round"/>' + P('M21 176 L31 180 L30 184 L19 181 Z', '#8A8F9C'); }
-    // bras arrière
-    s += P('M26.5 68 Q25 90 25.6 110 L31 110 Q31 91 32.5 70 Z', habitO) + '<ellipse cx="28.3" cy="113" rx="3.2" ry="3.8" fill="' + peauO + '"/>';
-    if(L.objet === 'dossier' || L.objet === 'livre'){ s += P('M20 96 L31 99 L29 125 L18 122 Z', L.objet === 'livre' ? '#7A2E2E' : '#2B3A55') + P('M31 99 L32.5 99.6 L30.6 125.4 L29 125 Z', '#E9E3CF'); }
-    if(L.objet === 'sac'){ s += '<path d="M24 114 Q28 104 32 114" fill="none" stroke="#4A4A55" stroke-width="1.6"/>' + P('M21.5 114 L34.5 114 L35.5 128 L20.5 128 Z', '#8A8F9C') + P('M21.5 114 L26 114 L25 128 L20.5 128 Z', '#6E7385'); }
-    if(L.objet === 'lettre'){ s += P('M22 106 L32 108 L31 116 L21 114 Z', '#FFF7E0') + '<path d="M22 106 L26.6 111.6 L32 108" fill="none" stroke="#C9982E" stroke-width=".9"/>'; }
-    // buste selon la tenue
-    if(tenue === 'robe'){ s += P('M28 68 Q30 61.5 40 61 Q50 61.5 52 68 L50 104 L56 150 L24 150 L30 104 Z', habit) + P('M28 68 Q30 61.5 37 61.2 L35 104 L32 150 L24 150 L30 104 Z', habitO); }
-    else if(tenue === 'jupe'){ s += P('M28 68 Q30 61.5 40 61 Q50 61.5 52 68 L50 106 L30 106 Z', habit) + P('M28 68 Q30 61.5 37 61.2 L35 106 L30 106 Z', habitO) + P('M29.5 104 L50.5 104 L54 140 L26 140 Z', bas) + P('M29.5 104 L35 104 L33 140 L26 140 Z', teinte(bas, -.2)); }
-    else if(tenue === 'blouse'){
-      var ch2 = L.chemise || '#7FA7D9';
-      s += P('M27.5 68 Q30 61.5 40 61 Q50 61.5 52.5 68 L54 142 L26 142 Z', habit) + P('M27.5 68 Q30 61.5 37 61.2 L35 142 L26 142 Z', habitO)
-        + P('M38.6 62 L43.4 62 L42.6 112 L39.4 112 Z', ch2) + P('M40.3 64 L41.7 64 L42.1 76 L41 78.4 L39.9 76 Z', '#8E2A3C')
-        + '<path d="M38.4 62 L37.6 142 M43.6 62 L44.6 142" stroke="' + teinte(habit, -.12) + '" stroke-width="1"/>'
-        + P('M46 100 L51 100 L51 106 L46 106 Z', teinte(habit, -.1));
-    }
-    else if(tenue === 'boubou'){ s += P('M27 68 Q30 61.5 40 61 Q50 61.5 53 68 L57 180 L23 180 Z', habit) + P('M27 68 Q30 61.5 37 61.2 L35 180 L23 180 Z', habitO) + '<path d="M37 64 L40.5 78 L44 64" fill="none" stroke="' + teinte(habit, .35) + '" stroke-width="1.6"/>'; }
-    else { s += P('M28 68 Q30 61.5 40 61 Q50 61.5 52 68 L50.5 110 L29.5 110 Z', habit) + P('M28 68 Q30 61.5 37 61.2 L35.5 110 L29.5 110 Z', habitO); }
-    if(tenue === 'costume'){ s += P('M37.5 62 L41 76 L44.5 62 Z', '#F4F2EC') + P('M40.2 64 L41.8 64 L42.3 76 L41 79 L39.7 76 Z', L.col || '#8E2A3C'); }
-    else if(L.col){ s += '<path d="M37 62.5 L40.8 68 L44.6 62.5" fill="none" stroke="' + L.col + '" stroke-width="2" stroke-linejoin="round"/>'; }
-    if(a('tablier')){ s += P('M33 76 L49 76 L51 140 L31 140 Z', L.metier === 'cuisinier' ? '#FFFFFF' : '#E9DFC7') + '<path d="M33 76 L37 64 M49 76 L45 64" stroke="' + (L.metier === 'cuisinier' ? '#DDD' : '#C9B98F') + '" stroke-width="1.4"/>'; }
-    if(a('gilet')){ s += P('M29 70 L51 70 L50.4 108 L29.6 108 Z', '#F2C12E') + '<path d="M29.4 88 L50.6 88 M29.6 96 L50.4 96" stroke="#E8ECF2" stroke-width="2.4"/>' + P('M37.5 62 L44 62 L44 70 L37.5 70 Z', habit); }
-    if(a('ceinture')){ s += '<rect x="29.6" y="100" width="21" height="3.4" fill="#1A1A1A"/><rect x="39" y="99.6" width="3.6" height="4.2" fill="#C9982E"/>'; }
-    if(a('epaulettes')){ s += P('M28 66 Q30 63 35 63 L35 66.5 Z', '#C9982E') + P('M46 63 Q50 63 52.4 66.5 L46 66.5 Z', '#C9982E'); }
-    if(a('badge')){ s += P('M45 74 L49 74 L49 78 L47 80 L45 78 Z', '#E8B923'); }
-    if(a('stetho')){ s += '<path d="M37.4 63 Q35.6 76 40.6 80 Q45.4 76 44 63" stroke="#2A2E44" fill="none" stroke-width="1.3"/><circle cx="40.6" cy="81.2" r="1.8" fill="#9AA3B2"/>'; }
-    if(a('col_romain')){ s += '<rect x="38.2" y="61" width="5" height="2.6" rx="1" fill="#FFFFFF"/>'; }
-    if(a('croix')){ s += '<path d="M41 70 L41 79 M38.4 73 L43.6 73" stroke="#E8B923" stroke-width="1.6" stroke-linecap="round"/>'; }
-    if(a('jabot')){ s += P('M38 62 L44 62 L43 72 L41 74 L39 72 Z', '#FFFFFF'); }
-    if(L.medaille){ s += '<circle cx="46" cy="78" r="2.6" fill="#E8B923"/><path d="M45 72 L46 75.5 L47 72" stroke="#C0392B" stroke-width="1.6" fill="none"/>'; }
-    // bras avant (geste quand le personnage parle)
-    s += '<g class="iso-bras">' + P('M47.5 68 Q52.5 72 53 92 L52.6 110 L47.2 110 Q47 92 45.8 74 Z', habit) + '<ellipse cx="50" cy="113.5" rx="3.3" ry="3.9" fill="' + peau + '"/></g>';
-    s += '<g class="iso-geste">' + P('M47.5 68 Q52.5 72 53.6 88 L48.6 90 Q47 80 45.8 74 Z', habit)
-      + P('M48.4 86.4 L53.6 88.2 L62.4 81.2 L59.6 77.4 Z', habit) + P('M48.4 86.4 L51 87.4 L60.6 79.6 L59.6 77.4 Z', habitO)
-      + '<ellipse cx="63.4" cy="78.4" rx="4.2" ry="2.3" transform="rotate(-24 63.4 78.4)" fill="' + peau + '"/><path d="M61 76.6 L62 73.8" stroke="' + peau + '" stroke-width="1.8" stroke-linecap="round"/></g>';
-    // cou
-    s += P('M37 50 L44 50 L44 63 Q40.5 65 37 63 Z', peauO) + P('M40.5 50 L44 50 L44 63 Q42.3 64 40.5 64 Z', peau);
-    // tête
-    s += '<g class="iso-tete">';
-    if(cheveux === 'afro'){ cheveux = 'boucles'; }
-    if(cheveux === 'boucles'){ s += '<circle cx="39.5" cy="40" r="11.5" fill="' + chO + '"/>'; }
-    if(cheveux === 'queue'){ s += P('M33 36 Q24 42 27 60 Q30 54 31.5 44 Z', chO); }
-    if(cheveux === 'carre'){ s += P('M30.5 40 Q30 30.5 41 30.5 Q51.5 30.5 50.8 42 L50.6 53 Q44 55.5 31 53.5 Z', chO); }
-    s += '<ellipse cx="40.5" cy="44" rx="9" ry="10.5" fill="' + peau + '"/>';
-    s += P('M40.5 33.5 Q31.5 33.5 31.5 44 Q31.5 54.5 40.5 54.5 Q36 50 36 44 Q36 37 40.5 33.5 Z', peauO);
-    s += '<ellipse cx="34.6" cy="45.2" rx="1.9" ry="2.6" fill="' + teinte(peau, -.35) + '"/>';
-    s += P('M48.8 43 Q51 45.4 49.2 47.2 Z', peau);
-    // visage de trois quarts : l'œil proche est plus grand, l'œil lointain près du profil
-    var cil = L.vieux ? '#CFCFCF' : teinte(ch, -.1);
-    s += '<ellipse cx="44.4" cy="42.8" rx="1.05" ry="1.4" fill="#1A1210"/><ellipse cx="48.3" cy="42.5" rx=".85" ry="1.25" fill="#1A1210"/>'
-      + '<circle cx="44.7" cy="42.3" r=".35" fill="#fff"/><circle cx="48.55" cy="42" r=".3" fill="#fff"/>'
-      + '<path d="M42.9 39.9 Q44.4 39.1 45.9 39.6 M47.3 39.4 Q48.4 39 49.3 39.6" stroke="' + cil + '" stroke-width=".9" fill="none" stroke-linecap="round"/>'
-      + '<ellipse cx="44" cy="47.2" rx="1.8" ry="1" fill="#E8836B" opacity=".25"/>';
-    s += '<path d="M44.8 50.4 Q46.3 51.3 47.8 50.2" stroke="#6B2424" stroke-width=".9" fill="none" stroke-linecap="round"/>';
-    s += '<ellipse class="sc-bouche" cx="46.3" cy="50.6" rx="1.5" ry=".7" fill="#6B2424"/>';
-    if(L.barbe){ s += P('M32.8 46 Q33.5 57.5 41 57.5 Q48.6 57 49.3 48.6 Q46 52.6 41.5 52.6 Q36.6 52.4 32.8 46 Z', ch); }
-    if(L.moustache){ s += P('M43.2 48.6 Q46.5 47.4 49 48.8 Q46.2 50 43.2 48.6 Z', ch); }
-    if(L.lunettes){ s += '<g fill="none" stroke="#1A1A1A" stroke-width=".8"><circle cx="44.4" cy="42.8" r="2.3"/><circle cx="48.4" cy="42.6" r="1.7"/><path d="M46.7 42.7 L46.8 42.7 M42.1 42.6 L35.5 42"/></g>'; }
-    // chevelure (avant)
-    var nu = cf === 'voile' || cf === 'foulard' || cf === 'toque' || cf === 'casque' || cf === 'toque_chef' || cf === 'casque_chantier' || cf === 'chapeau';
-    if(!nu){
-      if(cheveux === 'court' || cheveux === 'long' || cheveux === 'tresses' || cheveux === 'chignon' || cheveux === 'queue' || cheveux === 'carre'){ s += P('M31.2 45 Q30 32 41 32 Q51.2 32 50 41 Q46.5 37.3 40.5 37.8 Q36 38.4 34.5 47 Z', ch) + P('M31.2 45 Q30.4 35 36 33 Q34.6 38.6 34.5 47 Z', chO); }
-      if(cheveux === 'ras'){ s += P('M31.6 43 Q31.2 33.6 41 33.4 Q50 33.6 49.8 40 Q46 36.6 40.5 37 Q35.8 37.6 34.2 44 Z', teinte(ch, .05)); }
-      if(cheveux === 'chignon'){ s += '<circle cx="34.5" cy="34.5" r="4.6" fill="' + ch + '"/>'; }
-      if(cheveux === 'tresses'){ s += '<path d="M31 50 L30 72 M33.5 52 L33 74" stroke="' + ch + '" stroke-width="2.6" stroke-linecap="round"/>'; }
-      if(cheveux === 'boucles'){ s += P('M29 44 Q27.5 28.5 40.5 28.6 Q53 28.6 51.5 40 Q46.5 35.8 40.5 36.4 Q35 37 34 46 Z', ch); }
-      if(cheveux === 'perruque'){ s += P('M28.8 46 Q27.6 30 41 30 Q53.2 30 51.2 41 Q47 36 40.5 36.8 Q35.4 37.4 34 50 Z', ch) + '<circle cx="30" cy="55" r="4.2" fill="' + ch + '"/><circle cx="30.5" cy="63" r="4.2" fill="' + chO + '"/>'; }
-    }
-    // coiffes
-    if(cf === 'couronne'){ s += P('M31 37.5 L31 29 L34.6 33 L38 26.5 L41.4 32 L44.8 26.5 L48.2 33 L51 29 L51 37.5 Q41 34.5 31 37.5 Z', '#E8B923') + P('M31 37.5 L31 29 L34.6 33 L36 37 Q33 37 31 37.5 Z', '#C29514') + '<circle cx="41.4" cy="34.3" r="1.3" fill="#C0392B"/>'; }
-    if(cf === 'casque'){ var kc = cc || '#E9E3CF'; s += '<ellipse cx="41" cy="38.6" rx="14.5" ry="3.6" fill="' + teinte(kc, -.15) + '"/>' + P('M30 38.4 Q30.6 25.5 41 25.5 Q51.4 25.5 52 38.4 Z', kc) + P('M30 38.4 Q30.6 25.5 38 25.6 Q34 30 34.6 38.4 Z', teinte(kc, -.12)); }
-    if(cf === 'toque'){ var tc = cc || '#1E1E1E'; s += '<ellipse cx="41" cy="35.5" rx="12.5" ry="3.2" fill="' + teinte(tc, .12) + '"/>' + P('M33.4 35 L34 19.5 Q41 17.5 48 19.5 L48.6 35 Z', tc) + '<rect x="33.6" y="30" width="14.8" height="2.6" fill="#7A2E2E"/>'; }
-    if(cf === 'bonnet'){ var bc = cc || '#7B2D26'; s += P('M30.6 40 Q30.4 28 41 28 Q51.6 28 51.4 40 Q41 36.5 30.6 40 Z', bc) + P('M30.6 40 Q30.4 29.5 37 28.3 Q34.4 33 34.6 38.6 Z', teinte(bc, -.2)); }
-    if(cf === 'chechia'){ var hc = cc || '#B22222'; s += P('M32 38.5 L33 27.5 Q41 25.5 49 27.5 L50 38.5 Q41 36 32 38.5 Z', hc) + '<path d="M41 26 Q46 25 47 31" stroke="#111" stroke-width="1.1" fill="none"/>'; }
-    if(cf === 'kepi'){ var pc = cc || '#2F3B2F'; s += P('M31.5 38.5 L32.5 28 L49.5 28 L50.5 38.5 Z', pc) + P('M44 38 L55 38.5 L54 40.5 L44 40 Z', '#111'); }
-    if(cf === 'foulard'){ var fc = cc || '#C0397C'; s += P('M30.2 44 Q28.4 25.5 40.8 25 Q53.4 25 51.4 41 Q46.5 35.8 40.6 36 Q35.4 36.6 33.4 45 Z', fc) + P('M30.2 44 Q28.8 28 37 25.6 Q34 32 33.4 45 Z', teinte(fc, -.2)) + '<ellipse cx="45.5" cy="25.5" rx="4.5" ry="3.2" fill="' + teinte(fc, .15) + '"/>'; }
-    if(cf === 'beret'){ var rc = cc || '#3A4A28'; s += P('M30.6 39 Q30 29.6 42 29.6 Q53.4 30.4 51.6 37.2 Q41 34.4 30.6 39 Z', rc) + P('M30.6 39 Q30.4 31 37 29.9 Q34.6 34 34.4 37.6 Z', teinte(rc, -.2)) + '<circle cx="48" cy="33" r="1.4" fill="#C9982E"/>'; }
-    if(cf === 'calot'){ s += P('M33 35.4 L34 29.6 L48 29.6 L49 35.4 Q41 33.6 33 35.4 Z', '#FFFFFF'); }
-    if(cf === 'toque_chef'){ s += P('M32.4 37.6 L33 27 Q29 21 35.4 19.4 Q40 14.6 45.6 19.4 Q52 21 49 27 L49.6 37.6 Q41 35.6 32.4 37.6 Z', '#FAFAFA') + P('M32.4 37.6 L33 27 Q29 21 35.4 19.4 Q34 27 36 37 Z', '#E3E6EC'); }
-    if(cf === 'casque_chantier'){ s += '<ellipse cx="41.4" cy="37.6" rx="13" ry="3" fill="#D9A40F"/>' + P('M30.6 37.4 Q31 26 41.2 26 Q51.6 26 51.8 37.4 Z', '#F2C12E') + '<path d="M41.2 26 L41.2 37" stroke="#D9A40F" stroke-width="2"/>'; }
-    if(cf === 'chapeau'){ var hc2 = cc || '#D8B46A'; s += '<ellipse cx="41" cy="36.6" rx="16.5" ry="4.2" fill="' + teinte(hc2, -.12) + '"/>' + P('M33.4 36.4 Q33.4 26.6 41.2 26.6 Q49 26.6 49 36.4 Z', hc2) + '<rect x="33.4" y="33" width="15.6" height="2.4" fill="#7A2E2E"/>'; }
-    if(cf === 'voile'){ var vc = cc || '#EDE6D6'; s += P('M29.6 50 Q28.6 30.5 40.6 30.5 Q52.6 30.5 51.8 44 Q49 36.6 42.4 36.6 Q37 37.4 36.4 46 Q37.4 55.2 44 56.6 Q38 61 29.6 50 Z', vc) + P('M29.6 50 Q28.8 33 36 31.2 Q33.6 38 34 52 Z', teinte(vc, -.14)); }
-    s += '</g></g>';
-    if(p.groupe){
-      s = '<g transform="translate(-16 6) scale(.86)" opacity=".75">' + s + '</g><g transform="translate(27 6) scale(.86)" opacity=".75">' + s + '</g><g transform="translate(6 0)">' + s + '</g>';
-    }
-    return '<svg class="iso" viewBox="0 0 80 200" aria-hidden="true">' + s + '</svg>';
+  function iso(p){ // un personnage en pied, prêt à poser dans une page
+    var f = window.VRT_SCENE3D.fiche(p), V = window.VRT_DESSIN;
+    return '<svg class="iso" viewBox="-78 -350 156 368" aria-hidden="true"><ellipse class="iso-socle" cx="0" cy="0" rx="54" ry="14"/>' + V.perso(f.L, { graine: p.nom, voix: f.voix, enfant: f.jeune, emo: p.emo || '', pose: p.pose || 'repos' }) + '</svg>';
   }
 
   /* ---------- Squelette ---------- */
+  var SUR_IMAGE = { dit: 'dit', vers: 'dit vers', pense: 'pense', recit: 'recit', remarque: 'note' };
   function construire(){
     document.title = S.titre + ' — Scènes vivantes | VÉRITAS';
     var sur = [S.discipline, S.niveau, S.oeuvre ? S.oeuvre + (S.auteur ? ' · ' + S.auteur : '') : ''].filter(Boolean).join(' · ');
@@ -427,9 +317,9 @@
       + '<section class="sc-scene" aria-label="Scène">'
       +   '<div class="sc-plateau"><div class="sc-decor" id="decor"></div><div class="sc-amb" id="amb"></div>'
       +   '<div class="sc-lieu"><span><b>Lieu</b> · <span id="lieu"></span></span><span id="moment"></span></div>'
-      +   '<div id="objet"></div><div class="sc-troupe">' + troupe + '</div></div>'
+      +   '<div id="objet"></div><div class="sc-troupe">' + troupe + '</div><div class="sc-phy" id="phy" aria-live="polite" hidden></div></div>'
       +   (jg ? '<div class="sc-jauges">' + jg + '</div>' : '')
-      +   '<div class="sc-bulle" id="bulle" aria-live="polite"></div>'
+      +   '<div class="sc-bulle" id="bulle" aria-live="polite" hidden></div>'
       + '</section>'
       + '<div class="sc-barre"><i id="barre"></i></div>'
       + '<div class="sc-cmd">'
@@ -554,12 +444,7 @@
   function afficher(memeEtape){
     var e = etapes[i], st = etat(i);
     finirFrappe(true); taire(); clearTimeout(minuterie);
-    // décor, ambiance
-    if(st.decor !== decorCourant){
-      decorCourant = st.decor;
-      var D = window.VRT_DECORS || {}, f = D[st.decor];
-      $('decor').innerHTML = f ? f() : '';
-    }
+    // ambiance (le lieu est joué par scene3d.js)
     var amb = $('amb');
     amb.className = 'sc-amb' + (st.amb ? ' ' + st.amb + ' on' : '');
     amb.innerHTML = st.amb === 'orage' ? '<div class="sc-pluie"></div><div class="sc-eclair"></div>' : '';
@@ -609,7 +494,13 @@
     } else if(e.t === 'atelier'){
       h = '<div class="sc-atelier"><h3 class="sc-h3">' + esc(e.titre || 'Atelier') + '</h3><p class="sc-consigne">' + esc(e.consigne || '') + '</p><div id="zone"></div><div id="retourQ"></div></div>';
     }
-    $('bulle').innerHTML = h;
+    /* paroles, pensées, récit et explications : sur l'image (25/12/2026). Questions, choix et ateliers : dessous */
+    var sur = SUR_IMAGE[e.t], phy = $('phy');
+    phy.className = 'sc-phy' + (sur ? ' ' + sur : ''); phy.hidden = !sur; $('bulle').hidden = !!sur;
+    phy.innerHTML = sur ? h : ''; $('bulle').innerHTML = sur ? '' : h; phy.scrollTop = 0;
+    if(sur && e.txt){ reserver(phy, e.txt); }
+    mettreEnScene(st, parle, e, memeEtape);
+    placerBulle();
     if(e.t === 'question' || e.t === 'choix'){ brancherQuestion(e); }
     if(e.t === 'atelier' && ATELIERS[e.mode]){ ATELIERS[e.mode](e, $('zone')); }
     if($('txt')){ taper(e.txt); }
@@ -622,7 +513,7 @@
   }
   function majSuivant(){
     $('bSuiv').disabled = bloque();
-    $('bSuiv').innerHTML = (i >= etapes.length - 1 ? 'Bilan' : 'Suivant') + ico('droite');
+    $('bSuiv').innerHTML = (i >= etapes.length - 1 ? (S.verrou ? 'La suite' : 'Bilan') : 'Suivant') + ico('droite');
   }
   function valider(ok, k, txt, classe){
     if(!(i in reponses)){ reponses[i] = { ok: !!ok, k: k }; }
@@ -635,7 +526,7 @@
 
   /* ---------- Effet machine à écrire ---------- */
   function taper(txt){
-    var el = $('txt'); txt = String(txt);
+    var el = $('txt'); txt = insec(txt);
     if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent = txt; taireBouche(); return; }
     var t0 = 0, vit = 60;
     frappe = { el: el, txt: txt, raf: 0 };
@@ -654,7 +545,7 @@
     if(!silence){ frappe.el.textContent = frappe.txt; taireBouche(); }
     frappe = null;
   }
-  function taireBouche(){ var el = document.querySelector('.sc-perso.parle'); if(el){ el.classList.add('muet'); } }
+  function taireBouche(){ var el = document.querySelector('.sc-perso.parle'); if(el){ el.classList.add('muet'); } if(rel){ rel.muet(); } }
 
   /* ---------- Questions et choix ---------- */
   function brancherQuestion(e){
@@ -964,8 +855,50 @@
     minuterie = setTimeout(avancer, lu ? Math.max(9000, mots * 900) : Math.max(3200, 1200 + mots * (aToi ? 600 : 400)));
   }
 
+  /* ---------- Fin de l'extrait : ce que le pack ouvre ---------- */
+  function montrerOffre(){
+    taire(); clearTimeout(minuterie); auto = false; majAuto();
+    var V = S.verrou, R = V.refus || {}, bl = $('bilan'), cl = (V.l[0] || [''])[0], seqs = [];
+    try{ var ma = (JSON.parse(localStorage.getItem('vrt_app_classe') || '""') || '').toLowerCase().replace(' ', '-'); V.l.forEach(function(x){ if(x[0] === ma){ cl = ma; } }); }catch(e){}
+    V.l.forEach(function(x){ if(x[0] === cl){ seqs = x[1]; } });
+    if(R.raison === 'sequence' && R.sequences){ seqs = R.sequences; }
+    var nom = function(c){ return c.replace(/-([a-d])$/, function(_, l){ return ' ' + l.toUpperCase(); }).replace('tle', 'Tle'); };
+    var pack = seqs.length ? 'pack Séquence ' + seqs[0] : 'pack de ta séquence';
+    var dit = {
+      sequence: 'Ton pack ouvre une autre séquence. Celle-ci s’ouvre avec le ' + pack + '.',
+      classe_hors_formule: 'Cette scène est au programme d’une autre classe que celle de ta formule.',
+      matiere_hors_formule: 'Cette scène appartient à une matière que ta formule n’ouvre pas.',
+      reseau: 'La connexion a manqué. Recharge la page pour continuer.',
+      identifiants: 'Identifiant ou mot de passe incorrect. Vérifie-les puis réessaie.',
+      debit: 'Trop de demandes en même temps. Réessaie dans une minute.', ferme: 'Les scènes vivantes reviennent très vite.'
+    }[R.raison] || 'La suite s’ouvre avec le ' + pack + (cl ? ' de ' + nom(cl) : '') + ', en même temps que les leçons et les labos 3D de la séquence.';
+    var h = '<h2>La suite est pour les abonnés</h2><p class="sc-objectif">Il reste ' + (V.n - etapes.length) + ' étapes' + (V.quiz ? ', un quiz de ' + V.quiz + ' questions' : '') + ' et le bilan à garder. ' + esc(dit) + '</p>';
+    if(R.raison === 'classe_a_choisir'){
+      h = '<h2>Ta formule ouvre cette scène</h2><p class="sc-objectif">Elle prend la place d’une classe dans ta formule. Choisis la tienne.</p><div class="sc-cmd">'
+        + R.classes.map(function(c){ return '<button class="sc-btn principal" data-classe="' + esc(c) + '">' + esc(nom(c)) + '</button>'; }).join('') + '</div>';
+    } else {
+      h += '<div class="sc-cmd" style="margin-top:12px"><a class="sc-btn principal" href="/app.html#' + (seqs.length ? 'abonnement?plan=pack_seq' + seqs[0] : 'tarifs') + '" style="text-decoration:none">' + (seqs.length ? 'Prendre le pack Séquence ' + seqs[0] : 'Voir les packs') + ico('droite') + '</a><a class="sc-btn" href="index.html" style="text-decoration:none">Scènes gratuites</a></div>';
+      if(!jeton() || R.raison === 'connexion' || R.raison === 'identifiants'){
+        h += '<details class="sc-cx"' + (R.raison === 'identifiants' ? ' open' : '') + '><summary>Déjà abonné ? Je me connecte</summary><form id="scCx"><label>Identifiant<input name="login" autocomplete="username" required></label>'
+          + '<label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label><button class="sc-btn principal">Ouvrir la scène</button></form></details>';
+      }
+    }
+    h += '<p class="sc-note-enr" id="scMsg" role="status"></p>';
+    bl.innerHTML = h; bl.hidden = false; bl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var suite = function(corps){
+      $('scMsg').textContent = 'Un instant…';
+      demanderSuite(corps).then(function(j){
+        if(j.ok && j.scene){ window.location.reload(); return; }
+        V.refus = j; montrerOffre();
+      }).catch(function(){ $('scMsg').textContent = 'La connexion a manqué. Réessaie.'; });
+    };
+    [].forEach.call(bl.querySelectorAll('[data-classe]'), function(b){ b.onclick = function(){ suite({ token: jeton(), retenir: 1, classe: b.getAttribute('data-classe') }); }; });
+    var f = $('scCx'); if(f){ f.onsubmit = function(ev){ ev.preventDefault(); suite({ login: f.login.value.trim(), password: f.password.value }); }; }
+  }
+
   /* ---------- Bilan ---------- */
   function montrerBilan(){
+    if(S.verrou){ return montrerOffre(); }
     taire(); clearTimeout(minuterie); auto = false; majAuto();
     var notes = etapes.map(function(e, k){ return (e.t === 'question' || (e.t === 'atelier' && e.mode !== 'vote')) ? k : -1; }).filter(function(k){ return k >= 0; });
     var bons = notes.filter(function(k){ return reponses[k] && reponses[k].ok; }).length;
@@ -1249,13 +1182,64 @@
   }
   function fermerModal(){ $('modal').hidden = true; }
 
-  window.VRT_PERSO = { iso: iso, avatar: avatar, icone: ico };
+  /* ---------- Texte sur l'image ---------- */
+  /* La bulle prend tout de suite sa taille finale : elle ne grandit pas pendant que le texte s'écrit. */
+  function insec(t){ return String(t).replace(/ ([?!:;»%])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); }   // pas de « ? » seul en début de ligne
+  function reserver(phy, txt){
+    var t = $('txt'); if(!t){ return; }
+    phy.style.width = t.style.minHeight = '';
+    t.textContent = insec(txt); var l = phy.offsetWidth, h = t.offsetHeight;
+    phy.style.width = Math.ceil(l) + 1 + 'px'; t.style.minHeight = h + 'px'; t.textContent = '';
+  }
+  var tete = null;   // tête de celui qui parle, en pixels dans le plateau (donnée par scene3d.js)
+  function placerBulle(){
+    var phy = $('phy'), pl = phy.parentNode; if(phy.hidden || !pl.clientWidth){ return; }
+    var w = pl.clientWidth, h = pl.clientHeight, lw = phy.offsetWidth, lh = phy.offsetHeight, haut = $('objet').firstChild ? 90 : 40, q = null;
+    if(phy.classList.contains('dit') || phy.classList.contains('pense')){
+      q = tete;
+      if(!rel){ var a = pl.querySelector('.sc-perso.parle .sc-avatar'); if(a){ var r = a.getBoundingClientRect(), o = pl.getBoundingClientRect(); q = { x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height * .12 }; } }
+    }
+    var x = q ? Math.max(8, Math.min(w - lw - 8, q.x - lw / 2 + (q.x < w / 2 ? 1 : -1) * Math.min(60, lw * .15))) : (w - lw) / 2;
+    var y = q ? Math.max(haut, q.y - lh - 20) : haut;
+    phy.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+    if(q){ phy.style.setProperty('--qx', Math.max(26, Math.min(lw - 26, q.x - x)).toFixed(1) + 'px'); }
+    phy.classList.toggle('sans-queue', !q);
+  }
+
+  /* ---------- La scène : décor en volume, personnages dessinés (scene3d.js) ---------- */
+  /* La photo du décor s'affiche tout de suite ; le volume la remplace dès qu'il est prêt.
+     Sans WebGL 2, en économie de données ou si un fichier manque, la photo reste. */
+  var rel = null, der = null, V3D = 's20261226e';
+  function mettreEnScene(st, parle, e, meme){
+    der = { decor: st.decor, amb: st.amb, presents: st.pr, parle: parle, pense: e.t === 'pense', emo: e.emo || '', meme: !!meme };
+    if(rel){ rel.jouer(der); }
+  }
+  function charger(src){ return new Promise(function(ok, ko){ var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function(){ ko(new Error(src)); }; document.head.appendChild(s); }); }
+  function monterScene(){
+    var pl = document.querySelector('.sc-plateau'), o = {
+      nom: function(k){ return $('p-' + k); },
+      tete: function(x, y){ tete = x == null ? null : { x: x, y: y }; placerBulle(); },
+      texte: function(){ var p = $('phy'); return p.hidden ? 0 : p.offsetHeight + ($('objet').firstChild ? 84 : 34); }
+    }, S3 = window.VRT_SCENE3D, photo = rel = window.VRT_SCENE_REL = S3.fixe(pl, persos, o);
+    o.troupe = rel.troupe;
+    if(!window.Promise || !document.createElement('canvas').getContext('webgl2') || navigator.connection && navigator.connection.saveData){ return; }
+    o.perdu = function(){ rel = window.VRT_SCENE_REL = S3.fixe(pl, persos, o); if(der){ rel.jouer(Object.assign({}, der, { meme: true })); } };
+    Promise.all([charger('../chunks/labo3d.js?v=' + V3D), charger('decors3d.js?v=' + V3D)]).then(function(){ return S3.monter(pl, persos, o); }).then(function(inst){
+      pl.insertBefore(inst.toile, pl.firstChild); rel = window.VRT_SCENE_REL = inst; photo.detruire();
+      if(der){ inst.jouer(Object.assign({}, der, { meme: true, coupe: true })); if(!frappe){ inst.muet(); } }
+    }).catch(function(){ /* la photo reste */ });
+  }
+
+  window.VRT_PERSO = { iso: iso, avatar: avatar, icone: ico, metiers: window.VRT_METIERS, genre: profilVoix };
   if(window.VRT_SANS_SCENE){ return; }
   construire();
+  if(S.texte){ document.body.insertAdjacentHTML('beforeend', S.texte); }
+  monterScene();
   aller(0);
+  window.addEventListener('resize', placerBulle);
   // la bulle tombe souvent sous le bas de l'écran : la page glisse une fois jusqu'à la scène, si l'élève n'a pas déjà bougé
   setTimeout(function(){
-    if(!auto || i || window.scrollY || $('vueScene').hidden || !$('modal').hidden || $('bulle').getBoundingClientRect().bottom <= window.innerHeight){ return; }
+    if(!auto || i || window.scrollY || $('vueScene').hidden || !$('modal').hidden || document.querySelector('.sc-cmd').getBoundingClientRect().bottom <= window.innerHeight){ return; }
     document.querySelector('.sc-scene').scrollIntoView({ behavior: CALME ? 'auto' : 'smooth', block: 'start' });
   }, 1200);
 })();

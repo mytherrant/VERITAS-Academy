@@ -484,7 +484,7 @@ Object.assign(window.LITT_OEUVRES, {
         {label:"Axes de lecture",color:"#142554",items:["Tradition vs Modernité (Baroka/Lakunlé)","La femme — beauté convoitée (Sidi)","Comique et satire de l'idéalisme naïf","Ruse traditionnelle vs discours moderne"]},
         {label:"Personnages",color:"#059669",items:["Sidi (la perle — objet de tous les désirs)","Lakunlé (instituteur — modernité naïve)","Baroka le Bale (le lion — ruse traditionnelle)","Sadiku (1ère épouse — médiatrice)"]},
         {label:"Structure & Genre",color:"#D97706",items:["3 tableaux : Matin · Midi · Soir","Théâtre yoruba : chant, danse, mime","Comédie satirique — Nigeria 1963","Intégration du rituel africain au théâtre"]},
-        {label:"Contexte",color:"#6C56A6",items:["Nigeria post-indépendance","Culture yoruba — Abeokuta","Journaliste étranger — célébrité de Sidi","Soyinka emprisonné ~2 ans (années 60)"]}
+        {label:"Contexte",color:"#6C56A6",items:["Nigeria à la veille de l'indépendance (1960)","Culture yoruba — Abeokuta","Journaliste étranger — célébrité de Sidi","Soyinka emprisonné ~2 ans (années 60)"]}
       ]
     },
     qcm:[
@@ -500,7 +500,7 @@ Object.assign(window.LITT_OEUVRES, {
       genre:"Comédie satirique — théâtre yoruba",
       forme:"3 tableaux (Matin · Midi · Soir) — prose mêlée de chants, danses et mimes",
       edition:"Oxford University Press, 1963 (première publication en anglais)",
-      epoque:"Nigeria postcolonial — années 1960 (indépendance 1960)",
+      epoque:"Nigeria sous administration britannique — pièce jouée à Ibadan en 1959, un an avant l'indépendance",
       mouvement:"Théâtre africain moderne — synthèse théâtre yoruba et forme dramatique occidentale",
       lieu:"Village yoruba fictif — Nigeria occidental",
       themes:["Tradition vs modernité","La femme — objet de désir et sujet d'agency","L'idéalisme moderniste naïf","La ruse traditionnelle contre le discours vide","L'aliénation culturelle de l'éduqué africain"],

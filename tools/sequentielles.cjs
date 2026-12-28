@@ -33,7 +33,8 @@ const K = require("./methodes/_commun.cjs");
 
 // Classes d'examen d'abord (demande de Jacques, 15/11/2026). Le préfixe d'identifiant est celui que
 // vrt_classe_de_lecon() reconnaît côté serveur : il décide de la classe couverte par la formule.
-const CLASSES = { "3e": "3e", "1re A": "1re-a", "1re C": "1re-c", "1re D": "1re-d", "Tle A": "tle-a", "Tle C": "tle-c", "Tle D": "tle-d" };
+// Classes intermédiaires ajoutées le 22/12/2026 (6e, 5e, 4e, 2nde A, 2nde C).
+const CLASSES = { "6e": "6e", "5e": "5e", "4e": "4e", "3e": "3e", "2nde A": "2nde-a", "2nde C": "2nde-c", "1re A": "1re-a", "1re C": "1re-c", "1re D": "1re-d", "Tle A": "tle-a", "Tle C": "tle-c", "Tle D": "tle-d" };
 // matière : [libellé, intitulé de la progression par classe (défaut = premier), matière d'Apprendre]
 const MATIERES = {
   // Au 1er cycle, le français s'évalue en trois épreuves séparées, comme au BEPC et dans les sujets de séquence réels.
@@ -45,6 +46,7 @@ const MATIERES = {
   langue: ["Français : langue française", ["Français"], "francais"],
   litterature: ["Français : littérature", ["Français"], "francais"],
   mathematiques: ["Mathématiques", ["Mathématiques"], "maths"],
+  sciences: ["Sciences", ["Sciences"], "sciences"],   // 6e, 5e, 2nde A
   pct: ["Physique, chimie et technologie", ["PCT"], "pct"],
   physique: ["Physique", ["Physique"], "physique"],
   chimie: ["Chimie", ["Chimie"], "chimie"],
@@ -80,15 +82,35 @@ global.window = {};
 eval(fs.readFileSync(path.join(R, "apprendre/progressions.js"), "utf8"));
 const PROG = window.VRT_PROG;
 const SEQ = JSON.parse(fs.readFileSync(path.join(SRC, "_sequences.json"), "utf8"));
+eval(fs.readFileSync(path.join(R, "apprendre/atelier.js"), "utf8"));
+const ATELIER = window.VRT_ATELIER || {};
+const sansAccent = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+/* Sans relevé de la fiche dans _sequences.json (classes intermédiaires) : la règle de
+   tools/lecons_sequences.cjs, celle qui ouvre les leçons côté serveur. Dans un trimestre T,
+   la première moitié des leçons est la séquence 2T-1, la seconde 2T ; le français suit
+   le découpage de l'Atelier (un chiffre par chapitre). À garder ÉGALE à sequencesDe(). */
+function seqParTrimestre(classe, nom) {
+  const chaps = PROG[classe][nom], parT = { 1: [], 2: [], 3: [] }, seq = {};
+  const TR = { "premier trimestre": 1, "deuxieme trimestre": 2, "troisieme trimestre": 3 };
+  let t = 0;
+  chaps.forEach(ch => { const lu = TR[sansAccent(ch[2] || "")]; if (lu) t = lu; if (t) (ch[1] || []).forEach(l => parT[t].push(l[0])); });
+  [1, 2, 3].forEach(T => { const m = Math.ceil(parT[T].length / 2); parT[T].forEach((r, i) => { seq[r] = i < m ? 2 * T - 1 : 2 * T; }); });
+  const at = ATELIER[classe];
+  if (!Object.keys(seq).length && nom === "Français" && at && Array.isArray(at.seq))
+    chaps.forEach((ch, i) => { const s = at.seq[i]; if (s) (ch[1] || []).forEach(l => { seq[l[0]] = s; }); });
+  return seq;
+}
 /* Leçons d'une séquence. La fiche en ligne compte parfois quelques lignes de plus que la progression
    (lignes vides filtrées au build) : on rapporte alors chaque leçon à sa place proportionnelle. Une
    fiche datée au trimestre seulement (séquences 1, 3, 5) voit chaque trimestre coupé en deux. */
+// Classes intermédiaires : une leçon répétée dans la progression (anglais 6e : liste recopiée deux fois) ne s'affiche qu'une fois.
+const uniq = a => a.filter((l, i) => a.findIndex(x => sansAccent(x[1]) === sansAccent(l[1])) === i);
 function leconsDe(classe, mat, seq) {
   const noms = MATIERES[mat][1], nom = noms.find(n => PROG[classe] && PROG[classe][n]);
   if (!nom) return null;
   const L = PROG[classe][nom].flatMap(c => c[1]);
   let s = String((SEQ[classe] || {})[nom] || "").split("").map(Number);
-  if (!s.length) return null;
+  if (!s.length) { const q = seqParTrimestre(classe, nom); return Object.keys(q).length ? uniq(L.filter(l => q[l[0]] === seq)) : null; }
   for (let i = 1; i < s.length; i++) if (s[i] < s[i - 1]) s[i] = s[i - 1];   // dates en désordre : jamais de retour en arrière
   for (const t of [1, 3, 5]) {   // trimestre daté d'un seul bloc → deux séquences
     const ix = s.map((v, i) => v === t || v === t + 1 ? i : -1).filter(i => i >= 0);
@@ -343,7 +365,7 @@ for (const e of epreuves) {
     "Le premier exercice est ouvert à tous. La suite, le corrigé avec son barème, le PDF à imprimer et la composition en direct s'ouvrent avec un abonnement, ou sans compte pour " + PRIX_UNITE + " F l'épreuve.</p>" +
     "<p>Les sujets officiels des années passées restent gratuits : voir les annales corrigées.</p>"]);
   const titre = "Épreuves séquentielles et examens blancs corrigés";
-  const description = "Épreuves de séquence 1 à 6 et examens blancs de fin d'année (Cameroun, progression MINESEC 2026-2027) pour les classes d'examen : 3e, 1re et Tle, avec corrigé et barème.";
+  const description = "Épreuves de séquence 1 à 6 et examens blancs de fin d'année (Cameroun, progression MINESEC 2026-2027) de la 6e à la Tle, avec corrigé et barème.";
   parties[0][2] = '<div class="sq-offre"><p><b>Le premier exercice de chaque épreuve est offert</b>, en PDF avec le zoom. La suite, le corrigé et son barème, le PDF à imprimer : <b>' + PRIX_UNITE + ' F l\'épreuve</b> (MTN MoMo, Orange Money), ou toutes les épreuves d\'une période avec un pack.</p><a class="ax-btn ax-plein" href="/app.html#tarifs">Voir les packs</a></div>' + parties[0][2];
   let html = GAB.replace(RE_ART, () => article("Épreuves séquentielles", titre, "Une épreuve par séquence, par classe et par matière, et un examen blanc de fin d'année au format de l'examen.", parties, '<a class="cta" href="/ressources/annales/">Annales corrigées (gratuites)<small>Les derniers sujets officiels du BEPC, du Probatoire et du BAC</small></a>'));
   html = habiller(html, page, titre + " | VÉRITAS", description, { "@type": "CollectionPage", name: titre, description });

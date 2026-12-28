@@ -92,20 +92,11 @@
   /* ═══════════════════════ 1re CHINOIS — 不但……而且 / 第一……第二 ═══════════════════════ */
   var ZB_OLD = ancien("1re-zh-budan");
   function lanterne3D() {
-    var o = [], k;
-    o.push({ f: "boite", c: [0, -10, 0], d: [460, 8, 220], coul: "#7A1F1F", dessus: "#9E2A2A" });
-    o.push({ f: "boite", c: [0, -2, 40], d: [240, 26, 90], coul: "#5D3A1E", dessus: "#7A5230", div: false });
-    o.push({ f: "boite", c: [0, 24, 40], d: [60, 70, 40], coul: "#6B4423", dessus: "#8B5A2B", div: false });
-    o.push({ f: "boite", c: [0, 60, 18], d: [52, 26, 2], coul: "#F2C94C", div: false });
-    [-150, 150].forEach(function (x) {
-      o.push({ f: "cylindre", c: [x, 140, -40], r: 2, h: 60, n: 6, coul: "#1F2328" });
-      o.push({ f: "cylindre", c: [x, 128, -40], r: 16, h: 12, n: 18, coul: "#C9A227", dessus: "#E0BE4A" });
-      o.push({ f: "sphere", c: [x, 92, -40], r: [40, 36, 40], n: 22, m: 12, coul: "#D7261E" });
-      for (k = 0; k < 8; k++) { var a = k / 8 * 2 * Math.PI; o.push({ f: "sphere", c: [x + 40 * Math.cos(a), 92, -40 + 40 * Math.sin(a)], r: 1.6, coul: "#C9A227" }); }
-      o.push({ f: "cylindre", c: [x, 50, -40], r: 16, h: 8, n: 18, coul: "#C9A227", dessus: "#E0BE4A" });
-      for (k = 0; k < 6; k++) o.push({ f: "cylindre", c: [x + (k - 2.5) * 3, 14, -40], r: 1.2, h: 36, n: 4, coul: "#E0BE4A" });
-    });
-    o.forEach(function (x) { x.c[1] -= 50; });
+    var o = [{ f: "boite", c: [0, -60, 0], d: [460, 8, 220], coul: "#8E2323", mat: 14 }, { f: "boite", c: [0, -44, 40], d: [240, 24, 96], coul: "#6E4424", mat: 19 }];
+    /* pupitre : pied, caisson, tablette inclinée, panneau et micro */
+    o.push({ f: "boite", c: [0, -29, 44], d: [52, 6, 36], coul: "#7A4C28", mat: 19 }, { f: "boite", c: [0, 1, 46], d: [44, 56, 26], coul: "#8B5A2B", mat: 20 }, { f: "boite", c: [0, 31, 42], d: [62, 5, 44], coul: "#7A4C28", mat: 19 }, { f: "boite", c: [0, 5, 32.4], d: [34, 34, 1.4], coul: "#D2A437", mat: 16 }, { f: "boite", c: [0, 5, 31.6], d: [30, 30, 1], coul: "#A5211D", mat: 14 });
+    o.push({ f: "cylindre", c: [14, 33, 52], r: 0.8, h: 22, n: 10, coul: "#23272E" }, { f: "sphere", c: [14, 57, 51], r: 3.6, coul: "#23272E", mat: 18 }, { f: "livre", c: [-6, 33.6, 40], l: 26, p: 20, e: 3, coul: "#1E499B", titre: false });
+    [-150, 150].forEach(function (x) { o.push({ f: "lanterne", c: [x, 42, -40], fil: 104 }); });
     return o;
   }
   remplacer("1re-zh-budan", {
@@ -176,16 +167,12 @@
   var ZR_OLD = ancien("1re-zh-ruguo");
   function bus3D() {
     var o = [], k, R = alea(9);
-    o.push({ f: "boite", c: [0, -10, 0], d: [520, 8, 260], coul: "#5C6478", dessus: "#6E7684" });
-    o.push({ f: "boite", c: [0, -4, 0], d: [520, 1, 30], coul: "#E8E8E8", div: false });
-    o.push({ f: "boite", c: [0, 52, -60], d: [260, 80, 90], coul: "#F2C94C", dessus: "#F7F7F7", div: false });
-    for (k = 0; k < 5; k++) o.push({ f: "boite", c: [-100 + k * 46, 60, -106], d: [36, 28, 2], coul: "#9FC5E8", div: false });
-    o.push({ f: "boite", c: [118, 30, -106], d: [20, 50, 2], coul: "#5C6478", div: false });
-    [[-90, -106], [90, -106], [-90, -14], [90, -14]].forEach(function (p) { o.push({ f: "cylindre", c: [p[0], 14, p[1]], r: 16, h: 6, n: 18, axe: "z", coul: "#1F2328" }); });
-    o.push({ f: "sphere", c: [-40, 200, -40], r: [70, 30, 50], n: 18, m: 10, coul: "#8E96A6" });
-    o.push({ f: "sphere", c: [40, 210, -60], r: [60, 28, 44], n: 18, m: 10, coul: "#7A8392" });
-    for (k = 0; k < 40; k++) o.push({ f: "cylindre", c: [-110 + R() * 220, 30 + R() * 150, -120 + R() * 140], r: 1, h: 10, n: 4, coul: "#5BA3D9" });
-    o.forEach(function (x) { x.c[1] -= 70; });
+    o.push({ f: "boite", c: [0, -81, 0], d: [540, 10, 170], coul: "#5F6570", mat: 7 });
+    for (k = 0; k < 6; k++) o.push({ f: "boite", c: [-225 + k * 90, -75.8, 26], d: [48, 0.8, 5], coul: "#F4F1E6", mat: 14 });
+    [-1, 1].forEach(function (s) { o.push({ f: "boite", c: [0, -78, s * 90], d: [540, 12, 10], coul: "#C9C6BE", mat: 7 }, { f: "boite", c: [0, -79, s * 122], d: [540, 12, 54], coul: "#7FB24A", mat: 6 }); });
+    o.push({ f: "autocar", c: [0, -76, -32] }, { f: "arbre", c: [-205, -73, 124], h: 120 }, { f: "arbre", c: [190, -73, 126], h: 104 });
+    o.push({ f: "nuage", c: [0, 168, -26], l: 230, coul: "#97A2B3" });
+    for (k = 0; k < 70; k++) o.push({ f: "cylindre", c: [-100 + R() * 200, 36 + R() * 104, -66 + R() * 90], r: 0.5, h: 13, n: 4, coul: "#5E93C8", op: 0.55 });
     return o;
   }
   remplacer("1re-zh-ruguo", {
@@ -216,7 +203,7 @@
       { t: "Donner un conseil", html: partie(ZR_OLD, 1),
         planches: [{ type: "3d", titre: "S'il pleut, le car ne part pas", legende: "Tourne la scène : le car jaune du club attend sous le nuage. 如果明天下雨，我们就不去 ; 如果不下雨，我们就去克里比 (Kèlǐbǐ, Kribi).",
           modele: { h: 360, rx: -16, ry: 20, echelle: 0.8, alt: "Car scolaire jaune sur une route sous un nuage de pluie", objets: bus3D(),
-            etiquettes: [{ p: [-40, 160, -40], t: "下雨 xià yǔ (il pleut)" }, { p: [118, -20, -106], t: "汽车 qìchē (le car)", cote: "d" }] } }],
+            etiquettes: [{ p: [-22, 214, -36], t: "下雨 xià yǔ (il pleut)" }, { p: [30, 24, -78], t: "汽车 qìchē (le car)", cote: "d" }] } }],
         fil: { html: "<p>Quand la conséquence n'a pas de sujet exprimé, 就 vient juste après la virgule : « 如果你有问题，<strong>就</strong>问老师。» Quand elle a un sujet, 就 se place après lui : « 我们<strong>就</strong>不去 ». Jamais avant le sujet.</p>", verdicts: [[1, "rejetee", "就 se place après le sujet de la conséquence, pas en tête."]] },
         retenir: "Conseil : 如果你……，就……" },
       { t: "Les nombres et 有的……有的……", html: partie(ZR_OLD, 2),
@@ -256,12 +243,9 @@
     o.push({ f: "boite", c: [-60, 0, 20], d: [140, 50, 70], coul: "#6B4423", dessus: "#8B5A2B", div: false });
     o.push({ f: "boite", c: [-80, 50, 20], d: [44, 8, 32], coul: "#C62828", dessus: "#E8492E", div: false });
     o.push({ f: "boite", c: [-30, 50, 26], d: [10, 3, 30], coul: "#1E499B", div: false });
-    o.push({ f: "boite", c: [110, 0, 30], d: [40, 46, 40], coul: "#5D3A1E", div: false });
-    o.push({ f: "cylindre", c: [110, 46, 30], r: 9, h: 50, n: 14, coul: "#1E499B" });
-    o.push({ f: "sphere", c: [110, 108, 30], r: 13, coul: "#6B4423" });
-    o.push({ f: "boite", c: [150, 0, 100], d: [40, 70, 30], coul: "#1F2328", div: false });
-    o.push({ f: "cylindre", c: [150, 70, 100], r: 9, h: 52, n: 14, coul: "#FFFFFF" });
-    o.push({ f: "sphere", c: [150, 134, 100], r: 13, coul: "#5A3A1E" });
+    o.push({ f: "boite", c: [110, 0, 34], d: [36, 28, 34], coul: "#5D3A1E", div: false });
+    o.push({ f: "personne", c: [110, -2, 30], t: 1.5, assis: true, bras: "tend", habit: "#1E499B", bas: "#4A5568" });
+    o.push({ f: "personne", c: [170, -2, 104], t: 1.75, bras: "salut", habit: "#F4F6FA", bas: "#1F2328" });
     return o;
   }
   var KHABAR = [["الجوُّ جميلٌ", "مفرد", "un seul mot"], ["البيتُ كبيرٌ", "مفرد", "un seul mot"], ["الأمُّ تطبخُ", "جملة فعلية", "phrase verbale"], ["الطالبُ يقرأُ الدرسَ", "جملة فعلية", "phrase verbale"], ["الطالبُ أبوه طبيبٌ", "جملة اسمية", "phrase nominale"], ["الكتابُ على الطاولةِ", "شبه جملة", "préposition + nom"], ["القلمُ في الحقيبةِ", "شبه جملة", "préposition + nom"], ["المعلّمُ أمامَ السبّورةِ", "شبه جملة", "adverbe de lieu + nom"]];
@@ -334,11 +318,8 @@
     o.push({ f: "boite", c: [0, -10, 0], d: [460, 8, 220], coul: "#9C6B3C", dessus: "#C0894F" });
     o.push({ f: "boite", c: [40, 0, 0], d: [60, 40, 60], coul: "#5D3A1E", dessus: "#7A5230", div: false });
     o.push({ f: "boite", c: [40, 40, 28], d: [60, 70, 6], coul: "#5D3A1E", div: false });
-    o.push({ f: "cylindre", c: [40, 86, 0], r: 9, h: 40, n: 14, coul: "#2E7D32", ec: ec });
-    o.push({ f: "sphere", c: [40, 136, 0], r: 12, coul: "#6B4423", ec: ec });
-    o.push({ f: "cylindre", c: [-80, 0, 0], r: 12, h: 90, n: 14, coul: "#1E499B" });
-    o.push({ f: "sphere", c: [-80, 106, 0], r: 15, coul: "#5A3A1E" });
-    o.push({ f: "cylindre", c: [-68, 70, 0], r: 4, h: 80, n: 8, axe: "x", coul: "#1E499B" });
+    o.push({ f: "personne", c: [40, 52, -12], t: 1.05, assis: true, habit: "#2E7D32", bas: "#4A5568", ec: ec });
+    o.push({ f: "personne", c: [-64, -2, -4], t: 1.7, bras: "tend", angle: 62, habit: "#1E499B", bas: "#2B2F38" });
     return o;
   }
   remplacer("tle-ar-verbes", {

@@ -89,17 +89,10 @@
     o.push({ f: "boite", c: [0, 170, 103], d: [200, 110, 2], coul: "#FBF8F2", div: false });
     var C = ["#3A4E8C", "#1E88E5", "#2E7D32", "#F2994A"];
     for (k = 0; k < 7; k++) [0, 1, 2, 3].forEach(function (j) { o.push({ f: "boite", c: [-84 + k * 28, 205 - j * 22, 101], d: [22, 18, 1], coul: C[j], div: false }); });
-    o.push({ f: "boite", c: [-60, 80, 10], d: [70, 10, 50], coul: "#C62828", dessus: "#F4F1EA" });
-    o.push({ f: "boite", c: [-60, 90, 10], d: [66, 8, 46], coul: "#1E499B", dessus: "#F4F1EA" });
-    o.push({ f: "cylindre", c: [40, 74, 0], r: 14, h: 4, n: 16, coul: "#F7C948" });
-    o.push({ f: "cylindre", c: [40, 78, 0], r: 12, h: 2, n: 16, coul: "#FBF8F2" });
-    o.push({ f: "sphere", c: [100, 92, 30], r: 16, coul: "#C62828" });
-    o.push({ f: "sphere", c: [100, 92, 14], r: 12, coul: "#F4F1EA" });
+    o.push({ f: "livre", c: [-60, 74, 10], coul: "#A8252B", titre: false }, { f: "livre", c: [-58, 84, 11], l: 66, p: 46, e: 8, coul: "#1E499B", angle: 9 });
+    o.push({ f: "minuterie", c: [40, 74, 0] }, { f: "reveil", c: [98, 74, 24], t: 0.27, h: 10, m: 0, angle: -12 });
     o.push({ f: "boite", c: [180, 20, -60], d: [60, 40, 50], coul: "#8B6B4A", dessus: "#A68A5E" });
-    o.push({ f: "boite", c: [180, 42, -60], d: [20, 2, 36], coul: "#1F2328", dessus: "#2A2F36", div: false });
-    o.push({ f: "cylindre", c: [-110, 74, 60], r: 10, h: 4, n: 12, coul: "#3A3F47" });
-    o.push({ f: "cylindre", c: [-110, 78, 60], r: 2, h: 60, n: 6, coul: "#3A3F47" });
-    o.push({ f: "cone", c: [-110, 128, 46], r: 18, h: 16, n: 14, coul: "#F7C948" });
+    o.push({ f: "telephone", c: [180, 40, -60], t: 0.23, ecran: "#10151D" }, { f: "lampe", c: [-104, 74, 52], coul: "#D9A21C" });
     return o;
   }
   ajouter3D("tle-orient-temps", 2, decaler({ type: "3d", titre: "Le bureau de révision d'Aïcha", legende: "Tourne le coin de révision d'Aïcha : son planning de la semaine punaisé au mur (bleu nuit : sommeil, bleu : cours, vert : révisions, orange : sport), ses cahiers ouverts, un minuteur réglé sur 45 minutes, le réveil qui rappelle l'heure du coucher, et le téléphone rangé dans une boîte, hors de portée pendant la séance.",

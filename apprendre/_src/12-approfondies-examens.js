@@ -139,24 +139,7 @@
   /* ═══════════════════════ Tle A SCIENCES — LA CELLULE EN MICROSCOPIE OPTIQUE ═══════════════════════ */
   var MO_OLD = ancien("tle-sc-microscopie");
   function microscope3D() {
-    var o = [], up = [0, 46, 0];
-    o.push({ f: "boite", c: [0, -10, 0], d: [460, 8, 260], coul: "#8B5A2B", dessus: "#B07A45" });
-    o.push({ f: "boite", c: [0, 0, 10], d: [150, 16, 190], coul: "#E9E4D8", dessus: "#F4F1EA" });
-    o.push({ f: "boite", c: [0, 16, 70], d: [44, 150, 34], coul: "#E9E4D8", dessus: "#F4F1EA", div: false });
-    o.push({ f: "boite", c: [0, 112, 10], d: [130, 8, 120], coul: "#1B1D22", dessus: "#2A2D33", div: false });
-    o.push({ f: "boite", c: [0, 121, 10], d: [96, 2, 30], coul: "#DDEFF7", op: 0.7, div: false });
-    o.push({ f: "boite", c: [0, 123, 10], d: [16, 1, 14], coul: "#C77DB0", op: 0.8, div: false });
-    o.push({ f: "cylindre", c: [0, 40, 10], r: 22, h: 3, n: 24, coul: "#B8C4D6", dessus: "#EAF2FB" });
-    o.push({ f: "cylindre", c: [26, 120, 70], r: 13, h: 12, n: 18, axe: "x", coul: "#2A2D33" });
-    o.push({ f: "cylindre", c: [-38, 120, 70], r: 13, h: 12, n: 18, axe: "x", coul: "#2A2D33" });
-    o.push({ f: "cylindre", c: [26, 90, 70], r: 8, h: 10, n: 14, axe: "x", coul: "#C9CED6" });
-    o.push({ f: "boite", c: [0, 166, 52], d: [40, 50, 30], coul: "#E9E4D8", dessus: "#F4F1EA", div: false, ec: up });
-    o.push({ f: "cylindre", c: [0, 160, 10], r: 26, h: 12, n: 22, coul: "#C9CED6", dessus: "#EEF1F4", ec: up });
-    [[-14, 0], [12, -8], [10, 12]].forEach(function (p, i) { o.push({ f: "cylindre", c: [p[0], 134 + i * 4, 10 + p[1]], r: 6.5 - i, r2: 5, h: 26 - i * 4, n: 14, coul: ["#D8DDE3", "#C9CED6", "#D4D9DF"][i], ec: up }); o.push({ f: "cylindre", c: [p[0], 150 + i * 2, 10 + p[1]], r: 6.8 - i, h: 3, n: 14, coul: ["#C62828", "#F2C94C", "#1E88E5"][i], ec: up }); });
-    o.push({ f: "cylindre", c: [0, 172, 10], r: 16, h: 80, n: 20, coul: "#E9E4D8", dessus: "#F4F1EA", ec: up });
-    o.push({ f: "cylindre", c: [0, 252, 10], r: 11, h: 26, n: 18, coul: "#1B1D22", dessus: "#0E0F12", ec: up });
-    o.forEach(function (x) { x.c[1] -= 130; });
-    return o;
+    return [{ f: "boite", c: [0, -140, 0], d: [420, 8, 260], coul: "#A8703A" }, { f: "microscope", c: [0, -133, 0] }];
   }
   function cellulesOignon(id, x, y, w, h, bar) {
     var s = "<g transform='translate(" + x + " " + y + ")'><clipPath id='" + id + "cl'><circle cx='" + (w / 2) + "' cy='" + (h / 2) + "' r='" + (h / 2) + "'/></clipPath><circle cx='" + (w / 2) + "' cy='" + (h / 2) + "' r='" + (h / 2) + "' fill='#FBF3F6'/><g clip-path='url(#" + id + "cl)'>", R = alea(9), r, c;
@@ -191,7 +174,7 @@
       { t: "Utiliser le microscope optique", html: (MO_OLD ? MO_OLD.parties[1].html : ""),
         planches: [{ type: "3d", titre: "Le microscope optique", legende: "Tourne le microscope : oculaire en haut, tube, revolver portant trois objectifs, platine avec la lame, vis macrométrique (grosse) et micrométrique (petite), source de lumière au pied. Le curseur remonte le tube, comme la vis macrométrique.",
           modele: { h: 420, rx: -12, ry: 38, echelle: 0.85, alt: "Microscope optique en trois dimensions", eclate: "Remonter le tube", jouer: "Mise au point", objets: microscope3D(),
-            etiquettes: [{ p: [0, 148, 10], t: "Oculaire (×10)", ec: [0, 46, 0] }, { p: [-14, 4, 10], t: "Objectifs (×4, ×10, ×40)", ec: [0, 46, 0] }, { p: [48, -14, 10], t: "Platine et lame", cote: "d" }, { p: [32, -10, 70], t: "Vis macrométrique", cote: "d" }, { p: [0, -87, 10], t: "Source de lumière" }] } }],
+            etiquettes: [{ p: [0, 158, -46], t: "Oculaire (×10)", ec: [0, 46, 0] }, { p: [-14, 14, 4], t: "Objectifs (×4, ×10, ×40)", ec: [0, 46, 0] }, { p: [44, -14, -14], t: "Platine et lame", cote: "d" }, { p: [-46, -71, 74], t: "Vis macrométrique", cote: "d" }, { p: [0, -99, -4], t: "Source de lumière" }] } }],
         fil: { html: "<p>Junior a tort de passer directement au ×40 : le champ est minuscule, la mise au point se fait à quelques dixièmes de millimètre et l'objectif risque d'écraser la lame. On repère d'abord au ×4, on centre, puis on grossit. Ici, le grossissement total est 40 × 10 = <strong>×400</strong>.</p>" },
         retenir: "Grossissement = objectif × oculaire ; toujours commencer par le plus faible." },
       { t: "Calculer la taille réelle", html:
@@ -339,16 +322,15 @@
     return s;
   }
   function hemicycle3D(T) {
-    var o = [], n = T.reduce(function (a, b) { return a + b; }, 0), L = [], k;
+    var n = T.reduce(function (a, b) { return a + b; }, 0), L = [], k, o = [{ f: "boite", c: [0, -10, 40], d: [460, 8, 300], coul: "#B98A5A", mat: 19 }];
     T.forEach(function (t, i) { for (var j = 0; j < t; j++) L.push(i); });
-    o.push({ f: "boite", c: [0, -8, 40], d: [460, 8, 300], coul: "#9C6B3C", dessus: "#C0894F" });
-    o.push({ f: "boite", c: [0, 12, 150], d: [120, 36, 40], coul: "#5D3A1E", dessus: "#7A5230" });
-    o.push({ f: "boite", c: [0, 32, 140], d: [40, 4, 16], coul: "#2E7D32", dessus: "#3E9B44", div: false });
+    /* tribune du maire : estrade, meuble, micros et dossier */
+    o.push({ f: "boite", c: [0, -2, 152], d: [170, 8, 74], coul: "#7A4C28", mat: 19 }, { f: "boite", c: [0, 20, 146], d: [126, 36, 30], coul: "#6B4021", mat: 20 }, { f: "boite", c: [0, 40, 146], d: [136, 4, 40], coul: "#8B5A2B", mat: 19 }, { f: "boite", c: [0, 20, 130.4], d: [40, 22, 1], coul: "#D2A437", mat: 16 }, { f: "fauteuil", c: [0, 2, 176], coul: "#7A1F24", t: 1.2 });
+    [-14, 14].forEach(function (x) { o.push({ f: "cylindre", c: [x, 42, 140], r: 0.8, h: 15, n: 10, coul: "#23272E" }, { f: "sphere", c: [x, 58, 140], r: 2.6, coul: "#23272E", mat: 18 }); });
+    o.push({ f: "livre", c: [0, 42, 150], l: 22, p: 28, e: 3, coul: "#1F5E3A", titre: false });
     for (k = 0; k < n; k++) {
       var a = Math.PI * (k + 0.5) / n, x = -150 * Math.cos(a), z = 130 - 150 * Math.sin(a);
-      o.push({ f: "boite", c: [x, 0, z], d: [26, 8, 22], coul: "#4A2C14", dessus: "#5D3A1E", div: false });
-      o.push({ f: "boite", c: [x, 8, z], d: [26, 12, 22], coul: COUL_L[L[k]], div: false });
-      o.push({ f: "boite", c: [x, 20, z - 8.5], d: [26, 24, 5], coul: COUL_L[L[k]], div: false });
+      o.push({ f: "fauteuil", c: [x, -6, z], coul: COUL_L[L[k]], t: 1.3, angle: Math.atan2(Math.cos(a), -Math.sin(a)) * 180 / Math.PI });
     }
     return o;
   }

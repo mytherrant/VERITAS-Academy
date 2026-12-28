@@ -83,24 +83,16 @@
   /* ═══════════════════════ 3e ANGLAIS — A, AN, THE ═══════════════════════ */
   var AR_OLD = ancien("3e-en-articles");
   function kribi3D() {
-    var o = [], k;
-    o.push({ f: "boite", c: [0, -14, 40], d: [600, 8, 260], coul: "#2F6DB5", dessus: "#3E87D1" });
-    o.push({ f: "boite", c: [0, -8, -90], d: [600, 10, 120], coul: "#D9C08A", dessus: "#EAD7A6" });
-    o.push({ f: "sphere", c: [200, 170, 160], r: 34, coul: "#FFD54A" });
-    /* pirogue : coque en bois effilée */
-    o.push({ f: "poly", pts: [[-160, -4, 40], [-60, -4, 52], [40, -4, 40], [-60, -4, 28]], coul: "#5D3A1E" });
-    o.push({ f: "poly", pts: [[-160, -4, 40], [-60, 14, 54], [40, -4, 40], [-60, -4, 52]], coul: "#7A4A22" });
-    o.push({ f: "poly", pts: [[-160, -4, 40], [-60, 14, 26], [40, -4, 40], [-60, -4, 28]], coul: "#8B5A2B" });
-    o.push({ f: "cylindre", c: [-70, 6, 40], r: 1.5, h: 70, n: 6, coul: "#5D3A1E" });
-    o.push({ f: "poly", pts: [[-68, 20, 40], [-68, 74, 40], [-20, 24, 40]], coul: "#F4EFE4" });
-    /* cocotiers */
-    [[-220, -110], [-120, -130], [150, -120], [240, -100]].forEach(function (p, i) {
-      for (k = 0; k < 8; k++) o.push({ f: "cylindre", c: [p[0] + k * (i % 2 ? 2 : -2), -4 + k * 14, p[1]], r: 5 - k * 0.3, h: 14, n: 8, coul: "#8B6B4A" });
-      [[30, 0], [-30, 0], [0, 30], [0, -30], [22, 22], [-22, -22]].forEach(function (d) { o.push({ f: "poly", pts: [[p[0] + (i % 2 ? 16 : -16), 110, p[1]], [p[0] + (i % 2 ? 16 : -16) + d[0] * 2, 86, p[1] + d[1] * 2], [p[0] + (i % 2 ? 16 : -16) + d[0] * 1.6 + 6, 96, p[1] + d[1] * 1.6 + 6]], coul: "#2E7D32" }); });
+    var o = [{ f: "boite", c: [0, -14, 40], d: [600, 8, 260], coul: "#2F7FC4", dessus: "#48A3E0", div: false, mat: 5 },
+      { f: "boite", c: [0, -9, -90], d: [600, 12, 130], coul: "#D9BC85", dessus: "#F0DCAE", div: false, mat: 7 },
+      { f: "soleil", c: [200, 150, 160], r: 28 }, { f: "pirogue", c: [20, -4, 55], voile: true, pagayeur: true },
+      { f: "cocotier", c: [-130, -3, -120], h: 122 }, { f: "cocotier", c: [160, -3, -112], h: 116, pente: -24 }, { f: "cocotier", c: [248, -3, -85], h: 104 }];
+    /* les chutes de la Lobé : l'eau tombe d'une barre rocheuse droit dans la mer */
+    [[-282, 8, 60, 24], [-240, 10, 66, 26], [-198, 6, 60, 22], [-290, 0, 14, 15], [-172, -4, 22, 14], [-262, 30, 74, 20], [-216, 30, 76, 20]].forEach(function (r) { o.push({ f: "rocher", c: [r[0], r[1], r[2]], r: r[3] }); });
+    [[-264, 26], [-222, 30]].forEach(function (c, i) {
+      for (var k = 0; k < 6; k++) o.push({ f: "tour", c: [c[0] - c[1] / 2 + (k + .5) * c[1] / 6, -9, 27 - (k % 2) * 3], pr: [[c[1] / 8, 0], [c[1] / 9, 22], [c[1] / 10, 46 - (k % 3) * 3], [.2, 50 - (k % 3) * 3]], n: 10, coul: k % 2 ? "#FFFFFF" : "#CFEAF8" });
+      for (k = 0; k < 5; k++) o.push({ f: "sphere", c: [c[0] - 18 + k * 9, -8, 17 - (k % 2) * 5], r: 6 + (k % 3), coul: "#FFFFFF" });
     });
-    /* les chutes de la Lobé : rochers et eau blanche */
-    for (k = 0; k < 5; k++) o.push({ f: "sphere", c: [-260 + k * 18, 2 + (k % 2) * 10, -40], r: 16, coul: "#6E6A66" });
-    o.push({ f: "poly", pts: [[-280, 30, -30], [-180, 30, -30], [-180, -4, -10], [-280, -4, -10]], coul: "#EAF6FB", op: 0.85 });
     return o;
   }
   remplacer("3e-en-articles", {
@@ -140,7 +132,7 @@
       { t: "The", html: partie(AR_OLD, 1),
         planches: [{ type: "3d", titre: "The beach at Kribi", legende: "Turn the beach: the sun and the Atlantic Ocean are unique, so « the »; the Lobé Falls (a famous place) take « the »; a pirogue, seen for the first time, takes « a »… then it becomes « the pirogue ».",
           modele: { h: 340, rx: -20, ry: 18, echelle: 0.85, alt: "Plage de Kribi en trois dimensions avec la mer, une pirogue à voile, des cocotiers, le soleil et les chutes de la Lobé", objets: kribi3D(),
-            etiquettes: [{ p: [200, 204, 160], t: "the sun", cote: "d" }, { p: [100, -6, 100], t: "the Atlantic Ocean", cote: "d" }, { p: [-60, 40, 40], t: "a pirogue → the pirogue" }, { p: [-240, 40, -30], t: "the Lobé Falls" }] } }],
+            etiquettes: [{ p: [200, 180, 160], t: "the sun", cote: "d" }, { p: [100, -6, 100], t: "the Atlantic Ocean", cote: "d" }, { p: [-40, 10, 55], t: "a pirogue → the pirogue" }, { p: [-240, 40, 40], t: "the Lobé Falls" }] } }],
         fil: { html: "<p>Le soleil est unique : <strong>the sun</strong> ; un océan prend toujours <strong>the</strong> : <strong>the Atlantic Ocean</strong> ; les chutes de la Lobé aussi : <strong>the Lobé Falls</strong> (« a Lobé Falls » est faux).</p>" },
         retenir: "the: known or unique things, rivers, oceans, superlatives." },
       { t: "No article", html: partie(AR_OLD, 2),
@@ -313,12 +305,7 @@
   /* ═══════════════════════ 3e GREC — ÉSOPE, HOMÈRE ═══════════════════════ */
   var GR_OLD = ancien("3e-gr-esope-homere");
   function amphore3D() {
-    var o = [], P = [[0, 0, 22, 28, "#1F1A17"], [0, 10, 28, 54, "#C46A2B"], [0, 30, 54, 70, "#C46A2B"], [0, 70, 70, 72, "#1F1A17"], [0, 90, 72, 64, "#1F1A17"], [0, 130, 64, 44, "#C46A2B"], [0, 160, 44, 26, "#C46A2B"], [0, 182, 26, 22, "#1F1A17"], [0, 220, 22, 30, "#C46A2B"], [0, 230, 30, 30, "#1F1A17"]], k;
-    o.push({ f: "boite", c: [0, -10, 0], d: [320, 8, 220], coul: "#E9E4D8", dessus: "#F4F1EA" });
-    for (k = 0; k < P.length - 1; k++) { var a = P[k], b = P[k + 1]; o.push({ f: "cylindre", c: [0, a[1], 0], r: a[3], r2: b[3], h: b[1] - a[1], n: 32, coul: a[4] }); }
-    [-1, 1].forEach(function (sg) { for (k = 0; k < 10; k++) { var t = k / 9 * Math.PI; o.push({ f: "sphere", c: [sg * (30 + 22 * Math.sin(t)), 168 + 50 * Math.cos(t) * 0.6 + 10, 0], r: 5, coul: "#1F1A17" }); } });
-    o.forEach(function (x) { x.c[1] -= 110; });
-    return o;
+    return [{ f: "boite", c: [0, -121, 0], d: [260, 12, 200], coul: "#D8CDB8", mat: 7 }, { f: "amphore", c: [0, -115, 0] }];
   }
   remplacer("3e-gr-esope-homere", {
     c: "3e", m: "grec", titre: "Ésope, Homère et leurs genres littéraires", duree: 30,

@@ -17,6 +17,55 @@
   "u": "/ressources/sequentielles/3e-seq1-etudetexte.html"
  },
  {
+  "id": "4e-seq1-etudetexte",
+  "classe": "4e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   6,
+   9,
+   10,
+   11
+  ],
+  "u": "/ressources/sequentielles/4e-seq1-etudetexte.html"
+ },
+ {
+  "id": "5e-seq1-etudetexte",
+  "classe": "5e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": 1,
+  "rangs": [
+   16,
+   22,
+   29,
+   37,
+   38
+  ],
+  "u": "/ressources/sequentielles/5e-seq1-etudetexte.html"
+ },
+ {
+  "id": "6e-seq1-etudetexte",
+  "classe": "6e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": 1,
+  "rangs": [
+   1,
+   3,
+   4,
+   9
+  ],
+  "u": "/ressources/sequentielles/6e-seq1-etudetexte.html"
+ },
+ {
   "id": "3e-seq2-etudetexte",
   "classe": "3e",
   "m": "etudetexte",
@@ -32,6 +81,58 @@
    28
   ],
   "u": "/ressources/sequentielles/3e-seq2-etudetexte.html"
+ },
+ {
+  "id": "4e-seq2-etudetexte",
+  "classe": "4e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": 2,
+  "rangs": [
+   18,
+   19,
+   20,
+   24,
+   27,
+   28,
+   29
+  ],
+  "u": "/ressources/sequentielles/4e-seq2-etudetexte.html"
+ },
+ {
+  "id": "5e-seq2-etudetexte",
+  "classe": "5e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": 2,
+  "rangs": [
+   47,
+   48,
+   53,
+   59,
+   60
+  ],
+  "u": "/ressources/sequentielles/5e-seq2-etudetexte.html"
+ },
+ {
+  "id": "6e-seq2-etudetexte",
+  "classe": "6e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": 2,
+  "rangs": [
+   16,
+   19,
+   21,
+   22,
+   28,
+   29,
+   40
+  ],
+  "u": "/ressources/sequentielles/6e-seq2-etudetexte.html"
  },
  {
   "id": "3e-blanc-t1-1-etudetexte",
@@ -103,6 +204,53 @@
   "u": "/ressources/sequentielles/3e-seq3-etudetexte.html"
  },
  {
+  "id": "4e-seq3-etudetexte",
+  "classe": "4e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": 3,
+  "rangs": [
+   37,
+   40,
+   41,
+   44,
+   45,
+   46
+  ],
+  "u": "/ressources/sequentielles/4e-seq3-etudetexte.html"
+ },
+ {
+  "id": "5e-seq3-etudetexte",
+  "classe": "5e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": 3,
+  "rangs": [
+   3,
+   25,
+   70,
+   71
+  ],
+  "u": "/ressources/sequentielles/5e-seq3-etudetexte.html"
+ },
+ {
+  "id": "6e-seq3-etudetexte",
+  "classe": "6e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": 3,
+  "rangs": [
+   52,
+   54,
+   55,
+   57
+  ],
+  "u": "/ressources/sequentielles/6e-seq3-etudetexte.html"
+ },
+ {
   "id": "3e-seq4-etudetexte",
   "classe": "3e",
   "m": "etudetexte",
@@ -119,6 +267,57 @@
    79
   ],
   "u": "/ressources/sequentielles/3e-seq4-etudetexte.html"
+ },
+ {
+  "id": "4e-seq4-etudetexte",
+  "classe": "4e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": 4,
+  "rangs": [
+   54,
+   55,
+   58,
+   63,
+   64
+  ],
+  "u": "/ressources/sequentielles/4e-seq4-etudetexte.html"
+ },
+ {
+  "id": "5e-seq4-etudetexte",
+  "classe": "5e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": 4,
+  "rangs": [
+   81,
+   82,
+   84,
+   86,
+   87,
+   89
+  ],
+  "u": "/ressources/sequentielles/5e-seq4-etudetexte.html"
+ },
+ {
+  "id": "6e-seq4-etudetexte",
+  "classe": "6e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": 4,
+  "rangs": [
+   62,
+   64,
+   65,
+   70,
+   71,
+   76,
+   77
+  ],
+  "u": "/ressources/sequentielles/6e-seq4-etudetexte.html"
  },
  {
   "id": "3e-blanc-t2-1-etudetexte",
@@ -189,6 +388,61 @@
   "u": "/ressources/sequentielles/3e-seq5-etudetexte.html"
  },
  {
+  "id": "4e-seq5-etudetexte",
+  "classe": "4e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": 5,
+  "rangs": [
+   72,
+   73,
+   76,
+   80,
+   81
+  ],
+  "u": "/ressources/sequentielles/4e-seq5-etudetexte.html"
+ },
+ {
+  "id": "5e-seq5-etudetexte",
+  "classe": "5e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": 5,
+  "rangs": [
+   94,
+   95,
+   97,
+   100,
+   103,
+   106,
+   107,
+   109
+  ],
+  "u": "/ressources/sequentielles/5e-seq5-etudetexte.html"
+ },
+ {
+  "id": "6e-seq5-etudetexte",
+  "classe": "6e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": 5,
+  "rangs": [
+   88,
+   90,
+   91,
+   94,
+   96,
+   97,
+   100,
+   102,
+   103
+  ],
+  "u": "/ressources/sequentielles/6e-seq5-etudetexte.html"
+ },
+ {
   "id": "3e-seq6-etudetexte",
   "classe": "3e",
   "m": "etudetexte",
@@ -205,6 +459,60 @@
    108
   ],
   "u": "/ressources/sequentielles/3e-seq6-etudetexte.html"
+ },
+ {
+  "id": "4e-seq6-etudetexte",
+  "classe": "4e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": 6,
+  "rangs": [
+   89,
+   90,
+   93,
+   97,
+   98
+  ],
+  "u": "/ressources/sequentielles/4e-seq6-etudetexte.html"
+ },
+ {
+  "id": "5e-seq6-etudetexte",
+  "classe": "5e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": 6,
+  "rangs": [
+   117,
+   118,
+   123,
+   124,
+   129,
+   130
+  ],
+  "u": "/ressources/sequentielles/5e-seq6-etudetexte.html"
+ },
+ {
+  "id": "6e-seq6-etudetexte",
+  "classe": "6e",
+  "m": "etudetexte",
+  "mat": "francais",
+  "matiere": "Français : étude de texte",
+  "seq": 6,
+  "rangs": [
+   114,
+   116,
+   117,
+   120,
+   122,
+   123,
+   126,
+   128,
+   141,
+   148
+  ],
+  "u": "/ressources/sequentielles/6e-seq6-etudetexte.html"
  },
  {
   "id": "3e-blanc-t3-1-etudetexte",
@@ -288,6 +596,46 @@
   "u": "/ressources/sequentielles/3e-seq1-orthographe.html"
  },
  {
+  "id": "4e-seq1-orthographe",
+  "classe": "4e",
+  "m": "orthographe",
+  "mat": "francais",
+  "matiere": "Français : correction orthographique",
+  "seq": 1,
+  "rangs": [
+   2,
+   3,
+   6
+  ],
+  "u": "/ressources/sequentielles/4e-seq1-orthographe.html"
+ },
+ {
+  "id": "5e-seq1-orthographe",
+  "classe": "5e",
+  "m": "orthographe",
+  "mat": "francais",
+  "matiere": "Français : correction orthographique",
+  "seq": 1,
+  "rangs": [
+   17,
+   38
+  ],
+  "u": "/ressources/sequentielles/5e-seq1-orthographe.html"
+ },
+ {
+  "id": "6e-seq1-orthographe",
+  "classe": "6e",
+  "m": "orthographe",
+  "mat": "francais",
+  "matiere": "Français : correction orthographique",
+  "seq": 1,
+  "rangs": [
+   3,
+   4
+  ],
+  "u": "/ressources/sequentielles/6e-seq1-orthographe.html"
+ },
+ {
   "id": "3e-seq2-orthographe",
   "classe": "3e",
   "m": "orthographe",
@@ -299,6 +647,46 @@
    27
   ],
   "u": "/ressources/sequentielles/3e-seq2-orthographe.html"
+ },
+ {
+  "id": "4e-seq2-orthographe",
+  "classe": "4e",
+  "m": "orthographe",
+  "mat": "francais",
+  "matiere": "Français : correction orthographique",
+  "seq": 2,
+  "rangs": [
+   20,
+   24
+  ],
+  "u": "/ressources/sequentielles/4e-seq2-orthographe.html"
+ },
+ {
+  "id": "5e-seq2-orthographe",
+  "classe": "5e",
+  "m": "orthographe",
+  "mat": "francais",
+  "matiere": "Français : correction orthographique",
+  "seq": 2,
+  "rangs": [
+   47,
+   48,
+   54
+  ],
+  "u": "/ressources/sequentielles/5e-seq2-orthographe.html"
+ },
+ {
+  "id": "6e-seq2-orthographe",
+  "classe": "6e",
+  "m": "orthographe",
+  "mat": "francais",
+  "matiere": "Français : correction orthographique",
+  "seq": 2,
+  "rangs": [
+   21,
+   35
+  ],
+  "u": "/ressources/sequentielles/6e-seq2-orthographe.html"
  },
  {
   "id": "3e-seq3-orthographe",
@@ -315,6 +703,44 @@
   "u": "/ressources/sequentielles/3e-seq3-orthographe.html"
  },
  {
+  "id": "4e-seq3-orthographe",
+  "classe": "4e",
+  "m": "orthographe",
+  "mat": "francais",
+  "matiere": "Français : correction orthographique",
+  "seq": 3,
+  "rangs": [
+   38,
+   41
+  ],
+  "u": "/ressources/sequentielles/4e-seq3-orthographe.html"
+ },
+ {
+  "id": "5e-seq3-orthographe",
+  "classe": "5e",
+  "m": "orthographe",
+  "mat": "francais",
+  "matiere": "Français : correction orthographique",
+  "seq": 3,
+  "rangs": [
+   26
+  ],
+  "u": "/ressources/sequentielles/5e-seq3-orthographe.html"
+ },
+ {
+  "id": "6e-seq3-orthographe",
+  "classe": "6e",
+  "m": "orthographe",
+  "mat": "francais",
+  "matiere": "Français : correction orthographique",
+  "seq": 3,
+  "rangs": [
+   54,
+   55
+  ],
+  "u": "/ressources/sequentielles/6e-seq3-orthographe.html"
+ },
+ {
   "id": "3e-seq4-orthographe",
   "classe": "3e",
   "m": "orthographe",
@@ -326,6 +752,46 @@
    72
   ],
   "u": "/ressources/sequentielles/3e-seq4-orthographe.html"
+ },
+ {
+  "id": "4e-seq4-orthographe",
+  "classe": "4e",
+  "m": "orthographe",
+  "mat": "francais",
+  "matiere": "Français : correction orthographique",
+  "seq": 4,
+  "rangs": [
+   54,
+   58
+  ],
+  "u": "/ressources/sequentielles/4e-seq4-orthographe.html"
+ },
+ {
+  "id": "5e-seq4-orthographe",
+  "classe": "5e",
+  "m": "orthographe",
+  "mat": "francais",
+  "matiere": "Français : correction orthographique",
+  "seq": 4,
+  "rangs": [
+   82,
+   87
+  ],
+  "u": "/ressources/sequentielles/5e-seq4-orthographe.html"
+ },
+ {
+  "id": "6e-seq4-orthographe",
+  "classe": "6e",
+  "m": "orthographe",
+  "mat": "francais",
+  "matiere": "Français : correction orthographique",
+  "seq": 4,
+  "rangs": [
+   64,
+   65,
+   71
+  ],
+  "u": "/ressources/sequentielles/6e-seq4-orthographe.html"
  },
  {
   "id": "3e-seq5-orthographe",
@@ -341,6 +807,46 @@
   "u": "/ressources/sequentielles/3e-seq5-orthographe.html"
  },
  {
+  "id": "4e-seq5-orthographe",
+  "classe": "4e",
+  "m": "orthographe",
+  "mat": "francais",
+  "matiere": "Français : correction orthographique",
+  "seq": 5,
+  "rangs": [
+   73,
+   81
+  ],
+  "u": "/ressources/sequentielles/4e-seq5-orthographe.html"
+ },
+ {
+  "id": "5e-seq5-orthographe",
+  "classe": "5e",
+  "m": "orthographe",
+  "mat": "francais",
+  "matiere": "Français : correction orthographique",
+  "seq": 5,
+  "rangs": [
+   95,
+   101
+  ],
+  "u": "/ressources/sequentielles/5e-seq5-orthographe.html"
+ },
+ {
+  "id": "6e-seq5-orthographe",
+  "classe": "6e",
+  "m": "orthographe",
+  "mat": "francais",
+  "matiere": "Français : correction orthographique",
+  "seq": 5,
+  "rangs": [
+   90,
+   91,
+   103
+  ],
+  "u": "/ressources/sequentielles/6e-seq5-orthographe.html"
+ },
+ {
   "id": "3e-seq6-orthographe",
   "classe": "3e",
   "m": "orthographe",
@@ -352,6 +858,47 @@
    104
   ],
   "u": "/ressources/sequentielles/3e-seq6-orthographe.html"
+ },
+ {
+  "id": "4e-seq6-orthographe",
+  "classe": "4e",
+  "m": "orthographe",
+  "mat": "francais",
+  "matiere": "Français : correction orthographique",
+  "seq": 6,
+  "rangs": [
+   90,
+   98
+  ],
+  "u": "/ressources/sequentielles/4e-seq6-orthographe.html"
+ },
+ {
+  "id": "5e-seq6-orthographe",
+  "classe": "5e",
+  "m": "orthographe",
+  "mat": "francais",
+  "matiere": "Français : correction orthographique",
+  "seq": 6,
+  "rangs": [
+   118,
+   129
+  ],
+  "u": "/ressources/sequentielles/5e-seq6-orthographe.html"
+ },
+ {
+  "id": "6e-seq6-orthographe",
+  "classe": "6e",
+  "m": "orthographe",
+  "mat": "francais",
+  "matiere": "Français : correction orthographique",
+  "seq": 6,
+  "rangs": [
+   117,
+   122,
+   123,
+   142
+  ],
+  "u": "/ressources/sequentielles/6e-seq6-orthographe.html"
  },
  {
   "id": "3e-seq1-expression",
@@ -368,6 +915,52 @@
   "u": "/ressources/sequentielles/3e-seq1-expression.html"
  },
  {
+  "id": "4e-seq1-expression",
+  "classe": "4e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": 1,
+  "rangs": [
+   4,
+   8,
+   12,
+   13,
+   14,
+   15
+  ],
+  "u": "/ressources/sequentielles/4e-seq1-expression.html"
+ },
+ {
+  "id": "5e-seq1-expression",
+  "classe": "5e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": 1,
+  "rangs": [
+   19,
+   31,
+   40
+  ],
+  "u": "/ressources/sequentielles/5e-seq1-expression.html"
+ },
+ {
+  "id": "6e-seq1-expression",
+  "classe": "6e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": 1,
+  "rangs": [
+   6,
+   11,
+   12,
+   13
+  ],
+  "u": "/ressources/sequentielles/6e-seq1-expression.html"
+ },
+ {
   "id": "3e-seq2-expression",
   "classe": "3e",
   "m": "expression",
@@ -380,6 +973,53 @@
    29
   ],
   "u": "/ressources/sequentielles/3e-seq2-expression.html"
+ },
+ {
+  "id": "4e-seq2-expression",
+  "classe": "4e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": 2,
+  "rangs": [
+   21,
+   22,
+   26,
+   31,
+   32,
+   33
+  ],
+  "u": "/ressources/sequentielles/4e-seq2-expression.html"
+ },
+ {
+  "id": "5e-seq2-expression",
+  "classe": "5e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": 2,
+  "rangs": [
+   50,
+   56,
+   62
+  ],
+  "u": "/ressources/sequentielles/5e-seq2-expression.html"
+ },
+ {
+  "id": "6e-seq2-expression",
+  "classe": "6e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": 2,
+  "rangs": [
+   18,
+   24,
+   31,
+   37,
+   43
+  ],
+  "u": "/ressources/sequentielles/6e-seq2-expression.html"
  },
  {
   "id": "3e-blanc-t1-1-expression",
@@ -447,6 +1087,50 @@
   "u": "/ressources/sequentielles/3e-seq3-expression.html"
  },
  {
+  "id": "4e-seq3-expression",
+  "classe": "4e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": 3,
+  "rangs": [
+   39,
+   43,
+   47,
+   48,
+   49,
+   50
+  ],
+  "u": "/ressources/sequentielles/4e-seq3-expression.html"
+ },
+ {
+  "id": "5e-seq3-expression",
+  "classe": "5e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": 3,
+  "rangs": [
+   6,
+   28,
+   73
+  ],
+  "u": "/ressources/sequentielles/5e-seq3-expression.html"
+ },
+ {
+  "id": "6e-seq3-expression",
+  "classe": "6e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": 3,
+  "rangs": [
+   54,
+   57
+  ],
+  "u": "/ressources/sequentielles/6e-seq3-expression.html"
+ },
+ {
   "id": "3e-seq4-expression",
   "classe": "3e",
   "m": "expression",
@@ -459,6 +1143,51 @@
    80
   ],
   "u": "/ressources/sequentielles/3e-seq4-expression.html"
+ },
+ {
+  "id": "4e-seq4-expression",
+  "classe": "4e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": 4,
+  "rangs": [
+   56,
+   60,
+   64,
+   65
+  ],
+  "u": "/ressources/sequentielles/4e-seq4-expression.html"
+ },
+ {
+  "id": "5e-seq4-expression",
+  "classe": "5e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": 4,
+  "rangs": [
+   84,
+   89
+  ],
+  "u": "/ressources/sequentielles/5e-seq4-expression.html"
+ },
+ {
+  "id": "6e-seq4-expression",
+  "classe": "6e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": 4,
+  "rangs": [
+   67,
+   73,
+   79,
+   83,
+   84,
+   85
+  ],
+  "u": "/ressources/sequentielles/6e-seq4-expression.html"
  },
  {
   "id": "3e-blanc-t2-1-expression",
@@ -526,6 +1255,55 @@
   "u": "/ressources/sequentielles/3e-seq5-expression.html"
  },
  {
+  "id": "4e-seq5-expression",
+  "classe": "4e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": 5,
+  "rangs": [
+   74,
+   76,
+   78,
+   81,
+   82
+  ],
+  "u": "/ressources/sequentielles/4e-seq5-expression.html"
+ },
+ {
+  "id": "5e-seq5-expression",
+  "classe": "5e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": 5,
+  "rangs": [
+   97,
+   103,
+   109,
+   110,
+   111
+  ],
+  "u": "/ressources/sequentielles/5e-seq5-expression.html"
+ },
+ {
+  "id": "6e-seq5-expression",
+  "classe": "6e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": 5,
+  "rangs": [
+   93,
+   99,
+   105,
+   109,
+   110,
+   111
+  ],
+  "u": "/ressources/sequentielles/6e-seq5-expression.html"
+ },
+ {
   "id": "3e-seq6-expression",
   "classe": "3e",
   "m": "expression",
@@ -537,6 +1315,53 @@
    109
   ],
   "u": "/ressources/sequentielles/3e-seq6-expression.html"
+ },
+ {
+  "id": "4e-seq6-expression",
+  "classe": "4e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": 6,
+  "rangs": [
+   91,
+   94,
+   95,
+   99
+  ],
+  "u": "/ressources/sequentielles/4e-seq6-expression.html"
+ },
+ {
+  "id": "5e-seq6-expression",
+  "classe": "5e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": 6,
+  "rangs": [
+   120,
+   126,
+   130
+  ],
+  "u": "/ressources/sequentielles/5e-seq6-expression.html"
+ },
+ {
+  "id": "6e-seq6-expression",
+  "classe": "6e",
+  "m": "expression",
+  "mat": "francais",
+  "matiere": "Français : expression écrite",
+  "seq": 6,
+  "rangs": [
+   119,
+   125,
+   130,
+   136,
+   137,
+   138,
+   144
+  ],
+  "u": "/ressources/sequentielles/6e-seq6-expression.html"
  },
  {
   "id": "3e-blanc-t3-1-expression",
@@ -680,6 +1505,47 @@
   "u": "/ressources/sequentielles/1re-d-seq1-langue.html"
  },
  {
+  "id": "2nde-a-seq1-langue",
+  "classe": "2nde A",
+  "m": "langue",
+  "mat": "francais",
+  "matiere": "Français : langue française",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   10,
+   15,
+   20,
+   23,
+   24,
+   25,
+   29,
+   30
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq1-langue.html"
+ },
+ {
+  "id": "2nde-c-seq1-langue",
+  "classe": "2nde C",
+  "m": "langue",
+  "mat": "francais",
+  "matiere": "Français : langue française",
+  "seq": 1,
+  "rangs": [
+   2,
+   9,
+   11,
+   12,
+   14,
+   17,
+   32,
+   35
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq1-langue.html"
+ },
+ {
   "id": "tle-a-seq1-langue",
   "classe": "Tle A",
   "m": "langue",
@@ -816,6 +1682,35 @@
   "u": "/ressources/sequentielles/1re-d-seq2-langue.html"
  },
  {
+  "id": "2nde-a-seq2-langue",
+  "classe": "2nde A",
+  "m": "langue",
+  "mat": "francais",
+  "matiere": "Français : langue française",
+  "seq": 2,
+  "rangs": [
+   54,
+   59,
+   66,
+   76
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq2-langue.html"
+ },
+ {
+  "id": "2nde-c-seq2-langue",
+  "classe": "2nde C",
+  "m": "langue",
+  "mat": "francais",
+  "matiere": "Français : langue française",
+  "seq": 2,
+  "rangs": [
+   40,
+   43,
+   46
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq2-langue.html"
+ },
+ {
   "id": "tle-a-seq2-langue",
   "classe": "Tle A",
   "m": "langue",
@@ -925,6 +1820,31 @@
   "u": "/ressources/sequentielles/1re-d-seq3-langue.html"
  },
  {
+  "id": "2nde-a-seq3-langue",
+  "classe": "2nde A",
+  "m": "langue",
+  "mat": "francais",
+  "matiere": "Français : langue française",
+  "seq": 3,
+  "rangs": [
+   86
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq3-langue.html"
+ },
+ {
+  "id": "2nde-c-seq3-langue",
+  "classe": "2nde C",
+  "m": "langue",
+  "mat": "francais",
+  "matiere": "Français : langue française",
+  "seq": 3,
+  "rangs": [
+   54,
+   55
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq3-langue.html"
+ },
+ {
   "id": "tle-a-seq3-langue",
   "classe": "Tle A",
   "m": "langue",
@@ -1030,6 +1950,36 @@
    58
   ],
   "u": "/ressources/sequentielles/1re-d-seq4-langue.html"
+ },
+ {
+  "id": "2nde-a-seq4-langue",
+  "classe": "2nde A",
+  "m": "langue",
+  "mat": "francais",
+  "matiere": "Français : langue française",
+  "seq": 4,
+  "rangs": [
+   91,
+   92,
+   97,
+   98,
+   101
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq4-langue.html"
+ },
+ {
+  "id": "2nde-c-seq4-langue",
+  "classe": "2nde C",
+  "m": "langue",
+  "mat": "francais",
+  "matiere": "Français : langue française",
+  "seq": 4,
+  "rangs": [
+   63,
+   64,
+   66
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq4-langue.html"
  },
  {
   "id": "tle-a-seq4-langue",
@@ -1142,6 +2092,37 @@
    71
   ],
   "u": "/ressources/sequentielles/1re-d-seq5-langue.html"
+ },
+ {
+  "id": "2nde-a-seq5-langue",
+  "classe": "2nde A",
+  "m": "langue",
+  "mat": "francais",
+  "matiere": "Français : langue française",
+  "seq": 5,
+  "rangs": [
+   104,
+   105,
+   106,
+   109,
+   110,
+   111,
+   117,
+   125
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq5-langue.html"
+ },
+ {
+  "id": "2nde-c-seq5-langue",
+  "classe": "2nde C",
+  "m": "langue",
+  "mat": "francais",
+  "matiere": "Français : langue française",
+  "seq": 5,
+  "rangs": [
+   71
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq5-langue.html"
  },
  {
   "id": "tle-a-seq5-langue",
@@ -1258,6 +2239,34 @@
    84
   ],
   "u": "/ressources/sequentielles/1re-d-seq6-langue.html"
+ },
+ {
+  "id": "2nde-a-seq6-langue",
+  "classe": "2nde A",
+  "m": "langue",
+  "mat": "francais",
+  "matiere": "Français : langue française",
+  "seq": 6,
+  "rangs": [
+   130,
+   135
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq6-langue.html"
+ },
+ {
+  "id": "2nde-c-seq6-langue",
+  "classe": "2nde C",
+  "m": "langue",
+  "mat": "francais",
+  "matiere": "Français : langue française",
+  "seq": 6,
+  "rangs": [
+   73,
+   76,
+   79,
+   84
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq6-langue.html"
  },
  {
   "id": "tle-a-seq6-langue",
@@ -1501,6 +2510,47 @@
   "u": "/ressources/sequentielles/1re-d-seq1-litterature.html"
  },
  {
+  "id": "2nde-a-seq1-litterature",
+  "classe": "2nde A",
+  "m": "litterature",
+  "mat": "francais",
+  "matiere": "Français : littérature",
+  "seq": 1,
+  "rangs": [
+   11,
+   12,
+   26,
+   27,
+   28,
+   42,
+   43,
+   46,
+   47,
+   48
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq1-litterature.html"
+ },
+ {
+  "id": "2nde-c-seq1-litterature",
+  "classe": "2nde C",
+  "m": "litterature",
+  "mat": "francais",
+  "matiere": "Français : littérature",
+  "seq": 1,
+  "rangs": [
+   3,
+   6,
+   15,
+   18,
+   24,
+   26,
+   27,
+   29,
+   30
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq1-litterature.html"
+ },
+ {
   "id": "tle-a-seq1-litterature",
   "classe": "Tle A",
   "m": "litterature",
@@ -1639,6 +2689,41 @@
    30
   ],
   "u": "/ressources/sequentielles/1re-d-seq2-litterature.html"
+ },
+ {
+  "id": "2nde-a-seq2-litterature",
+  "classe": "2nde A",
+  "m": "litterature",
+  "mat": "francais",
+  "matiere": "Français : littérature",
+  "seq": 2,
+  "rangs": [
+   55,
+   56,
+   61,
+   68,
+   71,
+   72,
+   73
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq2-litterature.html"
+ },
+ {
+  "id": "2nde-c-seq2-litterature",
+  "classe": "2nde C",
+  "m": "litterature",
+  "mat": "francais",
+  "matiere": "Français : littérature",
+  "seq": 2,
+  "rangs": [
+   41,
+   44,
+   47,
+   48,
+   49,
+   50
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq2-litterature.html"
  },
  {
   "id": "tle-a-seq2-litterature",
@@ -1780,6 +2865,32 @@
   "u": "/ressources/sequentielles/1re-d-seq3-litterature.html"
  },
  {
+  "id": "2nde-a-seq3-litterature",
+  "classe": "2nde A",
+  "m": "litterature",
+  "mat": "francais",
+  "matiere": "Français : littérature",
+  "seq": 3,
+  "rangs": [
+   81,
+   82,
+   83
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq3-litterature.html"
+ },
+ {
+  "id": "2nde-c-seq3-litterature",
+  "classe": "2nde C",
+  "m": "litterature",
+  "mat": "francais",
+  "matiere": "Français : littérature",
+  "seq": 3,
+  "rangs": [
+   56
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq3-litterature.html"
+ },
+ {
   "id": "tle-a-seq3-litterature",
   "classe": "Tle A",
   "m": "litterature",
@@ -1915,6 +3026,35 @@
   "u": "/ressources/sequentielles/1re-d-seq4-litterature.html"
  },
  {
+  "id": "2nde-a-seq4-litterature",
+  "classe": "2nde A",
+  "m": "litterature",
+  "mat": "francais",
+  "matiere": "Français : littérature",
+  "seq": 4,
+  "rangs": [
+   89,
+   93,
+   94
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq4-litterature.html"
+ },
+ {
+  "id": "2nde-c-seq4-litterature",
+  "classe": "2nde C",
+  "m": "litterature",
+  "mat": "francais",
+  "matiere": "Français : littérature",
+  "seq": 4,
+  "rangs": [
+   62,
+   65,
+   68,
+   69
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq4-litterature.html"
+ },
+ {
   "id": "tle-a-seq4-litterature",
   "classe": "Tle A",
   "m": "litterature",
@@ -2029,6 +3169,38 @@
    71
   ],
   "u": "/ressources/sequentielles/1re-d-seq5-litterature.html"
+ },
+ {
+  "id": "2nde-a-seq5-litterature",
+  "classe": "2nde A",
+  "m": "litterature",
+  "mat": "francais",
+  "matiere": "Français : littérature",
+  "seq": 5,
+  "rangs": [
+   107,
+   108,
+   112,
+   113,
+   114,
+   115,
+   120,
+   121,
+   122
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq5-litterature.html"
+ },
+ {
+  "id": "2nde-c-seq5-litterature",
+  "classe": "2nde C",
+  "m": "litterature",
+  "mat": "francais",
+  "matiere": "Français : littérature",
+  "seq": 5,
+  "rangs": [
+   71
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq5-litterature.html"
  },
  {
   "id": "tle-a-seq5-litterature",
@@ -2149,6 +3321,41 @@
    84
   ],
   "u": "/ressources/sequentielles/1re-d-seq6-litterature.html"
+ },
+ {
+  "id": "2nde-a-seq6-litterature",
+  "classe": "2nde A",
+  "m": "litterature",
+  "mat": "francais",
+  "matiere": "Français : littérature",
+  "seq": 6,
+  "rangs": [
+   131,
+   132,
+   136,
+   137,
+   138,
+   139,
+   140
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq6-litterature.html"
+ },
+ {
+  "id": "2nde-c-seq6-litterature",
+  "classe": "2nde C",
+  "m": "litterature",
+  "mat": "francais",
+  "matiere": "Français : littérature",
+  "seq": 6,
+  "rangs": [
+   74,
+   77,
+   80,
+   81,
+   82,
+   83
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq6-litterature.html"
  },
  {
   "id": "tle-a-seq6-litterature",
@@ -2407,6 +3614,48 @@
   "u": "/ressources/sequentielles/1re-d-seq1-mathematiques.html"
  },
  {
+  "id": "2nde-a-seq1-mathematiques",
+  "classe": "2nde A",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq1-mathematiques.html"
+ },
+ {
+  "id": "2nde-c-seq1-mathematiques",
+  "classe": "2nde C",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq1-mathematiques.html"
+ },
+ {
   "id": "3e-seq1-mathematiques",
   "classe": "3e",
   "m": "mathematiques",
@@ -2429,6 +3678,79 @@
    13
   ],
   "u": "/ressources/sequentielles/3e-seq1-mathematiques.html"
+ },
+ {
+  "id": "4e-seq1-mathematiques",
+  "classe": "4e",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "u": "/ressources/sequentielles/4e-seq1-mathematiques.html"
+ },
+ {
+  "id": "5e-seq1-mathematiques",
+  "classe": "5e",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "u": "/ressources/sequentielles/5e-seq1-mathematiques.html"
+ },
+ {
+  "id": "6e-seq1-mathematiques",
+  "classe": "6e",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "u": "/ressources/sequentielles/6e-seq1-mathematiques.html"
  },
  {
   "id": "tle-a-seq1-mathematiques",
@@ -2552,6 +3874,47 @@
   "u": "/ressources/sequentielles/1re-d-seq2-mathematiques.html"
  },
  {
+  "id": "2nde-a-seq2-mathematiques",
+  "classe": "2nde A",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 2,
+  "rangs": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq2-mathematiques.html"
+ },
+ {
+  "id": "2nde-c-seq2-mathematiques",
+  "classe": "2nde C",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 2,
+  "rangs": [
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq2-mathematiques.html"
+ },
+ {
   "id": "3e-seq2-mathematiques",
   "classe": "3e",
   "m": "mathematiques",
@@ -2566,6 +3929,76 @@
    18
   ],
   "u": "/ressources/sequentielles/3e-seq2-mathematiques.html"
+ },
+ {
+  "id": "4e-seq2-mathematiques",
+  "classe": "4e",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 2,
+  "rangs": [
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "u": "/ressources/sequentielles/4e-seq2-mathematiques.html"
+ },
+ {
+  "id": "5e-seq2-mathematiques",
+  "classe": "5e",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 2,
+  "rangs": [
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   29,
+   30
+  ],
+  "u": "/ressources/sequentielles/5e-seq2-mathematiques.html"
+ },
+ {
+  "id": "6e-seq2-mathematiques",
+  "classe": "6e",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 2,
+  "rangs": [
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "u": "/ressources/sequentielles/6e-seq2-mathematiques.html"
  },
  {
   "id": "tle-a-seq2-mathematiques",
@@ -2857,6 +4290,43 @@
   "u": "/ressources/sequentielles/1re-d-seq3-mathematiques.html"
  },
  {
+  "id": "2nde-a-seq3-mathematiques",
+  "classe": "2nde A",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 3,
+  "rangs": [
+   17,
+   18,
+   19,
+   20
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq3-mathematiques.html"
+ },
+ {
+  "id": "2nde-c-seq3-mathematiques",
+  "classe": "2nde C",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 3,
+  "rangs": [
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq3-mathematiques.html"
+ },
+ {
   "id": "3e-seq3-mathematiques",
   "classe": "3e",
   "m": "mathematiques",
@@ -2878,6 +4348,73 @@
    30
   ],
   "u": "/ressources/sequentielles/3e-seq3-mathematiques.html"
+ },
+ {
+  "id": "4e-seq3-mathematiques",
+  "classe": "4e",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 3,
+  "rangs": [
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "u": "/ressources/sequentielles/4e-seq3-mathematiques.html"
+ },
+ {
+  "id": "5e-seq3-mathematiques",
+  "classe": "5e",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 3,
+  "rangs": [
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41
+  ],
+  "u": "/ressources/sequentielles/5e-seq3-mathematiques.html"
+ },
+ {
+  "id": "6e-seq3-mathematiques",
+  "classe": "6e",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 3,
+  "rangs": [
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   41,
+   42
+  ],
+  "u": "/ressources/sequentielles/6e-seq3-mathematiques.html"
  },
  {
   "id": "tle-a-seq3-mathematiques",
@@ -3004,6 +4541,42 @@
   "u": "/ressources/sequentielles/1re-d-seq4-mathematiques.html"
  },
  {
+  "id": "2nde-a-seq4-mathematiques",
+  "classe": "2nde A",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 4,
+  "rangs": [
+   22,
+   23,
+   24,
+   25
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq4-mathematiques.html"
+ },
+ {
+  "id": "2nde-c-seq4-mathematiques",
+  "classe": "2nde C",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 4,
+  "rangs": [
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq4-mathematiques.html"
+ },
+ {
   "id": "3e-seq4-mathematiques",
   "classe": "3e",
   "m": "mathematiques",
@@ -3025,6 +4598,73 @@
    42
   ],
   "u": "/ressources/sequentielles/3e-seq4-mathematiques.html"
+ },
+ {
+  "id": "4e-seq4-mathematiques",
+  "classe": "4e",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 4,
+  "rangs": [
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40
+  ],
+  "u": "/ressources/sequentielles/4e-seq4-mathematiques.html"
+ },
+ {
+  "id": "5e-seq4-mathematiques",
+  "classe": "5e",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 4,
+  "rangs": [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52
+  ],
+  "u": "/ressources/sequentielles/5e-seq4-mathematiques.html"
+ },
+ {
+  "id": "6e-seq4-mathematiques",
+  "classe": "6e",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 4,
+  "rangs": [
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59
+  ],
+  "u": "/ressources/sequentielles/6e-seq4-mathematiques.html"
  },
  {
   "id": "tle-a-seq4-mathematiques",
@@ -3360,6 +5000,33 @@
   "u": "/ressources/sequentielles/1re-d-seq5-mathematiques.html"
  },
  {
+  "id": "2nde-a-seq5-mathematiques",
+  "classe": "2nde A",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 5,
+  "rangs": [
+   26,
+   27
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq5-mathematiques.html"
+ },
+ {
+  "id": "2nde-c-seq5-mathematiques",
+  "classe": "2nde C",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 5,
+  "rangs": [
+   45,
+   46,
+   47
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq5-mathematiques.html"
+ },
+ {
   "id": "3e-seq5-mathematiques",
   "classe": "3e",
   "m": "mathematiques",
@@ -3379,6 +5046,60 @@
    52
   ],
   "u": "/ressources/sequentielles/3e-seq5-mathematiques.html"
+ },
+ {
+  "id": "4e-seq5-mathematiques",
+  "classe": "4e",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 5,
+  "rangs": [
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47
+  ],
+  "u": "/ressources/sequentielles/4e-seq5-mathematiques.html"
+ },
+ {
+  "id": "5e-seq5-mathematiques",
+  "classe": "5e",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 5,
+  "rangs": [
+   53,
+   54,
+   55,
+   56,
+   57
+  ],
+  "u": "/ressources/sequentielles/5e-seq5-mathematiques.html"
+ },
+ {
+  "id": "6e-seq5-mathematiques",
+  "classe": "6e",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 5,
+  "rangs": [
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   73,
+   74
+  ],
+  "u": "/ressources/sequentielles/6e-seq5-mathematiques.html"
  },
  {
   "id": "tle-a-seq5-mathematiques",
@@ -3489,6 +5210,37 @@
   "u": "/ressources/sequentielles/1re-d-seq6-mathematiques.html"
  },
  {
+  "id": "2nde-a-seq6-mathematiques",
+  "classe": "2nde A",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 6,
+  "rangs": [
+   28
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq6-mathematiques.html"
+ },
+ {
+  "id": "2nde-c-seq6-mathematiques",
+  "classe": "2nde C",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 6,
+  "rangs": [
+   61,
+   62,
+   63,
+   72,
+   73,
+   74,
+   75,
+   76
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq6-mathematiques.html"
+ },
+ {
   "id": "3e-seq6-mathematiques",
   "classe": "3e",
   "m": "mathematiques",
@@ -3502,6 +5254,60 @@
    56
   ],
   "u": "/ressources/sequentielles/3e-seq6-mathematiques.html"
+ },
+ {
+  "id": "4e-seq6-mathematiques",
+  "classe": "4e",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 6,
+  "rangs": [
+   48,
+   49,
+   50,
+   51,
+   52,
+   53
+  ],
+  "u": "/ressources/sequentielles/4e-seq6-mathematiques.html"
+ },
+ {
+  "id": "5e-seq6-mathematiques",
+  "classe": "5e",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 6,
+  "rangs": [
+   58,
+   59,
+   60,
+   61,
+   62
+  ],
+  "u": "/ressources/sequentielles/5e-seq6-mathematiques.html"
+ },
+ {
+  "id": "6e-seq6-mathematiques",
+  "classe": "6e",
+  "m": "mathematiques",
+  "mat": "maths",
+  "matiere": "Mathématiques",
+  "seq": 6,
+  "rangs": [
+   75,
+   76,
+   77,
+   78,
+   79,
+   81,
+   82,
+   83,
+   84,
+   85
+  ],
+  "u": "/ressources/sequentielles/6e-seq6-mathematiques.html"
  },
  {
   "id": "tle-a-seq6-mathematiques",
@@ -3970,6 +5776,330 @@
   "u": "/ressources/sequentielles/tle-d-blanc-mathematiques.html"
  },
  {
+  "id": "2nde-a-seq1-sciences",
+  "classe": "2nde A",
+  "m": "sciences",
+  "mat": "sciences",
+  "matiere": "Sciences",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq1-sciences.html"
+ },
+ {
+  "id": "5e-seq1-sciences",
+  "classe": "5e",
+  "m": "sciences",
+  "mat": "sciences",
+  "matiere": "Sciences",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "u": "/ressources/sequentielles/5e-seq1-sciences.html"
+ },
+ {
+  "id": "6e-seq1-sciences",
+  "classe": "6e",
+  "m": "sciences",
+  "mat": "sciences",
+  "matiere": "Sciences",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "u": "/ressources/sequentielles/6e-seq1-sciences.html"
+ },
+ {
+  "id": "2nde-a-seq2-sciences",
+  "classe": "2nde A",
+  "m": "sciences",
+  "mat": "sciences",
+  "matiere": "Sciences",
+  "seq": 2,
+  "rangs": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq2-sciences.html"
+ },
+ {
+  "id": "5e-seq2-sciences",
+  "classe": "5e",
+  "m": "sciences",
+  "mat": "sciences",
+  "matiere": "Sciences",
+  "seq": 2,
+  "rangs": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "u": "/ressources/sequentielles/5e-seq2-sciences.html"
+ },
+ {
+  "id": "6e-seq2-sciences",
+  "classe": "6e",
+  "m": "sciences",
+  "mat": "sciences",
+  "matiere": "Sciences",
+  "seq": 2,
+  "rangs": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "u": "/ressources/sequentielles/6e-seq2-sciences.html"
+ },
+ {
+  "id": "2nde-a-seq3-sciences",
+  "classe": "2nde A",
+  "m": "sciences",
+  "mat": "sciences",
+  "matiere": "Sciences",
+  "seq": 3,
+  "rangs": [
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq3-sciences.html"
+ },
+ {
+  "id": "5e-seq3-sciences",
+  "classe": "5e",
+  "m": "sciences",
+  "mat": "sciences",
+  "matiere": "Sciences",
+  "seq": 3,
+  "rangs": [
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "u": "/ressources/sequentielles/5e-seq3-sciences.html"
+ },
+ {
+  "id": "6e-seq3-sciences",
+  "classe": "6e",
+  "m": "sciences",
+  "mat": "sciences",
+  "matiere": "Sciences",
+  "seq": 3,
+  "rangs": [
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "u": "/ressources/sequentielles/6e-seq3-sciences.html"
+ },
+ {
+  "id": "2nde-a-seq4-sciences",
+  "classe": "2nde A",
+  "m": "sciences",
+  "mat": "sciences",
+  "matiere": "Sciences",
+  "seq": 4,
+  "rangs": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq4-sciences.html"
+ },
+ {
+  "id": "5e-seq4-sciences",
+  "classe": "5e",
+  "m": "sciences",
+  "mat": "sciences",
+  "matiere": "Sciences",
+  "seq": 4,
+  "rangs": [
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "u": "/ressources/sequentielles/5e-seq4-sciences.html"
+ },
+ {
+  "id": "6e-seq4-sciences",
+  "classe": "6e",
+  "m": "sciences",
+  "mat": "sciences",
+  "matiere": "Sciences",
+  "seq": 4,
+  "rangs": [
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43
+  ],
+  "u": "/ressources/sequentielles/6e-seq4-sciences.html"
+ },
+ {
+  "id": "2nde-a-seq5-sciences",
+  "classe": "2nde A",
+  "m": "sciences",
+  "mat": "sciences",
+  "matiere": "Sciences",
+  "seq": 5,
+  "rangs": [
+   19,
+   20,
+   21
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq5-sciences.html"
+ },
+ {
+  "id": "5e-seq5-sciences",
+  "classe": "5e",
+  "m": "sciences",
+  "mat": "sciences",
+  "matiere": "Sciences",
+  "seq": 5,
+  "rangs": [
+   40,
+   41,
+   42,
+   43,
+   44,
+   45
+  ],
+  "u": "/ressources/sequentielles/5e-seq5-sciences.html"
+ },
+ {
+  "id": "6e-seq5-sciences",
+  "classe": "6e",
+  "m": "sciences",
+  "mat": "sciences",
+  "matiere": "Sciences",
+  "seq": 5,
+  "rangs": [
+   44,
+   45,
+   46,
+   47,
+   48
+  ],
+  "u": "/ressources/sequentielles/6e-seq5-sciences.html"
+ },
+ {
+  "id": "2nde-a-seq6-sciences",
+  "classe": "2nde A",
+  "m": "sciences",
+  "mat": "sciences",
+  "matiere": "Sciences",
+  "seq": 6,
+  "rangs": [
+   22,
+   23,
+   24
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq6-sciences.html"
+ },
+ {
+  "id": "5e-seq6-sciences",
+  "classe": "5e",
+  "m": "sciences",
+  "mat": "sciences",
+  "matiere": "Sciences",
+  "seq": 6,
+  "rangs": [
+   46,
+   47,
+   48,
+   49,
+   50
+  ],
+  "u": "/ressources/sequentielles/5e-seq6-sciences.html"
+ },
+ {
+  "id": "6e-seq6-sciences",
+  "classe": "6e",
+  "m": "sciences",
+  "mat": "sciences",
+  "matiere": "Sciences",
+  "seq": 6,
+  "rangs": [
+   49,
+   50,
+   51,
+   52
+  ],
+  "u": "/ressources/sequentielles/6e-seq6-sciences.html"
+ },
+ {
   "id": "3e-seq1-pct",
   "classe": "3e",
   "m": "pct",
@@ -3988,6 +6118,24 @@
   "u": "/ressources/sequentielles/3e-seq1-pct.html"
  },
  {
+  "id": "4e-seq1-pct",
+  "classe": "4e",
+  "m": "pct",
+  "mat": "pct",
+  "matiere": "Physique, chimie et technologie",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "u": "/ressources/sequentielles/4e-seq1-pct.html"
+ },
+ {
   "id": "3e-seq2-pct",
   "classe": "3e",
   "m": "pct",
@@ -4003,6 +6151,24 @@
    13
   ],
   "u": "/ressources/sequentielles/3e-seq2-pct.html"
+ },
+ {
+  "id": "4e-seq2-pct",
+  "classe": "4e",
+  "m": "pct",
+  "mat": "pct",
+  "matiere": "Physique, chimie et technologie",
+  "seq": 2,
+  "rangs": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "u": "/ressources/sequentielles/4e-seq2-pct.html"
  },
  {
   "id": "3e-blanc-t1-1-pct",
@@ -4080,6 +6246,25 @@
   "u": "/ressources/sequentielles/3e-seq3-pct.html"
  },
  {
+  "id": "4e-seq3-pct",
+  "classe": "4e",
+  "m": "pct",
+  "mat": "pct",
+  "matiere": "Physique, chimie et technologie",
+  "seq": 3,
+  "rangs": [
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22
+  ],
+  "u": "/ressources/sequentielles/4e-seq3-pct.html"
+ },
+ {
   "id": "3e-seq4-pct",
   "classe": "3e",
   "m": "pct",
@@ -4096,6 +6281,24 @@
    24
   ],
   "u": "/ressources/sequentielles/3e-seq4-pct.html"
+ },
+ {
+  "id": "4e-seq4-pct",
+  "classe": "4e",
+  "m": "pct",
+  "mat": "pct",
+  "matiere": "Physique, chimie et technologie",
+  "seq": 4,
+  "rangs": [
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "u": "/ressources/sequentielles/4e-seq4-pct.html"
  },
  {
   "id": "3e-blanc-t2-1-pct",
@@ -4195,6 +6398,21 @@
   "u": "/ressources/sequentielles/3e-seq5-pct.html"
  },
  {
+  "id": "4e-seq5-pct",
+  "classe": "4e",
+  "m": "pct",
+  "mat": "pct",
+  "matiere": "Physique, chimie et technologie",
+  "seq": 5,
+  "rangs": [
+   30,
+   31,
+   32,
+   33
+  ],
+  "u": "/ressources/sequentielles/4e-seq5-pct.html"
+ },
+ {
   "id": "3e-seq6-pct",
   "classe": "3e",
   "m": "pct",
@@ -4208,6 +6426,21 @@
    33
   ],
   "u": "/ressources/sequentielles/3e-seq6-pct.html"
+ },
+ {
+  "id": "4e-seq6-pct",
+  "classe": "4e",
+  "m": "pct",
+  "mat": "pct",
+  "matiere": "Physique, chimie et technologie",
+  "seq": 6,
+  "rangs": [
+   34,
+   35,
+   36,
+   37
+  ],
+  "u": "/ressources/sequentielles/4e-seq6-pct.html"
  },
  {
   "id": "3e-blanc-t3-1-pct",
@@ -4368,6 +6601,24 @@
   "u": "/ressources/sequentielles/1re-d-seq1-physique.html"
  },
  {
+  "id": "2nde-c-seq1-physique",
+  "classe": "2nde C",
+  "m": "physique",
+  "mat": "physique",
+  "matiere": "Physique",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq1-physique.html"
+ },
+ {
   "id": "tle-c-seq1-physique",
   "classe": "Tle C",
   "m": "physique",
@@ -4439,6 +6690,21 @@
   "u": "/ressources/sequentielles/1re-d-seq2-physique.html"
  },
  {
+  "id": "2nde-c-seq2-physique",
+  "classe": "2nde C",
+  "m": "physique",
+  "mat": "physique",
+  "matiere": "Physique",
+  "seq": 2,
+  "rangs": [
+   8,
+   9,
+   10,
+   12
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq2-physique.html"
+ },
+ {
   "id": "tle-c-seq2-physique",
   "classe": "Tle C",
   "m": "physique",
@@ -4503,6 +6769,22 @@
    20
   ],
   "u": "/ressources/sequentielles/1re-d-seq3-physique.html"
+ },
+ {
+  "id": "2nde-c-seq3-physique",
+  "classe": "2nde C",
+  "m": "physique",
+  "mat": "physique",
+  "matiere": "Physique",
+  "seq": 3,
+  "rangs": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq3-physique.html"
  },
  {
   "id": "tle-c-seq3-physique",
@@ -4571,6 +6853,21 @@
   "u": "/ressources/sequentielles/1re-d-seq4-physique.html"
  },
  {
+  "id": "2nde-c-seq4-physique",
+  "classe": "2nde C",
+  "m": "physique",
+  "mat": "physique",
+  "matiere": "Physique",
+  "seq": 4,
+  "rangs": [
+   19,
+   20,
+   21,
+   22
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq4-physique.html"
+ },
+ {
   "id": "tle-c-seq4-physique",
   "classe": "Tle C",
   "m": "physique",
@@ -4619,6 +6916,20 @@
   "u": "/ressources/sequentielles/1re-c-seq5-physique.html"
  },
  {
+  "id": "2nde-c-seq5-physique",
+  "classe": "2nde C",
+  "m": "physique",
+  "mat": "physique",
+  "matiere": "Physique",
+  "seq": 5,
+  "rangs": [
+   23,
+   24,
+   25
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq5-physique.html"
+ },
+ {
   "id": "tle-c-seq5-physique",
   "classe": "Tle C",
   "m": "physique",
@@ -4651,6 +6962,19 @@
    27
   ],
   "u": "/ressources/sequentielles/tle-d-seq5-physique.html"
+ },
+ {
+  "id": "2nde-c-seq6-physique",
+  "classe": "2nde C",
+  "m": "physique",
+  "mat": "physique",
+  "matiere": "Physique",
+  "seq": 6,
+  "rangs": [
+   26,
+   27
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq6-physique.html"
  },
  {
   "id": "tle-c-seq6-physique",
@@ -4838,6 +7162,22 @@
   "u": "/ressources/sequentielles/1re-d-seq1-chimie.html"
  },
  {
+  "id": "2nde-c-seq1-chimie",
+  "classe": "2nde C",
+  "m": "chimie",
+  "mat": "chimie",
+  "matiere": "Chimie",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq1-chimie.html"
+ },
+ {
   "id": "tle-c-seq1-chimie",
   "classe": "Tle C",
   "m": "chimie",
@@ -4898,6 +7238,22 @@
    8
   ],
   "u": "/ressources/sequentielles/1re-d-seq2-chimie.html"
+ },
+ {
+  "id": "2nde-c-seq2-chimie",
+  "classe": "2nde C",
+  "m": "chimie",
+  "mat": "chimie",
+  "matiere": "Chimie",
+  "seq": 2,
+  "rangs": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq2-chimie.html"
  },
  {
   "id": "tle-c-seq2-chimie",
@@ -4966,6 +7322,21 @@
   "u": "/ressources/sequentielles/1re-d-seq3-chimie.html"
  },
  {
+  "id": "2nde-c-seq3-chimie",
+  "classe": "2nde C",
+  "m": "chimie",
+  "mat": "chimie",
+  "matiere": "Chimie",
+  "seq": 3,
+  "rangs": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq3-chimie.html"
+ },
+ {
   "id": "tle-c-seq3-chimie",
   "classe": "Tle C",
   "m": "chimie",
@@ -5026,6 +7397,20 @@
   "u": "/ressources/sequentielles/1re-d-seq4-chimie.html"
  },
  {
+  "id": "2nde-c-seq4-chimie",
+  "classe": "2nde C",
+  "m": "chimie",
+  "mat": "chimie",
+  "matiere": "Chimie",
+  "seq": 4,
+  "rangs": [
+   15,
+   16,
+   17
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq4-chimie.html"
+ },
+ {
   "id": "tle-c-seq4-chimie",
   "classe": "Tle C",
   "m": "chimie",
@@ -5082,6 +7467,21 @@
   "u": "/ressources/sequentielles/1re-d-seq5-chimie.html"
  },
  {
+  "id": "2nde-c-seq5-chimie",
+  "classe": "2nde C",
+  "m": "chimie",
+  "mat": "chimie",
+  "matiere": "Chimie",
+  "seq": 5,
+  "rangs": [
+   18,
+   19,
+   20,
+   21
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq5-chimie.html"
+ },
+ {
   "id": "tle-c-seq5-chimie",
   "classe": "Tle C",
   "m": "chimie",
@@ -5130,6 +7530,20 @@
    18
   ],
   "u": "/ressources/sequentielles/1re-d-seq6-chimie.html"
+ },
+ {
+  "id": "2nde-c-seq6-chimie",
+  "classe": "2nde C",
+  "m": "chimie",
+  "mat": "chimie",
+  "matiere": "Chimie",
+  "seq": 6,
+  "rangs": [
+   22,
+   23,
+   24
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq6-chimie.html"
  },
  {
   "id": "tle-c-seq6-chimie",
@@ -5290,6 +7704,25 @@
   "u": "/ressources/sequentielles/1re-d-seq1-svt.html"
  },
  {
+  "id": "2nde-c-seq1-svt",
+  "classe": "2nde C",
+  "m": "svt",
+  "mat": "svt",
+  "matiere": "SVTEEHB",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq1-svt.html"
+ },
+ {
   "id": "3e-seq1-svt",
   "classe": "3e",
   "m": "svt",
@@ -5312,6 +7745,30 @@
    13
   ],
   "u": "/ressources/sequentielles/3e-seq1-svt.html"
+ },
+ {
+  "id": "4e-seq1-svt",
+  "classe": "4e",
+  "m": "svt",
+  "mat": "svt",
+  "matiere": "SVTEEHB",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "u": "/ressources/sequentielles/4e-seq1-svt.html"
  },
  {
   "id": "tle-c-seq1-svt",
@@ -5412,6 +7869,24 @@
   "u": "/ressources/sequentielles/1re-d-seq2-svt.html"
  },
  {
+  "id": "2nde-c-seq2-svt",
+  "classe": "2nde C",
+  "m": "svt",
+  "mat": "svt",
+  "matiere": "SVTEEHB",
+  "seq": 2,
+  "rangs": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq2-svt.html"
+ },
+ {
   "id": "3e-seq2-svt",
   "classe": "3e",
   "m": "svt",
@@ -5432,6 +7907,30 @@
    24
   ],
   "u": "/ressources/sequentielles/3e-seq2-svt.html"
+ },
+ {
+  "id": "4e-seq2-svt",
+  "classe": "4e",
+  "m": "svt",
+  "mat": "svt",
+  "matiere": "SVTEEHB",
+  "seq": 2,
+  "rangs": [
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "u": "/ressources/sequentielles/4e-seq2-svt.html"
  },
  {
   "id": "tle-c-seq2-svt",
@@ -5582,6 +8081,25 @@
   "u": "/ressources/sequentielles/1re-d-seq3-svt.html"
  },
  {
+  "id": "2nde-c-seq3-svt",
+  "classe": "2nde C",
+  "m": "svt",
+  "mat": "svt",
+  "matiere": "SVTEEHB",
+  "seq": 3,
+  "rangs": [
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq3-svt.html"
+ },
+ {
   "id": "3e-seq3-svt",
   "classe": "3e",
   "m": "svt",
@@ -5604,6 +8122,29 @@
    37
   ],
   "u": "/ressources/sequentielles/3e-seq3-svt.html"
+ },
+ {
+  "id": "4e-seq3-svt",
+  "classe": "4e",
+  "m": "svt",
+  "mat": "svt",
+  "matiere": "SVTEEHB",
+  "seq": 3,
+  "rangs": [
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38
+  ],
+  "u": "/ressources/sequentielles/4e-seq3-svt.html"
  },
  {
   "id": "tle-c-seq3-svt",
@@ -5705,6 +8246,24 @@
   "u": "/ressources/sequentielles/1re-d-seq4-svt.html"
  },
  {
+  "id": "2nde-c-seq4-svt",
+  "classe": "2nde C",
+  "m": "svt",
+  "mat": "svt",
+  "matiere": "SVTEEHB",
+  "seq": 4,
+  "rangs": [
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq4-svt.html"
+ },
+ {
   "id": "3e-seq4-svt",
   "classe": "3e",
   "m": "svt",
@@ -5721,6 +8280,28 @@
    44
   ],
   "u": "/ressources/sequentielles/3e-seq4-svt.html"
+ },
+ {
+  "id": "4e-seq4-svt",
+  "classe": "4e",
+  "m": "svt",
+  "mat": "svt",
+  "matiere": "SVTEEHB",
+  "seq": 4,
+  "rangs": [
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49
+  ],
+  "u": "/ressources/sequentielles/4e-seq4-svt.html"
  },
  {
   "id": "tle-c-seq4-svt",
@@ -5873,6 +8454,22 @@
   "u": "/ressources/sequentielles/1re-d-seq5-svt.html"
  },
  {
+  "id": "2nde-c-seq5-svt",
+  "classe": "2nde C",
+  "m": "svt",
+  "mat": "svt",
+  "matiere": "SVTEEHB",
+  "seq": 5,
+  "rangs": [
+   31,
+   32,
+   33,
+   34,
+   35
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq5-svt.html"
+ },
+ {
   "id": "3e-seq5-svt",
   "classe": "3e",
   "m": "svt",
@@ -5888,6 +8485,19 @@
    50
   ],
   "u": "/ressources/sequentielles/3e-seq5-svt.html"
+ },
+ {
+  "id": "4e-seq5-svt",
+  "classe": "4e",
+  "m": "svt",
+  "mat": "svt",
+  "matiere": "SVTEEHB",
+  "seq": 5,
+  "rangs": [
+   50,
+   51
+  ],
+  "u": "/ressources/sequentielles/4e-seq5-svt.html"
  },
  {
   "id": "tle-c-seq5-svt",
@@ -5973,6 +8583,21 @@
   "u": "/ressources/sequentielles/1re-d-seq6-svt.html"
  },
  {
+  "id": "2nde-c-seq6-svt",
+  "classe": "2nde C",
+  "m": "svt",
+  "mat": "svt",
+  "matiere": "SVTEEHB",
+  "seq": 6,
+  "rangs": [
+   36,
+   37,
+   38,
+   39
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq6-svt.html"
+ },
+ {
   "id": "3e-seq6-svt",
   "classe": "3e",
   "m": "svt",
@@ -5987,6 +8612,19 @@
    55
   ],
   "u": "/ressources/sequentielles/3e-seq6-svt.html"
+ },
+ {
+  "id": "4e-seq6-svt",
+  "classe": "4e",
+  "m": "svt",
+  "mat": "svt",
+  "matiere": "SVTEEHB",
+  "seq": 6,
+  "rangs": [
+   52,
+   53
+  ],
+  "u": "/ressources/sequentielles/4e-seq6-svt.html"
  },
  {
   "id": "tle-c-seq6-svt",
@@ -6297,6 +8935,54 @@
   "u": "/ressources/sequentielles/1re-d-seq1-anglais.html"
  },
  {
+  "id": "2nde-a-seq1-anglais",
+  "classe": "2nde A",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq1-anglais.html"
+ },
+ {
+  "id": "2nde-c-seq1-anglais",
+  "classe": "2nde C",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq1-anglais.html"
+ },
+ {
   "id": "3e-seq1-anglais",
   "classe": "3e",
   "m": "anglais",
@@ -6332,6 +9018,98 @@
    26
   ],
   "u": "/ressources/sequentielles/3e-seq1-anglais.html"
+ },
+ {
+  "id": "4e-seq1-anglais",
+  "classe": "4e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   16,
+   17,
+   18,
+   19,
+   20,
+   24,
+   25,
+   26
+  ],
+  "u": "/ressources/sequentielles/4e-seq1-anglais.html"
+ },
+ {
+  "id": "5e-seq1-anglais",
+  "classe": "5e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   23,
+   24,
+   25
+  ],
+  "u": "/ressources/sequentielles/5e-seq1-anglais.html"
+ },
+ {
+  "id": "6e-seq1-anglais",
+  "classe": "6e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   26
+  ],
+  "u": "/ressources/sequentielles/6e-seq1-anglais.html"
  },
  {
   "id": "tle-a-seq1-anglais",
@@ -6478,6 +9256,54 @@
   "u": "/ressources/sequentielles/1re-d-seq2-anglais.html"
  },
  {
+  "id": "2nde-a-seq2-anglais",
+  "classe": "2nde A",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 2,
+  "rangs": [
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq2-anglais.html"
+ },
+ {
+  "id": "2nde-c-seq2-anglais",
+  "classe": "2nde C",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 2,
+  "rangs": [
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq2-anglais.html"
+ },
+ {
   "id": "3e-seq2-anglais",
   "classe": "3e",
   "m": "anglais",
@@ -6513,6 +9339,101 @@
    52
   ],
   "u": "/ressources/sequentielles/3e-seq2-anglais.html"
+ },
+ {
+  "id": "4e-seq2-anglais",
+  "classe": "4e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 2,
+  "rangs": [
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   44,
+   45,
+   46,
+   47,
+   49,
+   50,
+   51,
+   52
+  ],
+  "u": "/ressources/sequentielles/4e-seq2-anglais.html"
+ },
+ {
+  "id": "5e-seq2-anglais",
+  "classe": "5e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 2,
+  "rangs": [
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   46,
+   47,
+   48,
+   49,
+   50
+  ],
+  "u": "/ressources/sequentielles/5e-seq2-anglais.html"
+ },
+ {
+  "id": "6e-seq2-anglais",
+  "classe": "6e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 2,
+  "rangs": [
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   52
+  ],
+  "u": "/ressources/sequentielles/6e-seq2-anglais.html"
  },
  {
   "id": "tle-a-seq2-anglais",
@@ -6698,6 +9619,54 @@
   "u": "/ressources/sequentielles/1re-d-seq3-anglais.html"
  },
  {
+  "id": "2nde-a-seq3-anglais",
+  "classe": "2nde A",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 3,
+  "rangs": [
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq3-anglais.html"
+ },
+ {
+  "id": "2nde-c-seq3-anglais",
+  "classe": "2nde C",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 3,
+  "rangs": [
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq3-anglais.html"
+ },
+ {
   "id": "3e-seq3-anglais",
   "classe": "3e",
   "m": "anglais",
@@ -6733,6 +9702,129 @@
    78
   ],
   "u": "/ressources/sequentielles/3e-seq3-anglais.html"
+ },
+ {
+  "id": "4e-seq3-anglais",
+  "classe": "4e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 3,
+  "rangs": [
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   75,
+   76,
+   77,
+   78
+  ],
+  "u": "/ressources/sequentielles/4e-seq3-anglais.html"
+ },
+ {
+  "id": "5e-seq3-anglais",
+  "classe": "5e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 3,
+  "rangs": [
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   90,
+   92,
+   93,
+   94,
+   96
+  ],
+  "u": "/ressources/sequentielles/5e-seq3-anglais.html"
+ },
+ {
+  "id": "6e-seq3-anglais",
+  "classe": "6e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 3,
+  "rangs": [
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90
+  ],
+  "u": "/ressources/sequentielles/6e-seq3-anglais.html"
  },
  {
   "id": "tle-a-seq3-anglais",
@@ -6879,6 +9971,54 @@
   "u": "/ressources/sequentielles/1re-d-seq4-anglais.html"
  },
  {
+  "id": "2nde-a-seq4-anglais",
+  "classe": "2nde A",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 4,
+  "rangs": [
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq4-anglais.html"
+ },
+ {
+  "id": "2nde-c-seq4-anglais",
+  "classe": "2nde C",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 4,
+  "rangs": [
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq4-anglais.html"
+ },
+ {
   "id": "3e-seq4-anglais",
   "classe": "3e",
   "m": "anglais",
@@ -6914,6 +10054,116 @@
    104
   ],
   "u": "/ressources/sequentielles/3e-seq4-anglais.html"
+ },
+ {
+  "id": "4e-seq4-anglais",
+  "classe": "4e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 4,
+  "rangs": [
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   93,
+   94,
+   95,
+   97,
+   100,
+   101,
+   102,
+   103,
+   104
+  ],
+  "u": "/ressources/sequentielles/4e-seq4-anglais.html"
+ },
+ {
+  "id": "5e-seq4-anglais",
+  "classe": "5e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 4,
+  "rangs": [
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   116,
+   117,
+   118,
+   119,
+   121,
+   122,
+   123,
+   125,
+   126,
+   127,
+   135
+  ],
+  "u": "/ressources/sequentielles/5e-seq4-anglais.html"
+ },
+ {
+  "id": "6e-seq4-anglais",
+  "classe": "6e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 4,
+  "rangs": [
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117
+  ],
+  "u": "/ressources/sequentielles/6e-seq4-anglais.html"
  },
  {
   "id": "tle-a-seq4-anglais",
@@ -7087,6 +10337,40 @@
   "u": "/ressources/sequentielles/1re-d-seq5-anglais.html"
  },
  {
+  "id": "2nde-a-seq5-anglais",
+  "classe": "2nde A",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 5,
+  "rangs": [
+   53,
+   54,
+   55,
+   56,
+   57,
+   58
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq5-anglais.html"
+ },
+ {
+  "id": "2nde-c-seq5-anglais",
+  "classe": "2nde C",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 5,
+  "rangs": [
+   53,
+   54,
+   55,
+   56,
+   57,
+   58
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq5-anglais.html"
+ },
+ {
   "id": "3e-seq5-anglais",
   "classe": "3e",
   "m": "anglais",
@@ -7109,6 +10393,28 @@
    117
   ],
   "u": "/ressources/sequentielles/3e-seq5-anglais.html"
+ },
+ {
+  "id": "4e-seq5-anglais",
+  "classe": "4e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 5,
+  "rangs": [
+   105,
+   106,
+   107,
+   108,
+   109,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116
+  ],
+  "u": "/ressources/sequentielles/4e-seq5-anglais.html"
  },
  {
   "id": "tle-a-seq5-anglais",
@@ -7216,6 +10522,42 @@
   "u": "/ressources/sequentielles/1re-d-seq6-anglais.html"
  },
  {
+  "id": "2nde-a-seq6-anglais",
+  "classe": "2nde A",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 6,
+  "rangs": [
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq6-anglais.html"
+ },
+ {
+  "id": "2nde-c-seq6-anglais",
+  "classe": "2nde C",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 6,
+  "rangs": [
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq6-anglais.html"
+ },
+ {
   "id": "3e-seq6-anglais",
   "classe": "3e",
   "m": "anglais",
@@ -7238,6 +10580,29 @@
    130
   ],
   "u": "/ressources/sequentielles/3e-seq6-anglais.html"
+ },
+ {
+  "id": "4e-seq6-anglais",
+  "classe": "4e",
+  "m": "anglais",
+  "mat": "anglais",
+  "matiere": "Anglais",
+  "seq": 6,
+  "rangs": [
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124,
+   125,
+   126,
+   127,
+   128
+  ],
+  "u": "/ressources/sequentielles/4e-seq6-anglais.html"
  },
  {
   "id": "tle-a-seq6-anglais",
@@ -7502,6 +10867,37 @@
   "u": "/ressources/sequentielles/1re-d-seq1-histoire.html"
  },
  {
+  "id": "2nde-a-seq1-histoire",
+  "classe": "2nde A",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq1-histoire.html"
+ },
+ {
+  "id": "2nde-c-seq1-histoire",
+  "classe": "2nde C",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq1-histoire.html"
+ },
+ {
   "id": "3e-seq1-histoire",
   "classe": "3e",
   "m": "histoire",
@@ -7513,6 +10909,49 @@
    2
   ],
   "u": "/ressources/sequentielles/3e-seq1-histoire.html"
+ },
+ {
+  "id": "4e-seq1-histoire",
+  "classe": "4e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3
+  ],
+  "u": "/ressources/sequentielles/4e-seq1-histoire.html"
+ },
+ {
+  "id": "5e-seq1-histoire",
+  "classe": "5e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3
+  ],
+  "u": "/ressources/sequentielles/5e-seq1-histoire.html"
+ },
+ {
+  "id": "6e-seq1-histoire",
+  "classe": "6e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "u": "/ressources/sequentielles/6e-seq1-histoire.html"
  },
  {
   "id": "tle-a-seq1-histoire",
@@ -7575,6 +11014,36 @@
   "u": "/ressources/sequentielles/1re-d-seq2-histoire.html"
  },
  {
+  "id": "2nde-a-seq2-histoire",
+  "classe": "2nde A",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 2,
+  "rangs": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq2-histoire.html"
+ },
+ {
+  "id": "2nde-c-seq2-histoire",
+  "classe": "2nde C",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 2,
+  "rangs": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq2-histoire.html"
+ },
+ {
   "id": "3e-seq2-histoire",
   "classe": "3e",
   "m": "histoire",
@@ -7588,6 +11057,48 @@
    6
   ],
   "u": "/ressources/sequentielles/3e-seq2-histoire.html"
+ },
+ {
+  "id": "4e-seq2-histoire",
+  "classe": "4e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 2,
+  "rangs": [
+   4,
+   5,
+   6
+  ],
+  "u": "/ressources/sequentielles/4e-seq2-histoire.html"
+ },
+ {
+  "id": "5e-seq2-histoire",
+  "classe": "5e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 2,
+  "rangs": [
+   4,
+   5,
+   6
+  ],
+  "u": "/ressources/sequentielles/5e-seq2-histoire.html"
+ },
+ {
+  "id": "6e-seq2-histoire",
+  "classe": "6e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 2,
+  "rangs": [
+   5,
+   6,
+   7
+  ],
+  "u": "/ressources/sequentielles/6e-seq2-histoire.html"
  },
  {
   "id": "tle-a-seq2-histoire",
@@ -7691,6 +11202,36 @@
   "u": "/ressources/sequentielles/1re-d-seq3-histoire.html"
  },
  {
+  "id": "2nde-a-seq3-histoire",
+  "classe": "2nde A",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 3,
+  "rangs": [
+   10,
+   11,
+   12,
+   13
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq3-histoire.html"
+ },
+ {
+  "id": "2nde-c-seq3-histoire",
+  "classe": "2nde C",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 3,
+  "rangs": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq3-histoire.html"
+ },
+ {
   "id": "3e-seq3-histoire",
   "classe": "3e",
   "m": "histoire",
@@ -7703,6 +11244,50 @@
    9
   ],
   "u": "/ressources/sequentielles/3e-seq3-histoire.html"
+ },
+ {
+  "id": "4e-seq3-histoire",
+  "classe": "4e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 3,
+  "rangs": [
+   7,
+   8,
+   9
+  ],
+  "u": "/ressources/sequentielles/4e-seq3-histoire.html"
+ },
+ {
+  "id": "5e-seq3-histoire",
+  "classe": "5e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 3,
+  "rangs": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "u": "/ressources/sequentielles/5e-seq3-histoire.html"
+ },
+ {
+  "id": "6e-seq3-histoire",
+  "classe": "6e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 3,
+  "rangs": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "u": "/ressources/sequentielles/6e-seq3-histoire.html"
  },
  {
   "id": "tle-a-seq3-histoire",
@@ -7771,6 +11356,34 @@
   "u": "/ressources/sequentielles/1re-d-seq4-histoire.html"
  },
  {
+  "id": "2nde-a-seq4-histoire",
+  "classe": "2nde A",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 4,
+  "rangs": [
+   14,
+   15,
+   16
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq4-histoire.html"
+ },
+ {
+  "id": "2nde-c-seq4-histoire",
+  "classe": "2nde C",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 4,
+  "rangs": [
+   13,
+   14,
+   15
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq4-histoire.html"
+ },
+ {
   "id": "3e-seq4-histoire",
   "classe": "3e",
   "m": "histoire",
@@ -7782,6 +11395,50 @@
    11
   ],
   "u": "/ressources/sequentielles/3e-seq4-histoire.html"
+ },
+ {
+  "id": "4e-seq4-histoire",
+  "classe": "4e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 4,
+  "rangs": [
+   10,
+   11,
+   12
+  ],
+  "u": "/ressources/sequentielles/4e-seq4-histoire.html"
+ },
+ {
+  "id": "5e-seq4-histoire",
+  "classe": "5e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 4,
+  "rangs": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "u": "/ressources/sequentielles/5e-seq4-histoire.html"
+ },
+ {
+  "id": "6e-seq4-histoire",
+  "classe": "6e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 4,
+  "rangs": [
+   12,
+   13,
+   14,
+   15
+  ],
+  "u": "/ressources/sequentielles/6e-seq4-histoire.html"
  },
  {
   "id": "tle-a-seq4-histoire",
@@ -7893,6 +11550,34 @@
   "u": "/ressources/sequentielles/1re-d-seq5-histoire.html"
  },
  {
+  "id": "2nde-a-seq5-histoire",
+  "classe": "2nde A",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 5,
+  "rangs": [
+   17,
+   18,
+   19
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq5-histoire.html"
+ },
+ {
+  "id": "2nde-c-seq5-histoire",
+  "classe": "2nde C",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 5,
+  "rangs": [
+   16,
+   17,
+   18
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq5-histoire.html"
+ },
+ {
   "id": "3e-seq5-histoire",
   "classe": "3e",
   "m": "histoire",
@@ -7907,6 +11592,48 @@
    16
   ],
   "u": "/ressources/sequentielles/3e-seq5-histoire.html"
+ },
+ {
+  "id": "4e-seq5-histoire",
+  "classe": "4e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 5,
+  "rangs": [
+   13,
+   14,
+   15
+  ],
+  "u": "/ressources/sequentielles/4e-seq5-histoire.html"
+ },
+ {
+  "id": "5e-seq5-histoire",
+  "classe": "5e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 5,
+  "rangs": [
+   15,
+   16,
+   17
+  ],
+  "u": "/ressources/sequentielles/5e-seq5-histoire.html"
+ },
+ {
+  "id": "6e-seq5-histoire",
+  "classe": "6e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 5,
+  "rangs": [
+   16,
+   17,
+   18
+  ],
+  "u": "/ressources/sequentielles/6e-seq5-histoire.html"
  },
  {
   "id": "tle-a-seq5-histoire",
@@ -7966,6 +11693,33 @@
   "u": "/ressources/sequentielles/1re-d-seq6-histoire.html"
  },
  {
+  "id": "2nde-a-seq6-histoire",
+  "classe": "2nde A",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 6,
+  "rangs": [
+   20,
+   21
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq6-histoire.html"
+ },
+ {
+  "id": "2nde-c-seq6-histoire",
+  "classe": "2nde C",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 6,
+  "rangs": [
+   19,
+   20,
+   21
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq6-histoire.html"
+ },
+ {
   "id": "3e-seq6-histoire",
   "classe": "3e",
   "m": "histoire",
@@ -7981,6 +11735,47 @@
    22
   ],
   "u": "/ressources/sequentielles/3e-seq6-histoire.html"
+ },
+ {
+  "id": "4e-seq6-histoire",
+  "classe": "4e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 6,
+  "rangs": [
+   16,
+   17
+  ],
+  "u": "/ressources/sequentielles/4e-seq6-histoire.html"
+ },
+ {
+  "id": "5e-seq6-histoire",
+  "classe": "5e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 6,
+  "rangs": [
+   18,
+   19,
+   20
+  ],
+  "u": "/ressources/sequentielles/5e-seq6-histoire.html"
+ },
+ {
+  "id": "6e-seq6-histoire",
+  "classe": "6e",
+  "m": "histoire",
+  "mat": "histoire",
+  "matiere": "Histoire",
+  "seq": 6,
+  "rangs": [
+   19,
+   20,
+   21
+  ],
+  "u": "/ressources/sequentielles/6e-seq6-histoire.html"
  },
  {
   "id": "tle-a-seq6-histoire",
@@ -8149,6 +11944,23 @@
   "u": "/ressources/sequentielles/1re-a-seq1-geographie.html"
  },
  {
+  "id": "2nde-a-seq1-geographie",
+  "classe": "2nde A",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq1-geographie.html"
+ },
+ {
   "id": "3e-seq1-geographie",
   "classe": "3e",
   "m": "geographie",
@@ -8161,6 +11973,58 @@
    3
   ],
   "u": "/ressources/sequentielles/3e-seq1-geographie.html"
+ },
+ {
+  "id": "4e-seq1-geographie",
+  "classe": "4e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "u": "/ressources/sequentielles/4e-seq1-geographie.html"
+ },
+ {
+  "id": "5e-seq1-geographie",
+  "classe": "5e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "u": "/ressources/sequentielles/5e-seq1-geographie.html"
+ },
+ {
+  "id": "6e-seq1-geographie",
+  "classe": "6e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "u": "/ressources/sequentielles/6e-seq1-geographie.html"
  },
  {
   "id": "tle-a-seq1-geographie",
@@ -8222,6 +12086,23 @@
   "u": "/ressources/sequentielles/1re-a-seq2-geographie.html"
  },
  {
+  "id": "2nde-a-seq2-geographie",
+  "classe": "2nde A",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": 2,
+  "rangs": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq2-geographie.html"
+ },
+ {
   "id": "3e-seq2-geographie",
   "classe": "3e",
   "m": "geographie",
@@ -8235,6 +12116,57 @@
    7
   ],
   "u": "/ressources/sequentielles/3e-seq2-geographie.html"
+ },
+ {
+  "id": "4e-seq2-geographie",
+  "classe": "4e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": 2,
+  "rangs": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "u": "/ressources/sequentielles/4e-seq2-geographie.html"
+ },
+ {
+  "id": "5e-seq2-geographie",
+  "classe": "5e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": 2,
+  "rangs": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "u": "/ressources/sequentielles/5e-seq2-geographie.html"
+ },
+ {
+  "id": "6e-seq2-geographie",
+  "classe": "6e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": 2,
+  "rangs": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "u": "/ressources/sequentielles/6e-seq2-geographie.html"
  },
  {
   "id": "tle-a-seq2-geographie",
@@ -8334,6 +12266,22 @@
   "u": "/ressources/sequentielles/1re-a-seq3-geographie.html"
  },
  {
+  "id": "2nde-a-seq3-geographie",
+  "classe": "2nde A",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": 3,
+  "rangs": [
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq3-geographie.html"
+ },
+ {
   "id": "3e-seq3-geographie",
   "classe": "3e",
   "m": "geographie",
@@ -8347,6 +12295,52 @@
    11
   ],
   "u": "/ressources/sequentielles/3e-seq3-geographie.html"
+ },
+ {
+  "id": "4e-seq3-geographie",
+  "classe": "4e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": 3,
+  "rangs": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "u": "/ressources/sequentielles/4e-seq3-geographie.html"
+ },
+ {
+  "id": "5e-seq3-geographie",
+  "classe": "5e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": 3,
+  "rangs": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "u": "/ressources/sequentielles/5e-seq3-geographie.html"
+ },
+ {
+  "id": "6e-seq3-geographie",
+  "classe": "6e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": 3,
+  "rangs": [
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "u": "/ressources/sequentielles/6e-seq3-geographie.html"
  },
  {
   "id": "tle-a-seq3-geographie",
@@ -8418,6 +12412,21 @@
   "u": "/ressources/sequentielles/1re-a-seq4-geographie.html"
  },
  {
+  "id": "2nde-a-seq4-geographie",
+  "classe": "2nde A",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": 4,
+  "rangs": [
+   18,
+   19,
+   20,
+   21
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq4-geographie.html"
+ },
+ {
   "id": "3e-seq4-geographie",
   "classe": "3e",
   "m": "geographie",
@@ -8431,6 +12440,50 @@
    15
   ],
   "u": "/ressources/sequentielles/3e-seq4-geographie.html"
+ },
+ {
+  "id": "4e-seq4-geographie",
+  "classe": "4e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": 4,
+  "rangs": [
+   18,
+   19,
+   20
+  ],
+  "u": "/ressources/sequentielles/4e-seq4-geographie.html"
+ },
+ {
+  "id": "5e-seq4-geographie",
+  "classe": "5e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": 4,
+  "rangs": [
+   17,
+   18,
+   19
+  ],
+  "u": "/ressources/sequentielles/5e-seq4-geographie.html"
+ },
+ {
+  "id": "6e-seq4-geographie",
+  "classe": "6e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": 4,
+  "rangs": [
+   18,
+   19,
+   20,
+   21,
+   22
+  ],
+  "u": "/ressources/sequentielles/6e-seq4-geographie.html"
  },
  {
   "id": "tle-a-seq4-geographie",
@@ -8549,6 +12602,19 @@
   "u": "/ressources/sequentielles/3e-seq5-geographie.html"
  },
  {
+  "id": "4e-seq5-geographie",
+  "classe": "4e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": 5,
+  "rangs": [
+   21,
+   22
+  ],
+  "u": "/ressources/sequentielles/4e-seq5-geographie.html"
+ },
+ {
   "id": "tle-a-seq5-geographie",
   "classe": "Tle A",
   "m": "geographie",
@@ -8618,6 +12684,18 @@
    25
   ],
   "u": "/ressources/sequentielles/3e-seq6-geographie.html"
+ },
+ {
+  "id": "4e-seq6-geographie",
+  "classe": "4e",
+  "m": "geographie",
+  "mat": "geo",
+  "matiere": "Géographie",
+  "seq": 6,
+  "rangs": [
+   23
+  ],
+  "u": "/ressources/sequentielles/4e-seq6-geographie.html"
  },
  {
   "id": "tle-a-seq6-geographie",
@@ -8815,6 +12893,38 @@
   "u": "/ressources/sequentielles/1re-d-seq1-ecm.html"
  },
  {
+  "id": "2nde-a-seq1-ecm",
+  "classe": "2nde A",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq1-ecm.html"
+ },
+ {
+  "id": "2nde-c-seq1-ecm",
+  "classe": "2nde C",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq1-ecm.html"
+ },
+ {
   "id": "3e-seq1-ecm",
   "classe": "3e",
   "m": "ecm",
@@ -8828,6 +12938,53 @@
    4
   ],
   "u": "/ressources/sequentielles/3e-seq1-ecm.html"
+ },
+ {
+  "id": "4e-seq1-ecm",
+  "classe": "4e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "u": "/ressources/sequentielles/4e-seq1-ecm.html"
+ },
+ {
+  "id": "5e-seq1-ecm",
+  "classe": "5e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "u": "/ressources/sequentielles/5e-seq1-ecm.html"
+ },
+ {
+  "id": "6e-seq1-ecm",
+  "classe": "6e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "u": "/ressources/sequentielles/6e-seq1-ecm.html"
  },
  {
   "id": "tle-a-seq1-ecm",
@@ -8919,6 +13076,37 @@
   "u": "/ressources/sequentielles/1re-d-seq2-ecm.html"
  },
  {
+  "id": "2nde-a-seq2-ecm",
+  "classe": "2nde A",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 2,
+  "rangs": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq2-ecm.html"
+ },
+ {
+  "id": "2nde-c-seq2-ecm",
+  "classe": "2nde C",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 2,
+  "rangs": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq2-ecm.html"
+ },
+ {
   "id": "3e-seq2-ecm",
   "classe": "3e",
   "m": "ecm",
@@ -8931,6 +13119,51 @@
    7
   ],
   "u": "/ressources/sequentielles/3e-seq2-ecm.html"
+ },
+ {
+  "id": "4e-seq2-ecm",
+  "classe": "4e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 2,
+  "rangs": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "u": "/ressources/sequentielles/4e-seq2-ecm.html"
+ },
+ {
+  "id": "5e-seq2-ecm",
+  "classe": "5e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 2,
+  "rangs": [
+   5,
+   6,
+   7
+  ],
+  "u": "/ressources/sequentielles/5e-seq2-ecm.html"
+ },
+ {
+  "id": "6e-seq2-ecm",
+  "classe": "6e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 2,
+  "rangs": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "u": "/ressources/sequentielles/6e-seq2-ecm.html"
  },
  {
   "id": "tle-a-seq2-ecm",
@@ -9063,6 +13296,34 @@
   "u": "/ressources/sequentielles/1re-d-seq3-ecm.html"
  },
  {
+  "id": "2nde-a-seq3-ecm",
+  "classe": "2nde A",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 3,
+  "rangs": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq3-ecm.html"
+ },
+ {
+  "id": "2nde-c-seq3-ecm",
+  "classe": "2nde C",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 3,
+  "rangs": [
+   12,
+   13
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq3-ecm.html"
+ },
+ {
   "id": "3e-seq3-ecm",
   "classe": "3e",
   "m": "ecm",
@@ -9079,6 +13340,50 @@
    14
   ],
   "u": "/ressources/sequentielles/3e-seq3-ecm.html"
+ },
+ {
+  "id": "4e-seq3-ecm",
+  "classe": "4e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 3,
+  "rangs": [
+   12,
+   13
+  ],
+  "u": "/ressources/sequentielles/4e-seq3-ecm.html"
+ },
+ {
+  "id": "5e-seq3-ecm",
+  "classe": "5e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 3,
+  "rangs": [
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "u": "/ressources/sequentielles/5e-seq3-ecm.html"
+ },
+ {
+  "id": "6e-seq3-ecm",
+  "classe": "6e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 3,
+  "rangs": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "u": "/ressources/sequentielles/6e-seq3-ecm.html"
  },
  {
   "id": "tle-a-seq3-ecm",
@@ -9173,6 +13478,34 @@
   "u": "/ressources/sequentielles/1re-d-seq4-ecm.html"
  },
  {
+  "id": "2nde-a-seq4-ecm",
+  "classe": "2nde A",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 4,
+  "rangs": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq4-ecm.html"
+ },
+ {
+  "id": "2nde-c-seq4-ecm",
+  "classe": "2nde C",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 4,
+  "rangs": [
+   14,
+   15
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq4-ecm.html"
+ },
+ {
   "id": "3e-seq4-ecm",
   "classe": "3e",
   "m": "ecm",
@@ -9184,6 +13517,50 @@
    16
   ],
   "u": "/ressources/sequentielles/3e-seq4-ecm.html"
+ },
+ {
+  "id": "4e-seq4-ecm",
+  "classe": "4e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 4,
+  "rangs": [
+   14,
+   15
+  ],
+  "u": "/ressources/sequentielles/4e-seq4-ecm.html"
+ },
+ {
+  "id": "5e-seq4-ecm",
+  "classe": "5e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 4,
+  "rangs": [
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "u": "/ressources/sequentielles/5e-seq4-ecm.html"
+ },
+ {
+  "id": "6e-seq4-ecm",
+  "classe": "6e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 4,
+  "rangs": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "u": "/ressources/sequentielles/6e-seq4-ecm.html"
  },
  {
   "id": "tle-a-seq4-ecm",
@@ -9306,6 +13683,31 @@
   "u": "/ressources/sequentielles/1re-d-seq5-ecm.html"
  },
  {
+  "id": "2nde-a-seq5-ecm",
+  "classe": "2nde A",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 5,
+  "rangs": [
+   17
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq5-ecm.html"
+ },
+ {
+  "id": "2nde-c-seq5-ecm",
+  "classe": "2nde C",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 5,
+  "rangs": [
+   16,
+   17
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq5-ecm.html"
+ },
+ {
   "id": "3e-seq5-ecm",
   "classe": "3e",
   "m": "ecm",
@@ -9318,6 +13720,35 @@
    19
   ],
   "u": "/ressources/sequentielles/3e-seq5-ecm.html"
+ },
+ {
+  "id": "4e-seq5-ecm",
+  "classe": "4e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 5,
+  "rangs": [
+   16,
+   17,
+   18,
+   19
+  ],
+  "u": "/ressources/sequentielles/4e-seq5-ecm.html"
+ },
+ {
+  "id": "6e-seq5-ecm",
+  "classe": "6e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 5,
+  "rangs": [
+   17,
+   18,
+   19
+  ],
+  "u": "/ressources/sequentielles/6e-seq5-ecm.html"
  },
  {
   "id": "tle-a-seq5-ecm",
@@ -9369,6 +13800,30 @@
   "u": "/ressources/sequentielles/1re-d-seq6-ecm.html"
  },
  {
+  "id": "2nde-a-seq6-ecm",
+  "classe": "2nde A",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 6,
+  "rangs": [
+   18
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq6-ecm.html"
+ },
+ {
+  "id": "2nde-c-seq6-ecm",
+  "classe": "2nde C",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 6,
+  "rangs": [
+   18
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq6-ecm.html"
+ },
+ {
   "id": "3e-seq6-ecm",
   "classe": "3e",
   "m": "ecm",
@@ -9380,6 +13835,35 @@
    21
   ],
   "u": "/ressources/sequentielles/3e-seq6-ecm.html"
+ },
+ {
+  "id": "4e-seq6-ecm",
+  "classe": "4e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 6,
+  "rangs": [
+   20,
+   21,
+   22,
+   23
+  ],
+  "u": "/ressources/sequentielles/4e-seq6-ecm.html"
+ },
+ {
+  "id": "6e-seq6-ecm",
+  "classe": "6e",
+  "m": "ecm",
+  "mat": "ecm",
+  "matiere": "Éducation à la citoyenneté et à la morale",
+  "seq": 6,
+  "rangs": [
+   20,
+   21,
+   22
+  ],
+  "u": "/ressources/sequentielles/6e-seq6-ecm.html"
  },
  {
   "id": "tle-a-seq6-ecm",
@@ -9573,6 +14057,22 @@
   "u": "/ressources/sequentielles/1re-a-seq1-philosophie.html"
  },
  {
+  "id": "2nde-a-seq1-philosophie",
+  "classe": "2nde A",
+  "m": "philosophie",
+  "mat": "philo",
+  "matiere": "Philosophie",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq1-philosophie.html"
+ },
+ {
   "id": "tle-a-seq1-philosophie",
   "classe": "Tle A",
   "m": "philosophie",
@@ -9635,6 +14135,22 @@
    9
   ],
   "u": "/ressources/sequentielles/1re-a-seq2-philosophie.html"
+ },
+ {
+  "id": "2nde-a-seq2-philosophie",
+  "classe": "2nde A",
+  "m": "philosophie",
+  "mat": "philo",
+  "matiere": "Philosophie",
+  "seq": 2,
+  "rangs": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq2-philosophie.html"
  },
  {
   "id": "tle-a-seq2-philosophie",
@@ -9739,6 +14255,22 @@
    14
   ],
   "u": "/ressources/sequentielles/1re-d-seq3-philosophie.html"
+ },
+ {
+  "id": "2nde-a-seq3-philosophie",
+  "classe": "2nde A",
+  "m": "philosophie",
+  "mat": "philo",
+  "matiere": "Philosophie",
+  "seq": 3,
+  "rangs": [
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq3-philosophie.html"
  },
  {
   "id": "tle-a-seq3-philosophie",
@@ -9846,6 +14378,22 @@
    19
   ],
   "u": "/ressources/sequentielles/1re-d-seq4-philosophie.html"
+ },
+ {
+  "id": "2nde-a-seq4-philosophie",
+  "classe": "2nde A",
+  "m": "philosophie",
+  "mat": "philo",
+  "matiere": "Philosophie",
+  "seq": 4,
+  "rangs": [
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq4-philosophie.html"
  },
  {
   "id": "tle-a-seq4-philosophie",
@@ -10236,6 +14784,41 @@
   "u": "/ressources/sequentielles/1re-d-seq1-informatique.html"
  },
  {
+  "id": "2nde-a-seq1-informatique",
+  "classe": "2nde A",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq1-informatique.html"
+ },
+ {
+  "id": "2nde-c-seq1-informatique",
+  "classe": "2nde C",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq1-informatique.html"
+ },
+ {
   "id": "3e-seq1-informatique",
   "classe": "3e",
   "m": "informatique",
@@ -10253,6 +14836,61 @@
    8
   ],
   "u": "/ressources/sequentielles/3e-seq1-informatique.html"
+ },
+ {
+  "id": "4e-seq1-informatique",
+  "classe": "4e",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "u": "/ressources/sequentielles/4e-seq1-informatique.html"
+ },
+ {
+  "id": "5e-seq1-informatique",
+  "classe": "5e",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "u": "/ressources/sequentielles/5e-seq1-informatique.html"
+ },
+ {
+  "id": "6e-seq1-informatique",
+  "classe": "6e",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "u": "/ressources/sequentielles/6e-seq1-informatique.html"
  },
  {
   "id": "tle-a-seq1-informatique",
@@ -10356,6 +14994,41 @@
   "u": "/ressources/sequentielles/1re-d-seq2-informatique.html"
  },
  {
+  "id": "2nde-a-seq2-informatique",
+  "classe": "2nde A",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 2,
+  "rangs": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq2-informatique.html"
+ },
+ {
+  "id": "2nde-c-seq2-informatique",
+  "classe": "2nde C",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 2,
+  "rangs": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq2-informatique.html"
+ },
+ {
   "id": "3e-seq2-informatique",
   "classe": "3e",
   "m": "informatique",
@@ -10371,6 +15044,60 @@
    14
   ],
   "u": "/ressources/sequentielles/3e-seq2-informatique.html"
+ },
+ {
+  "id": "4e-seq2-informatique",
+  "classe": "4e",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 2,
+  "rangs": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "u": "/ressources/sequentielles/4e-seq2-informatique.html"
+ },
+ {
+  "id": "5e-seq2-informatique",
+  "classe": "5e",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 2,
+  "rangs": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "u": "/ressources/sequentielles/5e-seq2-informatique.html"
+ },
+ {
+  "id": "6e-seq2-informatique",
+  "classe": "6e",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 2,
+  "rangs": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "u": "/ressources/sequentielles/6e-seq2-informatique.html"
  },
  {
   "id": "tle-a-seq2-informatique",
@@ -10478,6 +15205,37 @@
   "u": "/ressources/sequentielles/1re-d-seq3-informatique.html"
  },
  {
+  "id": "2nde-a-seq3-informatique",
+  "classe": "2nde A",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 3,
+  "rangs": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq3-informatique.html"
+ },
+ {
+  "id": "2nde-c-seq3-informatique",
+  "classe": "2nde C",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 3,
+  "rangs": [
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq3-informatique.html"
+ },
+ {
   "id": "3e-seq3-informatique",
   "classe": "3e",
   "m": "informatique",
@@ -10492,6 +15250,47 @@
    19
   ],
   "u": "/ressources/sequentielles/3e-seq3-informatique.html"
+ },
+ {
+  "id": "4e-seq3-informatique",
+  "classe": "4e",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 3,
+  "rangs": [
+   15,
+   16,
+   17
+  ],
+  "u": "/ressources/sequentielles/4e-seq3-informatique.html"
+ },
+ {
+  "id": "5e-seq3-informatique",
+  "classe": "5e",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 3,
+  "rangs": [
+   17,
+   18
+  ],
+  "u": "/ressources/sequentielles/5e-seq3-informatique.html"
+ },
+ {
+  "id": "6e-seq3-informatique",
+  "classe": "6e",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 3,
+  "rangs": [
+   14,
+   15,
+   16
+  ],
+  "u": "/ressources/sequentielles/6e-seq3-informatique.html"
  },
  {
   "id": "tle-a-seq3-informatique",
@@ -10589,6 +15388,37 @@
   "u": "/ressources/sequentielles/1re-d-seq4-informatique.html"
  },
  {
+  "id": "2nde-a-seq4-informatique",
+  "classe": "2nde A",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 4,
+  "rangs": [
+   17,
+   18,
+   19,
+   20
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq4-informatique.html"
+ },
+ {
+  "id": "2nde-c-seq4-informatique",
+  "classe": "2nde C",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 4,
+  "rangs": [
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq4-informatique.html"
+ },
+ {
   "id": "3e-seq4-informatique",
   "classe": "3e",
   "m": "informatique",
@@ -10602,6 +15432,47 @@
    23
   ],
   "u": "/ressources/sequentielles/3e-seq4-informatique.html"
+ },
+ {
+  "id": "4e-seq4-informatique",
+  "classe": "4e",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 4,
+  "rangs": [
+   18,
+   19,
+   20
+  ],
+  "u": "/ressources/sequentielles/4e-seq4-informatique.html"
+ },
+ {
+  "id": "5e-seq4-informatique",
+  "classe": "5e",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 4,
+  "rangs": [
+   19,
+   20
+  ],
+  "u": "/ressources/sequentielles/5e-seq4-informatique.html"
+ },
+ {
+  "id": "6e-seq4-informatique",
+  "classe": "6e",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 4,
+  "rangs": [
+   17,
+   18,
+   19
+  ],
+  "u": "/ressources/sequentielles/6e-seq4-informatique.html"
  },
  {
   "id": "tle-a-seq4-informatique",
@@ -10697,6 +15568,34 @@
   "u": "/ressources/sequentielles/1re-d-seq5-informatique.html"
  },
  {
+  "id": "2nde-a-seq5-informatique",
+  "classe": "2nde A",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 5,
+  "rangs": [
+   21,
+   22,
+   23,
+   24
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq5-informatique.html"
+ },
+ {
+  "id": "2nde-c-seq5-informatique",
+  "classe": "2nde C",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 5,
+  "rangs": [
+   25,
+   26
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq5-informatique.html"
+ },
+ {
   "id": "3e-seq5-informatique",
   "classe": "3e",
   "m": "informatique",
@@ -10710,6 +15609,52 @@
    27
   ],
   "u": "/ressources/sequentielles/3e-seq5-informatique.html"
+ },
+ {
+  "id": "4e-seq5-informatique",
+  "classe": "4e",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 5,
+  "rangs": [
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "u": "/ressources/sequentielles/4e-seq5-informatique.html"
+ },
+ {
+  "id": "5e-seq5-informatique",
+  "classe": "5e",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 5,
+  "rangs": [
+   21,
+   22,
+   23,
+   24
+  ],
+  "u": "/ressources/sequentielles/5e-seq5-informatique.html"
+ },
+ {
+  "id": "6e-seq5-informatique",
+  "classe": "6e",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 5,
+  "rangs": [
+   20,
+   21,
+   22,
+   23
+  ],
+  "u": "/ressources/sequentielles/6e-seq5-informatique.html"
  },
  {
   "id": "tle-a-seq5-informatique",
@@ -10812,6 +15757,34 @@
   "u": "/ressources/sequentielles/1re-d-seq6-informatique.html"
  },
  {
+  "id": "2nde-a-seq6-informatique",
+  "classe": "2nde A",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 6,
+  "rangs": [
+   25,
+   26,
+   27,
+   28
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq6-informatique.html"
+ },
+ {
+  "id": "2nde-c-seq6-informatique",
+  "classe": "2nde C",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 6,
+  "rangs": [
+   27,
+   28
+  ],
+  "u": "/ressources/sequentielles/2nde-c-seq6-informatique.html"
+ },
+ {
   "id": "3e-seq6-informatique",
   "classe": "3e",
   "m": "informatique",
@@ -10823,6 +15796,50 @@
    29
   ],
   "u": "/ressources/sequentielles/3e-seq6-informatique.html"
+ },
+ {
+  "id": "4e-seq6-informatique",
+  "classe": "4e",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 6,
+  "rangs": [
+   26,
+   27,
+   28,
+   29
+  ],
+  "u": "/ressources/sequentielles/4e-seq6-informatique.html"
+ },
+ {
+  "id": "5e-seq6-informatique",
+  "classe": "5e",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 6,
+  "rangs": [
+   25,
+   26,
+   27,
+   28
+  ],
+  "u": "/ressources/sequentielles/5e-seq6-informatique.html"
+ },
+ {
+  "id": "6e-seq6-informatique",
+  "classe": "6e",
+  "m": "informatique",
+  "mat": "info",
+  "matiere": "Informatique",
+  "seq": 6,
+  "rangs": [
+   24,
+   25,
+   26
+  ],
+  "u": "/ressources/sequentielles/6e-seq6-informatique.html"
  },
  {
   "id": "tle-a-seq6-informatique",
@@ -11041,6 +16058,23 @@
   "u": "/ressources/sequentielles/1re-a-seq1-espagnol.html"
  },
  {
+  "id": "2nde-a-seq1-espagnol",
+  "classe": "2nde A",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq1-espagnol.html"
+ },
+ {
   "id": "3e-seq1-espagnol",
   "classe": "3e",
   "m": "espagnol",
@@ -11054,6 +16088,21 @@
    4
   ],
   "u": "/ressources/sequentielles/3e-seq1-espagnol.html"
+ },
+ {
+  "id": "4e-seq1-espagnol",
+  "classe": "4e",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "u": "/ressources/sequentielles/4e-seq1-espagnol.html"
  },
  {
   "id": "tle-a-seq1-espagnol",
@@ -11088,6 +16137,23 @@
   "u": "/ressources/sequentielles/1re-a-seq2-espagnol.html"
  },
  {
+  "id": "2nde-a-seq2-espagnol",
+  "classe": "2nde A",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": 2,
+  "rangs": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq2-espagnol.html"
+ },
+ {
   "id": "3e-seq2-espagnol",
   "classe": "3e",
   "m": "espagnol",
@@ -11100,6 +16166,21 @@
    7
   ],
   "u": "/ressources/sequentielles/3e-seq2-espagnol.html"
+ },
+ {
+  "id": "4e-seq2-espagnol",
+  "classe": "4e",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": 2,
+  "rangs": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "u": "/ressources/sequentielles/4e-seq2-espagnol.html"
  },
  {
   "id": "tle-a-seq2-espagnol",
@@ -11175,6 +16256,26 @@
   "u": "/ressources/sequentielles/1re-a-seq3-espagnol.html"
  },
  {
+  "id": "2nde-a-seq3-espagnol",
+  "classe": "2nde A",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": 3,
+  "rangs": [
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq3-espagnol.html"
+ },
+ {
   "id": "3e-seq3-espagnol",
   "classe": "3e",
   "m": "espagnol",
@@ -11187,6 +16288,21 @@
    10
   ],
   "u": "/ressources/sequentielles/3e-seq3-espagnol.html"
+ },
+ {
+  "id": "4e-seq3-espagnol",
+  "classe": "4e",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": 3,
+  "rangs": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "u": "/ressources/sequentielles/4e-seq3-espagnol.html"
  },
  {
   "id": "tle-a-seq3-espagnol",
@@ -11221,6 +16337,26 @@
   "u": "/ressources/sequentielles/1re-a-seq4-espagnol.html"
  },
  {
+  "id": "2nde-a-seq4-espagnol",
+  "classe": "2nde A",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": 4,
+  "rangs": [
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq4-espagnol.html"
+ },
+ {
   "id": "3e-seq4-espagnol",
   "classe": "3e",
   "m": "espagnol",
@@ -11233,6 +16369,21 @@
    13
   ],
   "u": "/ressources/sequentielles/3e-seq4-espagnol.html"
+ },
+ {
+  "id": "4e-seq4-espagnol",
+  "classe": "4e",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": 4,
+  "rangs": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "u": "/ressources/sequentielles/4e-seq4-espagnol.html"
  },
  {
   "id": "tle-a-seq4-espagnol",
@@ -11312,6 +16463,20 @@
   "u": "/ressources/sequentielles/1re-a-seq5-espagnol.html"
  },
  {
+  "id": "2nde-a-seq5-espagnol",
+  "classe": "2nde A",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": 5,
+  "rangs": [
+   31,
+   32,
+   33
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq5-espagnol.html"
+ },
+ {
   "id": "3e-seq5-espagnol",
   "classe": "3e",
   "m": "espagnol",
@@ -11323,6 +16488,19 @@
    15
   ],
   "u": "/ressources/sequentielles/3e-seq5-espagnol.html"
+ },
+ {
+  "id": "4e-seq5-espagnol",
+  "classe": "4e",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": 5,
+  "rangs": [
+   17,
+   18
+  ],
+  "u": "/ressources/sequentielles/4e-seq5-espagnol.html"
  },
  {
   "id": "1re-a-seq6-espagnol",
@@ -11337,6 +16515,19 @@
   "u": "/ressources/sequentielles/1re-a-seq6-espagnol.html"
  },
  {
+  "id": "2nde-a-seq6-espagnol",
+  "classe": "2nde A",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": 6,
+  "rangs": [
+   34,
+   35
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq6-espagnol.html"
+ },
+ {
   "id": "3e-seq6-espagnol",
   "classe": "3e",
   "m": "espagnol",
@@ -11347,6 +16538,18 @@
    16
   ],
   "u": "/ressources/sequentielles/3e-seq6-espagnol.html"
+ },
+ {
+  "id": "4e-seq6-espagnol",
+  "classe": "4e",
+  "m": "espagnol",
+  "mat": "espagnol",
+  "matiere": "Espagnol",
+  "seq": 6,
+  "rangs": [
+   19
+  ],
+  "u": "/ressources/sequentielles/4e-seq6-espagnol.html"
  },
  {
   "id": "3e-blanc-t3-1-espagnol",
@@ -11464,6 +16667,22 @@
   "u": "/ressources/sequentielles/1re-a-seq1-allemand.html"
  },
  {
+  "id": "2nde-a-seq1-allemand",
+  "classe": "2nde A",
+  "m": "allemand",
+  "mat": "allemand",
+  "matiere": "Allemand",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq1-allemand.html"
+ },
+ {
   "id": "3e-seq1-allemand",
   "classe": "3e",
   "m": "allemand",
@@ -11478,6 +16697,24 @@
    5
   ],
   "u": "/ressources/sequentielles/3e-seq1-allemand.html"
+ },
+ {
+  "id": "4e-seq1-allemand",
+  "classe": "4e",
+  "m": "allemand",
+  "mat": "allemand",
+  "matiere": "Allemand",
+  "seq": 1,
+  "rangs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "u": "/ressources/sequentielles/4e-seq1-allemand.html"
  },
  {
   "id": "tle-a-seq1-allemand",
@@ -11515,6 +16752,22 @@
   "u": "/ressources/sequentielles/1re-a-seq2-allemand.html"
  },
  {
+  "id": "2nde-a-seq2-allemand",
+  "classe": "2nde A",
+  "m": "allemand",
+  "mat": "allemand",
+  "matiere": "Allemand",
+  "seq": 2,
+  "rangs": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq2-allemand.html"
+ },
+ {
   "id": "3e-seq2-allemand",
   "classe": "3e",
   "m": "allemand",
@@ -11529,6 +16782,23 @@
    10
   ],
   "u": "/ressources/sequentielles/3e-seq2-allemand.html"
+ },
+ {
+  "id": "4e-seq2-allemand",
+  "classe": "4e",
+  "m": "allemand",
+  "mat": "allemand",
+  "matiere": "Allemand",
+  "seq": 2,
+  "rangs": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "u": "/ressources/sequentielles/4e-seq2-allemand.html"
  },
  {
   "id": "tle-a-seq2-allemand",
@@ -11566,6 +16836,29 @@
   "u": "/ressources/sequentielles/1re-a-seq3-allemand.html"
  },
  {
+  "id": "2nde-a-seq3-allemand",
+  "classe": "2nde A",
+  "m": "allemand",
+  "mat": "allemand",
+  "matiere": "Allemand",
+  "seq": 3,
+  "rangs": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq3-allemand.html"
+ },
+ {
   "id": "3e-seq3-allemand",
   "classe": "3e",
   "m": "allemand",
@@ -11586,6 +16879,29 @@
    21
   ],
   "u": "/ressources/sequentielles/3e-seq3-allemand.html"
+ },
+ {
+  "id": "4e-seq3-allemand",
+  "classe": "4e",
+  "m": "allemand",
+  "mat": "allemand",
+  "matiere": "Allemand",
+  "seq": 3,
+  "rangs": [
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "u": "/ressources/sequentielles/4e-seq3-allemand.html"
  },
  {
   "id": "tle-a-seq3-allemand",
@@ -11616,6 +16932,29 @@
   "u": "/ressources/sequentielles/1re-a-seq4-allemand.html"
  },
  {
+  "id": "2nde-a-seq4-allemand",
+  "classe": "2nde A",
+  "m": "allemand",
+  "mat": "allemand",
+  "matiere": "Allemand",
+  "seq": 4,
+  "rangs": [
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34
+  ],
+  "u": "/ressources/sequentielles/2nde-a-seq4-allemand.html"
+ },
+ {
   "id": "3e-seq4-allemand",
   "classe": "3e",
   "m": "allemand",
@@ -11636,6 +16975,28 @@
    32
   ],
   "u": "/ressources/sequentielles/3e-seq4-allemand.html"
+ },
+ {
+  "id": "4e-seq4-allemand",
+  "classe": "4e",
+  "m": "allemand",
+  "mat": "allemand",
+  "matiere": "Allemand",
+  "seq": 4,
+  "rangs": [
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36
+  ],
+  "u": "/ressources/sequentielles/4e-seq4-allemand.html"
  },
  {
   "id": "tle-a-seq4-allemand",
@@ -11692,6 +17053,29 @@
   "u": "/ressources/sequentielles/3e-seq5-allemand.html"
  },
  {
+  "id": "4e-seq5-allemand",
+  "classe": "4e",
+  "m": "allemand",
+  "mat": "allemand",
+  "matiere": "Allemand",
+  "seq": 5,
+  "rangs": [
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48
+  ],
+  "u": "/ressources/sequentielles/4e-seq5-allemand.html"
+ },
+ {
   "id": "tle-a-seq5-allemand",
   "classe": "Tle A",
   "m": "allemand",
@@ -11736,6 +17120,28 @@
    54
   ],
   "u": "/ressources/sequentielles/3e-seq6-allemand.html"
+ },
+ {
+  "id": "4e-seq6-allemand",
+  "classe": "4e",
+  "m": "allemand",
+  "mat": "allemand",
+  "matiere": "Allemand",
+  "seq": 6,
+  "rangs": [
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59
+  ],
+  "u": "/ressources/sequentielles/4e-seq6-allemand.html"
  },
  {
   "id": "tle-a-seq6-allemand",

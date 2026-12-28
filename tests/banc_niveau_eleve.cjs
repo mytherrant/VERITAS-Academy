@@ -90,7 +90,7 @@ v(e.packSeq > 0 && e.packSeq <= e.nSeq && e.packBlanc <= e.nBlanc, 'le pack ne c
 e = ent('Tle D', 'svt', 3);
 v(e.seq && /séquence 3/i.test(e.seq.it.ti) && e.blanc && e.annale && e.annale.it.an, 'Tle D SVT, séquence 3 : épreuve de la séquence, examen blanc et sujet officiel (lot 3, 22/12/2026)');
 e = ent('6e', 'francais', 3);
-v(!e.seq && !e.blanc && !e.annale, '6e : aucune épreuve proposée quand le catalogue n\'en a pas');
+v(e.seq && /séquence 3/i.test(e.seq.it.ti) && !e.blanc && !e.annale, '6e français, séquence 3 : épreuve de la séquence (classes intermédiaires, 23/12/2026) ; ni examen blanc ni sujet officiel, rien d\'inventé');
 let liens = 0, morts = [];
 A.CLASSES.forEach(c => N.domaines(c).forEach(d => N.DOMAINES[d].mats.forEach(m => { const x = ent(c, m, 3);
   ['seq', 'blanc', 'annale'].forEach(k => { if (x[k]) { liens++; const u = x[k].it.u.split(/[?#]/)[0]; if (/^\/(?!app\.html)/.test(u) && !fs.existsSync(path.join(__dirname, '..', u))) morts.push(u); } }); })));

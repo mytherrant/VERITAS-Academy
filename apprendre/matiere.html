@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="../VERITAS_favicon_512.png">
 <link rel="preload" href="/assets/polices/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="apprendre.css?v=s20261224f">
+<link rel="stylesheet" href="apprendre.css?v=s20261226h">
 <link rel="stylesheet" href="/assets/panneaux-abo.css?v=20261208i">
 <link rel="stylesheet" href="jeu.css?v=20261112v">
 <link rel="stylesheet" href="modele.css?v=20261120a">
@@ -72,6 +72,15 @@ html:root body .ouj .ouj-u li::before{content:"";position:absolute;left:5px;top:
 html:root body .ouj .ouj-u a{color:#001136;text-decoration:none}
 html:root body .ouj .ouj-u a:hover{color:#1E499B;text-decoration:underline;text-underline-offset:3px}
 html:root body .ouj :is(.ouj-plus,.ouj-n){margin-left:24px}
+/* ── Ligne du programme sans leçon : elle s'ouvre sur ce qui aide (26/12/2026) ── */
+.att>summary{list-style:none;cursor:pointer}.att>summary::-webkit-details-marker{display:none}
+.att>summary:focus-visible{outline:3px solid #1E499B;outline-offset:2px;border-radius:8px}
+.att[open] .chev{transform:rotate(90deg)}
+.att-c{display:none;margin:0 0 14px 42px;font:400 15px/1.55 var(--sans);color:#33384A}
+.lgw:has(>.att[open]) .att-c{display:block}
+.att-c p{margin:0 0 6px}.att-c ul{margin:0;padding:0 0 0 20px}.att-c li{padding:4px 0}
+.att-c a{color:#1E499B;text-underline-offset:3px}
+html:root body .lg .et.rev{color:#1E499B!important;font-weight:600!important}
 </style>
 <link rel="stylesheet" href="relief3d.css?v=s20261216b">
 </head>
@@ -88,13 +97,14 @@ html:root body .ouj :is(.ouj-plus,.ouj-n){margin-left:24px}
 <script src="/api/apprendre_config.php"></script>
 <script src="scenes.js?v=s20261223a"></script>
 <script src="progressions.js?v=20261225s"></script>
-<script src="leger.js?v=20261226a" data-mode="classe" data-lecons="lecons.js?v=20261226a" data-charge="charge.js?v=7f57387c"></script>
-<script src="ressources.js?v=20261222q"></script>
+<script src="leger.js?v=r20261226d" data-mode="classe" data-lecons="lecons.js?v=r20261226d" data-charge="charge.js?v=r20261226d"></script>
+<script src="ressources.js?v=r20261226b"></script>
 <script src="atelier.js?v=20261110a"></script>
-<script src="commun.js?v=z20261221t"></script>
+<script src="acces.js?v=r20261226b"></script>
+<script src="commun.js?v=r20261226b"></script>
 <script src="jeu.js?v=20261215a"></script>
 <script src="tuteur.js?v=s20261208pm"></script>
-<script src="calendrier.js?v=s20261225s"></script>
+<script src="calendrier.js?v=s20261226a"></script>
 <script>
 (function(){
   "use strict";
@@ -125,11 +135,23 @@ html:root body .ouj :is(.ouj-plus,.ouj-n){margin-left:24px}
   var TRIM={"Premier trimestre":PAL[0],"Deuxième trimestre":PAL[1],"Troisième trimestre":PAL[2]};
   function teinte(p){return '--k:'+p[0]+';--kp:'+p[1]}
   var chev='<span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>';
-  function ligne(l){var k=red[l[0]]; var et=k?(lus[k]?'<span class="et lu">'+(qz[k]?'Quiz '+qz[k][0]+'/'+qz[k][1]:'Lue')+'</span>':(LE[k].verrou?'<span class="et red">Aperçu</span>':'<span class="et libre">Gratuit</span>')):'<span class="et av">Bientôt</span>';
-    var rs=A.resLecon(c,M.id,l[0]); if(!k&&rs.length) et='';
+  /* 26/12/2026 « leçons grisées qui ne s'ouvrent pas » (Jacques) : une ligne du programme sans leçon s'ouvre quand même.
+     Compte rendu, remédiation : séance sur ta copie, on propose les leçons du chapitre à revoir. Sinon : la leçon n'est pas
+     encore en ligne, on le dit et on donne ce qui existe (ressources de la ligne, leçons voisines). */
+  var chapDe={}; chaps.forEach(function(ch,i){ch[1].forEach(function(l){chapDe[l[0]]=i})});
+  function voisines(n){var i=chapDe[n],o=[],vus={},j,f=function(ch){if(ch)ch[1].forEach(function(l){var k=red[l[0]];if(k&&!vus[k]){vus[k]=1;o.push([Math.abs(l[0]-n),k])}})};
+    f(chaps[i]); for(j=1;o.length<3&&j<chaps.length;j++){f(chaps[i-j]); if(o.length<3) f(chaps[i+j])}
+    return o.sort(function(a,b){return a[0]-b[0]}).slice(0,4).map(function(x){return x[1]})}
+  function attente(l,tl,rs){
+    var rem=/rem[ée]diation|^compte[- ]rendu( et|$)/i.test(tl)&&!/integration activities/i.test(tl), v=voisines(l[0]);
+    var txt=rem?'<b>Séance de classe sur ta copie corrigée.</b> Relève tes erreurs, classe-les (sens, langue, méthode)'+(v.length?', puis reprends les leçons où tu as perdu des points et refais leur quiz :':' et corrige chacune en une phrase juste.'):'<b>Cette leçon n’est pas encore en ligne.</b> '+(rs.length?'En attendant, les ressources ci-dessus portent sur ce sujet. ':'')+(v.length?'Tu peux avancer avec ces leçons :':'');
+    return '<div class="lgw" id="l'+l[0]+'"><details class="att"><summary class="lg"><span class="n">'+(l[0]||"")+'</span><span class="t">'+esc(tl)+'</span><span class="et '+(rem?'rev':'av')+'">'+(rem?'À revoir':'À venir')+'</span>'+chev+'</summary></details>'+A.pastilles(rs)+'<div class="att-c"><p>'+txt+'</p>'+(v.length?'<ul>'+v.map(function(k){return '<li><a href="lecon.html?id='+k+'">'+esc(LE[k].titre)+'</a></li>'}).join("")+'</ul>':'')+'</div></div>'}
+  function ligne(l){var k=red[l[0]]; var et=!k?'':(lus[k]?'<span class="et lu">'+(qz[k]?'Quiz '+qz[k][0]+'/'+qz[k][1]:'Lue')+'</span>':(LE[k].verrou?'<span class="et red">Aperçu</span>':'<span class="et libre">Gratuit</span>'));
+    var rs=A.resLecon(c,M.id,l[0]);
     var tl=A.titreL(l[1]); if(!tl) return '';
+    if(!k) return attente(l,tl,rs);
     var corps='<span class="n">'+(l[0]||"")+'</span><span class="t">'+esc(tl)+'</span>'+et;
-    return '<div class="lgw" id="l'+l[0]+'">'+(k?'<a class="lg r" href="lecon.html?id='+k+'">'+corps+chev+'</a>':'<div class="lg">'+corps+'</div>')+A.pastilles(rs)+'</div>'}
+    return '<div class="lgw" id="l'+l[0]+'">'+'<a class="lg r" href="lecon.html?id='+k+'">'+corps+chev+'</a>'+A.pastilles(rs)+'</div>'}
   function rendu(filtre){
     var n=0;
     $("#liste").innerHTML=chaps.map(function(ch,i){
@@ -141,7 +163,7 @@ html:root body .ouj :is(.ouj-plus,.ouj-n){margin-left:24px}
     /* « trop touffu » : 5 leçons par chapitre, le reste derrière « Voir plus » (sauf arrivée sur une leçon précise) */
     if(!/^#l\d+$/.test(location.hash)&&!filtre) $$("#liste .lst").forEach(function(l){
       /* 14/11/2026 : on montre d'abord ce qui s'ouvre (leçon rédigée, ressource liée) ; un chapitre sans rien d'ouvrable garde ses 3 premières lignes. */
-      var ouv=function(e){return !!e.querySelector("a")}, n=[].filter.call(l.children,ouv).length;
+      var ouv=function(e){return !!e.querySelector("a.lg,.res-pa a")}, n=[].filter.call(l.children,ouv).length;
       A.replier(l,n?5:3,"chapitre",n?ouv:null)});
   }
   var nres=A.resDeMatiere(c,M.id).length;

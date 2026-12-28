@@ -15,7 +15,9 @@
       .then(function (r) { return r.json(); });
   }
   function fusionner(L, s) {
-    L.parties = [L.parties[0]].concat(s.parties || []);
+    /* les animations (VRT_A, code public) restent attachées aux parties de l'aperçu : on les reporte */
+    var av = L.parties;
+    L.parties = [av[0]].concat((s.parties || []).map(function (p, i) { var o = av[i + 1]; if (o && o.anim && !p.anim) { p.anim = o.anim; p.animT = o.animT; } return p; }));
     L.revision = s.revision || []; L.exo = s.exo || ""; L.quiz = s.quiz || []; L.verrou = false;
     /* leçon approfondie (16/11/2026) : la situation résolue n'existe que dans la suite payante */
     if (s.denouement) L.denouement = s.denouement;

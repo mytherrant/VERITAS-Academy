@@ -218,16 +218,8 @@
   }
   var SIGNES = [["Ne peut plus téter ni boire", "biberon"], ["Vomit tout ce qu'il prend", "vomit"], ["Convulsions", "conv"], ["Anormalement mou, somnolent", "mou"], ["Respire très vite, creusement sous les côtes", "resp"], ["Forte fièvre ou corps froid", "fievre"], ["Diarrhée, yeux enfoncés, pli cutané", "pli"], ["Peau ou yeux jaunes (jaunisse)", "jaune"]];
   function table3D() {
-    var o = [];
-    o.push({ f: "boite", c: [0, -10, 0], d: [460, 8, 240], coul: "#7A4A22", dessus: "#A8703A" });
-    o.push({ f: "boite", c: [-110, -2, -10], d: [100, 6, 140], coul: "#2E7D32", dessus: "#3E9B44", div: false });
-    o.push({ f: "boite", c: [-110, 4, -10], d: [86, 1, 120], coul: "#F4EFE4", div: false });
-    o.push({ f: "boite", c: [-110, 5, -40], d: [60, 1, 6], coul: "#C62828", div: false });
-    o.push({ f: "cylindre", c: [30, -2, 20], r: 16, h: 70, n: 22, coul: "#E8F4FA", dessus: "#FFFFFF", op: 0.85 });
-    o.push({ f: "cylindre", c: [30, 68, 20], r: 12, r2: 5, h: 22, n: 18, coul: "#E3C79C" });
-    o.push({ f: "cylindre", c: [130, 2, -40], r: 3.5, h: 90, n: 10, axe: "x", coul: "#E8F4FA", op: 0.9 });
-    o.push({ f: "sphere", c: [130, 6, -40], r: 4.5, coul: "#C62828" });
-    o.push({ f: "boite", c: [130, -2, 60], d: [80, 14, 50], coul: "#C2540A", dessus: "#F2994A", div: false });
+    var i, o = [{ f: "boite", c: [0, -7, 0], d: [460, 10, 240], coul: "#A8703A", mat: 19 }, { f: "livre", c: [-110, -2, -10], l: 92, p: 128, e: 6, coul: "#2C7A45", angle: 8 }];
+    o.push({ f: "biberon", c: [20, -2, 26] }, { f: "thermometre", c: [130, -2, -56], angle: -10, t: 0.9 }, { f: "pagne", c: [130, -2, 40], angle: 6 });
     return o;
   }
   remplacer("1re-esf-alarme", {
@@ -281,7 +273,7 @@
       { t: "Que faire ?", html: partie(EA_OLD, 2),
         planches: [{ type: "3d", titre: "Ce qu'on emporte au centre de santé", legende: "Tourne la table : le carnet de santé (vert), le lait maternel tiré dans un biberon propre pour continuer à faire boire si l'enfant avale, un thermomètre et un pagne pour couvrir l'enfant, sans le surcouvrir s'il a de la fièvre.",
           modele: { h: 300, rx: -24, ry: 22, echelle: 1, alt: "Carnet de santé vert, biberon, thermomètre et pagne sur une table", objets: table3D(),
-            etiquettes: [{ p: [-110, 8, -10], t: "Carnet de santé" }, { p: [30, 92, 20], t: "Biberon de lait maternel" }, { p: [175, 6, -40], t: "Thermomètre", cote: "d" }, { p: [130, 14, 60], t: "Pagne", cote: "d" }] } }],
+            etiquettes: [{ p: [-110, 8, -10], t: "Carnet de santé" }, { p: [20, 96, 26], t: "Biberon de lait maternel" }, { p: [170, 3, -63], t: "Thermomètre", cote: "d" }, { p: [138, 16, 44], t: "Pagne", cote: "d" }] } }],
         fil: { html: "<p>Une décoction peut provoquer des vomissements, une intoxication ou faire perdre un temps précieux : on ne donne rien sans avis d'un agent de santé. Clarisse appelle sa mère et part en moto-taxi avec le carnet de santé.</p>", verdicts: [[1, "rejetee", "Pas de décoction sans avis médical : risque d'intoxication et retard des soins."], [2, "validee", "Signes de danger → centre de santé sans attendre, avec le carnet."]] },
         retenir: "Partir sans attendre, avec le carnet ; ne rien donner sans avis d'un agent de santé." }
     ],
