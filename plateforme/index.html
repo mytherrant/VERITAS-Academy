@@ -234,6 +234,47 @@ html[data-theme="sombre"]{--ap-mag:#F08DBB;--ap-encre:#F2F5FC;--cpage:#141d2a}
   html body main .vrt-sq-t{font-size:18px!important}
   html body main .vrt-stats .vrt-carte>span:nth-child(2)>span:first-child{font-size:34px!important}
 }
+/* ── S'Y RETROUVER (28/12/2026) ────────────────────────────────────────────
+   « Que les utilisateurs se retrouvent et utilisent facilement » (Jacques) :
+   les gestes d'abord, un mot sous chaque icône, le reste replié et nommé. */
+@media screen{
+  html body main h2.vrt-faire-t{font:700 20px/1.3 Roboto,"Segoe UI",Arial,sans-serif;color:var(--ap-encre);margin:0 0 10px}
+  .vrt-faire{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px;margin-bottom:26px}
+  .vrt-geste,.vrt-plus button{display:flex;align-items:center;gap:12px;background:none;border:0;cursor:pointer;text-align:left;padding:10px 8px;border-radius:12px;min-height:64px;color:var(--ap-encre)}
+  .vrt-geste:hover,.vrt-plus button:hover{background:var(--cf7f9fc,#f7f9fc)}
+  .vrt-geste b,.vrt-plus b{display:block;font-size:17px;line-height:1.25;color:var(--gc,var(--k1))}
+  .vrt-geste small,.vrt-plus small{display:block;font-size:13px;line-height:1.35;color:var(--c5a6678,#5a6678);margin-top:2px}
+  .vrt-geste:nth-child(2){--gc:var(--k2)} .vrt-geste:nth-child(3){--gc:var(--k3)} .vrt-geste:nth-child(4){--gc:var(--k6)}
+  .sc-host .vrt-hb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:auto!important;min-width:50px;height:46px!important;border:0!important;background:none!important;padding:0 4px!important}
+  .vrt-hb .vrt-cap{font-size:11px;line-height:1.1;font-weight:600;color:var(--c5a6678,#5a6678);white-space:nowrap}
+  main .vrt-guide{font-size:15px;line-height:1.5;color:var(--c5a6678,#5a6678);margin:0 0 14px}
+  main .vrt-guide b{color:var(--ap-encre)}
+  .vrt-pli{margin:0 0 16px;border-top:1px solid var(--ce6ecf3,#e6ecf3)}
+  .vrt-pli>summary{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;list-style:none;font-size:15px;font-weight:700;color:var(--k1)}
+  .vrt-pli>summary::-webkit-details-marker{display:none}
+  .vrt-pli>summary::after{content:"";width:8px;height:8px;margin:0 6px 0 auto;border-right:2.5px solid;border-bottom:2.5px solid;transform:rotate(45deg);flex:none}
+  .vrt-pli[open]>summary::after{transform:rotate(-135deg)}
+  .vrt-pli-s{border-top:0;margin:4px 0 0} .vrt-pli-s>summary{display:inline-flex}
+  .vrt-plus,.vrt-plus-fond{display:none}
+  /* volets du téléphone : une ligne, un chevron, pas de pavé bleu */
+  html body main button.vrt-only-sm[style*="f4f8fc"]{background:none!important;border:0!important;border-top:1px solid var(--ce6ecf3,#e6ecf3)!important;border-radius:0!important;
+    padding:12px 22px 12px 0!important;min-height:46px;font-size:15px!important;color:var(--k1)!important;text-align:left!important;position:relative;white-space:normal}
+  html body main button.vrt-only-sm[style*="f4f8fc"]::after{content:"";position:absolute;right:6px;top:17px;width:8px;height:8px;border-right:2.5px solid;border-bottom:2.5px solid;transform:rotate(45deg)}
+}
+@media screen and (max-width:1100px){.vrt-faire{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:820px){
+  .vrt-plus-fond{display:block;position:fixed;inset:0;z-index:48;background:rgba(0,17,54,.35)}
+  .vrt-plus{display:grid;grid-template-columns:1fr 1fr;gap:4px;position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));z-index:49;background:var(--cffffff,#fff);border-radius:18px 18px 0 0;padding:14px 12px 12px;max-height:70vh;overflow-y:auto}
+}
+@media screen and (max-width:640px){
+  .vrt-faire{gap:4px 6px;margin-bottom:18px}
+  .vrt-geste{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px}
+  html body main .vrt-frise{gap:6px!important;padding:8px 2px!important;flex-wrap:nowrap!important;margin-bottom:8px!important}
+  html body main .vrt-frise span{font-size:12.5px!important;flex:none;white-space:nowrap} html body main .vrt-frise span[style*="34px"]{flex:1 1 4px!important;width:auto!important;min-width:0}
+  .sc-host .vrt-hb{min-width:44px;padding:0 1px!important} .sc-host .vrt-creer{padding-left:12px!important;padding-right:13px!important}
+  header[data-noprint]>div{gap:7px!important}
+  .vrt-geste b{font-size:16px}
+}
 /* ── Présentation : une seule zone de défilement, tout tient au téléphone ── */
 html:has(.vrt-intro){overflow:hidden}
 .vrt-intro .vrt-intro-titre{color:var(--ap-encre)!important}
@@ -1637,14 +1678,14 @@ window.VRT_COQUE=(function(){
          titrées, et sous chaque entrée une ligne qui dit à quoi elle sert.
          Replié, le menu ne garde que les icônes (vrt-sblabel). -->
     <nav class="vrt-sbnav" style="display:flex;flex-direction:column;gap:2px">
-      <div class="vrt-sblabel vrt-sbgrp" style="{{ sbLabelShow }}">Pilotage</div>
       <button title="Accueil" aria-label="Accueil" onClick="{{ goAccueil }}" style="{{ sbAccueil }}" style-hover="background:var(--sb-hover)">{{ sbIcAccueil }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Accueil</b><small>vue d’ensemble</small></span></button>
-      <button title="Suivi" aria-label="Suivi" onClick="{{ goSuivi }}" style="{{ sbSuivi }}" style-hover="background:var(--sb-hover)">{{ sbIcSuivi }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Suivi</b><small>échéances, retards, calendrier</small></span><span style="{{ sbSuiviBadge }}">{{ suiviRetardsN }}</span></button>
-      <button title="Progressions" aria-label="Progressions" onClick="{{ goProgressions }}" style="{{ sbProgressions }}" style-hover="background:var(--sb-hover)">{{ sbIcProg }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Progressions</b><small>séquences de l’année</small></span></button>
-      <div class="vrt-sblabel vrt-sbgrp" style="{{ sbLabelShow }}">Contenus</div>
+      <div class="vrt-sblabel vrt-sbgrp" style="{{ sbLabelShow }}">Préparer</div>
       <button title="Épreuves" aria-label="Épreuves" onClick="{{ goEpreuves }}" style="{{ sbEpreuves }}" style-hover="background:var(--sb-hover)">{{ sbIcEpreuves }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Épreuves</b><small>composer, relire, valider</small></span></button>
       <button title="Cours" aria-label="Cours" onClick="{{ goCours }}" style="{{ sbCours }}" style-hover="background:var(--sb-hover)">{{ sbIcCours }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Cours</b><small>leçons et fiches</small></span></button>
       <button title="Corpus" aria-label="Corpus" onClick="{{ goListe }}" style="{{ sbRessources }}" style-hover="background:var(--sb-hover)">{{ sbIcRessources }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Corpus</b><small>textes MINESEC</small></span></button>
+      <div class="vrt-sblabel vrt-sbgrp" style="{{ sbLabelShow }}">Planifier</div>
+      <button title="Progressions" aria-label="Progressions" onClick="{{ goProgressions }}" style="{{ sbProgressions }}" style-hover="background:var(--sb-hover)">{{ sbIcProg }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Progressions</b><small>séquences de l’année</small></span></button>
+      <button title="Suivi" aria-label="Suivi" onClick="{{ goSuivi }}" style="{{ sbSuivi }}" style-hover="background:var(--sb-hover)">{{ sbIcSuivi }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Suivi</b><small>échéances, retards, calendrier</small></span><span style="{{ sbSuiviBadge }}">{{ suiviRetardsN }}</span></button>
       <div class="vrt-sblabel vrt-sbgrp" style="{{ sbLabelShow }}">Équipe</div>
       <button title="Équipe" aria-label="Équipe" onClick="{{ goCollab }}" style="{{ sbCollab }}" style-hover="background:var(--sb-hover)">{{ sbIcCollab }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Équipe</b><small>discussion, rôles, invitations</small></span><span style="{{ sbMsgBadge }}">{{ msgCount }}</span></button>
       <button title="Notifications" aria-label="Notifications" onClick="{{ goActivite }}" style="{{ sbNotifs }}" style-hover="background:var(--sb-hover)">{{ sbIcBell }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Notifications</b><small>activité récente</small></span><span style="{{ sbNotifBadge }}">{{ notifCount }}</span></button>
@@ -1682,7 +1723,7 @@ window.VRT_COQUE=(function(){
 
     <div style="margin-left:auto;display:flex;align-items:center;gap:9px">
       <div data-vrt-creer="1" style="position:relative;flex:none">
-        <button onClick="{{ toggleCreate }}" aria-label="Créer" style="{{ topCreateStyle }}" style-hover="background:var(--c135a96,#135a96)">{{ topIcPlus }}<span class="vrt-hide-sm">Créer</span></button>
+        <button onClick="{{ toggleCreate }}" aria-label="Créer" style="{{ topCreateStyle }}" class="vrt-cta vrt-creer" style-hover="background:var(--c135a96,#135a96)">{{ topIcPlus }}<span>Créer</span></button>
         <sc-if value="{{ createOpen }}" hint-placeholder-val="{{ false }}">
           <div style="{{ createBoite }}">
             <sc-for list="{{ createMenu }}" as="c" hint-placeholder-count="3">
@@ -1694,12 +1735,12 @@ window.VRT_COQUE=(function(){
           </div>
         </sc-if>
       </div>
-      <button onClick="{{ retourArriere }}" title="Revenir" class="vrt-retour" style="{{ retourStyle }}">{{ retourIcon }}</button>
-      <button onClick="{{ assistToggle }}" title="Demander à Ambassa" style="{{ assistBtnStyle }}">{{ assistIcon }}</button>
-      <button onClick="{{ togglePanier }}" title="Mon panier de textes" style="{{ panierBtnStyle }}">{{ panierIcon }}<span style="{{ panierBadge }}">{{ panierN }}</span></button>
-      <button onClick="{{ toggleTheme }}" title="{{ themeTitre }}" class="vrt-hide-xs" style="{{ topIconBtn }}" style-hover="border-color:var(--c1a72bb,#1a72bb)">{{ themeIcon }}</button>
-      <button onClick="{{ goActivite }}" title="Activité" class="vrt-hide-xs" style="{{ topIconBtn }}" style-hover="border-color:var(--c1a72bb,#1a72bb)">{{ bellIcon }}<span style="{{ notifDot }}"></span></button>
-      <button onClick="{{ toggleChat }}" title="Discussion d'équipe" class="vrt-hide-xs" style="{{ topIconBtn }}" style-hover="border-color:var(--c1a72bb,#1a72bb)">{{ chatIcon }}<span style="{{ chatDot }}"></span></button>
+      <button onClick="{{ retourArriere }}" title="Revenir" class="vrt-retour vrt-hb" style="{{ retourStyle }}">{{ retourIcon }}<small class="vrt-cap">Retour</small></button>
+      <button onClick="{{ assistToggle }}" title="Demander à Ambassa" class="vrt-hb" style="{{ assistBtnStyle }}">{{ assistIcon }}<small class="vrt-cap">Ambassa</small></button>
+      <button onClick="{{ togglePanier }}" title="Mon panier de textes" class="vrt-hb" style="{{ panierBtnStyle }}">{{ panierIcon }}<span style="{{ panierBadge }}">{{ panierN }}</span><small class="vrt-cap">Panier</small></button>
+      <button onClick="{{ toggleTheme }}" title="{{ themeTitre }}" class="vrt-hide-xs vrt-hb" style="{{ topIconBtn }}" style-hover="border-color:var(--c1a72bb,#1a72bb)">{{ themeIcon }}<small class="vrt-cap">Thème</small></button>
+      <button onClick="{{ goActivite }}" title="Notifications" class="vrt-hide-xs vrt-hb" style="{{ topIconBtn }}" style-hover="border-color:var(--c1a72bb,#1a72bb)">{{ bellIcon }}<span style="{{ notifDot }}"></span><small class="vrt-cap">Alertes</small></button>
+      <button onClick="{{ toggleChat }}" title="Discussion d'équipe" class="vrt-hide-xs vrt-hb" style="{{ topIconBtn }}" style-hover="border-color:var(--c1a72bb,#1a72bb)">{{ chatIcon }}<span style="{{ chatDot }}"></span><small class="vrt-cap">Équipe</small></button>
       <!-- Voyant de partage. `syncEtat` était calculé et affiché nulle part :
            l'enseignant pouvait croire partager avec son équipe alors que rien
            ne partait. Un travail qu'on croit transmis se découvre en réunion,
@@ -1838,6 +1879,15 @@ window.VRT_COQUE=(function(){
 
     <h1 style="font-family:'Poppins';font-weight:700;font-size:30px;line-height:1.15;margin:0;color:var(--c14375f,#14375f);letter-spacing:-.02em" class="vrt-th">Bonjour {{ me.first }}</h1>
     <p style="font-size:14px;color:var(--c7a8598,#7a8598);margin:6px 0 24px">{{ team.name }}</p>
+    <!-- « QUE VOULEZ-VOUS FAIRE ? » (28/12/2026) : l'accueil d'un compte neuf
+         ouvrait sur quatre zéros et des listes vides. Il ouvre sur les gestes ;
+         ce qui est vide ne s'affiche plus. -->
+    <h2 class="vrt-faire-t">Que voulez-vous faire ?</h2>
+    <div class="vrt-faire">
+      <sc-for list="{{ accGestes }}" as="q" hint-placeholder-count="4">
+        <button onClick="{{ q.go }}" class="vrt-geste">{{ q.icon }}<span><b>{{ q.label }}</b><small>{{ q.sub }}</small></span></button>
+      </sc-for>
+    </div>
     <!-- « Cette semaine » (20/10/2026, lot J) : où en est la première de mes
          classes dans sa progression, et la prochaine échéance à tenir. -->
     <div style="{{ accSemaineStyle }}">
@@ -1851,7 +1901,7 @@ window.VRT_COQUE=(function(){
          annonce. -->
 
     <!-- ---------- 4 cartes de tête ---------- -->
-    <div class="vrt-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:20px">
+    <div class="vrt-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:20px;{{ statsVisible }}">
       <sc-for list="{{ statCards }}" as="k" hint-placeholder-count="4">
         <article class="vrt-carte" style="{{ k.carte }}">
           <span style="{{ k.tile }}">{{ k.icon }}</span>
@@ -1867,6 +1917,7 @@ window.VRT_COQUE=(function(){
     <!-- ---------- Travail · Activité · À faire ---------- -->
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:20px;align-items:start">
 
+      <sc-if value="{{ aDuTravail }}" hint-placeholder-val="{{ true }}">
       <section style="{{ cardStyle }}">
         <h2 class="vrt-titre-file" style="{{ cardTitle }}">Continuer mon travail</h2>
         <div style="display:flex;flex-direction:column;gap:14px">
@@ -1885,6 +1936,46 @@ window.VRT_COQUE=(function(){
         </div>
         <button onClick="{{ goEpreuves }}" style="{{ cardLink }}" style-hover="color:var(--c135a96,#135a96)">Voir tout mon travail <span>›</span></button>
       </section>
+      </sc-if>
+
+      <sc-if value="{{ aDesTaches }}" hint-placeholder-val="{{ true }}">
+      <section style="{{ cardStyle }}">
+        <h2 class="vrt-titre-file" style="{{ cardTitle }}">À faire</h2>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <sc-for list="{{ todos }}" as="t" hint-placeholder-count="3">
+            <div style="display:flex;gap:11px;align-items:flex-start">
+              <span style="width:17px;height:17px;border-radius:5px;border:1.5px solid var(--ccdd9e6,#cdd9e6);flex:none;margin-top:1px"></span>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:13px;line-height:1.5;color:var(--c3a4658,#3a4658)">{{ t.textEl }}</div>
+                <div style="font-size:11.5px;color:var(--c9aa5b5,#9aa5b5);margin-top:2px">{{ t.ago }}</div>
+              </div>
+            </div>
+          </sc-for>
+          <div style="{{ todosEmpty }}">Rien à traiter. Tout est à jour.</div>
+        </div>
+        <button onClick="{{ goEpreuves }}" style="{{ cardLink }}" style-hover="color:var(--c135a96,#135a96)">Voir toutes les tâches <span>›</span></button>
+      </section>
+      </sc-if>
+
+      <sc-if value="{{ aDesPropositions }}" hint-placeholder-val="{{ true }}">
+      <section style="{{ cardStyle }}">
+        <h2 class="vrt-titre-file" style="{{ cardTitle }}">Propositions à traiter</h2>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <sc-for list="{{ homeProps }}" as="p" hint-placeholder-count="3">
+            <button onClick="{{ p.open }}" style="display:flex;gap:11px;align-items:flex-start;background:none;border:none;padding:0;cursor:pointer;text-align:left;width:100%">
+              <span style="{{ p.avatar }}">{{ p.initials }}</span>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:13px;font-weight:600;color:var(--c22303f,#22303f);line-height:1.45">{{ p.titre }}</div>
+                <div style="font-size:11.5px;color:var(--c8b97a8,#8b97a8);margin-top:2px">{{ p.sous }}</div>
+              </div>
+              <span style="{{ p.chip }}">{{ p.chipLabel }}</span>
+            </button>
+          </sc-for>
+          <div style="{{ propsEmpty }}">Aucune proposition en attente.</div>
+        </div>
+        <button onClick="{{ goComposeur }}" style="{{ cardLink }}" style-hover="color:var(--c135a96,#135a96)">Voir toutes les propositions <span>›</span></button>
+      </section>
+      </sc-if>
 
       <!-- ============ TEXTES SUGGÉRÉS ============
            Tirés des gestes RÉELS : ce qu'on a ouvert, mis au panier, ajouté
@@ -1912,44 +2003,9 @@ window.VRT_COQUE=(function(){
       </section>
       </sc-if>
 
-      <section style="{{ cardStyle }}">
-        <h2 class="vrt-titre-file vrt-hide-xs" style="{{ cardTitle }}">Activité de l'équipe</h2>
-        <!-- 399 px sur un téléphone, pour une liste qu'on consulte de temps
-             en temps : elle se replie et laisse la place à ce qui sert. -->
-        <button onClick="{{ activiteToggle }}" class="vrt-only-sm" style="{{ activiteToggleStyle }}">{{ activiteToggleLabel }}</button>
-        <div class="vrt-repli-corps" style="{{ activiteCorpsStyle }}">
-        <div style="display:flex;flex-direction:column;gap:13px">
-          <sc-for list="{{ dashActivity }}" as="a" hint-placeholder-count="4">
-            <div style="display:flex;gap:11px;align-items:flex-start">
-              <span style="{{ a.avatar }}">{{ a.initials }}</span>
-              <div style="flex:1;min-width:0">
-                <div style="font-size:13px;line-height:1.5;color:var(--c3a4658,#3a4658)">{{ a.text }}</div>
-                <div style="font-size:11.5px;color:var(--c9aa5b5,#9aa5b5);margin-top:2px">{{ a.ago }}</div>
-              </div>
-            </div>
-          </sc-for>
-          <div style="{{ activityEmpty }}">Aucune activité pour l'instant.</div>
-        </div>
-        <button onClick="{{ goActivite }}" style="{{ cardLink }}" style-hover="color:var(--c135a96,#135a96)">Voir toute l'activité <span>›</span></button>
-        </div>
-      </section>
+      
 
-      <section style="{{ cardStyle }}">
-        <h2 class="vrt-titre-file" style="{{ cardTitle }}">À faire</h2>
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <sc-for list="{{ todos }}" as="t" hint-placeholder-count="3">
-            <div style="display:flex;gap:11px;align-items:flex-start">
-              <span style="width:17px;height:17px;border-radius:5px;border:1.5px solid var(--ccdd9e6,#cdd9e6);flex:none;margin-top:1px"></span>
-              <div style="flex:1;min-width:0">
-                <div style="font-size:13px;line-height:1.5;color:var(--c3a4658,#3a4658)">{{ t.textEl }}</div>
-                <div style="font-size:11.5px;color:var(--c9aa5b5,#9aa5b5);margin-top:2px">{{ t.ago }}</div>
-              </div>
-            </div>
-          </sc-for>
-          <div style="{{ todosEmpty }}">Rien à traiter. Tout est à jour.</div>
-        </div>
-        <button onClick="{{ goEpreuves }}" style="{{ cardLink }}" style-hover="color:var(--c135a96,#135a96)">Voir toutes les tâches <span>›</span></button>
-      </section>
+      
     </div>
 
     <!-- ---------- Calendrier · Ressources · Propositions ---------- -->
@@ -2006,6 +2062,30 @@ window.VRT_COQUE=(function(){
         </div>
       </section>
 
+      <sc-if value="{{ aDeLActivite }}" hint-placeholder-val="{{ true }}">
+      <section style="{{ cardStyle }}">
+        <h2 class="vrt-titre-file vrt-hide-xs" style="{{ cardTitle }}">Activité de l'équipe</h2>
+        <!-- 399 px sur un téléphone, pour une liste qu'on consulte de temps
+             en temps : elle se replie et laisse la place à ce qui sert. -->
+        <button onClick="{{ activiteToggle }}" class="vrt-only-sm" style="{{ activiteToggleStyle }}">{{ activiteToggleLabel }}</button>
+        <div class="vrt-repli-corps" style="{{ activiteCorpsStyle }}">
+        <div style="display:flex;flex-direction:column;gap:13px">
+          <sc-for list="{{ dashActivity }}" as="a" hint-placeholder-count="4">
+            <div style="display:flex;gap:11px;align-items:flex-start">
+              <span style="{{ a.avatar }}">{{ a.initials }}</span>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:13px;line-height:1.5;color:var(--c3a4658,#3a4658)">{{ a.text }}</div>
+                <div style="font-size:11.5px;color:var(--c9aa5b5,#9aa5b5);margin-top:2px">{{ a.ago }}</div>
+              </div>
+            </div>
+          </sc-for>
+          <div style="{{ activityEmpty }}">Aucune activité pour l'instant.</div>
+        </div>
+        <button onClick="{{ goActivite }}" style="{{ cardLink }}" style-hover="color:var(--c135a96,#135a96)">Voir toute l'activité <span>›</span></button>
+        </div>
+      </section>
+      </sc-if>
+
       <section style="{{ cardStyle }}">
         <h2 class="vrt-titre-file" style="{{ cardTitle }}">Ressources</h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px">
@@ -2020,23 +2100,7 @@ window.VRT_COQUE=(function(){
         </div>
       </section>
 
-      <section style="{{ cardStyle }}">
-        <h2 class="vrt-titre-file" style="{{ cardTitle }}">Propositions à traiter</h2>
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <sc-for list="{{ homeProps }}" as="p" hint-placeholder-count="3">
-            <button onClick="{{ p.open }}" style="display:flex;gap:11px;align-items:flex-start;background:none;border:none;padding:0;cursor:pointer;text-align:left;width:100%">
-              <span style="{{ p.avatar }}">{{ p.initials }}</span>
-              <div style="flex:1;min-width:0">
-                <div style="font-size:13px;font-weight:600;color:var(--c22303f,#22303f);line-height:1.45">{{ p.titre }}</div>
-                <div style="font-size:11.5px;color:var(--c8b97a8,#8b97a8);margin-top:2px">{{ p.sous }}</div>
-              </div>
-              <span style="{{ p.chip }}">{{ p.chipLabel }}</span>
-            </button>
-          </sc-for>
-          <div style="{{ propsEmpty }}">Aucune proposition en attente.</div>
-        </div>
-        <button onClick="{{ goComposeur }}" style="{{ cardLink }}" style-hover="color:var(--c135a96,#135a96)">Voir toutes les propositions <span>›</span></button>
-      </section>
+      
     </div>
 
   </main>
@@ -2278,7 +2342,7 @@ window.VRT_COQUE=(function(){
   <main class="vrt-compo-main" style="flex:1;max-width:1240px;margin:0 auto;padding:26px 28px 72px;width:100%">
     <sc-if value="{{ hasActive }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;flex-wrap:wrap">
-        <button onClick="{{ goEpreuves }}" style="background:none;border:none;color:var(--c1a72bb,#1a72bb);font-size:13px;cursor:pointer;padding:0;font-weight:600" style-hover="color:var(--c135a96,#135a96)">{{ icRetour }} Épreuves</button>
+        <button onClick="{{ goEpreuves }}" style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap;background:none;border:none;color:var(--c1a72bb,#1a72bb);font-size:13px;cursor:pointer;padding:0;font-weight:600" style-hover="color:var(--c135a96,#135a96)">{{ icRetour }} Épreuves</button>
         <span style="{{ activeStatusChip }}">{{ activeStatusLabel }}</span>
         <span style="{{ readOnlyChip }}">Lecture seule</span>
         <button onClick="{{ focusTiroirBasculer }}" style="{{ focusTiroirStyle }}">{{ focusTiroirLabel }}</button>
@@ -2289,38 +2353,14 @@ window.VRT_COQUE=(function(){
              Renseignements / Collaboration devient un tiroir ; la planche
              prend toute la largeur. Le choix est retenu sur ce poste. -->
         <button onClick="{{ focusBasculer }}" title="{{ focusTitre }}" class="vrt-hide-xs" style="{{ focusStyle }}">{{ focusLabel }}</button>
-        <!-- Supprimer un BROUILLON (16/10/2026) : rien ne permettait d'effacer
-             une épreuve créée par erreur. Brouillon seulement : une épreuve
-             soumise, validée ou publiée engage l'équipe. -->
-        <button onClick="{{ supprimerBrouillon }}" style="{{ supprBrouillonStyle }}" title="Supprimer définitivement ce brouillon">Supprimer ce brouillon</button>
       </div>
       <div class="vrt-titrelbl" style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c8b97a8,#8b97a8)">Titre de l'épreuve · cliquez pour modifier</span></div>
       <input aria-label="Intitulé de l’épreuve" value="{{ ep.title }}" onChange="{{ setTitle }}" disabled="{{ cannotEdit }}" style="font-family:'Poppins';font-size:24px;font-weight:700;color:var(--c14375f,#14375f);border:1px solid var(--ce2eaf3,#e2eaf3);border-radius:9px;background:var(--cffffff,#fff);width:100%;padding:8px 12px;margin-bottom:6px" style-hover="border-color:var(--cbcd9f2,#bcd9f2)" style-focus="border-color:var(--c1a72bb,#1a72bb);box-shadow:0 0 0 3px rgba(26,114,187,.12)" placeholder="Intitulé de l'épreuve">
       <!-- Frise du circuit (20/10/2026), comme la fiche d'un sujet chez
            Tchouskou : où en est l'épreuve, d'un coup d'œil, sans ouvrir la
            colonne Collaboration. -->
-      <div style="{{ friseStyle }}">
+      <div class="vrt-frise" style="{{ friseStyle }}">
         <sc-for list="{{ frise }}" as="fz" hint-placeholder-count="4"><span style="{{ fz.trait }}"></span><span style="{{ fz.dot }}"></span><span style="{{ fz.lab }}">{{ fz.label }}</span></sc-for>
-      </div>
-      <!-- CALENDRIER DE L'ÉPREUVE (lot M, 02/11/2026) — les cinq échéances du
-           workflow de Tchouskou ; une fois appliquées, chacune devient un
-           rappel dans la cloche et dans « À faire ». -->
-      <div style="{{ jlBlocStyle }}">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-          <span style="font-family:Poppins;font-size:13.5px;font-weight:700;color:var(--c14375f,#14375f)">Calendrier de l’épreuve</span>
-          <span style="font-size:11.5px;color:var(--c8b97a8,#8b97a8)">{{ jlSous }}</span>
-          <span style="{{ jlDemande }}">{{ jlDemandeTexte }}</span>
-          <button onClick="{{ jlAppliquer }}" style="{{ jlAppliquerStyle }}">{{ jlAppliquerLabel }}</button>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
-          <sc-for list="{{ jalons }}" as="jl" hint-placeholder-count="5">
-            <div style="{{ jl.carte }}">
-              <div style="font-size:11.5px;font-weight:700;font-family:Poppins;color:var(--c22303f,#22303f)">{{ jl.lib }} <span style="font-weight:400;color:var(--c8b97a8,#8b97a8)">· {{ jl.aide }}</span></div>
-              <input type="date" value="{{ jl.date }}" onChange="{{ jl.set }}" disabled="{{ jl.fige }}" aria-label="{{ jl.lib }}" style="border:1px solid var(--ce2eaf3,#e2eaf3);border-radius:7px;padding:5px 7px;font-size:12px;color:var(--c22303f,#22303f);background:var(--cffffff,#fff);width:100%;box-sizing:border-box;margin:6px 0">
-              <div style="display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap"><span style="{{ jl.chip }}">{{ jl.etat }}</span><button onClick="{{ jl.basculer }}" style="{{ jl.basculerStyle }}">{{ jl.basculerLabel }}</button></div>
-            </div>
-          </sc-for>
-        </div>
       </div>
       <!-- Ce rappel dit comment démarrer une épreuve. Il sert la première
            fois, sur une épreuve encore vide ; il ne sert plus du tout quand
@@ -2328,7 +2368,7 @@ window.VRT_COQUE=(function(){
            de téléphone — avant la première ligne du texte. Un conseil qui se
            répète indéfiniment cesse d'être un conseil. -->
       <sc-if value="{{ emptySelection }}" hint-placeholder-val="{{ true }}">
-      <div style="font-size:12.5px;color:var(--c7a8598,#7a8598);margin-bottom:18px">Modifiez le titre et les <strong style="color:var(--c1a72bb,#1a72bb);font-weight:700">Renseignements</strong> ci-dessous, puis ajoutez des textes depuis l'onglet <button onClick="{{ goListe }}" style="display:inline-flex;align-items:center;gap:3px;vertical-align:baseline;background:none;border:none;color:var(--c1a72bb,#1a72bb);font-weight:700;cursor:pointer;padding:0;font-size:12.5px;font-family:inherit" style-hover="text-decoration:underline">Corpus {{ icSuite }}</button></div>
+      <p class="vrt-guide">Choisissez la <b>classe</b> (le reste est facultatif), puis touchez <b>Tout composer</b>. Ou partez de vos propres textes.</p>
       </sc-if>
       <!-- ============ COMPOSER AVEC AMBASSA — MODE HYBRIDE ============
            Ambassa rédige l'épreuve entière (texte choisi dans le corpus,
@@ -2363,7 +2403,7 @@ window.VRT_COQUE=(function(){
             <sc-for list="{{ assEtapes }}" as="et" hint-placeholder-count="4"><button onClick="{{ et.go }}" style="{{ et.style }}"><span style="{{ et.dot }}">{{ et.n }}</span>{{ et.label }}</button></sc-for>
           </div>
           <sc-if value="{{ assE1 }}" hint-placeholder-val="{{ true }}">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px">
             <label style="{{ genLblStyle }}">1. Classe
               <select value="{{ ep.classe }}" onChange="{{ setClasse }}" disabled="{{ cannotEdit }}" style="{{ genSelStyle }}"><option value="">— Choisir la classe —</option><sc-for list="{{ classeOptions }}" as="c" hint-placeholder-count="8"><option value="{{ c }}">{{ c }}</option></sc-for></select>
             </label>
@@ -2420,13 +2460,18 @@ window.VRT_COQUE=(function(){
           </sc-if>
           <div style="margin-top:10px"><span style="{{ genCibleStyle }}">{{ genCible }}</span></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-            <button onClick="{{ genTout }}" title="Ambassa choisit le texte (sauf s’il y en a déjà), rédige questions, barème, corrigé et sujets. Consomme un appel IA." style="{{ genToutStyle }}">{{ genToutIcone }}<span>{{ genToutLabel }}</span></button>
-            <button onClick="{{ genCompleter }}" title="Vos questions restent intactes : Ambassa ajoute seulement le barème, le corrigé et les sujets manquants." style="{{ genBtnSec }}">Compléter sans toucher à nos questions</button>
-            <button onClick="{{ ajouterSujet }}" title="Ajouter à la main une situation-problème, une dissertation…" style="{{ genBtnSecEdit }}">＋ Sujet à la main</button>
-            <button onClick="{{ genToggleCorrige }}" style="{{ genBtnSec }}">{{ genCorrigeLabel }}</button>
-            <button onClick="{{ genToggleWord }}" title="Ajoute au fichier Word une dernière page « Corrigé et barème — réservé à l’enseignant »" style="{{ genBtnSec }}">{{ genWordLabel }}</button>
+            <button onClick="{{ genTout }}" class="vrt-cta" title="Ambassa choisit le texte (sauf s’il y en a déjà), rédige questions, barème, corrigé et sujets. Consomme un appel IA." style="{{ genToutStyle }}">{{ genToutIcone }}<span>{{ genToutLabel }}</span></button>
+            <button onClick="{{ goListe }}" title="Ouvrir le corpus et ajouter vos textes à cette épreuve" style="{{ genBtnSecEdit }}">Choisir mes textes</button>
             <button onClick="{{ genToutRelu }}" style="{{ genToutReluStyle }}">Tout marquer comme relu</button>
           </div>
+          <details class="vrt-pli vrt-pli-s"><summary><span>Autres options</span></summary>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button onClick="{{ ajouterSujet }}" title="Ajouter à la main une situation-problème, une dissertation…" style="{{ genBtnSecEdit }}">＋ Sujet à la main</button>
+            <button onClick="{{ genCompleter }}" title="Vos questions restent intactes : Ambassa ajoute seulement le barème, le corrigé et les sujets manquants." style="{{ genBtnSec }}">Compléter sans toucher à nos questions</button>
+                        <button onClick="{{ genToggleCorrige }}" style="{{ genBtnSec }}">{{ genCorrigeLabel }}</button>
+            <button onClick="{{ genToggleWord }}" title="Ajoute au fichier Word une dernière page « Corrigé et barème — réservé à l’enseignant »" style="{{ genBtnSec }}">{{ genWordLabel }}</button>
+          </div>
+          </details>
           <div style="{{ genEtapeStyle }}">{{ genEtape }}</div>
           <div style="{{ genErrStyle }}">{{ genErr }}</div>
           <sc-if value="{{ genARapport }}" hint-placeholder-val="{{ false }}">
@@ -2566,6 +2611,35 @@ window.VRT_COQUE=(function(){
           </sc-if>
         </sc-if>
       </section>
+      <!-- DATES ET OPTIONS (28/12/2026) : cinq champs de date précédaient le choix
+           de la classe. Ils se replient ; une demande de sujet se lit repliée. -->
+      <details class="vrt-pli" data-noprint="1">
+        <summary><span>Dates et options de l’épreuve</span><span style="{{ jlDemande }}">{{ jlDemandeTexte }}</span></summary>
+      <!-- CALENDRIER DE L'ÉPREUVE (lot M, 02/11/2026) — les cinq échéances du
+           workflow de Tchouskou ; une fois appliquées, chacune devient un
+           rappel dans la cloche et dans « À faire ». -->
+      <div style="{{ jlBlocStyle }}">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <span style="font-family:Poppins;font-size:13.5px;font-weight:700;color:var(--c14375f,#14375f)">Calendrier de l’épreuve</span>
+          <span style="font-size:11.5px;color:var(--c8b97a8,#8b97a8)">{{ jlSous }}</span>
+          
+          <button onClick="{{ jlAppliquer }}" style="{{ jlAppliquerStyle }}">{{ jlAppliquerLabel }}</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
+          <sc-for list="{{ jalons }}" as="jl" hint-placeholder-count="5">
+            <div style="{{ jl.carte }}">
+              <div style="font-size:11.5px;font-weight:700;font-family:Poppins;color:var(--c22303f,#22303f)">{{ jl.lib }} <span style="font-weight:400;color:var(--c8b97a8,#8b97a8)">· {{ jl.aide }}</span></div>
+              <input type="date" value="{{ jl.date }}" onChange="{{ jl.set }}" disabled="{{ jl.fige }}" aria-label="{{ jl.lib }}" style="border:1px solid var(--ce2eaf3,#e2eaf3);border-radius:7px;padding:5px 7px;font-size:12px;color:var(--c22303f,#22303f);background:var(--cffffff,#fff);width:100%;box-sizing:border-box;margin:6px 0">
+              <div style="display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap"><span style="{{ jl.chip }}">{{ jl.etat }}</span><button onClick="{{ jl.basculer }}" style="{{ jl.basculerStyle }}">{{ jl.basculerLabel }}</button></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+        <!-- Supprimer un BROUILLON (16/10/2026) : rien ne permettait d'effacer
+             une épreuve créée par erreur. Brouillon seulement : une épreuve
+             soumise, validée ou publiée engage l'équipe. -->
+        <button onClick="{{ supprimerBrouillon }}" style="{{ supprBrouillonStyle }}" title="Supprimer définitivement ce brouillon">Supprimer ce brouillon</button>
+      </details>
 
       <!-- ── BARRE D'ACTIONS COULISSANTE (téléphone) ──────────────────────
            Les gestes du composeur étaient dispersés : ajouter un texte au
@@ -2578,6 +2652,7 @@ window.VRT_COQUE=(function(){
            de pouce, et ce qui dépasse la largeur se fait défiler plutôt que
            d'être coupé. La barre ne paraît que sur téléphone — sur grand
            écran, la colonne de droite reste visible en permanence. -->
+      <sc-if value="{{ hasSelection }}" hint-placeholder-val="{{ false }}">
       <div class="vrt-only-sm vrt-actions-cl">
         <!-- « Ambassa » lancait l'ANALYSE de conformite, pas la generation :
              sur une epreuve vide il ne produisait rien, et l'on cherchait en
@@ -2591,7 +2666,9 @@ window.VRT_COQUE=(function(){
         <button onClick="{{ exportWord }}" style="{{ actClStyle }}">Word</button>
         <button onClick="{{ submitReview }}" style="{{ actClStyle }}">Relecture</button>
       </div>
+      </sc-if>
 
+      <sc-if value="{{ epOngletsVus }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex;gap:2px;border-bottom:1px solid var(--ce2eaf3,#e2eaf3);margin-bottom:22px;overflow-x:auto">
         <button onClick="{{ epTabEdition }}" style="{{ epTabEditionStyle }}">{{ epTabEditionIcon }} Édition</button>
         <button onClick="{{ epTabHistorique }}" style="{{ epTabHistoStyle }}">{{ epTabHistoIcon }} Historique</button>
@@ -2599,6 +2676,7 @@ window.VRT_COQUE=(function(){
         <button onClick="{{ epTabPropositions }}" style="{{ epTabPropStyle }}">{{ epTabPropIcon }} Propositions <span style="{{ epPropBadge }}">{{ epPropCount }}</span></button>
         <button onClick="{{ epTabLivrables }}" style="{{ epTabLivStyle }}">{{ epTabLivIcon }} Livrables</button>
       </div>
+      </sc-if>
       <sc-if value="{{ tabEdition }}" hint-placeholder-val="{{ true }}">
       <div class="vrt-col2 vrt-compo-grille" style="display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:start">
         <div class="vrt-compo-gauche" style="display:flex;flex-direction:column;gap:16px;position:sticky;top:86px">
@@ -2816,7 +2894,7 @@ window.VRT_COQUE=(function(){
               <sc-if value="{{ genBlocked }}" hint-placeholder-val="{{ false }}"><div style="text-align:right"><div style="font-size:12.5px;color:var(--cc26a12,#c26a12);font-weight:700;margin-bottom:7px;font-family:'Poppins'">{{ quotaMsg }}</div><button onClick="{{ goAbo }}" style="background:var(--cf39200,#f39200);color:var(--cffffff,#fff);border:none;padding:11px 20px;font-size:13px;font-weight:700;cursor:pointer;border-radius:999px;font-family:'Poppins'" style-hover="background:var(--ce07f00,#e07f00)">Gérer les quotas</button></div></sc-if>
             </div>
           </sc-if>
-          <sc-if value="{{ emptySelection }}" hint-placeholder-val="{{ false }}"><div style="text-align:center;padding:54px 24px;background:var(--cffffff,#fff);border:1px dashed var(--ccdd9e6,#cdd9e6);border-radius:14px;margin-bottom:22px"><p style="font-family:'Poppins';font-size:16px;color:var(--c22303f,#22303f);margin:0 0 6px;font-weight:600">Aucun texte dans cette épreuve</p><p style="font-size:13.5px;color:var(--c7a8598,#7a8598);margin:0 0 18px">Ajoutez des textes depuis le corpus.</p><button onClick="{{ goListe }}" style="display:inline-flex;align-items:center;gap:8px;background:var(--cf39200,#f39200);color:var(--cffffff,#fff);border:none;padding:12px 22px;font-size:13.5px;cursor:pointer;border-radius:999px;font-weight:700;font-family:Poppins">Parcourir le corpus {{ icSuiteBlanc }}</button></div></sc-if>
+          <sc-if value="{{ emptySelection }}" hint-placeholder-val="{{ false }}"><div class="vrt-hide-xs" style="text-align:center;padding:54px 24px;background:var(--cffffff,#fff);border:1px dashed var(--ccdd9e6,#cdd9e6);border-radius:14px;margin-bottom:22px"><p style="font-family:'Poppins';font-size:16px;color:var(--c22303f,#22303f);margin:0 0 6px;font-weight:600">Aucun texte dans cette épreuve</p><p style="font-size:13.5px;color:var(--c7a8598,#7a8598);margin:0 0 18px">Ajoutez des textes depuis le corpus.</p><button onClick="{{ goListe }}" style="display:inline-flex;align-items:center;gap:8px;background:var(--cf39200,#f39200);color:var(--cffffff,#fff);border:none;padding:12px 22px;font-size:13.5px;cursor:pointer;border-radius:999px;font-weight:700;font-family:Poppins">Parcourir le corpus {{ icSuiteBlanc }}</button></div></sc-if>
           <!-- SYNTHÈSE DES RETOURS (20/10/2026) : pleine largeur, comme la fiche
                d'un sujet chez Tchouskou — les décisions rendues, puis chaque
                retour avec sa version et sa date. Style des cartes de la vitrine. -->
@@ -4702,6 +4780,12 @@ window.VRT_COQUE=(function(){
   <sc-if value="{{ showChrome }}" hint-placeholder-val="{{ true }}">
   <!-- data-vh-ignore : veritas-harmonie.js relevait ces libellés à 15 px ;
        six onglets ne tiennent alors plus sur 360 px (26/10/2026). -->
+  <sc-if value="{{ plusOuvert }}" hint-placeholder-val="{{ false }}">
+  <div data-noprint="1" class="vrt-plus-fond" onClick="{{ plusFermer }}"></div>
+  <div data-noprint="1" data-vh-ignore="1" class="vrt-plus" role="menu" aria-label="Plus">
+    <sc-for list="{{ plusMenu }}" as="t" hint-placeholder-count="6"><button role="menuitem" onClick="{{ t.go }}">{{ t.icon }}<span><b>{{ t.label }}</b><small>{{ t.sub }}</small></span></button></sc-for>
+  </div>
+  </sc-if>
   <nav data-noprint="1" data-vh-ignore="1" class="vrt-mobilebar" style="display:none">
     <sc-for list="{{ mobileTabs }}" as="t" hint-placeholder-count="5">
       <button onClick="{{ t.go }}" style="{{ t.style }}">{{ t.icon }}<span style="font-size:9.5px;font-weight:700;font-family:Poppins;letter-spacing:.01em">{{ t.label }}</span></button>
@@ -10502,15 +10586,16 @@ class Component extends DCLogic {
     /* ---- Barre d'onglets mobile ---- */
     const mobIc=(nom,on)=>this._ico3d(nom,26);
     const mobBtn=on=>'display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:none;cursor:pointer;padding:5px 8px;border-radius:12px;color:'+(on?'var(--c1a72bb,#1a72bb);box-shadow:inset 0 3px 0 #FFC93C;border-radius:0':'var(--c5a6678,#5a6678)');
+    const plusOn=!!st.plusOuvert||['suivi','progressions','collab','equipe','activite','profil','abo','admin'].indexOf(st.screen)>=0;
     const mobileTabs=[
       {label:'Accueil',icon:mobIc('home',st.screen==='accueil'),style:mobBtn(st.screen==='accueil'),go:()=>this._go('accueil')},
-      {label:'Corpus',icon:mobIc('layers',st.screen==='liste'||st.screen==='fiche'),style:mobBtn(st.screen==='liste'||st.screen==='fiche'),go:()=>this._go('liste')},
       {label:'\u00c9preuves',icon:mobIc('file',['epreuves','composeur','apercu'].indexOf(st.screen)>=0),style:mobBtn(['epreuves','composeur','apercu'].indexOf(st.screen)>=0),go:()=>this._go('epreuves')},
       {label:'Cours',icon:mobIc('book',['cours','coursEdit'].indexOf(st.screen)>=0),style:mobBtn(['cours','coursEdit'].indexOf(st.screen)>=0),go:()=>this._go('cours')},
-      /* Sur téléphone le menu latéral est masqué : sans cet onglet, Suivi
-         et Progressions n'étaient joignables par aucun bouton (20/10/2026). */
-      {label:'Suivi',icon:mobIc('clock',['suivi','progressions'].indexOf(st.screen)>=0),style:mobBtn(['suivi','progressions'].indexOf(st.screen)>=0),go:()=>this._go('suivi')},
-      {label:'\u00c9quipe',icon:mobIc('users',['collab','equipe','activite','profil'].indexOf(st.screen)>=0),style:mobBtn(['collab','equipe','activite','profil'].indexOf(st.screen)>=0),go:()=>this._go('collab')}
+      {label:'Corpus',icon:mobIc('layers',st.screen==='liste'||st.screen==='fiche'),style:mobBtn(st.screen==='liste'||st.screen==='fiche'),go:()=>this._go('liste')},
+      /* Suivi, Progressions et Équipe restent à un geste : le menu latéral est
+         masqué au téléphone, « Plus » les nomme toutes (28/12/2026). */
+      {label:'Plus',icon:this._icon('menu',plusOn?'var(--c1a72bb,#1a72bb)':'var(--c5a6678,#5a6678)',26),style:mobBtn(plusOn),
+        go:()=>this.setState({plusOuvert:!st.plusOuvert})}
     ];
     /* ---- Profil et inscription ------------------------------------------
        Chacun cree son compte en declarant sa fonction : c'est elle qui ouvre
@@ -11625,7 +11710,7 @@ plansView,goAbo:()=>this._go('abo'),goLogin:()=>{this.setState({authed:false,scr
       ...this._repliAuto('renseignements','Renseignements de l’épreuve','Masquer les renseignements',
         this._renseignementsComplets(active),
         [this._resumeRenseignements(active),this._renseignementsComplets(active)?'':'à compléter'].filter(Boolean).join(' · '),
-        !!(active&&(active.textIds||[]).length)),
+        !!active),
       /* Le libellé nomme AUSSI la validation : les boutons « Soumettre à
          relecture » et « Valider » vivent dans ce volet, et un volet replié
          dont le nom ne les annonce pas les rend introuvables. */
@@ -11870,6 +11955,7 @@ plansView,goAbo:()=>this._go('abo'),goLogin:()=>{this.setState({authed:false,scr
          sujet ajoute a la main) vivent DANS ce bloc : le conditionner aux
          seuls textes du corpus les rendait invisibles, donc ni relisibles
          ni modifiables, sur toute epreuve sans texte support. */
+      epOngletsVus:!!active&&(active.textIds.length>0||(active.sujets||[]).length>0||(st.epTab||'edition')!=='edition'||(active.versions||[]).length>0),
       hasSelection:!!active&&(active.textIds.length>0||(active.sujets||[]).length>0),
       emptySelection:!!active&&active.textIds.length===0&&!(active.sujets||[]).length,selectedFiches,
       activeStatusChip:this._statusChip(ep.status),activeStatusLabel:this._statusMeta(ep.status).label,
@@ -11957,6 +12043,12 @@ plansView,goAbo:()=>this._go('abo'),goLogin:()=>{this.setState({authed:false,scr
       membersView,roleOptions:this.roles,manageChip:perm.manageTeam?hidden:'margin-left:auto;font-size:11.5px;color:var(--c9aa5b5,#9aa5b5)',
       accountSwitch,
       droitsColonnes,droitsLignes,mobileTabs,
+      plusOuvert:!!st.plusOuvert,plusFermer:()=>this.setState({plusOuvert:false}),
+      plusMenu:[['Progressions','s\u00e9quences de l\u2019ann\u00e9e','calendar','progressions'],['Suivi','\u00e9ch\u00e9ances et retards','clock','suivi'],
+        ['\u00c9quipe','discussion, r\u00f4les','users','collab'],['Notifications','activit\u00e9 r\u00e9cente','bell','activite'],
+        ['Mon profil','mes classes, pr\u00e9f\u00e9rences','user','profil'],['Abonnement',meQuotaInconnu?'formule et aper\u00e7us':meRemaining+' aper\u00e7us restants','card','abo']]
+        .concat(perm.admin?[['Administration','\u00e9tablissement, membres','lock','admin']]:[])
+        .map(x=>({label:x[0],sub:x[1],icon:this._ico3d(x[2],38),go:()=>{this.setState({plusOuvert:false});this._go(x[3]);}})),
       importBtnStyle:perm.importer
         ?'background:var(--cffffff,#fff);border:1.5px solid var(--cbcd9f2,#bcd9f2);color:var(--c1a72bb,#1a72bb);padding:9px 16px;font-size:12.5px;cursor:pointer;border-radius:8px;font-weight:700;font-family:Poppins'
         :hidden,
@@ -12281,7 +12373,7 @@ plansView,goAbo:()=>this._go('abo'),goLogin:()=>{this.setState({authed:false,scr
       assistOuvert:st.assistOuvert,
       assistToggle:()=>this.setState({assistOuvert:!st.assistOuvert,panierOpen:false,chatOpen:false}),
       assistFermer:()=>this.setState({assistOuvert:false}),
-      assistIcon:this._icon('chat','var(--c5a6678,#5a6678)',18),
+      assistIcon:this._icon('sparkle','var(--c1a72bb,#1a72bb)',18),
       assistBtnStyle:perm.ia?'width:40px;height:40px;border-radius:10px;border:1px solid var(--ce6ecf3,#e6ecf3);background:var(--cffffff,#fff);display:grid;place-items:center;cursor:pointer;flex:none':hidden,
       assistSceau:this._icoRond('chat','var(--c1a72bb,#1a72bb)',36),
       assistQuota:qIA.limite<0?'Analyses illimit\u00e9es':(qIA.reste+' analyse(s) restante(s) ce mois'),
@@ -12672,7 +12764,23 @@ plansView,goAbo:()=>this._go('abo'),goLogin:()=>{this.setState({authed:false,scr
         this.setState({convs:nc,msgsByConv:par,convId:id,collabTab:'discussions'},
           ()=>this._persist());},
       /* --- accueil --- */
-      cardStyle,cardTitle,cardLink,statCards,workItems,resCards,homeProps,
+      cardStyle,cardTitle,cardLink,workItems,resCards,homeProps,
+      /* Un repère à zéro n'apprend rien : il ne s'affiche pas. Les épreuves à
+         terminer se lisent dans « Continuer mon travail ». Les aperçus
+         restants n'y viennent que lorsqu'ils s'épuisent ; ils se lisent sinon
+         dans le menu. */
+      ...(()=>{const u=statCards.filter((x,k)=>k===3?(!meQuotaInconnu&&x.value<=2):(k>0&&x.value>0));return{statCards:u,statsVisible:u.length?'':hidden};})(),
+      aDuTravail:workItems.length>0,aDesPropositions:homeProps.length>0,aDeLActivite:notifications.length>0,
+      aDesTaches:st.epreuves.some(e=>e&&(e.status==='relecture'||((e.status==='ajustement'||e.status==='rejete')&&e.ownerId===me.id)
+          ||(e.demande&&e.demande.etat==='attente'&&e.ownerId===me.id&&e.status==='brouillon')))
+        ||st.cours.some(c=>c.status==='relecture')||echeances.some(x=>x.jalon&&x.urgence&&x.urgence.poids<=2),
+      accGestes:[].concat(perm.creer?[
+        {label:'Composer une \u00e9preuve',sub:'avec Ambassa ou \u00e0 la main',icon:this._ico3d('file',46),
+         go:()=>this._creerEpreuve(id=>this.setState({activeId:id,screen:'composeur'},()=>window.scrollTo(0,0)))},
+        {label:'Pr\u00e9parer un cours',sub:'\u00e0 partir d\u2019un mod\u00e8le',icon:this._ico3d('book',46),
+         go:()=>this.setState({screen:'cours',coursTab:'gabarits'},()=>window.scrollTo(0,0))}]:[],[
+        {label:'Chercher un texte',sub:'dans le corpus MINESEC',icon:this._ico3d('layers',46),go:()=>this._go('liste')},
+        {label:'Voir mes s\u00e9quences',sub:'le programme semaine par semaine',icon:this._ico3d('calendar',46),go:()=>this._go('progressions')}]),
       workEmpty:workItems.length?hidden:'font-size:12.5px;color:var(--c8b97a8,#8b97a8)',
       activityEmpty:acts.length?hidden:'font-size:12.5px;color:var(--c8b97a8,#8b97a8)',
       todosEmpty:hidden,
