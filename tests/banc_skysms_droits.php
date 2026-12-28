@@ -46,7 +46,11 @@ file_put_contents($db, json_encode([
                     'abonnements' => [], 'contenus' => []],
     'visitorAccounts' => [['id' => 'acc_test', 'user' => 'testeur', 'nom' => 'Testeur', 'plans' => []]],
     'tarifs'    => ['livret' => 1500, 'livretGuide' => 5000, 'livretJours' => 0],
-    'promoCodes' => [], 'visitorOrders' => [], 'payments' => [], 'commissions' => [], 'partners' => [],
+    'promoCodes' => [], 'visitorOrders' => [],
+    'students'  => [['id' => 'e1', 'pre' => 'Awa', 'nom' => 'Mballa', 'stat' => 'Impayé']],
+    'payments'  => [['id' => 'p1', 'eid' => 'e1', 'enom' => 'Awa Mballa', 'mo' => 'Novembre', 'mnt' => 15000, 'stat' => 'Impayé', 'mode' => '', 'dt' => '']],
+    'echeanciers' => [['id' => 'ec1', 'eid' => 'e2', 'enom' => 'Paul Ndi', 'cls' => '3e', 'motif' => 'Scolarité', 'nb' => 2,
+                       'versements' => [['n' => 1, 'mnt' => 5000, 'stat' => 'À payer'], ['n' => 2, 'mnt' => 5000, 'stat' => 'À payer']]]], 'commissions' => [], 'partners' => [],
 ], JSON_UNESCAPED_UNICODE));
 file_put_contents("$tmp/api/payment_config.php", '<?php
 define("PAY_API_SECRET", ' . var_export($ADM, true) . ');
@@ -223,6 +227,24 @@ try {
     req('GET', "$API?action=skysms_notify&cle=" . rawurlencode($CLE) . '&' . http_build_query(['id_operation' => $st['ops'][$idc], 'id_client' => $idc, 'statut' => '1']));
     $sms3 = array_filter(array_slice(recuSky(), $avant), function ($r) { return strpos($r['uri'], '/sendsms/') === 0; });
     verifier('abonnement rejoué : pas de second SMS de confirmation', count($sms3) === 0, count($sms3) . ' SMS');
+
+    echo "\n\033[1m⑥ Scolarité payée en ligne (28/12/2026)\033[0m\n";
+    [$c, $r] = req('POST', "$API?action=init", ['ref' => 'BD-SCO0', 'montant' => 100, 'intent' => 'echeance', 'targetId' => 'pay:p1',
+                   'clientTel' => '690000021', 'clientNom' => 'Parent', 'accountId' => '', 'label' => 'x'], ["Authorization: Bearer $PUB"]);
+    verifier('payer 100 F une scolarité de 15 000 F est refusé', $c === 409, "$c $r");
+    $e = acheter('BD-SCO1', 'echeance', 'pay:p1', 15000, '690000021', '');
+    $p = null; foreach (base()['payments'] as $x) if ($x['id'] === 'p1') $p = $x;
+    verifier('scolarité due : passe à « Payé », moyen SkySMS, référence gardée', $e === '' && ($p['stat'] ?? '') === 'Payé' && ($p['mode'] ?? '') === 'SkySMS' && ($p['ref'] ?? '') === 'BD-SCO1', $e . json_encode($p));
+    verifier('l’élève est à jour', (base()['students'][0]['stat'] ?? '') === 'Payé');
+    [$c, $r] = req('POST', "$API?action=init", ['ref' => 'BD-SCO2', 'montant' => 15000, 'intent' => 'echeance', 'targetId' => 'pay:p1',
+                   'clientTel' => '690000021', 'clientNom' => 'Parent', 'accountId' => '', 'label' => 'x'], ["Authorization: Bearer $PUB"]);
+    verifier('une scolarité déjà réglée ne se paie pas deux fois', $c === 409 && strpos($r, 'DEJA_REGLE') !== false, "$c $r");
+    $e = acheter('BD-SCO3', 'echeance', 'ec1:1', 5000, '690000022', '');
+    $n = array_values(array_filter(base()['payments'], function ($x) { return ($x['ref'] ?? '') === 'BD-SCO3'; }));
+    verifier('versement d’échéancier : une seule recette, moyen SkySMS', $e === '' && count($n) === 1 && $n[0]['mode'] === 'SkySMS', $e . json_encode($n));
+    [$c, $r, $j] = req('GET', '/api/parrainage.php?action=transactions&jours=30', null, ["Authorization: Bearer $ADM"]);
+    $t = array_values(array_filter($j['transactions'] ?? [], function ($x) { return $x['ref'] === 'BD-SCO1'; }));
+    verifier('les finances reçoivent la cible et l’état du paiement', count($t) === 1 && $t[0]['cible'] === 'pay:p1' && $t[0]['statut'] === 'reussi', "$c " . mb_substr($r, 0, 200));
 } finally {
     foreach ([$srvApi, $srvSky] as $p) { if (is_resource($p)) { proc_terminate($p); proc_close($p); } }
 }

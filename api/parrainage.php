@@ -272,6 +272,7 @@ function parr_transactions(int $jours): array {
             'commission' => is_array($op) ? (int) ($op['c'] ?? 0) - (int) ($op['annule'] ?? 0) : 0,
             'motif' => mb_substr((string) ($p['failure_reason'] ?? $p['reason'] ?? ''), 0, 160),
             'payeLe' => (string) ($p['paid_at'] ?? ''), 'test' => !empty($p['sandbox']),
+            'cible' => (string) ($p['targetId'] ?? ''), 'frais' => (int) ($p['frais'] ?? $p['frais_estimes'] ?? 0),
         ];
     }
     // Paiements par code marchand, déclarés par l'acheteur puis validés à la main.
@@ -300,6 +301,7 @@ function parr_transactions(int $jours): array {
                     'intent' => (string) ($s['intent'] ?? ''), 'code' => (string) ($s['parrainage']['code'] ?? ''),
                     'commission' => is_array($op) ? (int) ($op['c'] ?? 0) - (int) ($op['annule'] ?? 0) : 0,
                     'motif' => mb_substr((string) ($s['grant']['msg'] ?? ''), 0, 160), 'payeLe' => (string) ($s['paid_at'] ?? ''), 'test' => false,
+                    'cible' => (string) ($s['targetId'] ?? ''), 'frais' => 0,
                 ];
             }
         }

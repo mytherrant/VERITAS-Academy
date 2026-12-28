@@ -62,12 +62,14 @@ titre('① Le calcul fautif a disparu des six écrans');
   const restes = (APP.match(/\.vendu\s*\*\s*b\.prix/g) || []).length;
   ok('plus aucun `vendu × prix` dans les parts d’auteur ni le bilan', restes === 0, `${restes} occurrence(s)`);
   const sites = (APP.match(/_bookRecette\(b\)/g) || []).length;
-  ok('les six calculs passent par _bookRecette()', sites >= 6, `${sites} appel(s)`);
+  ok('les calculs des parts d’auteur passent par _bookRecette()', sites >= 5, `${sites} appel(s)`);
 }
 
 // ─────────────────────────────────────────────────────────────────────────
 titre('② Chaque écran demande les recettes réelles');
-for (const page of ['function pgMyBooks(){', 'function pgAuthorsMgmt(){', 'function pgFinance(){', 'function printBilan(){']) {
+// 28/12/2026 : le bilan vit dans chunks/finances.js et additionne les paiements
+// réellement reçus (banc_finances.cjs) ; il n'estime plus aucune vente de livre.
+for (const page of ['function pgMyBooks(){', 'function pgAuthorsMgmt(){']) {
   const src = extraire(page);
   ok(page.replace('function ', '').replace('(){', '()') + ' appelle _recettesLivres()',
      !!src && /_recettesLivres\(\)/.test(src), src ? '' : 'fonction introuvable');
