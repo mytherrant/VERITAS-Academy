@@ -4,6 +4,7 @@
 - À lancer UNE fois sur un corpus d'origine. Les listes `ECARTES` et `MAIN` valent pour les numéros du corpus LIBRE seulement : les vider avant de passer sur le corpus privé.
 - `tests/banc_questions_corpus.cjs` (CI) : chaque citation doit être dans son texte.
 - 26 titres de plus dans `corpus_attributions.json`. Restent à trancher : 286, 700, 724, 826, 843, 857, 901.
+- Les questions des textes libres ne s'affichaient NULLE PART (l'index ne les porte pas, `_partiel:false` empêchait de les demander). `_sansQuestions` les fait chercher à l'ouverture de la fiche, à l'ajout et à la réouverture d'une épreuve.
 - Le `type` de certaines fiches reste discutable (récits classés INJONCTIF ou DIALOGUE) : non traité.
 
 ## Corpus libre : auteurs et œuvres rétablis (28/12/2026, branche corpus-attributions)
