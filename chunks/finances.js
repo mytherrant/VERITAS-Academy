@@ -56,6 +56,8 @@ function _fcStyle(){
     + '.fc-bar{height:8px;border-radius:99px;background:var(--bg3,#E2E8F0);overflow:hidden}.fc-bar i{display:block;height:100%;background:#FFC93C}'
     + '.fc-f{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.fc-f .fi{width:auto;min-height:44px}.fc-f input[type=search]{flex:1 1 220px}'
     + '.fc #pmSrvListe>div{border:0!important;background:none!important;padding:0!important}.fc #pmSrvListe>div>div:first-child{color:var(--fcn)!important;font-size:17px}.fc #pmSrvListe>div>div:nth-child(2){color:var(--ink3)!important;font-size:13.5px!important}.fc #pmSrvListe>div>div{border-color:var(--bg3,#E2E8F0)!important}.fc{padding-bottom:80px}#fcAccueil .fc{padding-bottom:0}'
+    + '.fc-kpi b span{display:inline;font-size:inherit;color:inherit}'
+    + '#suiviSkysmsZone>div:nth-child(2)>div{border:0!important;padding:0 12px 6px 0!important}'
     + '.fc-msg{padding:12px 0 12px 14px;border-left:3px solid #FFC93C;margin-bottom:20px;font-size:14px}.fc-vide{padding:18px 0;color:var(--ink3);font-size:14px}'
     + '@media(max-width:560px){.fc-kpi{grid-template-columns:1fr 1fr;gap:18px 14px}.fc-kpi b{font-size:19px}.fc-f .fi{flex:1 1 46%}.fc-f .btn{flex:1 1 100%;justify-content:center}}';
   document.head.appendChild(s);
@@ -590,9 +592,7 @@ var _ftF = function(n){ return fmt(n || 0); };
 var _ftDate = function(ts){ if(!ts) return '—'; var d = new Date(ts * 1000); return d.toLocaleDateString('fr-FR') + ' ' + d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' }); };
 
 var _ftTuile = function(ico, v, l, n, c){
-  return '<div class="card" style="margin:0;padding:14px"><div style="font-size:12.5px;color:var(--ink3)">' + ico + ' ' + l + '</div>'
-    + '<div style="font-size:22px;font-weight:800;color:' + (c || 'var(--ink)') + ';margin-top:4px">' + v + '</div>'
-    + (n ? '<div style="font-size:11.5px;color:var(--ink4);margin-top:2px">' + n + '</div>' : '') + '</div>';
+  return _fcK(l, v, n);
 };
 
 
@@ -610,11 +610,10 @@ window._ftCsv = function(nom, entetes, lignes){
 window._ftVersements = function(){
   var d = _FT.vers, z = _ge('ftZone'); if(!z || !d) return;
   var L = d.lignes || [];
-  var h = '<div class="ib ibi mb12"><span>🗓️</span><span><b>Versements du mois — échéance le ' + new Date(d.echeance + 'T12:00:00').toLocaleDateString('fr-FR') + '.</b> '
-    + 'Aucun fournisseur ne verse automatiquement. 1) Demandez le paiement de votre solde chez SkySMS / Nexah ; '
-    + '2) envoyez à chaque personne cochée son montant par Mobile Money ; 3) cliquez « Marquer comme versés » : leur solde baisse et leur espace partenaire l’affiche. '
-    + 'Seuil de versement : <b>' + _ftF(d.seuil) + '</b> (en dessous, le solde est reporté).</span></div>';
-  h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px">'
+  var h = '<div class="fc-sec">' + _fcH('Versements du mois, à faire avant le ' + new Date(d.echeance + 'T12:00:00').toLocaleDateString('fr-FR'))
+    + '<ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.7"><li>Demandez le paiement de votre solde à SkySMS.</li><li>Envoyez à chaque personne cochée son montant par Mobile Money.</li><li>Cliquez « Marquer comme versés » : son solde baisse et son espace partenaire l’affiche.</li></ol>'
+    + '<div style="font-size:13px;color:var(--ink3);margin-top:6px">En dessous de ' + _ftF(d.seuil) + ', le solde est reporté au mois suivant.</div></div>';
+  h += '<div class="fc-kpi">'
     + _ftTuile('💸', _ftF(d.aPayer), 'À verser ce mois', 'seuil atteint', '#B8860B')
     + _ftTuile('🧾', _ftF(d.total), 'Total des soldes dus', L.length + ' bénéficiaire(s)')
     + _ftTuile('☑️', '<span id="ftSel">0 F</span>', 'Sélection', 'ce que vous allez marquer versé') + '</div>';

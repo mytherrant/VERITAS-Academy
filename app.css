@@ -8638,3 +8638,16 @@ body.vmenu-lock{overflow:hidden}
 .sbu .sbur{white-space:nowrap;letter-spacing:.4px}
 .sbu .sbu-act{display:flex;align-items:center;gap:8px;flex:1 1 100%}
 .sbu .sbu-act .sblo{flex:1;justify-content:center;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px}
+
+/* L'œil du mot de passe reste DANS le champ : la règle générale
+   « button[onclick]{position:relative} » de la page le décrochait (28/12/2026). */
+button.pwe[onclick], button.pwe2[onclick] { position: absolute; top: 0; right: 4px; bottom: 0; left: auto; transform: none; height: auto; min-height: 0; min-width: 40px; display: flex; align-items: center; justify-content: center; }
+
+/* En-tête de l'administration sur téléphone : le titre tient sur une ligne ; la
+   date et le rôle, déjà dans le menu, lui laissent la place. */
+@media (max-width: 560px) {
+  .tb { padding: 0 14px; gap: 10px; }
+  .tb .tbl { flex: 1; min-width: 0; }
+  .tb .tbp { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tb .tbr .tbd, .tb .tbr .rp { display: none; }
+}

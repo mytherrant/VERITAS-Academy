@@ -193,7 +193,7 @@ https://veritas-school.com/api/payment_orange.php?action=notify
 ## ÉTAPE 1.5 — Activer Orange API dans VÉRITAS (1 min)
 
 1. Ouvrez https://veritas-school.com (ou votre app locale)
-2. Connectez-vous en **admin** (jacques / veritas2026 par défaut)
+2. Connectez-vous en **admin**
 3. Menu de gauche : **⚙️ Système → Paramètres école**
 4. Descendez jusqu'à la carte **« ⚡ Paiements API automatiques »**
 5. **Cochez** la case :
