@@ -1,8 +1,15 @@
+## Corpus libre : des questions qui partent du texte (28/12/2026, branche corpus-questions)
+
+- `tools/questions_corpus.py` (spaCy) : 939 fiches. Gardées : la question d'ensemble et le sujet d'écriture (il suit le module). Remplacées : compréhension 2 et 3, langue 1 et 2, qui citent le passage. Lettres et contractions non touchées. Toujours 3 + 3 questions (points mémorisés par rang).
+- À lancer UNE fois sur un corpus d'origine. Les listes `ECARTES` et `MAIN` valent pour les numéros du corpus LIBRE seulement : les vider avant de passer sur le corpus privé.
+- `tests/banc_questions_corpus.cjs` (CI) : chaque citation doit être dans son texte.
+- 26 titres de plus dans `corpus_attributions.json`. Restent à trancher : 286, 700, 724, 826, 843, 857, 901.
+- Le `type` de certaines fiches reste discutable (récits classés INJONCTIF ou DIALOGUE) : non traité.
+
 ## Corpus libre : auteurs et œuvres rétablis (28/12/2026, branche corpus-attributions)
 
 - `tools/preciser_corpus.cjs` + `tools/corpus_attributions.json` : 179 fiches (12 dont l'AUTEUR était faux : notes d'éditeur, préfaces, citations prises pour l'œuvre). Même outil à passer sur `corpus_minesec.json`, copie du SERVEUR.
 - À trancher par Jacques : n° 286, 700, 724, 826, 843, 857, 901. 55 fiches gardent un titre vague (« Œuvres complètes »…).
-- Constat, non traité : 193 questions types pour environ 6 000 questions ; certaines ne vont pas au texte.
 
 ## Atelier rangé autour de la semaine, casier personnel (28/12/2026, branche atelier-structure)
 
