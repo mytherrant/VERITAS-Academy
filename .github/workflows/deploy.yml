@@ -602,6 +602,11 @@ jobs:
       - name: 📅 Ma semaine et le casier personnel de l'Atelier
         run: node tests/banc_semaine_atelier.cjs
 
+      # ── 📚 Le corpus libre garde ses attributions vérifiées (28/12/2026) : une
+      #    régénération par extraire_libre_de_droits.py ramènerait les anciennes.
+      - name: 📚 Attributions du corpus libre
+        run: node tools/preciser_corpus.cjs api/data/corpus_libre.json --verifier
+
       # ── 🚪 ON ENTRE SANS MOT DE PASSE, ET L'ESSAI NE SE RELANCE PAS.
       #    Le 09/09/2026, l'Atelier a cessé de demander un compte à l'entrée :
       #    trop d'enseignants s'arrêtaient devant le formulaire d'inscription
