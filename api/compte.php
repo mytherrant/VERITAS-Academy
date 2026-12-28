@@ -176,14 +176,18 @@ if ($action === 'profil' && $method === 'POST') {
    adresse à six réponses 401/403/429 par minute, et un lycée entier sort par
    une seule adresse : trois fautes de frappe ne doivent pas fermer le site. */
 function cpt_profil(array $acc, string $type, array $db): array {
-    $noms = [];
+    /* DEUX ABONNEMENTS DISTINCTS (Jacques, 28/12/2026) : une formule d'Apprendre
+       n'ouvre pas l'Atelier de Français, et inversement. Mêmes identifiants que
+       plat_plans_atelier() (api/plateforme.php) ; banc_compte_commun.cjs le vérifie. */
+    $atelier = ['ens_mois' => 'Enseignant, au mois', 'ens' => 'Enseignant', 'etab' => 'Collège', 'pro' => 'Bassin'];
+    $noms = $atelier;
     foreach (vrt_plans_catalogue_code() as $id => $p) $noms[(string) $id] = (string) ($p['nom'] ?? $id);
     foreach ((array) ($db['elearning']['plans'] ?? []) as $p) {
         if (is_array($p) && !empty($p['id']) && !empty($p['nom'])) $noms[(string) $p['id']] = (string) $p['nom'];
     }
     $plans = [];
     foreach (vrt_account_active_plans($acc, $db) as $id) {
-        if (is_string($id) && $id !== '') $plans[] = ['id' => $id, 'nom' => $noms[$id] ?? $id];
+        if (is_string($id) && $id !== '') $plans[] = ['id' => $id, 'nom' => $atelier[$id] ?? $noms[$id] ?? $id, 'espace' => isset($atelier[$id]) ? 'atelier' : 'apprendre'];
     }
     $eleve = null;
     if ($type === 'eleve') {

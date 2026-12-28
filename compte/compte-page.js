@@ -124,13 +124,23 @@
       M.innerHTML = '<h1>Bonjour ' + esc((c.pre || c.nom || c.user).split(" ")[0]) + '</h1><p class="ch">' + esc([{ eleve: "Élève", enseignant: "Enseignant", parent: "Parent", partenaire: "Partenaire" }[c.role] || "", c.cls, c.serie].filter(Boolean).join(" · ")) + '</p>' +
         (c.attente ? '<p class="msg ko">Votre inscription attend son paiement. <a href="/app.html?espace=1">La terminer</a></p>' : "") +
         '<div class="portes">' + P.map(function (p) { return '<a href="' + esc(p[0]) + '" style="--c:' + p[4] + '"><img src="/assets/3d/' + p[1] + '.webp" width="48" height="48" alt="" style="object-fit:contain"><span><b>' + p[2] + '</b><small>' + p[3] + '</small></span></a>'; }).join("") + '</div>' +
-        '<h2>Mon abonnement</h2>' + (c.plans.length ? '<ul>' + c.plans.map(function (p) { return '<li><b>' + esc(p.nom) + '</b> : actif</li>'; }).join("") + '</ul><p><button class="li" data-v="abonnement">Voir les autres formules</button></p>'
-          : '<p>Aucune formule active. Les leçons gratuites restent ouvertes.</p><p><button class="or" data-v="abonnement">Choisir une formule</button></p>') +
+        abos(c, ens) +
         '<p style="margin-top:34px"><button class="li" data-quitter>Me déconnecter</button></p>';
       $("[data-quitter]").onclick = function () { C.quitter(); aller("connexion", { retour: "", plan: "" }); };
     }
     peindre(C.compte());
     C.moi(true).then(function (c) { if (vueEnCours !== "compte") return; if (c) peindre(c); else if (!C.jeton()) aller("connexion"); else M.innerHTML = '<p class="msg ko">Serveur injoignable. Actualisez la page.</p>'; });
+  }
+
+  /* Apprendre et l'Atelier : un seul compte, mais DEUX abonnements. L'un n'ouvre pas l'autre. */
+  function abos(c, ens) {
+    function de(e) { return c.plans.filter(function (p) { return (p.espace || "apprendre") === e; }); }
+    function liste(L) { return '<p>' + L.map(function (p) { return '<b>' + esc(p.nom) + '</b> : actif'; }).join("<br>") + '</p>'; }
+    var a = de("apprendre"), t = de("atelier");
+    var A = '<h2>Abonnement Apprendre</h2>' + (a.length ? liste(a) + '<p><button class="li" data-v="abonnement">Voir les autres formules</button></p>'
+      : '<p>Aucune formule active. Les leçons gratuites restent ouvertes.</p><p><button class="or" data-v="abonnement">Choisir une formule Apprendre</button></p>');
+    var T = '<h2>Abonnement Atelier de Français</h2>' + (t.length ? liste(t) : '<p>Aucune formule active. L’Atelier s’essaie gratuitement.</p>') + '<p><a class="li" href="/plateforme/#abo">Voir les formules de l’Atelier</a></p>';
+    return ens ? A + T : A + (t.length ? T : "");
   }
 
   /* ── ABONNEMENT ── */
@@ -143,7 +153,7 @@
   function unite(p) { return p.pack ? "jusqu’au 31 juillet" : p.variante === "an" || p.duree === "annuel" ? "pour l’année" : "par mois"; }
   function panne() { M.className = ""; M.innerHTML = '<h1>Abonnement</h1><p class="msg ko">Les tarifs ne se chargent pas. Vérifiez votre connexion.</p><p><button class="or" data-r>Réessayer</button></p>'; $("[data-r]").onclick = dessiner; }
   function vueFormules() {
-    M.innerHTML = '<h1>Choisir une formule</h1><p class="att">Chargement des tarifs…</p>';
+    M.innerHTML = '<h1>Abonnement Apprendre</h1><p class="att">Chargement des tarifs…</p>';
     plans().then(function (L) {
       if (vueEnCours !== "abonnement") return;
       var c = C.compte(), pub = (c && { enseignant: "enseignant", parent: "parent" }[c.role]) || adresse().q.pour || "eleve", T = { eleve: "Élève", enseignant: "Enseignant", parent: "Famille" };
@@ -158,8 +168,9 @@
           return '<section class="plan" style="--c:' + K[i % 6] + '"><h3>' + esc(p.nom) + '</h3><span class="min">' + esc(p.cible || "") + '</span><div class="px">' + (prix(p) < +p.prix ? '<s>' + f(p.prix) + '</s> ' : "") + f(prix(p)) + ' F <small>' + unite(p) + '</small></div><ul>' +
             (p.avantages || []).slice(0, 6).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul><button class="or" data-p="' + esc(p.id) + '">Choisir</button></section>'; };
         var tete = pub === "eleve" ? V.filter(function (p) { return rang(p) < 10; }) : V, reste = V.filter(function (p) { return tete.indexOf(p) < 0; });
-        M.innerHTML = '<h1>Choisir une formule</h1><p class="ch">Paiement par MTN MoMo ou Orange Money. L’accès s’ouvre dans Apprendre, l’Atelier et votre espace.</p>' +
+        M.innerHTML = '<h1>Abonnement Apprendre</h1><p class="ch">Leçons, quiz, épreuves et tuteur. Paiement par MTN MoMo ou Orange Money.</p>' +
           '<p>' + Object.keys(T).map(function (k) { return '<button class="li" data-pub="' + k + '"' + (k === pub ? ' aria-current="true" style="color:var(--m);text-decoration:none"' : "") + '>' + T[k] + '</button>'; }).join(" &nbsp; ") + '</p>' +
+          (pub === "enseignant" ? '<p style="margin:18px 0 26px"><b>Vous composez des épreuves de français ?</b> L’Atelier de Français a son propre abonnement. <a class="li" href="/plateforme/#abo">Voir les formules de l’Atelier</a></p>' : "") +
           (V.length ? '<div class="plans">' + tete.map(carte).join("") + '</div>' : '<p>Aucune formule en vente pour ce profil.</p>') +
           (reste.length ? '<details style="margin-top:28px"><summary class="li">Les autres séquences et trimestres</summary><div class="plans" style="margin-top:18px">' + reste.map(carte).join("") + '</div></details>' : "");
         [].forEach.call(M.querySelectorAll("[data-pub]"), function (b) { b.onclick = function () { pub = b.getAttribute("data-pub"); liste(); }; });
@@ -173,7 +184,7 @@
       if (vueEnCours !== "abonnement") return;
       var p = L.filter(function (x) { return x.id === id; })[0];
       if (!p) { M.innerHTML = '<h1>Cette formule n’est plus proposée</h1><p><button class="or" data-tout>Voir les formules en vente</button></p>'; $("[data-tout]").onclick = function () { aller("abonnement", { plan: "" }); }; return; }
-      var resume = '<div class="res"><span><strong>' + esc(p.nom) + '</strong><br><span class="min">' + esc(p.cible || "") + ' · ' + unite(p) + '</span></span><b data-m>' + f(prix(p)) + ' F</b></div>';
+      var resume = '<div class="res"><span><strong>' + esc(p.nom) + '</strong><br><span class="min">' + 'Apprendre · ' + esc(p.cible || "") + ' · ' + unite(p) + '</span></span><b data-m>' + f(prix(p)) + ' F</b></div>';
       /* Une formule s'ouvre SUR UN COMPTE : sans lui, l'octroi serait « sans titulaire ». */
       if (!C.jeton()) {
         M.innerHTML = '<h1>Presque fini</h1>' + resume + '<p>La formule s’ouvre sur votre compte : c’est lui qui garde vos accès sur tous vos appareils.</p><p><button class="or" data-v="inscription">Créer mon compte gratuit</button></p><p><button class="li" data-v="connexion">J’ai déjà un compte</button></p><p><button class="li" data-tout>Changer de formule</button></p>';
@@ -276,7 +287,7 @@
         if (s === "paid") {
           clearInterval(suivi); oublier();
           return C.moi(true).then(function () {
-            M.innerHTML = '<h1>Paiement confirmé</h1><p class="msg ok">' + (j.granted === false ? "Paiement reçu. L’activation est en cours : si l’accès n’apparaît pas d’ici quelques minutes, écrivez-nous au 697 63 77 39 avec la référence " + esc(ref) + "." : "Votre formule est active dans Apprendre, l’Atelier et votre espace.") + '</p><p><a class="or" href="' + esc(retour() || "/compte/") + '" data-fin>Continuer</a></p>';
+            M.innerHTML = '<h1>Paiement confirmé</h1><p class="msg ok">' + (j.granted === false ? "Paiement reçu. L’activation est en cours : si l’accès n’apparaît pas d’ici quelques minutes, écrivez-nous au 697 63 77 39 avec la référence " + esc(ref) + "." : "Votre formule Apprendre est active.") + '</p><p><a class="or" href="' + esc(retour() || "/compte/") + '" data-fin>Continuer</a></p>';
             if (!retour()) $("[data-fin]").onclick = function (x) { x.preventDefault(); aller("compte", { plan: "" }); };
           });
         }

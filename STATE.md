@@ -5,6 +5,8 @@ Demande de Jacques : « connecte et synchronise tout avec apprendre », « allé
 - **`/compte/`** (`compte/index.html`, `compte/compte-page.js`) : connexion, inscription, abonnement, mon compte. L'App y renvoie avant de charger `app.js` (tête de `VERITAS_v1.2.html`) ; `?direct=1` garde les formulaires de l'App (personnel, administration, auteurs, partenaires).
 - **`assets/compte.js`** : jeton serveur partagé `localStorage.vrt_app_jeton` (+ `_vrtCT`), déconnexion commune, progression d'Apprendre entre appareils. Son `?v=` figure dans 4 fichiers : `banc_compte_commun.cjs` vérifie qu'ils concordent.
 - **`api/compte.php`** : actions `connexion`, `moi`, `progression` (stockage `api/data/_progression/`). « Mes notes », réponses de labo, codes de cahier et de battle ne partent PAS.
+- **Deux abonnements distincts** (Jacques) : une formule Apprendre n'ouvre pas l'Atelier, et inversement. `/compte/` vend Apprendre ; l'Atelier garde sa caisse (`/plateforme/#abo`).
+- **Barre « Chercher une leçon »** : `assets/recherche-lecon.js`, vitrine + accueil d'Apprendre, loupe sur les autres pages. Index `apprendre/leger/recherche.json` fabriqué par `build_apprendre_leger.cjs` ; banc `banc_recherche_lecon.cjs`.
 - App : `_vrtReprendreCompte()` ; Atelier : `_alignerCompte()` (le travail d'invité est repris par le compte).
 
 ## Apprendre : ECM de 6e, lot 2 gratuit (09/12/2026, branche ecm-6e-lot2)

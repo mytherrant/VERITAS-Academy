@@ -126,10 +126,12 @@
       a = D.createElement("a"); a.className = "vrt-moi"; z.appendChild(a);
       a.style.cssText = "display:inline-flex;align-items:center;gap:7px;min-height:40px;font-weight:700;font-size:15px;color:#1E499B;text-decoration:none;white-space:nowrap";
       a.innerHTML = '<img src="/assets/3d/r-profil.webp" width="28" height="28" alt="" style="width:28px;height:28px;object-fit:contain"><span></span>';
+      /* Au téléphone, l'en-tête d'une leçon est déjà plein : le compte s'ouvre depuis l'accueil d'Apprendre. */
+      var s = D.createElement("style"); s.textContent = "@media (max-width:640px){header.top .top-d:has(.vue) .vrt-moi{display:none!important}}@media (max-width:480px){header.top .top-d:has(.serie:not([hidden])) .vrt-moi span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}"; D.head.appendChild(s);
     }
     var c = compte(), ici = W.location.pathname + W.location.search;
     a.lastChild.textContent = jeton() ? ((c && (c.pre || c.nom)) || "Mon compte").split(" ")[0].slice(0, 14) : "Se connecter";
-    a.href = jeton() ? "/compte/" : "/compte/#connexion?retour=" + encodeURIComponent(ici);
+    a.title = jeton() ? "Mon compte" : "Se connecter"; a.href = jeton() ? "/compte/" : "/compte/#connexion?retour=" + encodeURIComponent(ici);
   }
   var modifie = false;
   function lancer() {

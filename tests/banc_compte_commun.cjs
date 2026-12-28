@@ -53,6 +53,11 @@ const compte = (a, c) => poster('/api/compte.php?action=' + a, c);
     const p = await compte('moi', { token: T });
     dire(p.j.ok && p.j.compte.plans.length === 1 && /EXAMEN/i.test(p.j.compte.plans[0].nom), 'le compte annonce la formule par son nom', p.j.compte && p.j.compte.plans);
 
+    dire(p.j.compte.plans[0].espace === 'apprendre' && (await poster('/api/plateforme.php?action=session', { jeton: T })).j.droit.motif !== 'abonnement', 'une formule Apprendre n’ouvre pas l’abonnement de l’Atelier');
+    execFileSync('php', ['-r', `$db=json_decode(file_get_contents(${JSON.stringify(base)}),true); foreach($db['visitorAccounts'] as &$a) if($a['user']==='paul') $a['plans']=['ens']; file_put_contents(${JSON.stringify(base)}, json_encode($db));`]);
+    const e = (await compte('connexion', { login: 'paul', password: 'secret-paul' })).j, eAt = (await poster('/api/plateforme.php?action=session', { jeton: e.token })).j, eAp = (await poster('/api/apprendre.php', { action: 'droits', id: '3e-maths-r01', token: e.token })).j;
+    dire(e.compte.plans[0].espace === 'atelier' && eAt.droit.motif === 'abonnement' && !eAp.droits.classes, 'une formule Atelier n’ouvre pas les leçons d’Apprendre', [e.compte.plans, eAt.droit, eAp.droits]);
+
     console.log('\n④ Progression partagée entre deux appareils');
     await compte('progression', { token: T, donnees: { lus: { 'l-1': 100 }, xp: 50, quiz: { q1: [3, 5] }, jours: ['2026-12-01'], classe: { v: '1re D', t: 1000 }, notes: { secret: 1 }, manuels: { c: 'CODE' } } });
     const g = await compte('progression', { token: T, donnees: { lus: { 'l-2': 200 }, xp: 30, quiz: { q1: [5, 5] }, jours: ['2026-12-02'], classe: { v: 'Tle D', t: 2000 } } });
@@ -73,6 +78,8 @@ const compte = (a, c) => poster('/api/compte.php?action=' + a, c);
   vm.runInNewContext(app.slice(i, app.indexOf('\n};', i) + 3), { window: w });
   const pg = lire('compte/compte-page.js'), a = pg.indexOf('W.VRT_SYS = {'), S = vm.runInNewContext('(' + pg.slice(a + 12, pg.indexOf('\n  };', a) + 4).replace(/;$/, '') + ')');
   dire(Object.keys(w._AMBASSA_SYS).every(k => JSON.stringify(w._AMBASSA_SYS[k].classes) === JSON.stringify(S[k].c) && JSON.stringify(w._AMBASSA_SYS[k].series.slice(1)) === JSON.stringify(S[k].s)), 'mêmes classes et mêmes séries que l’App');
+  const at = (lire('api/plateforme.php').match(/function plat_plans_atelier\(\): array\s*\{[\s\S]*?return \[([^\]]+)\]/) || [])[1] || '', cp = (lire('api/compte.php').match(/\$atelier = \[([^\]]+)\]/) || [])[1] || '';
+  dire(at && at.replace(/[' ]/g, '') === cp.split(',').map(x => (x.match(/'(\w+)' =>/) || [])[1]).filter(Boolean).join(','), 'les formules de l’Atelier sont les mêmes des deux côtés', [at, cp]);
   dire(/intent: "subscription"/.test(pg) && /accountId: c\.id/.test(pg), 'l’abonnement part avec son titulaire');
   dire(/"\/api\/payment_camerpay\.php\?action=init"/.test(pg) && /publicInitToken/.test(pg) && /payment_manuel\.php\?action=declarer/.test(pg), 'mêmes caisses que l’Atelier');
   const v = f => (lire(f).match(/assets\/compte\.js\?v=([\w]+)/) || [])[1], vs = ['compte/index.html', 'apprendre/commun.js', 'VERITAS_v1.2.html', 'plateforme/index.html'].map(v);

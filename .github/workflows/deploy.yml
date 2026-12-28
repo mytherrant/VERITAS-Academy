@@ -1155,6 +1155,7 @@ jobs:
           node tools/build_apprendre_liens.cjs
           # Chargement léger (25/12/2026) : apprendre/leger/ n'est pas versionné, il naît ici, APRÈS toute leçon.
           node tools/build_apprendre_leger.cjs
+          node tests/banc_recherche_lecon.cjs
           # Interro express (16/12/2026) : leçons interrogeables, APRÈS les séquences.
           node tools/interro_lecons.cjs
           # Évaluation par lien (03/12/2026) : catalogue des épreuves publiables
