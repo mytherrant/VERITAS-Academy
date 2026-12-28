@@ -625,6 +625,9 @@ if ($action === 'init' && $method === 'POST') {
                 vrt_pay_log('[CODE_AMI_INIT_ERR] ref=' . $ref . ' ' . $e->getMessage());
             }
         }
+        if ($intent === 'echeance' && vrt_echeance_reglee($dbInit, $targetId)) {
+            jsonRespCy(['error' => 'Ce versement de scolarité est déjà réglé : vous n’avez rien à payer.', 'code' => 'DEJA_REGLE'], 409);
+        }
         $pvInit = vrt_verifier_prix($dbInit, ['intent' => $intent, 'targetId' => $targetId,
                                               'montant' => $montant, 'parrainage' => $parrainageEtat]);
         $modePrix = defined('VRT_PRICE_ENFORCE') ? strtolower((string) VRT_PRICE_ENFORCE) : 'strict';

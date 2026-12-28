@@ -1577,6 +1577,13 @@ if (!defined('VRT_AUTH_LIB')) {
             $bout   = explode(':', $targetId);
             $planId = (string) ($bout[0] ?? '');
             $rang   = (int) ($bout[1] ?? 0);
+            // « pay:<id> » : une scolarité due sans échéancier (28/12/2026).
+            if ($planId === 'pay') {
+                foreach (($db['payments'] ?? []) as $p) {
+                    if (is_array($p) && (string) ($p['id'] ?? '') === (string) ($bout[1] ?? '')) return max(0, (int) ($p['mnt'] ?? 0));
+                }
+                return null;
+            }
             foreach (($db['echeanciers'] ?? []) as $p) {
                 if (!is_array($p) || (string) ($p['id'] ?? '') !== $planId) continue;
                 foreach ((isset($p['versements']) && is_array($p['versements']) ? $p['versements'] : []) as $v) {
@@ -2304,6 +2311,20 @@ if (!defined('VRT_AUTH_LIB')) {
         return mb_substr($s, 0, $max);
     }
 
+    /** Une scolarité déjà réglée ne se repaie pas : dit si la cible « échéance » est soldée. */
+    function vrt_echeance_reglee(array $db, string $targetId): bool {
+        $b = explode(':', $targetId);
+        if (($b[0] ?? '') === 'pay') {
+            foreach (($db['payments'] ?? []) as $p) if (is_array($p) && (string) ($p['id'] ?? '') === (string) ($b[1] ?? '')) return ($p['stat'] ?? '') === 'Payé';
+            return false;
+        }
+        foreach (($db['echeanciers'] ?? []) as $p) {
+            if (!is_array($p) || (string) ($p['id'] ?? '') !== (string) ($b[0] ?? '')) continue;
+            foreach (($p['versements'] ?? []) as $v) if (is_array($v) && (int) ($v['n'] ?? 0) === (int) ($b[1] ?? 0)) return ($v['stat'] ?? '') === 'Payé';
+        }
+        return false;
+    }
+
     /**
      * Applique au $db (mutation en place) l'entitlement d'un paiement confirmé.
      * IDEMPOTENT par référence ($state['ref']) → rejouable sans double-octroi.
@@ -2763,6 +2784,25 @@ if (!defined('VRT_AUTH_LIB')) {
             $bout   = explode(':', $targetId);
             $planId = (string) ($bout[0] ?? '');
             $rang   = (int) ($bout[1] ?? 0);
+            /* Moyen réellement employé : cette ligne écrivait « CamerPay » pour
+               tout le monde, y compris les paiements SkySMS et code marchand. */
+            $moyenEch = ['skysms' => 'SkySMS', 'camerpay_cm' => 'CamerPay', 'camerpay' => 'CamerPay'][(string) ($state['provider'] ?? '')] ?? 'Mobile Money';
+            if ($planId === 'pay') {
+                foreach (($db['payments'] ?? []) as $k => $p) {
+                    if (!is_array($p) || (string) ($p['id'] ?? '') !== (string) ($bout[1] ?? '')) continue;
+                    if ((string) ($p['stat'] ?? '') === 'Payé') return ['changed' => false, 'msg' => 'scolarité déjà réglée'];
+                    $db['payments'][$k] = array_merge($p, ['stat' => 'Payé', 'mode' => $moyenEch, 'dt' => date('d/m/Y'), 'ref' => $ref, 'via' => 'webhook_serveur']);
+                    $reste = 0;
+                    foreach ($db['payments'] as $w) {
+                        if (is_array($w) && (string) ($w['eid'] ?? '') === (string) ($p['eid'] ?? '') && (string) ($w['stat'] ?? '') !== 'Payé') $reste++;
+                    }
+                    if ($reste === 0) foreach (($db['students'] ?? []) as $si => $st) {
+                        if (is_array($st) && (string) ($st['id'] ?? '') === (string) ($p['eid'] ?? '')) $db['students'][$si]['stat'] = 'Payé';
+                    }
+                    return ['changed' => true, 'msg' => 'Scolarité encaissée'];
+                }
+                return ['changed' => false, 'msg' => 'scolarité introuvable'];
+            }
             if ($planId === '' || $rang <= 0) return ['changed' => false, 'msg' => 'échéance : cible illisible'];
             if (!isset($db['echeanciers']) || !is_array($db['echeanciers'])) return ['changed' => false, 'msg' => 'aucun échéancier'];
 
@@ -2795,7 +2835,7 @@ if (!defined('VRT_AUTH_LIB')) {
                             'enom' => (string) ($plan['enom'] ?? $nom),
                             'cls'  => (string) ($plan['cls'] ?? ''),
                             'mo'   => (string) ($plan['motif'] ?? 'Scolarité') . ' — versement ' . $rang . '/' . (int) ($plan['nb'] ?? 0),
-                            'mnt'  => $mnt, 'mode' => 'CamerPay', 'dt' => date('d/m/Y'),
+                            'mnt'  => $mnt, 'mode' => $moyenEch, 'dt' => date('d/m/Y'),
                             'stat' => 'Payé', 'ref' => $ref, 'via' => 'webhook_serveur',
                         ];
                     }

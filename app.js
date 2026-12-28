@@ -12323,13 +12323,15 @@ const ANAV=[
     {k:"dashboard",i:"◈",l:"Tableau de bord"}
   ]},
   {s:"💰 Finances",i:[
-    {k:"fin_transactions",i:"🧾",l:"Transactions & versements"},
-    {k:"a_valider",i:"☁️",l:"Paiements à valider (code marchand)"},
-    {k:"payments",i:"💳",l:"Scolarité des élèves"},
-    {k:"suivi_skysms",i:"📲",l:"Codes & SMS remis aux clients"},
-    {k:"prix_calculs",i:"🏷️",l:"Prix & calculs automatiques"},
+    {k:"fin_transactions",i:"📊",l:"Vue d'ensemble"},
+    {k:"fin_entrees",i:"🧾",l:"Toutes les entrées"},
+    {k:"a_valider",i:"☁️",l:"Paiements à traiter"},
+    {k:"fin_plan",i:"📅",l:"Planning"},
     {k:"autredep",i:"💸",l:"Dépenses"},
-    {k:"finance",i:"△",l:"Bilan financier"}
+    {k:"payments",i:"💳",l:"Scolarité des élèves"},
+    {k:"fin_versements",i:"🤝",l:"Versements aux partenaires"},
+    {k:"suivi_skysms",i:"📲",l:"Codes et SMS"},
+    {k:"prix_calculs",i:"🏷️",l:"Prix et remises"}
   ]},
   {s:"🎓 Élèves",i:[
     {k:"students",i:"⊕",l:"Inscriptions"},
@@ -12396,7 +12398,7 @@ const ANAV=[
     {k:"guide",i:"📖",l:"Guide d'utilisation"}
   ]},
   {s:"🗄️ Anciens écrans",replie:true,i:[
-    {k:"paiements_admin",i:"💰",l:"Tentatives de paiement (ancien suivi)"},
+    {k:"paiements_admin",i:"💰",l:"Codes promo et ancien suivi"},
     {k:"stats_business",i:"📊",l:"Stats business (ancien calcul)"},
     {k:"partenaires_splits",i:"🤝",l:"Partage des revenus (ancien)"}
   ]}
@@ -12497,9 +12499,13 @@ const PT={
   elearningmgmt:"E-Learning & Contenus premium",
   paywall:"Essais gratuits & mur d'abonnement",
   prix_calculs:"Prix & calculs automatiques",
-  fin_transactions:"Transactions & versements",
-  a_valider:"Paiements à valider (code marchand)",
-  suivi_skysms:"Suivi SkySMS — paiements, codes et SMS",
+  fin_transactions:"Finances",
+  fin_entrees:"Entrées d'argent",
+  fin_plan:"Planning",
+  fin_versements:"Partenaires",
+  fin_journal:"Journal",
+  a_valider:"Paiements à traiter",
+  suivi_skysms:"Codes et SMS",
   plateforme:"Atelier de Français — abonnements & quotas",
   authorsmgmt:"Auteurs & Partage de droits",
   visitororders:"Commandes visiteurs",
@@ -12507,8 +12513,8 @@ const PT={
   // Finances
   payments:"Paiements élèves & Reçus",
   paiements_admin:"Tentatives de paiement (MoMo/OM/Stripe)",
-  autredep:"Autres dépenses",
-  finance:"Bilan financier",
+  autredep:"Dépenses",
+  finance:"Finances",
   // Communication & Portail
   accueil_cms:"Contenu du site public",
   apprendre_admin:"Apprendre — cours en ligne",
@@ -12582,19 +12588,20 @@ function _navStyle(){
     +'.sbsec.ferme:not(.cherche) .sbsec-corps{display:none}.sbsl-btn:hover{opacity:1;color:#fff !important}';
   document.head.appendChild(st);
 }
-/* Page « Paiements à valider » : la file des paiements par CODE MARCHAND
-   déclarés par les clients vit dans la fenêtre mPayAttempts. Elle n'avait
-   aucune entrée de menu. */
-function pgAValider(){
+/* ── ESPACE FINANCES (28/12/2026) ─────────────────────────────────────────────
+   Vue d'ensemble, entrées, à traiter, planning, dépenses, partenaires, codes et
+   journal : une page à onglets, dans chunks/finances.js. Seule l'administration
+   la télécharge. Les anciennes clés de menu (a_valider, autredep, suivi_skysms,
+   finance) y mènent toujours. */
+function pgFinances(k){
   if(!iA()) return na();
-  setTimeout(function(){ if(typeof mPayAttempts==='function') mPayAttempts(); }, 50);
-  return '<div class="pgt">☁️ Paiements à valider (code marchand)</div>'
-    + '<div class="ib ibi mb12"><span>ℹ️</span><span>Les clients qui paient par <b>code marchand</b> déclarent leur paiement ; rien ne s\'ouvre tant que vous n\'avez pas vu l\'argent arriver et validé. '
-    + 'La liste s\'ouvre dans une fenêtre ; vous retrouvez aussi chaque paiement dans <b>Transactions & versements</b>.</span></div>'
-    + '<div class="fl2 g8 fw"><button class="btn bi" onclick="mPayAttempts()">☁️ Ouvrir les commandes à valider</button>'
-    + '<button class="btn bo" onclick="goTo(\'fin_transactions\')">🧾 Transactions & versements</button></div>';
+  if(typeof window.fcPage === 'function') return fcPage(k);
+  _lazyChunk('finances').then(function(){ if(pg === k) re(); }).catch(function(){
+    _si('ftZone', '<div class="ib ibw"><span>⚠️</span><span>Les finances n’ont pas pu se charger. Vérifiez la connexion, puis rouvrez cette page.</span></div>');
+  });
+  return '<div id="ftZone"><div class="s mut">Chargement des finances…</div></div>';
 }
-window.pgAValider = pgAValider;
+window.pgFinances = pgFinances;
 window._navBasculer = _navBasculer;
 window._navFiltrer = _navFiltrer;
 /* 19/10/2026 — L'émoji de tête d'un intitulé de section (« 💰 Finances »)
@@ -12676,9 +12683,9 @@ function render(p){
   const P={
     dashboard:pgDash,students:pgStudents,payments:pgPayments,grades:pgGrades,suivi_epreuves:pgSuiviEpreuves,
     schedule:pgSched,announce:pgAnn,books2:pgBooks2,send:pgSend,
-    teachers:pgTeachers,accounts:pgAccounts,booksale:pgBooksale,boutiquemgmt:pgBoutiqueMgmt,elearningmgmt:pgElearningMgmt,datareset:pgDataReset,visitororders:pgVisitorOrders,classstats:pgClassStats,honneur:pgHonneur,finance:pgFinance,
+    teachers:pgTeachers,accounts:pgAccounts,booksale:pgBooksale,boutiquemgmt:pgBoutiqueMgmt,elearningmgmt:pgElearningMgmt,datareset:pgDataReset,visitororders:pgVisitorOrders,classstats:pgClassStats,honneur:pgHonneur,finance:function(){return pgFinances('finance');},
     settings:pgSettings,mybooks:pgMyBooks,releve_template:pgReleveTemplate,submit_resource:pgSubmitResource,soumissions:pgSoumissions,visitor_accounts:pgVisitorAccounts,authorsmgmt:pgAuthorsMgmt,certscol:pgCertScol,listeclasse:pgListeClasse,presence:pgPresence,
-    attesttravail:pgAttestTravail,autredep:pgAutreDep,
+    attesttravail:pgAttestTravail,autredep:function(){return pgFinances('autredep');},
     // Élève
     mon_bulletin:pgReleve,mes_absences:pgMesAbsences,mes_evaluations:pgMesEvaluations,
     mes_devoirs:pgMesDevoirs,mon_paiement:pgMonPaiement,boutique:pgBoutique,
@@ -12686,7 +12693,7 @@ function render(p){
     devoirs_teacher:pgDevoirsTeacher,perf_teacher:pgPerfTeacher,
     // Admin
     absences_admin:pgAbsencesAdmin,devoirs_admin:pgDevoirsAdmin,orientation_admin:pgOrientationAdmin,resPedago:pgResPedagoAdmin,paiements_admin:pgPaiementsAdmin,
-    stats_business:pgStatsBusiness,parrainage_admin:pgParrainageAdmin,paywall:pgPaywall,prix_calculs:pgPrixCalculs,suivi_skysms:pgSuiviSkysms,fin_transactions:function(){return pgFinTransactions();},a_valider:function(){return pgAValider();},
+    stats_business:pgStatsBusiness,parrainage_admin:pgParrainageAdmin,paywall:pgPaywall,prix_calculs:pgPrixCalculs,suivi_skysms:function(){return pgFinances('suivi_skysms');},fin_transactions:function(){return pgFinances('fin_transactions');},fin_entrees:function(){return pgFinances('fin_entrees');},fin_plan:function(){return pgFinances('fin_plan');},fin_versements:function(){return pgFinances('fin_versements');},fin_journal:function(){return pgFinances('fin_journal');},a_valider:function(){return pgFinances('a_valider');},
     forum_admin:pgForumAdmin,marketplace_admin:pgMarketplaceAdmin,centres_admin:pgCentresAdmin,
     calendrier_admin:pgCalendrierAdmin,
     partenaires_splits:pgPartenairesSplits,
@@ -12954,73 +12961,45 @@ function pgDash(){
      verrous valent mieux qu'un : meme si une route mene un jour ici par
      erreur, la page refusera d'elle-meme. */
   if(!iA()) return na();
-  /* Une seule fiche sans montant suffisait a rendre tout le total NaN, et le
-     tableau de bord affichait « Manuels vendus NaN » (constate a l'ecran le
-     19/08/2026). Sur une page d'argent, un total faux est pire qu'un total
-     absent : on additionne donc des NOMBRES, et une valeur manquante compte
-     pour zero au lieu d'empoisonner la somme entiere. */
-  const _n=v=>{const x=typeof v==='number'?v:parseFloat(String(v).replace(/[^0-9.,-]/g,'').replace(',','.'));return Number.isFinite(x)?x:0;};
-  const paid=DB.payments.filter(p=>p.stat==='Payé').reduce((s,p)=>s+_n(p.mnt),0);
-  const imp=DB.payments.filter(p=>p.stat==='Impayé').reduce((s,p)=>s+_n(p.mnt),0);
-  const bkr=DB.books.reduce((s,b)=>s+_n(b.vendu)*_n(b.prix),0);
-  const sal=DB.teachers.reduce((s,t)=>s+_n(t.sal),0);
-  const totDep=DB.depenses.reduce((s,d)=>s+_n(d.mnt),0);
-  const bnet=paid+bkr-sal-totDep;
   const cd=CLS.map(c=>({c,n:DB.students.filter(s=>s.cls===c).length})).filter(x=>x.n>0);
   const mx=Math.max(...cd.map(x=>x.n),1);
   const tops=DB.students.map(s=>{const gr=DB.grades.filter(g=>g.eid===s.id&&g.tri===TRS[0]);const tc=gr.reduce((a,g)=>a+(+g.coef||1),0)||1;const moy=gr.length?gr.reduce((a,g)=>a+(_subMoy(g))*g.coef,0)/tc:null;return{...s,moy};}).filter(s=>s.moy!==null).sort((a,b)=>b.moy-a.moy);
-  const rp=DB.payments.slice(-5).reverse();
   const ua=DB.announce.filter(a=>new Date(a.date)>=new Date()).sort((a,b)=>new Date(a.date)-new Date(b.date)).slice(0,3);
-  const totAbs=DB.absences?.length||0;
-  // v1.15.6 — séries 12 mois pour les tendances. Les entrées sans date
-  // exploitable sont ignorées par _serieMensuelle : mieux vaut pas de courbe
-  // qu'une courbe qui range tout l'historique dans le mois courant.
-  const serEleves=_serieMensuelle(DB.students,s=>s.ins,()=>1);
-  const serRec=_serieMensuelle(DB.payments.filter(p=>p.stat==='Payé'),p=>p.dt,p=>p.mnt);
-  const serImp=_serieMensuelle(DB.payments.filter(p=>p.stat==='Impayé'),p=>p.dt,p=>p.mnt);
+  /* 28/12/2026 — l'accueil réorganisé : l'argent d'abord (lu dans TOUTES les
+     entrées, en ligne et au centre, par chunks/finances.js), puis ce qui attend
+     une décision, puis la vie du centre. Il additionnait « vendu × prix » et la
+     scolarité, sans les ventes SkySMS : le total ne correspondait à rien. */
+  setTimeout(()=>{ if(_ge('fcAccueil')) _lazyChunk('finances').then(()=>{ if(pg==='dashboard') fcAccueil(); }).catch(()=>{ _si('fcAccueil','<div class="s mut">Les finances n’ont pas pu se charger. Vérifiez la connexion.</div>'); }); },0);
+  const jAuj=today(), absAuj=(DB.absences||[]).filter(a=>{const d=_dFR(a.date);return d&&_dOut(d)===jAuj;}).length;
+  const aFaire=[
+    [(DB.elearning?.abonnements||[]).filter(a=>a.statut==='En attente').length,'abonnement(s) à valider','elearningmgmt'],
+    [(DB.visitorOrders||[]).filter(o=>o.statut==='En attente').length,'commande(s) en attente','visitororders'],
+    [(DB.bookPurchases||[]).filter(b=>b.statut!=='Payé').length,'manuel(s) réservé(s) non payé(s)','booksale'],
+    [(DB.books||[]).filter(b=>!b.numeriqueSeul&&b.stock!=null&&b.stock<=0).length,'manuel(s) en rupture de stock','books2'],
+    [(DB.payments||[]).filter(p=>p.stat==='Impayé').length,'scolarité(s) impayée(s)','payments']
+  ].filter(x=>x[0]>0);
   return`
+  <div class="card mb16"><div id="fcAccueil"><div class="s mut">Lecture des paiements…</div></div></div>
   ${_checklistHTML()}
-  ${isSA()?'<div class="ib ibg mb16"><span>👑</span><span>Vous êtes connecté en tant que <strong>Super Administrateur</strong>. Vous avez accès à toutes les données sensibles du système.</span></div>':''}
-  ${(()=>{var pendingAbos=(DB.elearning?.abonnements||[]).filter(function(a){return a.statut==='En attente';});if(!pendingAbos.length)return'';return'<div class="ib" style="background:#FEE2E2;border:1px solid #FCA5A5;color:#AE5353;cursor:pointer;margin-bottom:16px" onclick="goTo(\'elearningmgmt\')"><span style="font-size:20px">🔔</span><span><strong>'+pendingAbos.length+' abonnement(s) E-Learning en attente de validation !</strong> Cliquez pour gérer → E-Learning Admin</span></div>'})()}
-  <div class="sg">
-    <div class="sc scg"><div class="sci">🎓</div><div class="scl">Élèves inscrits</div><div class="scv vg">${DB.students.length}</div><div class="scs">${CLS.filter(c=>DB.students.some(s=>s.cls===c)).length} niveaux actifs</div>${_kpiTrend(serEleves,'#059669')}</div>
-    <div class="sc scgr"><div class="sci">💰</div><div class="scl">Recettes totales</div><div class="scv vgr" style="font-size:18px">${fmt(paid+bkr)}</div><div class="scs">frais + manuels</div>${_kpiTrend(serRec,'#059669','courbe : frais de scolarité seuls — les ventes de manuels ne sont pas datées en base')}</div>
-    <div class="sc scr"><div class="sci">⚠️</div><div class="scl">Impayés</div><div class="scv vr" style="font-size:18px">${fmt(imp)}</div><div class="scs">${DB.payments.filter(p=>p.stat==='Impayé').length} élèves</div>${_kpiTrend(serImp,'#AE5353')}</div>
-    <div class="sc scb"><div class="sci">👨‍🏫</div><div class="scl">Masse salariale</div><div class="scv vb" style="font-size:18px">${fmt(sal)}</div><div class="scs">${DB.teachers.length} enseignants</div></div>
-  </div>
-  <div class="sg" style="grid-template-columns:repeat(3,1fr)">
-    <div class="sc scvi"><div class="sci">📋</div><div class="scl">Devoirs actifs</div><div class="scv vvi">${DB.devoirs?.length||0}</div><div class="scs">${DB.submissions?.length||0} soumissions</div></div>
-    <div class="sc scpu"><div class="sci">✅</div><div class="scl">Absences enreg.</div><div class="scv vpu">${totAbs}</div><div class="scs">cette période</div></div>
-    <div class="sc scg"><div class="sci">📚</div><div class="scl">Manuels vendus</div><div class="scv vg">${DB.books.reduce((s,b)=>s+_n(b.vendu),0)}</div><div class="scs">${fmt(bkr)} de recettes</div></div>
+  <div class="g2">
+    <div class="card"><div class="ct">À faire</div>
+      ${aFaire.map(([n,l,k])=>`<button type="button" onclick="goTo('${k}')" style="display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;background:none;border:0;border-bottom:1px solid var(--bg2);padding:8px 0;font:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;text-align:left"><span><b>${n}</b> ${l}</span><span style="color:#1F4FBF;font-weight:600">Ouvrir</span></button>`).join('')||'<div class="s mut">Rien en attente.</div>'}
+    </div>
+    <div class="card"><div class="ct">Le centre</div>
+      ${[['Élèves inscrits',DB.students.length,'students'],['Enseignants',DB.teachers.length,'teachers'],['Absences aujourd’hui',absAuj,'absences_admin'],['Devoirs donnés',DB.devoirs?.length||0,'devoirs_admin'],['Comptes visiteurs',(DB.visitorAccounts||[]).length,'visitor_accounts']].map(([l,v,k])=>`<button type="button" onclick="goTo('${k}')" style="display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;background:none;border:0;border-bottom:1px solid var(--bg2);padding:8px 0;font:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;text-align:left"><span>${l}</span><b style="font-size:17px">${v}</b></button>`).join('')}
+    </div>
   </div>
   <div class="g2">
     <div class="card"><div class="ct">Répartition par classe</div>
       ${cd.map(({c,n})=>`<div class="mb12"><div class="fl2 fic fsb mb6"><span class="semi s">${c}</span><span class="mono xs2 mut">${n} élève${n>1?'s':''}</span></div><div class="pb"><div class="pf pfg" style="width:${Math.round(n/mx*100)}%"></div></div></div>`).join("")}
       <button class="btn bo sm mt14" onclick="goTo('students')"><svg class="vico bico" aria-hidden="true"><use href="#lc-graduation"/></svg>Voir inscriptions →</button>
     </div>
-    <div class="card"><div class="ct">Derniers paiements</div>
-      ${rp.map(p=>`<div class="fl2 fic fsb" style="padding:9px 0;border-bottom:1px solid var(--bg2)">
-        <div class="fl2 fic g10"><div class="av" style="width:28px;height:28px;background:var(--gp);color:var(--gold);border:1.5px solid var(--gb);font-size:12px">${p.enom[0]}</div>
-        <div><div class="semi s">${p.enom}</div><div class="xs2 mut">${p.mo}</div></div></div>
-        <div class="fl2 fic g6"><span class="mono s" style="color:var(--gold)">${fmt(p.mnt)}</span><span class="bg ${p.stat==='Payé'?'bgg':p.stat==='Impayé'?'bgr':'bgo'}">${p.stat}</span></div></div>`).join("")}
-      <button class="btn bo sm mt14" onclick="goTo('payments')"><svg class="vico bico" aria-hidden="true"><use href="#lc-card"/></svg>Tous les paiements →</button>
-    </div>
-  </div>
-  <div class="g2">
     <div class="card"><div class="ct"><span class="ct-ico"><svg class="vico" aria-hidden="true"><use href="#lc-award"/></svg></span>Meilleurs élèves — ${TRS[0]}</div>
       ${tops.slice(0,5).map((s,i)=>{const ap2=getAppr(s.moy);return`<div class="fl2 fic fsb" style="padding:8px 0;border-bottom:1px solid var(--bg2)">
         <div class="fl2 fic g10"><div style="width:24px;height:24px;border-radius:50%;background:${i===0?'var(--gp)':'var(--bg3)'};color:${i===0?'var(--gold)':'var(--ink4)'};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">${i+1}</div>
         <div><div class="semi s">${s.pre} ${s.nom}</div><div class="xs2 mut">${s.cls}</div></div></div>
         <span class="mono bold" style="color:${ap2.col}">${s.moy.toFixed(2)}</span>
       </div>`;}).join("") || '<div class="empty xs2">Aucune note</div>'}
-    </div>
-    <div class="card"><div class="ct">Résultat financier</div>
-      ${[['＋ Frais scolarité',paid,true],['＋ Vente manuels',bkr,true],['− Masse salariale',sal,false],['− Autres charges',totDep,false]].map(([l,v,pos])=>`<div class="fl2 fic fsb" style="padding:9px 0;border-bottom:1px solid var(--bg2)"><span class="s">${l}</span><span class="mono semi s" style="color:${pos?'var(--gr)':'var(--re)'}">${pos?'+':'−'}${fmt(v)}</span></div>`).join("")}
-      <div style="margin-top:12px;padding:14px;background:${bnet>=0?'var(--grb)':'var(--reb)'};border-radius:var(--r2);border:1.5px solid ${bnet>=0?'var(--grd)':'var(--red)'}">
-        <div class="xs2 mut">Résultat net</div>
-        <div class="mono bold mt8" style="font-size:22px;color:${bnet>=0?'var(--gr)':'var(--re)'}">${bnet>=0?'+':''} ${fmt(bnet)}</div>
-      </div>
-      <button class="btn bi sm mt14" onclick="goTo('finance')"><svg class="vico bico" aria-hidden="true"><use href="#lc-trending"/></svg>Bilan détaillé →</button>
     </div>
   </div>
   ${ua.length>0?`<div class="card"><div class="ct"><span class="ct-ico"><svg class="vico" aria-hidden="true"><use href="#lc-megaphone"/></svg></span>Événements à venir</div><div class="fl2 g12 fw">${ua.map(a=>{const dL=Math.ceil((new Date(a.date)-new Date())/864e5);return`<div style="flex:1;min-width:180px;padding:14px;border-radius:var(--r2);border:var(--br);background:var(--sur2)"><div class="fl2 fic fsb mb8"><span class="bg ${EVT[a.type]?.c||'bgt'}">${EVT[a.type]?.l||a.type}</span><span class="xs2 mut">${dL>0?`dans ${dL}j`:dL===0?'Auj.':`${Math.abs(dL)}j passé`}</span></div><div class="semi s mb4">${a.titre}</div></div>`;}).join("")}</div></div>`:''}`
@@ -13171,7 +13150,7 @@ function pgMonPaiement(){
     <div class="sc scb"><div class="sci">📚</div><div class="scl">Achats manuels</div><div class="scv vb">${purchases.length}</div><div class="scs">${fmt(purchases.reduce((a,b)=>a+b.mnt,0))}</div></div>
   </div>
   ${_echStudentHTML(s.id)}
-  ${s.stat!=='Payé'?`<div class="ib ibr mb14"><span>⚠️</span><span>Votre paiement du mois est en attente. Veuillez vous rendre à l\'administration pour régulariser votre situation.</span></div>`:''}
+  ${s.stat!=='Payé'?`<div class="ib ibr mb14"><span>⚠️</span><span>Votre paiement du mois est en attente. Réglez-le ici par MTN MoMo ou Orange Money, ou à l’administration.</span></div>`:''}
   <div class="card mb16"><div class="ct">Historique des paiements de scolarité</div>
     ${pays.length===0?'<div class="empty">Aucun paiement enregistré</div>':
     `<div class="tw"><table><thead><tr><th>Période</th><th>Montant</th><th>Mode</th><th>Date</th><th>Statut</th><th></th></tr></thead>
@@ -13181,7 +13160,7 @@ function pgMonPaiement(){
       <td class="xs2">${p.mode}</td>
       <td class="xs2 mut">${p.dt||'—'}</td>
       <td><span class="bg ${p.stat==='Payé'?'bgg':p.stat==='Impayé'?'bgr':'bgo'}">${p.stat}</span></td>
-      <td>${p.stat==='Payé'?`<button class="btn bo xs" onclick="printRec('${p.id}')"><svg class="vico bico" aria-hidden="true"><use href="#lc-doc"/></svg>Reçu</button>`:''}</td>
+      <td>${p.stat==='Payé'?`<button class="btn bo xs" onclick="printRec('${p.id}')"><svg class="vico bico" aria-hidden="true"><use href="#lc-doc"/></svg>Reçu</button>`:`<button class="btn bi xs" onclick="_payerScolarite('${p.id}')">Payer</button>`}</td>
     </tr>`).join("")}</tbody></table></div>`}
   </div>
   ${purchases.length>0?`<div class="card"><div class="ct">Achats de manuels</div>
@@ -13808,8 +13787,6 @@ function _saIntegrityFix(){
 }
 function pgSuperOverview(){
   if(!isSA())return na();
-  const totalPaid=DB.payments.filter(p=>p.stat==='Payé').reduce((s,p)=>s+p.mnt,0);
-  const totalSal=DB.teachers.reduce((s,t)=>s+t.sal,0);
   return`<div class="ib ibg mb16"><span>👑</span><span>Vue d\'ensemble système — Accès Super Administrateur. Ces données sont confidentielles.</span></div>
   <div class="sg">
     <div class="sc scg"><div class="sci">🎓</div><div class="scl">Élèves</div><div class="scv vg">${DB.students.length}</div></div>
@@ -13819,8 +13796,8 @@ function pgSuperOverview(){
   </div>
   <div class="g2">
     <div class="card"><div class="ct"><span class="ct-ico"><svg class="vico" aria-hidden="true"><use href="#lc-coins"/></svg></span>Données financières sensibles</div>
-      ${[['Recettes frais scolarité',totalPaid,true],['Masse salariale',totalSal,false],['Résultat',totalPaid-totalSal,totalPaid>totalSal]].map(([l,v,pos])=>`<div class="fl2 fic fsb" style="padding:9px 0;border-bottom:1px solid var(--bg2)"><span>${l}</span><span class="mono bold" style="color:${pos?'var(--gr)':'var(--re)'}">${v>=0?'+':''} ${fmt(Math.abs(v))}</span></div>`).join("")}
-      <button class="btn bi sm mt14" onclick="goTo('finance')"><svg class="vico bico" aria-hidden="true"><use href="#lc-trending"/></svg>Bilan complet →</button>
+      <div class="s mut">Entrées, dépenses, planning et versements sont réunis dans Finances.</div>
+      <button class="btn bi sm mt14" onclick="goTo('fin_transactions')"><svg class="vico bico" aria-hidden="true"><use href="#lc-trending"/></svg>Ouvrir les finances</button>
     </div>
     <div class="card"><div class="ct"><span class="ct-ico"><svg class="vico" aria-hidden="true"><use href="#lc-lock"/></svg></span>Comptes du système</div>
       <div class="ib ibi mb12"><span>⚠️</span><span>Données sensibles — visible uniquement par le Super Admin</span></div>
@@ -16675,43 +16652,6 @@ function printBookRec(bpid){
 // ═══════════════════════════════════════════════
 // DÉPENSES & BILAN
 // ═══════════════════════════════════════════════
-function pgAutreDep(){
-  if(!iA())return na();
-  const cats=['Loyer','Salaires','Fournitures','Réparations','Électricité','Eau','Communication','Autres'];
-  return`<div class="fl2 fic fsb mb16"><div class="bold">Enregistrement des dépenses</div><button class="btn bi" onclick="mAddDep()">＋ Dépense</button></div>
-  <div class="card">
-    <div class="tw"><table>
-      <thead><tr><th>Date</th><th>Catégorie</th><th>Description</th><th>Montant</th><th></th></tr></thead>
-      <tbody>${DB.depenses.sort((a,b)=>b.dt.localeCompare(a.dt)).map(d=>`<tr>
-        <td class="xs2 mut">${d.dt}</td>
-        <td><span class="bg bgo">${d.cat}</span></td>
-        <td class="s">${d.desc}</td>
-        <td class="mono bold" style="color:var(--re)">${fmt(d.mnt)}</td>
-        <td><button class="btn br2 xs" onclick="delDep('${d.id}')">🗑</button></td>
-      </tr>`).join('')}
-      ${!DB.depenses.length?`<tr><td colspan="5"><div class="empty">Aucune dépense</div></td></tr>`:''}
-      </tbody></table></div>
-  </div>`;
-}
-function mAddDep(){
-  const cats=['Loyer','Salaires','Fournitures','Réparations','Électricité','Eau','Communication','Autres'];
-  M('Nouvelle dépense','Saisie comptable',`<div class="fg2">
-    <div class="fg"><span class="fl">Catégorie</span><select class="fi" id="depC">${cats.map(c=>`<option>${c}</option>`).join('')}</select></div>
-    <div class="fg"><span class="fl">Montant (FCFA) *</span><input class="fi" id="depM" type="number" min="0"></div>
-    <div class="fg full"><span class="fl">Description *</span><input class="fi" id="depD" placeholder="Détail de la dépense"></div>
-    <div class="fg"><span class="fl">Date</span><input class="fi" id="depDt" type="date" value="${new Date().toISOString().split('T')[0]}"></div>
-  </div>`,
-  `<button class="btn bo" onclick="cm()">Annuler</button><button class="btn bi" onclick="saveDep()"><svg class="vico bico" aria-hidden="true"><use href="#lc-check"/></svg>Enregistrer</button>`);
-}
-function saveDep(){
-  const mnt=+document.getElementById('depM')?.value;const desc=document.getElementById('depD')?.value.trim();
-  if(!mnt||!desc){toast('Montant et description requis','warn');return;}
-  const dtV=document.getElementById('depDt')?.value;
-  DB.depenses.push({id:gid(),cat:document.getElementById('depC')?.value,desc,mnt,dt:dtV?new Date(dtV).toLocaleDateString('fr-FR'):today()});
-  save();cm();re();toast('✓ Dépense enregistrée');
-}
-function delDep(id){if(!confirm('Supprimer cette dépense ?'))return;DB.depenses=DB.depenses.filter(d=>d.id!==id);save();re();}
-
 function pgClassStats(){
   if(!iA())return na();
   var tri=window._stTri||TRS[0];
@@ -16821,63 +16761,6 @@ function exportClassStats(){
       'Trimestre':tri};
   });
   exportToExcel(data,'Statistiques_Classes_'+tri,'Stats');
-}
-
-function pgFinance(){
-  if(!iA())return na();
-  const tF=DB.payments.filter(p=>p.stat==='Payé').reduce((s,p)=>s+p.mnt,0);
-  _recettesLivres();
-  const tB=DB.books.reduce((s,b)=>s+_bookRecette(b),0);
-  const tS=DB.teachers.reduce((s,t)=>s+t.sal,0);
-  const tD=(DB.depenses||[]).reduce((s,d)=>s+d.mnt,0); // BUG FIX #7
-  const bNet=tF+tB-tS-tD;
-  const catD=(DB.depenses||[]).reduce((a,d)=>{a[d.cat]=(a[d.cat]||0)+d.mnt;return a},{});
-  return`<div class="sg">
-    <div class="sc scgr"><div class="sci">💰</div><div class="scl">Frais scolarité</div><div class="scv vgr" style="font-size:16px">${fmt(tF)}</div></div>
-    <div class="sc scb"><div class="sci">📚</div><div class="scl">Ventes manuels</div><div class="scv vb" style="font-size:16px">${fmt(tB)}</div></div>
-    <div class="sc scr"><div class="sci">💸</div><div class="scl">Masse salariale</div><div class="scv vr" style="font-size:16px">${fmt(tS)}</div></div>
-    <div class="sc scr"><div class="sci">📉</div><div class="scl">Autres charges</div><div class="scv vr" style="font-size:16px">${fmt(tD)}</div></div>
-  </div>
-  <div class="g2">
-    <div class="card" style="background:${bNet>=0?'var(--grb)':'var(--reb)'};border-color:${bNet>=0?'var(--grd)':'var(--red)'}">
-      <div class="xs2 mut mb4">RÉSULTAT NET</div>
-      <div class="mono bold" style="font-size:32px;color:${bNet>=0?'var(--gr)':'var(--re)'}">${bNet>=0?'+':''} ${fmt(bNet)}</div>
-      <div class="xs2 mut mt8">Recettes: ${fmt(tF+tB)} — Charges: ${fmt(tS+tD)}</div>
-      <button class="btn bi sm mt14" onclick="printBilan()"><svg class="vico bico" aria-hidden="true"><use href="#lc-printer"/></svg>Imprimer bilan</button>
-    </div>
-    <div class="card">
-      <div class="ct">Répartition des dépenses</div>
-      ${Object.entries(catD).sort((a,b)=>b[1]-a[1]).map(([cat,mnt])=>`<div class="mb12">
-        <div class="fl2 fic fsb mb6"><span class="semi s">${cat}</span><span class="mono xs2" style="color:var(--re)">${fmt(mnt)} (${Math.round(mnt/(tS+tD)*100)}%)</span></div>
-        <div class="pb"><div class="pf pfr" style="width:${Math.round(mnt/(tS+tD)*100)}%"></div></div>
-      </div>`).join('') || '<div class="empty xs2">Aucune dépense</div>'}
-    </div>
-  </div>`;
-}
-function printBilan(){
-  const tF=DB.payments.filter(p=>p.stat==='Payé').reduce((s,p)=>s+p.mnt,0);
-  _recettesLivres();
-  const tB=DB.books.reduce((s,b)=>s+_bookRecette(b),0);
-  const tS=DB.teachers.reduce((s,t)=>s+t.sal,0);
-  const tD=(DB.depenses||[]).reduce((s,d)=>s+d.mnt,0); // BUG FIX #7
-  const bNet=tF+tB-tS-tD;
-  printDoc(`<div style="max-width:660px;margin:0 auto;font-family:'Inter',sans-serif">${docHeader('Bilan Financier')}
-  <div style="padding:16px 26px">
-    <div style="margin-bottom:14px;padding:10px;background:#edf7f1;border:1px solid #a8d8b8;border-radius:7px"><div style="font-size:13px;text-transform:uppercase;color:#1a6e40">Produits</div></div>
-    ${[['Frais de scolarité encaissés',tF,true],['Vente de manuels scolaires',tB,true]].map(([l,v])=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e8e4dc;font-size:12px"><span>${l}</span><span style="font-family:'Fira Code';color:#1a6e40;font-weight:700">+ ${fmt(v)}</span></div>`).join('')}
-    <div style="display:flex;justify-content:space-between;padding:8px;background:#f5f3ef;font-weight:700;font-size:12px"><span>Total Produits</span><span style="font-family:'Fira Code';color:#1a6e40">+ ${fmt(tF+tB)}</span></div>
-    <div style="margin:14px 0 10px;padding:10px;background:#fdf0ee;border:1px solid #e8b0a8;border-radius:7px"><div style="font-size:13px;text-transform:uppercase;color:#b82828">Charges</div></div>
-    ${[['Masse salariale (enseignants)',tS,false],...(DB.depenses||[]).map(d=>[d.desc+' ('+d.cat+')',d.mnt,false])].map(([l,v])=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e8e4dc;font-size:12px"><span>${l}</span><span style="font-family:'Fira Code';color:#b82828">- ${fmt(v)}</span></div>`).join('')}
-    <div style="display:flex;justify-content:space-between;padding:8px;background:#f5f3ef;font-weight:700;font-size:12px"><span>Total Charges</span><span style="font-family:'Fira Code';color:#b82828">- ${fmt(tS+tD)}</span></div>
-    <div style="background:${bNet>=0?'#142554':'#b82828'};color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center;margin-top:16px;border-radius:7px">
-      <span style="font-size:13px;font-weight:700;text-transform:uppercase">RÉSULTAT NET</span>
-      <span style="font-family:'Fira Code';font-size:24px;font-weight:700;color:${bNet>=0?'#FFC93C':'#ffccc8'}">${bNet>=0?'+ ':''} ${fmt(bNet)}</span>
-    </div>
-  </div>
-  <div style="background:#f0ede7;border-top:1px solid #ddd8d0;padding:7px 26px;display:flex;justify-content:space-between">
-    <span style="font-size:13px;color:#c8c0b4">Établi le ${today()}</span>
-    <span style="font-size:13px;color:#c8c0b4">${DB.school?.nom||'VÉRITAS Academy'} · ${DB.school?.ville||''}</span>
-  </div></div>`,'Bilan Financier');
 }
 
 // ═══════════════════════════════════════════════
@@ -17291,9 +17174,9 @@ function _guideContent(section,role){
       +_step('4',"Reçu PDF","Cliquer 🧾 Reçu → PDF avec en-tête école + cachet + signature.")
     )+_block('💰','Moyens de paiement intégrés',
       '<ul style="padding-left:22px"><li>📱 <strong>MTN Mobile Money</strong> — numéro configurable dans Paramètres</li><li>📱 <strong>Orange Money</strong></li><li>💵 <strong>Espèces</strong> au guichet</li></ul>'
-    )+_block('△','Bilan financier',
-      'Menu <strong>Bilan financier</strong> — Recettes (paiements), dépenses (Autres dépenses + Paie enseignants), solde. Export Excel disponible.'
-    )+_warn("Les paiements via MTN MoMo / Orange Money nécessitent une vérification manuelle dans <strong>Paramètres → Cloud → 💰 Paiements</strong>. C'est l'admin qui marque 'payé' après vérification du téléphone/relevé bancaire.");
+    )+_block('△','Finances',
+      'Menu <strong>Finances</strong> — la vue d\'ensemble, toutes les entrées (en ligne et au centre), les paiements à traiter, le planning, les dépenses et le bilan à imprimer.'
+    )+_warn("Un paiement SkySMS se valide seul. Un paiement par code marchand attend votre accord dans <strong>Finances → Paiements à traiter</strong> : validez seulement quand vous voyez l'argent.");
   }
 
   if(section==='elearning'){
@@ -17577,128 +17460,20 @@ function pgSettings(){
     </div>
     <div class="card mt16">
       <div class="ct"><span class="ct-ico"><svg class="vico" aria-hidden="true"><use href="#lc-zap"/></svg></span>Paiements automatiques — SkySMS (MTN MoMo / Orange Money)</div>
-      <div class="ib ibg mb14"><span>🎉</span><span><strong>Paiement 100% automatique.</strong> Le client paie → l'opérateur notifie le serveur → l'accès s'active <strong>et le partenaire est crédité</strong>, sans intervention admin.</span></div>
-      <div class="ib ibi mb14"><span>🏦</span><span><strong>Une seule chose à mettre à jour</strong> quand le compte au nom du Centre VÉRITAS sera ouvert : les numéros affichés aux clients. <button class="btn bi sm" style="margin-left:8px" onclick="mPayCoordonnees()"><svg class="vico bico" aria-hidden="true"><use href="#lc-building"/></svg>Coordonnées d'encaissement</button></span></div>
-      <div class="ib ibt mb14"><span>⚠️</span><span><strong>Une seule voie active par opérateur.</strong> N'activez pas CamPay <em>et</em> l'API directe du même opérateur : deux demandes de paiement partiraient pour une même référence. CamPay = MTN + Orange en un seul contrat (2% de frais, versements partenaires inclus). API directe = zéro intermédiaire, mais un contrat marchand par opérateur.</span></div>
-
-      <div class="fg2">
-        <div class="fg full"><label style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--blb);border-radius:10px;cursor:pointer;border:2px solid #059669">
-          <input type="checkbox" id="payCampayEnabled" ${(DB.payApiConfig&&DB.payApiConfig.campayEnabled)?'checked':''} onchange="DB.payApiConfig=DB.payApiConfig||{};DB.payApiConfig.campayEnabled=this.checked;save();toast(this.checked?'⚡ CamPay activé (MTN + Orange)':'⚡ CamPay désactivé');re();">
-          <span><strong>⚡ Activer CamPay — MTN MoMo <em>et</em> Orange Money en un seul bouton</strong> — le client saisit son numéro, l'opérateur est détecté, il valide avec son code secret</span>
-        </label></div>
-        <div class="fg full" id="campayDiag" style="margin-top:8px;font-size:12px;padding:10px;border-radius:8px;background:var(--bg2);color:var(--ink3)">⏳ Vérification de l'état réel du serveur de paiement…</div>
+      <p class="s" style="line-height:1.6;margin:0 0 12px">Tous les achats en ligne passent par SkySMS : le client reçoit une demande sur son téléphone, saisit son code secret, et son accès s’ouvre seul. Si SkySMS est indisponible, il paie par code marchand et vous validez dans « Paiements à traiter ».</p>
+      <div id="campayDiag" style="font-size:13.5px;padding:12px 14px;border-radius:8px;background:var(--bg2);color:var(--ink3);margin-bottom:14px">Vérification du serveur de paiement…</div>
+      <div class="fl2 g8 fw">
+        <button class="btn bi" onclick="goTo('fin_transactions')">Ouvrir les finances</button>
+        <button class="btn bo" onclick="mPayCoordonnees()">Comptes marchands affichés aux clients</button>
+        <button class="btn bo" onclick="_payAdminView('payment_camerpay.php','skysms_diag','SkySMS : configuration')">Configuration SkySMS</button>
+        <button class="btn bo" onclick="_skysmsTestSms()">Envoyer un SMS d’essai</button>
       </div>
-
-      <div class="fg2" style="margin-top:8px">
-        <div class="fg full">
-          <span class="fl">🔑 Jeton public CamerPay — self-service client</span>
-          <input class="fi" id="payCamerpayPubToken" placeholder="pub_… (à recopier depuis CAMERPAY_PUBLIC_INIT du serveur)" value="${_esc((DB.payApiConfig&&DB.payApiConfig.camerpayPublicToken)||'')}" onchange="DB.payApiConfig=DB.payApiConfig||{};DB.payApiConfig.camerpayPublicToken=this.value.trim();save();toast('🔑 Jeton public CamerPay enregistré');">
-          <div style="font-size:11px;color:var(--ink4);margin-top:4px;line-height:1.5"><strong>Facultatif</strong> — le serveur transmet lui-même ce jeton au navigateur du client (sonde <code>?action=config</code>), donc il suffit de le poser dans <code>CAMERPAY_PUBLIC_INIT</code> côté serveur. Ce champ ne sert plus que de repli. ⚠️ <strong>Jamais</strong> la même valeur que le secret de synchronisation ni que <code>CAMERPAY_TOKEN</code>.</div>
-        </div>
-        <div class="fg full">
-          <span class="fl">🔑 Jeton public CamPay — self-service client (fournisseur de repli)</span>
-          <input class="fi" id="payCampayPubToken" placeholder="pub_… (à recopier depuis CAMPAY_PUBLIC_INIT du serveur)" value="${_esc((DB.payApiConfig&&DB.payApiConfig.campayPublicToken)||'')}" onchange="DB.payApiConfig=DB.payApiConfig||{};DB.payApiConfig.campayPublicToken=this.value.trim();save();toast('🔑 Jeton public enregistré');">
-          <div style="font-size:11px;color:var(--ink4);margin-top:4px;line-height:1.5">Ne sert que le jour où vous rebasculez sur CamPay (<code>PAY_PROVIDER = 'campay'</code>). Doit être identique à <code>CAMPAY_PUBLIC_INIT</code>.</div>
-        </div>
-      </div>
-
-      <div class="fg2" style="margin-top:8px">
-        <div class="fg full"><label style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--blb);border-radius:10px;cursor:pointer;border:2px dashed #C9A227">
-          <input type="checkbox" id="payAutoPayout" ${(DB.payApiConfig&&DB.payApiConfig.autoPayout)?'checked':''} onchange="DB.payApiConfig=DB.payApiConfig||{};DB.payApiConfig.autoPayout=this.checked;save();toast(this.checked?'⚡ Versement AUTOMATIQUE activé — les gains partent tout seuls':'Versement auto désactivé');re();">
-          <span><strong>⚡ Versement AUTOMATIQUE des gains (façon Yango)</strong> — dès qu'un bénéficiaire (parrain, auteur, partenaire de code promo) est crédité et franchit le seuil, la passerelle lui envoie l'argent <strong>sans clic</strong>. ⚠️ Nécessite un fournisseur configuré + un solde approvisionné. Avec CamerPay, le lot part immédiatement mais attend une <strong>approbation CamerPay</strong> (&lt; 4 h ouvrées) avant d'être exécuté.</span>
-        </label></div>
-        <div class="fg full">
-          <span class="fl">💸 Seuil de déclenchement du versement auto (FCFA)</span>
-          <input class="fi" type="number" min="500" id="payAutoPayoutMin" value="${(DB.payApiConfig&&typeof DB.payApiConfig.autoPayoutMin==='number')?DB.payApiConfig.autoPayoutMin:1000}" onchange="DB.payApiConfig=DB.payApiConfig||{};DB.payApiConfig.autoPayoutMin=Math.max(500,parseInt(this.value)||1000);save();toast('Seuil auto : '+fmt(DB.payApiConfig.autoPayoutMin));">
-          <div style="font-size:11px;color:var(--ink4);margin-top:4px;line-height:1.5">Sous ce montant les gains <strong>s'accumulent</strong> (évite des micro-versements facturés 1% chacun) ; au-dessus, versement immédiat. Défaut : 1 000 FCFA.</div>
-        </div>
-      </div>
-
-      <div class="fg2">
-        <div class="fg full"><label style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--blb);border-radius:10px;cursor:pointer">
-          <input type="checkbox" id="payOrangeEnabled" ${(DB.payApiConfig&&DB.payApiConfig.orangeEnabled)?'checked':''} onchange="DB.payApiConfig=DB.payApiConfig||{};DB.payApiConfig.orangeEnabled=this.checked;save();toast(this.checked?'🟠 Orange API activée':'🟠 Orange API désactivée');re();">
-          <span><strong>🟠 Activer le bouton "⚡ Payer maintenant (auto)" pour Orange Money</strong></span>
-        </label></div>
-
-        <div class="fg full"><label style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--blb);border-radius:10px;cursor:pointer">
-          <input type="checkbox" id="payMtnEnabled" ${(DB.payApiConfig&&DB.payApiConfig.mtnEnabled)?'checked':''} onchange="DB.payApiConfig=DB.payApiConfig||{};DB.payApiConfig.mtnEnabled=this.checked;save();toast(this.checked?'📱 MTN API activée':'📱 MTN API désactivée');re();">
-          <span><strong>📱 Activer le bouton "⚡ Payer avec mon MTN MoMo"</strong> — le client tape son n°, reçoit prompt USSD, valide avec son PIN</span>
-        </label></div>
-      </div>
-
-      <details class="mt12" open style="background:var(--bg2);padding:14px 18px;border-radius:10px;border:2px solid #059669">
-        <summary style="cursor:pointer;font-weight:700;color:var(--ink2)">⭐ Mise en service — CamerPay (voie de lancement : aucun compte bancaire d'entreprise exigé)</summary>
-        <div class="ib ibg mt12 mb0" style="background:rgba(5,150,105,.08)"><span>🇨🇲</span><span>CamerPay ouvre <strong>sans compte bancaire d'entreprise ni historique d'activité</strong> : la CNI du gérant <em>ou</em> un extrait RCCM suffit au premier palier, et les retraits partent vers un Mobile Money au nom du gérant. Vous pouvez même <strong>tout tester avant tout document</strong>, en sandbox.</span></div>
-        <ol style="font-size:13px;line-height:1.9;color:var(--ink3);margin:12px 0 0 20px">
-          <li>Créez le compte sur <a href="https://camerpay.biz/register" target="_blank" rel="noopener" style="color:var(--bl);font-weight:700">camerpay.biz/register</a> (gratuit, sans KYC)</li>
-          <li>Tableau de bord → <a href="https://camerpay.biz/client" target="_blank" rel="noopener" style="color:var(--bl);font-weight:700">camerpay.biz/client</a> → <strong>API &amp; webhooks</strong> → « Générer un nouveau token ». ⚠️ <strong>Il ne s'affiche qu'une fois</strong> : copiez-le tout de suite.</li>
-          <li>Sur le même écran, relevez le <strong>callback secret</strong> (il signe les webhooks)</li>
-          <li>Renseignez <code>CAMERPAY_TOKEN</code> et <code>CAMERPAY_CALLBACK_SECRET</code> dans <code>api/payment_config.php</code> sur le serveur LWS</li>
-          <li>Déclarez le <strong>webhook</strong> chez CamerPay : <br><code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:11px">https://veritas-school.com/api/payment_camerpay.php?action=notify</code></li>
-          <li>Générez un <strong>jeton public</strong> (<code>CAMERPAY_PUBLIC_INIT</code>, p. ex. <code>pub_</code> + 32 caractères au hasard) et recopiez-le dans le champ ci-dessus — sans lui, seul l'admin peut encaisser</li>
-          <li>Testez en <strong>sandbox</strong> (aucun argent réel), puis validez votre KYC et passez <code>CAMERPAY_MODE</code> sur <code>'live'</code></li>
-          <li>Paliers KYC : <strong>CNI du gérant ou RCCM</strong> → 200 000 FCFA/mois · <strong>+ NIU</strong> → 1 000 000 FCFA/mois · <strong>RCCM + NIU + siège</strong> → illimité. Un dépassement renvoie une erreur qui nomme la pièce à fournir.</li>
-          <li>Guide pas à pas → <code>GUIDE_CAMERPAY_ACTIVATION.md</code></li>
-        </ol>
-      </details>
-
-      <details class="mt8" style="background:var(--bg2);padding:14px 18px;border-radius:10px;opacity:.85">
-        <summary style="cursor:pointer;font-weight:700;color:var(--ink2)">⏸️ Mis de côté — CamPay (à reprendre quand le compte entreprise existera)</summary>
-        <div class="ib ibt mt12 mb0"><span>⏸️</span><span>CamPay exige un <strong>compte bancaire d'entreprise</strong> et un <strong>historique d'activité</strong> — impossible en phase de lancement. Le code reste entier : posez les identifiants ci-dessous et passez <code>PAY_PROVIDER</code> sur <code>'campay'</code> pour rebasculer, sans toucher à l'application.</span></div>
-        <ol style="font-size:13px;line-height:1.9;color:var(--ink3);margin:12px 0 0 20px">
-          <li>Créez le compte sur <a href="https://www.campay.net" target="_blank" style="color:var(--bl);font-weight:700">campay.net</a> <strong>au nom du Centre VÉRITAS</strong> (RCCM + NIU + CNI du gérant)</li>
-          <li>Déclarez le <strong>compte de règlement</strong> : compte bancaire de l'entité, ou MoMo business au nom de l'entité — c'est là que vous retirerez l'argent</li>
-          <li>Dashboard → <strong>Application</strong> → copiez <code>username</code> et <code>password</code> (ou générez un <em>permanent access token</em>)</li>
-          <li>Renseignez <code>CAMPAY_USERNAME</code> / <code>CAMPAY_PASSWORD</code> dans <code>api/payment_config.php</code> sur le serveur LWS</li>
-          <li>Déclarez le <strong>webhook</strong> dans le dashboard CamPay : <br><code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:11px">https://veritas-school.com/api/payment_campay.php?action=notify</code></li>
-          <li>Testez en mode démo (<code>CAMPAY_API_BASE = https://demo.campay.net</code>), puis passez à <code>https://www.campay.net</code></li>
-          <li>Cochez la case <strong>⚡ Activer CamPay</strong> ci-dessus, puis testez à <strong>100 FCFA réels</strong></li>
-          <li>Checklist administrative complète (pièces, délais, plan B) → <code>GUIDE_CAMPAY.md</code></li>
-        </ol>
-      </details>
-
-      <details class="mt8" style="background:var(--bg2);padding:14px 18px;border-radius:10px">
-        <summary style="cursor:pointer;font-weight:700;color:var(--ink2)">📋 Mise en service — Étapes pour Orange Money Cameroun</summary>
-        <ol style="font-size:13px;line-height:1.9;color:var(--ink3);margin:12px 0 0 20px">
-          <li>Allez sur <a href="https://developer.orange.com" target="_blank" style="color:var(--bl);font-weight:700">developer.orange.com</a> → <strong>Mes applications</strong></li>
-          <li>Créez une nouvelle application (si pas déjà fait) → souscrivez au produit <strong>« Orange Money WebPayment Cameroon »</strong></li>
-          <li>Récupérez les <strong>3 identifiants</strong> : <code>Client ID</code>, <code>Client Secret</code>, <code>Merchant Key</code></li>
-          <li>Ouvrez le fichier <code>api/payment_config.php</code> sur le serveur LWS (gestionnaire de fichiers)</li>
-          <li>Remplacez les 3 valeurs <code>ORANGE_CLIENT_ID</code>, <code>ORANGE_CLIENT_SECRET</code>, <code>ORANGE_MERCHANT_KEY</code></li>
-          <li>Renseignez <code>PUBLIC_BASE_URL = "https://veritas-school.com"</code> (votre vrai domaine)</li>
-          <li>Dans <strong>developer.orange.com</strong>, configurez le <strong>Webhook URL</strong> : <br><code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:11px">https://veritas-school.com/api/payment_orange.php?action=notify</code></li>
-          <li>Cochez la case ci-dessus pour <strong>activer Orange API</strong> dans VÉRITAS</li>
-          <li>Testez avec une petite somme (100 FCFA) en mode sandbox d'abord</li>
-        </ol>
-      </details>
-
-      <details class="mt8" style="background:var(--bg2);padding:14px 18px;border-radius:10px">
-        <summary style="cursor:pointer;font-weight:700;color:var(--ink2)">📋 Mise en service — Étapes pour MTN MoMo Cameroun</summary>
-        <ol style="font-size:13px;line-height:1.9;color:var(--ink3);margin:12px 0 0 20px">
-          <li>Allez sur <a href="https://momodeveloper.mtn.com" target="_blank" style="color:var(--bl);font-weight:700">momodeveloper.mtn.com</a> → <strong>Profile</strong></li>
-          <li>Copiez votre <strong>Primary Key</strong> (= Subscription Key)</li>
-          <li>Souscrivez au produit <strong>« Collection »</strong> (sandbox d'abord, puis production via "Go-Live")</li>
-          <li>Générez votre <strong>API User</strong> (UUID v4) et <strong>API Key</strong> via 2 appels curl (voir <code>GUIDE_MTN_MOMO_API.md</code>)</li>
-          <li>Éditez <code>api/payment_config.php</code> avec les 3 valeurs : <code>MTN_API_USER</code>, <code>MTN_API_KEY</code>, <code>MTN_SUBSCRIPTION_KEY</code></li>
-          <li>Mode : <code>MTN_TARGET_ENV='sandbox'</code> pour tester, <code>'mtncameroon'</code> en production</li>
-          <li>Cochez la case ci-dessus pour <strong>activer MTN API</strong> dans VÉRITAS</li>
-          <li>Numéros de test sandbox : <code>46733123450</code> (✅ SUCCESS), <code>46733123451</code> (❌ REJECTED)</li>
-        </ol>
-      </details>
-
-      <div class="fl2 g8 mt12 fw">
-        <button class="btn bo sm" style="border-color:#059669;color:#059669" onclick="_payAdminView(_payProviderFile(),'list','⚡ Encaissements '+_payProviderName())"><svg class="vico bico" aria-hidden="true"><use href="#lc-zap"/></svg>Encaissements (liste + net)</button>
-        <button class="btn bo sm" style="border-color:#059669;color:#059669" onclick="_payAdminView(_payProviderFile(),'balance','💰 Solde '+_payProviderName())"><svg class="vico bico" aria-hidden="true"><use href="#lc-coins"/></svg>Solde du compte</button>
-        <button class="btn bo sm" style="border-color:#059669;color:#059669" onclick="_payAdminView(_payProviderFile(),'payouts','📤 Versements partenaires '+_payProviderName())"><svg class="vico bico" aria-hidden="true"><use href="#lc-upload"/></svg>Versements partenaires</button>
-        <button class="btn bi sm" onclick="_skysmsSuivi()"><svg class="vico bico" aria-hidden="true"><use href="#lc-zap"/></svg>Suivi paiements, codes et SMS</button>
-        <button class="btn bo sm" style="border-color:#2563eb;color:#2563eb" onclick="_payAdminView('payment_camerpay.php','skysms_diag','📲 SkySMS — configuration')"><svg class="vico bico" aria-hidden="true"><use href="#lc-smartphone"/></svg>SkySMS : configuration</button>
-        <button class="btn bo sm" style="border-color:#2563eb;color:#2563eb" onclick="_skysmsConfirmer()"><svg class="vico bico" aria-hidden="true"><use href="#lc-zap"/></svg>SkySMS : valider un paiement</button>
-        <button class="btn bo sm" style="border-color:#2563eb;color:#2563eb" onclick="_skysmsTestSms()"><svg class="vico bico" aria-hidden="true"><use href="#lc-smartphone"/></svg>SkySMS : SMS d'essai</button>
-        <button class="btn bo sm" onclick="_payAdminView('payment_orange.php','list','🟠 Paiements Orange')"><svg class="vico bico" aria-hidden="true"><use href="#lc-smartphone"/></svg>Paiements Orange (liste)</button>
-        <button class="btn bo sm" onclick="_payAdminView('payment_mtn.php','list','📱 Paiements MTN')"><svg class="vico bico" aria-hidden="true"><use href="#lc-smartphone"/></svg>Paiements MTN (liste)</button>
-        <button class="btn bo sm" onclick="(function(){var u=DB.cloudConfig?.url;if(!u){toast('URL serveur non configurée','warn');return;}fetch(u.replace(/\\/+$/,'')+'/payment_orange.php?action=status&ref=TEST').then(function(r){return r.text();}).then(function(t){toast('🟠 Orange : '+t.substring(0,80));}).catch(function(e){toast('Erreur : '+e.message,'err');})})()"><svg class="vico bico" aria-hidden="true"><use href="#lc-zap"/></svg>Tester Orange</button>
-        <button class="btn bo sm" onclick="(function(){var u=DB.cloudConfig?.url;if(!u){toast('URL serveur non configurée','warn');return;}fetch(u.replace(/\\/+$/,'')+'/payment_mtn.php?action=status&ref=TEST').then(function(r){return r.text();}).then(function(t){toast('📱 MTN : '+t.substring(0,80));}).catch(function(e){toast('Erreur : '+e.message,'err');})})()"><svg class="vico bico" aria-hidden="true"><use href="#lc-zap"/></svg>Tester MTN</button>
-      </div>
+      <details style="margin-top:14px"><summary style="cursor:pointer;font-size:13.5px;color:var(--ink3);min-height:32px">Relevés des anciens moyens de paiement</summary>
+        <div class="fl2 g8 fw mt8">
+          <button class="btn bo sm" onclick="_payAdminView('payment_orange.php','list','Paiements Orange (ancienne liaison directe)')">Orange, liaison directe</button>
+          <button class="btn bo sm" onclick="_payAdminView('payment_mtn.php','list','Paiements MTN (ancienne liaison directe)')">MTN, liaison directe</button>
+          <button class="btn bo sm" onclick="_payAdminView('payment_campay.php','list','Paiements CamPay (ancien fournisseur)')">CamPay</button>
+        </div></details>
     </div>
     <div class="card mt16">
       <div class="ct"><span class="ct-ico"><svg class="vico" aria-hidden="true"><use href="#lc-brain"/></svg></span>Automatisation & Notifications</div>
@@ -34340,17 +34115,6 @@ function _skysmsSuivi(jours){
       toast('Erreur : ' + (e && e.message || e), 'err');
     });
 }
-/* Page du menu Finances → « Suivi SkySMS ». Le suivi existait, mais caché au
-   fond de Paramètres, sous quatre sections de mise en service : Jacques ne le
-   trouvait pas (15/10/2026). */
-function pgSuiviSkysms(){
-  if(!iA()) return na();
-  setTimeout(function(){ _skysmsSuivi(14); }, 60);
-  return '<div class="pgt">📲 Suivi SkySMS — paiements, codes et SMS</div>'
-    + '<div class="ib ibi mb12"><span>ℹ️</span><span>Chaque achat payé par SkySMS ou par code marchand : le <strong>paiement</strong> (confirmé par l\'opérateur ?), le <strong>code</strong> (affiché au client, utilisé sur un appareil ?) et le <strong>SMS</strong> (envoyé, délivré ?).</span></div>'
-    + '<div class="card" id="suiviSkysmsZone"><div style="color:var(--ink3)">⏳ Chargement…</div></div>';
-}
-window.pgSuiviSkysms = pgSuiviSkysms;
 function _skysmsVerifierSms(){
   _skysmsPost('skysms_sms_verifier', {}).then(function(j){
     toast(j && j.ok ? ('✓ '+j.consultes+' SMS consultés chez SkySMS, '+j.mis_a_jour+' mis à jour') : ('❌ '+((j&&j.error)||'Refusé')), j && j.ok ? 'ok' : 'err');
@@ -34413,204 +34177,8 @@ function _payAlerteSansAcces(data){
 window._payAlerteSansAcces = _payAlerteSansAcces;
 
 
-// Ouvrir le modal de paiement — point d'entrée principal
-// payInfo: {montant: 5000, label: 'Pack Premium', ref?: 'VT250407-XXXX', onConfirm?: fn}
-// ⚠️⚠️ CETTE DÉFINITION N'EST JAMAIS EXÉCUTÉE ⚠️⚠️
-// Plus bas dans ce même fichier, `openPaymentModal = function(payInfo){…}`
-// (modale en 3 étapes : Coordonnées → Paiement → Confirmer) RÉASSIGNE le nom
-// et écrase celle-ci. Toute modification faite ici est donc invisible en
-// production — piège vérifié dans le navigateur le 25/07/2026.
-// → Pour changer le parcours de paiement, éditez la version « 3 étapes ».
-// Conservée telle quelle : elle documente les variantes de moyens de paiement
-// et sert de référence, mais elle ne doit plus recevoir de correctif.
-function openPaymentModal(payInfo){
-  payInfo = payInfo || {};
-  try{ if(typeof _track==='function') _track('pay_init'); }catch(e){}
-  var montant = payInfo.montant || 0;
-  var label = payInfo.label || 'Paiement VÉRITAS';
-  var ref = payInfo.ref || _payRef(payInfo.refPrefix || 'VT');
-  var P = window.VERITAS_PAYMENTS;
-
-  // Formatage du montant
-  var montantFmt = new Intl.NumberFormat('fr-FR').format(montant) + ' FCFA';
-  // Conversion approximative en EUR/USD pour PayPal/Stripe (655 FCFA ≈ 1 EUR fixe zone XAF)
-  // Parité FIXE de la zone CFA : 1 EUR = 655,957 XAF (arrimage, pas un taux
-  // du jour). La valeur 655 utilisée jusqu'ici décalait l'affichage d'un
-  // centime — 1 000 F sortaient à « 1.53 € » au lieu de 1,52 €.
-  // La virgule décimale est la française : cette ligne est en français.
-  var montantEUR = (montant / 655.957).toFixed(2).replace('.', ',');
-
-  // Message WhatsApp de confirmation (le client clique → envoie au centre)
-  var waMsg = encodeURIComponent(
-    "Bonjour,\n\nJe viens d'effectuer un paiement pour " + label + ".\n"
-    + "Montant : " + montantFmt + "\n"
-    + "Référence : " + ref + "\n"
-    + "Moyen de paiement : [à préciser : MTN MoMo / Orange Money]\n"
-    + "Nom de l'expéditeur : [votre nom]\n\n"
-    + "Merci de valider mon inscription / ma commande."
-  );
-  var waNum = (P.whatsapp||'').replace(/[^0-9+]/g,'').replace(/^\+/,'');
-  var waUrl = 'https://wa.me/' + waNum + '?text=' + waMsg;
-
-  // Construction du corps du modal
-  var body = ''
-    + '<div style="background:linear-gradient(135deg,#142554,#1E3A8A);color:#fff;padding:20px;border-radius:14px;margin-bottom:16px">'
-      + '<div style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:2px;opacity:.75;text-transform:uppercase">Paiement pour</div>'
-      + '<div style="font-family:Montserrat,sans-serif;font-size:20px;font-weight:800;margin-top:4px">'+_esc(label)+'</div>'
-      + '<div style="font-size:32px;font-weight:900;color:#FFC93C;margin-top:10px">'+montantFmt+'</div>'
-      + '<div style="font-size:11px;opacity:.75;margin-top:4px">≈ '+montantEUR+' € (parité fixe)</div>'
-      + '<div style="margin-top:12px;padding:8px 12px;background:rgba(255,255,255,.1);border-radius:8px;font-family:monospace;font-size:12px">'
-        + '<span style="opacity:.7">Référence :</span> <strong style="color:#FFC93C">'+ref+'</strong>'
-      + '</div>'
-    + '</div>'
-
-    // Le bandeau « envoyez votre confirmation WhatsApp » ne vaut QUE pour les
-    // moyens manuels. Quand l'encaissement automatique est disponible, l'accès
-    // s'active seul : afficher « activation sous 24h » démoraliserait le client
-    // au moment précis où il s'apprête à payer.
-    + (_payCampayReady()
-        ? '<div class="ib ibt mb12" style="background:rgba(5,150,105,.08);">'
-            + '<span>⚡</span>'
-            + '<span>'+_payTileBandeau()+'</span>'
-          + '</div>'
-        : '<div class="ib ibt mb12" style="background:rgba(220,38,38,.08);">'
-            + '<span>⚠️</span>'
-            + '<span><strong>Important :</strong> Après votre paiement, <strong>cliquez sur le bouton WhatsApp en bas</strong> pour nous envoyer votre confirmation avec la référence '+ref+'. Votre accès sera activé sous 24h.</span>'
-          + '</div>')
-
-    + (_payCampayReady() ? '' : _payBandeauManuel(ref))
-    + '<div class="bold s mb10" style="color:var(--ink2)">💰 Choisissez votre moyen de paiement :</div>'
-
-    + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px">'
-
-      // CamPay — agrégateur MTN + Orange en UN SEUL bouton (v1.2.4)
-      // Affiché en pleine largeur et en tête : c'est le parcours le plus court
-      // pour le client (un numéro, un PIN, activation automatique).
-      + (_payCampayReady()
-          ? '<div class="paymethod" style="background:#fff;border:2px solid #059669;border-radius:12px;padding:14px;grid-column:1/-1">'
-            +'<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">'
-              +'<div style="font-size:28px">⚡</div>'
-              +'<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;color:#142554">'+_payTileTitre()+'</div>'
-              +'<span style="margin-left:auto;background:linear-gradient(135deg,#059669,#3A8F73);color:#fff;font-size:9px;font-weight:800;padding:2px 8px;border-radius:8px">⚡ AUTO</span>'
-            +'</div>'
-            +'<div style="font-size:11px;color:var(--ink4);line-height:1.5;margin-bottom:8px">'+_payTileTexte()+'</div>'
-            +'<input class="fi" id="campayPhoneInput_'+ref+'" placeholder="'+_payTilePlaceholder()+'" value="'+(payInfo.customerTel||'').replace(/[^0-9+]/g,'')+'" style="font-size:12px;padding:8px 10px;width:100%;margin-bottom:8px">'
-            +'<button class="btn" style="width:100%;background:linear-gradient(135deg,#059669,#3A8F73);color:#fff;border:none;border-radius:8px;padding:12px;font-weight:800;font-size:13px;cursor:pointer" onclick="_payInitCampay(\''+ref+'\','+montant+',\''+_esc(label).replace(/\x27/g,"")+'\',\''+(payInfo.intent||"generic")+'\',\''+(payInfo.targetId||"")+'\',\''+(payInfo.customerAccountId||"")+'\',\''+(payInfo.customerNom||"").replace(/\x27/g,"")+'\')">⚡ Payer maintenant — '+montantFmt+'</button>'
-          +'</div>'
-          : '')
-
-      // MoMo — avec API automatique si activée
-      + '<div class="paymethod" style="background:#fff;border:2px solid '+P.momo.couleur+';border-radius:12px;padding:14px;position:relative">'
-        + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">'
-          + '<div style="font-size:28px">'+P.momo.ico+'</div>'
-          + '<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;color:#142554">'+P.momo.label+'</div>'
-          + (_payDirectMtnReady()?'<span style="margin-left:auto;background:linear-gradient(135deg,#059669,#3A8F73);color:#fff;font-size:9px;font-weight:800;padding:2px 8px;border-radius:8px">⚡ AUTO</span>':'')
-        + '</div>'
-        + '<div style="font-family:monospace;font-size:15px;font-weight:800;color:'+P.momo.couleur+';margin-bottom:4px;cursor:pointer" onclick="_payCopy(\''+P.momo.numero.replace(/[^0-9+]/g,'')+'\',\'Numéro MoMo\')">'+P.momo.numero+'</div>'
-        + '<div style="font-size:11px;color:var(--ink4);line-height:1.5">'+_payCoordHtml(P.momo)+'</div>'
-        + (_payDirectMtnReady()
-            ? '<div style="margin-top:10px;border-top:1px solid var(--bg3);padding-top:10px">'
-              +'<input class="fi" id="mtnPhoneInput_'+ref+'" placeholder="Votre n° MTN (ex: 6XX XX XX XX)" value="'+(payInfo.customerTel||'').replace(/[^0-9+]/g,'')+'" style="font-size:12px;padding:6px 10px;width:100%;margin-bottom:6px">'
-              +'<button class="btn" style="width:100%;background:linear-gradient(135deg,'+P.momo.couleur+',#FFA500);color:#142554;border:none;border-radius:8px;padding:10px;font-weight:800;font-size:13px;cursor:pointer" onclick="_payInitMtn(\''+ref+'\','+montant+',\''+_esc(label).replace(/\x27/g,"")+'\',\''+(payInfo.intent||"generic")+'\',\''+(payInfo.targetId||"")+'\',\''+(payInfo.customerAccountId||"")+'\',\''+(payInfo.customerNom||"").replace(/\x27/g,"")+'\')">⚡ Payer avec mon MTN MoMo</button>'
-              +'</div>'
-            : '<div style="font-size:10px;color:var(--ink4);margin-top:6px;font-style:italic">👆 Cliquez pour copier le numéro</div>'
-          )
-      + '</div>'
-
-      // Orange Money — avec API automatique si activée
-      + '<div class="paymethod" style="background:#fff;border:2px solid '+P.orange.couleur+';border-radius:12px;padding:14px;position:relative">'
-        + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">'
-          + '<div style="font-size:28px">'+P.orange.ico+'</div>'
-          + '<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;color:#142554">'+P.orange.label+'</div>'
-          + (_payDirectOrangeReady()?'<span style="margin-left:auto;background:linear-gradient(135deg,#059669,#3A8F73);color:#fff;font-size:9px;font-weight:800;padding:2px 8px;border-radius:8px">⚡ AUTO</span>':'')
-        + '</div>'
-        + '<div style="font-family:monospace;font-size:15px;font-weight:800;color:'+P.orange.couleur+';margin-bottom:4px;cursor:pointer" onclick="_payCopy(\''+P.orange.numero.replace(/[^0-9+]/g,'')+'\',\'Numéro Orange Money\')">'+P.orange.numero+'</div>'
-        + '<div style="font-size:11px;color:var(--ink4);line-height:1.5">'+_payCoordHtml(P.orange)+'</div>'
-        + (_payDirectOrangeReady()
-            ? '<button class="btn" style="margin-top:8px;width:100%;background:linear-gradient(135deg,'+P.orange.couleur+',#ff8c00);color:#fff;border:none;border-radius:8px;padding:10px;font-weight:800;font-size:13px;cursor:pointer" onclick="_payInitOrange(\''+ref+'\','+montant+',\''+_esc(label).replace(/\x27/g,"")+'\',\''+(payInfo.intent||"generic")+'\',\''+(payInfo.targetId||"")+'\',\''+(payInfo.customerAccountId||"")+'\',\''+(payInfo.customerNom||"").replace(/\x27/g,"")+'\',\''+(payInfo.customerTel||"")+'\')">⚡ Payer maintenant (auto)</button>'
-            : '<div style="font-size:10px;color:var(--ink4);margin-top:6px;font-style:italic">👆 Cliquez pour copier le numéro</div>'
-          )
-      + '</div>'
-
-      // PayPal
-      + (_payOK(P.paypal.url) ? ('<a href="'+P.paypal.url+'" target="_blank" rel="noopener" class="paymethod" style="text-decoration:none;background:#fff;border:2px solid '+P.paypal.couleur+';border-radius:12px;padding:14px;display:block">'
-        + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">'
-          + '<div style="font-size:28px">'+P.paypal.ico+'</div>'
-          + '<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;color:#142554">'+P.paypal.label+'</div>'
-        + '</div>'
-        + '<div style="font-family:monospace;font-size:12px;color:'+P.paypal.couleur+';margin-bottom:4px;word-break:break-all">'+P.paypal.url+'</div>'
-        + '<div style="font-size:11px;color:var(--ink4)">Paiement international sécurisé<br>Depuis n\'importe quel pays</div>'
-        + '<div style="font-size:10px;color:'+P.paypal.couleur+';margin-top:6px;font-weight:700">→ Ouvrir PayPal</div>'
-      + '</a>') : '')
-
-      // Stripe / Carte bancaire
-      + (_payOK(P.stripe.url) ? ('<a href="'+P.stripe.url+'" target="_blank" rel="noopener" class="paymethod" style="text-decoration:none;background:#fff;border:2px solid '+P.stripe.couleur+';border-radius:12px;padding:14px;display:block">'
-        + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">'
-          + '<div style="font-size:28px">'+P.stripe.ico+'</div>'
-          + '<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;color:#142554">'+P.stripe.label+'</div>'
-        + '</div>'
-        + '<div style="font-size:12px;color:var(--ink3);margin-bottom:4px">Visa · Mastercard · Amex</div>'
-        + '<div style="font-size:11px;color:var(--ink4)">Paiement sécurisé Stripe<br>Pas besoin de compte</div>'
-        + '<div style="font-size:10px;color:'+P.stripe.couleur+';margin-top:6px;font-weight:700">→ Payer par carte</div>'
-      + '</a>') : '')
-
-      // Virement bancaire (affiché seulement si configuré)
-      + (_payOK(P.bank.iban) ? ('<div class="paymethod" style="background:#fff;border:2px solid '+P.bank.couleur+';border-radius:12px;padding:14px;grid-column:1/-1">'
-        + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">'
-          + '<div style="font-size:28px">'+P.bank.ico+'</div>'
-          + '<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;color:#142554">'+P.bank.label+'</div>'
-        + '</div>'
-        + '<div style="font-size:12px;color:var(--ink3);line-height:1.7">'
-          + '<strong>Titulaire :</strong> '+P.bank.titulaire+'<br>'
-          + '<strong>Banque :</strong> '+P.bank.banque+'<br>'
-          + '<strong>IBAN :</strong> <span style="font-family:monospace;background:var(--bg2);padding:2px 6px;border-radius:4px">'+P.bank.iban+'</span><br>'
-          + '<strong>SWIFT/BIC :</strong> '+P.bank.swift
-        + '</div>'
-      + '</div>') : '')
-    + '</div>'
-
-    // Bouton WhatsApp de confirmation (obligatoire pour tracer)
-    + '<a href="'+waUrl+'" target="_blank" rel="noopener" class="btn" style="background:#25d366;color:#fff;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;text-decoration:none;border-radius:12px;box-shadow:0 4px 16px rgba(37,211,102,.4)">'
-      + '📲 J\'ai payé → Envoyer ma confirmation WhatsApp'
-    + '</a>'
-
-    + '<div style="text-align:center;margin-top:12px;font-size:11px;color:var(--ink4);line-height:1.6">'
-      + '💡 Besoin d\'aide ? Appelez le <strong>'+P.whatsapp+'</strong> ou écrivez à <strong>'+P.email+'</strong>'
-    + '</div>';
-
-  // Enregistrer la tentative de paiement en local pour traçabilité admin
-  // ── v1.2 : ajout métadonnées intent/targetId pour activation automatique ──
-  try{
-    DB.payAttempts = DB.payAttempts || [];
-    DB.payAttempts.push({
-      ref: ref,
-      label: label,
-      montant: montant,
-      date: new Date().toISOString(),
-      status: 'pending',
-      // Métadonnées pour activation automatique post-validation
-      intent: payInfo.intent || 'generic',         // clé de VERITAS_MONETISATION, ou 'cart'
-      targetId: payInfo.targetId || null,          // ID du livre / plan / groupe / classe
-      // Panier : détail ligne par ligne, pour activer chaque article ET
-      // rétribuer chaque auteur à partir d'un paiement unique.
-      lignes: (payInfo.lignes && payInfo.lignes.length) ? payInfo.lignes : null,
-      accountId: payInfo.customerAccountId || _accId(),
-      customerNom: payInfo.customerNom || (typeof SES!=='undefined'&&SES?(SES.pre+' '+SES.nom):''),
-      customerTel: payInfo.customerTel || (typeof SES!=='undefined'&&SES?SES.tel:''),
-      customerEmail: payInfo.customerEmail || ''
-    });
-    if(typeof save === 'function') save();
-    // Notif admin via VERITAS_NOTIFY (si dispo)
-    if(window.VN){
-      VN.toAdmin('💳 Nouvelle tentative de paiement',
-        (payInfo.customerNom||'Client')+' — '+label+' ('+montantFmt+') — Réf: '+ref,
-        'info');
-    }
-  }catch(e){console.warn('[payAttempt]',e);}
-
-  M('💰 Paiement Sécurisé', label+' — '+montantFmt, body,
-    '<button class="btn bo" onclick="cm()">Fermer</button>');
-}
+// La fenêtre de paiement est définie plus bas (3 étapes : openPaymentModal = function…).
+var openPaymentModal;
 
 // ═══════════════════════════════════════════════════════════════════
 // ── v1.2 : INITIATION PAIEMENT ORANGE MONEY (API automatique) ──
@@ -34625,99 +34193,10 @@ function _payPendingCommissions(intent, targetId){
     });
   }catch(e){ return []; }
 }
-function _payInitOrange(ref, montant, label, intent, targetId, accountId, nom, tel){
-  if(!DB.payApiConfig || !DB.payApiConfig.orangeEnabled){
-    toast('Orange API non activée — voir Paramètres','warn');
-    return;
-  }
-  if(!DB.cloudConfig||!DB.cloudConfig.url||!DB.cloudConfig.secret){
-    toast('Configuration cloud manquante (URL serveur + secret API)','err');
-    return;
-  }
-  toast('⏳ Initialisation Orange Money...','info');
-  var endpoint = DB.cloudConfig.url.replace(/\/+$/,'')+'/payment_orange.php?action=init';
-  fetch(endpoint, {
-    method:'POST',
-    headers:{'Content-Type':'application/json','Authorization':'Bearer '+DB.cloudConfig.secret},
-    body: JSON.stringify({ref:ref,montant:montant,label:label,intent:intent,targetId:targetId,
-      accountId:accountId,clientNom:nom,clientTel:tel,commissions:_payPendingCommissions(intent,targetId)})
-  })
-  .then(function(r){return r.json();})
-  .then(function(data){
-    if(data.error){toast('❌ Orange API: '+data.error,'err');return;}
-    if(!data.payment_url){toast('❌ URL paiement Orange manquante','err');return;}
-    // Redirection vers la page de paiement Orange
-    cm();
-    M('⏳ Paiement Orange Money en cours','Référence : '+ref,
-      '<div style="text-align:center;padding:20px">'
-      +'<div style="font-size:64px;margin-bottom:14px">🟠</div>'
-      +'<div style="font-size:14px;color:var(--ink2);margin-bottom:14px">Une nouvelle fenêtre va s\'ouvrir pour finaliser votre paiement sur Orange Money.</div>'
-      +'<a href="'+data.payment_url+'" target="_blank" rel="noopener" class="btn bi" style="display:inline-block;text-decoration:none;font-size:14px;padding:12px 24px"><svg class="vico bico" aria-hidden="true"><use href="#lc-smartphone"/></svg>Ouvrir la page de paiement</a>'
-      +'<div style="margin-top:14px;font-size:12px;color:var(--ink4)">Validez avec votre PIN Orange Money sur votre téléphone.<br>L\'activation sera automatique après confirmation.</div>'
-      +'<div id="payOrangeStatus" style="margin-top:14px;font-size:12px;color:var(--bl);font-weight:700"></div>'
-      +'</div>',
-      '<button class="btn bo" onclick="cm();_payStopPolling()">Fermer</button>');
-    // Ouvre automatiquement la fenêtre de paiement
-    var pw = window.open(data.payment_url, '_blank');
-    if(!pw) toast('Autorisez les pop-ups pour ouvrir Orange Money','warn');
-    // Lancer le polling de statut
-    _payStartPolling(ref);
-  })
-  .catch(function(err){
-    console.error('[Orange init]',err);
-    toast('❌ Connexion serveur impossible','err');
-  });
-}
 
 // ═══════════════════════════════════════════════════════════════════
 // ── v1.2 : INITIATION PAIEMENT MTN MOMO (API automatique) ──
 // ═══════════════════════════════════════════════════════════════════
-function _payInitMtn(ref, montant, label, intent, targetId, accountId, nom){
-  if(!DB.payApiConfig || !DB.payApiConfig.mtnEnabled){
-    toast('MTN API non activée — voir Paramètres','warn');
-    return;
-  }
-  if(!DB.cloudConfig||!DB.cloudConfig.url||!DB.cloudConfig.secret){
-    toast('Configuration cloud manquante','err');
-    return;
-  }
-  // Récupérer le numéro depuis l'input
-  var phoneEl = document.getElementById('mtnPhoneInput_'+ref);
-  var tel = phoneEl ? phoneEl.value.replace(/[^0-9+]/g,'') : '';
-  if(!tel || tel.length < 9){
-    toast('⚠️ Entrez votre numéro MTN MoMo valide','warn');
-    if(phoneEl) phoneEl.focus();
-    return;
-  }
-  toast('⏳ Envoi du prompt MoMo sur '+tel+'...','info');
-  var endpoint = DB.cloudConfig.url.replace(/\/+$/,'')+'/payment_mtn.php?action=init';
-  fetch(endpoint, {
-    method:'POST',
-    headers:{'Content-Type':'application/json','Authorization':'Bearer '+DB.cloudConfig.secret},
-    body: JSON.stringify({ref:ref,montant:montant,label:label,intent:intent,targetId:targetId,
-      accountId:accountId,clientNom:nom,clientTel:tel,commissions:_payPendingCommissions(intent,targetId)})
-  })
-  .then(function(r){return r.json();})
-  .then(function(data){
-    if(data.error){toast('❌ MTN API: '+data.error,'err');return;}
-    cm();
-    M('⏳ Paiement MTN MoMo en cours','Référence : '+ref,
-      '<div style="text-align:center;padding:20px">'
-      +'<div style="font-size:64px;margin-bottom:14px">📱</div>'
-      +'<div style="font-size:14px;color:var(--ink2);margin-bottom:12px"><strong>📲 Vérifiez votre téléphone '+_esc(tel)+'</strong></div>'
-      +'<div style="font-size:13px;color:var(--ink3);margin-bottom:14px;background:var(--blb);padding:12px;border-radius:8px;border:1px solid var(--bld)">Un prompt USSD MoMo a été envoyé. Composez votre <strong>PIN MoMo</strong> pour valider le paiement de <strong>'+new Intl.NumberFormat("fr-FR").format(montant)+' FCFA</strong>.</div>'
-      +'<div style="font-size:12px;color:var(--ink4)">⏱ Validation requise sous 60 secondes. L\'activation sera automatique.</div>'
-      +'<div id="payMtnStatus" style="margin-top:14px;font-size:13px;color:var(--bl);font-weight:700;padding:10px;background:var(--bg2);border-radius:8px">⏳ En attente de votre PIN MoMo...</div>'
-      +'</div>',
-      '<button class="btn bo" onclick="cm();_payStopPolling()">Fermer</button>');
-    // Polling
-    _payStartPollingMtn(ref);
-  })
-  .catch(function(err){
-    console.error('[MTN init]',err);
-    toast('❌ Connexion serveur impossible','err');
-  });
-}
 
 // Polling MTN spécifique (utilise payment_mtn.php)
 function _payStartPollingMtn(ref){
@@ -34870,8 +34349,8 @@ function _payTilePlaceholder(){
 }
 function _payTileBandeau(){
   return (_payFlowIsRedirect() && !_payIsSkysms())
-    ? '<strong>Paiement automatique disponible :</strong> réglez par MTN MoMo ou Orange Money, votre accès s\'active <strong>immédiatement</strong>. Les autres moyens ci-dessous restent manuels (validation sous 24 h).'
-    : '<strong>Paiement automatique disponible :</strong> payez avec votre numéro MTN ou Orange, votre accès s\'active <strong>immédiatement</strong>. Les autres moyens ci-dessous restent manuels (validation sous 24 h).';
+    ? '<strong>Paiement automatique disponible :</strong> réglez par MTN MoMo ou Orange Money, votre accès s\'active <strong>immédiatement</strong>.'
+    : '<strong>Paiement automatique disponible :</strong> payez avec votre numéro MTN ou Orange, votre accès s\'active <strong>immédiatement</strong>.';
 }
 window._payTileTitre = _payTileTitre;
 window._payTileTexte = _payTileTexte;
@@ -34956,18 +34435,8 @@ function _payCampayReady(){
 }
 window._payCampayReady = _payCampayReady;
 
-// CamPay agrège DÉJÀ MTN + Orange. Quand il est opérationnel, on masque les
-// deux boutons « AUTO » directs : proposer trois chemins pour le même paiement
-// n'ajoute aucune capacité et multiplie les occasions d'échec (les intégrations
-// directes MTN/Orange sont par ailleurs restées en environnement sandbox).
-function _payDirectMtnReady(){
-  return !_payCampayReady() && !!(DB.payApiConfig && DB.payApiConfig.mtnEnabled);
-}
-function _payDirectOrangeReady(){
-  return !_payCampayReady() && !!(DB.payApiConfig && DB.payApiConfig.orangeEnabled);
-}
-window._payDirectMtnReady    = _payDirectMtnReady;
-window._payDirectOrangeReady = _payDirectOrangeReady;
+// 28/12/2026 — tout l'encaissement en ligne passe par SkySMS. Les liaisons directes
+// MTN et Orange, restées en bac à sable, ont été retirées.
 
 // Diagnostic affiché dans ⚙️ Paramètres : dit la VÉRITÉ du serveur, pour qu'une
 // case cochée ne laisse jamais croire que l'encaissement fonctionne.
@@ -34982,7 +34451,7 @@ function _campayRenderDiag(){
       el.innerHTML = '⚠️ <strong>Serveur de paiement injoignable</strong> — ni <code>api/payment_camerpay.php</code> ni <code>api/payment_campay.php</code> ne répondent (fichiers non déployés ?). Les paiements restent manuels.';
       return;
     }
-    var nom = (c.provider === 'camerpay') ? 'CamerPay' : (c.provider === 'campay' ? 'CamPay' : 'Aucun fournisseur');
+    var nom = (c.provider === 'skysms') ? 'SkySMS' : (c.provider === 'camerpay') ? 'CamerPay' : (c.provider === 'campay' ? 'CamPay' : 'Aucun fournisseur');
     // Webhook non signé = notifications REFUSÉES par le serveur (fail-closed).
     // Les paiements aboutissent quand même (le suivi du payeur et la
     // réconciliation du tableau de bord confirment), mais l'activation cesse
@@ -37504,11 +36973,16 @@ function _payAutoActivate(a){
       // rien) et refuse de rejouer un versement déjà « Payé ».
       case 'echeance': {
         var _ep = String(a.targetId||'').split(':');
+        if(_ep[0]==='pay'){                       // scolarité due hors échéancier
+          var _due=(DB.payments||[]).find(function(x){ return x.id===_ep[1]; });
+          if(_due){ _due.stat='Payé'; _due.mode='SkySMS'; _due.dt=today(); _due.ref=a.ref; _due.via='webhook_serveur'; }
+          return {msg:'Scolarité encaissée', userMsg:'Votre paiement de scolarité est enregistré.'};
+        }
         var _epId = _ep[0]||'', _epN = parseInt(_ep[1],10)||0;
         if(!_epId || !_epN || typeof _echMarkPaid!=='function'){
           return {msg:'Versement payé — à pointer à la main', userMsg:'Paiement reçu. Le centre confirmera votre versement.'};
         }
-        _echMarkPaid(_epId, _epN, 'CamerPay');
+        _echMarkPaid(_epId, _epN, 'SkySMS');
         return {msg:'Versement '+_epN+' encaissé',
                 userMsg:'Votre versement est enregistré. Le solde de la scolarité est mis à jour.'};
       }
@@ -39065,271 +38539,6 @@ window._codeAmiAdminChargerListe = function(){
   _codeAmiAdminCharger();
 };
 
-/* ══════════════════════════════════════════════════════════════════════════
-   TRANSACTIONS & VERSEMENTS — tableau de bord financier (18/10/2026)
-   ──────────────────────────────────────────────────────────────────────────
-   Demande de Jacques : « voir toutes les transactions abouties, échouées,
-   numéros, solde total, journal et bien d'autres », et payer les partenaires
-   à la FIN DU MOIS (aucun fournisseur ne verse : SkySMS garde les fonds chez
-   Nexah). Tout est lu au SERVEUR (api/parrainage.php : transactions, journal,
-   versements_mois) — lecture seule, sans rejouer aucun octroi.
-   ══════════════════════════════════════════════════════════════════════════ */
-window._FT = window._FT || { onglet:'bord', jours:90, data:null, journal:null, vers:null, f:{ statut:'', op:'', source:'', q:'', du:'', au:'' } };
-
-window.pgFinTransactions = function(){
-  if(!iA()) return na();
-  setTimeout(function(){ _ftCharger(); }, 0);
-  var o = _FT.onglet, tab = function(k, l){ return '<button class="btn ' + (o === k ? 'bi' : 'bo') + ' sm" onclick="_ftOnglet(\'' + k + '\')">' + l + '</button>'; };
-  return '<div class="pgt"><span class="pgt-ico">' + _ico('wallet', 19) + '</span>Transactions & versements</div>'
-    + '<div class="fl2 g8 fw fic mb12">' + tab('bord', '📊 Tableau de bord') + tab('tx', '🧾 Transactions') + tab('vers', '💸 Versements du mois') + tab('journal', '📜 Journal')
-    + '<span style="flex:1"></span><select class="fi" style="width:auto" onchange="_FT.jours=+this.value;_FT.data=null;_ftCharger()">'
-    + [[30,'30 jours'],[90,'90 jours'],[180,'6 mois'],[365,'12 mois']].map(function(x){ return '<option value="' + x[0] + '"' + (_FT.jours === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('')
-    + '</select><button class="btn bo sm" onclick="_FT.data=null;_FT.journal=null;_FT.vers=null;_ftCharger()">↻ Actualiser</button></div>'
-    + '<div id="ftZone"><div class="card"><div class="s mut">Lecture du serveur…</div></div></div>';
-};
-window._ftOnglet = function(k){ _FT.onglet = k; re(); };
-
-window._ftCharger = function(){
-  var z = _ge('ftZone'); if(!z) return;
-  if(!(DB.cloudConfig && DB.cloudConfig.secret)){
-    z.innerHTML = '<div class="ib ibr"><span>⚠️</span><span>Clé serveur absente sur cet appareil (Paramètres → Cloud) : les transactions vivent sur le serveur.</span></div>';
-    return;
-  }
-  var o = _FT.onglet;
-  if(o === 'journal'){
-    if(_FT.journal) return _ftJournal();
-    _codeAmiApi('journal', { admin:true, query:{ n:600 } }).then(function(j){ if(!j || !j.ok) return _ftErreur(j); _FT.journal = j; _ftJournal(); });
-    return;
-  }
-  if(o === 'vers'){
-    if(_FT.vers) return _ftVersements();
-    _codeAmiApi('versements_mois', { admin:true }).then(function(j){ if(!j || !j.ok) return _ftErreur(j); _FT.vers = j; _ftVersements(); });
-    return;
-  }
-  if(_FT.data && _FT.data.jours === _FT.jours) return o === 'tx' ? _ftTransactions() : _ftBord();
-  _codeAmiApi('transactions', { admin:true, query:{ jours:_FT.jours } }).then(function(j){
-    if(!j || !j.ok) return _ftErreur(j);
-    _FT.data = j; (_FT.onglet === 'tx' ? _ftTransactions : _ftBord)();
-  });
-};
-window._ftErreur = function(j){
-  var z = _ge('ftZone'); if(z) z.innerHTML = '<div class="ib ibr"><span>⚠️</span><span>' + _esc((j && j.error) || 'Le serveur n’a pas répondu.') + '</span></div>';
-};
-var _ftF = function(n){ return fmt(n || 0); };
-var _ftDate = function(ts){ if(!ts) return '—'; var d = new Date(ts * 1000); return d.toLocaleDateString('fr-FR') + ' ' + d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' }); };
-var _ftPast = function(st, a){
-  var m = { reussi:['Réussie','#047857','#D1FAE5'], echoue:['Échouée','#B91C1C','#FEE2E2'], attente:['En attente','#B45309','#FEF3C7'], rembourse:['Remboursée','#475569','#E2E8F0'] }[st] || [st, '#475569', '#E2E8F0'];
-  return '<span style="display:inline-block;border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:700;color:' + m[1] + ';background:' + m[2] + '">' + m[0] + '</span>'
-    + (a ? ' <span style="display:inline-block;border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:700;color:#B91C1C;background:#FEE2E2">À régler</span>' : '');
-};
-var _ftTuile = function(ico, v, l, n, c){
-  return '<div class="card" style="margin:0;padding:14px"><div style="font-size:12.5px;color:var(--ink3)">' + ico + ' ' + l + '</div>'
-    + '<div style="font-size:22px;font-weight:800;color:' + (c || 'var(--ink)') + ';margin-top:4px">' + v + '</div>'
-    + (n ? '<div style="font-size:11.5px;color:var(--ink4);margin-top:2px">' + n + '</div>' : '') + '</div>';
-};
-
-/* ── 1. Tableau de bord ──────────────────────────────────────────────── */
-window._ftBord = function(){
-  var d = _FT.data, t = d.totaux || {}, cm = d.ceMois || {}, z = _ge('ftZone'); if(!z) return;
-  var h = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px">'
-    + _ftTuile('💰', _ftF(t.encaisse), 'Encaissé (' + d.jours + ' j)', t.reussi + ' paiement(s) réussi(s)', '#047857')
-    + _ftTuile('📅', _ftF(cm.encaisse), 'Encaissé ce mois-ci', (cm.reussi || 0) + ' réussi(s) sur ' + (cm.n || 0))
-    + _ftTuile('✅', t.reussi || 0, 'Transactions réussies', 'panier moyen ' + _ftF(t.panierMoyen))
-    + _ftTuile('❌', t.echoue || 0, 'Transactions échouées', _ftF(t.echoueMontant) + ' non encaissés', (t.echoue ? '#B91C1C' : ''))
-    + _ftTuile('⏳', t.attente || 0, 'En attente', (t.aRegler ? t.aRegler + ' à régler · ' : '') + _ftF(t.attenteMontant), (t.aRegler ? '#B45309' : ''))
-    + _ftTuile('🎯', t.tauxReussite == null ? '—' : (String(t.tauxReussite).replace('.', ',') + ' %'), 'Taux de réussite', 'sur les transactions closes')
-    + _ftTuile('👥', t.payeursUniques || 0, 'Payeurs différents', (t.avecCode || 0) + ' paiement(s) avec un code')
-    + _ftTuile('🎁', _ftF(t.commissions), 'Commissions générées', 'sur la période')
-    + _ftTuile('💸', _ftF(d.commissionsDues), 'Commissions à verser', 'tous bénéficiaires, à ce jour', (d.commissionsDues ? '#B8860B' : ''))
-    + '</div>';
-
-  // Évolution mensuelle.
-  var pm = d.parMois || {}, ks = Object.keys(pm), mx = 1;
-  ks.forEach(function(k){ mx = Math.max(mx, pm[k].encaisse || 0); });
-  var M = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-  h += '<div class="card"><div class="ct">Encaissé par mois</div>' + (ks.length
-    ? '<div style="display:flex;align-items:flex-end;gap:10px;height:190px;padding-top:6px">' + ks.map(function(k){
-        var x = pm[k], hh = Math.max(3, Math.round(140 * (x.encaisse || 0) / mx));
-        return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0" title="' + x.reussi + ' réussie(s), ' + x.echoue + ' échouée(s)">'
-          + '<div style="font-size:11px;font-weight:700;color:var(--ink)">' + (x.encaisse ? _ftF(x.encaisse) : '') + '</div>'
-          + '<div style="width:70%;max-width:46px;height:' + hh + 'px;background:linear-gradient(180deg,#3C6BDF,#142554);border-radius:6px 6px 0 0"></div>'
-          + '<div style="font-size:11px;color:var(--ink3)">' + M[+k.slice(5) - 1] + ' ' + k.slice(2, 4) + '</div>'
-          + '<div style="font-size:10.5px;color:var(--ink4)">' + x.reussi + ' ✓ · ' + x.echoue + ' ✗</div></div>';
-      }).join('') + '</div>'
-    : '<div class="s mut">Aucune transaction sur la période.</div>') + '</div>';
-
-  // Opérateurs, sources, produits.
-  var rep = function(obj, titre){
-    var ks2 = Object.keys(obj || {}); if(!ks2.length) return '';
-    var tot = ks2.reduce(function(s, k){ return s + (obj[k].encaisse || 0); }, 0) || 1;
-    return '<div class="card" style="margin:0"><div class="ct">' + titre + '</div>' + ks2.map(function(k){
-      var x = obj[k], p = Math.round(100 * (x.encaisse || 0) / tot);
-      return '<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><b>' + _esc(k) + '</b><span>' + _ftF(x.encaisse) + ' · ' + p + ' %</span></div>'
-        + '<div style="height:8px;background:var(--bg2,#EEF2F7);border-radius:99px;overflow:hidden;margin-top:4px"><div style="height:100%;width:' + p + '%;background:#142554"></div></div>'
-        + '<div style="font-size:11px;color:var(--ink4)">' + (x.reussi || 0) + ' réussie(s) sur ' + (x.n || 0) + '</div></div>';
-    }).join('') + '</div>';
-  };
-  var pp = d.parProduit || {};
-  var produits = Object.keys(pp).length ? '<div class="card" style="margin:0"><div class="ct">Ce qui se vend</div><table style="width:100%;font-size:13px">'
-    + Object.keys(pp).map(function(k){ return '<tr><td style="padding:5px 0">' + _esc(k) + '</td><td style="text-align:right">' + pp[k].n + '×</td><td style="text-align:right;font-weight:700">' + _ftF(pp[k].encaisse) + '</td></tr>'; }).join('')
-    + '</table></div>' : '';
-  var r = (d.repartition || {}).mois || {};
-  var repart = '<div class="card" style="margin:0"><div class="ct">Répartition des abonnements (ce mois)</div>'
-    + '<table style="width:100%;font-size:13px"><tr><td>Encaissé</td><td style="text-align:right;font-weight:700">' + _ftF(r.encaisse) + '</td></tr>'
-    + '<tr><td>Enseignants-partenaires</td><td style="text-align:right">' + _ftF(r.partenaires) + '</td></tr>'
-    + '<tr><td>Co-gérants</td><td style="text-align:right">' + _ftF(r.cogerants) + '</td></tr>'
-    + '<tr><td>Pool des enseignants</td><td style="text-align:right">' + _ftF(r.pool) + '</td></tr></table></div>';
-  h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">'
-    + rep(d.parOperateur, 'Par opérateur') + rep(d.parSource, 'Par canal de paiement') + produits + repart + '</div>';
-  if((t.test || 0) > 0) h += '<div class="xs2 mut mt8">' + t.test + ' transaction(s) de test exclue(s) des totaux.</div>';
-  z.innerHTML = h;
-};
-
-/* ── 2. Transactions ─────────────────────────────────────────────────── */
-window._ftFiltrees = function(){
-  var f = _FT.f, q = (f.q || '').toLowerCase().replace(/\s+/g, '');
-  var du = f.du ? new Date(f.du + 'T00:00:00').getTime() / 1000 : 0, au = f.au ? new Date(f.au + 'T23:59:59').getTime() / 1000 : 0;
-  return ((_FT.data || {}).transactions || []).filter(function(r){
-    if(f.statut === 'aregler' ? !r.aRegler : (f.statut && r.statut !== f.statut)) return false;
-    if(f.op && r.operateur !== f.op) return false;
-    if(f.source && r.source !== f.source) return false;
-    if(du && r.t < du) return false;
-    if(au && r.t > au) return false;
-    if(q){ var hay = (r.ref + r.tel + r.nom + r.code + r.quoi).toLowerCase().replace(/\s+/g, ''); if(hay.indexOf(q) < 0) return false; }
-    return true;
-  });
-};
-window._ftFiltre = function(k, v){ _FT.f[k] = v; _ftTransactions(); };
-window._ftTransactions = function(){
-  var z = _ge('ftZone'); if(!z) return;
-  var f = _FT.f, rows = _ftFiltrees(), tous = (_FT.data || {}).transactions || [];
-  var opts = function(k, vals, lib){ return '<select class="fi" style="width:auto" onchange="_ftFiltre(\'' + k + '\',this.value)"><option value="">' + lib + '</option>'
-    + vals.map(function(v){ return '<option value="' + _esc(v[0]) + '"' + (f[k] === v[0] ? ' selected' : '') + '>' + _esc(v[1]) + '</option>'; }).join('') + '</select>'; };
-  var uniq = function(k){ var s = {}; tous.forEach(function(r){ if(r[k]) s[r[k]] = 1; }); return Object.keys(s).sort().map(function(x){ return [x, x]; }); };
-  var somme = rows.reduce(function(s, r){ return s + (r.statut === 'reussi' ? r.montant : 0); }, 0);
-  var h = '<div class="card"><div class="fl2 g8 fw fic">'
-    + '<input class="fi" style="flex:1;min-width:200px" placeholder="Rechercher : référence, numéro, nom, code…" value="' + _esc(f.q) + '" oninput="_FT.f.q=this.value;clearTimeout(window._ftT);window._ftT=setTimeout(_ftTransactions,250)">'
-    + opts('statut', [['reussi','Réussies'],['echoue','Échouées'],['attente','En attente'],['aregler','À régler'],['rembourse','Remboursées']], 'Tous les statuts')
-    + opts('op', uniq('operateur'), 'Tous les opérateurs') + opts('source', uniq('source'), 'Tous les canaux')
-    + '<input class="fi" type="date" style="width:auto" value="' + _esc(f.du) + '" onchange="_ftFiltre(\'du\',this.value)">'
-    + '<input class="fi" type="date" style="width:auto" value="' + _esc(f.au) + '" onchange="_ftFiltre(\'au\',this.value)">'
-    + '<button class="btn bo sm" onclick="_FT.f={statut:\'\',op:\'\',source:\'\',q:\'\',du:\'\',au:\'\'};_ftTransactions()">Effacer</button>'
-    + '<button class="btn bi sm" onclick="_ftExport()">⬇ Exporter (CSV)</button></div>'
-    + '<div class="s mt8"><b>' + rows.length + '</b> transaction(s) · <b>' + _ftF(somme) + '</b> encaissés dans cette sélection</div></div>';
-  h += '<div class="card"><div class="tw" style="max-height:62vh;overflow:auto"><table style="font-size:13px"><thead><tr style="position:sticky;top:0;background:var(--card,#fff)">'
-    + '<th>Date</th><th>Référence</th><th>Client</th><th>Opérateur</th><th>Achat</th><th style="text-align:right">Montant</th><th>Statut</th><th>Code / commission</th></tr></thead><tbody>'
-    + (rows.length ? rows.slice(0, 600).map(function(r){
-        var wa = r.tel ? ' <a href="https://wa.me/237' + _esc(r.tel) + '" target="_blank" rel="noopener" title="WhatsApp" style="text-decoration:none">💬</a>' : '';
-        return '<tr><td style="white-space:nowrap">' + _ftDate(r.t) + '</td>'
-          + '<td style="font-family:monospace;font-size:11.5px">' + _esc(r.ref) + '<div style="color:var(--ink4)">' + _esc(r.source) + '</div></td>'
-          + '<td>' + _esc(r.nom || '—') + '<div style="font-family:monospace">' + _esc(r.tel || '') + wa + '</div></td>'
-          + '<td>' + _esc(r.operateur || '—') + '</td><td>' + _esc(r.quoi || r.intent || '—') + '</td>'
-          + '<td style="text-align:right;font-weight:700;white-space:nowrap">' + _ftF(r.montant) + '</td>'
-          + '<td>' + _ftPast(r.statut, r.aRegler) + (r.motif && r.statut !== 'reussi' ? '<div style="font-size:11px;color:var(--ink4);max-width:240px">' + _esc(r.motif) + '</div>' : '')
-          + (r.statut === 'reussi' && !r.accorde ? '<div style="font-size:11px;color:#B45309">payé, accès pas encore ouvert</div>' : '') + '</td>'
-          + '<td>' + (r.code ? '<span style="font-family:monospace">' + _esc(r.code) + '</span>' + (r.commission ? '<div style="font-size:11px">' + _ftF(r.commission) + '</div>' : '') : '—') + '</td></tr>';
-      }).join('') : '<tr><td colspan="8" style="text-align:center;padding:18px;color:var(--ink3)">Aucune transaction ne correspond.</td></tr>')
-    + '</tbody></table></div>' + (rows.length > 600 ? '<div class="xs2 mut mt8">600 premières lignes affichées — l’export contient tout.</div>' : '') + '</div>';
-  z.innerHTML = h;
-};
-
-/* CSV au point-virgule, avec BOM : il s'ouvre tel quel dans Excel en français. */
-window._ftCsv = function(nom, entetes, lignes){
-  var c = function(v){ v = String(v == null ? '' : v); return /[";\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-  var txt = '\ufeff' + [entetes].concat(lignes).map(function(l){ return l.map(c).join(';'); }).join('\r\n');
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([txt], { type:'text/csv;charset=utf-8' }));
-  a.download = nom; document.body.appendChild(a); a.click();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
-};
-window._ftExport = function(){
-  var lib = { reussi:'réussie', echoue:'échouée', attente:'en attente', rembourse:'remboursée' };
-  _ftCsv('transactions_veritas_' + new Date().toISOString().slice(0, 10) + '.csv',
-    ['Date','Référence','Canal','Client','Numéro','Opérateur','Achat','Montant (F)','Statut','À régler','Accès ouvert','Code','Commission (F)','Motif'],
-    _ftFiltrees().map(function(r){ return [_ftDate(r.t), r.ref, r.source, r.nom, r.tel, r.operateur, r.quoi || r.intent, r.montant, lib[r.statut] || r.statut,
-      r.aRegler ? 'oui' : '', r.accorde ? 'oui' : 'non', r.code, r.commission || '', r.motif]; }));
-};
-
-/* ── 3. Versements de fin de mois ────────────────────────────────────── */
-window._ftVersements = function(){
-  var d = _FT.vers, z = _ge('ftZone'); if(!z || !d) return;
-  var L = d.lignes || [];
-  var h = '<div class="ib ibi mb12"><span>🗓️</span><span><b>Versements du mois — échéance le ' + new Date(d.echeance + 'T12:00:00').toLocaleDateString('fr-FR') + '.</b> '
-    + 'Aucun fournisseur ne verse automatiquement. 1) Demandez le paiement de votre solde chez SkySMS / Nexah ; '
-    + '2) envoyez à chaque personne cochée son montant par Mobile Money ; 3) cliquez « Marquer comme versés » : leur solde baisse et leur espace partenaire l’affiche. '
-    + 'Seuil de versement : <b>' + _ftF(d.seuil) + '</b> (en dessous, le solde est reporté).</span></div>';
-  h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px">'
-    + _ftTuile('💸', _ftF(d.aPayer), 'À verser ce mois', 'seuil atteint', '#B8860B')
-    + _ftTuile('🧾', _ftF(d.total), 'Total des soldes dus', L.length + ' bénéficiaire(s)')
-    + _ftTuile('☑️', '<span id="ftSel">0 F</span>', 'Sélection', 'ce que vous allez marquer versé') + '</div>';
-  h += '<div class="card"><div class="tw"><table style="font-size:13px"><thead><tr><th><input type="checkbox" onchange="document.querySelectorAll(\'.ftChk\').forEach(function(c){c.checked=this.checked}.bind(this));_ftSel()"></th>'
-    + '<th>Bénéficiaire</th><th>Code</th><th>Mobile Money</th><th style="text-align:right">Gagné</th><th style="text-align:right">Déjà versé</th><th style="text-align:right">À verser</th></tr></thead><tbody>'
-    + (L.length ? L.map(function(l, i){
-        var coche = l.seuilAtteint && l.tel && !l.enCours;
-        return '<tr' + (l.seuilAtteint ? '' : ' style="opacity:.6"') + '><td><input type="checkbox" class="ftChk" data-i="' + i + '"' + (coche ? ' checked' : '') + (l.enCours ? ' disabled' : '') + ' onchange="_ftSel()"></td>'
-          + '<td><b>' + _esc(l.nom) + '</b>' + (l.partenaire ? ' <span class="xs2" style="color:#B8860B">enseignant-partenaire</span>' : '')
-          + (l.seuilAtteint ? '' : '<div class="xs2 mut">sous le seuil : reporté</div>') + (l.blocage && !l.tel ? '<div class="xs2" style="color:#B91C1C">' + _esc(l.blocage) + '</div>' : '') + '</td>'
-          + '<td style="font-family:monospace">' + _esc(l.code) + '</td>'
-          + '<td>' + (l.tel ? '<span style="font-family:monospace">' + _esc(l.tel) + '</span><div class="xs2 mut">' + _esc(l.operateur) + '</div>' : '<span style="color:#B91C1C">aucun numéro</span>') + '</td>'
-          + '<td style="text-align:right">' + _ftF(l.gagne) + '</td><td style="text-align:right">' + _ftF(l.verse) + '</td>'
-          + '<td style="text-align:right"><input class="fi ftMt" data-i="' + i + '" type="number" min="1" max="' + l.solde + '" value="' + l.solde + '" style="width:110px;text-align:right" oninput="_ftSel()"></td></tr>';
-      }).join('') : '<tr><td colspan="7" style="text-align:center;padding:18px;color:var(--ink3)">Aucun solde à verser.</td></tr>')
-    + '</tbody></table></div>'
-    + '<div class="fl2 g8 fw fic mt12"><input class="fi" id="ftNote" placeholder="Référence ou note (ex. versements octobre 2026)" style="flex:1;min-width:220px">'
-    + '<button class="btn bo" onclick="_ftVersExport()">⬇ Liste à payer (CSV)</button>'
-    + '<button class="btn bi" onclick="_ftVersMarquer()">✓ Marquer comme versés</button></div></div>';
-  z.innerHTML = h;
-  _ftSel();
-};
-window._ftSelection = function(){
-  var L = (_FT.vers || {}).lignes || [], out = [];
-  document.querySelectorAll('.ftChk').forEach(function(c){
-    if(!c.checked) return;
-    var i = +c.dataset.i, mt = document.querySelector('.ftMt[data-i="' + i + '"]');
-    var m = Math.min(L[i].solde, Math.max(0, parseInt(mt && mt.value, 10) || 0));
-    if(m > 0) out.push({ l:L[i], montant:m });
-  });
-  return out;
-};
-window._ftSel = function(){ var e = _ge('ftSel'); if(e) e.textContent = _ftF(_ftSelection().reduce(function(s, x){ return s + x.montant; }, 0)); };
-window._ftVersExport = function(){
-  var s = _ftSelection(); if(!s.length){ toast('Cochez au moins une ligne', 'warn'); return; }
-  _ftCsv('versements_' + (_FT.vers.mois || '') + '.csv', ['Bénéficiaire','Code','Numéro','Opérateur','Montant (F)'],
-    s.map(function(x){ return [x.l.nom, x.l.code, x.l.tel, x.l.operateur, x.montant]; }));
-};
-window._ftVersMarquer = function(){
-  var s = _ftSelection(); if(!s.length){ toast('Cochez au moins une ligne', 'warn'); return; }
-  var tot = s.reduce(function(a, x){ return a + x.montant; }, 0);
-  if(!confirm('Confirmer que vous avez ENVOYÉ ces ' + s.length + ' versement(s), pour ' + fmt(tot) + ' au total ?\n\nLeur solde baissera d’autant. Ne cochez que ce qui est réellement parti.')) return;
-  var note = (_ge('ftNote') || {}).value || ('Versement de fin de mois ' + (_FT.vers.mois || ''));
-  _codeAmiApi('versements_mois', { admin:true, body:{ lignes:s.map(function(x){ return { benef:x.l.benef, montant:x.montant, note:note }; }) } }).then(function(j){
-    if(!j || !j.ok){ toast((j && j.error) || 'Refusé', 'err'); return; }
-    var ko = (j.resultats || []).filter(function(r){ return !r.ok; });
-    toast(ko.length ? (ko.length + ' ligne(s) refusée(s) : ' + ko.map(function(r){ return r.error; }).join(' · ')) : '✓ ' + s.length + ' versement(s) enregistré(s)', ko.length ? 'warn' : 'ok');
-    _FT.vers = null; _FT.data = null; _ftCharger();
-  });
-};
-
-/* ── 4. Journal ──────────────────────────────────────────────────────── */
-window._ftJournal = function(){
-  var d = _FT.journal, z = _ge('ftZone'); if(!z || !d) return;
-  var q = (_FT.jq || '').toLowerCase(), ty = _FT.jt || '';
-  var L = (d.lignes || []).filter(function(l){ return (!ty || l.type === ty) && (!q || l.texte.toLowerCase().indexOf(q) >= 0); });
-  var types = d.types || {};
-  var h = '<div class="card"><div class="fl2 g8 fw fic"><input class="fi" style="flex:1;min-width:220px" placeholder="Filtrer : référence, numéro, type…" value="' + _esc(_FT.jq || '') + '" oninput="_FT.jq=this.value;clearTimeout(window._ftT);window._ftT=setTimeout(_ftJournal,250)">'
-    + '<select class="fi" style="width:auto" onchange="_FT.jt=this.value;_ftJournal()"><option value="">Tous les événements</option>'
-    + Object.keys(types).map(function(k){ return '<option value="' + _esc(k) + '"' + (ty === k ? ' selected' : '') + '>' + _esc(k) + ' (' + types[k] + ')</option>'; }).join('') + '</select></div>'
-    + '<div class="s mt8">' + L.length + ' ligne(s) — journaux des paiements et des commissions écrits par le serveur.</div></div>';
-  h += '<div class="card"><div class="tw" style="max-height:66vh;overflow:auto"><table style="font-size:12px"><thead><tr style="position:sticky;top:0;background:var(--card,#fff)"><th>Quand</th><th>Journal</th><th>Événement</th><th>Détail</th></tr></thead><tbody>'
-    + (L.length ? L.map(function(l){
-        var err = /ERR|KO|REJECT|REFUS|ECHEC|MISMATCH|UNKNOWN/.test(l.type);
-        return '<tr><td style="white-space:nowrap">' + _ftDate(l.t) + '</td><td>' + _esc(l.source) + '</td>'
-          + '<td><span style="font-family:monospace;font-size:11px;color:' + (err ? '#B91C1C' : 'var(--ink)') + '">' + _esc(l.type || '—') + '</span></td>'
-          + '<td style="font-family:monospace;font-size:11px;word-break:break-all">' + _esc(l.texte.replace(/^\S+\s/, '')) + '</td></tr>';
-      }).join('') : '<tr><td colspan="4" style="text-align:center;padding:18px;color:var(--ink3)">Rien à afficher.</td></tr>')
-    + '</tbody></table></div></div>';
-  z.innerHTML = h;
-};
 
 // ════════════════════════════════════════════════════════════════════
 // ── v1.2 P3 — #13 IA ADAPTATIVE — Spaced Repetition SM-2 ───────────
@@ -44529,6 +43738,8 @@ openPaymentModal = function(payInfo){
         : _payBandeauManuel(ref))
     +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:16px">'
     + _campayTile
+    // SkySMS encaisse : le code marchand reste proposé en secours, replié.
+    + (_campayTile ? '<details style="grid-column:1/-1"><summary style="cursor:pointer;padding:12px 0;font-size:14px;font-weight:600;color:#1F4FBF">Payer autrement, par code marchand</summary>'+_payBandeauManuel(ref)+'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">' : '')
     // MoMo
     +'<div style="background:#fff;border:2px solid '+P.momo.couleur+';border-radius:12px;padding:12px;cursor:pointer" onclick="_payCopy(\''+P.momo.numero.replace(/[^0-9+]/g,'')+'\',\'Numéro MoMo\')">'
     +'<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div style="font-size:24px">'+P.momo.ico+'</div><div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:13px;color:#142554">'+P.momo.label+'</div></div>'
@@ -44555,8 +43766,9 @@ openPaymentModal = function(payInfo){
     + (_payOK(P.bank.iban) ? ('<div style="background:#fff;border:2px solid '+P.bank.couleur+';border-radius:12px;padding:12px;grid-column:1/-1">'
     +'<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div style="font-size:24px">'+P.bank.ico+'</div><div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:13px;color:#142554">'+P.bank.label+'</div></div>'
     +'<div style="font-size:11px;color:var(--ink3);line-height:1.6"><strong>Titulaire:</strong> '+P.bank.titulaire+' · <strong>Banque:</strong> '+P.bank.banque+'<br><strong>IBAN:</strong> <span style="font-family:monospace;background:var(--bg2);padding:2px 4px;border-radius:4px;font-size:10px">'+P.bank.iban+'</span> · <strong>SWIFT:</strong> '+P.bank.swift+'</div></div>') : '')
+    + (_campayTile ? '</div><div style="text-align:right;margin-top:12px"><button class="btn bi" onclick="_payGoStep(3)">J\'ai payé par code marchand</button></div></details>' : '')
     +'</div>'
-    +'<div style="display:flex;justify-content:space-between;margin-top:12px"><button class="btn bo" onclick="_payGoStep(1)">← Précédent</button><button class="btn bi" onclick="_payGoStep(3)">J\'ai payé → Confirmer</button></div>'
+    +'<div style="display:flex;justify-content:space-between;margin-top:12px"><button class="btn bo" onclick="_payGoStep(1)">← Précédent</button>'+(_campayTile ? '' : '<button class="btn bi" onclick="_payGoStep(3)">J\'ai payé → Confirmer</button>')+'</div>'
     +'</div>';
 
   // Step 3 : Confirmation
@@ -51272,7 +50484,7 @@ window._parentSuiviHTML = function(child){
     : '<div style="color:#64748B">Aucune absence enregistrée.</div>';
   h+='<div style="font-weight:800;margin:14px 0 6px">Paiements</div>';
   h+= pays.length ? '<div>Total versé : <b>'+fmt(verse)+'</b></div>'+pays.slice(-6).map(function(p){
-      return '<div>'+_esc(p.mo||p.dt||'')+' · '+fmt(+p.mnt||0)+' · '+_esc(p.stat||'')+'</div>'; }).join('')
+      return '<div>'+_esc(p.mo||p.dt||'')+' · '+fmt(+p.mnt||0)+' · '+_esc(p.stat||'')+((p.stat!=='Payé'&&p.id)?' <button type="button" class="btn bi xs" onclick="_payerScolarite(\''+String(p.id).replace(/[^\w.-]/g,'')+'\')">Payer</button>':'')+'</div>'; }).join('')
     : '<div style="color:#64748B">Aucun paiement enregistré.</div>';
   if(aRendre.length){
     h+='<div style="font-weight:800;margin:14px 0 6px">Devoirs à rendre</div>'+aRendre.slice(0,6).map(function(d){
@@ -54418,6 +53630,15 @@ function _echPay(planId, n){
   } else { toast('Module de paiement indisponible','warn'); }
 }
 
+/* Une scolarité due (DB.payments, sans échéancier) se règle aussi en ligne :
+   cible « pay:<id> », tarif et octroi tenus par le serveur (_auth_lib.php). */
+function _payerScolarite(pid){
+  var p=(DB.payments||[]).find(function(x){ return x.id===pid; }); if(!p||p.stat==='Payé') return;
+  var e=S(p.eid)||{};
+  openPaymentModal({ montant:+p.mnt||0, refPrefix:'SCO', label:'Scolarité '+(p.mo||'')+' ('+(p.enom||'')+')', intent:'echeance', targetId:'pay:'+p.id,
+    customerAccountId:e.accountId||e.id||'', customerNom:p.enom||'', customerTel:e.ptel||e.tel||'' });
+}
+window._payerScolarite=_payerScolarite;
 function _echDelete(planId){
   var p=_echPlan(planId); if(!p) return;
   var st=_echStats(p);

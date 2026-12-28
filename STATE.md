@@ -1,3 +1,12 @@
+## Finances réunies, encaissement SkySMS seul (28/12/2026, branche finances-admin)
+
+- **`chunks/finances.js`** (chargé à la demande, administration seule) : vue d'ensemble, entrées, à traiter, planning, dépenses, partenaires, codes et SMS, journal. Les clés `finance`, `autredep`, `a_valider`, `suivi_skysms` mènent à ses onglets.
+- Une seule liste d'entrées, `fcEntrees()` : serveur (SkySMS, code marchand) + `DB.payments`, `DB.bookPurchases`, `DB.recettes`. Dédoublonnage par référence.
+- Nouvelles clés de la base : `recettes`, `finPlan`, `finObjectif`, `finNotes`, `finTraces`.
+- Scolarité due payable en ligne : intention `echeance`, cible `pay:<id>` ; une échéance déjà réglée est refusée à l'`init` (409 `DEJA_REGLE`).
+- Fenêtre de paiement : SkySMS d'abord, code marchand replié en secours. Liaisons directes MTN et Orange retirées d'`app.js`.
+- Bancs : `banc_finances.cjs`, `banc_skysms_droits.php` (partie 6).
+
 ## Compte commun Apprendre + Atelier + App, page légère /compte/ (28/12/2026, branche compte-commun)
 
 Demande de Jacques : « connecte et synchronise tout avec apprendre », « allégement de App, inscription et abonnement ».
