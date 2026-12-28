@@ -85,6 +85,13 @@
   "titre": "L’Avare"
  },
  {
+  "n": 56,
+  "debut": "C’est mon nom de peintre, mon nom de guerre, si vous voulez… Sans fort",
+  "auteurAvant": "Eugène Labiche (†1888)",
+  "titreAvant": "Théâtre",
+  "titre": "Le Baron de Fourchevif"
+ },
+ {
   "n": 57,
   "debut": "Ce qu’il nous faut à nous, c’est l’étude sans trêve, C’est l’effort in",
   "auteurAvant": "Paul Verlaine (†1896)",
@@ -125,6 +132,13 @@
   "auteurAvant": "Molière (†1673)",
   "titreAvant": "Œuvres complètes",
   "titre": "L’Étourdi"
+ },
+ {
+  "n": 102,
+  "debut": "Vous allez voir si je l’ai défendu !… Le grand jour arrive… tous mes c",
+  "auteurAvant": "Eugène Labiche (†1888)",
+  "titreAvant": "Théâtre",
+  "titre": "Les Deux Timides"
  },
  {
   "n": 104,
@@ -175,6 +189,13 @@
   "auteurAvant": "René Descartes (†1650)",
   "titreAvant": "Œuvres complètes",
   "titre": "Discours de la méthode"
+ },
+ {
+  "n": 172,
+  "debut": "De Vatinelle va bien rire… à moins que Vatinelle ne se fâche !… Je lui",
+  "auteurAvant": "Eugène Labiche (†1888)",
+  "titreAvant": "Théâtre",
+  "titre": "Les Petites Mains"
  },
  {
   "n": 173,
@@ -303,6 +324,13 @@
   "titre": "Le Théâtre et son double"
  },
  {
+  "n": 258,
+  "debut": "Ce serait évidemment une absurdité. Je dis que, si le poète a poursuiv",
+  "auteurAvant": "Charles Baudelaire (†1867)",
+  "titreAvant": "Œuvres complètes",
+  "titre": "Notes nouvelles sur Edgar Poe"
+ },
+ {
   "n": 266,
   "debut": "La parole dans le théâtre occidental ne sert jamais qu’à exprimer des ",
   "auteurAvant": "Antonin Artaud (†1948)",
@@ -322,6 +350,13 @@
   "auteurAvant": "Jean-Jacques Rousseau (†1778)",
   "titreAvant": "Œuvres complètes",
   "titre": "Julie ou la Nouvelle Héloïse"
+ },
+ {
+  "n": 291,
+  "debut": "Mon coutelier m’a dit que ce rasoir couperait… et ce rasoir ne coupe p",
+  "auteurAvant": "Eugène Labiche (†1888)",
+  "titreAvant": "Théâtre",
+  "titre": "Le Misanthrope et l’Auvergnat"
  },
  {
   "n": 297,
@@ -431,6 +466,13 @@
   "titre": "Splendeurs et misères des courtisanes"
  },
  {
+  "n": 379,
+  "debut": "Sous la varangue basse, auprès de son figuier, Le richi vénérable achè",
+  "auteurAvant": "Leconte de Lisle (†1894)",
+  "titreAvant": "Poésies",
+  "titre": "Çunacépa (Poèmes antiques)"
+ },
+ {
   "n": 380,
   "debut": "J’ai naguère habité le meilleur des châteaux Dans le plus fin pays d’e",
   "auteurAvant": "Paul Verlaine (†1896)",
@@ -464,6 +506,13 @@
   "auteurAvant": "Honoré de Balzac (†1850)",
   "titreAvant": "Œuvres complètes",
   "titre": "Splendeurs et misères des courtisanes"
+ },
+ {
+  "n": 391,
+  "debut": "La vierge au char de nacre, aux tresses dénouées, S’élance en souriant",
+  "auteurAvant": "Leconte de Lisle (†1894)",
+  "titreAvant": "Poésies",
+  "titre": "Çunacépa (Poèmes antiques)"
  },
  {
   "n": 399,
@@ -573,6 +622,13 @@
   "titre": "Préface des Poèmes antiques"
  },
  {
+  "n": 437,
+  "debut": "Me voilà donc à Clichy avec mes deux pipes de terre, mon papier à ciga",
+  "auteurAvant": "Eugène Labiche (†1888)",
+  "titreAvant": "Théâtre",
+  "titre": "Les Suites d’un premier lit"
+ },
+ {
   "n": 445,
   "debut": "Car, après cela, je n’ai besoin de dire autre chose pour expliquer le ",
   "auteurAvant": "René Descartes (†1650)",
@@ -655,6 +711,13 @@
   "auteurAvant": "Molière (†1673)",
   "titreAvant": "Œuvres complètes",
   "titre": "L’Étourdi"
+ },
+ {
+  "n": 494,
+  "debut": "Voilà ! j’ai loué tout ça chez Babin. C’est tout neuf… et sauf deux ta",
+  "auteurAvant": "Eugène Labiche (†1888)",
+  "titreAvant": "Théâtre",
+  "titre": "La Cagnotte"
  },
  {
   "n": 496,
@@ -776,6 +839,20 @@
   "titre": "Fables, « Le Bûcheron et Mercure »"
  },
  {
+  "n": 541,
+  "debut": "Eh bien, vous avez-vous vu l’objet… Qu’est-ce que vous en dites ? Plaî",
+  "auteurAvant": "Eugène Labiche (†1888)",
+  "titreAvant": "Théâtre",
+  "titre": "Les Suites d’un premier lit"
+ },
+ {
+  "n": 546,
+  "debut": "C’est clair ! Voilà ce que c’est que d’aller au bal de l’Opéra ! Ah ! ",
+  "auteurAvant": "Eugène Labiche (†1888)",
+  "titreAvant": "Théâtre",
+  "titre": "J’invite le colonel !"
+ },
+ {
   "n": 553,
   "debut": "Cela me fâche, je ne suis plus jeune, je deviens vieux, le temps est d",
   "auteurAvant": "François Rabelais (†1553)",
@@ -805,6 +882,13 @@
   "titre": "Rabelais (conférences de 1909)"
  },
  {
+  "n": 576,
+  "debut": "Voilà une petite femme comme en rêve mon célibat ! Mais j’ai renoncé a",
+  "auteurAvant": "Eugène Labiche (†1888)",
+  "titreAvant": "Théâtre",
+  "titre": "Un monsieur qui prend la mouche"
+ },
+ {
   "n": 577,
   "debut": "Rien qu’un miracle, sans doute ; et ce miracle fut fait ! La fille de ",
   "auteurAvant": "François-René de Chateaubriand (†1848)",
@@ -817,6 +901,20 @@
   "auteurAvant": "Marcel Proust (†1922)",
   "titreAvant": "Œuvres complètes",
   "titre": "Du côté de chez Swann"
+ },
+ {
+  "n": 584,
+  "debut": "A-t-on jamais vu un Gascon pareil ? C’est qu’il a un aplomb ! Pour plu",
+  "auteurAvant": "Eugène Labiche (†1888)",
+  "titreAvant": "Théâtre",
+  "titre": "Un jeune homme pressé"
+ },
+ {
+  "n": 594,
+  "debut": "Oh ! oui !… il m’a rendu un de ces services !… Ma femme me trompait… o",
+  "auteurAvant": "Eugène Labiche (†1888)",
+  "titreAvant": "Théâtre",
+  "titre": "Doit-on le dire ?"
  },
  {
   "n": 596,
@@ -840,6 +938,13 @@
   "titre": "L’Avare"
  },
  {
+  "n": 609,
+  "debut": "La paix du cœur !… (Se reprenant.) Rien… tout à l’heure… (Le garçon s’",
+  "auteurAvant": "Eugène Labiche (†1888)",
+  "titreAvant": "Théâtre",
+  "titre": "Un pied dans le crime"
+ },
+ {
   "n": 612,
   "debut": "Au sixième jour subséquent, Pantagruel fut de retour, en l’heure que, ",
   "auteurAvant": "François Rabelais (†1553)",
@@ -861,11 +966,25 @@
   "titre": "La Jalousie du Barbouillé"
  },
  {
+  "n": 629,
+  "debut": "Cet entretien doit être grave. (Il prend la chaise à gauche de la chem",
+  "auteurAvant": "Eugène Labiche (†1888)",
+  "titreAvant": "Théâtre",
+  "titre": "Le Plus Heureux des trois"
+ },
+ {
   "n": 635,
   "debut": "« Mal et Doute ! En un mot je puis les mettre en poudre. Vous les avie",
   "auteurAvant": "Alfred de Vigny (†1863)",
   "titreAvant": "Œuvres complètes, tome I",
   "titre": "Le Mont des Oliviers"
+ },
+ {
+  "n": 636,
+  "debut": "Je parie qu’on me prend pour un domestique… Eh bien ! non !… on se tro",
+  "auteurAvant": "Eugène Labiche (†1888)",
+  "titreAvant": "Théâtre",
+  "titre": "Le Choix d’un gendre"
  },
  {
   "n": 637,
@@ -1023,12 +1142,26 @@
   "titre": "Correspondance (1891)"
  },
  {
+  "n": 819,
+  "debut": "Un jour, jour de Bacchus, loin des jeux égaré, Seule je la surpris au ",
+  "auteurAvant": "Alfred de Vigny (†1863)",
+  "titreAvant": "Poème",
+  "titre": "La Dryade"
+ },
+ {
   "n": 823,
   "debut": "Jacque était grand, loyal, intrépide et superbe. L'habitude, qui fait ",
   "auteurAvant": "Émile Zola (†1902)",
   "titreAvant": "Œuvres complètes",
   "auteur": "Alfred de Musset (†1857)",
   "titre": "Rolla"
+ },
+ {
+  "n": 840,
+  "debut": "Je suis passablement en humeur de rêver. Et je m’arrête ici, pour ne p",
+  "auteurAvant": "Alfred de Musset (†1857)",
+  "titreAvant": "Dédicace",
+  "titre": "La Coupe et les Lèvres, dédicace"
  },
  {
   "n": 847,
@@ -1061,11 +1194,32 @@
   "titre": "Le Temple de Gnide, « Enfin je suis loin des orages »"
  },
  {
+  "n": 907,
+  "debut": "Si le fier léopard, que les jeunes sylvains Attachent rugissant au cha",
+  "auteurAvant": "Alfred de Vigny (†1863)",
+  "titreAvant": "Poème",
+  "titre": "La Dryade"
+ },
+ {
+  "n": 912,
+  "debut": "Quand la vive hirondelle est enfin réveillée, Elle sort de l’étang, en",
+  "auteurAvant": "Alfred de Vigny (†1863)",
+  "titreAvant": "Poème",
+  "titre": "La Dryade"
+ },
+ {
   "n": 917,
   "debut": "Ce jour-là, des remparts, on voyait revenir Un voyageur parti pour la ",
   "auteurAvant": "Alfred de Vigny (†1863)",
   "titreAvant": "Poème",
   "titre": "La Femme adultère"
+ },
+ {
+  "n": 919,
+  "debut": "Voici mon cher ami, ce que je vous dédie : Quelque chose approchant co",
+  "auteurAvant": "Alfred de Musset (†1857)",
+  "titreAvant": "Dédicace",
+  "titre": "La Coupe et les Lèvres, dédicace"
  },
  {
   "n": 920,
@@ -1104,11 +1258,39 @@
   "titre": "L’Aérienne"
  },
  {
+  "n": 941,
+  "debut": "« C’est ce qui la rend si fière : mais je ne lui donnerai pas longtemp",
+  "auteurAvant": "Montesquieu (†1755)",
+  "titreAvant": "Œuvres complètes",
+  "titre": "Lettres persanes"
+ },
+ {
+  "n": 955,
+  "debut": "« Monsieur le préfet, je crois devoir prévenir l’autorité que deux ins",
+  "auteurAvant": "Eugène Labiche (†1888)",
+  "titreAvant": "Théâtre",
+  "titre": "Le Voyage de monsieur Perrichon"
+ },
+ {
   "n": 957,
   "debut": "Allons donc !… c’est impossible !… je ne peux pas laisser M. Perrichon",
   "auteurAvant": "Eugène Labiche (†1888)",
   "titreAvant": "Théâtre",
   "titre": "Le Voyage de monsieur Perrichon"
+ },
+ {
+  "n": 965,
+  "debut": "Quoique l’esprit humain ou l’âme raisonnable soit une substance distin",
+  "auteurAvant": "René Descartes (†1650)",
+  "titreAvant": "Œuvres complètes",
+  "titre": "Remarques sur un placard (thèses de Regius citées par Descartes)"
+ },
+ {
+  "n": 968,
+  "debut": "D. — De quoi viviez-vous à Londres ? R. — Principalement de l’argent q",
+  "auteurAvant": "Arthur Rimbaud (†1891)",
+  "titreAvant": "Œuvres complètes",
+  "titre": "Déposition devant le juge d’instruction (1873)"
  },
  {
   "n": 973,

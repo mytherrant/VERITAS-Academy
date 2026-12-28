@@ -607,6 +607,10 @@ jobs:
       - name: 📚 Attributions du corpus libre
         run: node tools/preciser_corpus.cjs api/data/corpus_libre.json --verifier
 
+      # Chaque question posée sous un texte libre cite un passage de CE texte.
+      - name: 📚 Questions du corpus libre
+        run: node tests/banc_questions_corpus.cjs
+
       # ── 🚪 ON ENTRE SANS MOT DE PASSE, ET L'ESSAI NE SE RELANCE PAS.
       #    Le 09/09/2026, l'Atelier a cessé de demander un compte à l'entrée :
       #    trop d'enseignants s'arrêtaient devant le formulaire d'inscription
