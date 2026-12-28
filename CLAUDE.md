@@ -51,8 +51,7 @@ php -S localhost:8000
 > L'allowlist CORS des endpoints inclut `http://localhost:8000` pour le dev local.
 
 **Comptes par défaut** (à changer — voir section Sécurité) :
-- Super-admin : `jacques` / `veritas2026`
-- Admin : `admin` / `admin123`
+- Super-admin et admin : identifiants remis par le propriétaire, jamais écrits dans ce dépôt public
 - Visiteur : inscription libre depuis la page d'accueil
 
 ---
@@ -308,7 +307,7 @@ VÉRITAS est une application **single-file HTML/JS 100% côté client**. Cela im
 
 ### 7.4 Recommandations immédiates (à faire dans v39.2)
 
-- [ ] **Changer le mot de passe superadmin par défaut** (`jacques` / `veritas2026`) — ne pas utiliser ce qui est publié.
+- [ ] **Changer le mot de passe superadmin par défaut** — ne pas utiliser ce qui est publié.
 - [ ] **Ne jamais héberger le fichier en public** avec des vraies données dedans. Si hébergement web, partir du fichier "vide" (defaultDB uniquement) et laisser les utilisateurs importer leurs propres données via `mImportDB()`.
 - [ ] **Sauvegardes régulières** — utiliser la fonction d'export SQL/JSON déjà présente (`exportSQL()`, ~ligne 1555).
 - [ ] **Isoler physiquement les postes admin** — pas de navigateur partagé, session verrouillée.

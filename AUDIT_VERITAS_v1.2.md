@@ -141,7 +141,7 @@
 | Aucun appel onclick orphelin (toutes les fonctions appelées existent) | ✅ |
 | Aucun ID HTML en double | ✅ (51 IDs uniques) |
 | Aucune redéfinition globale de variable | ✅ |
-| Aucun mot de passe par défaut hardcodé | ✅ (`veritas2026`, `admin123` ont été retirés) |
+| Aucun mot de passe par défaut hardcodé | ✅ (retirés) |
 | Mots de passe utilisateurs hashés bcrypt-like (`$S256$`) | ✅ Avec stripping plain-pwd avant push cloud |
 | Backend PHP avec auth Bearer, rate-limiting, CORS, security headers | ✅ Très bien fait |
 | Pas d'`eval()` ni `new Function()` (sécurité) | ✅ |
