@@ -31,6 +31,7 @@
 <!-- TOUT EN defer, ET LE MOTEUR EN DERNIER (audit 3G du 28/10/2026).
      Huit scripts (~400 Ko) bloquaient l'affichage dans l'en-tête. En `defer`
      ils se téléchargent en parallèle et s'exécutent DANS CET ORDRE, page lue.
+     (28/12/2026 : quatre d'entre eux partent désormais APRÈS le montage.)
      support.js passe en dernier, et c'est la condition : il démarre l'Atelier
      dès que React est chargé (document déjà lu), et le composant lit alors
      MINESEC_CORPUS, VRT_TEXTE, VRT_PROGRESSIONS… Placé avant eux, un React
@@ -42,12 +43,24 @@
 <script defer src="./minesec.js?v=5109f163"></script>
 <script defer src="./conformite.js?v=582339b2"></script>
 <script defer src="./exercices.js?v=4cde4eaa"></script>
-<script defer src="./generateur.js?v=355c6046"></script>
 <script defer src="./texte.js?v=43fa1e84"></script>
-<script defer src="./docx.js?v=857dffca"></script>
-<script defer src="./lecteur-textes.js?v=4153b09f"></script>
-<script defer src="./progressions.js?v=6fedeb24"></script>
 <script defer src="./support.js?v=9c859a28"></script>
+<!-- MODULES À LA DEMANDE (28/12/2026). Composer avec Ambassa, exporter en
+     Word, importer un fichier et les progressions n'ont rien à faire dans le
+     premier écran : ces quatre fichiers partent après le montage (voir
+     componentDidMount). Leurs jetons ?v= restent suivis par
+     tools/versionner_atelier.cjs, qui les cherche dans toute la page. -->
+<script>
+window.VRT_DIFFERE=(function(){
+  var L=['./progressions.js?v=6fedeb24','./generateur.js?v=355c6046','./docx.js?v=857dffca','./lecteur-textes.js?v=4153b09f'],p=null;
+  function un(u){return new Promise(function(ok,ko){var e=document.createElement('script');e.src=u;e.async=true;
+    e.onload=ok;e.onerror=function(){e.remove();ko(new Error(u));};document.head.appendChild(e);});}
+  return {charger:function(){
+    if(!p)p=Promise.all(L.map(function(u){return un(u).catch(function(){return un(u);});}))
+      .catch(function(x){p=null;throw x;});
+    return p;}};
+})();
+</script>
 <!-- seo-tete -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Atelier de Français","description":"Composez des épreuves de français conformes au programme MINESEC : l’IA Ambassa rédige l’épreuve complète (texte, questions, barème, corrigé), vous relisez. Corpus indexé par classe et par module, contrôle de conformité, export Word.","url":"https://veritas-school.com/plateforme/","inLanguage":"fr","publisher":{"@type":"EducationalOrganization","name":"Centre VÉRITAS","url":"https://veritas-school.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://veritas-school.com/"},{"@type":"ListItem","position":2,"name":"Atelier de Français","item":"https://veritas-school.com/plateforme/"}]}]}</script>
 <!-- /seo-tete -->
@@ -119,7 +132,187 @@
   .vrt-pdfv-pages{max-height:calc(100vh - 120px)}
 }
 </style>
+<link rel="preload" as="font" type="font/woff2" href="/assets/polices/roboto-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/polices/roboto-latin-700-normal.woff2" crossorigin>
+<style id="vrt-apprendre">
+/* ══ L'ATELIER AU STYLE D'APPRENDRE (28/12/2026) ══════════════════════════
+   « Aligne aussi sur le même style que Apprendre : icônes, police, styles »
+   (Jacques). Reprises de apprendre/modele.css et relief3d.css : Roboto, fond
+   blanc, titres framboise soulignés framboise → or, bouton principal or en
+   pilule, cartes sans filet. Les icônes 3D viennent de _ico3d(). La feuille
+   A4, l'impression et le mode sombre ne changent pas. */
+@font-face{font-family:'Open Sans';font-weight:400;font-display:swap;src:url(/assets/polices/roboto-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113}
+@font-face{font-family:'Open Sans';font-weight:400;font-display:swap;src:url(/assets/polices/roboto-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Open Sans';font-weight:600 800;font-display:swap;src:url(/assets/polices/roboto-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--ap-mag:#B2316E;--ap-or:#FFC93C;--ap-encre:#001136}
+html[data-theme="sombre"]{--ap-mag:#F08DBB;--ap-encre:#F2F5FC;--cpage:#141d2a}
+@media screen{
+  html:not([data-theme="sombre"]) body{background:#fff!important}
+  html:not([data-theme="sombre"]) .sc-host>div,html:not([data-theme="sombre"]) .sc-host main{background-color:#fff}
+  main h1.vrt-th{color:var(--ap-encre)!important;letter-spacing:-.01em}
+  main h2.vrt-titre-file{color:var(--ap-mag)!important;font-size:20px!important;line-height:1.25!important;
+    padding-bottom:9px!important;margin-bottom:14px!important;
+    background:linear-gradient(90deg,var(--ap-mag),var(--ap-or)) 0 100%/72px 4px no-repeat!important}
+  main section:has(>h2.vrt-titre-file){border:0!important;box-shadow:none!important;background:none!important;padding:8px 2px 14px!important}
+  main .vrt-stats .vrt-carte button{border-top:0!important;padding-top:4px!important;margin-top:8px!important}
+  main .vrt-stats .vrt-carte button,main .vrt-stats .vrt-carte button span{justify-content:center!important}
+  html body .sc-host .vrt-cta,html body .sc-host .vrt-cta:hover,.vrt-cta{background:linear-gradient(180deg,#FFE07A 0%,#FFC93C 55%,#F2A900 100%)!important;color:#001136!important;
+    border:0!important;border-radius:999px!important;box-shadow:0 5px 14px rgba(242,169,0,.32)!important}
+}
+@media screen{
+  .vrt-cta :is(svg,svg *){stroke:#001136!important}
+  .sc-host :is(button,input,select,textarea){font-family:Roboto,"Segoe UI",Arial,sans-serif}
+  @media (max-width:640px){.vrt-eptabs{margin-left:0!important;width:100%;box-sizing:border-box}
+    .vrt-eptabs>button{flex:1 1 auto;padding:9px 6px!important;white-space:nowrap;font-size:13.5px!important}}
+}
+/* ── SANS FONDS DE COULEUR NI ENCADRÉS (28/12/2026) ────────────────────────
+   « Enlève les couleurs en arrière-fond », « enlève l'excès d'encadrés »
+   (Jacques). Les blocs se séparent par l'espace et un filet fin, comme les
+   listes d'Apprendre. Gardent leur cadre : les champs de saisie, les boutons,
+   les fenêtres posées par-dessus la page, la feuille A4 et les alertes. */
+@media screen{
+  html:not([data-theme="sombre"]) :is(body,.sc-host,.sc-host>div){background:#fff!important}
+  main :is(section,article,aside,div,button).vrt-carte,
+  main :is(section,article,aside):not([class*="feuille"]):not([style*="fixed"]):not([style*="absolute"]),
+  main div[style*="border-radius: 1"][style*="padding"]:not([class*="feuille"]):not([class*="pdfv"]):not([style*="fixed"]):not([style*="absolute"]):not([style*="fdecea"]):not([style*="fbeae8"]):not([style*="#f3d6d2"]):not([style*="border-radius: 100"]),
+  main :is(.vrt-kv-carte,.vrt-an-mois,.vrt-sj-frise,.vrt-boite){
+    border-color:transparent!important;box-shadow:none!important;background:none!important}
+  main :is(section,article,aside):not([class*="feuille"]):not([style*="fixed"]):not([style*="absolute"]):not(.vrt-carte):not(:has(>h2.vrt-titre-file)){
+    padding-left:2px!important;padding-right:2px!important;border-radius:0!important}
+  /* listes : un filet entre deux éléments, rien autour */
+  html body main article:not(.vrt-carte):not([class*="feuille"]):not([style*="fixed"]):not([style*="absolute"]),
+  html body main section+section:not([class*="feuille"]):not([style*="fixed"]):not([style*="absolute"]):not(.vrt-carte):not(:has(>h2.vrt-titre-file)){border:0!important;border-top:1px solid var(--ce6ecf3,#e6ecf3)!important}
+  html:not([data-theme="sombre"]) main div:is([style*="--ceaf1f8"],[style*="--cf7f9fc"],[style*="--cf2f6fb"],[style*="--cf5faff"],[style*="--cfbfcfe"]):not([class*="feuille"]):not([style*="fixed"]):not([style*="absolute"]){background:none!important}
+  main article:hover,main .vrt-carte:hover{transform:none!important;box-shadow:none!important}
+  main .vrt-carte{padding:10px 12px!important}
+  main button.vrt-carte:hover,main article:hover{background:var(--cf7f9fc,#f7f9fc)!important}
+  /* étiquettes : la couleur du texte suffit */
+  main span[style*="border-radius: 999px"][style*="padding"]:not([style*="absolute"]){background:none!important;border-color:transparent!important;padding-left:0!important;padding-right:0!important}
+  /* menu : la page ouverte se lit à sa couleur et à un trait or */
+  .vrt-sbnav button[style*="--sb-active"],.vrt-sbnav button[style*="--sb-on"]{background:none!important}
+  .vrt-mobilebar button{background:none!important}
+}
+/* ── HIÉRARCHIE : COULEURS, TAILLES, NUMÉROS (28/12/2026) ──────────────────
+   « Varie les couleurs de police, taille de titres, icônes, numéro pour
+   hiérarchiser et embellir » (Jacques). Les six teintes des parties
+   d'Apprendre (--h1c à --h6c) tournent d'un bloc à l'autre :
+   page 30 → section 22 → élément 17 → texte 15 → détail 13. */
+@media screen{
+  .sc-host{--k1:#1E499B;--k2:#0E7C86;--k3:#5B4FA8;--k4:#B2316E;--k5:#007E11;--k6:#B84700}
+  html[data-theme="sombre"] .sc-host{--k1:#8FB4F2;--k2:#6CCBD3;--k3:#B9AEF2;--k4:#F08DBB;--k5:#7FD48C;--k6:#F2A46B}
+  html body main h1.vrt-th{font-size:30px!important;font-weight:700!important}
+  main section:nth-of-type(1){--pc:var(--k4)} main section:nth-of-type(2){--pc:var(--k1)}
+  main section:nth-of-type(3){--pc:var(--k2)} main section:nth-of-type(4){--pc:var(--k3)}
+  main section:nth-of-type(5){--pc:var(--k6)} main section:nth-of-type(6n){--pc:var(--k5)}
+  main div+div>section:nth-of-type(1):has(>h2.vrt-titre-file){--pc:var(--k5)}
+  main .vrt-stats+div>section:nth-of-type(1){--pc:var(--k4)!important}
+  main .vrt-stats+div+div>section:nth-of-type(2){--pc:var(--k6)} main .vrt-stats+div+div>section:nth-of-type(3){--pc:var(--k3)}
+  html body main h2.vrt-titre-file{font-size:22px!important;color:var(--pc,var(--k4))!important;
+    background-image:linear-gradient(90deg,var(--pc,var(--k4)),#FFC93C)!important}
+  html body main .vrt-h2c{font-size:22px!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--pc,var(--k1))!important;
+    padding-bottom:8px;background:linear-gradient(90deg,var(--pc,var(--k1)),#FFC93C) 0 100%/72px 4px no-repeat!important}
+  html body main .vrt-h3c{font-size:18px!important;letter-spacing:0!important;text-transform:none!important;color:var(--ap-encre)!important}
+  /* éléments d'une grille : chacun sa teinte */
+  main :is(.vrt-carte,.vrt-res):nth-child(6n+1){--ic:var(--k1)} main :is(.vrt-carte,.vrt-res):nth-child(6n+2){--ic:var(--k2)}
+  main :is(.vrt-carte,.vrt-res):nth-child(6n+3){--ic:var(--k6)} main :is(.vrt-carte,.vrt-res):nth-child(6n+4){--ic:var(--k3)}
+  main :is(.vrt-carte,.vrt-res):nth-child(6n+5){--ic:var(--k4)} main :is(.vrt-carte,.vrt-res):nth-child(6n){--ic:var(--k5)}
+  html body main .vrt-nom{font-size:17px!important;color:var(--ic,var(--k1))!important}
+  html body main .vrt-res .vrt-nom{font-size:16px!important}
+  html body main .vrt-stats .vrt-carte>span:nth-child(2)>span:first-child{font-size:38px!important;color:var(--ic)!important;letter-spacing:-.02em}
+  html body main .vrt-stats .vrt-carte>button{color:var(--ic)!important}
+  /* séquences : le numéro et le titre portent la même teinte */
+  html body main .vrt-sq{--sc:var(--k1)} html body main .vrt-sq:nth-of-type(6n+2){--sc:var(--k2)} html body main .vrt-sq:nth-of-type(6n+3){--sc:var(--k4)}
+  html body main .vrt-sq:nth-of-type(6n+4){--sc:var(--k3)} html body main .vrt-sq:nth-of-type(6n+5){--sc:var(--k6)} html body main .vrt-sq:nth-of-type(6n){--sc:var(--k5)}
+  html body main .vrt-sq-n{width:46px!important;height:46px!important;font-size:22px!important;font-weight:700!important;color:var(--sc)!important;border:3px solid var(--sc)!important;background:none!important}
+  html body main .vrt-sq-t{font-size:19px!important;line-height:1.3!important;color:var(--sc)!important}
+  html body main .vrt-type{font-size:13px!important}
+  html body main .vrt-auteur{font-size:16px!important;color:var(--k1)!important}
+}
+@media screen and (max-width:640px){
+  html body main h1.vrt-th{font-size:27px!important}
+  html body main .vrt-sq-n{width:40px!important;height:40px!important;font-size:19px!important}
+  html body main .vrt-sq-t{font-size:18px!important}
+  html body main .vrt-stats .vrt-carte>span:nth-child(2)>span:first-child{font-size:34px!important}
+}
+/* ── S'Y RETROUVER (28/12/2026) ────────────────────────────────────────────
+   « Que les utilisateurs se retrouvent et utilisent facilement » (Jacques) :
+   les gestes d'abord, un mot sous chaque icône, le reste replié et nommé. */
+@media screen{
+  html body main h2.vrt-faire-t{font:700 20px/1.3 Roboto,"Segoe UI",Arial,sans-serif;color:var(--ap-encre);margin:0 0 10px}
+  .vrt-faire{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px;margin-bottom:26px}
+  .vrt-geste,.vrt-plus button{display:flex;align-items:center;gap:12px;background:none;border:0;cursor:pointer;text-align:left;padding:10px 8px;border-radius:12px;min-height:64px;color:var(--ap-encre)}
+  .vrt-geste:hover,.vrt-plus button:hover{background:var(--cf7f9fc,#f7f9fc)}
+  .vrt-geste b,.vrt-plus b{display:block;font-size:17px;line-height:1.25;color:var(--gc,var(--k1))}
+  .vrt-geste small,.vrt-plus small{display:block;font-size:13px;line-height:1.35;color:var(--c5a6678,#5a6678);margin-top:2px}
+  .vrt-geste:nth-child(2){--gc:var(--k2)} .vrt-geste:nth-child(3){--gc:var(--k3)} .vrt-geste:nth-child(4){--gc:var(--k6)}
+  .sc-host .vrt-hb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:auto!important;min-width:50px;height:46px!important;border:0!important;background:none!important;padding:0 4px!important}
+  .vrt-hb .vrt-cap{font-size:11px;line-height:1.1;font-weight:600;color:var(--c5a6678,#5a6678);white-space:nowrap}
+  main .vrt-guide{font-size:15px;line-height:1.5;color:var(--c5a6678,#5a6678);margin:0 0 14px}
+  main .vrt-guide b{color:var(--ap-encre)}
+  .vrt-pli{margin:0 0 16px;border-top:1px solid var(--ce6ecf3,#e6ecf3)}
+  .vrt-pli>summary{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;list-style:none;font-size:15px;font-weight:700;color:var(--k1)}
+  .vrt-pli>summary::-webkit-details-marker{display:none}
+  .vrt-pli>summary::after{content:"";width:8px;height:8px;margin:0 6px 0 auto;border-right:2.5px solid;border-bottom:2.5px solid;transform:rotate(45deg);flex:none}
+  .vrt-pli[open]>summary::after{transform:rotate(-135deg)}
+  .vrt-pli-s{border-top:0;margin:4px 0 0} .vrt-pli-s>summary{display:inline-flex}
+  .vrt-plus,.vrt-plus-fond{display:none}
+  /* volets du téléphone : une ligne, un chevron, pas de pavé bleu */
+  html body main button.vrt-only-sm[style*="f4f8fc"]{background:none!important;border:0!important;border-top:1px solid var(--ce6ecf3,#e6ecf3)!important;border-radius:0!important;
+    padding:12px 22px 12px 0!important;min-height:46px;font-size:15px!important;color:var(--k1)!important;text-align:left!important;position:relative;white-space:normal}
+  html body main button.vrt-only-sm[style*="f4f8fc"]::after{content:"";position:absolute;right:6px;top:17px;width:8px;height:8px;border-right:2.5px solid;border-bottom:2.5px solid;transform:rotate(45deg)}
+}
+@media screen and (max-width:1100px){.vrt-faire{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:820px){
+  .vrt-plus-fond{display:block;position:fixed;inset:0;z-index:48;background:rgba(0,17,54,.35)}
+  .vrt-plus{display:grid;grid-template-columns:1fr 1fr;gap:4px;position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));z-index:49;background:var(--cffffff,#fff);border-radius:18px 18px 0 0;padding:14px 12px 12px;max-height:70vh;overflow-y:auto}
+}
+@media screen and (max-width:640px){
+  .vrt-faire{gap:4px 6px;margin-bottom:18px}
+  .vrt-geste{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px}
+  html body main .vrt-frise{gap:6px!important;padding:8px 2px!important;flex-wrap:nowrap!important;margin-bottom:8px!important}
+  html body main .vrt-frise span{font-size:12.5px!important;flex:none;white-space:nowrap} html body main .vrt-frise span[style*="34px"]{flex:1 1 4px!important;width:auto!important;min-width:0}
+  .sc-host .vrt-hb{min-width:44px;padding:0 1px!important} .sc-host .vrt-creer{padding-left:12px!important;padding-right:13px!important}
+  header[data-noprint]>div{gap:7px!important}
+  .vrt-geste b{font-size:16px}
+}
+/* ── Présentation : une seule zone de défilement, tout tient au téléphone ── */
+html:has(.vrt-intro){overflow:hidden}
+.vrt-intro .vrt-intro-titre{color:var(--ap-encre)!important}
+.vrt-intro .vrt-intro-titre::after{content:"";display:block;width:72px;height:4px;border-radius:4px;margin:10px auto 0;background:linear-gradient(90deg,var(--ap-mag),var(--ap-or))}
+.vrt-intro .vrt-intro-puce{border:0!important;box-shadow:none!important;background:none!important;padding:12px 10px!important}
+@media not all and (hover:hover) and (pointer:fine){.vrt-clavier{display:none!important}}
+@media (max-width:560px){
+  .vrt-intro{display:block!important;padding:0!important;overflow-y:auto;overscroll-behavior:contain}
+  .vrt-intro .vrt-intro-boite{max-height:none!important;min-height:100%;padding:18px 18px 0;box-sizing:border-box}
+  .vrt-intro .vrt-intro-corps{overflow:visible!important;flex:1 0 auto!important}
+  .vrt-intro .vrt-intro-sceau{margin-bottom:6px!important}
+  .vrt-intro .vrt-intro-titre{font-size:26px!important}
+  .vrt-intro .vrt-intro-sous{margin-bottom:12px!important}
+  .vrt-intro .vrt-intro-puces{gap:4px!important;margin-bottom:12px!important}
+  .vrt-intro .vrt-intro-puce{display:grid!important;grid-template-columns:46px 1fr;column-gap:14px;align-items:start!important;
+    text-align:left!important;box-shadow:none!important;padding:9px 0!important;height:auto!important;background:none!important}
+  .vrt-intro .vrt-intro-puce>span{text-align:left!important}
+  .vrt-intro .vrt-intro-puce>span:first-child{grid-row:1/3;margin:0!important}
+  .vrt-intro .vrt-intro-puce>span:nth-child(2){align-self:end}
+  .vrt-intro .vrt-intro-puce>span:nth-child(3){margin-top:2px!important}
+  .vrt-intro .vrt-intro-bts{position:sticky;bottom:0;background:var(--cffffff,#fff);padding:10px 0 calc(14px + env(safe-area-inset-bottom))}
+}
+/* ── Écran posé d'avance (coque) : même dessin, sans attendre le moteur ── */
+.vrt-coque,.vrt-coque *{box-sizing:border-box}
+.vrt-coque{position:fixed;inset:0;z-index:121;display:flex;align-items:center;justify-content:center;padding:20px;background:#fff;font-family:Roboto,'Segoe UI',Arial,sans-serif}
+.vrt-coque .vrt-intro-boite{width:100%;max-width:980px;display:flex;flex-direction:column;text-align:center;color:#33404f}
+.vrt-coque .vrt-intro-sceau{display:inline-grid;place-items:center;margin-bottom:18px}
+.vrt-coque .vrt-intro-puces{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 24px}
+.vrt-coque .vrt-intro-puce{display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 16px}
+.vrt-coque[hidden]{display:none!important}
+@media (max-width:900px){.vrt-coque .vrt-intro-puces{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.vrt-coque .vrt-intro-puces{grid-template-columns:1fr}}
+html.vrt-coquee .vrt-intro,html.vrt-coquee .vrt-intro *{animation:none!important}
+#vrtAttente{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;font:500 16px/1.5 Roboto,'Segoe UI',Arial,sans-serif;color:#33404f}
+@media print{.vrt-coque,#vrtAttente{display:none!important}}
+</style>
 <!--vrt-habillage:tete-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/veritas-habillage.css?v=1.20.108.44">
 <script>window.VRT_DATA=window.VRT_DATA||{"citations":[{"t":"Le génie, c’est un pour cent d’inspiration et quatre-vingt-dix-neuf pour cent de transpiration.","a":"Thomas Edison"},{"t":"Ce n’est pas parce que les choses sont difficiles que nous n’osons pas ; c’est parce que nous n’osons pas qu’elles sont difficiles.","a":"Sénèque"},{"t":"L’éducation est l’arme la plus puissante pour changer le monde.","a":"Nelson Mandela"},{"t":"Un peu chaque jour vaut mieux que beaucoup un seul jour.","a":"Proverbe"},{"t":"La chance sourit à l’esprit préparé.","a":"Louis Pasteur"},{"t":"Tomber sept fois, se relever huit.","a":"Proverbe japonais"}],"themeSombre":"\n      body{background:#0A1428!important}\n      [style*=\"background:#fff\"],[style*=\"background:#FAFBFE\"],[style*=\"background:#FCFDFE\"],[style*=\"background:#F7F9FD\"]{background:#132241!important}\n      [style*=\"background:#F4F5F8\"],[style*=\"background:#F4F6FB\"],[style*=\"background:#EFF2F7\"],[style*=\"background:#F5F9FF\"]{background:#0F1B33!important}\n      [style*=\"background:rgba(255,255,255,.96)\"]{background:rgba(13,25,48,.96)!important}\n      [style*=\"radial-gradient(1100px\"],[style*=\"radial-gradient(900px\"]{background:#0C1730!important}\n      [style*=\"linear-gradient(180deg,#FBF8F1\"]{background:#0C1730!important}\n      [style*=\"color:#001136\"]{color:#EEF3FC!important}\n      [style*=\"color:#0C2A6A\"]{color:#DCE6F8!important}\n      [style*=\"color:#4D5163\"],[style*=\"color:#6B5A42\"]{color:#B6C2D8!important}\n      [style*=\"color:#6E7385\"],[style*=\"color:#9BA6BE\"]{color:#8D9AB4!important}\n      [style*=\"border:1px solid transparent\"],[style*=\"border:1px solid transparent\"],[style*=\"border:1px solid transparent\"]{border-color:#24334F!important}\n      [style*=\"\"],[style*=\"\"]{border-bottom-color:#24334F!important}\n      [style*=\"\"]{border-top-color:#24334F!important}\n      [style*=\"border-left:4px solid\"]{border-left-color:#FFC93C!important}\n      input,input::placeholder{color:#C7D2E6!important}\n    "};</script>
 <style>footer[data-noprint="1"]:not(.vrt-hab){display:none!important}.sc-host,div:has(>.sc-host){height:auto!important;min-height:100vh}</style>
@@ -246,14 +439,50 @@
      (404) à chaque ouverture de l'Atelier (constaté le 21/10/2026). */
   x-dc{display:none!important}
 </style>
+<!-- ══ PREMIER ÉCRAN SANS ATTENDRE (28/12/2026) ═══════════════════════════
+     En 3G, l'Atelier restait vide jusqu'à l'arrivée de tout son code, puis le
+     pied de page sautait de 280 px. Ce bloc montre aussitôt la première étape
+     de la présentation (ou un écran d'attente à qui l'a déjà vue) ;
+     componentDidMount le retire. Textes à garder identiques à INTRO[0]. -->
+<div id="vrtAttente" data-noprint="1"><img src="/assets/3d/r-livre-ouvert.webp" alt="" width="72" height="72" decoding="async" style="width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,17,54,.14))"><div>Votre espace de travail s’ouvre…</div></div>
+<div id="vrtCoque" class="vrt-intro vrt-coque" data-noprint="1" hidden>
+  <div class="vrt-intro-boite">
+    <span class="vrt-intro-sceau"><img src="/assets/3d/r-livre-ouvert.webp" alt="" width="64" height="64" decoding="async" style="width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,17,54,.14))"></span>
+    <h2 class="vrt-intro-titre" style="font-size:32px;font-weight:700;margin:0 0 10px;letter-spacing:-.02em;line-height:1.15">Atelier de Français</h2>
+    <p class="vrt-intro-sous" style="font-size:15px;line-height:1.65;color:#5a6678;margin:0 auto 26px;max-width:52ch">Composer des épreuves et des leçons conformes aux programmes MINESEC, à partir d’un corpus vérifié.</p>
+    <div class="vrt-intro-corps"><div class="vrt-intro-puces">
+<div class="vrt-intro-puce"><span style="display:flex;justify-content:center;margin-bottom:12px"><img src="/assets/3d/r-livres.webp" alt="" width="46" height="46" decoding="async" style="width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,17,54,.14))"></span><span style="display:block;font-size:15px;font-weight:700;color:#001136;line-height:1.35">5 006 textes vérifiés</span><span style="display:block;font-size:14px;color:#5a6678;line-height:1.55;margin-top:6px">Extraits d’auteurs classés par cycle, module et type — dont 1 019 sans abonnement.</span></div>
+<div class="vrt-intro-puce"><span style="display:flex;justify-content:center;margin-bottom:12px"><img src="/assets/3d/r-loupe.webp" alt="" width="46" height="46" decoding="async" style="width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,17,54,.14))"></span><span style="display:block;font-size:15px;font-weight:700;color:#001136;line-height:1.35">Garde-fou de conformité</span><span style="display:block;font-size:14px;color:#5a6678;line-height:1.55;margin-top:6px">Longueurs, barèmes et structures contrôlés pendant que vous écrivez.</span></div>
+<div class="vrt-intro-puce"><span style="display:flex;justify-content:center;margin-bottom:12px"><img src="/assets/3d/r-groupe.webp" alt="" width="46" height="46" decoding="async" style="width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,17,54,.14))"></span><span style="display:block;font-size:15px;font-weight:700;color:#001136;line-height:1.35">Travail à plusieurs</span><span style="display:block;font-size:14px;color:#5a6678;line-height:1.55;margin-top:6px">Relecture, validation, bibliothèque partagée du département.</span></div>
+<div class="vrt-intro-puce"><span style="display:flex;justify-content:center;margin-bottom:12px"><img src="/assets/3d/r-copies.webp" alt="" width="46" height="46" decoding="async" style="width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,17,54,.14))"></span><span style="display:block;font-size:15px;font-weight:700;color:#001136;line-height:1.35">Impression et export Word</span><span style="display:block;font-size:14px;color:#5a6678;line-height:1.55;margin-top:6px">Votre en-tête, votre logo, prêt à tirer.</span></div>
+    </div></div>
+    <div style="display:flex;gap:6px;justify-content:center;margin-bottom:18px" aria-hidden="true"><i style="width:34px;height:3px;border-radius:2px;background:#1e499b"></i><i style="width:18px;height:3px;border-radius:2px;background:#d5e0ec"></i><i style="width:18px;height:3px;border-radius:2px;background:#d5e0ec"></i></div>
+    <div class="vrt-intro-bts" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center">
+      <button type="button" id="vrtCoqueNon" style="background:transparent;border:1px solid #d5e0ec;color:#5a6678;padding:12px 22px;font:700 15px Roboto,Arial,sans-serif;border-radius:999px;cursor:pointer">Passer</button>
+      <button type="button" id="vrtCoqueOui" class="vrt-cta" style="padding:12px 30px;font:700 15px Roboto,Arial,sans-serif;cursor:pointer">Suivant</button>
+    </div>
+  </div>
+</div>
+<script>
+window.VRT_COQUE=(function(){
+  var c=document.getElementById('vrtCoque'),a=document.getElementById('vrtAttente'),vue=false,h=document.documentElement;
+  try{vue=!!JSON.parse(localStorage.getItem('minesec_intro_vue')||'false');}catch(e){}
+  function fermer(){if(c){c.remove();c=null;}}
+  function clavier(e){if(c&&e.key==='Escape')passer();}
+  function passer(){try{localStorage.setItem('minesec_intro_vue','true');}catch(e){}fermer();}
+  if(vue)fermer();else{h.classList.add('vrt-coquee');c.hidden=false;
+    document.getElementById('vrtCoqueNon').onclick=passer;
+    document.getElementById('vrtCoqueOui').onclick=function(){window.VRT_INTRO_ETAPE=1;this.disabled=true;this.textContent='Un instant…';};
+    addEventListener('keydown',clavier);}
+  return {finir:function(){fermer();if(a){a.remove();a=null;}removeEventListener('keydown',clavier);
+    setTimeout(function(){h.classList.remove('vrt-coquee');},1500);}};
+})();
+</script>
 <x-dc>
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
-  body{margin:0;background:var(--cf4f8fc,#f4f8fc);color:var(--c3a4658,#3a4658);font-family:'Poppins','Open Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--cpage,#fff);color:var(--c3a4658,#3a4658);font-family:'Poppins','Open Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   h1,h2,h3{font-family:'Poppins','Open Sans',sans-serif}
   a{color:var(--c1a72bb,#1a72bb);text-decoration:none}
   a:hover{color:var(--c135a96,#135a96)}
@@ -1449,14 +1678,14 @@
          titrées, et sous chaque entrée une ligne qui dit à quoi elle sert.
          Replié, le menu ne garde que les icônes (vrt-sblabel). -->
     <nav class="vrt-sbnav" style="display:flex;flex-direction:column;gap:2px">
-      <div class="vrt-sblabel vrt-sbgrp" style="{{ sbLabelShow }}">Pilotage</div>
       <button title="Accueil" aria-label="Accueil" onClick="{{ goAccueil }}" style="{{ sbAccueil }}" style-hover="background:var(--sb-hover)">{{ sbIcAccueil }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Accueil</b><small>vue d’ensemble</small></span></button>
-      <button title="Suivi" aria-label="Suivi" onClick="{{ goSuivi }}" style="{{ sbSuivi }}" style-hover="background:var(--sb-hover)">{{ sbIcSuivi }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Suivi</b><small>échéances, retards, calendrier</small></span><span style="{{ sbSuiviBadge }}">{{ suiviRetardsN }}</span></button>
-      <button title="Progressions" aria-label="Progressions" onClick="{{ goProgressions }}" style="{{ sbProgressions }}" style-hover="background:var(--sb-hover)">{{ sbIcProg }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Progressions</b><small>séquences de l’année</small></span></button>
-      <div class="vrt-sblabel vrt-sbgrp" style="{{ sbLabelShow }}">Contenus</div>
+      <div class="vrt-sblabel vrt-sbgrp" style="{{ sbLabelShow }}">Préparer</div>
       <button title="Épreuves" aria-label="Épreuves" onClick="{{ goEpreuves }}" style="{{ sbEpreuves }}" style-hover="background:var(--sb-hover)">{{ sbIcEpreuves }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Épreuves</b><small>composer, relire, valider</small></span></button>
       <button title="Cours" aria-label="Cours" onClick="{{ goCours }}" style="{{ sbCours }}" style-hover="background:var(--sb-hover)">{{ sbIcCours }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Cours</b><small>leçons et fiches</small></span></button>
       <button title="Corpus" aria-label="Corpus" onClick="{{ goListe }}" style="{{ sbRessources }}" style-hover="background:var(--sb-hover)">{{ sbIcRessources }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Corpus</b><small>textes MINESEC</small></span></button>
+      <div class="vrt-sblabel vrt-sbgrp" style="{{ sbLabelShow }}">Planifier</div>
+      <button title="Progressions" aria-label="Progressions" onClick="{{ goProgressions }}" style="{{ sbProgressions }}" style-hover="background:var(--sb-hover)">{{ sbIcProg }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Progressions</b><small>séquences de l’année</small></span></button>
+      <button title="Suivi" aria-label="Suivi" onClick="{{ goSuivi }}" style="{{ sbSuivi }}" style-hover="background:var(--sb-hover)">{{ sbIcSuivi }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Suivi</b><small>échéances, retards, calendrier</small></span><span style="{{ sbSuiviBadge }}">{{ suiviRetardsN }}</span></button>
       <div class="vrt-sblabel vrt-sbgrp" style="{{ sbLabelShow }}">Équipe</div>
       <button title="Équipe" aria-label="Équipe" onClick="{{ goCollab }}" style="{{ sbCollab }}" style-hover="background:var(--sb-hover)">{{ sbIcCollab }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Équipe</b><small>discussion, rôles, invitations</small></span><span style="{{ sbMsgBadge }}">{{ msgCount }}</span></button>
       <button title="Notifications" aria-label="Notifications" onClick="{{ goActivite }}" style="{{ sbNotifs }}" style-hover="background:var(--sb-hover)">{{ sbIcBell }}<span class="vrt-sblabel vrt-sbl2" style="{{ sbLabelShow }}"><b>Notifications</b><small>activité récente</small></span><span style="{{ sbNotifBadge }}">{{ notifCount }}</span></button>
@@ -1494,7 +1723,7 @@
 
     <div style="margin-left:auto;display:flex;align-items:center;gap:9px">
       <div data-vrt-creer="1" style="position:relative;flex:none">
-        <button onClick="{{ toggleCreate }}" aria-label="Créer" style="{{ topCreateStyle }}" style-hover="background:var(--c135a96,#135a96)">{{ topIcPlus }}<span class="vrt-hide-sm">Créer</span></button>
+        <button onClick="{{ toggleCreate }}" aria-label="Créer" style="{{ topCreateStyle }}" class="vrt-cta vrt-creer" style-hover="background:var(--c135a96,#135a96)">{{ topIcPlus }}<span>Créer</span></button>
         <sc-if value="{{ createOpen }}" hint-placeholder-val="{{ false }}">
           <div style="{{ createBoite }}">
             <sc-for list="{{ createMenu }}" as="c" hint-placeholder-count="3">
@@ -1506,12 +1735,12 @@
           </div>
         </sc-if>
       </div>
-      <button onClick="{{ retourArriere }}" title="Revenir" class="vrt-retour" style="{{ retourStyle }}">{{ retourIcon }}</button>
-      <button onClick="{{ assistToggle }}" title="Demander à Ambassa" style="{{ assistBtnStyle }}">{{ assistIcon }}</button>
-      <button onClick="{{ togglePanier }}" title="Mon panier de textes" style="{{ panierBtnStyle }}">{{ panierIcon }}<span style="{{ panierBadge }}">{{ panierN }}</span></button>
-      <button onClick="{{ toggleTheme }}" title="{{ themeTitre }}" class="vrt-hide-xs" style="{{ topIconBtn }}" style-hover="border-color:var(--c1a72bb,#1a72bb)">{{ themeIcon }}</button>
-      <button onClick="{{ goActivite }}" title="Activité" class="vrt-hide-xs" style="{{ topIconBtn }}" style-hover="border-color:var(--c1a72bb,#1a72bb)">{{ bellIcon }}<span style="{{ notifDot }}"></span></button>
-      <button onClick="{{ toggleChat }}" title="Discussion d'équipe" class="vrt-hide-xs" style="{{ topIconBtn }}" style-hover="border-color:var(--c1a72bb,#1a72bb)">{{ chatIcon }}<span style="{{ chatDot }}"></span></button>
+      <button onClick="{{ retourArriere }}" title="Revenir" class="vrt-retour vrt-hb" style="{{ retourStyle }}">{{ retourIcon }}<small class="vrt-cap">Retour</small></button>
+      <button onClick="{{ assistToggle }}" title="Demander à Ambassa" class="vrt-hb" style="{{ assistBtnStyle }}">{{ assistIcon }}<small class="vrt-cap">Ambassa</small></button>
+      <button onClick="{{ togglePanier }}" title="Mon panier de textes" class="vrt-hb" style="{{ panierBtnStyle }}">{{ panierIcon }}<span style="{{ panierBadge }}">{{ panierN }}</span><small class="vrt-cap">Panier</small></button>
+      <button onClick="{{ toggleTheme }}" title="{{ themeTitre }}" class="vrt-hide-xs vrt-hb" style="{{ topIconBtn }}" style-hover="border-color:var(--c1a72bb,#1a72bb)">{{ themeIcon }}<small class="vrt-cap">Thème</small></button>
+      <button onClick="{{ goActivite }}" title="Notifications" class="vrt-hide-xs vrt-hb" style="{{ topIconBtn }}" style-hover="border-color:var(--c1a72bb,#1a72bb)">{{ bellIcon }}<span style="{{ notifDot }}"></span><small class="vrt-cap">Alertes</small></button>
+      <button onClick="{{ toggleChat }}" title="Discussion d'équipe" class="vrt-hide-xs vrt-hb" style="{{ topIconBtn }}" style-hover="border-color:var(--c1a72bb,#1a72bb)">{{ chatIcon }}<span style="{{ chatDot }}"></span><small class="vrt-cap">Équipe</small></button>
       <!-- Voyant de partage. `syncEtat` était calculé et affiché nulle part :
            l'enseignant pouvait croire partager avec son équipe alors que rien
            ne partait. Un travail qu'on croit transmis se découvre en réunion,
@@ -1650,6 +1879,15 @@
 
     <h1 style="font-family:'Poppins';font-weight:700;font-size:30px;line-height:1.15;margin:0;color:var(--c14375f,#14375f);letter-spacing:-.02em" class="vrt-th">Bonjour {{ me.first }}</h1>
     <p style="font-size:14px;color:var(--c7a8598,#7a8598);margin:6px 0 24px">{{ team.name }}</p>
+    <!-- « QUE VOULEZ-VOUS FAIRE ? » (28/12/2026) : l'accueil d'un compte neuf
+         ouvrait sur quatre zéros et des listes vides. Il ouvre sur les gestes ;
+         ce qui est vide ne s'affiche plus. -->
+    <h2 class="vrt-faire-t">Que voulez-vous faire ?</h2>
+    <div class="vrt-faire">
+      <sc-for list="{{ accGestes }}" as="q" hint-placeholder-count="4">
+        <button onClick="{{ q.go }}" class="vrt-geste">{{ q.icon }}<span><b>{{ q.label }}</b><small>{{ q.sub }}</small></span></button>
+      </sc-for>
+    </div>
     <!-- « Cette semaine » (20/10/2026, lot J) : où en est la première de mes
          classes dans sa progression, et la prochaine échéance à tenir. -->
     <div style="{{ accSemaineStyle }}">
@@ -1663,7 +1901,7 @@
          annonce. -->
 
     <!-- ---------- 4 cartes de tête ---------- -->
-    <div class="vrt-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:20px">
+    <div class="vrt-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:20px;{{ statsVisible }}">
       <sc-for list="{{ statCards }}" as="k" hint-placeholder-count="4">
         <article class="vrt-carte" style="{{ k.carte }}">
           <span style="{{ k.tile }}">{{ k.icon }}</span>
@@ -1679,6 +1917,7 @@
     <!-- ---------- Travail · Activité · À faire ---------- -->
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:20px;align-items:start">
 
+      <sc-if value="{{ aDuTravail }}" hint-placeholder-val="{{ true }}">
       <section style="{{ cardStyle }}">
         <h2 class="vrt-titre-file" style="{{ cardTitle }}">Continuer mon travail</h2>
         <div style="display:flex;flex-direction:column;gap:14px">
@@ -1697,6 +1936,46 @@
         </div>
         <button onClick="{{ goEpreuves }}" style="{{ cardLink }}" style-hover="color:var(--c135a96,#135a96)">Voir tout mon travail <span>›</span></button>
       </section>
+      </sc-if>
+
+      <sc-if value="{{ aDesTaches }}" hint-placeholder-val="{{ true }}">
+      <section style="{{ cardStyle }}">
+        <h2 class="vrt-titre-file" style="{{ cardTitle }}">À faire</h2>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <sc-for list="{{ todos }}" as="t" hint-placeholder-count="3">
+            <div style="display:flex;gap:11px;align-items:flex-start">
+              <span style="width:17px;height:17px;border-radius:5px;border:1.5px solid var(--ccdd9e6,#cdd9e6);flex:none;margin-top:1px"></span>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:13px;line-height:1.5;color:var(--c3a4658,#3a4658)">{{ t.textEl }}</div>
+                <div style="font-size:11.5px;color:var(--c9aa5b5,#9aa5b5);margin-top:2px">{{ t.ago }}</div>
+              </div>
+            </div>
+          </sc-for>
+          <div style="{{ todosEmpty }}">Rien à traiter. Tout est à jour.</div>
+        </div>
+        <button onClick="{{ goEpreuves }}" style="{{ cardLink }}" style-hover="color:var(--c135a96,#135a96)">Voir toutes les tâches <span>›</span></button>
+      </section>
+      </sc-if>
+
+      <sc-if value="{{ aDesPropositions }}" hint-placeholder-val="{{ true }}">
+      <section style="{{ cardStyle }}">
+        <h2 class="vrt-titre-file" style="{{ cardTitle }}">Propositions à traiter</h2>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <sc-for list="{{ homeProps }}" as="p" hint-placeholder-count="3">
+            <button onClick="{{ p.open }}" style="display:flex;gap:11px;align-items:flex-start;background:none;border:none;padding:0;cursor:pointer;text-align:left;width:100%">
+              <span style="{{ p.avatar }}">{{ p.initials }}</span>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:13px;font-weight:600;color:var(--c22303f,#22303f);line-height:1.45">{{ p.titre }}</div>
+                <div style="font-size:11.5px;color:var(--c8b97a8,#8b97a8);margin-top:2px">{{ p.sous }}</div>
+              </div>
+              <span style="{{ p.chip }}">{{ p.chipLabel }}</span>
+            </button>
+          </sc-for>
+          <div style="{{ propsEmpty }}">Aucune proposition en attente.</div>
+        </div>
+        <button onClick="{{ goComposeur }}" style="{{ cardLink }}" style-hover="color:var(--c135a96,#135a96)">Voir toutes les propositions <span>›</span></button>
+      </section>
+      </sc-if>
 
       <!-- ============ TEXTES SUGGÉRÉS ============
            Tirés des gestes RÉELS : ce qu'on a ouvert, mis au panier, ajouté
@@ -1724,44 +2003,9 @@
       </section>
       </sc-if>
 
-      <section style="{{ cardStyle }}">
-        <h2 class="vrt-titre-file vrt-hide-xs" style="{{ cardTitle }}">Activité de l'équipe</h2>
-        <!-- 399 px sur un téléphone, pour une liste qu'on consulte de temps
-             en temps : elle se replie et laisse la place à ce qui sert. -->
-        <button onClick="{{ activiteToggle }}" class="vrt-only-sm" style="{{ activiteToggleStyle }}">{{ activiteToggleLabel }}</button>
-        <div class="vrt-repli-corps" style="{{ activiteCorpsStyle }}">
-        <div style="display:flex;flex-direction:column;gap:13px">
-          <sc-for list="{{ dashActivity }}" as="a" hint-placeholder-count="4">
-            <div style="display:flex;gap:11px;align-items:flex-start">
-              <span style="{{ a.avatar }}">{{ a.initials }}</span>
-              <div style="flex:1;min-width:0">
-                <div style="font-size:13px;line-height:1.5;color:var(--c3a4658,#3a4658)">{{ a.text }}</div>
-                <div style="font-size:11.5px;color:var(--c9aa5b5,#9aa5b5);margin-top:2px">{{ a.ago }}</div>
-              </div>
-            </div>
-          </sc-for>
-          <div style="{{ activityEmpty }}">Aucune activité pour l'instant.</div>
-        </div>
-        <button onClick="{{ goActivite }}" style="{{ cardLink }}" style-hover="color:var(--c135a96,#135a96)">Voir toute l'activité <span>›</span></button>
-        </div>
-      </section>
+      
 
-      <section style="{{ cardStyle }}">
-        <h2 class="vrt-titre-file" style="{{ cardTitle }}">À faire</h2>
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <sc-for list="{{ todos }}" as="t" hint-placeholder-count="3">
-            <div style="display:flex;gap:11px;align-items:flex-start">
-              <span style="width:17px;height:17px;border-radius:5px;border:1.5px solid var(--ccdd9e6,#cdd9e6);flex:none;margin-top:1px"></span>
-              <div style="flex:1;min-width:0">
-                <div style="font-size:13px;line-height:1.5;color:var(--c3a4658,#3a4658)">{{ t.textEl }}</div>
-                <div style="font-size:11.5px;color:var(--c9aa5b5,#9aa5b5);margin-top:2px">{{ t.ago }}</div>
-              </div>
-            </div>
-          </sc-for>
-          <div style="{{ todosEmpty }}">Rien à traiter. Tout est à jour.</div>
-        </div>
-        <button onClick="{{ goEpreuves }}" style="{{ cardLink }}" style-hover="color:var(--c135a96,#135a96)">Voir toutes les tâches <span>›</span></button>
-      </section>
+      
     </div>
 
     <!-- ---------- Calendrier · Ressources · Propositions ---------- -->
@@ -1818,13 +2062,37 @@
         </div>
       </section>
 
+      <sc-if value="{{ aDeLActivite }}" hint-placeholder-val="{{ true }}">
+      <section style="{{ cardStyle }}">
+        <h2 class="vrt-titre-file vrt-hide-xs" style="{{ cardTitle }}">Activité de l'équipe</h2>
+        <!-- 399 px sur un téléphone, pour une liste qu'on consulte de temps
+             en temps : elle se replie et laisse la place à ce qui sert. -->
+        <button onClick="{{ activiteToggle }}" class="vrt-only-sm" style="{{ activiteToggleStyle }}">{{ activiteToggleLabel }}</button>
+        <div class="vrt-repli-corps" style="{{ activiteCorpsStyle }}">
+        <div style="display:flex;flex-direction:column;gap:13px">
+          <sc-for list="{{ dashActivity }}" as="a" hint-placeholder-count="4">
+            <div style="display:flex;gap:11px;align-items:flex-start">
+              <span style="{{ a.avatar }}">{{ a.initials }}</span>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:13px;line-height:1.5;color:var(--c3a4658,#3a4658)">{{ a.text }}</div>
+                <div style="font-size:11.5px;color:var(--c9aa5b5,#9aa5b5);margin-top:2px">{{ a.ago }}</div>
+              </div>
+            </div>
+          </sc-for>
+          <div style="{{ activityEmpty }}">Aucune activité pour l'instant.</div>
+        </div>
+        <button onClick="{{ goActivite }}" style="{{ cardLink }}" style-hover="color:var(--c135a96,#135a96)">Voir toute l'activité <span>›</span></button>
+        </div>
+      </section>
+      </sc-if>
+
       <section style="{{ cardStyle }}">
         <h2 class="vrt-titre-file" style="{{ cardTitle }}">Ressources</h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px">
           <sc-for list="{{ resCards }}" as="r" hint-placeholder-count="4">
-            <div style="{{ r.carte }}">
+            <div class="vrt-res" style="{{ r.carte }}">
               <span style="{{ r.tile }}">{{ r.icon }}</span>
-              <span style="font-family:Poppins;font-size:12.5px;font-weight:700;color:var(--c22303f,#22303f);line-height:1.3">{{ r.title }}</span>
+              <span class="vrt-nom" style="font-family:Poppins;font-size:12.5px;font-weight:700;color:var(--c22303f,#22303f);line-height:1.3">{{ r.title }}</span>
               <span style="font-size:11.5px;color:var(--c8b97a8,#8b97a8);line-height:1.4">{{ r.sub }}</span>
               <button onClick="{{ r.open }}" style="{{ r.bouton }}" style-hover="filter:brightness(1.1)">Explorer</button>
             </div>
@@ -1832,23 +2100,7 @@
         </div>
       </section>
 
-      <section style="{{ cardStyle }}">
-        <h2 class="vrt-titre-file" style="{{ cardTitle }}">Propositions à traiter</h2>
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <sc-for list="{{ homeProps }}" as="p" hint-placeholder-count="3">
-            <button onClick="{{ p.open }}" style="display:flex;gap:11px;align-items:flex-start;background:none;border:none;padding:0;cursor:pointer;text-align:left;width:100%">
-              <span style="{{ p.avatar }}">{{ p.initials }}</span>
-              <div style="flex:1;min-width:0">
-                <div style="font-size:13px;font-weight:600;color:var(--c22303f,#22303f);line-height:1.45">{{ p.titre }}</div>
-                <div style="font-size:11.5px;color:var(--c8b97a8,#8b97a8);margin-top:2px">{{ p.sous }}</div>
-              </div>
-              <span style="{{ p.chip }}">{{ p.chipLabel }}</span>
-            </button>
-          </sc-for>
-          <div style="{{ propsEmpty }}">Aucune proposition en attente.</div>
-        </div>
-        <button onClick="{{ goComposeur }}" style="{{ cardLink }}" style-hover="color:var(--c135a96,#135a96)">Voir toutes les propositions <span>›</span></button>
-      </section>
+      
     </div>
 
   </main>
@@ -1897,7 +2149,7 @@
               <article style="{{ f.rowStyle }}">
                 <div style="display:flex;align-items:center;gap:9px;margin-bottom:9px;flex-wrap:wrap">
                   <span style="width:9px;height:9px;border-radius:50%;background:{{ f.dot }};flex:none"></span>
-                  <span style="font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--c5a6678,#5a6678);font-weight:700;font-family:'Poppins'">{{ f.type }}</span>
+                  <span style="font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:{{ f.dot }};font-weight:700;font-family:'Poppins'" class="vrt-type">{{ f.type }}</span>
                   <span style="font-size:12px;color:var(--c7a8598,#7a8598)">{{ f.words }} mots · Niveau {{ f.level }}</span>
                   <span style="{{ f.badge }}">{{ f.subLabel }}</span>
                   <span style="{{ f.importChip }}">Importé</span>
@@ -1906,7 +2158,7 @@
                 </div>
                 <button onClick="{{ f.open }}" style="text-align:left;background:none;border:none;cursor:pointer;padding:0;width:100%" style-hover="opacity:.72"><p style="font-size:15px;line-height:1.62;color:var(--c33404f,#33404f);margin:0 0 9px">{{ f.excerpt }}</p></button>
                 <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-                  <span style="font-size:12.5px;color:var(--c5a6678,#5a6678)"><strong style="font-weight:700;color:var(--c22303f,#22303f)">{{ f.author }}</strong><span style="color:var(--c9aa5b5,#9aa5b5)">{{ f.titleSep }}</span><em style="color:var(--c7a8598,#7a8598)">{{ f.title }}</em></span>
+                  <span style="font-size:12.5px;color:var(--c5a6678,#5a6678)"><strong class="vrt-auteur" style="font-weight:700;color:var(--c22303f,#22303f)">{{ f.author }}</strong><span style="color:var(--c9aa5b5,#9aa5b5)">{{ f.titleSep }}</span><em style="color:var(--c7a8598,#7a8598)">{{ f.title }}</em></span>
                   <div style="margin-left:auto;display:flex;gap:8px">
                     <button onClick="{{ f.open }}" style="background:var(--cffffff,#fff);border:1px solid var(--cd5e0ec,#d5e0ec);color:var(--c1a72bb,#1a72bb);padding:7px 14px;font-size:12px;cursor:pointer;border-radius:8px;font-weight:600" style-hover="border-color:var(--c1a72bb,#1a72bb);background:var(--cf5faff,#f5faff)">Lire la fiche</button>
                     <button onClick="{{ f.panier }}" title="{{ f.panierTitre }}" style="{{ f.panierStyle }}">{{ f.panierIcon }}</button>
@@ -2044,13 +2296,13 @@
   <main style="flex:1;max-width:1200px;margin:0 auto;padding:30px 28px 72px;width:100%">
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap">
       <h1 style="font-size:26px;font-weight:700;margin:0;color:var(--c14375f,#14375f)" class="vrt-th">Épreuves</h1>
-      <div style="display:flex;gap:4px;background:var(--ceaf1f8,#eaf1f8);border-radius:10px;padding:4px;margin-left:6px">
+      <div style="display:flex;gap:4px;background:var(--ceaf1f8,#eaf1f8);border-radius:10px;padding:4px;margin-left:6px" class="vrt-eptabs">
         <button onClick="{{ epFilterAll }}" style="{{ epTabAll }}">Toutes</button>
         <button onClick="{{ epFilterMine }}" style="{{ epTabMine }}">Les miennes</button>
         <button onClick="{{ epFilterReview }}" style="{{ epTabReview }}">À relire</button>
         <button onClick="{{ epFilterLib }}" style="{{ epTabLib }}">Bibliothèque</button>
       </div>
-      <button onClick="{{ newDraft }}" style="margin-left:auto;background:var(--cf39200,#f39200);color:var(--cffffff,#fff);border:none;padding:11px 20px;font-size:13.5px;font-weight:700;cursor:pointer;border-radius:999px;font-family:'Poppins';box-shadow:0 4px 12px rgba(12,42,106,.28)" style-hover="background:var(--ce07f00,#e07f00)">+ Nouvelle épreuve</button>
+      <button onClick="{{ newDraft }}" class="vrt-cta" style="margin-left:auto;background:var(--cf39200,#f39200);color:var(--cffffff,#fff);border:none;padding:11px 20px;font-size:13.5px;font-weight:700;cursor:pointer;border-radius:999px;font-family:'Poppins';box-shadow:0 4px 12px rgba(12,42,106,.28)" style-hover="background:var(--ce07f00,#e07f00)">+ Nouvelle épreuve</button>
     </div>
     <sc-if value="{{ hasEpreuves }}" hint-placeholder-val="{{ true }}">
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px">
@@ -2081,7 +2333,7 @@
         </sc-for>
       </div>
     </sc-if>
-    <sc-if value="{{ noEpreuves }}" hint-placeholder-val="{{ false }}"><div style="text-align:center;padding:66px 24px;background:var(--cffffff,#fff);border:1px dashed var(--ccdd9e6,#cdd9e6);border-radius:14px"><p style="font-family:'Poppins';font-size:17px;color:var(--c22303f,#22303f);margin:0 0 6px;font-weight:600">Aucune épreuve ici</p><p style="font-size:13.5px;color:var(--c7a8598,#7a8598);margin:0 0 20px">Créez une épreuve ou changez de filtre.</p><button onClick="{{ newDraft }}" style="background:var(--cf39200,#f39200);color:var(--cffffff,#fff);border:none;padding:13px 24px;font-size:13.5px;cursor:pointer;border-radius:999px;font-weight:700;font-family:Poppins">+ Nouvelle épreuve</button></div></sc-if>
+    <sc-if value="{{ noEpreuves }}" hint-placeholder-val="{{ false }}"><div style="text-align:center;padding:66px 24px;background:var(--cffffff,#fff);border:1px dashed var(--ccdd9e6,#cdd9e6);border-radius:14px"><p style="font-family:'Poppins';font-size:17px;color:var(--c22303f,#22303f);margin:0 0 6px;font-weight:600">Aucune épreuve ici</p><p style="font-size:13.5px;color:var(--c7a8598,#7a8598);margin:0 0 20px">Créez une épreuve ou changez de filtre.</p><button class="vrt-cta" onClick="{{ newDraft }}" style="background:var(--cf39200,#f39200);color:var(--cffffff,#fff);border:none;padding:13px 24px;font-size:13.5px;cursor:pointer;border-radius:999px;font-weight:700;font-family:Poppins">+ Nouvelle épreuve</button></div></sc-if>
   </main>
   </sc-if>
 
@@ -2090,7 +2342,7 @@
   <main class="vrt-compo-main" style="flex:1;max-width:1240px;margin:0 auto;padding:26px 28px 72px;width:100%">
     <sc-if value="{{ hasActive }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;flex-wrap:wrap">
-        <button onClick="{{ goEpreuves }}" style="background:none;border:none;color:var(--c1a72bb,#1a72bb);font-size:13px;cursor:pointer;padding:0;font-weight:600" style-hover="color:var(--c135a96,#135a96)">{{ icRetour }} Épreuves</button>
+        <button onClick="{{ goEpreuves }}" style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap;background:none;border:none;color:var(--c1a72bb,#1a72bb);font-size:13px;cursor:pointer;padding:0;font-weight:600" style-hover="color:var(--c135a96,#135a96)">{{ icRetour }} Épreuves</button>
         <span style="{{ activeStatusChip }}">{{ activeStatusLabel }}</span>
         <span style="{{ readOnlyChip }}">Lecture seule</span>
         <button onClick="{{ focusTiroirBasculer }}" style="{{ focusTiroirStyle }}">{{ focusTiroirLabel }}</button>
@@ -2101,38 +2353,14 @@
              Renseignements / Collaboration devient un tiroir ; la planche
              prend toute la largeur. Le choix est retenu sur ce poste. -->
         <button onClick="{{ focusBasculer }}" title="{{ focusTitre }}" class="vrt-hide-xs" style="{{ focusStyle }}">{{ focusLabel }}</button>
-        <!-- Supprimer un BROUILLON (16/10/2026) : rien ne permettait d'effacer
-             une épreuve créée par erreur. Brouillon seulement : une épreuve
-             soumise, validée ou publiée engage l'équipe. -->
-        <button onClick="{{ supprimerBrouillon }}" style="{{ supprBrouillonStyle }}" title="Supprimer définitivement ce brouillon">Supprimer ce brouillon</button>
       </div>
       <div class="vrt-titrelbl" style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c8b97a8,#8b97a8)">Titre de l'épreuve · cliquez pour modifier</span></div>
       <input aria-label="Intitulé de l’épreuve" value="{{ ep.title }}" onChange="{{ setTitle }}" disabled="{{ cannotEdit }}" style="font-family:'Poppins';font-size:24px;font-weight:700;color:var(--c14375f,#14375f);border:1px solid var(--ce2eaf3,#e2eaf3);border-radius:9px;background:var(--cffffff,#fff);width:100%;padding:8px 12px;margin-bottom:6px" style-hover="border-color:var(--cbcd9f2,#bcd9f2)" style-focus="border-color:var(--c1a72bb,#1a72bb);box-shadow:0 0 0 3px rgba(26,114,187,.12)" placeholder="Intitulé de l'épreuve">
       <!-- Frise du circuit (20/10/2026), comme la fiche d'un sujet chez
            Tchouskou : où en est l'épreuve, d'un coup d'œil, sans ouvrir la
            colonne Collaboration. -->
-      <div style="{{ friseStyle }}">
+      <div class="vrt-frise" style="{{ friseStyle }}">
         <sc-for list="{{ frise }}" as="fz" hint-placeholder-count="4"><span style="{{ fz.trait }}"></span><span style="{{ fz.dot }}"></span><span style="{{ fz.lab }}">{{ fz.label }}</span></sc-for>
-      </div>
-      <!-- CALENDRIER DE L'ÉPREUVE (lot M, 02/11/2026) — les cinq échéances du
-           workflow de Tchouskou ; une fois appliquées, chacune devient un
-           rappel dans la cloche et dans « À faire ». -->
-      <div style="{{ jlBlocStyle }}">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-          <span style="font-family:Poppins;font-size:13.5px;font-weight:700;color:var(--c14375f,#14375f)">Calendrier de l’épreuve</span>
-          <span style="font-size:11.5px;color:var(--c8b97a8,#8b97a8)">{{ jlSous }}</span>
-          <span style="{{ jlDemande }}">{{ jlDemandeTexte }}</span>
-          <button onClick="{{ jlAppliquer }}" style="{{ jlAppliquerStyle }}">{{ jlAppliquerLabel }}</button>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
-          <sc-for list="{{ jalons }}" as="jl" hint-placeholder-count="5">
-            <div style="{{ jl.carte }}">
-              <div style="font-size:11.5px;font-weight:700;font-family:Poppins;color:var(--c22303f,#22303f)">{{ jl.lib }} <span style="font-weight:400;color:var(--c8b97a8,#8b97a8)">· {{ jl.aide }}</span></div>
-              <input type="date" value="{{ jl.date }}" onChange="{{ jl.set }}" disabled="{{ jl.fige }}" aria-label="{{ jl.lib }}" style="border:1px solid var(--ce2eaf3,#e2eaf3);border-radius:7px;padding:5px 7px;font-size:12px;color:var(--c22303f,#22303f);background:var(--cffffff,#fff);width:100%;box-sizing:border-box;margin:6px 0">
-              <div style="display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap"><span style="{{ jl.chip }}">{{ jl.etat }}</span><button onClick="{{ jl.basculer }}" style="{{ jl.basculerStyle }}">{{ jl.basculerLabel }}</button></div>
-            </div>
-          </sc-for>
-        </div>
       </div>
       <!-- Ce rappel dit comment démarrer une épreuve. Il sert la première
            fois, sur une épreuve encore vide ; il ne sert plus du tout quand
@@ -2140,7 +2368,7 @@
            de téléphone — avant la première ligne du texte. Un conseil qui se
            répète indéfiniment cesse d'être un conseil. -->
       <sc-if value="{{ emptySelection }}" hint-placeholder-val="{{ true }}">
-      <div style="font-size:12.5px;color:var(--c7a8598,#7a8598);margin-bottom:18px">Modifiez le titre et les <strong style="color:var(--c1a72bb,#1a72bb);font-weight:700">Renseignements</strong> ci-dessous, puis ajoutez des textes depuis l'onglet <button onClick="{{ goListe }}" style="display:inline-flex;align-items:center;gap:3px;vertical-align:baseline;background:none;border:none;color:var(--c1a72bb,#1a72bb);font-weight:700;cursor:pointer;padding:0;font-size:12.5px;font-family:inherit" style-hover="text-decoration:underline">Corpus {{ icSuite }}</button></div>
+      <p class="vrt-guide">Choisissez la <b>classe</b> (le reste est facultatif), puis touchez <b>Tout composer</b>. Ou partez de vos propres textes.</p>
       </sc-if>
       <!-- ============ COMPOSER AVEC AMBASSA — MODE HYBRIDE ============
            Ambassa rédige l'épreuve entière (texte choisi dans le corpus,
@@ -2175,7 +2403,7 @@
             <sc-for list="{{ assEtapes }}" as="et" hint-placeholder-count="4"><button onClick="{{ et.go }}" style="{{ et.style }}"><span style="{{ et.dot }}">{{ et.n }}</span>{{ et.label }}</button></sc-for>
           </div>
           <sc-if value="{{ assE1 }}" hint-placeholder-val="{{ true }}">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px">
             <label style="{{ genLblStyle }}">1. Classe
               <select value="{{ ep.classe }}" onChange="{{ setClasse }}" disabled="{{ cannotEdit }}" style="{{ genSelStyle }}"><option value="">— Choisir la classe —</option><sc-for list="{{ classeOptions }}" as="c" hint-placeholder-count="8"><option value="{{ c }}">{{ c }}</option></sc-for></select>
             </label>
@@ -2232,13 +2460,18 @@
           </sc-if>
           <div style="margin-top:10px"><span style="{{ genCibleStyle }}">{{ genCible }}</span></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-            <button onClick="{{ genTout }}" title="Ambassa choisit le texte (sauf s’il y en a déjà), rédige questions, barème, corrigé et sujets. Consomme un appel IA." style="{{ genToutStyle }}">{{ genToutIcone }}<span>{{ genToutLabel }}</span></button>
-            <button onClick="{{ genCompleter }}" title="Vos questions restent intactes : Ambassa ajoute seulement le barème, le corrigé et les sujets manquants." style="{{ genBtnSec }}">Compléter sans toucher à nos questions</button>
-            <button onClick="{{ ajouterSujet }}" title="Ajouter à la main une situation-problème, une dissertation…" style="{{ genBtnSecEdit }}">＋ Sujet à la main</button>
-            <button onClick="{{ genToggleCorrige }}" style="{{ genBtnSec }}">{{ genCorrigeLabel }}</button>
-            <button onClick="{{ genToggleWord }}" title="Ajoute au fichier Word une dernière page « Corrigé et barème — réservé à l’enseignant »" style="{{ genBtnSec }}">{{ genWordLabel }}</button>
+            <button onClick="{{ genTout }}" class="vrt-cta" title="Ambassa choisit le texte (sauf s’il y en a déjà), rédige questions, barème, corrigé et sujets. Consomme un appel IA." style="{{ genToutStyle }}">{{ genToutIcone }}<span>{{ genToutLabel }}</span></button>
+            <button onClick="{{ goListe }}" title="Ouvrir le corpus et ajouter vos textes à cette épreuve" style="{{ genBtnSecEdit }}">Choisir mes textes</button>
             <button onClick="{{ genToutRelu }}" style="{{ genToutReluStyle }}">Tout marquer comme relu</button>
           </div>
+          <details class="vrt-pli vrt-pli-s"><summary><span>Autres options</span></summary>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button onClick="{{ ajouterSujet }}" title="Ajouter à la main une situation-problème, une dissertation…" style="{{ genBtnSecEdit }}">＋ Sujet à la main</button>
+            <button onClick="{{ genCompleter }}" title="Vos questions restent intactes : Ambassa ajoute seulement le barème, le corrigé et les sujets manquants." style="{{ genBtnSec }}">Compléter sans toucher à nos questions</button>
+                        <button onClick="{{ genToggleCorrige }}" style="{{ genBtnSec }}">{{ genCorrigeLabel }}</button>
+            <button onClick="{{ genToggleWord }}" title="Ajoute au fichier Word une dernière page « Corrigé et barème — réservé à l’enseignant »" style="{{ genBtnSec }}">{{ genWordLabel }}</button>
+          </div>
+          </details>
           <div style="{{ genEtapeStyle }}">{{ genEtape }}</div>
           <div style="{{ genErrStyle }}">{{ genErr }}</div>
           <sc-if value="{{ genARapport }}" hint-placeholder-val="{{ false }}">
@@ -2378,6 +2611,35 @@
           </sc-if>
         </sc-if>
       </section>
+      <!-- DATES ET OPTIONS (28/12/2026) : cinq champs de date précédaient le choix
+           de la classe. Ils se replient ; une demande de sujet se lit repliée. -->
+      <details class="vrt-pli" data-noprint="1">
+        <summary><span>Dates et options de l’épreuve</span><span style="{{ jlDemande }}">{{ jlDemandeTexte }}</span></summary>
+      <!-- CALENDRIER DE L'ÉPREUVE (lot M, 02/11/2026) — les cinq échéances du
+           workflow de Tchouskou ; une fois appliquées, chacune devient un
+           rappel dans la cloche et dans « À faire ». -->
+      <div style="{{ jlBlocStyle }}">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <span style="font-family:Poppins;font-size:13.5px;font-weight:700;color:var(--c14375f,#14375f)">Calendrier de l’épreuve</span>
+          <span style="font-size:11.5px;color:var(--c8b97a8,#8b97a8)">{{ jlSous }}</span>
+          
+          <button onClick="{{ jlAppliquer }}" style="{{ jlAppliquerStyle }}">{{ jlAppliquerLabel }}</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
+          <sc-for list="{{ jalons }}" as="jl" hint-placeholder-count="5">
+            <div style="{{ jl.carte }}">
+              <div style="font-size:11.5px;font-weight:700;font-family:Poppins;color:var(--c22303f,#22303f)">{{ jl.lib }} <span style="font-weight:400;color:var(--c8b97a8,#8b97a8)">· {{ jl.aide }}</span></div>
+              <input type="date" value="{{ jl.date }}" onChange="{{ jl.set }}" disabled="{{ jl.fige }}" aria-label="{{ jl.lib }}" style="border:1px solid var(--ce2eaf3,#e2eaf3);border-radius:7px;padding:5px 7px;font-size:12px;color:var(--c22303f,#22303f);background:var(--cffffff,#fff);width:100%;box-sizing:border-box;margin:6px 0">
+              <div style="display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap"><span style="{{ jl.chip }}">{{ jl.etat }}</span><button onClick="{{ jl.basculer }}" style="{{ jl.basculerStyle }}">{{ jl.basculerLabel }}</button></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+        <!-- Supprimer un BROUILLON (16/10/2026) : rien ne permettait d'effacer
+             une épreuve créée par erreur. Brouillon seulement : une épreuve
+             soumise, validée ou publiée engage l'équipe. -->
+        <button onClick="{{ supprimerBrouillon }}" style="{{ supprBrouillonStyle }}" title="Supprimer définitivement ce brouillon">Supprimer ce brouillon</button>
+      </details>
 
       <!-- ── BARRE D'ACTIONS COULISSANTE (téléphone) ──────────────────────
            Les gestes du composeur étaient dispersés : ajouter un texte au
@@ -2390,6 +2652,7 @@
            de pouce, et ce qui dépasse la largeur se fait défiler plutôt que
            d'être coupé. La barre ne paraît que sur téléphone — sur grand
            écran, la colonne de droite reste visible en permanence. -->
+      <sc-if value="{{ hasSelection }}" hint-placeholder-val="{{ false }}">
       <div class="vrt-only-sm vrt-actions-cl">
         <!-- « Ambassa » lancait l'ANALYSE de conformite, pas la generation :
              sur une epreuve vide il ne produisait rien, et l'on cherchait en
@@ -2403,7 +2666,9 @@
         <button onClick="{{ exportWord }}" style="{{ actClStyle }}">Word</button>
         <button onClick="{{ submitReview }}" style="{{ actClStyle }}">Relecture</button>
       </div>
+      </sc-if>
 
+      <sc-if value="{{ epOngletsVus }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex;gap:2px;border-bottom:1px solid var(--ce2eaf3,#e2eaf3);margin-bottom:22px;overflow-x:auto">
         <button onClick="{{ epTabEdition }}" style="{{ epTabEditionStyle }}">{{ epTabEditionIcon }} Édition</button>
         <button onClick="{{ epTabHistorique }}" style="{{ epTabHistoStyle }}">{{ epTabHistoIcon }} Historique</button>
@@ -2411,6 +2676,7 @@
         <button onClick="{{ epTabPropositions }}" style="{{ epTabPropStyle }}">{{ epTabPropIcon }} Propositions <span style="{{ epPropBadge }}">{{ epPropCount }}</span></button>
         <button onClick="{{ epTabLivrables }}" style="{{ epTabLivStyle }}">{{ epTabLivIcon }} Livrables</button>
       </div>
+      </sc-if>
       <sc-if value="{{ tabEdition }}" hint-placeholder-val="{{ true }}">
       <div class="vrt-col2 vrt-compo-grille" style="display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:start">
         <div class="vrt-compo-gauche" style="display:flex;flex-direction:column;gap:16px;position:sticky;top:86px">
@@ -2531,7 +2797,7 @@
                   <div style="display:flex;gap:14px;align-items:flex-start">
                     <span style="font-family:'Poppins';font-size:20px;font-weight:700;color:var(--c1a72bb,#1a72bb);min-width:26px">{{ f.pos }}</span>
                     <div style="flex:1;min-width:0">
-                      <div style="display:flex;align-items:center;gap:9px;margin-bottom:5px;flex-wrap:wrap"><span style="width:8px;height:8px;border-radius:50%;background:{{ f.dot }}"></span><span style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--c5a6678,#5a6678);font-weight:700;font-family:'Poppins'">{{ f.type }}</span><span style="font-size:11.5px;color:var(--c7a8598,#7a8598)">· {{ f.words }} mots · niv. {{ f.level }}</span><span title="{{ f.syncTitre }}" style="{{ f.syncChip }}">{{ f.syncLabel }}</span></div>
+                      <div style="display:flex;align-items:center;gap:9px;margin-bottom:5px;flex-wrap:wrap"><span style="width:8px;height:8px;border-radius:50%;background:{{ f.dot }}"></span><span style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:{{ f.dot }};font-weight:700;font-family:'Poppins'" class="vrt-type">{{ f.type }}</span><span style="font-size:11.5px;color:var(--c7a8598,#7a8598)">· {{ f.words }} mots · niv. {{ f.level }}</span><span title="{{ f.syncTitre }}" style="{{ f.syncChip }}">{{ f.syncLabel }}</span></div>
                       <div style="font-size:13.5px;color:var(--c33404f,#33404f);line-height:1.4"><strong style="font-weight:700">{{ f.author }}</strong> <em style="color:var(--c7a8598,#7a8598)">{{ f.title }}</em></div>
                     </div>
                     <div style="{{ f.ctrlWrap }}"><button onClick="{{ f.up }}" style="{{ iconBtn }}" style-hover="border-color:var(--c1a72bb,#1a72bb);color:var(--c1a72bb,#1a72bb)">{{ icHaut }}</button><button onClick="{{ f.down }}" style="{{ iconBtn }}" style-hover="border-color:var(--c1a72bb,#1a72bb);color:var(--c1a72bb,#1a72bb)">{{ icBas }}</button><button onClick="{{ f.remove }}" style="{{ iconBtn }};color:var(--cc0392b,#c0392b)" style-hover="border-color:var(--cc0392b,#c0392b);background:var(--cfdecea,#fdecea)">{{ icClose }}</button></div>
@@ -2628,7 +2894,7 @@
               <sc-if value="{{ genBlocked }}" hint-placeholder-val="{{ false }}"><div style="text-align:right"><div style="font-size:12.5px;color:var(--cc26a12,#c26a12);font-weight:700;margin-bottom:7px;font-family:'Poppins'">{{ quotaMsg }}</div><button onClick="{{ goAbo }}" style="background:var(--cf39200,#f39200);color:var(--cffffff,#fff);border:none;padding:11px 20px;font-size:13px;font-weight:700;cursor:pointer;border-radius:999px;font-family:'Poppins'" style-hover="background:var(--ce07f00,#e07f00)">Gérer les quotas</button></div></sc-if>
             </div>
           </sc-if>
-          <sc-if value="{{ emptySelection }}" hint-placeholder-val="{{ false }}"><div style="text-align:center;padding:54px 24px;background:var(--cffffff,#fff);border:1px dashed var(--ccdd9e6,#cdd9e6);border-radius:14px;margin-bottom:22px"><p style="font-family:'Poppins';font-size:16px;color:var(--c22303f,#22303f);margin:0 0 6px;font-weight:600">Aucun texte dans cette épreuve</p><p style="font-size:13.5px;color:var(--c7a8598,#7a8598);margin:0 0 18px">Ajoutez des textes depuis le corpus.</p><button onClick="{{ goListe }}" style="display:inline-flex;align-items:center;gap:8px;background:var(--cf39200,#f39200);color:var(--cffffff,#fff);border:none;padding:12px 22px;font-size:13.5px;cursor:pointer;border-radius:999px;font-weight:700;font-family:Poppins">Parcourir le corpus {{ icSuiteBlanc }}</button></div></sc-if>
+          <sc-if value="{{ emptySelection }}" hint-placeholder-val="{{ false }}"><div class="vrt-hide-xs" style="text-align:center;padding:54px 24px;background:var(--cffffff,#fff);border:1px dashed var(--ccdd9e6,#cdd9e6);border-radius:14px;margin-bottom:22px"><p style="font-family:'Poppins';font-size:16px;color:var(--c22303f,#22303f);margin:0 0 6px;font-weight:600">Aucun texte dans cette épreuve</p><p style="font-size:13.5px;color:var(--c7a8598,#7a8598);margin:0 0 18px">Ajoutez des textes depuis le corpus.</p><button onClick="{{ goListe }}" style="display:inline-flex;align-items:center;gap:8px;background:var(--cf39200,#f39200);color:var(--cffffff,#fff);border:none;padding:12px 22px;font-size:13.5px;cursor:pointer;border-radius:999px;font-weight:700;font-family:Poppins">Parcourir le corpus {{ icSuiteBlanc }}</button></div></sc-if>
           <!-- SYNTHÈSE DES RETOURS (20/10/2026) : pleine largeur, comme la fiche
                d'un sujet chez Tchouskou — les décisions rendues, puis chaque
                retour avec sa version et sa date. Style des cartes de la vitrine. -->
@@ -3505,11 +3771,11 @@
     <div style="{{ progCetteSemaineStyle }}">{{ progCetteSemaine }}</div>
     <div style="display:flex;flex-direction:column;gap:12px">
       <sc-for list="{{ progSeqs }}" as="sq" hint-placeholder-count="3">
-        <section style="{{ sq.carte }}">
+        <section class="vrt-sq" style="{{ sq.carte }}">
           <div style="display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap">
-            <span style="{{ sq.num }}">{{ sq.n }}</span>
+            <span class="vrt-sq-n" style="{{ sq.num }}">{{ sq.n }}</span>
             <div style="flex:1;min-width:220px">
-              <div style="font-family:Poppins;font-size:14.5px;font-weight:700;color:var(--c14375f,#14375f)">{{ sq.titre }}</div>
+              <div class="vrt-sq-t" style="font-family:Poppins;font-size:14.5px;font-weight:700;color:var(--c14375f,#14375f)">{{ sq.titre }}</div>
               <div style="font-size:12px;color:var(--c8b97a8,#8b97a8);margin-top:2px">{{ sq.dates }}</div>
               <div style="font-size:12.5px;color:var(--c5a6678,#5a6678);line-height:1.5;margin-top:5px">{{ sq.competence }}</div>
             </div>
@@ -3544,7 +3810,7 @@
 
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;flex-wrap:wrap">
       <h1 style="font-family:'Poppins';font-size:26px;font-weight:700;margin:0;color:var(--c14375f,#14375f);letter-spacing:-.015em" class="vrt-th">Cours &amp; leçons</h1>
-      <button onClick="{{ newCoursDirect }}" style="{{ btnPrimaire }}" style-hover="background:var(--c135a96,#135a96)">{{ topIcPlus }}<span>Créer un cours</span></button>
+      <button onClick="{{ newCoursDirect }}" class="vrt-cta" style="{{ btnPrimaire }}" style-hover="background:var(--c135a96,#135a96)">{{ topIcPlus }}<span>Créer un cours</span></button>
     </div>
     <p style="font-size:13.5px;color:var(--c7a8598,#7a8598);margin:0 0 18px;max-width:78ch">Composez vos leçons à partir de gabarits conformes au programme MINESEC : objectif en agir compétent, phases de la démarche, corpus et activité d'intégration.</p>
 
@@ -3566,14 +3832,14 @@
       <sc-for list="{{ gabaritsGroupes }}" as="grp" hint-placeholder-count="2">
         <section style="margin-bottom:30px">
           <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:12px">
-            <h2 style="font-family:Poppins;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c14375f,#14375f);margin:0">{{ grp.titre }}</h2>
+            <h2 class="vrt-h2c" style="font-family:Poppins;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c14375f,#14375f);margin:0">{{ grp.titre }}</h2>
             <span style="font-size:12px;color:var(--c9aa5b5,#9aa5b5)">{{ grp.n }} gabarits</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:13px">
             <sc-for list="{{ grp.items }}" as="g" hint-placeholder-count="4">
               <button onClick="{{ g.create }}" class="vrt-carte" style="{{ g.carte }}" style-hover="box-shadow:0 8px 22px rgba(20,55,95,.13)">
                 <span style="display:flex;margin-bottom:12px;flex:none">{{ g.iconEl }}</span>
-                <span style="font-family:'Poppins';font-size:14.5px;font-weight:700;color:var(--c22303f,#22303f);line-height:1.3">{{ g.name }}</span>
+                <span class="vrt-nom" style="font-family:'Poppins';font-size:14.5px;font-weight:700;color:var(--c22303f,#22303f);line-height:1.3">{{ g.name }}</span>
                 <span style="font-size:12px;color:var(--c7a8598,#7a8598);line-height:1.5;margin:6px 0 12px">{{ g.desc }}</span>
                 <span style="display:flex;align-items:center;gap:7px;font-size:11px;color:var(--c9aa5b5,#9aa5b5);margin-top:auto;padding-top:10px;border-top:1px solid var(--ceef2f7,#eef2f7);flex-wrap:wrap"><span>{{ g.steps }} phases</span><span style="{{ g.tagChip }}">{{ g.tag }}</span></span>
               </button>
@@ -3584,7 +3850,7 @@
 
       <section style="margin-bottom:12px">
         <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px">
-          <h2 style="font-family:Poppins;font-size:16px;font-weight:700;color:var(--c14375f,#14375f);margin:0">Structures d'épreuves officielles</h2>
+          <h2 class="vrt-h2c" style="font-family:Poppins;font-size:16px;font-weight:700;color:var(--c14375f,#14375f);margin:0">Structures d'épreuves officielles</h2>
           <span style="font-size:12px;color:var(--c9aa5b5,#9aa5b5)">{{ epStructTotal }}</span>
         </div>
         <p style="font-size:13px;color:var(--c7a8598,#7a8598);margin:0 0 16px;max-width:78ch">Structure officielle de l'épreuve de français selon l'examen et la série, d'après le descriptif MINESEC. Créer une épreuve depuis une structure la rattache au garde-fou de conformité.</p>
@@ -3592,7 +3858,7 @@
         <sc-for list="{{ epStructGroupes }}" as="grp" hint-placeholder-count="3">
           <div style="margin-bottom:24px">
             <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:11px">
-              <h3 style="font-family:Poppins;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c14375f,#14375f);margin:0">{{ grp.titre }}</h3>
+              <h3 class="vrt-h3c" style="font-family:Poppins;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c14375f,#14375f);margin:0">{{ grp.titre }}</h3>
               <span style="font-size:11.5px;color:var(--c9aa5b5,#9aa5b5)">{{ grp.n }}</span>
             </div>
             <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:13px">
@@ -3603,7 +3869,7 @@
                     <span style="{{ s.codeStyle }}">{{ s.code }}</span>
                     <span style="{{ s.confChip }}">{{ s.confLabel }}</span>
                   </div>
-                  <div style="font-family:Poppins;font-size:13.5px;font-weight:700;color:var(--c22303f,#22303f);line-height:1.35;margin-bottom:6px">{{ s.name }}</div>
+                  <div class="vrt-nom" style="font-family:Poppins;font-size:13.5px;font-weight:700;color:var(--c22303f,#22303f);line-height:1.35;margin-bottom:6px">{{ s.name }}</div>
                   <div style="font-size:11.5px;color:var(--c5a6678,#5a6678);line-height:1.55;margin-bottom:11px">{{ s.structure }}</div>
                   <div style="display:flex;align-items:center;gap:9px;margin-top:auto;padding-top:11px;border-top:1px solid var(--ceef2f7,#eef2f7);flex-wrap:wrap">
                     <span style="font-size:11px;color:var(--c8b97a8,#8b97a8)">{{ s.meta }}</span>
@@ -4345,11 +4611,11 @@
         </sc-for>
       </div>
 
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center">
+      <div class="vrt-intro-bts" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center">
         <button onClick="{{ introPasser }}" style="background:transparent;border:1px solid var(--cd5e0ec,#d5e0ec);color:var(--c5a6678,#5a6678);padding:12px 22px;font-size:13.5px;font-weight:700;font-family:Poppins;border-radius:999px;cursor:pointer" style-hover="border-color:var(--c1a72bb,#1a72bb);color:var(--c1a72bb,#1a72bb)">Passer</button>
-        <button onClick="{{ introSuivant }}" style="background:var(--c1a72bb,#1a72bb);border:none;color:var(--cffffff,#fff);padding:12px 30px;font-size:13.5px;font-weight:700;font-family:Poppins;border-radius:999px;cursor:pointer" style-hover="background:var(--c135a96,#135a96)">{{ introBouton }}</button>
+        <button onClick="{{ introSuivant }}" class="vrt-cta" style="background:#FFC93C;border:none;color:#001136;padding:12px 30px;font-size:13.5px;font-weight:700;font-family:Poppins;border-radius:999px;cursor:pointer" style-hover="background:#FFD766">{{ introBouton }}</button>
       </div>
-      <p style="margin:12px 0 0;font-size:11.5px;color:var(--c8b97a8,#8b97a8)">{{ introAide }}</p>
+      <p class="vrt-clavier" style="margin:12px 0 0;font-size:11.5px;color:var(--c5a6678,#5a6678)">{{ introAide }}</p>
 
     </div>
   </div>
@@ -4514,6 +4780,12 @@
   <sc-if value="{{ showChrome }}" hint-placeholder-val="{{ true }}">
   <!-- data-vh-ignore : veritas-harmonie.js relevait ces libellés à 15 px ;
        six onglets ne tiennent alors plus sur 360 px (26/10/2026). -->
+  <sc-if value="{{ plusOuvert }}" hint-placeholder-val="{{ false }}">
+  <div data-noprint="1" class="vrt-plus-fond" onClick="{{ plusFermer }}"></div>
+  <div data-noprint="1" data-vh-ignore="1" class="vrt-plus" role="menu" aria-label="Plus">
+    <sc-for list="{{ plusMenu }}" as="t" hint-placeholder-count="6"><button role="menuitem" onClick="{{ t.go }}">{{ t.icon }}<span><b>{{ t.label }}</b><small>{{ t.sub }}</small></span></button></sc-for>
+  </div>
+  </sc-if>
   <nav data-noprint="1" data-vh-ignore="1" class="vrt-mobilebar" style="display:none">
     <sc-for list="{{ mobileTabs }}" as="t" hint-placeholder-count="5">
       <button onClick="{{ t.go }}" style="{{ t.style }}">{{ t.icon }}<span style="font-size:9.5px;font-weight:700;font-family:Poppins;letter-spacing:.01em">{{ t.label }}</span></button>
@@ -4738,7 +5010,7 @@ class Component extends DCLogic {
       assistOuvert:false,assistSaisie:'',assistBusy:false,assistErr:'',
       assistMsgs:this._load('minesec_assistant',[])||[],
       notifVu:this._load('minesec_notif_vu',null)||{ts:0,ech:[]},
-      introEtape:0,introOuverte:!this._load('minesec_intro_vue',false),
+      introEtape:(typeof window!=='undefined'&&window.VRT_INTRO_ETAPE|0)||0,introOuverte:!this._load('minesec_intro_vue',false),
       invSaisie:'',invMsg:'',invMsgTon:'',invCopie:0,
       /* AUCUNE EQUIPE PAR DEFAUT. Il y en avait une, ecrite en dur :
          id `g1`, code `LBY-2026`, membres `u1`..`u6`. Trois consequences,
@@ -4791,6 +5063,10 @@ class Component extends DCLogic {
     if(this.state.ready) this._buildMeta();
   }
   componentDidMount(){
+    /* L'écran d'attente posé dans la page laisse la place, puis les modules
+       lourds descendent (28/12/2026). */
+    try{window.VRT_COQUE&&VRT_COQUE.finir();}catch(e){}
+    this._modules();
     /* Chacune de ces mises en place est isolee. Une seule exception ici
        empechait TOUT ce qui suit — dont le chargement du repertoire — et
        l'ecran d'attente restait alors muet pour toujours, sans requete et
@@ -6063,6 +6339,7 @@ class Component extends DCLogic {
         +'c’est elle qui fixe la structure et le barème qu’Ambassa doit suivre.'});
       return;
     }
+    if(typeof VRT_GENERATEUR==='undefined'){this._modules(()=>this._composerAvecAmbassa(mode));return;}
     const G=VRT_GENERATEUR;
     const plan=G.planEpreuve(struct,{classe:a.classe});
     /* Les sujets au choix suivent la séquence de la progression évaluée. */
@@ -7983,6 +8260,7 @@ class Component extends DCLogic {
   _noteTextes(a){return (a.textIds||[]).map(nn=>this.all.find(x=>x.n===nn)).filter(Boolean)
     .map(f=>(f.author||'Anonyme')+(f.title?', « '+f.title+' »':'')+(f.words?' — '+f.words+' mots':'')+(f.reference?' — '+this._refPropre(f.reference):''));}
   _fabriquerWord(a){
+    if(typeof VRT_DOCX==='undefined'){this._modules(()=>this._fabriquerWord(a));return;}
     const stru=a.epreuveCode?MINESEC.epreuveParCode(a.epreuveCode):null;
     const choix=this._modeChoix(stru);
     const fiches=(a.textIds||[]).map(nn=>this.all.find(x=>x.n===nn)).filter(Boolean);
@@ -9475,8 +9753,31 @@ class Component extends DCLogic {
      l'application (27/09/2026). La pastille sans anneau, essayee le meme
      jour, se lisait trop peu : Jacques a demande le retour des ronds.
      `fond` force un autre fond (blanc sur une carte deja teintee). */
+  /* ILLUSTRATIONS 3D D'APPRENDRE (28/12/2026) — « aligne sur le même style
+     que Apprendre : icônes, police, styles » (Jacques). Mêmes fichiers
+     /assets/3d/ que la vitrine et Apprendre. Un pictogramme gris (onglet ou
+     filtre inactif) garde son sens : l'image passe en gris. `alerte` et
+     `info` restent des anneaux : ce sont des signaux, pas du décor. */
+  _modules(suite){
+    if(typeof window==='undefined'||!window.VRT_DIFFERE){if(suite)suite();return;}
+    VRT_DIFFERE.charger().then(()=>{this.setState({modulesPrets:Date.now()},suite);})
+      .catch(()=>{if(suite)try{window.alert('Le réseau a coupé avant la fin du chargement. Vérifiez la connexion, puis réessayez.');}catch(e){}});
+  }
+  _ico3d(name,taille,eteint){
+    const M={home:'maison',layers:'livres',file:'copies',book:'livre-ouvert',search:'loupe',pen:'stylo',mic:'megaphone',
+      puzzle:'manette',bell:'megaphone',lock:'cadenas',upload:'presse-papier',card:'portefeuille',check:'coche',users:'groupe',
+      chat:'bulle',send:'enveloppe',inbox:'enveloppe',clock:'horloge',user:'profil',help:'question',calendar:'calendrier',
+      bulb:'ampoule',ampoule:'ampoule',star:'etoile',sparkle:'etincelles',diff:'cible',database:'livres',
+      highlighter:'crayon',underline:'crayon'};
+    const f=M[name];if(!f)return null;const d=taille||44;
+    return React.createElement('img',{src:'/assets/3d/r-'+f+'.webp',alt:'',width:d,height:d,decoding:'async',className:'vrt-i3d',
+      style:{width:d+'px',height:d+'px',flex:'none',display:'block',objectFit:'contain',
+        filter:eteint?'grayscale(1)':'drop-shadow(0 3px 4px rgba(0,17,54,.14))',opacity:eteint?.6:1}});
+  }
   _icoRond(name,color,taille,fond){
     const d=taille||44;const c=color||'var(--c1a72bb,#1a72bb)';
+    const im=d>=30?this._ico3d(name,d,/--c(9aa5b5|8b97a8)/.test(c)):null;
+    if(im)return im;
     return React.createElement('span',{style:{width:d+'px',height:d+'px',flex:'none',
       borderRadius:'50%',border:'1.6px solid '+c,display:'grid',placeItems:'center',
       boxSizing:'border-box',background:fond||this._fondDe(c)}},
@@ -9720,6 +10021,7 @@ class Component extends DCLogic {
     const file=e&&e.target&&e.target.files&&e.target.files[0];if(!file)return;
     /* 25/10/2026 — Word, PDF, LibreOffice, texte : voir lecteur-textes.js.
        JSON et CSV restent lus par le code historique ci-dessous. */
+    if(!window.VRT_LECTEUR&&!e.vrtRelu){const e2={vrtRelu:1,target:{files:[file]}};this._modules(()=>this._onFile(e2));return;}
     const L=window.VRT_LECTEUR,x=L?L.ext(file.name):'';
     if(L&&x!=='json'&&x!=='csv'){
       this.setState({importErrorMsg:'',importPreviewMsg:(x==='pdf'?'Lecture du PDF…':'Lecture du fichier…')});
@@ -10139,7 +10441,7 @@ class Component extends DCLogic {
        go:()=>this._go('abo')}
     ];
     const statCards=statBrut.map((x,i2)=>({
-      icon:this._icoRond(x.ic,this._teinte(i2),46),
+      icon:this._icoRond(x.ic,this._teinte(i2),62),
       tile:'display:flex;justify-content:center;margin-bottom:12px',
       value:x.v,label:x.l,cta:x.cta,open:x.go,
       /* Chaque repere porte sa teinte : fond qui s'eclaircit
@@ -10250,9 +10552,9 @@ class Component extends DCLogic {
        fond commun bleu pale effacait la pastille bleue du Corpus. */
     const res=(i2,ic,title,sub,open)=>{const c=this._teinte(i2);return{
       carte:'background:'+this._fondDe(c)+';border:1px solid transparent;border-radius:12px;padding:14px 13px;display:flex;flex-direction:column;gap:8px',
-      tile:'display:flex',icon:this._icoRond(ic,c,42,'var(--cffffff,#fff)'),
+      tile:'display:flex',icon:this._icoRond(ic,c,54,'var(--cffffff,#fff)'),
       title,sub,open,
-      bouton:'margin-top:auto;background:'+c+';border:none;color:var(--cffffff,#fff);font-size:11.5px;font-weight:700;font-family:Poppins;padding:7px 14px;border-radius:8px;cursor:pointer;align-self:flex-start'};};
+      bouton:'margin-top:auto;background:none;border:none;color:'+c+';font-size:12.5px;font-weight:700;font-family:Poppins;padding:6px 0;cursor:pointer;align-self:flex-start'};};
     const resCards=[
       res(0,'layers','Corpus MINESEC',nbTextes+' textes v\u00e9rifi\u00e9s',()=>this._go('liste')),
       res(3,'file','Structures d\u2019\u00e9preuves',MINESEC.epreuves.length+' structures officielles',()=>this._go('cours')),
@@ -10282,17 +10584,18 @@ class Component extends DCLogic {
         style:'text-align:center;padding:9px 8px;font-weight:700;font-size:13px;color:'+(r.droits[k]?'var(--c1f9d55,#1f9d55)':'var(--cc8d0da,#c8d0da)')}))}));
 
     /* ---- Barre d'onglets mobile ---- */
-    const mobIc=(nom,on)=>this._icon(nom,on?'var(--c1a72bb,#1a72bb)':'var(--c8b97a8,#8b97a8)',20);
-    const mobBtn=on=>'display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:none;cursor:pointer;padding:5px 8px;color:'+(on?'var(--c1a72bb,#1a72bb)':'var(--c8b97a8,#8b97a8)');
+    const mobIc=(nom,on)=>this._ico3d(nom,26);
+    const mobBtn=on=>'display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:none;cursor:pointer;padding:5px 8px;border-radius:12px;color:'+(on?'var(--c1a72bb,#1a72bb);box-shadow:inset 0 3px 0 #FFC93C;border-radius:0':'var(--c5a6678,#5a6678)');
+    const plusOn=!!st.plusOuvert||['suivi','progressions','collab','equipe','activite','profil','abo','admin'].indexOf(st.screen)>=0;
     const mobileTabs=[
       {label:'Accueil',icon:mobIc('home',st.screen==='accueil'),style:mobBtn(st.screen==='accueil'),go:()=>this._go('accueil')},
-      {label:'Corpus',icon:mobIc('layers',st.screen==='liste'||st.screen==='fiche'),style:mobBtn(st.screen==='liste'||st.screen==='fiche'),go:()=>this._go('liste')},
       {label:'\u00c9preuves',icon:mobIc('file',['epreuves','composeur','apercu'].indexOf(st.screen)>=0),style:mobBtn(['epreuves','composeur','apercu'].indexOf(st.screen)>=0),go:()=>this._go('epreuves')},
       {label:'Cours',icon:mobIc('book',['cours','coursEdit'].indexOf(st.screen)>=0),style:mobBtn(['cours','coursEdit'].indexOf(st.screen)>=0),go:()=>this._go('cours')},
-      /* Sur téléphone le menu latéral est masqué : sans cet onglet, Suivi
-         et Progressions n'étaient joignables par aucun bouton (20/10/2026). */
-      {label:'Suivi',icon:mobIc('clock',['suivi','progressions'].indexOf(st.screen)>=0),style:mobBtn(['suivi','progressions'].indexOf(st.screen)>=0),go:()=>this._go('suivi')},
-      {label:'\u00c9quipe',icon:mobIc('users',['collab','equipe','activite','profil'].indexOf(st.screen)>=0),style:mobBtn(['collab','equipe','activite','profil'].indexOf(st.screen)>=0),go:()=>this._go('collab')}
+      {label:'Corpus',icon:mobIc('layers',st.screen==='liste'||st.screen==='fiche'),style:mobBtn(st.screen==='liste'||st.screen==='fiche'),go:()=>this._go('liste')},
+      /* Suivi, Progressions et Équipe restent à un geste : le menu latéral est
+         masqué au téléphone, « Plus » les nomme toutes (28/12/2026). */
+      {label:'Plus',icon:this._icon('menu',plusOn?'var(--c1a72bb,#1a72bb)':'var(--c5a6678,#5a6678)',26),style:mobBtn(plusOn),
+        go:()=>this.setState({plusOuvert:!st.plusOuvert})}
     ];
     /* ---- Profil et inscription ------------------------------------------
        Chacun cree son compte en declarant sa fonction : c'est elle qui ouvre
@@ -10614,7 +10917,7 @@ class Component extends DCLogic {
       contexte:'var(--cc26a12,#c26a12)',resume:'var(--c1a72bb,#1a72bb)',analyse:'var(--c7b52c7,#7b52c7)',discussion:'var(--cc26a12,#c26a12)',dissertation:'var(--c1a72bb,#1a72bb)',
       commentaire:'var(--c7b52c7,#7b52c7)',cultureGen:'var(--c1f9d55,#1f9d55)',langue2:'var(--c1a72bb,#1a72bb)',typologie:'var(--c7b52c7,#7b52c7)',image:'var(--c1f9d55,#1f9d55)',
       exposeCR:'var(--cc26a12,#c26a12)',ecritsPro:'var(--c1a72bb,#1a72bb)'};
-    const versCarte=(g,i2)=>({name:g.nom,iconEl:this._icoRond(g.icon,this._teinte(i2),46),tint:'transparent',
+    const versCarte=(g,i2)=>({name:g.nom,iconEl:this._icoRond(g.icon,this._teinte(i2),60),tint:'transparent',
       carte:'text-align:center;background:var(--cffffff,#fff);border:1px solid var(--ce6ecf3,#e6ecf3);'
         +'border-radius:14px;padding:20px 17px;cursor:pointer;display:flex;flex-direction:column;'
         +'align-items:center;height:100%;box-shadow:0 2px 8px rgba(20,55,95,.045)',
@@ -10640,7 +10943,7 @@ class Component extends DCLogic {
       carte:'text-align:center;background:var(--cffffff,#fff);border:1px solid var(--ce6ecf3,#e6ecf3);'
         +'border-radius:14px;padding:18px 16px;box-shadow:0 2px 8px rgba(20,55,95,.045);'
         +'display:flex;flex-direction:column;align-items:center',
-      sceau:this._icoRond('file',this._teinte(i2),42),
+      sceau:this._icoRond('file',this._teinte(i2),50),
       codeStyle:'margin-top:11px;font-family:Poppins;font-size:11.5px;font-weight:700;letter-spacing:.03em;'
         +'padding:3px 11px;border-radius:999px;background:transparent;color:'+this._teinte(i2)
         +';border:1px solid '+this._teinte(i2)+'40',
@@ -11407,7 +11710,7 @@ plansView,goAbo:()=>this._go('abo'),goLogin:()=>{this.setState({authed:false,scr
       ...this._repliAuto('renseignements','Renseignements de l’épreuve','Masquer les renseignements',
         this._renseignementsComplets(active),
         [this._resumeRenseignements(active),this._renseignementsComplets(active)?'':'à compléter'].filter(Boolean).join(' · '),
-        !!(active&&(active.textIds||[]).length)),
+        !!active),
       /* Le libellé nomme AUSSI la validation : les boutons « Soumettre à
          relecture » et « Valider » vivent dans ce volet, et un volet replié
          dont le nom ne les annonce pas les rend introuvables. */
@@ -11652,6 +11955,7 @@ plansView,goAbo:()=>this._go('abo'),goLogin:()=>{this.setState({authed:false,scr
          sujet ajoute a la main) vivent DANS ce bloc : le conditionner aux
          seuls textes du corpus les rendait invisibles, donc ni relisibles
          ni modifiables, sur toute epreuve sans texte support. */
+      epOngletsVus:!!active&&(active.textIds.length>0||(active.sujets||[]).length>0||(st.epTab||'edition')!=='edition'||(active.versions||[]).length>0),
       hasSelection:!!active&&(active.textIds.length>0||(active.sujets||[]).length>0),
       emptySelection:!!active&&active.textIds.length===0&&!(active.sujets||[]).length,selectedFiches,
       activeStatusChip:this._statusChip(ep.status),activeStatusLabel:this._statusMeta(ep.status).label,
@@ -11739,6 +12043,12 @@ plansView,goAbo:()=>this._go('abo'),goLogin:()=>{this.setState({authed:false,scr
       membersView,roleOptions:this.roles,manageChip:perm.manageTeam?hidden:'margin-left:auto;font-size:11.5px;color:var(--c9aa5b5,#9aa5b5)',
       accountSwitch,
       droitsColonnes,droitsLignes,mobileTabs,
+      plusOuvert:!!st.plusOuvert,plusFermer:()=>this.setState({plusOuvert:false}),
+      plusMenu:[['Progressions','s\u00e9quences de l\u2019ann\u00e9e','calendar','progressions'],['Suivi','\u00e9ch\u00e9ances et retards','clock','suivi'],
+        ['\u00c9quipe','discussion, r\u00f4les','users','collab'],['Notifications','activit\u00e9 r\u00e9cente','bell','activite'],
+        ['Mon profil','mes classes, pr\u00e9f\u00e9rences','user','profil'],['Abonnement',meQuotaInconnu?'formule et aper\u00e7us':meRemaining+' aper\u00e7us restants','card','abo']]
+        .concat(perm.admin?[['Administration','\u00e9tablissement, membres','lock','admin']]:[])
+        .map(x=>({label:x[0],sub:x[1],icon:this._ico3d(x[2],38),go:()=>{this.setState({plusOuvert:false});this._go(x[3]);}})),
       importBtnStyle:perm.importer
         ?'background:var(--cffffff,#fff);border:1.5px solid var(--cbcd9f2,#bcd9f2);color:var(--c1a72bb,#1a72bb);padding:9px 16px;font-size:12.5px;cursor:pointer;border-radius:8px;font-weight:700;font-family:Poppins'
         :hidden,
@@ -12063,7 +12373,7 @@ plansView,goAbo:()=>this._go('abo'),goLogin:()=>{this.setState({authed:false,scr
       assistOuvert:st.assistOuvert,
       assistToggle:()=>this.setState({assistOuvert:!st.assistOuvert,panierOpen:false,chatOpen:false}),
       assistFermer:()=>this.setState({assistOuvert:false}),
-      assistIcon:this._icon('chat','var(--c5a6678,#5a6678)',18),
+      assistIcon:this._icon('sparkle','var(--c1a72bb,#1a72bb)',18),
       assistBtnStyle:perm.ia?'width:40px;height:40px;border-radius:10px;border:1px solid var(--ce6ecf3,#e6ecf3);background:var(--cffffff,#fff);display:grid;place-items:center;cursor:pointer;flex:none':hidden,
       assistSceau:this._icoRond('chat','var(--c1a72bb,#1a72bb)',36),
       assistQuota:qIA.limite<0?'Analyses illimit\u00e9es':(qIA.reste+' analyse(s) restante(s) ce mois'),
@@ -12353,7 +12663,7 @@ plansView,goAbo:()=>this._go('abo'),goLogin:()=>{this.setState({authed:false,scr
       isAdmin:ready&&st.screen==='admin',
       goAdmin:()=>{if(!perm.admin)return;this.setState({screen:'admin'},()=>window.scrollTo(0,0));},
       sbAdmin:perm.admin?sbBtn(st.screen==='admin'):hidden,
-      sbIcAdmin:this._icon('lock',sbCol(st.screen==='admin'),19),
+      sbIcAdmin:this._ico3d('lock',24)||this._icon('lock',sbCol(st.screen==='admin'),19),
       admScope:grpActif.nom+' \u00b7 groupe '+(grpActif.type==='ouvert'?'ouvert':'ferm\u00e9'),
       admScopeChip:'font-size:11.5px;font-weight:700;font-family:Poppins;color:var(--c1a72bb,#1a72bb);background:var(--ce7f1fb,#e7f1fb);padding:4px 12px;border-radius:999px',
       admTabs:[admOngl('pilotage','Pilotage','layers'),admOngl('fonctions','Fonctionnalit\u00e9s','puzzle'),admOngl('corpus','Corpus','layers'),
@@ -12454,7 +12764,23 @@ plansView,goAbo:()=>this._go('abo'),goLogin:()=>{this.setState({authed:false,scr
         this.setState({convs:nc,msgsByConv:par,convId:id,collabTab:'discussions'},
           ()=>this._persist());},
       /* --- accueil --- */
-      cardStyle,cardTitle,cardLink,statCards,workItems,resCards,homeProps,
+      cardStyle,cardTitle,cardLink,workItems,resCards,homeProps,
+      /* Un repère à zéro n'apprend rien : il ne s'affiche pas. Les épreuves à
+         terminer se lisent dans « Continuer mon travail ». Les aperçus
+         restants n'y viennent que lorsqu'ils s'épuisent ; ils se lisent sinon
+         dans le menu. */
+      ...(()=>{const u=statCards.filter((x,k)=>k===3?(!meQuotaInconnu&&x.value<=2):(k>0&&x.value>0));return{statCards:u,statsVisible:u.length?'':hidden};})(),
+      aDuTravail:workItems.length>0,aDesPropositions:homeProps.length>0,aDeLActivite:notifications.length>0,
+      aDesTaches:st.epreuves.some(e=>e&&(e.status==='relecture'||((e.status==='ajustement'||e.status==='rejete')&&e.ownerId===me.id)
+          ||(e.demande&&e.demande.etat==='attente'&&e.ownerId===me.id&&e.status==='brouillon')))
+        ||st.cours.some(c=>c.status==='relecture')||echeances.some(x=>x.jalon&&x.urgence&&x.urgence.poids<=2),
+      accGestes:[].concat(perm.creer?[
+        {label:'Composer une \u00e9preuve',sub:'avec Ambassa ou \u00e0 la main',icon:this._ico3d('file',46),
+         go:()=>this._creerEpreuve(id=>this.setState({activeId:id,screen:'composeur'},()=>window.scrollTo(0,0)))},
+        {label:'Pr\u00e9parer un cours',sub:'\u00e0 partir d\u2019un mod\u00e8le',icon:this._ico3d('book',46),
+         go:()=>this.setState({screen:'cours',coursTab:'gabarits'},()=>window.scrollTo(0,0))}]:[],[
+        {label:'Chercher un texte',sub:'dans le corpus MINESEC',icon:this._ico3d('layers',46),go:()=>this._go('liste')},
+        {label:'Voir mes s\u00e9quences',sub:'le programme semaine par semaine',icon:this._ico3d('calendar',46),go:()=>this._go('progressions')}]),
       workEmpty:workItems.length?hidden:'font-size:12.5px;color:var(--c8b97a8,#8b97a8)',
       activityEmpty:acts.length?hidden:'font-size:12.5px;color:var(--c8b97a8,#8b97a8)',
       todosEmpty:hidden,
@@ -12484,25 +12810,25 @@ plansView,goAbo:()=>this._go('abo'),goLogin:()=>{this.setState({authed:false,scr
       sbWrap:'width:'+(sbOn?'236px':'76px')+';flex:none;background:var(--sb-bg);border-right:1px solid var(--sb-border);padding:22px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto',
       sbLabelShow:sbOn?'':hidden,
       toggleSidebar:()=>this.setState({sbOpen:!sbOn}),
-      sbIcLogo:this._icon('book','var(--sb-logo-fg)',20),
-      sbIcAccueil:this._icon('home',sbCol(sbAccueilOn),19),
-      sbIcRessources:this._icon('layers',sbCol(sbResOn),19),
-      sbIcEpreuves:this._icon('file',sbCol(sbEpOn),19),
-      sbIcCours:this._icon('book',sbCol(sbCoursOn),19),
-      sbIcCollab:this._icon('users',sbCol(sbCollabOn),19),
-      sbIcChat:this._icon('chat',sbCol(false),19),
-      sbIcBell:this._icon('bell',sbCol(sbActOn),19),
-      sbIcUser:this._icon('user',sbCol(sbProfOn),19),
-      sbIcAide:this._icon('help','var(--sb-link)',18),
-      sbIcMenu:this._icon('menu','var(--c5a6678,#5a6678)',18),
+      sbIcLogo:this._ico3d('book',24)||this._icon('book','var(--sb-logo-fg)',20),
+      sbIcAccueil:this._ico3d('home',24)||this._icon('home',sbCol(sbAccueilOn),19),
+      sbIcRessources:this._ico3d('layers',24)||this._icon('layers',sbCol(sbResOn),19),
+      sbIcEpreuves:this._ico3d('file',24)||this._icon('file',sbCol(sbEpOn),19),
+      sbIcCours:this._ico3d('book',24)||this._icon('book',sbCol(sbCoursOn),19),
+      sbIcCollab:this._ico3d('users',24)||this._icon('users',sbCol(sbCollabOn),19),
+      sbIcChat:this._ico3d('chat',24)||this._icon('chat',sbCol(false),19),
+      sbIcBell:this._ico3d('bell',24)||this._icon('bell',sbCol(sbActOn),19),
+      sbIcUser:this._ico3d('user',24)||this._icon('user',sbCol(sbProfOn),19),
+      sbIcAide:this._ico3d('help',24)||this._icon('help','var(--sb-link)',18),
+      sbIcMenu:this._ico3d('menu',24)||this._icon('menu','var(--c5a6678,#5a6678)',18),
       topIcSearch:this._icon('search','var(--c9aa5b5,#9aa5b5)',17),
       topIcPlus:this._icon('plus','var(--cffffff,#ffffff)',17),
       sbAccueil:sbBtn(sbAccueilOn),sbRessources:sbBtn(sbResOn),sbEpreuves:sbBtn(sbEpOn),
       sbCours:sbBtn(sbCoursOn),sbCollab:sbBtn(sbCollabOn),sbMessages:sbBtn(false),
-      sbProgressions:sbBtn(st.screen==='progressions'),sbIcProg:this._icon('calendar',sbCol(st.screen==='progressions'),19),
+      sbProgressions:sbBtn(st.screen==='progressions'),sbIcProg:this._ico3d('calendar',24)||this._icon('calendar',sbCol(st.screen==='progressions'),19),
       goProgressions:()=>this._go('progressions'),isProgressions:ready&&st.screen==='progressions',
       goSuivi:()=>this._go('suivi'),isSuivi:ready&&st.screen==='suivi',
-      sbSuivi:sbBtn(st.screen==='suivi'),sbIcSuivi:this._icon('clock',sbCol(st.screen==='suivi'),19),
+      sbSuivi:sbBtn(st.screen==='suivi'),sbIcSuivi:this._ico3d('clock',24)||this._icon('clock',sbCol(st.screen==='suivi'),19),
       sbNotifs:sbBtn(sbActOn),sbProfil:sbBtn(sbProfOn),
       msgCount:nbMsg,notifCount:nbNotif,
       sbMsgBadge:sbBadge(nbMsg),sbNotifBadge:sbBadge(nbNotif),
