@@ -5,6 +5,13 @@
 - `db.php` : `pwdAt` et `secours.at` empêchent une copie admin antérieure de ramener l'ancien état. Banc : `banc_oubli.cjs`.
 - **Atelier** : l'index du répertoire reste sur l'appareil (Cache API `vrt-atelier-index`, un par compte) ; l'ouverture part de lui, le serveur le met à jour en silence (`_indexGarde`, `_rafraichit`). Phrase « Les textes arrivent du serveur » retirée.
 
+## Corpus libre : types relus, phrases répétées (29/12/2026, branche corpus-types)
+
+- `tools/corpus_types.json` : 139 fiches changent de type (poèmes, scènes, récits rangés sous « injonctif » ou « explicatif »). Appliquée et contrôlée par `tools/preciser_corpus.cjs`. Le module, l'axe ou la séquence ne bougent pas.
+- INJONCTIF passe de 80 à 13 fiches, dont 6 douteuses : 236, 269, 739, 746, 752, 768. Le corpus libre MANQUE de vrais textes injonctifs.
+- Relus en entier : INJONCTIF et EXPLICATIF. Les autres types : seulement les fiches repérées par des indices.
+- `tools/questions_corpus.py --seules 12,45` recompose quelques fiches ; une phrase citée ne sert plus deux fois en compréhension et langue.
+
 ## Corpus libre : des questions qui partent du texte (28/12/2026, branche corpus-questions)
 
 - `tools/questions_corpus.py` (spaCy) : 939 fiches. Gardées : la question d'ensemble et le sujet d'écriture (il suit le module). Remplacées : compréhension 2 et 3, langue 1 et 2, qui citent le passage. Lettres et contractions non touchées. Toujours 3 + 3 questions (points mémorisés par rang).
@@ -12,7 +19,6 @@
 - `tests/banc_questions_corpus.cjs` (CI) : chaque citation doit être dans son texte.
 - 26 titres de plus dans `corpus_attributions.json`. Restent à trancher : 286, 700, 724, 826, 843, 857, 901.
 - Les questions des textes libres ne s'affichaient NULLE PART (l'index ne les porte pas, `_partiel:false` empêchait de les demander). `_sansQuestions` les fait chercher à l'ouverture de la fiche, à l'ajout et à la réouverture d'une épreuve.
-- Le `type` de certaines fiches reste discutable (récits classés INJONCTIF ou DIALOGUE) : non traité.
 
 ## Corpus libre : auteurs et œuvres rétablis (28/12/2026, branche corpus-attributions)
 
