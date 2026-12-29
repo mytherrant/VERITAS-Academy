@@ -345,6 +345,142 @@ if (in_array($action, ['connexion', 'moi', 'progression'], true) && $method === 
     cpt_out($rep);
 }
 
+/* ── MOT DE PASSE OUBLIÉ, SANS PERSONNE AU CENTRE (29/12/2026) ─────────────
+     POST ?action=oubli          {login}                          → {dem} : un code part
+     POST ?action=oubli_valider  {dem, code, password, compte?}   → mot de passe changé
+   Avant : un lien WhatsApp vers le centre, donc rien si personne ne répond.
+   La preuve est le TÉLÉPHONE (ou l'adresse) DÉJÀ inscrit sur le compte : le
+   numéro saisi sert à retrouver un compte, jamais à choisir où part le code.
+   Code à 6 chiffres, 15 minutes, 5 essais, un seul usage ; 4 demandes par jour
+   et par numéro ; plafond de SMS par jour pour tout le site. Seule l'empreinte
+   du code est gardée. Les comptes d'administration ne passent PAS par ici
+   (vrt_find_account ne les voit pas) : leur preuve reste la clé de synchro. */
+const OUB_DUREE = 900, OUB_ESSAIS = 5, OUB_JOUR = 4, OUB_SMS_JOUR = 200;
+function oub_dossier(): string {
+    $d = __DIR__ . '/data/_oubli';
+    if (!is_dir($d)) @mkdir($d, 0750, true);
+    if (!is_file($d . '/.htaccess')) @file_put_contents($d . '/.htaccess', "Require all denied\n");
+    return $d;
+}
+function oub_tel9(string $t): string { $n = vrt_notify_tel($t); return $n === '' ? '' : substr($n, -9); }
+/** Contacts inscrits : pour un élève du centre, ceux de sa fiche (le parent d'abord). */
+function oub_contacts(array $acc, string $type, array $db): array {
+    $tels = [(string) ($acc['tel'] ?? '')]; $mail = (string) ($acc['email'] ?? '');
+    if ($type === 'eleve') {
+        foreach ((array) ($db['students'] ?? []) as $s) {
+            if (!is_array($s) || (string) ($s['id'] ?? '') === '' || (string) $s['id'] !== (string) ($acc['eid'] ?? '')) continue;
+            $tels = [(string) ($s['ptel'] ?? ''), (string) ($s['tel'] ?? ''), $tels[0]];
+            if ($mail === '') $mail = (string) ($s['email'] ?? '');
+            break;
+        }
+    }
+    return ['tels' => array_values(array_unique(array_filter(array_map('oub_tel9', $tels)))),
+            'mail' => filter_var($mail, FILTER_VALIDATE_EMAIL) ? $mail : ''];
+}
+/** Compteur du jour ; vrai si le plafond est atteint. */
+function oub_plafond(string $cle, int $max): bool {
+    $f = oub_dossier() . '/n_' . date('Ymd') . '_' . substr(hash('sha256', $cle), 0, 24) . '.txt';
+    $fp = @fopen($f, 'c+'); if (!$fp || !flock($fp, LOCK_EX)) return true;
+    $n = (int) stream_get_contents($fp);
+    if ($n < $max) { ftruncate($fp, 0); rewind($fp); fwrite($fp, (string) ($n + 1)); }
+    flock($fp, LOCK_UN); fclose($fp);
+    return $n >= $max;
+}
+function oub_empreinte(string $dem, string $code): string { return hash_hmac('sha256', 'oubli|' . $dem . '|' . $code, VRT_HMAC_KEY); }
+
+if ($action === 'oubli' && $method === 'POST') {
+    if (vrt_rate_exceeded('compte_oubli', 12)) cpt_out(['ok' => false, 'raison' => 'debit', 'error' => 'Trop de demandes : réessayez dans une minute.']);
+    $in = cpt_corps(2048);
+    $login = trim((string) ($in['login'] ?? ''));
+    if ($login === '' || strlen($login) > 64) cpt_out(['ok' => false, 'raison' => 'saisie', 'error' => 'Écrivez votre identifiant, votre matricule ou votre numéro.']);
+    $db = vrt_load_db();
+    if (!is_array($db)) cpt_out(['ok' => false, 'raison' => 'base', 'error' => 'Service momentanément indisponible'], 503);
+    require_once __DIR__ . '/_notify_lib.php';
+    foreach ((array) glob(oub_dossier() . '/*.{json,txt}', GLOB_BRACE) as $v) if ((int) @filemtime($v) < time() - 172800) @unlink($v);
+
+    $comptes = []; $tel = ''; $mail = '';
+    $t = vrt_find_account($db, $login);
+    if ($t) {
+        $ct = oub_contacts($t['acc'], (string) $t['type'], $db);
+        $comptes = [(string) $t['acc']['user']]; $tel = $ct['tels'][0] ?? ''; $mail = $ct['mail'];
+    } elseif (($n9 = oub_tel9($login)) !== '') {
+        // Le numéro d'une famille peut porter plusieurs comptes : on choisira APRÈS le code.
+        foreach (['studentAccounts' => 'eleve', 'visitorAccounts' => 'visiteur'] as $coll => $type) {
+            foreach ((array) ($db[$coll] ?? []) as $a) {
+                if (!is_array($a) || empty($a['user']) || ($a['statut'] ?? '') === 'suspendu' || count($comptes) >= 8) continue;
+                if (in_array($n9, oub_contacts($a, $type, $db)['tels'], true)) $comptes[] = (string) $a['user'];
+            }
+        }
+        if ($comptes) $tel = $n9;
+    }
+    $dem = bin2hex(random_bytes(16));
+    // Compte inconnu : même réponse qu'un envoi réussi.
+    if (!$comptes) cpt_out(['ok' => true, 'dem' => $dem]);
+    $echec = ['ok' => false, 'raison' => 'envoi', 'error' => 'Le code n’a pas pu partir.'];
+    if ($tel === '' && $mail === '') cpt_out($echec);
+    if (oub_plafond('cible|' . ($tel !== '' ? $tel : strtolower($mail)), OUB_JOUR)) cpt_out(['ok' => false, 'raison' => 'plafond', 'error' => 'Trop de codes demandés aujourd’hui. Utilisez le dernier reçu, ou réessayez demain.']);
+
+    $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+    $f = oub_dossier() . '/' . $dem . '.json';
+    if (@file_put_contents($f, json_encode(['h' => oub_empreinte($dem, $code), 'c' => $comptes, 'exp' => time() + OUB_DUREE, 'n' => 0]), LOCK_EX) === false) cpt_out(['ok' => false, 'raison' => 'base', 'error' => 'Service momentanément indisponible'], 503);
+    $noms = implode(', ', array_slice($comptes, 0, 3));
+    $parti = false; $motif = '';
+    if ($tel !== '' && !oub_plafond('sms-du-site', OUB_SMS_JOUR)) {
+        $r = vrt_notify_envoyer(['tel' => '237' . $tel, 'mail' => '', 'ref' => 'OUBLI' . $dem,
+            'texte' => 'VÉRITAS : ' . $code . ' est votre code pour changer de mot de passe (valable 15 minutes). Identifiant : ' . $noms . '. Ne le donnez à personne.',
+            'sms'   => vrt_notify_sans_accents('VERITAS : ' . $code . ' est votre code pour changer de mot de passe (15 min). Identifiant : ' . $noms . '. Ne le donnez a personne.')]);
+        $parti = !empty($r['ok']); $motif = (string) ($r['msg'] ?? '');
+    }
+    if ($mail !== '' && function_exists('mail')) {
+        $de = defined('VRT_NOTIFY_FROM') ? (string) VRT_NOTIFY_FROM : 'no-reply@veritas-school.com';
+        $corps = "Bonjour,\r\n\r\nVotre code pour changer de mot de passe : " . $code . "\r\nIl est valable 15 minutes. Identifiant : " . $noms . ".\r\n\r\nVous n'avez rien demandé ? Ignorez ce message : votre mot de passe ne change pas.\r\n\r\nCentre VÉRITAS, veritas-school.com\r\n";
+        $m = @mail($mail, '=?UTF-8?B?' . base64_encode('Votre code VÉRITAS') . '?=', $corps, "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\nFrom: =?UTF-8?B?" . base64_encode('Centre VÉRITAS') . "?= <$de>\r\n", '-f' . $de);
+        $parti = $parti || $m;
+    }
+    vrt_notify_log('[OUBLI] envoi=' . ($parti ? 'ok' : 'echec ' . substr($motif, 0, 200)));   // ni code, ni numéro
+    if (!$parti) { @unlink($f); cpt_out($echec); }
+    cpt_out(['ok' => true, 'dem' => $dem]);
+}
+
+if ($action === 'oubli_valider' && $method === 'POST') {
+    if (vrt_rate_exceeded('compte_oubli_v', 20)) cpt_out(['ok' => false, 'raison' => 'debit', 'error' => 'Trop d’essais : réessayez dans une minute.']);
+    $in = cpt_corps(2048);
+    $dem = (string) ($in['dem'] ?? ''); $code = (string) preg_replace('/\D+/', '', (string) ($in['code'] ?? '')); $mdp = (string) ($in['password'] ?? '');
+    if (strlen($mdp) < 6 || strlen($mdp) > 200) cpt_out(['ok' => false, 'raison' => 'saisie', 'error' => 'Mot de passe : 6 caractères au moins.']);
+    $faux = ['ok' => false, 'raison' => 'code', 'error' => 'Code incorrect ou expiré. Vérifiez-le, ou demandez-en un autre.'];
+    if (!preg_match('/^[a-f0-9]{32}$/', $dem) || strlen($code) !== 6) cpt_out($faux);
+    $f = oub_dossier() . '/' . $dem . '.json';
+    $fo = is_file($f) ? @fopen($f, 'r+') : false;
+    if (!$fo || !flock($fo, LOCK_EX)) cpt_out($faux);
+    $o = json_decode((string) stream_get_contents($fo), true);
+    if (!is_array($o) || (int) $o['exp'] < time() || (int) $o['n'] >= OUB_ESSAIS) { @unlink($f); cpt_out($faux); }
+    $ecrire = function (array $o) use ($fo): void { ftruncate($fo, 0); rewind($fo); fwrite($fo, (string) json_encode($o)); fflush($fo); };
+    if (!hash_equals((string) $o['h'], oub_empreinte($dem, $code))) { $o['n']++; $ecrire($o); cpt_out($faux); }
+    $qui = (string) ($in['compte'] ?? '');
+    if ($qui === '' && count($o['c']) === 1) $qui = (string) $o['c'][0];
+    if (!in_array($qui, $o['c'], true)) cpt_out(['ok' => false, 'raison' => 'choix', 'comptes' => $o['c'], 'error' => 'Plusieurs comptes utilisent ce numéro. Choisissez le vôtre.']);
+
+    $fp = @fopen($DB_FILE, 'c+');
+    if (!$fp || !flock($fp, LOCK_EX) || ($fp = vrt_db_suivre($fp, $DB_FILE)) === false) cpt_out(['ok' => false, 'raison' => 'base', 'error' => 'Service momentanément indisponible'], 503);
+    $db = json_decode((string) stream_get_contents($fp), true); $fait = false;
+    foreach (['studentAccounts', 'visitorAccounts'] as $coll) {
+        foreach ((array) ($db[$coll] ?? []) as $i => $a) {
+            if (!is_array($a) || strtolower((string) ($a['user'] ?? '')) !== strtolower($qui) || ($a['statut'] ?? '') === 'suspendu') continue;
+            $ms = (int) round(microtime(true) * 1000);
+            $db[$coll][$i]['pwd'] = vrt_hash_bcrypt($mdp);
+            $db[$coll][$i]['pwdAt'] = $ms;                                   // db.php : une copie admin plus ancienne ne le défait pas
+            $db[$coll][$i]['tokenVer'] = (int) ($a['tokenVer'] ?? 0) + 1;    // les autres appareils sont déconnectés
+            $db['lastModified'] = $ms; $fait = true; break 2;
+        }
+    }
+    $enc = $fait ? json_encode($db, JSON_UNESCAPED_UNICODE) : false;
+    if ($enc !== false) { ftruncate($fp, 0); rewind($fp); fwrite($fp, $enc); fflush($fp); }
+    flock($fp, LOCK_UN); fclose($fp);
+    if ($enc === false) cpt_out(['ok' => false, 'raison' => 'base', 'error' => 'Le mot de passe n’a pas pu être changé. Réessayez.']);
+    @unlink($f);
+    cpt_out(['ok' => true, 'user' => $qui]);
+}
+
 if ($action !== 'inscription' || $method !== 'POST') {
     cpt_out(['ok' => false, 'error' => 'Action inconnue'], 400);
 }
