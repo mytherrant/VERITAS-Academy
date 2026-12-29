@@ -11765,7 +11765,7 @@ function swLR(t){
   var aide=$("lAide");
   if(aide){
     var A={
-      eleve:"Votre identifiant est votre <b>matricule</b>, remis par le centre à l'inscription. Perdu ? Écrivez-nous sur WhatsApp, il vous est renvoyé.",
+      eleve:"Votre identifiant est votre <b>matricule</b>, remis par le centre à l'inscription. <a href='/compte/#oubli'>Mot de passe oublié ?</a>",
       enseignant:"Les comptes enseignants sont <b>ouverts par le centre</b>, ils ne se créent pas en ligne. Pas encore le vôtre ? Passez par « Enseignant » ci-dessous.",
       admin:"Accès réservé à l'administration du centre.",
       superadmin:"Accès réservé à la direction.",
@@ -12138,6 +12138,22 @@ window._ouvrirConnexionAncre = function(){
       }
     }catch(e){}
     if(++essais < 7) setTimeout(poser, 220);               // ~1,5 s de vigilance
+  };
+  poser();
+};
+
+/* « /app.html?direct=1#administration » : trois touches sur le titre de /compte/
+   (29/12/2026). Même vigilance : l'amorçage de la page recouvre le formulaire. */
+window._ouvrirAdminAncre = function(){
+  var essais = 0;
+  var poser = function(){
+    try{
+      if(typeof SES !== 'undefined' && SES) return;
+      var ls = document.getElementById('LS');
+      if(!essais || (ls && getComputedStyle(ls).display === 'none')) showLogin('admin');
+      var sa = document.getElementById('ltbSA'); if(sa) sa.style.display = '';
+    }catch(e){}
+    if(++essais < 7) setTimeout(poser, 220);
   };
   poser();
 };
@@ -48360,7 +48376,7 @@ function _cagCreer(eleveId){
   // invisible depuis la vitrine, dont la loupe se contentait de naviguer vers
   // une page. Une loupe doit chercher : elle ouvre désormais cette recherche.
   var FONCTIONS = { evaluations:'showEvaluations', epreuves:'showEpreuves', annales:'showEpreuves',
-                    connexion:'_ouvrirConnexionAncre', compte:'_ouvrirConnexionAncre',
+                    connexion:'_ouvrirConnexionAncre', compte:'_ouvrirConnexionAncre', administration:'_ouvrirAdminAncre',
                     inscription:'showRegisterForm', recherche:'mRecherche',
                     // « Demander un devis » depuis la section accompagnement de
                     // l'accueil. Le formulaire existait dans la branche
@@ -48586,7 +48602,7 @@ function _cagCreer(eleveId){
          vide) — vShowSec('presentation',_,true) : le 3ᵉ argument _boot évite le
          renvoi vers la vitrine. La modale s'ouvre par-dessus ; la fermer révèle
          une vraie page, plus jamais un vide. */
-      var _MODALE_FN = { recherche:1, calendrier:1, connexion:1, compte:1, inscription:1, partenaire:1,
+      var _MODALE_FN = { recherche:1, calendrier:1, connexion:1, administration:1, compte:1, inscription:1, partenaire:1,
                          positionnement:1, progression:1, badges:1, battles:1, groupe:1, 'orientation-ia':1, ambassa:1,
                          simulateur:1, 'oeuvres-interactives':1, coaching:1, 'sujet-du-jour':1, erreurs:1, 'correction-ia':1 };
       if(_MODALE_FN[sec]){

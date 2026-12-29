@@ -1,3 +1,10 @@
+## Accès administration et mot de passe oublié (29/12/2026, branche connexion-admin)
+
+- **Triple touche** sur le titre « Se connecter » de `/compte/` → `/app.html?direct=1#administration` (`_ouvrirAdminAncre`, onglets Admin et Super visibles). Le geste était resté sur l'écran que `/compte/` remplace. Lien « Personnel du centre » retiré ; les enseignants du centre passent par le même geste, onglet Enseignant.
+- **`/compte/#oubli`** sans SMS ni WhatsApp (Jacques : trop d'attente). Deux preuves : la **clé d'appareil** (`vrt_cle`, 90 jours, remise à chaque connexion par `compte.php`, effacée par « Me déconnecter », annulée par `tokenVer`) et la **question secrète** (champ `secours`, posée à l'inscription ou dans Mon compte). 5 réponses par jour et par compte. Les comptes d'administration en sont exclus.
+- `db.php` : `pwdAt` et `secours.at` empêchent une copie admin antérieure de ramener l'ancien état. Banc : `banc_oubli.cjs`.
+- **Atelier** : l'index du répertoire reste sur l'appareil (Cache API `vrt-atelier-index`, un par compte) ; l'ouverture part de lui, le serveur le met à jour en silence (`_indexGarde`, `_rafraichit`). Phrase « Les textes arrivent du serveur » retirée.
+
 ## Corpus libre : types relus, phrases répétées (29/12/2026, branche corpus-types)
 
 - `tools/corpus_types.json` : 139 fiches changent de type (poèmes, scènes, récits rangés sous « injonctif » ou « explicatif »). Appliquée et contrôlée par `tools/preciser_corpus.cjs`. Le module, l'axe ou la séquence ne bougent pas.

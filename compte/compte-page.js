@@ -1,6 +1,6 @@
 /* Page /compte/ — connexion, inscription, abonnement, mon compte (28/12/2026).
    © 2024-2026 Jacques Miterand TAKOU (Mythe Errant).
-   Adresses : /compte/#connexion · #inscription · #inscription-enseignant · #inscription-parent
+   Adresses : /compte/#connexion · #oubli · #inscription · #inscription-enseignant · #inscription-parent
               #abonnement · #abonnement?plan=<id>[&ref=CODE] · (rien) = mon compte
    « retour=/chemin » ramène à la page d'où l'on vient (ce site seulement).
    L'argent : mêmes appels que l'Atelier (payment_camerpay.php, payment_manuel.php).
@@ -56,12 +56,70 @@
       '<label class="pw">Mot de passe<input name="p" type="password" autocomplete="current-password" required><button type="button">Afficher</button></label>' +
       '<button class="or">Me connecter</button><p class="msg ko" role="alert"></p></form>' +
       '<p>Pas encore de compte ? <button class="li" data-v="inscription">Créer mon compte gratuit</button></p>' +
-      '<p class="min"><a href="https://wa.me/' + WA + '?text=' + encodeURIComponent("Bonjour VÉRITAS, j'ai oublié mon mot de passe. Mon identifiant : ") + '" target="_blank" rel="noopener">Mot de passe oublié</a> · <a href="/app.html?direct=1#connexion">Personnel du centre et administration</a></p>';
+      '<p><button class="li" data-v="oubli">Mot de passe oublié ?</button></p>';
+    gesteAdmin($("h1"));
     voirMdp();
     $("form").onsubmit = function (e) {
       e.preventDefault(); var b = $(".or"); msg(""); occupe(b, "Connexion…");
       C.connecter(this.u.value.trim(), this.p.value).then(function (j) { occupe(b); if (j && j.ok) apres(); else msg((j && j.error) || "Connexion impossible. Réessayez."); },
         function () { occupe(b); msg("Serveur injoignable. Vérifiez votre connexion internet."); });
+    };
+  }
+
+  /* Accès administration : trois touches rapides sur le titre « Se connecter »
+     (le geste vivait sur l'ancien écran de l'App, que cette page remplace).
+     Il n'ouvre qu'un formulaire : le mot de passe reste exigé là-bas. */
+  function gesteAdmin(h) {
+    var n = 0, t = 0; h.style.cssText = "cursor:default;user-select:none;-webkit-user-select:none;touch-action:manipulation";
+    h.addEventListener("click", function () { clearTimeout(t); t = setTimeout(function () { n = 0; }, 900); if (++n >= 3) { n = 0; W.location.href = "/app.html?direct=1#administration"; } });
+  }
+
+  /* ── MOT DE PASSE OUBLIÉ : tout de suite, sans SMS ni WhatsApp ── */
+  /* Mêmes numéros que OUB_QUESTIONS (api/compte.php) : tests/banc_oubli.cjs le vérifie. */
+  var QUESTIONS = ["Quel est le prénom de votre grand-mère maternelle ?", "Où est née votre mère (village ou quartier) ?", "Quel surnom vous donnait-on enfant ?", "Quel est le nom de votre premier maître d’école ?", "Quel plat détestiez-vous étant petit ?", "Quel est votre mot secret ?"];
+  function champsSecours() {
+    return '<label>Question secrète <small>(si vous oubliez votre mot de passe)</small><select name="q">' + QUESTIONS.map(function (x, i) { return '<option value="' + (i + 1) + '">' + x + '</option>'; }).join("") + '</select></label>' +
+      '<label>Votre réponse<input name="rep" autocomplete="off" minlength="3" maxlength="60" required></label>';
+  }
+  function oubli(action, corps) { return fetch("/api/compte.php?action=" + action, { method: "POST", headers: { "Content-Type": "application/json" }, cache: "no-store", body: JSON.stringify(corps) }).then(function (r) { return r.json(); }); }
+  var NOUVEAU = '<label class="pw">Nouveau mot de passe <small>(6 caractères au moins)</small><input name="p" type="password" autocomplete="new-password" minlength="6" maxlength="200" required><button type="button">Afficher</button></label><button class="or">Changer mon mot de passe</button><p class="msg ko" role="alert"></p>';
+  function vueOubli(autre) {
+    var k = autre === true ? null : C.cle(), login = "", F;
+    M.innerHTML = '<h1>Mot de passe oublié</h1>' + (k ? '<p class="ch">Ce téléphone reconnaît votre compte <b>' + esc(k.user) + '</b>. Choisissez un nouveau mot de passe.</p><form>' + NOUVEAU + '</form><p><button class="li" data-autre>Ce n’est pas mon compte</button></p>'
+      : '<p class="ch">Répondez à votre question secrète pour choisir un nouveau mot de passe.</p><form><label>Identifiant ou matricule<input name="u" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" required></label><div data-suite></div><div data-un><button class="or">Continuer</button><p class="msg ko" role="alert"></p></div></form>') +
+      '<p class="min" data-aide hidden>Essayez sur le téléphone où vous vous connectez d’habitude : il vous reconnaîtra. Sinon, <a href="https://wa.me/' + WA + '?text=' + encodeURIComponent("Bonjour VÉRITAS, j'ai oublié mon mot de passe. Mon identifiant : ") + '" target="_blank" rel="noopener">écrivez au centre</a>.</p>' +
+      '<p><button class="li" data-v="connexion">Revenir à la connexion</button></p>';
+    voirMdp(); F = $("form"); if (k) $("[data-autre]").onclick = function () { vueOubli(true); };
+    function refus(b, j) {
+      occupe(b); msg((j && j.error) || "Demande impossible. Réessayez.");
+      if (j && /aucune|reponse|plafond/.test(j.raison)) $("[data-aide]").hidden = false;
+    }
+    F.onsubmit = function (e) {
+      e.preventDefault(); var b = $(".or"); msg("");
+      if (!k && !login) {
+        var u = F.u.value.trim(); if (!u) return; occupe(b, "Un instant…");
+        return oubli("oubli_question", { login: u }).then(function (j) {
+          if (!j || !j.ok) return refus(b, j);
+          login = u; F.u.readOnly = true; $("[data-un]").remove(); $("[data-aide]").hidden = true;
+          $("[data-suite]").innerHTML = '<label>' + esc(j.question) + '<input name="rep" autocomplete="off" maxlength="60" required></label>' + NOUVEAU; voirMdp(); F.rep.focus();
+        }).catch(function () { occupe(b); msg("Serveur injoignable. Vérifiez votre connexion internet."); });
+      }
+      var p = F.p.value; occupe(b, "Un instant…");
+      oubli("oubli_valider", k ? { cle: k.cle, password: p } : { login: login, reponse: F.rep.value, password: p }).then(function (j) {
+        if (j && j.ok) return C.connecter(j.user, p).then(function (r) { if (r && r.ok) apres(); else aller("connexion"); });
+        if (j && j.raison === "cle") { vueOubli(true); return msg(j.error); }
+        refus(b, j);
+      }).catch(function () { occupe(b); msg("Serveur injoignable. Vérifiez votre connexion internet."); });
+    };
+  }
+  /* Comptes d'avant le 29/12/2026 : ils posent leur question ici, une fois. */
+  function poserSecours() {
+    var F = $("[data-secours]"); if (!F) return;
+    F.onsubmit = function (e) {
+      e.preventDefault(); var b = F.querySelector(".or"), z = F.querySelector(".msg"); z.textContent = ""; occupe(b, "Un instant…");
+      oubli("secours", { token: C.jeton(), question: F.q.value, reponse: F.rep.value }).then(function (j) {
+        occupe(b); if (j && j.ok) { F.innerHTML = '<p class="msg ok">Question enregistrée.</p>'; C.moi(true); } else z.textContent = (j && j.error) || "Réessayez.";
+      }).catch(function () { occupe(b); z.textContent = "Serveur injoignable. Réessayez."; });
     };
   }
 
@@ -79,7 +137,7 @@
       '<label>Numéro WhatsApp <small data-petit>(celui d’un parent, pour un élève de 6ᵉ à 3ᵉ)</small><input name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="6 97 63 77 39" required></label>' +
       '<label>Identifiant <small>(lettres, chiffres, point ou tiret, sans espace)</small><input name="user" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="32" pattern="[A-Za-z0-9._\\-]{3,32}" required></label>' +
       '<label class="pw">Mot de passe <small>(6 caractères au moins)</small><input name="pwd" type="password" autocomplete="new-password" minlength="6" maxlength="200" required><button type="button">Afficher</button></label>' +
-      '<label>Code ami <small>(facultatif)</small><input name="ami" maxlength="32" autocapitalize="characters" value="' + esc(codeAmi()) + '"></label>' +
+      champsSecours() + '<label>Code ami <small>(facultatif)</small><input name="ami" maxlength="32" autocapitalize="characters" value="' + esc(codeAmi()) + '"></label>' +
       '<button class="or">Créer mon compte</button><p class="msg ko" role="alert"></p>' +
       '<p class="min">En créant votre compte, vous acceptez les <a href="/legal/cgv.html" target="_blank" rel="noopener">conditions générales de vente</a> et la <a href="/legal/confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</p></form>' +
       '<p>Déjà un compte ? <button class="li" data-v="connexion">Je me connecte</button></p>' +
@@ -99,7 +157,7 @@
       e.preventDefault(); if (F.dataset.enCours) return;
       var tel = F.tel.value.replace(/\D/g, ""); if (tel.length < 9) { msg("Numéro WhatsApp incomplet."); F.tel.focus(); return; }
       var r = F.r.value, el = r === "eleve", sy = F.sys.value.split("_"), se = el && F.serie.required ? F.serie.value : "", cl = el ? F.cls.value : "", b = $(".or"), u = F.user.value.trim(), p = F.pwd.value;
-      var corps = { user: u, motDePasse: p, nom: F.nom.value.trim(), pre: F.pre.value.trim(), tel: F.tel.value.trim(), cls: cl, serie: se, role: r, codeParrain: net(F.ami.value) };
+      var corps = { user: u, motDePasse: p, nom: F.nom.value.trim(), pre: F.pre.value.trim(), tel: F.tel.value.trim(), question: F.q.value, reponse: F.rep.value, cls: cl, serie: se, role: r, codeParrain: net(F.ami.value) };
       if (el) corps.profil = { sys: sy[0], ens: sy[1], cls: cl, serie: se };
       if (r === "enseignant") corps.discipline = F.disc.value.trim();
       if (r === "parent") corps.childMat = F.mat.value.trim();
@@ -125,7 +183,9 @@
         (c.attente ? '<p class="msg ko">Votre inscription attend son paiement. <a href="/app.html?espace=1">La terminer</a></p>' : "") +
         '<div class="portes">' + P.map(function (p) { return '<a href="' + esc(p[0]) + '" style="--c:' + p[4] + '"><img src="/assets/3d/' + p[1] + '.webp" width="48" height="48" alt="" style="object-fit:contain"><span><b>' + p[2] + '</b><small>' + p[3] + '</small></span></a>'; }).join("") + '</div>' +
         abos(c, ens) +
+        (c.secours === false ? '<h2>Si vous oubliez votre mot de passe</h2><form data-secours>' + champsSecours() + '<button class="or">Enregistrer ma question</button><p class="msg ko" role="alert"></p></form>' : "") +
         '<p style="margin-top:34px"><button class="li" data-quitter>Me déconnecter</button></p>';
+      poserSecours();
       $("[data-quitter]").onclick = function () { C.quitter(); aller("connexion", { retour: "", plan: "" }); };
     }
     peindre(C.compte());
@@ -304,12 +364,12 @@
   var vueEnCours = "";
   function dessiner() {
     var a = adresse(), v = a.vue; clearInterval(suivi); M.className = "";
-    vueEnCours = v.split("-")[0] === "inscription" ? "inscription" : v === "abonnement" || v === "connexion" ? v : "compte";
+    vueEnCours = v.split("-")[0] === "inscription" ? "inscription" : v === "abonnement" || v === "connexion" || v === "oubli" ? v : "compte";
     /* Retour de la page de paiement (même onglet), ou commande restée ouverte. */
     if (vueEnCours === "compte" && C.jeton() && !dessiner.vu) { var o = retenu(); if (o) reprendre(o); }
     dessiner.vu = true;
-    if (vueEnCours === "connexion") vueConnexion(); else if (vueEnCours === "inscription") vueInscription(v.slice(12)); else if (vueEnCours === "abonnement") a.q.plan ? vuePaiement(a.q.plan) : vueFormules(); else vueCompte();
-    document.title = { connexion: "Se connecter", inscription: "Créer mon compte", abonnement: "Abonnement", compte: "Mon compte" }[vueEnCours] + " · VÉRITAS";
+    if (vueEnCours === "connexion") vueConnexion(); else if (vueEnCours === "oubli") vueOubli(); else if (vueEnCours === "inscription") vueInscription(v.slice(12)); else if (vueEnCours === "abonnement") a.q.plan ? vuePaiement(a.q.plan) : vueFormules(); else vueCompte();
+    document.title = { connexion: "Se connecter", oubli: "Mot de passe oublié", inscription: "Créer mon compte", abonnement: "Abonnement", compte: "Mon compte" }[vueEnCours] + " · VÉRITAS";
     W.scrollTo(0, 0);
   }
   function reprendre(o) { fetch("/api/payment_camerpay.php?action=status&ref=" + encodeURIComponent(o.ref), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { if (String(j.status).toLowerCase() === "paid") { oublier(); C.moi(true).then(function () { if (vueEnCours === "compte") vueCompte(); }); } }).catch(function () { }); }

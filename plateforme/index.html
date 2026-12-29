@@ -44,7 +44,7 @@
 <script defer src="./conformite.js?v=582339b2"></script>
 <script defer src="./exercices.js?v=4cde4eaa"></script>
 <script defer src="./texte.js?v=43fa1e84"></script>
-<script defer src="/assets/compte.js?v=20261228a"></script>
+<script defer src="/assets/compte.js?v=20261229a"></script>
 <script defer src="./support.js?v=9c859a28"></script>
 <!-- MODULES À LA DEMANDE (28/12/2026). Composer avec Ambassa, exporter en
      Word, importer un fichier et les progressions n'ont rien à faire dans le
@@ -5246,20 +5246,30 @@ class Component extends DCLogic {
          l'enseignant qui arrive du repertoire ouvert devant lui.
          L'ecran d'acces ne reste que pour deux cas : serveur injoignable,
          ou plafond quotidien d'ouvertures atteint pour cette connexion. */
+      const serveur=fini=>{
       if(!this._jeton()){
         this._tr('accès libre');
         this.setState({corpusEtat:'Ouverture de votre accès…'});
         this._ouvrirInvite(ok=>{
           if(!ok){this._tr('accès libre refusé');
+            if(this.state.ready)return;          // déjà ouvert avec l'index gardé
             this._allerConnexion({accesMsg:this._inviteErr||''});return;}
-          this._chargerCorpus(boot);
+          this._chargerCorpus(fini);
         });
         return;
       }
       /* Le corpus vient du SERVEUR, sous condition de droit. Le fichier en
          clair n'existe qu'en developpement : s'il repond, on l'utilise ; sinon
          on affiche le mur d'abonnement plutot qu'un ecran vide. */
-      this._chargerCorpus(boot);
+      this._chargerCorpus(fini);
+      };
+      this._indexGarde(j=>{
+        if(!j){serveur(boot);return;}
+        try{this._poserIndex(j);boot();}catch(e){serveur(boot);return;}
+        this._rafraichit=true;
+        this.setState({corpusSource:'serveur',corpusDroit:j.droit||null,corpusPalier:j.palier||'',corpusPlafonds:j.plafonds||null,corpusLibres:j.libres||0});
+        serveur(()=>{const n=this._installerBase();this.setState({ready:n>0});});
+      });
     }
   }
   /* Le theme vit sur <html> : les variables CSS sont declarees sur :root,
@@ -5341,6 +5351,37 @@ class Component extends DCLogic {
      est partie et retombee en 401 sans rien dire » — deux pannes qui
      donnaient le meme ecran muet. */
   _tr(x){try{(this._trace=this._trace||[]).push(x);}catch(e){}}
+  _poserIndex(j){
+    window.MINESEC_CORPUS=j.textes.map(t=>{
+          const libre=(t.src==='libre');
+          return Object.assign({},t,{
+            src:t.src||'minesec',
+            text:t.extrait||'',
+            _partiel:!libre,
+            _libre:libre?true:(t.libre!==false)});});
+  }
+  /* ═══ PLUS D'ATTENTE À LA DEUXIÈME VISITE (29/12/2026) ═══
+     « Trop de temps d'attente » (Jacques). L'index reste sur l'appareil, un par
+     compte : l'Atelier s'ouvre avec lui, puis le serveur le met à jour en
+     silence. L'index n'ouvre aucun droit : les textes entiers se demandent
+     toujours au serveur. Navigateur sans Cache API : chargement habituel. */
+  _cleIndex(){
+    let u='invite';
+    try{if(this._jeton()&&!this._estInvite())u=JSON.parse(atob(this._jeton().split('.')[0].replace(/-/g,'+').replace(/_/g,'/'))).u||'';}catch(e){u='';}
+    return u?'/plateforme/_index?u='+encodeURIComponent(String(u).toLowerCase()):'';
+  }
+  _garderIndex(j){
+    try{const k=this._cleIndex();if(k&&typeof caches!=='undefined')
+      caches.open('vrt-atelier-index').then(c=>c.put(k,new Response(JSON.stringify(j)))).catch(()=>{});}catch(e){}
+  }
+  _indexGarde(cb){
+    const k=this._cleIndex();
+    if(!k||typeof caches==='undefined'){cb(null);return;}
+    let fait=false;const rendre=j=>{if(fait)return;fait=true;cb(j);};
+    setTimeout(()=>rendre(null),1500);          // un stockage lent ne doit pas retarder le serveur
+    caches.open('vrt-atelier-index').then(c=>c.match(k)).then(r=>r?r.json():null)
+      .then(j=>rendre(j&&Array.isArray(j.textes)&&j.textes.length?j:null)).catch(()=>rendre(null));
+  }
   _chargerCorpus(fini){
     this._tr('requête');
     /* Marqueur lu par _reparerAttente() : il repond a la seule question qui
@@ -5435,13 +5476,10 @@ class Component extends DCLogic {
            déclencherait 1 014 requêtes de complétion pour aller rechercher
            un contenu déjà en mémoire — et LWS bannit l'IP à six mauvaises
            requêtes par minute. */
-        window.MINESEC_CORPUS=j.textes.map(t=>{
-          const libre=(t.src==='libre');
-          return Object.assign({},t,{
-            src:t.src||'minesec',
-            text:t.extrait||'',
-            _partiel:!libre,
-            _libre:libre?true:(t.libre!==false)});});
+        const garde=this._rafraichit?new Map((this.base||[]).filter(f=>!f._partiel&&!f._libre).map(f=>[f.n,f])):null;
+        this._rafraichit=false;this._poserIndex(j);this._garderIndex(j);
+        /* Mise à jour en silence : un texte déjà ouvert en entier le reste. */
+        if(garde&&garde.size)window.MINESEC_CORPUS=window.MINESEC_CORPUS.map(f=>garde.get(f.n)||f);
         etat('Mise en page du répertoire…',true);
         /* `fini` est appele HORS de la chaine : sinon une exception du rendu
            serait prise pour un echec reseau et declencherait le repli local,
@@ -12565,7 +12603,7 @@ plansView,goAbo:()=>this._go('abo'),goLogin:()=>{if(!this._estInvite()){this._po
             ?'Votre période d’essai est terminée'
             :'Corpus indisponible')
         :'Chargement du répertoire…',
-      corpusMsg:st.corpusErr||'Les textes arrivent du serveur. Un instant.',
+      corpusMsg:st.corpusErr||'',
       corpusActionLabel:(st.corpusDroit&&st.corpusDroit.ok===false)?'Voir les abonnements':'Réessayer',
       corpusActionStyle:st.corpusErr
         ?'margin-top:18px;background:var(--c1a72bb,#1a72bb);color:var(--cffffff,#fff);border:none;padding:11px 22px;font-size:13px;font-weight:700;font-family:Poppins;border-radius:10px;cursor:pointer'

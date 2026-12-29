@@ -9,7 +9,7 @@
    entre appareils (liste fermée ; « Mes notes » et les codes restent ici). */
 (function () {
   "use strict";
-  var W = window, D = document, K = "vrt_app_jeton", P = "vrt_compte", API = "/api/compte.php?action=";
+  var W = window, D = document, K = "vrt_app_jeton", P = "vrt_compte", CLE = "vrt_cle", API = "/api/compte.php?action=";
   if (W.VRT_COMPTE) return;
   function ls(k) { try { return W.localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function pose(k, v) { try { if (v == null || v === "") W.localStorage.removeItem(k); else W.localStorage.setItem(k, v); } catch (e) { } }
@@ -42,7 +42,7 @@
   }
   /* Quitter = partout. Le jeton d'invité de l'Atelier (« inv. ») n'est pas un compte : il reste. */
   function quitter() {
-    pose(K, null); pose(P, null); poseS("_vrtCT", ""); poseS("VERITAS_SES", "");
+    pose(K, null); pose(P, null); pose(CLE, null); poseS("_vrtCT", ""); poseS("VERITAS_SES", "");
     if (ls("minesec_token").slice(0, 4) !== "inv.") pose("minesec_token", null);
     dire();
   }
@@ -52,7 +52,7 @@
     return fetch(API + action, o).then(function (r) { return r.json(); });
   }
   function recu(j) {
-    if (j && j.ok) { poser(j.token, j.compte); return j; }
+    if (j && j.ok) { poser(j.token, j.compte); if (j.cle) pose(CLE, j.cle); return j; }
     if (j && j.raison === "session") { pose(K, null); pose(P, null); poseS("_vrtCT", ""); dire(); }
     return j;
   }
@@ -66,6 +66,9 @@
     enVol = demander("moi", { token: t }).then(recu).then(function () { enVol = null; return compte(); }, function () { enVol = null; return compte(); });
     return enVol;
   }
+  /* Clé d'appareil : reste après l'expiration de la session, pour changer un mot de
+     passe oublié sans message. Ne donne accès à rien d'autre ; « quitter » l'efface. */
+  function cle() { var t = ls(CLE); return valable(t) ? { cle: t, user: String(charge(t).u) } : null; }
   function connecter(login, mdp) { return demander("connexion", { login: login, password: mdp }).then(recu); }
 
   /* Classe du compte (« 1ère », « A4 (Lettres-Langues) ») → classe d'Apprendre (« 1re A »). */
@@ -114,7 +117,7 @@
   }
   function bientot() { if (!jeton()) return; clearTimeout(timer); timer = setTimeout(synchroniser, 8000); }
 
-  W.VRT_COMPTE = { jeton: jeton, utilisateur: utilisateur, compte: compte, poser: poser, quitter: quitter, moi: moi, connecter: connecter,
+  W.VRT_COMPTE = { jeton: jeton, utilisateur: utilisateur, compte: compte, poser: poser, quitter: quitter, moi: moi, connecter: connecter, cle: cle,
     classeApprendre: classeApprendre, synchroniser: synchroniser, bientot: bientot };
 
   /* ── DANS APPRENDRE : la pastille, puis la progression ───────────────── */

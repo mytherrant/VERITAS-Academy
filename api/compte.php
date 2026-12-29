@@ -211,6 +211,7 @@ function cpt_profil(array $acc, string $type, array $db): array {
         'attente' => (($acc['statut'] ?? '') === 'en_attente_paiement'),
         'plans'   => $plans,
         'classes' => array_keys(vrt_classes_compte($acc)),
+        'secours' => !empty($acc['secours']),
     ];
 }
 
@@ -296,6 +297,114 @@ function cpt_prog_fusion(array $a, array $b): array {
     return $o;
 }
 
+/* ── MOT DE PASSE OUBLIÉ, SUR-LE-CHAMP (29/12/2026) ────────────────────────
+   Jacques : ni WhatsApp (le centre peut être absent), ni SMS (trop d'attente).
+   Deux preuves, sans aucun message :
+     • LE TÉLÉPHONE : à chaque connexion, le serveur remet une clé signée que
+       l'appareil garde 90 jours. Elle ne sert qu'à changer le mot de passe de CE
+       compte ; « Me déconnecter » l'efface, tout changement l'annule (tokenVer).
+     • LA QUESTION SECRÈTE choisie à l'inscription ou dans « Mon compte ».
+     POST ?action=oubli_question {login}                    → {question}
+     POST ?action=oubli_valider  {password, cle}            → mot de passe changé
+                                 {password, login, reponse} → idem
+     POST ?action=secours        {token, question, reponse} → question enregistrée
+   Cinq réponses par jour et par compte. Les comptes d'administration ne passent
+   PAS par ici : leur preuve reste la clé de synchronisation. */
+const OUB_QUESTIONS = [1 => 'Quel est le prénom de votre grand-mère maternelle ?', 2 => 'Où est née votre mère (village ou quartier) ?',
+    3 => 'Quel surnom vous donnait-on enfant ?', 4 => 'Quel est le nom de votre premier maître d’école ?',
+    5 => 'Quel plat détestiez-vous étant petit ?', 6 => 'Quel est votre mot secret ?'];
+const OUB_JOUR = 5, OUB_CLE = 7776000;
+function oub_norme($v): string {
+    require_once __DIR__ . '/_notify_lib.php';
+    return substr((string) preg_replace('/[^a-z0-9]/', '', strtolower(vrt_notify_sans_accents((string) $v))), 0, 60);
+}
+/** Champ `secours` du compte, ou null si la saisie ne vaut rien. */
+function oub_secours($question, $reponse): ?array {
+    $q = (int) $question; $r = is_string($reponse) ? oub_norme($reponse) : '';
+    return isset(OUB_QUESTIONS[$q]) && strlen($r) >= 3 ? ['q' => $q, 'h' => vrt_hash_bcrypt($r), 'at' => (int) round(microtime(true) * 1000)] : null;
+}
+function oub_cle(array $acc): string {
+    $b = vrt_b64url_encode((string) json_encode(['u' => (string) $acc['user'], 'v' => (int) ($acc['tokenVer'] ?? 0), 'exp' => time() + OUB_CLE], JSON_UNESCAPED_UNICODE));
+    return $b . '.' . vrt_b64url_encode(hash_hmac('sha256', 'cle-appareil|' . $b, VRT_HMAC_KEY, true));
+}
+function oub_cle_compte(string $cle, array $db): ?array {
+    $p = explode('.', $cle);
+    if (count($p) !== 2 || !hash_equals(vrt_b64url_encode(hash_hmac('sha256', 'cle-appareil|' . $p[0], VRT_HMAC_KEY, true)), $p[1])) return null;
+    $c = json_decode(vrt_b64url_decode($p[0]), true);
+    if (!is_array($c) || (int) ($c['exp'] ?? 0) < time()) return null;
+    $t = vrt_find_account($db, (string) ($c['u'] ?? ''));
+    return $t && ($t['acc']['statut'] ?? '') !== 'suspendu' && (int) ($t['acc']['tokenVer'] ?? 0) === (int) ($c['v'] ?? -1) ? $t['acc'] : null;
+}
+/** Compte l'essai du jour ; vrai si le plafond est déjà atteint. */
+function oub_plafond(string $user): bool {
+    $d = __DIR__ . '/data/_oubli';
+    if (!is_dir($d)) @mkdir($d, 0750, true);
+    if (!is_file($d . '/.htaccess')) @file_put_contents($d . '/.htaccess', "Require all denied\n");
+    foreach ((array) glob($d . '/*.txt') as $v) if ((int) @filemtime($v) < time() - 172800) @unlink($v);
+    $fp = @fopen($d . '/' . date('Ymd') . '_' . hash('sha256', strtolower($user)) . '.txt', 'c+');
+    if (!$fp || !flock($fp, LOCK_EX)) return true;
+    $n = (int) stream_get_contents($fp);
+    if ($n < OUB_JOUR) { ftruncate($fp, 0); rewind($fp); fwrite($fp, (string) ($n + 1)); }
+    flock($fp, LOCK_UN); fclose($fp);
+    return $n >= OUB_JOUR;
+}
+/** Écrit des champs sur UN compte, base relue sous verrou. */
+function oub_ecrire(string $f, string $user, callable $champs): bool {
+    $fp = @fopen($f, 'c+');
+    if (!$fp || !flock($fp, LOCK_EX) || ($fp = vrt_db_suivre($fp, $f)) === false) return false;
+    $db = json_decode((string) stream_get_contents($fp), true); $enc = false;
+    foreach (['studentAccounts', 'visitorAccounts'] as $coll) {
+        foreach ((array) ($db[$coll] ?? []) as $i => $a) {
+            if (!is_array($a) || strtolower((string) ($a['user'] ?? '')) !== strtolower($user) || ($a['statut'] ?? '') === 'suspendu') continue;
+            $db[$coll][$i] = $champs($a) + $a;
+            $db['lastModified'] = (int) round(microtime(true) * 1000);
+            $enc = json_encode($db, JSON_UNESCAPED_UNICODE); break 2;
+        }
+    }
+    if ($enc !== false) { ftruncate($fp, 0); rewind($fp); fwrite($fp, $enc); fflush($fp); }
+    flock($fp, LOCK_UN); fclose($fp);
+    return $enc !== false;
+}
+
+if (in_array($action, ['oubli_question', 'oubli_valider', 'secours'], true) && $method === 'POST') {
+    if (vrt_rate_exceeded('compte_oubli', 20)) cpt_out(['ok' => false, 'raison' => 'debit', 'error' => 'Trop d’essais : réessayez dans une minute.']);
+    $in = cpt_corps(4096);
+    $db = vrt_load_db();
+    if (!is_array($db)) cpt_out(['ok' => false, 'raison' => 'base', 'error' => 'Service momentanément indisponible'], 503);
+    $panne = ['ok' => false, 'raison' => 'base', 'error' => 'L’enregistrement a échoué. Réessayez.'];
+
+    if ($action === 'secours') {
+        $t = vrt_verify_token((string) ($in['token'] ?? ''), $db);
+        if (!$t) cpt_out(['ok' => false, 'raison' => 'session', 'error' => 'Session expirée : reconnectez-vous.']);
+        $s = oub_secours($in['question'] ?? 0, $in['reponse'] ?? '');
+        if (!$s) cpt_out(['ok' => false, 'raison' => 'saisie', 'error' => 'Réponse trop courte : 3 lettres au moins.']);
+        cpt_out(oub_ecrire($DB_FILE, (string) $t['acc']['user'], function () use ($s) { return ['secours' => $s]; }) ? ['ok' => true] : $panne);
+    }
+
+    $cle = (string) ($in['cle'] ?? ''); $acc = null;
+    if ($action === 'oubli_valider') {
+        $mdp = (string) ($in['password'] ?? '');
+        if (strlen($mdp) < 6 || strlen($mdp) > 200) cpt_out(['ok' => false, 'raison' => 'saisie', 'error' => 'Mot de passe : 6 caractères au moins.']);
+        if ($cle !== '' && !($acc = oub_cle_compte($cle, $db))) cpt_out(['ok' => false, 'raison' => 'cle', 'error' => 'Ce téléphone n’est plus reconnu. Répondez à votre question secrète.']);
+    }
+    if (!$acc) {
+        $login = trim((string) ($in['login'] ?? ''));
+        $t = $login !== '' && strlen($login) <= 64 ? vrt_find_account($db, $login) : null;
+        if (!$t || ($t['acc']['statut'] ?? '') === 'suspendu') cpt_out(['ok' => false, 'raison' => 'inconnu', 'error' => 'Aucun compte ne porte cet identifiant. Vérifiez-le.']);
+        $s = $t['acc']['secours'] ?? null;
+        if (!is_array($s) || !isset(OUB_QUESTIONS[(int) ($s['q'] ?? 0)])) cpt_out(['ok' => false, 'raison' => 'aucune', 'error' => 'Ce compte n’a pas encore de question secrète.']);
+        if ($action === 'oubli_question') cpt_out(['ok' => true, 'question' => OUB_QUESTIONS[(int) $s['q']]]);
+        if (oub_plafond((string) $t['acc']['user'])) cpt_out(['ok' => false, 'raison' => 'plafond', 'error' => 'Trop d’essais aujourd’hui. Réessayez demain.']);
+        if (!password_verify(oub_norme($in['reponse'] ?? ''), (string) ($s['h'] ?? ''))) cpt_out(['ok' => false, 'raison' => 'reponse', 'error' => 'Ce n’est pas la bonne réponse.']);
+        $acc = $t['acc'];
+    }
+    $fait = oub_ecrire($DB_FILE, (string) $acc['user'], function (array $a) use ($mdp) {
+        return ['pwd' => vrt_hash_bcrypt($mdp), 'tokenVer' => (int) ($a['tokenVer'] ?? 0) + 1,   // les autres appareils sont déconnectés
+                'pwdAt' => (int) round(microtime(true) * 1000)];                                  // db.php : une copie admin plus ancienne ne le défait pas
+    });
+    cpt_out($fait ? ['ok' => true, 'user' => (string) $acc['user']] : $panne);
+}
+
 if (in_array($action, ['connexion', 'moi', 'progression'], true) && $method === 'POST') {
     if (vrt_rate_exceeded('compte_' . $action, $action === 'connexion' ? 40 : 240)) {
         cpt_out(['ok' => false, 'raison' => 'debit', 'error' => 'Trop de demandes depuis cette connexion : réessayez dans une minute.']);
@@ -323,6 +432,7 @@ if (in_array($action, ['connexion', 'moi', 'progression'], true) && $method === 
 
     if ($action !== 'progression') {
         $rep['compte'] = cpt_profil($acc, $type, $db);
+        $rep['cle'] = oub_cle($acc);
         cpt_out($rep);
     }
 
@@ -474,6 +584,7 @@ $acc = [
     'srvAt'      => (int) round(microtime(true) * 1000),
     'srvCreated' => true,
 ];
+if ($secours = oub_secours($in['question'] ?? 0, $in['reponse'] ?? '')) $acc['secours'] = $secours;
 if ($role === 'auteur' || $role === 'enseignant') {
     $acc['discipline'] = cpt_txt($in['discipline'] ?? '', 60);
     if ($role === 'enseignant') $acc['isTeacher'] = true;
