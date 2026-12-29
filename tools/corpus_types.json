@@ -1,0 +1,836 @@
+[
+ {
+  "n": 4,
+  "debut": "L’aube je t’aime j’ai toute la nuit dans les veines Toute la nuit je t",
+  "avant": "DESCRIPTIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 14,
+  "debut": "Qu’une funèbre brume l’ensevelisse, ou que la longue sérénité du ciel ",
+  "avant": "EXPLICATIF",
+  "apres": "DESCRIPTIF"
+ },
+ {
+  "n": 15,
+  "debut": "Je vois un groupe sur la mer. Quelle mer ? Celle de mes larmes. Mes ye",
+  "avant": "EXPLICATIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 16,
+  "debut": "Où rampait le sentier nous déployons la route ; Ce qu’un aveugle insti",
+  "avant": "EXPLICATIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 19,
+  "debut": "Vous êtes bien bon de m’avoir écrit, et votre lettre a été bien bonne ",
+  "avant": "EXPLICATIF",
+  "apres": "NARRATIF"
+ },
+ {
+  "n": 37,
+  "debut": "Un certain homme avait trois filles, Toutes trois de contraire humeur:",
+  "avant": "INJONCTIF",
+  "apres": "NARRATIF"
+ },
+ {
+  "n": 49,
+  "debut": "Ma position n’est pas tenable… je me promène avec un ver dans le cœur…",
+  "avant": "EXPLICATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 53,
+  "debut": "Coutume n'est pas ici le mot propre. Ce n'est pas par coutume qu'on cr",
+  "avant": "EXPLICATIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 56,
+  "debut": "C’est mon nom de peintre, mon nom de guerre, si vous voulez… Sans fort",
+  "avant": "EXPLICATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 57,
+  "debut": "Ce qu’il nous faut à nous, c’est l’étude sans trêve, C’est l’effort in",
+  "avant": "EXPLICATIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 63,
+  "debut": "Ô Seigneur, exaucez et dictez ma prière, Vous la pleine Sagesse et la ",
+  "avant": "DESCRIPTIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 66,
+  "debut": "Mon cœur, lassé de tout, même de l’espérance, N’ira plus de ses vœux i",
+  "avant": "DESCRIPTIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 69,
+  "debut": "Oui, l’Anio murmure encore Le doux nom de Cynthie aux rochers de Tibur",
+  "avant": "EXPLICATIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 80,
+  "debut": "Ce matin, aux premières clartés de l’aube, un formidable roulement de ",
+  "avant": "EXPLICATIF",
+  "apres": "NARRATIF"
+ },
+ {
+  "n": 81,
+  "debut": "Anselme Arrêtez-vous, Léandre, et souffrez un discours Qui cherche le ",
+  "avant": "EXPLICATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 87,
+  "debut": "Le cloître du couvent, brisé, mais doux encor, Les marronniers, la ver",
+  "avant": "NARRATIF",
+  "apres": "DESCRIPTIF"
+ },
+ {
+  "n": 101,
+  "debut": "Oh bien des fois, au gré du rêve où tu te penches, Tu vis le hameau ca",
+  "avant": "ARGUMENTATIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 104,
+  "debut": "Que veut dire ce mot, noble? Il est bien vrai que ma pensée est autre ",
+  "avant": "EXPLICATIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 105,
+  "debut": "Tiens, c’est vrai, mon oiseau… Où est-il ?… Ah ! mais voilà la cage !…",
+  "avant": "EXPLICATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 106,
+  "debut": "Le soldat qui sait bien et veut bien son métier Sera l’homme qu’il fau",
+  "avant": "INJONCTIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 117,
+  "debut": "Les mains impatientes de l’hiver ne viendront point dépouiller la terr",
+  "avant": "EXPLICATIF",
+  "apres": "DESCRIPTIF"
+ },
+ {
+  "n": 122,
+  "debut": "Je viens de lire un livre dans lequel un poète philosophe nous montre ",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 138,
+  "debut": "Les magistrats doivent rendre la justice de citoyen à citoyen. Chaque ",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 153,
+  "debut": "Ah! tu vis encore; – as-tu tout ce qu'il te faut? – Mais je vais ôter ",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 157,
+  "debut": "Je ne saurais le dire. Comment voulez-vous que je vous l'explique? – C",
+  "avant": "EXPLICATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 158,
+  "debut": "Je suis toujours levé, mais je ne vais pas bien. Jusqu'ici je n'ai enc",
+  "avant": "EXPLICATIF",
+  "apres": "NARRATIF"
+ },
+ {
+  "n": 159,
+  "debut": "Les miens sont là-dedans ; prenez-les, si vous voulez ; ils ne valent ",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 162,
+  "debut": "J’ai rêvé d’elle, et nous nous pardonnions Non pas nos torts, il n’en ",
+  "avant": "ARGUMENTATIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 172,
+  "debut": "De Vatinelle va bien rire… à moins que Vatinelle ne se fâche !… Je lui",
+  "avant": "EXPLICATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 173,
+  "debut": "Tout en promenant mon chou, j’ai réfléchi à ce que m’a dit Machut… Je ",
+  "avant": "EXPLICATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 174,
+  "debut": "Quelle diantre de cérémonie est-ce là ? Maître Jacques Vous n'avez qu'",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 186,
+  "debut": "OROU – Je n'entends pas trop ce que tu viens de dire ; mais à ton reto",
+  "avant": "NARRATIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 187,
+  "debut": "Les lieux ingrats et stériles, où le produit ne vaut pas le travail, d",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 188,
+  "debut": "– Je ne sais ce que c'est que la chose que tu appelles religion mais j",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 189,
+  "debut": "Comme nous l’avons vu à propos du moyen âge, notre sensibilité devant ",
+  "avant": "INJONCTIF",
+  "apres": "EXPLICATIF"
+ },
+ {
+  "n": 199,
+  "debut": "Je ne prétends pas, par ce que je dis, nous renfermer tellement en nou",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 203,
+  "debut": "L’hôte avait compté sur onze jours de maladie à un écu par jour ; mais",
+  "avant": "EXPLICATIF",
+  "apres": "NARRATIF"
+ },
+ {
+  "n": 204,
+  "debut": "Je sors de la chambre de mon père. Il va mieux. Le médecin nous a dit ",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 219,
+  "debut": "C’est une réponse téméraire. Chacun peut en effet avoir sur ce sujet l",
+  "avant": "EXPLICATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 222,
+  "debut": "Les grands de la terre ne pouvant donner la santé du corps ni le repos",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 233,
+  "debut": "Arrivé ici je suis entré à l'hôpital Européen, il y a une seule chambr",
+  "avant": "EXPLICATIF",
+  "apres": "NARRATIF"
+ },
+ {
+  "n": 235,
+  "debut": "J’avais expliqué assez particulièrement toutes ces choses dans le trai",
+  "avant": "INJONCTIF",
+  "apres": "EXPLICATIF"
+ },
+ {
+  "n": 237,
+  "debut": "– Oui, monsieur, tout est là, savoir s’y prendre. Tout est affaire d’a",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 249,
+  "debut": "Les grandeurs et les misères de l'homme sont tellement visibles qu'il ",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 252,
+  "debut": "– Le plan de Porthos me semble impraticable, dit d’Artagnan, en ce que",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 258,
+  "debut": "Ce serait évidemment une absurdité. Je dis que, si le poète a poursuiv",
+  "avant": "EXPLICATIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 259,
+  "debut": "Je t'ai fait tant de mal, Mélisande… Je ne puis pas te dire le mal que",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 262,
+  "debut": "Du zéphyr l’amoureuse haleine Soulève encor tes longs cheveux ; Sur to",
+  "avant": "ARGUMENTATIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 267,
+  "debut": "Je ne sais pas si Aglaé a répondu… Ce clerc de notaire est bègue… Il n",
+  "avant": "EXPLICATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 268,
+  "debut": "Où l’entretien fait poindre à l’intime horizon L’évidence divine, aube",
+  "avant": "EXPLICATIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 283,
+  "debut": "Les villes chinoises n’ont ni usines, ni voitures: le seul bruit qui y",
+  "avant": "EXPLICATIF",
+  "apres": "DESCRIPTIF"
+ },
+ {
+  "n": 291,
+  "debut": "Mon coutelier m’a dit que ce rasoir couperait… et ce rasoir ne coupe p",
+  "avant": "NARRATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 293,
+  "debut": "Quand on dit que la vie est bonne et quand on dit qu'elle est mauvaise",
+  "avant": "NARRATIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 316,
+  "debut": "Lecteurs sages, remarquez que ce coryphée des jansénistes n'a dit, dan",
+  "avant": "NARRATIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 329,
+  "debut": "Ce cœur impitoyable à ma perte s’obstine, Et dit qu’il m’aime encore a",
+  "avant": "NARRATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 332,
+  "debut": "L’esprit humain se plaît à ces conceptions grandioses d’êtres surnatur",
+  "avant": "NARRATIF",
+  "apres": "EXPLICATIF"
+ },
+ {
+  "n": 341,
+  "debut": "Même je remarquais, touchant les expériences, qu’elles sont d’autant p",
+  "avant": "NARRATIF",
+  "apres": "EXPLICATIF"
+ },
+ {
+  "n": 402,
+  "debut": "C’est-à-dire, leur dis-je en les quittant, qu’il faut prononcer ce mot",
+  "avant": "EXPLICATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 407,
+  "debut": "Oh ! ma foi, si se rompt, si se casse, ou si se brise, je ne m'en mets",
+  "avant": "EXPLICATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 409,
+  "debut": "Et à quoi diable, voulez-vous donc qu’on emploie son argent, si ce n’e",
+  "avant": "EXPLICATIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 421,
+  "debut": "Ce mot, ne voir que nous, ne forme aucun sens. Qu'est-ce qu'un homme q",
+  "avant": "EXPLICATIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 424,
+  "debut": "OROU – Quel monstrueux tissu d'extravagances tu m'exposes là ! et enco",
+  "avant": "EXPLICATIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 428,
+  "debut": "Le Barbouillé D'accord. C'est que... Le Docteur 3° Parce que le nombre",
+  "avant": "EXPLICATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 432,
+  "debut": "Là, devant lui, à découvert, au milieu de l’assiette tombé l’on ne sai",
+  "avant": "EXPLICATIF",
+  "apres": "NARRATIF"
+ },
+ {
+  "n": 433,
+  "debut": "Je lui avouai que c’étaient d’habiles gens ; et, pour profiter de son ",
+  "avant": "EXPLICATIF",
+  "apres": "NARRATIF"
+ },
+ {
+  "n": 437,
+  "debut": "Me voilà donc à Clichy avec mes deux pipes de terre, mon papier à ciga",
+  "avant": "NARRATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 450,
+  "debut": "Là… est ma petite collection les lettres de ces dames… Je ne le cache ",
+  "avant": "NARRATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 455,
+  "debut": "Et dire que ma vie est cependant déserte, Que mon bonheur peut aujourd",
+  "avant": "NARRATIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 466,
+  "debut": "Allez, enfants de nos entrailles, nos enfants À tous qui souffririons ",
+  "avant": "ARGUMENTATIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 492,
+  "debut": "Car, à quoi bon le vain appareil et l’ennui Du plaisir, à la fin, quan",
+  "avant": "ARGUMENTATIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 494,
+  "debut": "Voilà ! j’ai loué tout ça chez Babin. C’est tout neuf… et sauf deux ta",
+  "avant": "ARGUMENTATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 571,
+  "debut": "Jobard ! lui aussi, il croit que c’est ma femme… Allons donc ! elle ét",
+  "avant": "EXPLICATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 573,
+  "debut": "La jeunesse n'est pas l'enfance. Il est pour les nations comme pour le",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 576,
+  "debut": "Voilà une petite femme comme en rêve mon célibat ! Mais j’ai renoncé a",
+  "avant": "NARRATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 584,
+  "debut": "A-t-on jamais vu un Gascon pareil ? C’est qu’il a un aplomb ! Pour plu",
+  "avant": "NARRATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 585,
+  "debut": "Les rois veulent être absolus, et de loin on leur crie que le meilleur",
+  "avant": "EXPLICATIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 588,
+  "debut": "Qui n’a pas vu Avignon du temps des papes, n’a rien vu. Pour la gaieté",
+  "avant": "INJONCTIF",
+  "apres": "DESCRIPTIF"
+ },
+ {
+  "n": 590,
+  "debut": "Ce qui attira si longtemps les regards sur l’Italie et fit méconnaître",
+  "avant": "NARRATIF",
+  "apres": "EXPLICATIF"
+ },
+ {
+  "n": 594,
+  "debut": "Oh ! oui !… il m’a rendu un de ces services !… Ma femme me trompait… o",
+  "avant": "DESCRIPTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 597,
+  "debut": "Je vois ici des gens qui disputent sans fin sur la religion ; mais il ",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 598,
+  "debut": "B – Mais vous m'engagez là dans un cours de morale galante. L'homme ne",
+  "avant": "NARRATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 602,
+  "debut": "En m’en allant je trouve l’antichambre en émoi. La foule se presse aut",
+  "avant": "EXPLICATIF",
+  "apres": "NARRATIF"
+ },
+ {
+  "n": 603,
+  "debut": "Deuxièmement, la flotte grecque en pénétrant dans vos eaux territorial",
+  "avant": "EXPLICATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 604,
+  "debut": "Je marchais à côté d’Atala ; elle tenait le bout de la corde, que je l",
+  "avant": "INJONCTIF",
+  "apres": "NARRATIF"
+ },
+ {
+  "n": 609,
+  "debut": "La paix du cœur !… (Se reprenant.) Rien… tout à l’heure… (Le garçon s’",
+  "avant": "EXPLICATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 610,
+  "debut": "Le son du cor a cessé depuis longtemps. La rue, les maisons, se sont c",
+  "avant": "INJONCTIF",
+  "apres": "NARRATIF"
+ },
+ {
+  "n": 613,
+  "debut": "Ne te détourne point s’il passe une hirondelle Par le chemin, Car je c",
+  "avant": "ARGUMENTATIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 627,
+  "debut": "Ce géant ici, comme son frère de l’Inde, ne va pas ressaisir la terre ",
+  "avant": "EXPLICATIF",
+  "apres": "DESCRIPTIF"
+ },
+ {
+  "n": 628,
+  "debut": "Rien de plus étrange qu’une ville à cette heure que l’on dort. Ces rue",
+  "avant": "EXPLICATIF",
+  "apres": "DESCRIPTIF"
+ },
+ {
+  "n": 629,
+  "debut": "Cet entretien doit être grave. (Il prend la chaise à gauche de la chem",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 636,
+  "debut": "Je parie qu’on me prend pour un domestique… Eh bien ! non !… on se tro",
+  "avant": "NARRATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 637,
+  "debut": "Au bout d’un bas-côté de l’église gothique, Contre le mur qui vient ba",
+  "avant": "INJONCTIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 667,
+  "debut": "Oui, voilà le Géomètre ! Et ne crois pas que les géomètres n’aient pas",
+  "avant": "EXPLICATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 671,
+  "debut": "Je sais des jeunes gens dont le style date déjà de deux ou trois génér",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 690,
+  "debut": "Mon hôte et moi, nous étions déjà, en nous asseyant, de vieux et parfa",
+  "avant": "EXPLICATIF",
+  "apres": "NARRATIF"
+ },
+ {
+  "n": 698,
+  "debut": "Si on considère de quelle sorte la nature et la fortune nous montrent ",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 703,
+  "debut": "Je veux bien descendre de ma dignité... Vous riez ? MOI Oui, votre dig",
+  "avant": "EXPLICATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 704,
+  "debut": "La distance et le temps sont vaincus. La science Trace autour de la te",
+  "avant": "INJONCTIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 710,
+  "debut": "Comment diable ! quel Juif, quel Arabe est-ce là ? C'est plus qu'au de",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 723,
+  "debut": "OROU – De lui ou d'un autre. Plus nos filles ont d'enfants, plus elles",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 724,
+  "debut": "Son arrivée à Paris, dans la nuit du 29 au 30 août, a été diversement ",
+  "avant": "INJONCTIF",
+  "apres": "NARRATIF"
+ },
+ {
+  "n": 725,
+  "debut": "TULLE: Défendez-vous, Horace. HORACE: À quoi bon me défendre ? Vous sa",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 728,
+  "debut": "Pourriez-vous me trouver un grand résultat humain obtenu sans un mouve",
+  "avant": "NARRATIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 737,
+  "debut": "Et puisque c’est chez vous que mon heur et ma flamme M’ont fait placer",
+  "avant": "EXPLICATIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 748,
+  "debut": "S'il y a un Dieu, mon cher Rhédi, il faut nécessairement qu'il soit ju",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 751,
+  "debut": "Entrons-y… Il faut pouvoir décrire l'endroit où vous avez perdu la bag",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 753,
+  "debut": "—À merveille ! s'écria Armand ; cette preuve que tu cherchais est tout",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 755,
+  "debut": "Un pauvre bûcheron, tout couvert de ramée, Sous le faix du fagot aussi",
+  "avant": "INJONCTIF",
+  "apres": "NARRATIF"
+ },
+ {
+  "n": 756,
+  "debut": "« Barbare cruel, plonge ton poignard dans mon sein. Me voilà prête à r",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 757,
+  "debut": "Tant s’en faut ; j’étais sans doute, si je me suis persuadé ou seuleme",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 758,
+  "debut": "Je fais une seconde remarque sur ces termes de vraisemblable et de néc",
+  "avant": "INJONCTIF",
+  "apres": "EXPLICATIF"
+ },
+ {
+  "n": 760,
+  "debut": "Ah! Je respire enfin! J'ai cru un instant que j'allais me trouver mal ",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 763,
+  "debut": "Le Barbouillé Il faut avouer que je suis le plus malheureux de tous le",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 764,
+  "debut": "Ces crimes sont publics, la loi les tolère, l'opinion ne les flétrit p",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 765,
+  "debut": "C’est une espèce de crédit. Ce n’est rien en soi ; mais cela vaut par ",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 766,
+  "debut": "—Il va courir, lui aussi, de sérieux dangers. Atteindre la côte n'est ",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 767,
+  "debut": "Muse, contemple ta victime ! Ce n’est plus ce front inspiré, Ce n’est ",
+  "avant": "INJONCTIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 770,
+  "debut": "« Quant à Porthos, c’est plus drôle ; mais je n’en suis pas moins un m",
+  "avant": "INJONCTIF",
+  "apres": "NARRATIF"
+ },
+ {
+  "n": 772,
+  "debut": "On se décrie beaucoup plus auprès de nous par les moindres infidélités",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 773,
+  "debut": "Simplement, comme on verse un parfum sur une flamme Et comme un soldat",
+  "avant": "INJONCTIF",
+  "apres": "POÉTIQUE"
+ },
+ {
+  "n": 774,
+  "debut": "—Oui, reprit La Vieuville, il est temps qu'il y ait un chef. Je suis d",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 775,
+  "debut": "Un à un !… Il s’en présente encore beaucoup plus qu’il n’en faut !… C’",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 777,
+  "debut": "Ce qui est admirable, ce n'est pas que le champ des étoiles soit si va",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 778,
+  "debut": "— Écoutez, monsieur della Rebbia, dit miss Nevil un peu émue, puisque ",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 779,
+  "debut": "Kalékairi ! écoute donc un peu ! écoute donc ! ma petite, viens me ten",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 783,
+  "debut": "Oui, je conçois assez, mon frère, quel doit être votre chagrin. Cléant",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 784,
+  "debut": "La grâce a été définie par Montesquieu, qui, ne croyant parler que de ",
+  "avant": "INJONCTIF",
+  "apres": "EXPLICATIF"
+ },
+ {
+  "n": 785,
+  "debut": "Le bourg de Pietranera est très irrégulièrement bâti, comme tous les v",
+  "avant": "INJONCTIF",
+  "apres": "DESCRIPTIF"
+ },
+ {
+  "n": 786,
+  "debut": "– Je suis naturellement frivole, aimait-il à répéter de sa voix grave ",
+  "avant": "INJONCTIF",
+  "apres": "NARRATIF"
+ },
+ {
+  "n": 787,
+  "debut": "La comédie diffère donc en cela de la tragédie, que celle-ci veut pour",
+  "avant": "INJONCTIF",
+  "apres": "EXPLICATIF"
+ },
+ {
+  "n": 791,
+  "debut": "« Concluons par une parole consolante : il est tout à fait improbable ",
+  "avant": "INJONCTIF",
+  "apres": "EXPLICATIF"
+ },
+ {
+  "n": 792,
+  "debut": "Les lois ne sont proprement que les conditions de l'association civile",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 793,
+  "debut": "– Tu m’inquiètes, Chantal, au contraire, dit-il sincèrement. Je ne sui",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 794,
+  "debut": "C'est pour ces raisons que Platon, ayant banni Homère de sa république",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ },
+ {
+  "n": 795,
+  "debut": "C’est un grand jour que ce jour-ci !… Notre ennemi vient délivrer vos ",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 800,
+  "debut": "– Vous avez de l’audace, quand même ! reprit la grosse femme indignée.",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 957,
+  "debut": "Allons donc !… c’est impossible !… je ne peux pas laisser M. Perrichon",
+  "avant": "INJONCTIF",
+  "apres": "DIALOGUE"
+ },
+ {
+  "n": 958,
+  "debut": "Le lendemain, au petit jour, le malheureux était à genoux dans l’orato",
+  "avant": "INJONCTIF",
+  "apres": "NARRATIF"
+ },
+ {
+  "n": 961,
+  "debut": "Dès qu'un grand est mort, on s'assemble dans une mosquée, et l'on fait",
+  "avant": "INJONCTIF",
+  "apres": "ARGUMENTATIF"
+ }
+]
