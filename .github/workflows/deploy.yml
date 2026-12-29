@@ -597,8 +597,8 @@ jobs:
       - name: 🔗 Le compte commun ouvre-t-il Apprendre, l'Atelier et l'App ?
         run: node tests/banc_compte_commun.cjs
 
-      # ── 🔑 MOT DE PASSE OUBLIÉ (29/12/2026) : le code part au numéro inscrit,
-      #    sert une fois, et la synchro d'administration ne défait pas le changement.
+      # ── 🔑 MOT DE PASSE OUBLIÉ (29/12/2026) : clé d'appareil ou question
+      #    secrète, sans message ; et la synchro d'administration ne défait pas le changement.
       - name: 🔑 Mot de passe oublié sans passer par le centre
         run: node tests/banc_oubli.cjs
 

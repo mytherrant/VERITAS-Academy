@@ -232,13 +232,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' || $_SERVER['REQUEST_METHOD'] === 'PUT
     foreach (['studentAccounts', 'visitorAccounts'] as $coll) {
         if (!isset($data[$coll]) || !is_array($data[$coll]) || !is_array($srvCourant)) continue;
         $neufs = [];
-        foreach ((array) ($srvCourant[$coll] ?? []) as $a) if (is_array($a) && !empty($a['pwdAt']) && isset($a['user'])) $neufs[strtolower((string) $a['user'])] = $a;
+        foreach ((array) ($srvCourant[$coll] ?? []) as $a) if (is_array($a) && (!empty($a['pwdAt']) || !empty($a['secours'])) && isset($a['user'])) $neufs[strtolower((string) $a['user'])] = $a;
         if (!$neufs) continue;
         foreach ($data[$coll] as $i => $a) {
             $s = is_array($a) ? ($neufs[strtolower((string) ($a['user'] ?? ''))] ?? null) : null;
-            if (!$s || (string) ($s['id'] ?? '') !== (string) ($a['id'] ?? '') || (int) ($a['pwdAt'] ?? 0) >= (int) $s['pwdAt']) continue;
-            foreach (['pwd', 'pwdAt', 'tokenVer'] as $k) if (isset($s[$k])) $data[$coll][$i][$k] = $s[$k];
-            $mdpGardes++;
+            if (!$s || (string) ($s['id'] ?? '') !== (string) ($a['id'] ?? '')) continue;
+            if ((int) ($a['pwdAt'] ?? 0) < (int) ($s['pwdAt'] ?? 0)) {
+                foreach (['pwd', 'pwdAt', 'tokenVer'] as $k) if (isset($s[$k])) $data[$coll][$i][$k] = $s[$k];
+                $mdpGardes++;
+            }
+            if ((int) ($a['secours']['at'] ?? 0) < (int) ($s['secours']['at'] ?? 0)) { $data[$coll][$i]['secours'] = $s['secours']; $mdpGardes++; }   // question secrète
         }
     }
     if ($mdpGardes && ($reMdp = json_encode($data, JSON_UNESCAPED_UNICODE)) !== false) $raw = $reMdp;

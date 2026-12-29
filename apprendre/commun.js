@@ -145,7 +145,7 @@
       W.dispatchEvent(new Event("vrt-progression-ecrite"));
     } catch (e) { }
   }
-  if (typeof document !== "undefined" && document.head && document.head.appendChild) (function () { var c = document.createElement("script"); c.src = "/assets/compte.js?v=20261228a"; c.async = true; document.head.appendChild(c); })();
+  if (typeof document !== "undefined" && document.head && document.head.appendChild) (function () { var c = document.createElement("script"); c.src = "/assets/compte.js?v=20261229a"; c.async = true; document.head.appendChild(c); })();
   if (typeof document !== "undefined" && document.head && document.head.appendChild) (function () { var c = document.createElement("script"); c.src = "/assets/recherche-lecon.js?v=20261228a"; c.async = true; document.head.appendChild(c); })();
   function jour(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function noterJour() {

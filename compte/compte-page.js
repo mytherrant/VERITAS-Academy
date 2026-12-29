@@ -74,39 +74,52 @@
     h.addEventListener("click", function () { clearTimeout(t); t = setTimeout(function () { n = 0; }, 900); if (++n >= 3) { n = 0; W.location.href = "/app.html?direct=1#administration"; } });
   }
 
-  /* ── MOT DE PASSE OUBLIÉ : un code au numéro du compte, sans passer par le centre ── */
-  function wa(t) { return '<a href="https://wa.me/' + WA + '?text=' + encodeURIComponent(t) + '" target="_blank" rel="noopener">écrivez au centre sur WhatsApp</a>'; }
+  /* ── MOT DE PASSE OUBLIÉ : tout de suite, sans SMS ni WhatsApp ── */
+  /* Mêmes numéros que OUB_QUESTIONS (api/compte.php) : tests/banc_oubli.cjs le vérifie. */
+  var QUESTIONS = ["Quel est le prénom de votre grand-mère maternelle ?", "Où est née votre mère (village ou quartier) ?", "Quel surnom vous donnait-on enfant ?", "Quel est le nom de votre premier maître d’école ?", "Quel plat détestiez-vous étant petit ?", "Quel est votre mot secret ?"];
+  function champsSecours() {
+    return '<label>Question secrète <small>(si vous oubliez votre mot de passe)</small><select name="q">' + QUESTIONS.map(function (x, i) { return '<option value="' + (i + 1) + '">' + x + '</option>'; }).join("") + '</select></label>' +
+      '<label>Votre réponse<input name="rep" autocomplete="off" minlength="3" maxlength="60" required></label>';
+  }
   function oubli(action, corps) { return fetch("/api/compte.php?action=" + action, { method: "POST", headers: { "Content-Type": "application/json" }, cache: "no-store", body: JSON.stringify(corps) }).then(function (r) { return r.json(); }); }
-  function vueOubli() {
-    M.innerHTML = '<h1>Mot de passe oublié</h1><p class="ch">Vous recevez un code par SMS au numéro donné à l’inscription, puis vous choisissez un nouveau mot de passe.</p>' +
-      '<form><label>Identifiant, matricule ou numéro de téléphone<input name="u" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" required></label>' +
-      '<button class="or">Recevoir mon code</button><p class="msg ko" role="alert"></p><p class="min" data-aide hidden>Votre compte n’a peut-être pas de numéro valable : ' + wa("Bonjour VÉRITAS, je n'arrive pas à recevoir le code pour changer mon mot de passe. Mon identifiant : ") + '.</p></form>' +
+  var NOUVEAU = '<label class="pw">Nouveau mot de passe <small>(6 caractères au moins)</small><input name="p" type="password" autocomplete="new-password" minlength="6" maxlength="200" required><button type="button">Afficher</button></label><button class="or">Changer mon mot de passe</button><p class="msg ko" role="alert"></p>';
+  function vueOubli(autre) {
+    var k = autre === true ? null : C.cle(), login = "", F;
+    M.innerHTML = '<h1>Mot de passe oublié</h1>' + (k ? '<p class="ch">Ce téléphone reconnaît votre compte <b>' + esc(k.user) + '</b>. Choisissez un nouveau mot de passe.</p><form>' + NOUVEAU + '</form><p><button class="li" data-autre>Ce n’est pas mon compte</button></p>'
+      : '<p class="ch">Répondez à votre question secrète pour choisir un nouveau mot de passe.</p><form><label>Identifiant ou matricule<input name="u" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" required></label><div data-suite></div><div data-un><button class="or">Continuer</button><p class="msg ko" role="alert"></p></div></form>') +
+      '<p class="min" data-aide hidden>Essayez sur le téléphone où vous vous connectez d’habitude : il vous reconnaîtra. Sinon, <a href="https://wa.me/' + WA + '?text=' + encodeURIComponent("Bonjour VÉRITAS, j'ai oublié mon mot de passe. Mon identifiant : ") + '" target="_blank" rel="noopener">écrivez au centre</a>.</p>' +
       '<p><button class="li" data-v="connexion">Revenir à la connexion</button></p>';
-    var F = $("form");
+    voirMdp(); F = $("form"); if (k) $("[data-autre]").onclick = function () { vueOubli(true); };
+    function refus(b, j) {
+      occupe(b); msg((j && j.error) || "Demande impossible. Réessayez.");
+      if (j && /aucune|reponse|plafond/.test(j.raison)) $("[data-aide]").hidden = false;
+    }
     F.onsubmit = function (e) {
-      e.preventDefault(); var b = $(".or"), u = F.u.value.trim(); if (!u) return; msg(""); occupe(b, "Envoi du code…");
-      oubli("oubli", { login: u }).then(function (j) {
-        if (j && j.ok && j.dem) return vueCode(j.dem);
-        occupe(b); msg((j && j.error) || "Demande impossible. Réessayez."); $("[data-aide]").hidden = !(j && j.raison === "envoi");
+      e.preventDefault(); var b = $(".or"); msg("");
+      if (!k && !login) {
+        var u = F.u.value.trim(); if (!u) return; occupe(b, "Un instant…");
+        return oubli("oubli_question", { login: u }).then(function (j) {
+          if (!j || !j.ok) return refus(b, j);
+          login = u; F.u.readOnly = true; $("[data-un]").remove(); $("[data-aide]").hidden = true;
+          $("[data-suite]").innerHTML = '<label>' + esc(j.question) + '<input name="rep" autocomplete="off" maxlength="60" required></label>' + NOUVEAU; voirMdp(); F.rep.focus();
+        }).catch(function () { occupe(b); msg("Serveur injoignable. Vérifiez votre connexion internet."); });
+      }
+      var p = F.p.value; occupe(b, "Un instant…");
+      oubli("oubli_valider", k ? { cle: k.cle, password: p } : { login: login, reponse: F.rep.value, password: p }).then(function (j) {
+        if (j && j.ok) return C.connecter(j.user, p).then(function (r) { if (r && r.ok) apres(); else aller("connexion"); });
+        if (j && j.raison === "cle") { vueOubli(true); return msg(j.error); }
+        refus(b, j);
       }).catch(function () { occupe(b); msg("Serveur injoignable. Vérifiez votre connexion internet."); });
     };
   }
-  function vueCode(dem) {
-    M.innerHTML = '<h1>Entrez le code reçu</h1><p class="ch">Si ce compte existe, un code à 6 chiffres vient de partir. Il est valable 15 minutes.</p>' +
-      '<form><label>Code reçu<input name="c" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>' +
-      '<label class="pw">Nouveau mot de passe <small>(6 caractères au moins)</small><input name="p" type="password" autocomplete="new-password" minlength="6" maxlength="200" required><button type="button">Afficher</button></label>' +
-      '<label data-choix hidden>Votre compte<select name="q"></select></label>' +
-      '<button class="or">Changer mon mot de passe</button><p class="msg ko" role="alert"></p></form>' +
-      '<p class="min">Rien reçu après deux minutes ? Vérifiez l’identifiant et <button class="li" data-autre style="font-size:14px;padding:0">demandez un autre code</button>, ou ' + wa("Bonjour VÉRITAS, je n'ai pas reçu le code pour changer mon mot de passe. Mon identifiant : ") + '.</p>';
-    voirMdp(); $("[data-autre]").onclick = vueOubli; W.scrollTo(0, 0);
-    var F = $("form"); F.c.focus();
+  /* Comptes d'avant le 29/12/2026 : ils posent leur question ici, une fois. */
+  function poserSecours() {
+    var F = $("[data-secours]"); if (!F) return;
     F.onsubmit = function (e) {
-      e.preventDefault(); var b = $(".or"), p = F.p.value; msg(""); occupe(b, "Un instant…");
-      oubli("oubli_valider", { dem: dem, code: F.c.value, password: p, compte: F.q.value || "" }).then(function (j) {
-        if (j && j.ok) return C.connecter(j.user, p).then(function (k) { if (k && k.ok) apres(); else aller("connexion"); });
-        occupe(b); msg((j && j.error) || "Changement impossible. Réessayez.");
-        if (j && j.raison === "choix") { F.q.innerHTML = j.comptes.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join(""); $("[data-choix]").hidden = false; }
-      }).catch(function () { occupe(b); msg("Serveur injoignable. Vérifiez votre connexion internet."); });
+      e.preventDefault(); var b = F.querySelector(".or"), z = F.querySelector(".msg"); z.textContent = ""; occupe(b, "Un instant…");
+      oubli("secours", { token: C.jeton(), question: F.q.value, reponse: F.rep.value }).then(function (j) {
+        occupe(b); if (j && j.ok) { F.innerHTML = '<p class="msg ok">Question enregistrée.</p>'; C.moi(true); } else z.textContent = (j && j.error) || "Réessayez.";
+      }).catch(function () { occupe(b); z.textContent = "Serveur injoignable. Réessayez."; });
     };
   }
 
@@ -122,10 +135,9 @@
       '<div data-r="enseignant"><label>Matière enseignée<input name="disc" maxlength="60" placeholder="Français, Maths, SVT…"></label></div>' +
       '<div data-r="parent"><label>Matricule de l’enfant <small>(facultatif, pour suivre ses notes)</small><input name="mat" maxlength="30" autocapitalize="characters" placeholder="VRT-001"></label></div>' +
       '<label>Numéro WhatsApp <small data-petit>(celui d’un parent, pour un élève de 6ᵉ à 3ᵉ)</small><input name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="6 97 63 77 39" required></label>' +
-      '<label>Adresse e-mail <small>(facultatif, pour retrouver votre mot de passe)</small><input name="mail" type="email" autocomplete="email" maxlength="120"></label>' +
       '<label>Identifiant <small>(lettres, chiffres, point ou tiret, sans espace)</small><input name="user" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="32" pattern="[A-Za-z0-9._\\-]{3,32}" required></label>' +
       '<label class="pw">Mot de passe <small>(6 caractères au moins)</small><input name="pwd" type="password" autocomplete="new-password" minlength="6" maxlength="200" required><button type="button">Afficher</button></label>' +
-      '<label>Code ami <small>(facultatif)</small><input name="ami" maxlength="32" autocapitalize="characters" value="' + esc(codeAmi()) + '"></label>' +
+      champsSecours() + '<label>Code ami <small>(facultatif)</small><input name="ami" maxlength="32" autocapitalize="characters" value="' + esc(codeAmi()) + '"></label>' +
       '<button class="or">Créer mon compte</button><p class="msg ko" role="alert"></p>' +
       '<p class="min">En créant votre compte, vous acceptez les <a href="/legal/cgv.html" target="_blank" rel="noopener">conditions générales de vente</a> et la <a href="/legal/confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</p></form>' +
       '<p>Déjà un compte ? <button class="li" data-v="connexion">Je me connecte</button></p>' +
@@ -145,7 +157,7 @@
       e.preventDefault(); if (F.dataset.enCours) return;
       var tel = F.tel.value.replace(/\D/g, ""); if (tel.length < 9) { msg("Numéro WhatsApp incomplet."); F.tel.focus(); return; }
       var r = F.r.value, el = r === "eleve", sy = F.sys.value.split("_"), se = el && F.serie.required ? F.serie.value : "", cl = el ? F.cls.value : "", b = $(".or"), u = F.user.value.trim(), p = F.pwd.value;
-      var corps = { user: u, motDePasse: p, nom: F.nom.value.trim(), pre: F.pre.value.trim(), tel: F.tel.value.trim(), email: F.mail.value.trim(), cls: cl, serie: se, role: r, codeParrain: net(F.ami.value) };
+      var corps = { user: u, motDePasse: p, nom: F.nom.value.trim(), pre: F.pre.value.trim(), tel: F.tel.value.trim(), question: F.q.value, reponse: F.rep.value, cls: cl, serie: se, role: r, codeParrain: net(F.ami.value) };
       if (el) corps.profil = { sys: sy[0], ens: sy[1], cls: cl, serie: se };
       if (r === "enseignant") corps.discipline = F.disc.value.trim();
       if (r === "parent") corps.childMat = F.mat.value.trim();
@@ -171,7 +183,9 @@
         (c.attente ? '<p class="msg ko">Votre inscription attend son paiement. <a href="/app.html?espace=1">La terminer</a></p>' : "") +
         '<div class="portes">' + P.map(function (p) { return '<a href="' + esc(p[0]) + '" style="--c:' + p[4] + '"><img src="/assets/3d/' + p[1] + '.webp" width="48" height="48" alt="" style="object-fit:contain"><span><b>' + p[2] + '</b><small>' + p[3] + '</small></span></a>'; }).join("") + '</div>' +
         abos(c, ens) +
+        (c.secours === false ? '<h2>Si vous oubliez votre mot de passe</h2><form data-secours>' + champsSecours() + '<button class="or">Enregistrer ma question</button><p class="msg ko" role="alert"></p></form>' : "") +
         '<p style="margin-top:34px"><button class="li" data-quitter>Me déconnecter</button></p>';
+      poserSecours();
       $("[data-quitter]").onclick = function () { C.quitter(); aller("connexion", { retour: "", plan: "" }); };
     }
     peindre(C.compte());

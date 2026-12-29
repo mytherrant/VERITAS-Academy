@@ -1,9 +1,9 @@
 ## Accès administration et mot de passe oublié (29/12/2026, branche connexion-admin)
 
 - **Triple touche** sur le titre « Se connecter » de `/compte/` → `/app.html?direct=1#administration` (`_ouvrirAdminAncre`, onglets Admin et Super visibles). Le geste était resté sur l'écran que `/compte/` remplace. Lien « Personnel du centre » retiré ; les enseignants du centre passent par le même geste, onglet Enseignant.
-- **`/compte/#oubli`** : `compte.php?action=oubli` puis `oubli_valider`. Code à 6 chiffres au contact INSCRIT sur le compte (SMS, e-mail s'il y en a un). 15 min, 5 essais, 4 par jour et par numéro, 200 SMS par jour pour le site. États : `api/data/_oubli/`. Les comptes d'administration en sont exclus.
-- Champ `pwdAt` : `db.php` ne laisse plus une copie admin antérieure ramener l'ancien mot de passe.
-- Suppose `SKYSMS_USER` et `SKYSMS_PASSWORD` posés sur le serveur et du crédit SMS. Banc : `banc_oubli.cjs`.
+- **`/compte/#oubli`** sans SMS ni WhatsApp (Jacques : trop d'attente). Deux preuves : la **clé d'appareil** (`vrt_cle`, 90 jours, remise à chaque connexion par `compte.php`, effacée par « Me déconnecter », annulée par `tokenVer`) et la **question secrète** (champ `secours`, posée à l'inscription ou dans Mon compte). 5 réponses par jour et par compte. Les comptes d'administration en sont exclus.
+- `db.php` : `pwdAt` et `secours.at` empêchent une copie admin antérieure de ramener l'ancien état. Banc : `banc_oubli.cjs`.
+- **Atelier** : l'index du répertoire reste sur l'appareil (Cache API `vrt-atelier-index`, un par compte) ; l'ouverture part de lui, le serveur le met à jour en silence (`_indexGarde`, `_rafraichit`). Phrase « Les textes arrivent du serveur » retirée.
 
 ## Corpus libre : des questions qui partent du texte (28/12/2026, branche corpus-questions)
 
