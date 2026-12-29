@@ -347,7 +347,7 @@ suite.push(() => controle(
 
 /* --- 8. Le domaine public n'est jamais partiel ------------------------ */
 suite.push(() => controle(
-  'Un texte libre de droits arrive entier, sans requête de complétion',
+  'Un texte libre de droits arrive entier, et n’attend pas ses questions',
   async () => {
     const ctx = contexte();
     const journal = [];
@@ -370,15 +370,18 @@ suite.push(() => controle(
     a._installerBase();
     const f = a.all.find(x => x.n === 10000 + N1);
     const entier = f && !f._partiel && (f.text || '').length > 300;
+    /* 28/12/2026 : l'index ne porte pas ses questions. Une requête les
+       demande à l'ouverture (jamais au chargement), et un serveur muet ne
+       doit ni bloquer l'appelant, ni marquer la fiche. */
+    const avant = journal.length;
     await new Promise(r => a._completerTexte(10000 + N1, r));
-    await attendre(40);
+    const marque = a.all.find(x => x.n === 10000 + N1)._syncKo;
     const req = journal.filter(u => /mode=complet/.test(u)).length;
     return {
-      ok: !!entier && req === 0,
+      ok: !!entier && avant === 0 && req === 1 && !marque,
       dit: !entier ? 'texte libre marqué partiel ou tronqué ('
             + (f ? (f.text || '').length : 0) + ' car.)'
-        : (req ? req + ' requête(s) de complétion pour un texte déjà entier'
-               : 'entier en mémoire, 0 requête')
+        : 'entier en mémoire, ' + avant + ' requête au chargement, ' + req + ' à l’ouverture' + (marque ? ', MARQUÉ ' + marque : '')
     };
   }));
 

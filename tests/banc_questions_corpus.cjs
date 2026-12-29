@@ -30,5 +30,31 @@ for (const f of L) {
   if (ici) ancrees++; else ko.push(`${f.n} : aucune question ne cite le texte`);
 }
 console.log(`${L.length} fiches, ${ancrees} dont les questions citent le texte, ${cites} citations contrôlées`);
+
+/* Elles arrivent à l'écran ? L'index livre le texte libre SANS ses questions :
+   jusqu'au 28/12/2026 l'Atelier ne les redemandait jamais. On exécute ici le
+   vrai _completerTexte, extrait de la page. */
+async function arrivee() {
+  const H = fs.readFileSync(path.join(__dirname, '..', 'plateforme', 'index.html'), 'utf8');
+  const d = H.indexOf('  _sansQuestions(f){'), fin = H.indexOf('  /* Pose sur la fiche la raison', d);
+  if (d < 0 || fin < 0) return ko.push('Atelier : _sansQuestions / _completerTexte introuvables');
+  const essai = async (repond) => {
+    let appels = 0;
+    const C = new Function('fetch', 'VRT_TEXTE', 'return class{' + H.slice(d, fin) + '}')(() => { appels++; return repond(); }, { formaterDialogue: x => x });
+    const c = new C(); c.state = {}; c.setState = (x, f) => f && f(); c._apiUrl = x => x; c._jeton = () => '';
+    c._marquerSync = () => { c.marque = true; };
+    c.all = c.base = [{ n: 10001, src: 'libre', _partiel: false, _libre: true, text: 'Le texte.' }];
+    const ok = await new Promise(r => c._completerTexte(10001, r));
+    if (c.all[0].comprehension) await new Promise(r => c._completerTexte(10001, r));
+    return { ok, appels, f: c.all[0], marque: !!c.marque };
+  };
+  const bon = await essai(() => Promise.resolve({ ok: true, status: 200, json: async () => ({ ok: true, texte: { comprehension: '1) A', exploitation: '1) B', text: 'Le texte.' } }) }));
+  if (!bon.ok || bon.f.comprehension !== '1) A' || bon.appels !== 1) ko.push('Atelier : les questions d’un texte libre n’arrivent pas (une seule requête attendue)');
+  const panne = await essai(() => Promise.reject(new Error('réseau')));
+  if (!panne.ok || panne.marque || panne.f.text !== 'Le texte.') ko.push('Atelier : sans réseau, un texte libre doit rester utilisable');
+  console.log('Atelier : questions demandées à l’ouverture d’un texte libre, une seule fois');
+}
+arrivee().then(() => {
 if (ko.length) { console.error('❌ ' + ko.length + ' défaut(s)\n' + ko.slice(0, 30).join('\n')); process.exit(1); }
 console.log('✅ questions du corpus : tout est bon');
+});

@@ -5771,11 +5771,17 @@ class Component extends DCLogic {
      CAS, avec un booleen qui dit si le texte est desormais integral --
      l'ancienne version sortait sans rappeler quand la reponse n'avait pas
      la forme attendue, et l'appelant attendait alors pour toujours. */
+  _sansQuestions(f){return !!f&&f.src==='libre'&&!f._partiel&&f.comprehension===undefined;}
   _completerTexte(nn,apres){
     const fin=ok=>{if(apres)apres(!!ok);};
     const f=this.all.find(x=>x.n===nn);
     if(!f){fin(false);return;}
-    if(!f._partiel){fin(true);return;}
+    /* TEXTE LIBRE DE DROITS (28/12/2026) : il arrive entier dans l'index, mais
+       SANS ses questions. Jamais redemandees, elles restaient vides sur la
+       fiche et dans l'epreuve. On va les chercher a l'ouverture ; un echec ne
+       marque pas la fiche, puisque le texte, lui, est bien la. */
+    const q=this._sansQuestions(f);
+    if(!f._partiel&&!q){fin(true);return;}
     /* Texte ferme : le serveur repondrait 402. On ne le demande pas -- et
        surtout on ne pretend pas l'avoir. */
     if(f._libre===false){this._marquerSync(nn,'abonnement');fin(false);return;}
@@ -5789,6 +5795,9 @@ class Component extends DCLogic {
     this._sync[nn]=[fin];
     const tous=ok=>{const l=this._sync[nn]||[];delete this._sync[nn];
       l.forEach(g=>{try{g(ok);}catch(e){}});};
+    /* Serveur muet : le texte libre est deja la, on n'attend pas ses questions
+       plus de 2,5 s ; si elles arrivent ensuite, elles s'affichent. */
+    if(q)setTimeout(()=>tous(true),2500);
     fetch(this._apiUrl('plateforme.php')+'?action=corpus&mode=complet&n='+encodeURIComponent(nn),
       {headers:this._jeton()?{Authorization:'Bearer '+this._jeton()}:{}})
       .then(r=>{
@@ -5815,14 +5824,16 @@ class Component extends DCLogic {
            pour une citation (api/plateforme.php). Ne lire que `texte`
            laissait les citations eternellement partielles, sans un mot. */
         const t=j&&(j.texte||j.citation);
+        if(!t&&q){tous(true);return;}
         if(!t){tous(false);this._marquerSync(nn,'forme');return;}
         const complet=Object.assign({},f,t,{_partiel:false,_syncKo:null,
-          text:(t.text&&/[\u2014\u2013]/.test(t.text))?VRT_TEXTE.formaterDialogue(t.text):(t.text||'')});
+          text:q?f.text:(t.text&&/[\u2014\u2013]/.test(t.text))?VRT_TEXTE.formaterDialogue(t.text):(t.text||'')});
         this.base=this.base.map(x=>x.n===nn?complet:x);
         this.all=this.all.map(x=>x.n===nn?complet:x);
         this.setState({annotVersion:(this.state.annotVersion||0)+1},()=>tous(true));
       })
       .catch(e=>{
+        if(q){tous(true);return;}
         if(e&&e._droit){
           const ferme=Object.assign({},f,{_libre:false});
           this.base=this.base.map(x=>x.n===nn?ferme:x);
@@ -6355,7 +6366,7 @@ class Component extends DCLogic {
   _texteComplet(nn){
     return new Promise(ok=>{
       const f=this.all.find(x=>x.n===nn);
-      if(f&&!f._partiel&&f.text){ok(true);return;}
+      if(f&&!f._partiel&&f.text&&!this._sansQuestions(f)){ok(true);return;}
       this._completerTexte(nn,r=>ok(!!r));
     });
   }
@@ -6989,7 +7000,9 @@ class Component extends DCLogic {
     const ep=this._active();
     if(!ep||!(ep.textIds||[]).length)return;
     this._syncFaite=this._syncFaite||{};
-    const manquants=this._textesNonSync(ep)
+    /* Les textes libres de droits, eux, attendent encore leurs questions. */
+    const sansQ=ep.textIds.map(n=>this.all.find(x=>x.n===n)).filter(f=>this._sansQuestions(f));
+    const manquants=this._textesNonSync(ep).concat(sansQ)
       .filter(f=>!f._syncKo&&!this._syncFaite[ep.id+':'+f.n]);
     if(!manquants.length)return;
     manquants.forEach(f=>{this._syncFaite[ep.id+':'+f.n]=true;
@@ -9359,7 +9372,7 @@ class Component extends DCLogic {
       this._murAbonnement();
       return;
     }
-    if(f&&!f._partiel){poser(null,true);return;}
+    if(f&&!f._partiel){poser(null,true);this._completerTexte(n);return;}
     /* On attend le texte AVANT de l'inscrire. Sans cela, l'epreuve se
        composait sur une amorce et personne ne l'apprenait avant le tirage. */
     this._completerTexte(n,ok=>{
