@@ -107,7 +107,7 @@ def choisir(T, a, b, pris):
 
 def q(s): return '« ' + s + ' »'
 
-NON_EPI = set('jusques quéque autre autres même mêmes certain certains certaine certaines divers diverses aucun aucune aucunes aucuns plusieurs chaque quelle quelles quels toute toutes seule seules seuls telle telles deuxième dernier'.split())
+NON_EPI = set('revis jusques quéque autre autres même mêmes certain certains certaine certaines divers diverses aucun aucune aucunes aucuns plusieurs chaque quelle quelles quels toute toutes seule seules seuls telle telles deuxième dernier'.split())
 def a_epi(x): return x not in NON_EPI
 
 def faits(T):
@@ -200,6 +200,17 @@ SI_THESE = re.compile(r'thèse de l’auteur|thèse de ce texte|position contrai
 
 def production(T, vieux, cible, n):
     c = q(cible)
+    # sujet lie a un type que la fiche n'a plus, hors de l'axe ou de la sequence qui l'enseigne
+    ty, gr = T.f['type'], T.f['group']
+    if (ty != 'EXPLICATIF' and 'explicatif' not in gr and vieux.startswith('Explique à ton tour')) or \
+       (ty != 'INJONCTIF' and not gr.startswith('Axe') and re.search(r'mode d’emploi|règlement de|consigne|notice', vieux)):
+        return {'POÉTIQUE': "Choisis six vers du poème et apprends-les par cœur ; prépare-en la diction.",
+                'NARRATIF': f"Raconte, en une quinzaine de lignes, un épisode qui pourrait se terminer par {c}.",
+                'DIALOGUE': "Imagine la suite de cette scène en six répliques.",
+                'DESCRIPTIF': "Décris un lieu que tu connais bien, d’abord le matin, puis à la tombée de la nuit.",
+                'EXPLICATIF': "Explique ce texte à un plus jeune, en un paragraphe et avec un exemple de la vie courante.",
+                }.get(ty, "Construis un paragraphe argumenté sur le thème de ce texte : thèse, argument, exemple, conclusion.")
+    if ty != 'INJONCTIF': vieux = vieux.replace('Rédige à ton tour une consigne', 'Rédige une consigne')
     if SI_DIALOGUE.search(vieux) and not T.dialogue:
         return "Imagine un échange de six répliques entre deux personnes qui ne sont pas du même avis sur le sujet de ce texte."
     if SI_RECIT.search(vieux) and not T.recit:
@@ -273,16 +284,28 @@ def composer(f, nlp):
     v = metre(T)
     if v: e.insert(0 if n % 2 else 1, v)
     if len(R) >= 4 and q(R[-1]) not in dits: e.append(f"Donne un synonyme ou une définition pour {q(R[-1])} et {q(R[-2])}, puis écris une phrase avec chacun.")
-    vus = dits + ' '.join(e[:2])
-    autre = next((p for p in sorted(T.ph, key=lambda p: -poids(p, n)) if p['v'] and p['s'] not in vus and p['fin'] != '…'), autre)
-    e += [f"Relève les verbes conjugués dans {q(autre['s'])} et donne leur temps et leur sujet.", f"Reformule {q(autre['s'])} en gardant le sens mais en changeant la construction."]
-    e = [re.sub(r'@([^@]+)@', r'\1', x) for x in e[:2]]
+    # une phrase citee dans une question ne resert pas dans une autre
+    def longues(x): return [g.strip('… ') for g in re.findall(r'« (.{15,}?) »', x)]
+    pris2, bons = longues(dits), []
+    def libre(x): return not any(g in h or h in g for g in longues(x) for h in pris2)
+    def garder(x):
+        if len(bons) < 2 and libre(x): bons.append(x); pris2.extend(longues(x))
+    for x in e: garder(x)
+    for p in sorted(T.ph, key=lambda p: -poids(p, n) + (5 if p['fin'] == '…' else 0)):
+        if len(bons) >= 2: break
+        if p['v'] and not p['dur'] and not SUB.match(p['s']): garder(["Relève les verbes conjugués dans %s et donne leur temps et leur sujet.", "Reformule %s en gardant le sens mais en changeant la construction."][any('Relève les verbes' in b for b in bons)] % q(p['s']))
+    sauf = any('verbes conjugués' in b for b in bons)
+    for x in ("Relève dans le texte quatre verbes conjugués ; donne leur infinitif, leur temps et leur sujet.", "Relève dans le texte trois adjectifs et indique le nom que chacun précise.")[sauf:]: garder(x)
+    e = [re.sub(r'@([^@]+)@', r'\1', x) for x in bons]
     return P([vc[0], c2, c3]), P(e + [production(T, ve[2], fin['s'], n)])
 
 def main():
     ch = sys.argv[1]; items = json.load(open(ch, encoding='utf-8')); nlp = spacy.load('fr_core_news_md')
     fait, saute = [], []
+    # --seules 12,45 : ne recomposer que ces fiches
+    seules = set(map(int, sys.argv[sys.argv.index('--seules') + 1].split(','))) if '--seules' in sys.argv else None
     for f in items:
+        if seules is not None and f['n'] not in seules: continue
         if 'lettre' in f['group'].lower() or 'Contraction' in f['comprehension'] + f['exploitation']: continue
         r = composer(f, nlp)
         if r: f['comprehension'], f['exploitation'] = r; fait.append(f)
