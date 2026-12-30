@@ -27,8 +27,8 @@ const CFG = {
   ressourcesAjout: [{ id: 'r-banc', t: 'methode', ti: 'Ressource du banc', u: '/corriges/', classes: ['3e'], m: 'maths', debut: true }],
   ressources: { lv1: { ti: 'Labo renommé', ab: 1 }, lv2: { masquer: true } },
   familles: { jeu: { visible: false }, labo: { nom: 'Expériences' } },
-  formules: { starter: { nom: 'Débutant' }, elite: { masquer: true } },
-  offre: { titre: 'Titre du banc', conseilAutre: 'pro', humainActif: false },
+  formules: { trim: { nom: 'Débutant' }, seq: { masquer: true } },
+  offre: { titre: 'Titre du banc', conseilAutre: 'examen', humainActif: false },
   cahiers: [{ c: '3e', m: 'francais', masquer: true }],
   whatsapp: '+237 600 00 00 00',
   calendrier: { session: { BEPC: { ecritDe: '2027-06-01' } }, ajout: [{ t: 'Examen blanc du banc', de: '2027-02-15' }], masquer: ['Vacances de Noël'] },
@@ -93,8 +93,8 @@ function charger(cfg, avecCalendrier) {
   dire('famille masquée : ses ressources disparaissent', !A.FAMILLES.some(f => f[0] === 'jeu') && !Object.keys(R.items).some(k => R.items[k].t === 'jeu'));
   dire('famille renommée', A.FAMILLES.some(f => f[0] === 'labo' && f[1] === 'Expériences'));
   const o = A.offre('5e', 'francais', 'lecon');
-  dire('offre : titre, formule renommée, formule masquée', /Titre du banc/.test(o) && /Débutant/.test(o) && !/>Élite</.test(o));
-  dire('offre : formule conseillée réglée', /fo-c"><span class="fo-badge">Conseillée pour toi<\/span><p class="fo-nom">Pro/.test(o));
+  dire('offre : titre, formule renommée, formule masquée', /Titre du banc/.test(o) && /Débutant/.test(o) && !/Pack séquence/.test(o));
+  dire('offre : formule conseillée réglée', /vpa-ruban">Conseillé pour toi<\/span><header class="vpa-tete"><h3 class="vpa-nom">Pack spécial examen/.test(o));
   dire('offre : carte « Avec un professeur » retirée', !/fo-h/.test(o));
   dire('cahier masqué pour 3e français', A.cahierPour('3e', 'francais') === null && !!A.cahierPour('4e', 'francais'));
   dire('numéro WhatsApp nettoyé', A.WA === '237600000000');
@@ -105,7 +105,7 @@ function charger(cfg, avecCalendrier) {
   // ── ④ sans réglage : rien ne change ──────────────────────────────────────
   const V = charger(undefined, true);
   dire('sans réglage : 12 classes, matières et leçons d\'origine', V.VRT.app.CLASSES.length === 12 && V.VRT_LECONS['3e-maths-thales'].titre === 'La propriété de Thalès dans le triangle');
-  dire('sans réglage : offre d\'origine', /Choisis ta formule/.test(V.VRT.app.offre('3e', 'francais', 'lecon')) && V.VRT.app.WA === '237697637739');
+  dire('sans réglage : offre d\'origine', /Choisis ton pack/.test(V.VRT.app.offre('3e', 'francais', 'lecon')) && V.VRT.app.WA === '237697637739');
 
   console.log('\n' + ok + ' réussis, ' + ko + ' échoués\n');
   process.exit(ko ? 1 : 0);

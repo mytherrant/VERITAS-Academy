@@ -21,7 +21,7 @@ const ap = {}; fs.readdirSync(A).filter(f => /^apercus-.*\.js$/.test(f)).forEach
 const sources = fs.readdirSync(S).filter(f => f.endsWith(".js")).sort(), T = {}; sources.forEach(f => { T[f] = lire(path.join(S, f)); });
 
 /* Schémas animés : ce sont des fonctions, elles restent dans leurs sources. On relève les sources de chaque leçon et on VÉRIFIE. */
-const anim = L => (L && L.parties || []).map(p => typeof p.anim === "function" ? p.anim + "|" + p.animT : "").join("§");
+const anim = L => (L && L.parties || []).map(p => typeof p.anim === "function" ? p.anim + "|" + p.animT : "").join("§").replace(/§+$/, ""); /* une partie sans schéma ajoutée à la fin (entraînement) ne compte pas */
 function sourcesDe(id, L) {
   if (!anim(L).replace(/§/g, "")) return null;
   const l = ["00-noyau.js"].concat(sources.filter(f => f !== "00-noyau.js" && T[f].includes('"' + id + '"')));

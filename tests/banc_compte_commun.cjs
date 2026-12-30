@@ -71,7 +71,7 @@ const compte = (a, c) => poster('/api/compte.php?action=' + a, c);
     const T2 = (await compte('connexion', { login: 'paul', password: 'secret-paul' })).j.token;
     dire(Object.keys((await compte('progression', { token: T2 })).j.donnees).length === 0, 'un autre compte ne voit rien de tout cela');
     dire((await compte('progression', { token: 'x.y', donnees: { xp: 9 } })).j.raison === 'session', 'sans jeton valable, rien ne s’écrit');
-  } finally { srv.kill(); fs.rmSync(BAC, { recursive: true, force: true }); }
+  } finally { srv.kill(); fs.rmSync(BAC, { recursive: true, force: true, maxRetries: 20, retryDelay: 150 }); }
 
   console.log('\n⑤ Les pages disent la même chose');
   const app = lire('app.js'), i = app.indexOf('window._AMBASSA_SYS = {'), w = {};

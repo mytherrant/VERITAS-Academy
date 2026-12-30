@@ -181,15 +181,7 @@
         "<p>Le noyau est environ <strong>100 000 fois</strong> plus petit que l'atome, mais il contient presque toute sa masse. Entre le noyau et les électrons : du <strong>vide</strong>.</p>" +
         "<div class='savais'><b>Pour imaginer</b>Si un atome avait la taille d'un grand stade de football (environ 200 m), son noyau serait un grain de maïs posé au centre (2 mm), et les électrons de minuscules poussières dans les tribunes.</div>" +
         "<div class='attention'><b>Modèle</b>Le dessin en anneaux ci-dessous est un <strong>modèle simplifié</strong> : en réalité, les électrons ne suivent pas des trajectoires circulaires bien nettes, ils occupent une région autour du noyau, le nuage électronique.</div>",
-        planches: [{ type: "3d", titre: "Modèle simplifié de l'atome de carbone", legende: "Tourne l'atome : au centre, 6 protons (rouges) et 6 neutrons (gris) ; autour, 6 électrons (bleus), 2 sur la couche K et 4 sur la couche L. Les distances ne sont pas à l'échelle : le noyau devrait être 100 000 fois plus petit.",
-          modele: { h: 380, rx: -10, ry: 25, echelle: 1.1, alt: "Modèle simplifié de l atome de carbone en trois dimensions", objets: atome3D(),
-            etiquettes: [
-              { p: [0, 0, 0], t: "Noyau : protons + neutrons" },
-              { p: [15.3, 6.8, 3.4], t: "Neutron (pas de charge)", cote: "d" },
-              { p: [-13.6, 8.5, -5.1], t: "Proton (charge +)" },
-              { p: [75 * Math.cos(0.3), 75 * Math.sin(0.3) * Math.sin(1.15), 75 * Math.sin(0.3) * Math.cos(1.15)], t: "Électron (charge −)", cote: "d" },
-              { p: [-135, 0, 0], t: "Couche L : 4 électrons" }
-            ] } }],
+        planches: [{ type: "3d", titre: "Modèle simplifié de l'atome de carbone", legende: "Tourne l'atome : au centre, 6 protons (rouges) et 6 neutrons (gris) ; autour, 6 électrons (bleus), 2 sur la couche K et 4 sur la couche L. Les distances ne sont pas à l'échelle : le noyau devrait être 100 000 fois plus petit.", modele: { h: 380, rx: -10, ry: 25, echelle: 1.1, alt: "Noyau formé de boules rouges et grises, entouré de deux anneaux portant des électrons bleus", objets: [{ f: "atome", c: [0, 0, 0], p: 6, n: 6, couches: [2, 4], rayons: [75, 135], inclinaisons: [66, -43] }], etiquettes: [{ p: [0, 16, 0], t: "Noyau : 6 protons, 6 neutrons", cote: "g" }, { p: [70.5, 10.5, -23.5], t: "Électron (charge −)", cote: "d" }, { p: [-75, 0, 0], t: "Couche K : 2 électrons", cote: "g" }, { p: [127, 34, 31.6], t: "Couche L : 4 électrons", cote: "d" }] } }],
         fil: { html: "<p>Le fil de cuivre comme la chaîne en or sont faits d'atomes qui ont tous la même architecture : un noyau de protons et de neutrons, entouré d'électrons. Alors, Ibrahim aurait-il raison ? Pas si vite : tout dépend du <strong>nombre</strong> de ces particules.</p>" },
         retenir: "Atome = noyau (protons +, neutrons) + électrons (−) ; noyau 100 000 fois plus petit que l'atome." },
 

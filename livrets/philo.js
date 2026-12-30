@@ -134,7 +134,7 @@
     S.i = i;
     var page = el('ph-page');
     if (s.html) {
-      page.innerHTML = deplier(s.html);
+      page.innerHTML = (i === 0 ? vitrine() : '') + deplier(s.html);
       restaurer(page, s.id);
     } else {
       page.innerHTML = cadenas(s);
@@ -171,6 +171,20 @@
             .replace(/ k=([0-9A-F]{6})/g, ' style="color:#$1"')
             .replace(/<textarea /g, '<textarea aria-label="Ta réponse" ')
             .replace(/<input type=checkbox /g, '<input type=checkbox aria-label="Case à cocher" ');
+  }
+
+  /* Les leçons offertes sont la vitrine du livret (Jacques, 29/12/2026) : on les montre
+     dès l'ouverture de l'aperçu, avec leur première image. Rien sur le livret complet. */
+  function vitrine() {
+    if (!S.doc._extrait) return '';
+    var h = '';
+    S.doc.sections.forEach(function (x) {
+      if (!x.libre || x.kind !== 'chap' || !x.html) return;
+      h += '<a class="ph-vit" href="#' + esc(x.id) + '" data-sec="' + esc(x.id) + '">'
+        + (x.image ? '<span class="ph-vit-i"><img src="' + esc(x.image) + '" alt=""></span>' : '') + '<span class="ph-vit-t"><small>Leçon offerte</small><b>'
+        + esc(x.titre) + '</b><i>Lire maintenant</i></span></a>';
+    });
+    return h ? '<div class="ph-vits">' + h + '</div>' : '';
   }
 
   function pied() {

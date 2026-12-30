@@ -67,7 +67,7 @@ const vider = () => fs.rmSync(path.join(BAC, 'api', 'data', '_rate'), { recursiv
     dire(h === 200 && (await api('connexion', { login: 'awa', password: 'nouveau-2' })).ok && !!cpt('paul').secours, 'une copie d’avant ne ramène ni l’ancien mot de passe, ni l’absence de question', h);
     const jeune = db(); jeune.visitorAccounts.find(a => a.user === 'awa').pwd = 'S256$' + 'c'.repeat(64); await pousser(jeune);
     dire(cpt('awa').pwd === 'S256$' + 'c'.repeat(64), 'à jour, l’administrateur peut toujours le changer');
-  } finally { srv.kill(); fs.rmSync(BAC, { recursive: true, force: true }); }
+  } finally { srv.kill(); fs.rmSync(BAC, { recursive: true, force: true, maxRetries: 20, retryDelay: 150 }); }
 
   console.log('\n⑤ La page et l’App');
   const pg = lire('compte/compte-page.js'), app = lire('app.js');

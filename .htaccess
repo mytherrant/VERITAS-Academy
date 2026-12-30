@@ -35,6 +35,18 @@ RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
 RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 
 # ─────────────────────────────────────────────────────────
+# 1quater. Fichiers de travail jamais servis (31/12/2026)
+# ─────────────────────────────────────────────────────────
+# Le dépôt contient des outils, des tests, des rapports d'audit et des fichiers
+# cachés qui n'ont rien à faire sur le web. On les refuse par mod_rewrite (déjà
+# accepté par l'hébergeur ci-dessus) et non par <FilesMatch> + Require, que LWS
+# a déjà rejeté en bloc (500 sur tout le site, voir uploads/protected/.htaccess).
+# Aucune page ne charge ces fichiers par HTTP (vérifié le 31/12/2026).
+RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+RewriteRule ^(tools|tests|AUDIT|docs|\.github)(/|$) - [F,L]
+RewriteRule \.(py|pyc|cjs|md|sh|bat|ps1|sql|bak|old|orig|swp|log|ini|env|lock|yml|yaml|toml)$ - [F,L,NC]
+
+# ─────────────────────────────────────────────────────────
 # 1quater. Barre oblique finale des répertoires — EN HTTPS (27/08/2026)
 # ─────────────────────────────────────────────────────────
 # Mesuré : « GET https://veritas-school.com/plateforme » répondait
@@ -103,8 +115,20 @@ DirectoryIndex index.php index.html
   # Anti-clickjacking
   Header always set X-Frame-Options "SAMEORIGIN"
 
-  # XSS protection (legacy)
-  Header always set X-XSS-Protection "1; mode=block"
+  # XSS protection (legacy) : « 0 » sur avis OWASP (31/12/2026). Le vieux
+  # filtre des navigateurs, réglé sur « 1; mode=block », pouvait lui-même
+  # servir à couper un script légitime de la page ; les navigateurs actuels
+  # l'ont retiré, et la vraie protection est la politique ci-dessous.
+  Header always set X-XSS-Protection "0"
+
+  # Politique de contenu MINIMALE (31/12/2026) : elle ne touche ni aux scripts,
+  # ni aux styles, ni aux CDN, ni à l'aperçu PDF (<embed> de app.js) ; elle
+  # interdit seulement l'injection d'une balise <base>, l'affichage du site
+  # dans le cadre d'un autre domaine, et charge en https tout lien resté en http.
+  Header always set Content-Security-Policy "base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+
+  # Aucun lecteur Flash ou PDF ne doit lire une politique inter-domaines ici.
+  Header always set X-Permitted-Cross-Domain-Policies "none"
 
   # Référent
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
@@ -115,6 +139,11 @@ DirectoryIndex index.php index.html
   # Cross-origin embedder/opener
   Header always set Cross-Origin-Opener-Policy "same-origin"
   Header always set Cross-Origin-Resource-Policy "same-site"
+
+  # CSP minimale (31/12/2026) : ne restreint ni scripts ni styles (aucun risque
+  # de casser une page), mais interdit plugins, <base> détourné et mise en cadre
+  # par un autre site, et passe toute ressource http en https.
+  Header always set Content-Security-Policy "object-src 'none'; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
 
   # ═══ VISIBILITÉ (05/11/2026) ═══
   # Pages publiques : indexables par les moteurs ET par les IA (décision de
@@ -156,6 +185,8 @@ DirectoryIndex index.php index.html
   RewriteRule ^(api/payment_config\.php|api/config\.php|api/config_sync\.php)$ - [F,L]
   RewriteRule ^api/data/_security_log\.txt$ - [F,L]
   RewriteRule ^api/data/_access_log\.txt$ - [F,L]
+  # Bibliothèques internes (api/_*.php) : incluses par le serveur seulement, jamais appelées par le navigateur (31/12/2026)
+  RewriteRule ^api/_[^/]*\.php$ - [F,L]
 </IfModule>
 
 # ─────────────────────────────────────────────────────────

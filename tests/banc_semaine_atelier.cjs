@@ -86,6 +86,6 @@ const envoyer = (t, etat) => poster('/api/plateforme.php?action=perso', { etat }
     dire(fs.existsSync(path.join(dos, '.htaccess')) && f.length === 1 && !f[0].includes(moi), 'le casier est fermé au web et ne porte pas l’identifiant', f);
     fs.writeFileSync(path.join(dos, f[0]), '{abime');
     dire((await envoyer(A, { cours: [] })).http === 503 && fs.readFileSync(path.join(dos, f[0]), 'utf8') === '{abime', 'un fichier abîmé n’est jamais écrasé');
-  } finally { srv.kill(); fs.rmSync(BAC, { recursive: true, force: true }); }
+  } finally { srv.kill(); fs.rmSync(BAC, { recursive: true, force: true, maxRetries: 20, retryDelay: 150 }); }
   console.log('\n  ' + ok + ' réussis, ' + ko + ' échoués\n'); process.exit(ko ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

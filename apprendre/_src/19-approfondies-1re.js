@@ -144,7 +144,7 @@
             POSTES.forEach(function (p) { var w = p[r[1]] * K; s += "<rect x='" + x + "' y='" + r[2] + "' width='" + (w - 1) + "' height='42' fill='" + p[3] + "'/>" + (w > 48 ? txt(x + w / 2, r[2] + 26, Math.round(p[r[1]] / 1000) + " k", { s: 11, c: "#fff" }) : ""); x += w; });
             if (r[1] === 2) s += "<rect x='" + x + "' y='" + r[2] + "' width='" + (11000 * K) + "' height='42' fill='none' stroke='" + VERT + "' stroke-width='2.5' stroke-dasharray='5 4'/>" + txt(x + 5.5 * 1000 * K, r[2] + 62, "épargne", { s: 11, c: VERT });
           });
-          s += "<path d='M" + (110 + 120000 * K) + " 40V210' stroke='" + NUIT + "' stroke-width='2' stroke-dasharray='5 4'/>" + txt(110 + 120000 * K, 30, "revenu : 120 000 F", { s: 11.5 }) + txt(110 + 130000 * K - 4, 120, "−10 000", { s: 11, c: ROUGE, a: "end" });
+          s += "<path d='M" + (110 + 120000 * K) + " 40V210' stroke='" + NUIT + "' stroke-width='2' stroke-dasharray='5 4'/>" + txt(110 + 120000 * K, 30, "revenu : 120 000 F", { s: 11.5 }) + txt(110 + 130000 * K, 126, "déficit −10 000", { s: 11, c: ROUGE, halo: true });
           POSTES.forEach(function (p, i) { var xx = 30 + (i % 4) * 150, yy = 236 + Math.floor(i / 4) * 20; s += "<rect x='" + xx + "' y='" + (yy - 10) + "' width='12' height='12' rx='3' fill='" + p[3] + "'/>" + txt(xx + 18, yy, p[0], { s: 10.5, a: "start", w: 600 }); });
           return svg(640, 280, "Deux barres de budget : avant, les dépenses dépassent le revenu ; après, elles sont en dessous et laissent une épargne", "", s);
         })() }],
@@ -218,16 +218,8 @@
   }
   var SIGNES = [["Ne peut plus téter ni boire", "biberon"], ["Vomit tout ce qu'il prend", "vomit"], ["Convulsions", "conv"], ["Anormalement mou, somnolent", "mou"], ["Respire très vite, creusement sous les côtes", "resp"], ["Forte fièvre ou corps froid", "fievre"], ["Diarrhée, yeux enfoncés, pli cutané", "pli"], ["Peau ou yeux jaunes (jaunisse)", "jaune"]];
   function table3D() {
-    var o = [];
-    o.push({ f: "boite", c: [0, -10, 0], d: [460, 8, 240], coul: "#7A4A22", dessus: "#A8703A" });
-    o.push({ f: "boite", c: [-110, -2, -10], d: [100, 6, 140], coul: "#2E7D32", dessus: "#3E9B44", div: false });
-    o.push({ f: "boite", c: [-110, 4, -10], d: [86, 1, 120], coul: "#F4EFE4", div: false });
-    o.push({ f: "boite", c: [-110, 5, -40], d: [60, 1, 6], coul: "#C62828", div: false });
-    o.push({ f: "cylindre", c: [30, -2, 20], r: 16, h: 70, n: 22, coul: "#E8F4FA", dessus: "#FFFFFF", op: 0.85 });
-    o.push({ f: "cylindre", c: [30, 68, 20], r: 12, r2: 5, h: 22, n: 18, coul: "#E3C79C" });
-    o.push({ f: "cylindre", c: [130, 2, -40], r: 3.5, h: 90, n: 10, axe: "x", coul: "#E8F4FA", op: 0.9 });
-    o.push({ f: "sphere", c: [130, 6, -40], r: 4.5, coul: "#C62828" });
-    o.push({ f: "boite", c: [130, -2, 60], d: [80, 14, 50], coul: "#C2540A", dessus: "#F2994A", div: false });
+    var i, o = [{ f: "boite", c: [0, -7, 0], d: [460, 10, 240], coul: "#A8703A", mat: 19 }, { f: "livre", c: [-110, -2, -10], l: 92, p: 128, e: 6, coul: "#2C7A45", angle: 8 }];
+    o.push({ f: "biberon", c: [20, -2, 26] }, { f: "thermometre", c: [130, -2, -56], angle: -10, t: 0.9 }, { f: "pagne", c: [130, -2, 40], angle: 6 });
     return o;
   }
   remplacer("1re-esf-alarme", {
@@ -253,10 +245,10 @@
           for (m = 0; m <= 12; m++) { ref1 += (m ? "L" : "M") + X(m) + " " + Y(P1[m]); ref2 += (m ? "L" : "M") + X(m) + " " + Y(P2[m]); }
           var s = "<rect width='640' height='290' fill='#FBF8F2'/><path d='" + ref2 + "L" + X(12) + " " + Y(P1[12]) + P1.slice().reverse().map(function (v, i) { return "L" + X(12 - i) + " " + Y(v); }).join("") + "Z' fill='#DCEFE0'/><path d='" + ref1 + "' stroke='#2E7D32' fill='none' stroke-width='1.5'/><path d='" + ref2 + "' stroke='#2E7D32' fill='none' stroke-width='1.5'/>";
           for (m = 0; m <= 12; m++) s += "<path d='M" + X(m) + " 254v6' stroke='" + NUIT + "'/>" + (m % 2 ? "" : txt(X(m), 274, m, { s: 10.5, w: 500, c: GRIS }));
-          for (m = 2; m <= 12; m += 2) s += "<path d='M56 " + Y(m) + "h6' stroke='" + NUIT + "'/>" + txt(50, Y(m) + 4, m + " kg", { s: 10, w: 500, c: GRIS, a: "end" });
+          for (m = 2; m <= 10; m += 2) s += "<path d='M56 " + Y(m) + "h6' stroke='" + NUIT + "'/>" + txt(50, Y(m) + 4, m + " kg", { s: 10, w: 500, c: GRIS, a: "end" });
           B.forEach(function (v, i) { bebeC += (i ? "L" : "M") + X(i) + " " + Y(v); });
           s += "<path d='" + bebeC + "' stroke='" + BLEU + "' stroke-width='3' fill='none'/>" + B.map(function (v, i) { return "<circle cx='" + X(i) + "' cy='" + Y(v) + "' r='5' fill='" + BLEU + "'/>"; }).join("");
-          s += "<path d='M60 254H620M60 254V30' stroke='" + NUIT + "' stroke-width='1.5'/>" + txt(340, 288, "âge (mois)", { s: 11.5 }) + txt(X(4) + 10, Y(6.8) - 12, "Nina : 6,8 kg à 4 mois", { s: 11.5, a: "start", c: BLEU }) + txt(X(9), Y(10.6) - 30, "zone normale", { s: 11.5, c: VERT });
+          s += "<path d='M60 254H620M60 254V30' stroke='" + NUIT + "' stroke-width='1.5'/>" + txt(340, 288, "âge (mois)", { s: 11.5 }) + txt(X(4) + 10, Y(6.8) - 12, "Nina : 6,8 kg à 4 mois", { s: 11.5, a: "start", c: BLEU }) + txt(X(9), Y(8.7), "zone normale", { s: 11.5, c: VERT });
           return svg(640, 290, "Courbe de poids du carnet de santé : la courbe de Nina monte régulièrement dans la zone normale", "", s);
         })() }],
         fil: { html: "<p>La courbe de poids de Nina est bonne : elle n'est pas « faible de nature ». Ce qui inquiète, c'est le changement brutal de ce soir : elle ne tète plus et respire vite.</p>" },
@@ -281,7 +273,7 @@
       { t: "Que faire ?", html: partie(EA_OLD, 2),
         planches: [{ type: "3d", titre: "Ce qu'on emporte au centre de santé", legende: "Tourne la table : le carnet de santé (vert), le lait maternel tiré dans un biberon propre pour continuer à faire boire si l'enfant avale, un thermomètre et un pagne pour couvrir l'enfant, sans le surcouvrir s'il a de la fièvre.",
           modele: { h: 300, rx: -24, ry: 22, echelle: 1, alt: "Carnet de santé vert, biberon, thermomètre et pagne sur une table", objets: table3D(),
-            etiquettes: [{ p: [-110, 8, -10], t: "Carnet de santé" }, { p: [30, 92, 20], t: "Biberon de lait maternel" }, { p: [175, 6, -40], t: "Thermomètre", cote: "d" }, { p: [130, 14, 60], t: "Pagne", cote: "d" }] } }],
+            etiquettes: [{ p: [-110, 8, -10], t: "Carnet de santé" }, { p: [20, 96, 26], t: "Biberon de lait maternel" }, { p: [170, 3, -63], t: "Thermomètre", cote: "d" }, { p: [138, 16, 44], t: "Pagne", cote: "d" }] } }],
         fil: { html: "<p>Une décoction peut provoquer des vomissements, une intoxication ou faire perdre un temps précieux : on ne donne rien sans avis d'un agent de santé. Clarisse appelle sa mère et part en moto-taxi avec le carnet de santé.</p>", verdicts: [[1, "rejetee", "Pas de décoction sans avis médical : risque d'intoxication et retard des soins."], [2, "validee", "Signes de danger → centre de santé sans attendre, avec le carnet."]] },
         retenir: "Partir sans attendre, avec le carnet ; ne rien donner sans avis d'un agent de santé." }
     ],

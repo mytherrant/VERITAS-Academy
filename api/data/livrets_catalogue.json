@@ -620,7 +620,7 @@
       "pages": 0,
       "pagesLibres": 0,
       "ajoute": "2026-12-17",
-      "desc": "Onze chapitres de SVTEEHB de 3e en six séquences, chacun avec l’essentiel du cours, six exercices d’application (sept à neuf aux chapitres 2, 3, 4, 9 et 10, qui reçoivent des compléments de programme) et deux sujets au format du BEPC. Douze épreuves de séquence, dix épreuves blanches, trois annales officielles du BEPC corrigées et les corrigés de tous les exercices et épreuves."
+      "desc": "Onze chapitres de SVTEEHB de 3e en six séquences, chacun avec l’essentiel du cours, six exercices d’application (sept à neuf aux chapitres 1, 2, 3, 4, 6, 9 et 10, qui reçoivent des compléments de programme et des travaux pratiques) et deux sujets au format du BEPC. Douze épreuves de séquence, dix épreuves blanches, trois annales officielles du BEPC corrigées et les corrigés de tous les exercices et épreuves."
     },
     "livret-svt-tled": {
       "titre": "Livret de SVTEEHB — Terminale D",
@@ -789,6 +789,118 @@
       "pagesLibres": 0,
       "ajoute": "2026-12-18",
       "desc": "Dix-neuf fiches de SVTEEHB de Première D en six séquences, chacune avec l’essentiel du cours, des exercices d’application et les planches illustrées. Vingt-quatre épreuves de séquence et douze épreuves blanches au format du probatoire (4 heures, coefficient 6), trois annales officielles du probatoire D corrigées et les corrigés de toutes les épreuves."
+    },
+    "livret-maths-6e": {
+      "titre": "Livret de mathématiques — Sixième",
+      "niveau": "6e",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1000,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-22",
+      "desc": "Les mathématiques de 6e pour toute l’année, dans l’ordre de la fiche de progression du MINESEC : l’essentiel de chaque leçon, les méthodes et des exemples résolus, des figures et des photos, des exercices gradués, des situations de compétence, une intégration et une évaluation par séquence, et tous les corrigés."
+    },
+    "livret-anglais-4e": {
+      "titre": "Livret d’anglais — Quatrième",
+      "niveau": "4e",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1000,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-23",
+      "desc": "Toute l’année d’anglais de 4e, leçon après leçon, sur la progression officielle du MINESEC (2026-2027) : Family and Social Life, Economic Life and Occupations, Environment, Wellbeing and Health, Citizenship and Human Rights, Media and Communication, puis les révisions et la composition de fin d’année. Dans chacune des dix-neuf unités : une synthèse, des méthodes, des modèles de réponse commentés, un texte original, plus de vingt exercices illustrés et des situations de communication. À la fin de chaque séquence, une activité d’intégration, une évaluation au format des épreuves séquentielles et tous les corrigés."
+    },
+    "livret-anglais-5e": {
+      "titre": "Livret d’anglais — Cinquième",
+      "niveau": "5e",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1000,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-23",
+      "desc": "Toute l’année d’anglais de 5e, leçon après leçon, sur la progression officielle du MINESEC (2026-2027) : Family and Social Life, Economic Life and Occupations, Environment, Wellbeing and Health, Citizenship and Human Rights, Media and Communication, puis les révisions et la composition de fin d’année. Dans chacune des vingt unités : une synthèse, des méthodes, des modèles de réponse commentés, un texte original, vingt-deux exercices illustrés et des situations de communication. À la fin de chaque séquence, une activité d’intégration, une évaluation au format des épreuves séquentielles et tous les corrigés."
+    },
+    "livret-anglais-6e": {
+      "titre": "Livret d’anglais — Sixième",
+      "niveau": "6e",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1000,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-23",
+      "desc": "Toute l’année d’anglais de 6e, leçon après leçon, sur la progression officielle du MINESEC (2026-2027) : Family and Social Life, Economic Life and Occupations, Environment, Wellbeing and Health, Citizenship and Human Rights, Media and Communication, puis les révisions et la composition de fin d’année. Dans chacune des vingt unités : une synthèse, des méthodes, des modèles de réponse commentés, un texte original, vingt-deux exercices illustrés et des situations de communication. À la fin de chaque séquence, une activité d’intégration, une évaluation au format des épreuves séquentielles et tous les corrigés."
+    },
+    "livret-maths-2ndea": {
+      "titre": "Livret de mathématiques — Seconde A",
+      "niveau": "2nde",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1000,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-23",
+      "desc": "Les mathématiques de 2nde A pour toute l’année, dans l’ordre de la fiche de progression du MINESEC : l’essentiel de chaque leçon, les méthodes et des exemples résolus, des figures, des exercices gradués, des situations de compétence, une intégration et une évaluation par séquence, et tous les corrigés."
+    },
+    "livret-maths-4e": {
+      "titre": "Livret de mathématiques — Quatrième",
+      "niveau": "4e",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1000,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-23",
+      "desc": "Les mathématiques de 4e pour toute l’année, dans l’ordre de la fiche de progression du MINESEC : l’essentiel de chaque leçon, les méthodes et des exemples résolus, des figures et des photos, des exercices gradués, des situations de compétence, une intégration et une évaluation par séquence, et tous les corrigés."
+    },
+    "livret-maths-5e": {
+      "titre": "Livret de mathématiques — Cinquième",
+      "niveau": "5e",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1000,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-23",
+      "desc": "Les mathématiques de 5e pour toute l’année, dans l’ordre de la fiche de progression du MINESEC : l’essentiel de chaque leçon, les méthodes et des exemples résolus, des figures et des photos, des exercices gradués, des situations de compétence, une intégration et une évaluation par séquence, et tous les corrigés."
+    },
+    "livret-maths-2ndec": {
+      "titre": "Livret de mathématiques — Seconde C",
+      "niveau": "2nde",
+      "mode": "autonome",
+      "kinds": [
+        "livret"
+      ],
+      "prix": 1000,
+      "prixGuide": 0,
+      "pages": 0,
+      "pagesLibres": 0,
+      "ajoute": "2026-12-23",
+      "desc": "Les mathématiques de 2nde C pour toute l’année, dans l’ordre de la fiche de progression du MINESEC : l’essentiel de chaque leçon, les méthodes et des exemples résolus, des figures, des exercices gradués, des situations de compétence, une intégration et une évaluation par séquence, et tous les corrigés."
     }
   }
 }

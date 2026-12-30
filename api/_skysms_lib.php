@@ -122,7 +122,13 @@ if (!function_exists('vrt_skysms_base')) {
         $rep  = curl_exec($ch);
         $http = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $err  = curl_error($ch);
-        $partie = (float) curl_getinfo($ch, CURLINFO_PRETRANSFER_TIME) > 0;
+        /* partie : la connexion s'est faite et la requête est sortie. Un refus de
+           connexion, un nom introuvable ou une poignée TLS ratée ne partent jamais,
+           même si curl note un temps de préparation (cas vu sous Windows). */
+        $errno  = curl_errno($ch);
+        $partie = !in_array($errno, [5, 6, 7, 35], true)
+            && (float) curl_getinfo($ch, CURLINFO_CONNECT_TIME) > 0
+            && (float) curl_getinfo($ch, CURLINFO_PRETRANSFER_TIME) > 0;
         curl_close($ch);
         if ($rep === false) return [0, '', $err !== '' ? $err : 'aucune réponse', $partie];
         return [$http, (string) $rep, '', true];

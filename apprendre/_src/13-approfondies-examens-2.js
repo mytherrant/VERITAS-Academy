@@ -38,46 +38,40 @@
   function partie(old, i) { return old && old.parties[i] ? old.parties[i].html : ""; }
 
   /* ═══════════════════════ 3e GÉOGRAPHIE — PRÉSENTATION GÉNÉRALE DU CAMEROUN ═══════════════════════ */
-  /* contour simplifié (longitude, latitude) : carte scolaire, échelle approximative */
-  var CMR = [[8.6, 4.6], [9.3, 6.0], [10.1, 6.9], [11.1, 6.5], [11.8, 7.1], [12.3, 8.4], [13.0, 9.4], [13.6, 10.2], [14.1, 11.2], [14.6, 12.0], [14.1, 13.0], [14.6, 13.1], [15.0, 12.0], [15.1, 10.8], [15.6, 10.0], [14.4, 9.9], [14.9, 8.7], [15.5, 7.5], [14.6, 6.3], [14.5, 5.0], [15.0, 4.1], [16.1, 3.0], [16.2, 2.2], [15.0, 1.9], [13.3, 2.2], [11.3, 2.2], [9.8, 2.3], [9.8, 3.0], [9.5, 3.9], [9.0, 4.0]];
   var VILLES = [["Yaoundé", 11.5, 3.87, "plateau sud-camerounais", "forêt dense, climat équatorial à 4 saisons", 730, 1600], ["Douala", 9.7, 4.05, "plaine côtière", "mangrove, climat équatorial très humide", 13, 4000], ["Buea", 9.24, 4.15, "hautes terres de l'Ouest", "pentes du mont Cameroun, climat de montagne", 900, 2800], ["Bafoussam", 10.42, 5.48, "hautes terres de l'Ouest", "volcans, sols fertiles, climat tempéré par l'altitude", 1450, 1800], ["Ngaoundéré", 13.58, 7.32, "plateau de l'Adamaoua", "château d'eau, savane d'altitude", 1100, 1500], ["Garoua", 13.4, 9.3, "basses terres du Nord", "savane, climat tropical à 2 saisons", 240, 1000], ["Maroua", 14.32, 10.6, "basses terres du Nord", "steppe sahélienne, longue saison sèche", 420, 800], ["Kousséri", 15.03, 12.08, "plaine du lac Tchad", "Sahel, climat chaud et sec", 300, 600], ["Ebolowa", 11.15, 2.9, "plateau sud-camerounais", "forêt dense, climat équatorial", 600, 1700], ["Bertoua", 13.68, 4.58, "plateau sud-camerounais", "forêt et savane, climat équatorial", 670, 1500]];
+  /* milieux naturels : limites approximatives, découpées sur la vraie frontière (VRT_CARTE, 00-noyau.js) */
+  var MILIEUX = [["#2E6B34", "forêt dense"], ["#3D8A6C", "plaine côtière, mangrove"], ["#7E9D57", "forêt et savane"], ["#8A6A45", "hautes terres de l'Ouest"], ["#B5BE6E", "plateau de l'Adamaoua"], ["#D9C179", "savane du Nord"], ["#EFE0AE", "Sahel"]];
+  var ZONES = [[2, [[9, 5.2], [10.9, 4.75], [11.6, 4.5], [12.5, 4.75], [13.4, 4.9], [14.1, 4.6], [14.9, 4.2], [17, 4], [17, 14], [8, 14]]], [4, [[11, 6.7], [12, 6.15], [13.5, 6], [15, 6.1], [17, 6.3], [17, 14], [8, 14], [8, 7.2]]], [5, [[8, 7.4], [12.1, 7.55], [13.2, 8], [14.5, 7.9], [15.4, 7.6], [17, 7.6], [17, 14], [8, 14]]], [6, [[8, 10.4], [13.4, 10.4], [14.5, 10.25], [17, 10.2], [17, 14], [8, 14]]], [3, [[9.55, 7], [10.6, 7.3], [11.25, 6.6], [11.15, 5.6], [10.7, 4.95], [10, 4.7], [9.7, 5.3], [9.35, 6]]], [1, [[8.2, 5], [8.95, 4.85], [9.35, 4.5], [9.8, 4.6], [10.05, 4.3], [10.1, 3.6], [10.15, 2], [9, 2], [8, 4]]], [3, [[8.98, 4.05], [9.05, 4.4], [9.3, 4.5], [9.38, 4.25], [9.2, 3.98]]]];
+  /* limite adoucie : un milieu naturel ne change pas en ligne droite */
+  function courbe(P, X, Y) { var n = P.length, M = P.map(function (p, i) { var q = P[(i + 1) % n]; return [X((p[0] + q[0]) / 2), Y((p[1] + q[1]) / 2)]; }); return "M" + M[n - 1].map(function (v) { return v.toFixed(1); }).join(" ") + P.map(function (p, i) { return "Q" + [X(p[0]), Y(p[1]), M[i][0], M[i][1]].map(function (v) { return v.toFixed(1); }).join(" "); }).join("") + "Z"; }
   function carte(id, X, Y, opt) {
-    opt = opt || {};
-    var pts = CMR.map(function (p) { return X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1); }).join("L"), s = "";
-    s += "<clipPath id='" + id + "cl'><path d='M" + pts + "Z'/></clipPath>";
-    s += "<path d='M" + pts + "Z' fill='#000' opacity='.12' transform='translate(4 5)'/>";
-    s += "<g clip-path='url(#" + id + "cl)'>";
-    [[1.5, 5.9, "#2E6B34"], [5.9, 7.0, "#7E9D57"], [7.0, 8.3, "#A9B46A"], [8.3, 10.9, "#CDBB78"], [10.9, 13.4, "#E6D6A2"]].forEach(function (b) { s += "<rect x='0' y='" + Y(b[1]) + "' width='2000' height='" + (Y(b[0]) - Y(b[1])) + "' fill='" + b[2] + "'/>"; });
-    s += "<ellipse cx='" + X(10.3) + "' cy='" + Y(5.8) + "' rx='" + (X(11.3) - X(10.3)) + "' ry='" + (Y(5.0) - Y(5.8) + 6) + "' fill='#5F7F45'/>";
-    s += "<ellipse cx='" + X(9.3) + "' cy='" + Y(4.0) + "' rx='" + (X(9.8) - X(9.3)) + "' ry='" + (Y(3.6) - Y(4.0) + 4) + "' fill='#3D7A5C'/>";
-    s += "<ellipse cx='" + X(13.8) + "' cy='" + Y(10.6) + "' rx='" + (X(14.2) - X(13.8)) + "' ry='" + (Y(10.0) - Y(10.6) + 8) + "' fill='#B49B66'/>";
-    s += "</g><path d='M" + pts + "Z' fill='none' stroke='#5B3A1A' stroke-width='2' stroke-linejoin='round'/>";
-    s += "<path d='M" + X(14.1) + " " + Y(13.0) + "q10 -14 26 -8q8 10 -6 18Z' fill='#5BA3D9' stroke='#2F6DB5'/>";
-    s += "<path d='M" + X(9.17) + " " + Y(4.45) + "l5 -9l5 9Z' fill='#6B4423'/>";
+    opt = opt || {}; var C = VRT_CARTE, d = C.chemin([C.pays], X, Y), s = "";
+    s += "<clipPath id='" + id + "cl'><path d='" + d + "'/></clipPath>" + (opt.fond === false ? "<path d='" + d + "' fill='#000' opacity='.12' transform='translate(4 5)'/>" : C.fond(X, Y));
+    s += "<g clip-path='url(#" + id + "cl)'><path d='" + d + "' fill='" + MILIEUX[0][0] + "'/>" + ZONES.map(function (z) { return "<path d='" + courbe(z[1], X, Y) + "' fill='" + MILIEUX[z[0]][0] + "' stroke='" + MILIEUX[z[0]][0] + "' stroke-width='6' stroke-linejoin='round'/>"; }).join("") + "</g>";
+    s += C.eaux(X, Y) + "<path d='" + d + "' fill='none' stroke='#5B3A1A' stroke-width='" + (opt.trait || 1.8) + "' stroke-linejoin='round'/>";
+    if (opt.fond !== false) s += "<path d='M" + X(9.17).toFixed(1) + " " + (Y(4.2) - 6).toFixed(1) + "l6 11h-12Z' fill='#fff' stroke='#5B3A1A' stroke-width='1.5'/>";
     if (opt.villes !== false) VILLES.forEach(function (v) {
-      var cap = v[0] === "Yaoundé" || v[0] === "Douala";
-      var g = v[0] === "Buea";
-      s += "<circle cx='" + X(v[1]) + "' cy='" + Y(v[2]) + "' r='" + (cap ? 5 : 3.5) + "' fill='" + (cap ? "#C62828" : NUIT) + "' stroke='#fff' stroke-width='1.5'/>" + txt(X(v[1]) + (g ? -7 : 7), Y(v[2]) + (g ? -5 : 4), v[0], { s: cap ? 12 : 10.5, a: g ? "end" : "start", halo: true });
+      var cap = v[0] === "Yaoundé" || v[0] === "Douala", g = v[0] === "Buea", x = X(v[1]), y = Y(v[2]);
+      s += "<circle cx='" + x + "' cy='" + y + "' r='" + (cap ? 5 : 3.5) + "' fill='" + (cap ? "#C62828" : NUIT) + "' stroke='#fff' stroke-width='1.5'/>" + txt(x + (g ? -9 : 8), y + (g ? 12 : 4), v[0], { s: cap ? 13 : 12, a: g ? "end" : "start", halo: true });
     });
     return s;
   }
   var PLANCHE_CARTE = (function () {
-    var id = "gc1", X = function (l) { return 150 + (l - 8) * 46; }, Y = function (l) { return 520 - (l - 1.5) * 42; };
-    var s = "<rect width='640' height='540' fill='#DCEBF5'/><path d='M0 380L120 360L150 420L120 540H0Z' fill='#BFDDF2'/>" + txt(60, 470, "Océan", { s: 13, c: "#2F6DB5", i: true }) + txt(60, 486, "Atlantique", { s: 13, c: "#2F6DB5", i: true });
-    s += "<rect x='0' y='0' width='640' height='540' fill='#EFE8DA' opacity='.0'/>";
-    s += carte(id, X, Y);
-    [["NIGERIA", 9.0, 9.0], ["TCHAD", 16.0, 11.0], ["RCA", 16.4, 6.0], ["CONGO", 16.6, 1.75], ["GABON", 11.6, 1.6], ["GUINÉE ÉQ.", 9.0, 1.8]].forEach(function (p) { s += txt(X(p[1]), Y(p[2]), p[0], { s: 12, c: "#7A6A55", w: 600 }); });
-    s += txt(X(14.4), Y(13.35), "lac Tchad", { s: 10.5, c: "#2F6DB5", a: "end", i: true }) + txt(X(9.05), Y(4.75), "mont Cameroun 4 095 m", { s: 10, a: "end", halo: true, c: "#6B4423" });
-    [["#2E6B34", "forêt dense"], ["#3D7A5C", "plaine côtière, mangrove"], ["#5F7F45", "hautes terres de l'Ouest"], ["#A9B46A", "plateau de l'Adamaoua"], ["#CDBB78", "savane du Nord"], ["#E6D6A2", "Sahel"]].forEach(function (l, i) { s += "<rect x='22' y='" + (24 + i * 22) + "' width='16' height='14' rx='3' fill='" + l[0] + "'/>" + txt(44, 36 + i * 22, l[1], { s: 11, a: "start", w: 600 }); });
-    s += "<g transform='translate(560 40)'><path d='M0 -22L7 0H-7Z' fill='" + NUIT + "'/><path d='M0 22L7 0H-7Z' fill='#fff' stroke='" + NUIT + "'/>" + txt(0, -26, "N", { s: 12 }) + "</g>";
-    s += "<path d='M22 176h92' stroke='" + NUIT + "' stroke-width='3'/>" + txt(68, 168, "≈ 200 km", { s: 10.5 });
-    return svg(640, 540, "Carte simplifiée du Cameroun : régions naturelles en couleurs, de la forêt du Sud au Sahel du Nord, principales villes et pays voisins", "", s);
+    var X = function (l) { return 196 + (l - 8) * 43; }, Y = function (l) { return 542 - (l - 1.3) * 43; };
+    var s = "<rect width='640' height='560' fill='#CFE4F3'/>" + carte("gc1", X, Y) + txt(X(8.35), Y(3.1), "Océan", { s: 13, c: "#2F6DB5", i: true }) + txt(X(8.35), Y(2.72), "Atlantique", { s: 13, c: "#2F6DB5", i: true });
+    [["NIGERIA", 10.6, 9.2], ["TCHAD", 16.7, 9.4], ["CENTRAFRIQUE", 16.75, 6.2], ["CONGO", 16.8, 1.75], ["GABON", 12.2, 1.55], ["GUINÉE ÉQ.", 10.55, 1.6]].forEach(function (p) { s += txt(X(p[1]), Y(p[2]), p[0], { s: 12, c: "#6B5D45", w: 700 }); });
+    s += txt(X(13.95), Y(13.25), "lac Tchad", { s: 12, c: "#2F6DB5", a: "end", i: true }) + txt(X(8.95), Y(4.62), "mont Cameroun 4 040 m", { s: 12, a: "end", halo: true, c: "#6B4423" });
+    s += "<rect x='12' y='12' width='206' height='198' rx='12' fill='#fff' fill-opacity='.94'/>";
+    MILIEUX.forEach(function (l, i) { s += "<rect x='24' y='" + (24 + i * 21) + "' width='18' height='14' rx='3' fill='" + l[0] + "'/>" + txt(50, 36 + i * 21, l[1], { s: 12, a: "start", w: 600 }); });
+    var km = 200 / 110.6 * 43; s += "<path d='M24 196h" + km.toFixed(1) + "M24 191v10M" + (24 + km).toFixed(1) + " 191v10' stroke='" + NUIT + "' stroke-width='2.5'/>" + txt(34 + km, 201, "200 km", { s: 12, a: "start" });
+    s += "<g transform='translate(606 44)'><path d='M0 -20L7 2H-7Z' fill='" + NUIT + "'/><path d='M0 22L7 2H-7Z' fill='#fff' stroke='" + NUIT + "'/>" + txt(0, -25, "N", { s: 13 }) + "</g>";
+    return svg(640, 560, "Carte du Cameroun : milieux naturels en couleurs, de la forêt du Sud au Sahel du Nord, principales villes et six pays voisins", "", s);
   })();
   function relief3D() {
     /* bloc-diagramme sud-nord : chaque tranche = 0,5° de latitude ; hauteur = altitude moyenne exagérée */
     var o = [], P = [[2.5, 600, "#2E6B34"], [3.0, 650, "#2E6B34"], [3.5, 700, "#2E6B34"], [4.0, 60, "#3D7A5C"], [4.5, 300, "#3D7A5C"], [5.0, 1200, "#5F7F45"], [5.5, 1500, "#5F7F45"], [6.0, 1300, "#5F7F45"], [6.5, 1000, "#7E9D57"], [7.0, 1200, "#A9B46A"], [7.5, 1150, "#A9B46A"], [8.0, 900, "#A9B46A"], [8.5, 400, "#CDBB78"], [9.0, 250, "#CDBB78"], [9.5, 300, "#CDBB78"], [10.0, 450, "#CDBB78"], [10.5, 900, "#B49B66"], [11.0, 500, "#E6D6A2"], [11.5, 350, "#E6D6A2"], [12.0, 320, "#E6D6A2"], [12.5, 290, "#E6D6A2"]], k;
     P.forEach(function (p, i) { var h = 8 + p[1] / 16; o.push({ f: "boite", c: [-250 + i * 25, 0, 0], d: [25, h, 120], coul: "#8D6E4C", dessus: p[2], div: false }); });
-    o.push({ f: "cone", c: [-250 + 3.6 * 25, 0, -30], r: 46, h: 8 + 4095 / 16, n: 22, coul: "#5D4A36" });
+    o.push({ f: "cone", c: [-250 + 3.6 * 25, 0, -30], r: 46, h: 8 + 4040 / 16, n: 22, coul: "#5D4A36" });
     o.push({ f: "boite", c: [-280, 0, 0], d: [30, 2, 120], coul: "#2F6DB5", dessus: "#4C8AD0", div: false });
     o.push({ f: "boite", c: [270, 0, 0], d: [30, 6, 120], coul: "#2F6DB5", dessus: "#5BA3D9", div: false });
     for (k = 0; k < 18; k++) o.push({ f: "sphere", c: [-245 + (k % 6) * 12, 54 + (k % 3) * 2, -50 + Math.floor(k / 6) * 45], r: 6, coul: "#1F5A25" });
@@ -91,7 +85,7 @@
     objectifs: ["situer le Cameroun et nommer ses voisins", "donner ses chiffres clés", "nommer et localiser les grandes régions naturelles", "expliquer l'expression « Afrique en miniature » par la diversité des milieux"],
     enquete: {
       titre: "La lettre de Yao, correspondant d'Abidjan",
-      svg: (function () { var X = function (l) { return 360 + (l - 8) * 22; }, Y = function (l) { return 215 - (l - 1.5) * 18; }; return svg(640, 230, "Une lettre posée à côté d une petite carte du Cameroun en couleurs", "", "<rect width='640' height='230' fill='#F6F1E6'/><g transform='rotate(-4 160 115)'><rect x='40' y='24' width='240' height='180' rx='6' fill='#fff' stroke='#D9CFBC'/><path d='M60 60h190M60 84h200M60 108h180M60 132h196M60 156h120' stroke='#C9D2E3' stroke-width='3' stroke-linecap='round'/>" + txt(60, 46, "Abidjan, le 3 octobre", { s: 11, a: "start", c: GRIS, i: true }) + txt(60, 188, "Yao", { s: 13, a: "start", c: BLEU, i: true }) + "</g>" + carte("gcsc", X, Y, { villes: false })); })(),
+      svg: (function () { var X = function (l) { return 390 + (l - 8) * 18; }, Y = function (l) { return 220 - (l - 1.5) * 18; }; return svg(640, 230, "Une lettre posée à côté d une petite carte du Cameroun en couleurs", "", "<rect width='640' height='230' fill='#F6F1E6'/><g transform='rotate(-4 160 115)'><rect x='40' y='24' width='240' height='180' rx='6' fill='#fff' stroke='#D9CFBC'/><path d='M60 60h190M60 84h200M60 108h180M60 132h196M60 156h120' stroke='#C9D2E3' stroke-width='3' stroke-linecap='round'/>" + txt(60, 46, "Abidjan, le 3 octobre", { s: 11, a: "start", c: GRIS, i: true }) + txt(60, 188, "Yao", { s: 13, a: "start", c: BLEU, i: true }) + "</g>" + carte("gcsc", X, Y, { villes: false, fond: false, trait: 1.2 })); })(),
       legende: "Au collège de Kribi : la lettre de Yao, élève de 3e à Abidjan, arrive par le club des correspondants.",
       contexte: "<p>Ta classe de 3e correspond avec un collège d'Abidjan. Yao écrit : « Notre professeur dit que ton pays est l'<strong>Afrique en miniature</strong>. Est-ce parce que le Cameroun a la forme de l'Afrique ? Ou parce qu'il est au centre du continent ? Raconte-moi ton pays. »</p><p>Ton professeur te demande de répondre avec une carte, des chiffres et des exemples de paysages, du littoral de Kribi jusqu'au lac Tchad.</p>",
       documents: [{ t: "Pluies et altitudes de quelques villes", html: "<table class='donnees'><tr><th>Ville</th><th>Altitude (m)</th><th>Pluies (mm/an, environ)</th></tr><tr><td>Debundscha (pied du mont Cameroun)</td><td>10</td><td>10 000</td></tr><tr><td>Douala</td><td>13</td><td>4 000</td></tr><tr><td>Yaoundé</td><td>730</td><td>1 600</td></tr><tr><td>Ngaoundéré</td><td>1 100</td><td>1 500</td></tr><tr><td>Garoua</td><td>240</td><td>1 000</td></tr><tr><td>Maroua</td><td>420</td><td>800</td></tr><tr><td>Kousséri</td><td>300</td><td>600</td></tr></table>" }],
@@ -117,7 +111,7 @@
           { type: "2D", titre: "Moins de pluie vers le nord", legende: "Pluies annuelles moyennes (document) : de 10 000 mm au pied du mont Cameroun, l'un des lieux les plus arrosés du monde, à 600 mm à Kousséri.", svg: (function () {
             var D = [["Debundscha", 10000, "#2E6B34"], ["Douala", 4000, "#3D7A5C"], ["Yaoundé", 1600, "#2E6B34"], ["Ngaoundéré", 1500, "#A9B46A"], ["Garoua", 1000, "#CDBB78"], ["Maroua", 800, "#CDBB78"], ["Kousséri", 600, "#D9C48C"]], s = "";
             D.forEach(function (d, i) { var h = d[1] / 10000 * 220, x = 60 + i * 82; s += "<rect x='" + x + "' y='" + (260 - h) + "' width='52' height='" + h + "' rx='5' fill='" + d[2] + "'/>" + txt(x + 26, 252 - h, d[1].toLocaleString("fr-FR"), { s: 11.5 }) + txt(x + 26, 278, d[0], { s: 11, w: 600 }); });
-            s += "<path d='M40 260H620' stroke='" + NUIT + "' stroke-width='1.5'/>" + txt(40, 24, "mm de pluie par an", { s: 11.5, a: "start", c: GRIS }) + "<path d='M70 300H610' stroke='#C2540A' stroke-width='2' marker-end='url(#gc3f)'/>" + txt(340, 296, "du sud vers le nord", { s: 11.5, c: "#C2540A" });
+            s += "<path d='M40 260H620' stroke='" + NUIT + "' stroke-width='1.5'/>" + txt(124, 40, "mm de pluie par an", { s: 11.5, a: "start", c: GRIS }) + "<path d='M70 300H610' stroke='#C2540A' stroke-width='2' marker-end='url(#gc3f)'/>" + txt(340, 296, "du sud vers le nord", { s: 11.5, c: "#C2540A" });
             return svg(640, 310, "Diagramme en barres : les pluies diminuent du sud au nord du Cameroun", fleche("gc3f", "#C2540A"), s);
           })() }
         ],
@@ -140,7 +134,7 @@
       q("Combien de pays voisins ?", "6", "4", "8", "Nigeria, Tchad, RCA, Congo, Gabon, Guinée équatoriale."),
       q("Superficie du Cameroun :", "environ 475 650 km²", "environ 47 500 km²", "environ 4 millions de km²", "Un peu moins que Côte d'Ivoire + Ghana."),
       q("Où pleut-il le moins ?", "à Kousséri", "à Douala", "à Yaoundé", "Environ 600 mm par an."),
-      q("Le mont Cameroun culmine à environ…", "4 095 m", "1 095 m", "8 000 m", "Plus haut sommet d'Afrique de l'Ouest et du Centre."),
+      q("Le mont Cameroun culmine à environ…", "4 040 m", "1 095 m", "8 000 m", "Plus haut sommet d'Afrique de l'Ouest et du Centre."),
       q("« Afrique en miniature » s'explique par…", "la diversité des milieux naturels", "la forme du pays", "sa position au centre exact de l'Afrique", "De la mer au Sahel."),
       q("Le Sahel camerounais se trouve…", "au nord, près du lac Tchad", "au sud, près de Kribi", "à l'ouest, près de Bafoussam", "Climat chaud et sec.")
     ]
@@ -148,33 +142,19 @@
 
   /* ═══════════════════════ 3e HISTOIRE — LE CAMEROUN ALLEMAND ═══════════════════════ */
   var HK_OLD = ancien("3e-hist-kamerun");
+  /* 26/12/2026 : objets de planche3d-objets.js (locomotive, wagons, gare), pour que l'élève les reconnaisse */
   function train3D() {
-    var o = [], k;
-    o.push({ f: "boite", c: [0, -10, 0], d: [600, 8, 220], coul: "#6E5B3E", dessus: "#8A7350" });
-    for (k = 0; k < 24; k++) o.push({ f: "boite", c: [-276 + k * 24, -4, 0], d: [8, 4, 70], coul: "#5A3E26", dessus: "#6B4A2D", div: false });
-    [-22, 22].forEach(function (z) { o.push({ f: "boite", c: [0, 0, z], d: [580, 3, 4], coul: "#8E96A6", dessus: "#C9CED6", div: false }); });
-    /* locomotive à vapeur */
-    o.push({ f: "cylindre", c: [-200, 26, 0], r: 22, h: 110, n: 20, axe: "x", coul: "#1F2328", dessus: "#2C3138" });
-    o.push({ f: "boite", c: [-80, 4, 0], d: [44, 70, 54], coul: "#2C3138", dessus: "#3A4048", div: false });
-    o.push({ f: "boite", c: [-80, 74, 0], d: [54, 6, 62], coul: "#7A1F1F", dessus: "#8E2A2A", div: false });
-    o.push({ f: "cylindre", c: [-185, 48, 0], r: 7, r2: 10, h: 34, n: 14, coul: "#1F2328" });
-    o.push({ f: "cylindre", c: [-150, 48, 0], r: 8, h: 12, n: 14, coul: "#B08D57", dessus: "#D2B07A" });
-    [-190, -150, -110].forEach(function (x) { [-26, 26].forEach(function (z) { o.push({ f: "cylindre", c: [x, 14, z], r: 14, h: 4, n: 18, axe: "z", coul: "#7A1F1F" }); }); });
-    for (k = 0; k < 6; k++) o.push({ f: "sphere", c: [-185 + k * 4, 96 + k * 16, -k * 3], r: 10 + k * 3, coul: "#E9ECEF", op: 0.55 - k * 0.06 });
-    /* deux wagons de sacs de cacao */
-    [20, 140].forEach(function (x) {
-      o.push({ f: "boite", c: [x, 6, 0], d: [100, 30, 56], coul: "#6B4A2D", dessus: "#7C5836", div: false });
-      [[-30, -14], [0, -14], [30, -14], [-30, 14], [0, 14], [30, 14], [-15, 0], [15, 0]].forEach(function (p, i) { o.push({ f: "sphere", c: [x + p[0], 44 + (i > 5 ? 14 : 0), p[1]], r: [16, 9, 12], n: 12, m: 7, coul: "#C9B28A" }); });
-      [-34, 34].forEach(function (dx) { [-26, 26].forEach(function (z) { o.push({ f: "cylindre", c: [x + dx, 10, z], r: 10, h: 4, n: 16, axe: "z", coul: "#3A4048" }); }); });
-    });
-    o.push({ f: "boite", c: [250, 0, -80], d: [60, 40, 40], coul: "#E6D8BE", dessus: "#B33A2C", div: false });
-    return o;
+    return [{ f: "boite", c: [0, -17, 0], d: [600, 10, 240], coul: "#B98F5E", dessus: "#8DBB5A", div: false, mat: 6 },
+      { f: "voie", c: [0, 0, 0], l: 590 }, { f: "locomotive", c: [-195, 0, 0], coul: "#2B3036" },
+      { f: "wagon", c: [-62, 0, 0], charge: "sacs" }, { f: "wagon", c: [56, 0, 0], charge: "sacs" },
+      { f: "maison", c: [215, -12, 78], l: 120, p: 56, h: 46 },
+      { f: "boite", c: [150, -9, -84], d: [230, 7, 42], coul: "#C9B89A", dessus: "#DCCDB2", div: false, mat: 10 },
+      { f: "personne", c: [90, -5.5, -84], habit: "#E9E2D0", bas: "#5B4A36", bras: "tend", t: .9 }, { f: "sac", c: [118, -5.5, -88] }, { f: "sac", c: [146, -5.5, -80] }, { f: "sac", c: [60, -5.5, -90] },
+      { f: "arbre", c: [-60, -12, 88], h: 96 }, { f: "cocotier", c: [90, -12, 98], h: 100 }];
   }
   var PLANCHE_RAILS = (function () {
-    var X = function (l) { return 40 + (l - 8.4) * 150; }, Y = function (l) { return 360 - (l - 2.6) * 120; }, s = "<rect width='640' height='380' fill='#DCEBF5'/>";
-    s += "<path d='M0 260L60 250L120 330L80 380H0Z' fill='#BFDDF2'/>";
-    s += "<path d='M" + X(8.6) + " " + Y(4.6) + "L" + X(9.3) + " " + Y(6.0) + "L" + X(10.1) + " " + Y(6.9) + "L" + X(11.1) + " " + Y(6.5) + "L" + X(11.8) + " " + Y(7.1) + "L640 0V380H" + X(9.8) + "L" + X(9.8) + " " + Y(3.0) + "L" + X(9.5) + " " + Y(3.9) + "L" + X(9.0) + " " + Y(4.0) + "Z' fill='#D9E3C3' stroke='#5B3A1A' stroke-width='1.5'/>";
-    s += "<path d='M" + X(9.3) + " " + Y(4.3) + "l9 -16l9 16Z' fill='#6B4423'/>";
+    var X = function (l) { return 20 + (l - 8.3) * 122; }, Y = function (l) { return 366 - (l - 2.6) * 122; }, C = VRT_CARTE, s = "<rect width='640' height='380' fill='#CFE4F3'/>" + C.fond(X, Y) + "<path d='" + C.chemin([C.pays], X, Y) + "' fill='#D9E3C3' stroke='#5B3A1A' stroke-width='1.8' stroke-linejoin='round'/>" + C.eaux(X, Y);
+    s += "<path d='M" + X(9.17) + " " + (Y(4.2) - 10) + "l10 17h-20Z' fill='#6B4423'/>" + txt(X(9), Y(2.78), "Océan Atlantique", { s: 12, c: "#2F6DB5", i: true, a: "middle" });
     function rail(pts, c) { var d = "M" + pts.map(function (p) { return X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1); }).join("L"); return "<path d='" + d + "' fill='none' stroke='" + c + "' stroke-width='5' stroke-linecap='round'/><path d='" + d + "' fill='none' stroke='#fff' stroke-width='2' stroke-dasharray='5 6'/>"; }
     s += rail([[9.66, 4.06], [9.78, 4.4], [9.85, 4.75], [9.93, 4.95]], "#7A1F1F");
     s += rail([[9.72, 4.04], [10.1, 3.8], [10.5, 3.65], [10.75, 3.65]], "#1E499B");
@@ -214,8 +194,8 @@
           var E = [[1884, "Traité germano-douala", "12 juillet"], [1901, "Capitale à Buea", ""], [1911, "Rail du Nord, Neukamerun", ""], [1914, "Manga Bell et Samba exécutés", "août 1914"], [1916, "Fin du Kamerun", "février"]], X = function (a) { return 50 + (a - 1884) / 32 * 540; }, s = "";
           s += "<rect x='40' y='118' width='560' height='14' rx='7' fill='url(#hkf)'/>";
           for (var a = 1884; a <= 1916; a += 4) s += "<path d='M" + X(a) + " 132v8' stroke='" + NUIT + "'/>" + txt(X(a), 154, a, { s: 10.5, w: 500, c: GRIS });
-          var NIV = [70, 196, 70, 236, 26];
-          E.forEach(function (e, i) { var x = X(e[0]), y = NIV[i], up = y < 125, bx = Math.max(6, Math.min(634 - 200, x - 100)); s += "<path d='M" + x + " 125V" + (up ? y + 18 : y - 22) + "' stroke='" + NUIT + "' stroke-width='1.5'/><circle cx='" + x + "' cy='125' r='8' fill='#FFD54A' stroke='#7A4A00' stroke-width='2'/><rect x='" + bx + "' y='" + (y - 22) + "' width='200' height='" + (e[2] ? 40 : 28) + "' rx='9' fill='#fff' stroke='#D9CFBC'/>" + txt(bx + 100, y - 4, e[0] + " · " + e[1], { s: 10.5 }) + (e[2] ? txt(bx + 100, y + 12, e[2], { s: 10, w: 500, c: GRIS }) : ""); });
+          var NIV = [70, 196, 70, 236, 26], DX = [0, 0, -92, -40, 0];
+          E.forEach(function (e, i) { var x = X(e[0]), y = NIV[i], up = y < 125, bx = Math.max(6, Math.min(634 - 200, x - 100 + DX[i])); s += "<path d='M" + x + " 125V" + (up ? y + 18 : y - 22) + "' stroke='" + NUIT + "' stroke-width='1.5'/><circle cx='" + x + "' cy='125' r='8' fill='#FFD54A' stroke='#7A4A00' stroke-width='2'/><rect x='" + bx + "' y='" + (y - 22) + "' width='200' height='" + (e[2] ? 40 : 28) + "' rx='9' fill='#fff' stroke='#D9CFBC'/>" + txt(bx + 100, y - 4, e[0] + " · " + e[1], { s: 10.5 }) + (e[2] ? txt(bx + 100, y + 12, e[2], { s: 10, w: 500, c: GRIS }) : ""); });
           return svg(640, 270, "Frise chronologique du Cameroun allemand de 1884 à 1916", lin("hkf", ["#2C3138", "#7A1F1F", "#B33A2C"]), s);
         })() }],
         fil: { html: "<p>Le document 1 montre que les chefs douala n'ont pas « donné » leur pays : ils ont posé des conditions, dont la conservation de leurs terres. Le protectorat repose donc sur un accord que l'Allemagne va bientôt trahir.</p>" },
@@ -225,7 +205,7 @@
           { type: "2D", titre: "Les chemins de fer allemands", legende: "Deux lignes partent de la côte : celle du Nord (Bonabéri-Nkongsamba, 160 km, achevée en 1911) et celle du Centre (vers Eséka). Elles servent d'abord à évacuer les produits des plantations vers le port.", svg: PLANCHE_RAILS },
           { type: "3d", titre: "Un train du chemin de fer du Nord", legende: "Tourne le convoi : une locomotive à vapeur et deux wagons chargés de sacs de cacao, sur des traverses en bois. Ces voies ont été posées à la main par des travailleurs recrutés de force.",
             modele: { h: 320, rx: -20, ry: 30, echelle: 0.85, alt: "Locomotive à vapeur et deux wagons de sacs de cacao en trois dimensions", objets: train3D(),
-              etiquettes: [{ p: [-200, 60, 0], t: "Locomotive à vapeur" }, { p: [80, 64, 0], t: "Sacs de cacao", cote: "d" }, { p: [250, 40, -80], t: "Gare", cote: "d" }] } }
+              etiquettes: [{ p: [-215, 66, 0], t: "Locomotive à vapeur" }, { p: [56, 62, 0], t: "Sacs de cacao", cote: "d" }, { p: [215, 72, 78], t: "Gare", cote: "d" }] } }
         ],
         fil: { html: "<p>Les rails, les ports et les plantations existent bel et bien : Grace ne peut pas dire que rien n'a été construit. Mais le document 2 rappelle le prix : recrutement forcé et mortalité élevée sur les chantiers. Et ces lignes allaient de la côte vers les zones de production, pour exporter, plus que pour relier les Camerounais entre eux.</p>", verdicts: [[1, "rejetee", "Chemins de fer, wharfs, plantations : des infrastructures réelles ont été construites."], [0, "rejetee", "Ces infrastructures ont coûté le travail forcé et de nombreuses vies."]] },
         retenir: "Infrastructures réelles, mais construites par le travail forcé et tournées vers l'exportation." },
@@ -259,17 +239,9 @@
   /* ═══════════════════════ 3e FRANÇAIS — LA SUBORDONNÉE RELATIVE ═══════════════════════ */
   var FR_OLD = ancien("3e-fr-relative");
   function wagon3D() {
-    var o = [], ec = [130, 0, 0];
-    o.push({ f: "boite", c: [0, -10, 0], d: [560, 8, 160], coul: "#7A6A55", dessus: "#97866D" });
-    [-20, 20].forEach(function (z) { o.push({ f: "boite", c: [0, -4, z], d: [540, 3, 4], coul: "#8E96A6", dessus: "#C9CED6", div: false }); });
-    o.push({ f: "boite", c: [-130, 6, 0], d: [150, 60, 60], coul: "#1E499B", dessus: "#2F5FBF", div: false });
-    o.push({ f: "boite", c: [-170, 66, 0], d: [60, 30, 60], coul: "#163A7C", dessus: "#1E499B", div: false });
-    o.push({ f: "cylindre", c: [-90, 66, 0], r: 8, h: 26, n: 12, coul: "#1F2328" });
-    o.push({ f: "boite", c: [-50, 20, 0], d: [14, 6, 10], coul: "#5C6478", div: false });
-    o.push({ f: "boite", c: [70, 6, 0], d: [140, 50, 56], coul: "#C2540A", dessus: "#D9772E", div: false, ec: ec });
-    o.push({ f: "boite", c: [10, 20, 0], d: [14, 6, 10], coul: "#5C6478", div: false, ec: ec });
-    [-185, -130, -75, 25, 115].forEach(function (x, i) { [-26, 26].forEach(function (z) { o.push({ f: "cylindre", c: [x, 10, z], r: 10, h: 4, n: 16, axe: "z", coul: "#2C3138", ec: i > 2 ? ec : [0, 0, 0] }); }); });
-    return o;
+    var ec = [130, 0, 0];
+    return [{ f: "boite", c: [30, -14, 0], d: [620, 12, 150], coul: "#8FA85A", mat: 6 }, { f: "voie", c: [30, -2, 0], l: 610 },
+      { f: "locomotive", c: [-130, 0, 0], coul: "#1E499B" }, { f: "wagon", c: [30, 0, 0], l: 120, coul: "#C2540A", charge: "sacs", ec: ec }];
   }
   remplacer("3e-fr-relative", {
     c: "3e", m: "francais", titre: "La proposition subordonnée relative", duree: 35,
@@ -295,7 +267,7 @@
       { t: "Reconnaître la relative", html: partie(FR_OLD, 0),
         planches: [{ type: "3d", titre: "L'antécédent et sa relative, une locomotive et son wagon", legende: "La locomotive bleue est l'antécédent (le taxi) ; le wagon orange est la relative (« dans lequel j'ai oublié mon sac »), accrochée par le pronom relatif. Le curseur décroche le wagon : la phrase reste correcte, mais on ne sait plus de quel taxi il s'agit.",
           modele: { h: 300, rx: -18, ry: 26, echelle: 0.95, alt: "Locomotive bleue et wagon orange attelés en trois dimensions", eclate: "Décrocher la relative", jouer: "Décrocher le wagon", objets: wagon3D(),
-            etiquettes: [{ p: [-130, 80, 0], t: "Antécédent : le taxi" }, { p: [70, 60, 0], t: "Relative : dans lequel j'ai oublié mon sac", cote: "d", ec: [130, 0, 0] }, { p: [10, 26, 0], t: "Pronom relatif = attelage", cote: "d", ec: [130, 0, 0] }] } }],
+            etiquettes: [{ p: [-88, 76, 0], t: "Antécédent : le taxi" }, { p: [60, 62, 0], t: "Relative : dans lequel j'ai oublié mon sac", cote: "d", ec: [130, 0, 0] }, { p: [-36, 20, 0], t: "Pronom relatif = attelage", cote: "d", ec: [130, 0, 0] }] } }],
         fil: { html: "<p>Dans l'avis, chaque passage en italique complète un nom : <em>le taxi</em>, <em>le chauffeur</em>, <em>les papiers</em>, <em>les passagers</em>. Ce sont quatre relatives, et ces quatre noms sont leurs antécédents.</p>" },
         retenir: "Pas d'antécédent, pas de relative : on cherche d'abord le nom complété." },
       { t: "Choisir le pronom relatif", html: partie(FR_OLD, 1) +
@@ -434,14 +406,16 @@
   function $(el, s) { return el.querySelector(s); }
   /* carte du Cameroun interactive : choisir une ville */
   VRT_A("3e-geo-cameroun", 2, "Choisis une ville : milieu naturel, altitude et pluies", function (el) {
-    var X = function (l) { return 40 + (l - 8) * 40; }, Y = function (l) { return 470 - (l - 1.5) * 38; };
-    el.innerHTML = "<div style='display:flex;flex-wrap:wrap;gap:6px' data-b>" + VILLES.map(function (v, i) { return "<button type='button' class='btn-l' data-i='" + i + "'>" + v[0] + "</button>"; }).join("") + "</div><svg viewBox='0 0 640 480' class='an-svg' style='max-height:420px' data-s></svg><p class='labo-r' data-r>Choisis une ville.</p>";
-    var sv = $(el, "[data-s]");
+    var X = function (l) { return 74 + (l - 8) * 36; }, Y = function (l) { return 456 - (l - 1.3) * 36; };
+    el.innerHTML = "<div style='display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px' data-b>" + VILLES.map(function (v, i) { return "<button type='button' class='btn-l' data-i='" + i + "'>" + v[0] + "</button>"; }).join("") + "</div><svg viewBox='0 0 420 470' class='an-svg' role='img' aria-label='Carte du Cameroun : la ville choisie est en rouge' style='display:block;width:100%;max-width:520px;max-height:560px;overflow:hidden;margin:0 auto' data-s></svg><p class='labo-r' data-r>Choisis une ville.</p>";
+    var sv = $(el, "[data-s]"), FOND = "<rect width='420' height='470' fill='#CFE4F3'/>" + carte("gcA", X, Y, { villes: false }) + txt(X(8.25), Y(2.8), "Océan", { s: 12, c: "#2F6DB5", i: true }) + txt(X(8.25), Y(2.4), "Atlantique", { s: 12, c: "#2F6DB5", i: true });
+    sv.addEventListener("click", function (e) { var c = e.target.closest("[data-v]"); if (c) maj(+c.getAttribute("data-v")); });
     function maj(i) {
-      var v = VILLES[i], s = "<rect width='640' height='480' fill='#DCEBF5'/><defs></defs>" + carte("gcA", X, Y, { villes: false });
-      VILLES.forEach(function (w, k) { s += "<circle cx='" + X(w[1]) + "' cy='" + Y(w[2]) + "' r='" + (k === i ? 9 : 4) + "' fill='" + (k === i ? "#C62828" : NUIT) + "' stroke='#fff' stroke-width='2'/>"; });
-      s += txt(X(v[1]) + 12, Y(v[2]) + 5, v[0], { s: 15, a: "start", halo: true });
-      var h = v[6] / 4000 * 120; s += "<g transform='translate(520 330)'><rect x='0' y='" + (-Math.min(140, h)) + "' width='40' height='" + Math.min(140, h) + "' rx='4' fill='#2F6DB5'/>" + txt(20, 18, v[6].toLocaleString("fr-FR") + " mm", { s: 12 }) + txt(20, 34, "pluies/an", { s: 10.5, w: 500, c: GRIS }) + "</g>";
+      var v = VILLES[i], s = FOND;
+      VILLES.forEach(function (w, k) { if (k !== i) s += "<circle data-v='" + k + "' cx='" + X(w[1]) + "' cy='" + Y(w[2]) + "' r='5' fill='" + NUIT + "' stroke='#fff' stroke-width='2' style='cursor:pointer'><title>" + w[0] + "</title></circle>"; });
+      s += "<circle cx='" + X(v[1]) + "' cy='" + Y(v[2]) + "' r='9' fill='#C62828' stroke='#fff' stroke-width='2.5'/>" + txt(X(v[1]) + (v[1] < 14 ? 14 : -14), Y(v[2]) + 5, v[0], { s: 16, a: v[1] < 14 ? "start" : "end", halo: true });
+      /* pluviomètre gradué : 0 à 4 000 mm */
+      var h = v[6] / 4000 * 120; s += "<g transform='translate(16 14)'><rect width='116' height='190' rx='12' fill='#fff' fill-opacity='.95'/>" + txt(58, 20, "Pluies par an", { s: 13 }) + "<g transform='translate(0 12)'><rect x='22' y='30' width='30' height='120' rx='4' fill='#EAF2FA' stroke='#8FA9C6'/><rect x='22' y='" + (150 - h) + "' width='30' height='" + h + "' rx='4' fill='#2F6DB5'/>" + [0, 2000, 4000].map(function (g) { return "<path d='M52 " + (150 - g * .03) + "h6' stroke='#4D5163'/>" + txt(62, 154 - g * .03, g.toLocaleString("fr-FR"), { s: 11, a: "start", w: 500, c: GRIS }); }).join("") + txt(58, 170, v[6].toLocaleString("fr-FR") + " mm", { s: 14, c: "#1E499B" }) + "</g></g>";
       sv.innerHTML = s;
       $(el, "[data-r]").innerHTML = "<b>" + v[0] + "</b> · " + v[3] + " · " + v[4] + " · altitude ≈ <b>" + v[5].toLocaleString("fr-FR") + " m</b> · pluies ≈ <b>" + v[6].toLocaleString("fr-FR") + " mm/an</b>";
       el.querySelectorAll("[data-i]").forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.i === i); });

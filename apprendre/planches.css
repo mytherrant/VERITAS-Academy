@@ -93,3 +93,9 @@ figure.p3d .btn-img{position:absolute;top:10px;right:10px}
   figure.planche,figure.p3d{padding:10px 8px;margin-left:-4px;margin-right:-4px}
 }
 @media print{.p3d-cmd{display:none}}
+/* Planches 3D au style des labos (26/12/2026) : studio bleu clair pointillé, commandes blanches en haut à droite */
+html body .p3d-gl .p3d-vue{border-radius:16px;overflow:hidden;background:radial-gradient(circle,rgba(30,73,155,.13) 1px,transparent 1.4px) 0 0/22px 22px,radial-gradient(ellipse 70% 60% at 50% 42%,#fff 0,rgba(255,255,255,0) 75%),linear-gradient(#F4F9FF,#DCE9F8)}
+html body .p3d-gl .p3d-zoom{top:10px;right:10px;bottom:auto;opacity:1;gap:6px}
+html body .p3d-gl .p3d-zoom button{width:34px;height:34px;border-radius:9px;background:#fff;color:#142554;box-shadow:0 2px 8px rgba(20,37,84,.10)}
+@media print{.p3d-zoom{display:none}}
+@media(max-width:560px){html body .p3d-gl .p3d-vue:not(:fullscreen) .p3d-zoom button:not([data-p3d="plein"]){display:none}}

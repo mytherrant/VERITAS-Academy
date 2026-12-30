@@ -3,10 +3,10 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const dir = __dirname;
 const moteur = fs.readFileSync(path.join(dir, 'scene.js'), 'utf8');
-const decors = fs.readFileSync(path.join(dir, 'decors.js'), 'utf8');
+const decors = fs.readFileSync(path.join(dir, 'decors3d.js'), 'utf8');
 const ICONES = new Set((moteur.match(/^ {4}([a-zA-Z]+): '</gm) || []).map(l => l.trim().split(':')[0]));
 const EMOJI = new Set((moteur.match(/'([^'\w\s]{1,12})':'[a-zA-Z]+'/g) || []).map(s => s.split("':")[0].slice(1)));
-const DECORS = new Set((decors.match(/^ {4}([a-z_0-9]+): function/gm) || []).map(l => l.trim().split(':')[0]));
+const DECORS = new Set((decors.match(/(?:^ {2}|; )S\.([a-z_0-9]+) = /gm) || []).map(l => l.replace(/^[; ]+/, '').slice(2).split(' ')[0]));
 const MODES = new Set(['ordre', 'tri', 'monnaie', 'chemin', 'vote', 'balance']);
 let defauts = 0;
 const fichiers = process.argv.slice(2).length ? process.argv.slice(2).map(f => path.basename(f))
@@ -19,7 +19,7 @@ for(const f of fichiers){
   try{ vm.runInNewContext(m[1], ctx); }catch(e){ console.log(f, ': syntaxe —', e.message); defauts++; continue; }
   const S = ctx.window.SCENE, P = S.personnages || {}, cles = new Set(Object.keys(P));
   const ic = (i, ou) => { if(i && !ICONES.has(i) && !EMOJI.has(i)){ D.push(ou + ' : icône inconnue « ' + i + ' »'); } };
-  if(!/scene\.js\?v=/.test(h) || !/decors\.js\?v=/.test(h)){ D.push('scripts du moteur absents'); }
+  if(!/scene\.js\?v=/.test(h) || !/scene3d\.js\?v=/.test(h)){ D.push('scripts du moteur absents'); }
   if(!DECORS.has(S.decor)){ D.push('décor inconnu « ' + S.decor + ' »'); }
   ['id', 'titre', 'discipline', 'niveau', 'objectif'].forEach(k => { if(!S[k]){ D.push('champ ' + k + ' manquant'); } });
   const jauges = new Set((S.jauges || []).map(j => j.id));

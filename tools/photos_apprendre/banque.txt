@@ -763,3 +763,143 @@ cultivatrice@de | Eine Bäuerin auf ihrem Feld in Kamerun, im Oktober 2017. | Wo
 cultivatrice@es | Una agricultora en su campo, en Camerún, en octubre de 2017. | ¿Por qué se habla poco de su trabajo? | Porque muchas veces no se paga ni se reconoce.
 oyono@de | Ferdinand Oyono, Schriftsteller aus Kamerun, im Mai 2004. | Welchen Roman hat er geschrieben? | Er hat « Une vie de boy » geschrieben.
 papyrus-homere | Fac-similé d'un papyrus de l'Iliade, chant XVIII, copié vers le Ier siècle avant J.-C. | Que manque-t-il entre les mots et sur les lettres ? | Les espaces et les accents. Le lecteur reconnaissait les mots, notamment grâce à leurs terminaisons.
+# ── Même photo, légende adaptée à la leçon (26/12/2026) ──
+olembe@ecm | Le stade d'Olembé, à Yaoundé, en avril 2022. | Que partagent les supporters venus de toutes les régions ? | Un drapeau, un hymne et une équipe : le sport rassemble des citoyens différents.
+classe-cameroun@intro-en | Pupils sharing a tablet in Cameroon, 2021. | How can they introduce themselves? | "Hello! My name is Awa. I am twelve. What's your name?"
+chefs-foumban@en | Chiefs lined up at a festival in Foumban, 2018. | Is this meeting formal or informal? | Formal: everyone stands in line, in ceremonial dress. You would say "How do you do?"
+ecriture-bamoun@ln | Un panneau de bois gravé en bamoun, en arabe et en français, daté de mars 1917 (musée de Foumban). | Combien de langues vois-tu sur le même objet ? | Trois. La diversité des langues se voit aussi à l'écrit.
+marche-mfoundi@esf | Le marché du Mfoundi, à Yaoundé, en janvier 2017. | Que décide-t-on avant de venir ici ? | La liste des besoins et le budget. On compare ensuite les prix et la qualité.
+marche-mfoundi@m | Le marché du Mfoundi, à Yaoundé, en janvier 2017. | Deux achats différents, deux totaux connus : comment retrouver le prix de chaque produit ? | Chaque achat donne une équation. Il en faut autant que de prix inconnus.
+arachide@svt | Un champ d'arachide à Tayap, au Cameroun. | Que prennent ces plantes dans le sol et dans l'air ? | De l'eau et des sels minéraux dans le sol, du CO₂ dans l'air, avec la lumière du Soleil.
+boeufs-yokadouma@svt | Un troupeau de bœufs sur une route de terre, à Yokadouma, en août 2011. | De quoi ces bœufs ont-ils besoin pour marcher et grandir ? | D'eau et d'aliments qui apportent énergie, protéines, sels minéraux et vitamines.
+classe-cameroun@de | Schülerinnen und Schüler mit einem Tablet in Kamerun, 2021. | Was sagst du am ersten Tag? | Guten Morgen! Ich heiße Awa. Und du? Wie heißt du?
+classe-cameroun@saludo-es | Alumnos con una tableta, en Camerún, en 2021. | ¿Cómo se presentan? | ¡Hola! Me llamo Awa. ¿Y tú, cómo te llamas?
+classe-cameroun@it | Alunni con un tablet, in Camerun, nel 2021. | Come si presentano? | Ciao! Mi chiamo Awa. E tu, come ti chiami?
+classe-cameroun@m | Des élèves travaillent sur une tablette, au Cameroun, en 2021. | Pourquoi regrouper les notes de toute l'école en classes ? | Il y a trop de valeurs. Avec [0 ; 5[, [5 ; 10[ et ainsi de suite, on lit la répartition d'un coup d'œil.
+dictionnaire@ln | Une pile de dictionnaires. | Dans une langue à classes, sous quelle forme chercher un nom ? | Beaucoup de dictionnaires le rangent d'après sa base : il faut savoir en détacher le préfixe.
+djenne@traite | La grande mosquée de Djenné, au Mali, ville liée au commerce transsaharien. | Que transportaient les caravanes vers le nord ? | De l'or, et aussi des captifs vendus comme esclaves.
+lac-tchad@climat | Le lac Tchad vu de l'espace. | Pourquoi une étendue verte au milieu d'un pays beige ? | Il pleut peu et la chaleur évapore l'eau : la végétation se serre près du lac.
+clavier@de | Eine französische Tastatur (AZERTY). | Wie buchstabierst du deinen Namen? | Buchstabe für Buchstabe, zum Beispiel A, W, A.
+clavier@octet | Un clavier français, dit AZERTY. | Que reçoit l'ordinateur quand tu tapes A ? | Un nombre : 65, soit 01000001 en binaire sur un octet.
+passeport@es | Pasaportes de varios países. | ¿Qué información hay en un pasaporte? | El nombre, la nacionalidad y la fecha de nacimiento.
+soignante-douala@en | A nurse at Laquintinie Hospital, Douala, 2021. | What do you say when you call for help? | Say where you are, what happened and how many people are hurt.
+tri-dechets@es | Contenedores de reciclaje en Singapur. | ¿Qué hay que hacer con el papel? | ¡Tíralo en el contenedor azul!
+bebe@cult | Un nouveau-né. | Que marquent les rites de la naissance ? | L'accueil de l'enfant dans la famille : il reçoit un nom et une place dans la lignée.
+serre@fleurs | Des nénuphars dans un bassin de jardin botanique. | Que t'apprend ce bassin pour composer un décor ? | Varier les tailles et les hauteurs, et laisser du vide pour que chaque fleur se voie.
+globe@en | A large globe in an American university. | Which continent can you see at the centre? | Africa. Europe is to the north of it.
+globe@m | Un grand globe terrestre, dans une université des États-Unis. | Quelle figure obtient-on en coupant la sphère par un plan ? | Un cercle, comme un parallèle. S'il passe par le centre, c'est un grand cercle, comme l'équateur.
+thermometre@m | Un thermomètre à mercure. | Que change le passage par zéro ? | Le signe : au-dessus de 0 les nombres sont positifs, en dessous ils sont négatifs.
+cone-route@m | Des cônes de signalisation. | Deux cônes sont aux abscisses 2 et 5 d'une route : quelle distance les sépare ? | |5 − 2| = |2 − 5| = 3. Une distance n'est jamais négative.
+train@ref | Une locomotive de Camrail. | Le voyageur assis bouge-t-il ? | Cela dépend du référentiel : immobile par rapport au wagon, en mouvement par rapport à la gare.
+parabole@m | Une antenne parabolique, en Allemagne. | Quelle équation décrit son profil ? | Une équation du type y = ax² + bx + c : la courbe est une parabole.
+pont-haubans@m | Un grand pont à haubans, sur le Yangtsé, en Chine. | Autour d'un pylône, que remarques-tu ? | Les câbles se répondent des deux côtés, comme la courbe d'une fonction paire autour de son axe.
+montagnes-russes@m | Des montagnes russes à Melbourne. | Que vaut la pente tout en haut d'une bosse ? | Zéro : la tangente y est horizontale. La dérivée est positive avant, négative après.
+campost@es | Una oficina de correos en Camerún. | ¿Qué se necesita para enviar una carta? | Un sobre, un sello y la dirección completa del destinatario.
+rubik@m | Un cube de Rubik. | Que peut-on dire de deux faces voisines ? | Elles sont dans des plans perpendiculaires. Deux faces opposées sont dans des plans parallèles.
+theodolite@m | Un théodolite de 1958. | Quel est le plus court chemin d'un point à un plan ? | La perpendiculaire au plan : sa longueur est la distance cherchée.
+euler@m | Leonhard Euler, peint en 1753. | Quel problème de ponts a-t-il étudié en 1736 ? | Celui des sept ponts de Königsberg, à l'origine de la théorie des graphes.
+cologne@de | Der Kölner Dom, 2022. | Ist er höher als die Häuser? | Ja, er ist viel höher. Die Türme sind über 150 Meter hoch.
+brandebourg@de | Das Brandenburger Tor in Berlin. | Was kannst du beschreiben? | Das Tor hat sechs Säulen. Oben stehen vier Pferde und ein Wagen.
+gauss@m | Carl Friedrich Gauss, peint en 1840. | Quelle méthode porte la marque de ses travaux ? | Les moindres carrés : trouver la droite qui passe au plus près d'un nuage de points.
+leibniz@m | Gottfried Wilhelm Leibniz, peint en 1695. | Quelle notation de la dérivée vient de lui ? | dy/dx. Elle aide à retenir la dérivée d'une fonction composée.
+levure@m | Des levures de boulanger au microscope électronique. | Si leur nombre double à chaque étape, combien en a-t-on après x étapes ? | 2 à la puissance x pour une levure au départ : une fonction exponentielle de base 2.
+machu@es | Machu Picchu, en Perú, 2023. | ¿Quiénes construyeron esta ciudad? | Fueron los incas quienes la construyeron, en el siglo XV.
+bureau-vote@de | Eine Frau in einem Wahllokal, vor einem Register. | Was machen Bürger hier? | Sie wählen. Jeder hat nur eine Stimme.
+foucault@m | Le pendule de Foucault, au Panthéon, à Paris. | Quel lien avec une équation différentielle ? | L'écart y du pendule vérifie, pour de petites oscillations, une équation y″ = −ω²y.
+baka@de | Baka-Tänzer im Osten Kameruns, im Juni 2006. | Was braucht eine Minderheit? | Sie braucht gleiche Rechte, Schulen und Respekt für ihre Sprache und Kultur.
+rn3-pluies@de | Eine Nationalstraße in Kamerun, zwischen Yaoundé und Douala. | Wer bezahlt den Bau einer Straße? | Der Staat, mit öffentlichem Geld. Darum muss der Auftrag transparent sein.
+port-douala@syndicat | Un navire à quai au port de Douala, en mars 2019. | Pourquoi des travailleurs du port se réunissent-ils en syndicat ? | Pour négocier ensemble les salaires, les horaires et la sécurité.
+doc-cv@es | Un currículum de una página, en francés (candidata ficticia). | ¿Qué añade la carta de motivación? | Explica por qué te interesa el puesto y qué puedes aportar.
+moulin-palme@svt | Une presse servant à extraire l'huile de palme, au Cameroun, en mars 2024. | Que faut-il prévoir pour en faire une petite unité ? | La matière première, l'hygiène, l'énergie, le coût et la vente du produit.
+soyinka@fr | Wole Soyinka, écrivain nigérian, en 2018. | Quel prix reçoit-il en 1986 ? | Le prix Nobel de littérature. Le Lion et la perle a été joué dès 1959, vingt-sept ans plus tôt.
+soyinka-2015 | Wole Soyinka, auteur du Lion et la perle, en août 2015. | Sur quelle partie du livre trouve-t-on souvent le portrait de l'auteur ? | Sur la quatrième de couverture. Ce portrait fait partie du paratexte.
+abeokuta | La ville d'Abeokuta, au Nigeria, vue depuis ses rochers, en 2023. | Quel lien a-t-elle avec la pièce ? | Wole Soyinka y est né en 1934, en pays yoruba, là où il situe son village imaginaire.
+fiancee-yoruba | « Fiancée yoruba », peinture conservée aux Archives nationales des États-Unis. Auteur inconnu. | Un portrait peint et une photographie flattent-ils de la même façon ? | Tous deux choisissent une pose et un regard. Sidi, elle, se découvre dans une image choisie par un étranger.
+rhombe | Des rhombes au musée Pitt Rivers d'Oxford. Plusieurs étiquettes indiquent le Nigeria, dont Abeokuta. | À quoi sert la corde ? | À faire tourner la planchette. L'air vibre et produit le grondement qui effraie les ouvriers dans la pièce.
+rail-abeokuta | Une voie ferrée à Abeokuta, au Nigeria, en 2019. | Que faut-il faire à la terre avant de poser des rails ? | Défricher, niveler et étaler des pierres. Dans la pièce, des prisonniers font ce travail.
+rail-ilorin | Des wagons près d'un marché à Ilorin, au Nigeria, en 2020. | Qu'est-ce que le train apporte au lieu où il s'arrête ? | Des voyageurs, des marchandises et du commerce. Baroka préfère que tout cela passe loin d'Iloujinlé.
+publique-yoruba | Des Yoruba en tenue de cérémonie lors d'une réception publique. | Quels éléments anciens et récents se côtoient ? | Les étoffes, les coiffes et les larges tuniques, avec des chaussures de ville et une salle moderne.
+mariage-nw@lp | Les apports d'un mariage traditionnel chez les Esu, dans le Nord-Ouest du Cameroun. | Que rendent visibles ces présents ? | L'alliance entre deux familles, devant tous. C'est cette reconnaissance publique que Sidi réclame.
+campost@lp | Un bureau de poste CAMPOST, au Cameroun. | Pourquoi le timbre est-il une image puissante ? | Il voyage sur chaque lettre. Un visage imprimé dessus est vu partout, et Baroka le sait.
+bibliotheque@lp | Une étudiante cherche un livre à la bibliothèque. | Quelle différence avec Lakounlé ? | Elle cherche une réponse à sa question. Lui obéit à ses livres sans les discuter.
+moliere@lp | Molière, auteur de comédies, peint vers 1658. | Quel point commun a-t-il avec Soyinka ? | Tous deux font rire d'un défaut humain pour faire réfléchir le public.
+soyinka-2015@projet | Wole Soyinka, auteur du Lion et la perle, en août 2015. | Pourquoi sa pièce se prête-t-elle à un projet d'étude ? | Elle pose une question sans donner la réponse : qui mène vraiment le jeu, Sidi, Lakounlé ou Baroka ?
+abeokuta@secret | Abeokuta, en pays yoruba, vue depuis ses rochers, en 2023. | Pourquoi un secret circule-t-il vite dans un village comme Iloujinlé ? | Les maisons sont proches et chacun se connaît. Baroka compte là-dessus quand il se confie à Sadikou.
+tri-dechets@slogan | Des poubelles de tri, à Singapour. | Quel slogan très court écrirais-tu au-dessus ? | Par exemple « Papier ici, plastique là » : le verbe a disparu, et le message frappe.
+maupassant@contraction | Guy de Maupassant, photographié par Nadar. | Que faut-il chercher d'abord dans son texte : ses idées ou ses exemples ? | Ses idées et les mots qui les relient. Les exemples viennent ensuite.
+bibliotheque@plan | Une étudiante cherche un livre à la bibliothèque. | En quoi un plan détaillé ressemble-t-il à ces rayons ? | Chaque idée y a sa place, et on la retrouve sans hésiter au moment d'écrire.
+montesquieu@injustice | Montesquieu, portrait du XVIIIe siècle. | Peut-on savoir, à son visage, s'il parle sérieusement ? | Non. Dans un texte ironique, ce sont les mots et leur absurdité qui nous avertissent.
+voltaire@injustice | Voltaire, portrait du XVIIIe siècle. | À qui s'adresse-t-il quand il parle du sucre mangé en Europe ? | À ses lecteurs européens, qui profitent de l'esclavage sans le voir.
+hugo@injustice | Victor Hugo, photographié en 1876. | Pourquoi un poète pose-t-il des questions au lieu de donner des chiffres ? | La question oblige le lecteur à répondre, donc à prendre parti.
+hugo@misere | Victor Hugo, photographié en 1876. | Il a été poète et député. Qu'est-ce qui change quand il parle devant une assemblée ? | Il doit convaincre tout de suite des gens qui peuvent voter des lois.
+baudelaire@nuit | Charles Baudelaire, photographié par Étienne Carjat vers 1862. | Quelle impression donne son regard ? | Il est droit et grave. Dans le poème, il parle pourtant à sa douleur avec douceur.
+zebu@enigme | Un zébu, en Inde. On en élève aussi à Madagascar, le pays de Rabearivelo. | Pourquoi un poète malgache choisit-il cet animal pour son énigme ? | Il est familier à tous dans son pays : l'image part du quotidien et mène au ciel.
+gutenberg@ponctuation | Une bible imprimée par Gutenberg, vers 1455. | À quoi servent les signes placés entre les mots ? | À guider la lecture : ils montrent où s'arrêter et quels mots vont ensemble.
+pascal@anciens | Blaise Pascal, peint vers 1690. | Le tableau date-t-il de son vivant ? | Non, Pascal est mort en 1662. Vérifier une date, c'est déjà ne pas croire sur parole.
+football@but | Une action de football. | Complète : « Le joueur écarte les bras pour… » | « … pour garder l'équilibre » : c'est un but. Avec « s'il écarte les bras », ce serait une condition.
+telephone@registre | Un téléphone affiche une page de Wikipédia. | Écrit-on de la même façon à un ami et à un proviseur ? | Non. Le message change de niveau de langue selon la personne qui le reçoit.
+lavage-mains@consignes | Un point de lavage des mains, avec un seau à robinet. | Quelle première consigne afficherais-tu au-dessus du robinet ? | « Mouille tes mains ». On donne les gestes dans l'ordre où on les fait.
+sultan-foumban@expliquer | Un cortège pendant une fête, à Foumban, en 2018. | Que faudrait-il expliquer à un ami qui n'a jamais vu cette fête ? | Qui marche, pourquoi, et ce que signifient les tenues et les objets portés.
+classe-cameroun@regles | Des élèves travaillent sur une tablette, au Cameroun, en 2021. | Quelle règle faut-il fixer quand on partage un seul appareil ? | Le tour de chacun, par exemple : « Chaque élève l'utilise dix minutes. »
+hutte-bafut@description | La case du tambour parlant, au palais de Bafut, dans le Nord-Ouest. | Dans quel ordre la décrirais-tu ? | Du toit vers le sol, ou de l'entrée vers le fond : un ordre choisi guide le lecteur.
+griots@tradition | Des musiciens traditionnels et leurs instruments à cordes, au Cameroun. | Où est rangé ce qu'ils savent ? | Dans leur mémoire. Ils le transmettent par la parole, le chant et l'exemple.
+mvet@nomo | Un mvet, avec ses calebasses et ses cordes. | Celui qui en joue est-il forcément joyeux ? | Non. Un chant peut aussi porter une peine : il faut écouter les paroles.
+arbre-sacre@baobab | L'arbre sacré de la chefferie Bafou, dans l'Ouest. | Quel argument donnerais-tu pour garder un tel arbre ? | Il est la mémoire du lieu : on ne remplace pas en un jour ce qui a poussé en un siècle.
+marche-mfoundi@salimata | Le marché du Mfoundi, à Yaoundé, en janvier 2017. | Quels gestes de vendeuse peux-tu imaginer ici ? | Porter, installer, appeler, servir, compter : ces verbes d'action font le portrait de Salimata.
+rn3-pluies@bebey | La route entre Yaoundé et Douala en travaux, à la saison des pluies, en août 2016. | Que peut-il arriver à une voiture sur une telle piste ? | Elle s'embourbe. Reste à savoir qui l'aide, et pourquoi.
+moustiquaire@recit | Une moustiquaire imprégnée au-dessus d'un lit, au Mozambique. | Quel conseil cette image donne-t-elle sans un mot ? | Se protéger avant d'être malade. Un témoignage, lui, montre ce qu'il en coûte d'attendre.
+moliere@malade | Molière, peint vers 1658. | De qui se moque-t-il quand Toinette se déguise en médecin ? | Des faux savants, et des malades qui les croient sans réfléchir.
+telephone@rumeur | Un téléphone affiche une page de Wikipédia. | Que vérifier avant d'appuyer sur « partager » ? | L'auteur, la date et une seconde source.
+olembe@medias | Le stade d'Olembé, à Yaoundé, en avril 2022. | Les gradins sont vides. Où peut se trouver le public d'un grand match ? | Devant les écrans : c'est ce qui intéresse les chaînes et les marques.
+journal@liaisons | La une du New York Times, le 11 novembre 1918. | Les titres s'enchaînent sans mots de liaison. Qui fait le lien ? | Le lecteur. Dans une dissertation, c'est à toi de l'écrire.
+micro@accents | Un microphone des années 1950. | Que garde un enregistrement et que l'écrit efface ? | La prononciation, l'accent et la musique de la phrase.
+mariama-ba@voix | L'écrivaine sénégalaise Mariama Bâ, vers 1958. | Quel lien la relie aux femmes de ce groupement ? | Comme elles, elle prend la parole pour dire ce que vit une femme.
+diderot@conquete | Denis Diderot, peint par Louis-Michel van Loo en 1767. | Quel geste le peintre a-t-il choisi de montrer ? | Il écrit. Sa plume est aussi son arme contre la conquête.
+train@londres | Une locomotive de Camrail, au Cameroun. | Un train fait oublier les rails. Qui les a posés sur le Congo-Océan dont parle Albert Londres ? | Des travailleurs africains recrutés de force ; des milliers y ont perdu la vie.
+behanzin@conquete | Béhanzin, dernier roi indépendant du Dahomey, gravure publiée en 1895. | Quelle voix manque souvent dans les récits de conquête ? | Celle des vaincus. Les quatre auteurs du groupement parlent aussi pour ceux qu'on n'écoutait pas.
+tirailleurs-1916@sigles | Arrivée de renforts dits « sénégalais » dans la Somme, en 1916. | Pourquoi l'armée emploie-t-elle tant de sigles ? | Pour écrire vite. Le soldat y devient un numéro dans une unité.
+journal@structure | La une du New York Times, le 11 novembre 1918. | Que te disent la taille et l'ordre des titres ? | Ce que le journal juge le plus important. Dans un article, les paragraphes et les liens jouent ce rôle.
+classe-cameroun@souhait | Des élèves travaillent sur une tablette, au Cameroun, en 2021. | Complète : « Il faut que chaque élève… » | « … ait un appareil » : le subjonctif dit ce qu'on souhaite et qui n'est pas encore vrai.
+famille@latent | Un repas partagé en famille, dans le même plat. | Que veut dire quelqu'un qui lance : « Il reste de la place » ? | Il constate, et il invite à s'asseoir. Le second sens n'est pas dit, on le comprend.
+ecriture-bamoun@debat | Un panneau de bois gravé en trois écritures : bamoun, arabe et français, daté de mars 1917 (musée de Foumban). | Quel argument en tires-tu sur les langues maternelles à l'école ? | Une langue du pays peut s'écrire et s'enseigner à côté d'autres langues.
+moliere@dissertation | Molière, peint vers 1658. | Quelle question poser à son théâtre dans une dissertation ? | Fait-il seulement rire, ou fait-il aussi réfléchir ? C'est ce débat qui donne le plan.
+passeport@cerveaux | Des passeports de plusieurs pays. | Que faut-il garder d'un texte sur la fuite des cerveaux quand on le résume ? | Les causes, les effets et la position de l'auteur, sans les exemples.
+mosquee-garoua@en | The central mosque of Garoua, in the North, November 2024. | How often do Muslims pray? | They pray five times a day. On Fridays, many of them pray together at the mosque.
+eglise-messa@en | The Presbyterian church at Messa, Yaoundé, December 2014. | Who leads the service in this church? | A pastor leads the service, because it is a Protestant church.
+chaussures-priere@en | Shoes left at the door of a place of prayer, Cameroon, January 2026. | Why are the shoes outside? | Believers take off their shoes before they enter: visitors must do the same, out of respect.
+defile-femmes-douala@en | Women march past on International Women's Day, Douala, 8 March 2015. | What are the women carrying, and why? | They are carrying a banner with a slogan, so that the officials in the grandstand and the crowd can read their message.
+ngouon-parade@en | A parade at the end of the Ngouon festival of the Bamum people, Foumban, 2019. | What kind of celebration is this: a party or a festival? | A festival: a public cultural celebration with a parade and traditional dress, not a private party.
+achu@en | Achu with yellow soup, a dish of the North West Region. | How do you eat it? | With your fingers: you make a small hole in the achu, like a cup, and dip it in the soup.
+agence-voyage-yaounde@en | Buses at a travel agency in Yaoundé, March 2020. | The bus leaves at 8 tomorrow. Why the simple present? | Because it is a timetable: we use the simple present for programmes and timetables, even in the future.
+ndop-grassfields@en | A woman in ndop cloth, chevron beads and a horsetail, Grassfields of Cameroon, 2024. | Which words of heritage can you use to describe her outfit? | Traditional dress, ndop cloth, beadwork: arts that are passed down from one generation to the next.
+famille@en | A family sharing a meal from the same dish. | Who is at the table? Use « the » + adjective. | The young and the old eat together: the elderly are served first in many families.
+mariage-nw@en | Gifts brought for a traditional wedding among the Esu, North West Region. | What do these gifts show? | They show the respect of one family for the other: the wedding unites two families, not only the bride and the groom.
+funerailles-danse@en | The Zing, a dance performed at funerals in Bamougong, West Region. | Why do people dance after a death? | To honour the dead person and to bring the family and the neighbours together.
+tourne-dos@en | A « tourne-dos » eating place in Ngaoundéré, open late at night. | What would you order here, and how? | « Could I have the fish with plantains, please? » Simple food, served quickly and cheaply.
+poisson-limbe@en | Grilled fish restaurants and fishing boats at the port of Limbe. | Why is the fish fresh here? | The boats bring it in every day, so it goes straight from the sea to the grill.
+resto-bafoussam@en | The entrance of a restaurant in Bafoussam, West Region. | What do you say when you arrive with a booking? | « Good afternoon, we have a table booked under the name of… »
+molyko@en | A street in Molyko, the student quarter of Buea, near the university. | What questions would you ask before renting a room here? | How much is the rent? How many months in advance? Is the room self-contained? Is water included?
+mboppi@en | The busy street in front of Mboppi market, Douala. | What should you check before buying here? | The price, the quality, whether it is genuine, and ask for a receipt.
+bayam-sellam@en | A « bayam-sellam » (trader who buys and resells food) at the market. | Compare two traders' prices with « cheaper than » or « not as … as ». | For example: « Her tomatoes are cheaper than his, but not as fresh. »
+bhb@en | Beignets, beans and pap: a popular breakfast in Cameroon. | Join two ideas about this breakfast with « although » or « because ». | For example: « Although it is cheap, it is very filling. »
+awale@en | A game of awalé, a board game with seeds, close to the songo played in Cameroon. | Which verb do we use with board games: play, do or go? | Play: « We play songo under the tree. »
+famille-moto@en | A family on a motorbike in Foumban. | Why do riders service their motorbikes? | To keep them safe: « He changes the oil so that the engine lasts longer. »
+bikutsi@en | A group dancing bikutsi, a dance from the Centre Region. | How would you describe joining a dance group? | « I joined the dance group to make friends; I look forward to performing. »
+inondation-bonamoussadi@en | A flooded street in Bonamoussadi, Douala, after heavy rain, March 2023. | Why does the water stay in the street? | Heavy rain, but also drains blocked with rubbish: the water cannot flow away.
+mangrove-noyee@en | Floods in Bonabome, Douala, where the mangrove was cut for firewood. | What did the mangrove do before it was cut? | Its roots held the mud and slowed the water; without it, the sea and the floods come in.
+dumping-cameroun@en | Rubbish dumped under a sign that says « No dumping of refuse here ». | What should people do with their waste instead? | Sort it, compost the peelings, and take the rest to the collection point.
+pluie-buea@en | A rainy day in Buea, at the foot of Mount Cameroon. | Describe the weather in one sentence. | It is pouring with rain and the road is wet and slippery.
+drain-douala@en | A drain overflowing during the rain in Douala. | Join: The drain is full. It runs along the road. (which) | The drain, which runs along the road, is full.
+orage-adamaoua@en | A storm over the Adamawa plateau, with a column of rain falling from the cloud. | What would a weather forecast say? | Thunderstorms are likely this afternoon, with heavy showers and strong gusts of wind.
+defriche@en | A plot of forest cleared in Cameroon, March 2023. | What happens to the soil when the trees are cut? | The rain washes it away: this is soil erosion, and the land becomes poorer.
+lac-tchad@en | Lake Chad seen from space: the lake has become much smaller since the 1960s. | What can explain this change? | Less rain, more water taken for farms and a warmer climate: the causes are several.
+harmattan@en | The National Mosque of Abuja, Nigeria, in the dust of the harmattan, December 2005. | What is the harmattan? | A dry, dusty wind from the Sahara that blows in the dry season, roughly from November to March.
+cacao-seche@en | Cocoa beans drying in front of a house in Cameroon, March 2025. | Why does a cocoa farmer listen to the weather forecast? | To bring the beans in before the rain: wet beans can go mouldy.
+vote-haute-sanaga@en | A polling station in the Haute-Sanaga during the 2025 regional elections, with the transparent ballot box of ELECAM. | Name three things you can see in a polling station. | A ballot box, a table for the polling officers and the voters' list.
+femme-urne@en | A woman puts her ballot paper into the ballot box, Cameroon, 2026. | Rewrite in the passive: She casts her vote. | Her vote is cast (by her).
+bureau-vote-elecam@en | A polling officer of ELECAM at her table, Cameroon, 2026. | What does a polling officer check before giving the ballot paper? | The voter's name on the list and his or her card.
+labo-gbhs@en | Pupils at work in the science laboratory of a Government Bilingual High School, Cameroon. | Who can become a scientist? | Girls and boys alike: science is not a job for one sex only.
+slam-lybilog@en | A slam and public-speaking workshop at Logpom 2 Bilingual High School, Douala, 31 March 2026. | Why is a workshop like this useful before a school election? | Candidates learn to speak clearly and politely in front of their schoolmates.
+handballeuse-nkoteng@en | A young handball player of the Lycée classique de Nkoteng, 2025. | Complete with a tag: Girls can be good at sport, ___? | can't they
+tel-ordi-douala@en | A participant works on his smartphone and his laptop during a Wiki Loves Africa workshop in Douala, March 2024. | Name two phrasal verbs he may use. | He may log in to his account and back up his photos.
+ingenieur-reseaux@en | A network engineer at work in Cameroon, beside the servers of a company. | What does a network engineer do when the connection is down? | He looks for the fault, repairs it and restores the service.

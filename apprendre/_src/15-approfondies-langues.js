@@ -50,19 +50,8 @@
 
   /* ═══════════════════════ 3e ANGLAIS — PRESENT SIMPLE ET PRESENT CONTINUOUS ═══════════════════════ */
   var EN_OLD = ancien("3e-en-present");
-  function reveil3D() {
-    var o = [], k, hEc = [0, 0, 0];
-    o.push({ f: "boite", c: [0, -10, 0], d: [380, 8, 200], coul: "#7A4A22", dessus: "#A8703A" });
-    o.push({ f: "cylindre", c: [0, 70, -20], r: 70, h: 40, n: 32, axe: "z", coul: "#C62828", dessus: "#D84040" });
-    o.push({ f: "cylindre", c: [0, 70, -23], r: 60, h: 2, n: 32, axe: "z", coul: "#FBF8F2" });
-    for (k = 0; k < 12; k++) { var a = k / 12 * 2 * Math.PI; o.push({ f: "boite", c: [52 * Math.sin(a), 70 + 52 * Math.cos(a) - 3, -24.5], d: [3, k % 3 ? 4 : 8, 1], coul: "#1F2328", div: false }); }
-    o.push({ f: "poly", pts: [[-2, 70, -25], [2, 70, -25], [22, 70 + 22 * 0.9, -25], [20, 70 + 24 * 0.9, -25]], coul: "#1F2328", ec: hEc });
-    o.push({ f: "poly", pts: [[-2, 68, -25.5], [2, 72, -25.5], [-40, 56, -25.5], [-40, 52, -25.5]], coul: "#1F2328" });
-    o.push({ f: "sphere", c: [0, 70, -26], r: 4, coul: "#B08D57" });
-    [-1, 1].forEach(function (sg) { o.push({ f: "sphere", c: [sg * 46, 140, -20], r: 26, coul: "#C9CED6" }); o.push({ f: "cylindre", c: [sg * 36, 116, -20], r: 3, h: 16, n: 8, coul: "#8E96A6" }); });
-    o.push({ f: "boite", c: [0, 150, -20], d: [6, 22, 6], coul: "#8E96A6", div: false });
-    [-1, 1].forEach(function (sg) { o.push({ f: "cylindre", c: [sg * 46, -2, -20], r: 6, r2: 3, h: 10, n: 10, coul: "#8E96A6" }); });
-    return o;
+  function reveil3D() {   /* six heures pile, comme dans la légende */
+    return [{ f: "boite", c: [0, -10, 0], d: [380, 8, 200], coul: "#A8703A" }, { f: "reveil", c: [0, -6, 0], h: 6, m: 0 }];
   }
   remplacer("3e-en-present", {
     c: "3e", m: "anglais", titre: "Revise the present tenses: simple and continuous", duree: 30,
@@ -83,7 +72,7 @@
       { t: "The simple present", html: partie(EN_OLD, 0) +
         "<div class='attention'><b>Don't forget the -s</b>With he / she / it: she <strong>goes</strong>, he <strong>watches</strong>, Mama <strong>buys</strong>. Questions and negatives use <strong>do / does</strong>: Does she sell plantains? She doesn't sell rice.</div>",
         planches: [{ type: "3d", titre: "The alarm clock of habits", legende: "Every day, the alarm clock rings at 6 o'clock: habits and routines are expressed with the simple present. « Every Saturday I go to the market. »",
-          modele: { h: 340, rx: -12, ry: 24, echelle: 1, alt: "Réveil rouge à deux cloches posé sur une table en bois", objets: reveil3D(), etiquettes: [{ p: [0, 166, -20], t: "Every day it rings at 6." }, { p: [60, 70, -25], t: "Habits → simple present", cote: "d" }] } }],
+          modele: { h: 340, rx: -12, ry: 24, echelle: 1, alt: "Réveil rouge à deux cloches posé sur une table en bois", objets: reveil3D(), etiquettes: [{ p: [0, 180, -2], t: "Every day it rings at 6." }, { p: [60, 64, -27], t: "Habits → simple present", cote: "d" }] } }],
         fil: { html: "<p>« Every Saturday » is a habit marker: Junior must write « Every Saturday I <strong>go</strong> to the market ». With « I am going », Kwame thought he was going right now.</p>", verdicts: [[0, "rejetee", "« Every Saturday » is a habit: the simple present is required."]] },
         retenir: "Habits, routines, general truths → simple present (+ -s with he / she / it)." },
       { t: "The present continuous", html: partie(EN_OLD, 1),
@@ -158,13 +147,13 @@
     parties: [
       { t: "Les neuf prépositions mixtes", html: partie(DE_OLD, 0),
         planches: [{ type: "2D", titre: "Où est le ballon ?", legende: "Neuf positions du ballon autour d'une caisse : in, auf, unter, über, vor, hinter, neben, an, zwischen.", svg: (function () {
-          var s = "", P = [["in", 0, 6], ["auf", 0, -46], ["unter", 0, 62], ["über", 0, -96], ["vor", -6, 30], ["hinter", 30, -20], ["neben", 70, 20], ["an", 40, 14], ["zwischen", 0, 0]], k;
+          var s = "", P = [["in", 0, 6], ["auf", 0, -46], ["unter", -5, 41], ["über", 0, -66], ["vor", -6, 30], ["hinter", 30, -20], ["neben", 56, 16], ["an", 40, 14], ["zwischen", 0, 0]], k;
           P.forEach(function (p, i) {
             var cx = 75 + (i % 5) * 122, cy = 110 + Math.floor(i / 5) * 160, t = "<g transform='translate(" + cx + " " + cy + ")'>";
             if (p[0] === "zwischen") t += "<rect x='-52' y='-14' width='34' height='40' fill='#C9A576' stroke='#8A6E4B'/><rect x='18' y='-14' width='34' height='40' fill='#C9A576' stroke='#8A6E4B'/>";
             else t += (p[0] === "hinter" ? "<circle cx='" + p[1] + "' cy='" + p[2] + "' r='10' fill='#E8E8E8' stroke='#1F2328'/>" : "") + "<path d='M-30 -14l10 -10h50l-10 10Z' fill='#E3C79C' stroke='#8A6E4B'/><path d='M20 -14l10 -10v40l-10 10Z' fill='#B08A5E' stroke='#8A6E4B'/><rect x='-30' y='-14' width='50' height='40' fill='#C9A576' stroke='#8A6E4B' opacity='" + (p[0] === "in" ? .55 : 1) + "'/>";
             if (p[0] !== "hinter") t += "<circle cx='" + p[1] + "' cy='" + p[2] + "' r='10' fill='#E8E8E8' stroke='#1F2328'/><path d='M" + (p[1] - 4) + " " + (p[2] - 4) + "l4 3l4 -3' stroke='#1F2328' fill='none'/>";
-            t += "<rect x='-34' y='26' width='68' height='4' fill='#9C6B3C' opacity='.4'/>" + txt(0, 66, p[0], { s: 15, c: BLEU }) + "</g>";
+            t += "<rect x='-34' y='26' width='68' height='4' fill='#9C6B3C' opacity='.4'/>" + txt(0, 72, p[0], { s: 15, c: BLEU }) + "</g>";
             s += t;
           });
           return svg(640, 350, "Neuf petites scènes montrant un ballon dans, sur, sous, au-dessus, devant, derrière, à côté, contre une caisse, et entre deux caisses", "", s);
@@ -216,18 +205,8 @@
     return s + "</g>";
   }
   function trousse3D() {
-    var o = [];
-    o.push({ f: "boite", c: [0, -10, 0], d: [420, 8, 220], coul: "#E9EEF3", dessus: "#F7F9FB" });
-    o.push({ f: "cylindre", c: [-120, -2, 0], r: 26, h: 80, n: 28, coul: "#5A2A08", dessus: "#6E3610", op: 0.85 }); o.push({ f: "cylindre", c: [-120, 78, 0], r: 26, r2: 12, h: 10, n: 28, coul: "#5A2A08", op: 0.85 });
-    o.push({ f: "cylindre", c: [-120, 88, 0], r: 12, h: 14, n: 18, coul: "#FBF8F2" });
-    o.push({ f: "boite", c: [-120, 24, -27], d: [40, 34, 2], coul: "#FBF8F2", div: false });
-    o.push({ f: "boite", c: [10, -2, 10], d: [90, 30, 60], coul: "#FBF8F2", dessus: "#FFFFFF", div: false });
-    o.push({ f: "boite", c: [10, 12, 40], d: [70, 10, 1], coul: "#1E88E5", div: false });
-    o.push({ f: "cylindre", c: [60, 2, -60], r: 4, h: 110, n: 10, axe: "x", coul: "#E8F4FA", op: 0.85 });
-    o.push({ f: "sphere", c: [60, 6, -60], r: 5, coul: "#C62828" });
-    for (var k = 0; k < 22; k++) { var a = k / 21 * Math.PI * 1.4; o.push({ f: "sphere", c: [150 + 50 * Math.cos(a), 2, 40 + 50 * Math.sin(a)], r: 3.4, coul: "#1F2328" }); }
-    o.push({ f: "cylindre", c: [150 + 50 * Math.cos(Math.PI * 1.4), -2, 40 + 50 * Math.sin(Math.PI * 1.4)], r: 16, h: 6, n: 20, coul: "#C9CED6", dessus: "#E8ECF1" });
-    return o;
+    return [{ f: "boite", c: [0, -7, 0], d: [420, 10, 220], coul: "#C8955C", mat: 19 }, { f: "sirop", c: [-120, -2, 0] }, { f: "comprimes", c: [0, -2, 18] },
+      { f: "thermometre", c: [40, -2, -74], angle: -8 }, { f: "stethoscope", c: [146, -2, 26], angle: 20 }];
   }
   remplacer("3e-es-medico", {
     c: "3e", m: "espagnol", titre: "En el médico : la consultation et le superlatif", duree: 30,
@@ -262,7 +241,7 @@
       { t: "En la consulta", html: partie(ES_OLD, 1),
         planches: [{ type: "3d", titre: "La table de la consultation", legende: "Tourne la table : el jarabe (le sirop, flacon brun), la caja de pastillas (la boîte de comprimés), el termómetro (le thermomètre) et el estetoscopio (le stéthoscope).",
           modele: { h: 320, rx: -24, ry: 22, echelle: 1, alt: "Flacon de sirop brun, boîte de comprimés, thermomètre et stéthoscope sur une table blanche", objets: trousse3D(),
-            etiquettes: [{ p: [-120, 100, 0], t: "el jarabe" }, { p: [10, 30, 10], t: "la caja de pastillas" }, { p: [100, 4, -60], t: "el termómetro", cote: "d" }, { p: [190, 4, 40], t: "el estetoscopio", cote: "d" }] } }],
+            etiquettes: [{ p: [-120, 100, 0], t: "el jarabe" }, { p: [10, 30, 10], t: "la caja de pastillas" }, { p: [70, 6, -78], t: "el termómetro", cote: "d" }, { p: [196, 2, 44], t: "el estetoscopio", cote: "d" }] } }],
         fil: { html: "<p>L'ordonnance se traduit ainsi : « Sirop : une cuillerée trois fois par jour, pendant cinq jours. Boire beaucoup d'eau et se reposer. » <em>Tres veces al día</em> = trois fois par jour.</p>" },
         retenir: "¿Qué le pasa? ¿Desde cuándo? Tome… tres veces al día." },
       { t: "El superlativo", html: partie(ES_OLD, 2),

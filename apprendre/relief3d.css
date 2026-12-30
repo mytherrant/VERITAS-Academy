@@ -118,6 +118,9 @@ html:root body .pas>img.i3d{width:115%!important;height:115%!important;margin:0!
 html:root body :is(a.ms-l,a.res-c,a.tp-c,a.mat,a.bloc,a.scene,div.carte-a,div.objectif,div.ms-as,div.prog-niv,div.prog-badges,
   section.gout,section.defi,section.prof-fr,header.bandeau.ent,aside.nt-bilan,a.su-prec,a.su-suiv,button.porte,.formats button){
   background:none!important;border:0!important;box-shadow:none!important;outline-offset:2px}
+/* « Leçon suivante » a perdu son fond bleu : son titre ne peut plus être blanc (29/12/2026) */
+html:root body .suite a.su-suiv{color:#142554!important}
+html:root body .suite a.su-suiv small{color:#8A6100!important}
 /* rangées de liste : filet discret, survol teinté */
 html:root body :is(a.ms-l,a.res-c,a.tp-c,a.mat){border-radius:16px!important;border-bottom:1px solid #EDF0F6!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;padding:14px 6px!important;transform:none!important}
 html:root body :is(a.ms-l,a.res-c,a.tp-c,a.mat):hover,

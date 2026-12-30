@@ -133,7 +133,7 @@
     var s = "<rect width='640' height='250' fill='#F2F7F1'/>";
     s += grenouille(60, 70, 1.1, "#4E8B2E", "#2E5A1A", "#111") + txt(60, 128, "grenouille verte", { s: 11 });
     s += "<circle cx='60' cy='190' r='26' fill='#E6F0D8' stroke='#7FA06A' stroke-width='2'/><circle cx='60' cy='190' r='10' fill='#6A4C93'/>" + txt(60, 236, "une cellule de son intestin", { s: 10, c: GRIS, w: 600 });
-    s += "<path d='M86 186Q190 120 296 118' stroke='#6A4C93' stroke-width='2.5' stroke-dasharray='6 4' fill='none' marker-end='url(#gnF)'/>" + txt(190, 132, "on prélève le noyau", { s: 11, c: "#6A4C93" });
+    s += "<path d='M86 186Q190 120 296 118' stroke='#6A4C93' stroke-width='2.5' stroke-dasharray='6 4' fill='none' marker-end='url(#gnF)'/>" + txt(172, 112, "on prélève le noyau", { s: 11, c: "#6A4C93" });
     s += grenouille(320, 50, 0.9, "#F1E3D8", null, "#C0392B") + txt(320, 100, "grenouille albinos", { s: 11 });
     s += "<circle cx='320' cy='160' r='34' fill='#F7EFD8' stroke='#C9B28A' stroke-width='2'/><circle cx='320' cy='160' r='34' fill='url(#gnO)'/><path d='M346 130l40 -30' stroke='#9AA3AF' stroke-width='4'/><path d='M340 136l6 -6' stroke='#6A4C93' stroke-width='3'/>" + txt(320, 216, "son ovule, noyau détruit,", { s: 10, c: GRIS, w: 600 }) + txt(320, 230, "reçoit le noyau de la verte", { s: 10, c: GRIS, w: 600 });
     s += "<path d='M362 160H440' stroke='" + NUIT + "' stroke-width='2.5' marker-end='url(#gnF2)'/>" + txt(400, 150, "développement", { s: 11 });

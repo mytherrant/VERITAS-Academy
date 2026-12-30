@@ -26,6 +26,7 @@ register_shutdown_function(function () use ($tmp) {
     @rmdir($tmp);
 });
 
+date_default_timezone_set('Africa/Douala');   // mêmes jours que vrt_livret_promo (heure de Douala), sinon rouge entre 23 h et minuit UTC
 $auj  = date('Y-m-d');
 $hier = date('Y-m-d', time() - 86400);
 $avantHier3 = date('Y-m-d', time() - 3 * 86400);

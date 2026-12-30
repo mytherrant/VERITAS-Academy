@@ -176,7 +176,40 @@ FAMILLES["manuel"] = {
 }
 
 
+# Les livrets de la 6e à la 2nde (26/12/2026) : mêmes auteurs, même prix que la
+# 3e, mais PAS d'annales officielles (aucun examen national dans ces classes) et
+# des corrigés gratuits en ligne. Le modèle « manuel » promettait les deux à tort.
+FAMILLES["intermediaire"] = {
+    "etiquette": "Livret numérique",
+    "phrase": "Le livret de l'année, séquence par séquence : l'essentiel de chaque "
+              "leçon, des exemples résolus, des exercices gradués et des évaluations.",
+    "resume": [
+        ("Pour l'élève",
+         "il revoit l'essentiel, s'entraîne du plus simple au plus difficile, puis "
+         "vérifie sa démarche dans les corrigés."),
+        ("Pour l'enseignant",
+         "la progression harmonisée de l'année, avec des exercices, des situations "
+         "de compétence et des évaluations prêts pour la classe."),
+    ],
+}
+
+
+def intermediaire(slug: str) -> bool:
+    return bool(re.match(r"livret-[a-z]+-(6e|5e|4e|2nde[a-z]*)$", slug))
+
+
+def offertes(slug: str) -> int:
+    """Leçons réellement ouvertes dans l'aperçu : la page l'annonce, elle le compte."""
+    f = SORTIE / f"extrait-{slug}.js"
+    if not f.is_file():
+        return 0
+    d = json.loads(re.search(r"PHILO_DOC\s*=\s*(\{.*\})", f.read_text(encoding="utf-8"), re.S).group(1))
+    return sum(1 for s in d["sections"] if s.get("libre") and s.get("kind") == "chap")
+
+
 def famille(slug: str) -> dict:
+    if intermediaire(slug):
+        return FAMILLES["intermediaire"]
     if slug.startswith("livret-"):
         return FAMILLES["manuel"]
     if slug.startswith("philo-"):
@@ -296,7 +329,10 @@ def page(slug: str, o: dict) -> str:
         # On cherche « SVT », pas le sigle officiel : les deux figurent.
         nom_seo = sans_accents_titre(titre).replace("SVTEEHB", "SVT (SVTEEHB)")
         titre_seo = f"{nom_seo} — en ligne"
-        desc = (f"{nom_seo} : cours illustrés, exercices, épreuves, "
+        desc = (f"{nom_seo} : l'essentiel du cours, exercices gradués, évaluations "
+                f"et corrigés. {'Deux leçons offertes' if offertes(slug) == 2 else 'Une leçon offerte'}. "
+                f"{prix_lisible} FCFA l'année.") if intermediaire(slug) else (
+                f"{nom_seo} : cours illustrés, exercices, épreuves, "
                 f"annales officielles et corrigés. Deux leçons offertes. "
                 f"{prix_lisible} FCFA l'année.")
     elif philo:
@@ -350,7 +386,16 @@ def page(slug: str, o: dict) -> str:
     # prennent qu'un. Devant un cahier d'œuvres, elle n'a pas de sens : il n'a
     # pas de jumeau, il vient en plus. Poser la mauvaise question au bas d'une
     # page de vente, c'est envoyer comparer ailleurs quelqu'un qui était prêt.
-    if philo or manuel:
+    if intermediaire(slug):
+        deux = offertes(slug) == 2
+        quoi, lire = ("deux leçons entières", "les deux leçons gratuites") if deux else ("une leçon entière", "la leçon gratuite")
+        encadre_famille = f'''<div class="card" style="margin-top:1rem">
+    <h3>{ico('i-eye')}{'Deux leçons' if deux else 'Une leçon'} à lire avant d'acheter</h3>
+    <p>L'avant-propos et {quoi} s'ouvrent sans code : on voit exactement ce que l'on
+       achète. Le reste du livret s'ouvre avec le code d'accès.</p>
+    <a class="dl" href="{porte}"><span>{ico('i-eye')}Lire {lire}</span><span class="pill gris">sans code</span></a>
+  </div>'''
+    elif philo or manuel:
         encadre_famille = f'''<div class="card" style="margin-top:1rem">
     <h3>{ico('i-eye')}Deux leçons à lire avant d'acheter</h3>
     <p>L'avant-propos et deux leçons entières s'ouvrent sans code{"" if manuel else ", dans la mise en page du livret imprimé"} :
@@ -397,6 +442,9 @@ def page(slug: str, o: dict) -> str:
                 '     <a href="/corriges/">la page des corrigés</a>. Ce cahier-ci est l\'ouvrage\n'
                 '     lui-même, à remplir en ligne.</p>')
 
+    if intermediaire(slug) and (SORTIE / "corriges" / f"{slug}.html").is_file():
+        note_bas = (f'<p class="note"><a href="/livrets/corriges/{slug}.html">Tous les corrigés de ce livret</a> sont aussi en ligne, '
+                    "gratuits et sans compte. Les énoncés restent dans le livret.</p>")
     if manuel and (RACINE_CM / slug.replace("livret-", "") / "index.html").is_file():
         note_bas = ('<p class="note"><a href="/corriges/manuels/%s/">Tous les corrigés de ce livret</a> sont aussi en ligne, '
                     "gratuits et sans compte. Les énoncés restent dans le livret.</p>" % slug.replace("livret-", ""))
@@ -600,6 +648,11 @@ def sitemap(ouvrages: dict) -> str:
             continue
         lignes.append(f"<url><loc>{SITE}/livrets/{slug}.html</loc>"
                       f"<changefreq>monthly</changefreq><priority>0.8</priority></url>")
+    # Corrigés gratuits des livrets (tools/corriges_livrets.py)
+    for f in sorted((SORTIE / "corriges").glob("*.html")):
+        u = "" if f.name == "index.html" else f.name
+        lignes.append(f"<url><loc>{SITE}/livrets/corriges/{u}</loc>"
+                      f"<changefreq>monthly</changefreq><priority>0.7</priority></url>")
     lignes.append("</urlset>")
     return "\n".join(lignes) + "\n"
 

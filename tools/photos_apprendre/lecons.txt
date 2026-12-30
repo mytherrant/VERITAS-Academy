@@ -414,7 +414,7 @@ tle-a-allemand-r11 | recyclage@de 1:tri-dechets@de 1:decharge@de 3:compost@de
 3e-espagnol-r14 | classe-cameroun@es telephone@es
 tle-a-espagnol-r01 | maathai@es 1:cultivatrice@es
 1re-it-avverbi | venise 2:colisee
-1re-it-accordo | pizza 1:joconde
+1re-it-accordo | pizza 1:famille
 1re-zh-budan | calligraphie 1:shanghai
 1re-zh-ruguo | muraille 1:shenzhen
 tle-ar-khabar | arabe 1:kaaba
@@ -1081,3 +1081,675 @@ tle-a-histoire-grandes-decouvertes | pasteur 1:curie 1:einstein 2:hiroshima
 tle-a-histoire-seconde-guerre | 1:omaha 1:hiroshima 2:leclerc-douala 3:gaulle-bbc
 tle-a-philo-patristique-medievale | augustin 1:thomas 2:averroes
 tle-a-sciences-r31 | nyos-1986 1:coulee-1999 3:glissement
+# Leçons gratuites de 4e et 2nde (26/12/2026)
+4e-hist-esclavage-cameroun | 0:bimbia 1:esclave-age
+4e-geo-afrique-intro | bille-bleue
+4e-zh-pinyin | calligraphie
+4e-ar-fournitures | 1:arabe
+2nde-a-ecm-production | 1:cacao-seche 1:siderurgie
+2nde-a-info-apprendre-ia | ecran-ia@ia 1:classe-cameroun
+2nde-a-de-familienfeste | famille@de
+2nde-a-es-familia-ser-estar | famille@es
+2nde-a-it-famiglia-possessivi | famille
+2nde-a-cultures-naissance-typologie | bebe 1:jumeaux
+2nde-a-sciences-cellule-chlorophyllienne | feuille-mousse
+2nde-a-arts-lecture-oeuvre | masque-batcham 1:masque-elephant
+2nde-a-esf-impact | 0:doc-budget
+2nde-c-hist-disciplines-affinitaires | fouille 1:lucy
+2nde-a-orientation-nouvelles-matieres | 0:college-leclerc 1:labo-lycee
+2nde-a-grec-trois-declinaisons | 3:papyrus-homere
+# ── Leçons qui n'avaient aucune image ou aucune photo (26/12/2026). Identifiants complets : un même numéro change de leçon selon la série ──
+1re-a-allemand-r02 | famille@de
+1re-a-ecm-r04 | justice
+1re-a-ecm-r06 | classe-cameroun
+1re-a-ecm-r18 | ecriture-bamoun
+1re-a-espagnol-r04 | famille-moto@es
+1re-a-espagnol-r12 | chefs-foumban@es
+1re-a-espagnol-r18 | campost@es
+1re-a-francais-commentaire-consigne | dictionnaire
+1re-a-info-r04 | ecran-ia@ia
+1re-a-maths-r02 | thermometre@m
+1re-a-maths-r04 | parabole@m
+1re-a-maths-r06 | marche-mfoundi@m
+1re-a-maths-r18 | pont-haubans@m
+1re-a-maths-r22 | classe-cameroun@m
+1re-a-maths-r24 | cauchy
+1re-a-maths-r26 | classe-cameroun@m
+1re-a-maths-r28 | classe-cameroun@m
+1re-a-maths-r32 | nightingale
+1re-a-maths-r36 | nightingale
+1re-a-maths-r42 | montagnes-russes@m
+1re-a-maths-r44 | montagnes-russes@m
+1re-a-maths-r48 | grande-roue
+1re-a-philo-dissertation | descartes
+1re-c-ecm-r04 | justice
+1re-c-ecm-r06 | classe-cameroun
+1re-c-ecm-r18 | ecriture-bamoun
+1re-c-info-r04 | ecran-ia@ia
+1re-c-info-r08 | ecran-c
+1re-c-info-r10 | ecran-c
+1re-c-maths-r28 | rapporteur
+1re-c-maths-r58 | gauss
+1re-c-maths-r62 | nightingale
+1re-c-maths-r64 | gauss
+1re-c-maths-r66 | rubik@m
+1re-c-maths-r72 | euler@m
+1re-c-maths-r74 | rubik@m
+1re-c-maths-r76 | rubik@m
+1re-c-maths-r80 | theodolite@m
+1re-c-maths-r82 | rubik@m
+1re-c-maths-r86 | rubik@m
+1re-c-maths-r88 | compas
+1re-c-maths-r90 | rapporteur
+1re-c-maths-r92 | globe@m
+1re-c-maths-r94 | rapporteur
+1re-c-svt-r54 | lymphocyte
+1re-c-svt-r56 | macrophage
+1re-c-svt-r58 | bhb
+1re-c-svt-r60 | preservatif
+1re-c-svt-r62 | cumulonimbus
+1re-c-svt-r66 | strates
+1re-c-svt-r70 | sismographe
+1re-c-svt-r72 | fumeur
+1re-c-svt-r74 | wegener
+1re-c-svt-r76 | thingvellir
+1re-c-svt-r78 | calcaire-coquilles
+1re-c-svt-r80 | serre
+1re-c-svt-r82 | reboisement
+1re-d-ecm-r04 | justice
+1re-d-ecm-r06 | classe-cameroun
+1re-d-ecm-r18 | ecriture-bamoun
+1re-d-maths-r36 | gauss
+1re-d-maths-r38 | nightingale
+1re-d-maths-r42 | rubik@m
+1re-d-maths-r44 | rubik@m
+1re-d-maths-r46 | rubik@m
+1re-d-svt-r64 | pavot
+1re-d-svt-r78 | vagues
+2nde-a-ar-adjectifs-interrogatifs | arabe
+2nde-a-ar-mawloud | bebe
+2nde-a-ar-pronoms-adverbes | caire
+2nde-a-arts-gamme | xylophone
+2nde-a-arts-mesure | tamtam-bam
+2nde-a-cultures-naissance-description | bebe@cult
+2nde-a-cultures-naissance-portee | famille
+2nde-a-de-konflikte-nebensatz | famille@de
+2nde-a-de-sport-modalverben | football@de
+2nde-a-ecm-consommation | supermarche
+2nde-a-ecm-distribution | marche-mfoundi
+2nde-a-en-emergency-vocabulary | soignante-douala@en
+2nde-a-en-prepositions | bus@en
+2nde-a-en-wh-questions | telephone@en
+2nde-a-es-obligacion | famille@es
+2nde-a-es-residuos-imperativo | tri-dechets@es
+2nde-a-esf-allaitement | bebe
+2nde-a-esf-decoration-florale | serre@fleurs
+2nde-a-fr-types-facultatifs | journal
+2nde-a-geo-realiser-carte | theodolite
+2nde-a-geo-structure-terre | sismographe
+2nde-a-grec-eimi | papyrus-homere
+2nde-a-grec-professions | homere
+2nde-a-hist-divisions-geologiques | strates
+2nde-a-hist-egypte-pharaonique | pyramides
+2nde-a-info-fichiers-dossiers | ecran-dossiers
+2nde-a-info-presentation-pc | salle-info
+2nde-a-it-futuro-progetti | venise
+2nde-a-it-presente-irregolari | pizza
+2nde-a-latin-classes-sociales | forum
+2nde-a-latin-conjugaisons-actif | colisee
+2nde-a-latin-esse-composes | cesar
+2nde-a-ln-classes-accord | ecriture-bamoun@ln
+2nde-a-ln-nom-affixes | dictionnaire@ln
+2nde-a-ln-present | syllabaire
+2nde-a-orientation-matieres-scientifiques | labo-lycee
+2nde-a-philo-role-philosophe | socrate
+2nde-a-sciences-approvisionnement | stomate
+2nde-a-tm-portrait-materiels | crayons
+2nde-a-tm-portrait-mots-cles | joconde
+2nde-a-tm-types-portraits | vitruve
+2nde-a-zh-auxiliaires-question | shanghai
+2nde-a-zh-pengyou-jianmian | calligraphie
+2nde-a-zh-qingwen-shijian | muraille
+2nde-c-ch-lewis | bohr
+2nde-c-ecm-franc-cfa | bvmac
+2nde-c-ecm-monnaie | mobile-money
+2nde-c-en-maps-vocabulary | globe@en
+2nde-c-en-reporting-emergency | telephone@en
+2nde-c-en-tenses-review | football@en
+2nde-c-hist-mali | djenne
+2nde-c-hist-peuples-foret | baka
+2nde-c-info-caracteristiques | cpu
+2nde-c-maths-operations-r | thermometre@m
+2nde-c-maths-valeur-absolue | cone-route@m
+2nde-c-orientation-autres-matieres | bibliotheque
+2nde-c-orientation-temps | sablier
+2nde-c-pc-referentiel | train@ref
+2nde-c-pc-unites-si | pied-coulisse
+2nde-c-svt-plan-organisation | coeur-mouton
+2nde-c-tm-conservation-portraits | joconde
+2nde-c-tm-recherche-marches | nkouloulou
+2nde-c-tm-techniques-vente | vendeur-douala
+3e-allemand-r02 | cologne@de
+3e-allemand-r06 | soignante-douala@de
+3e-allemand-r10 | famille@de
+3e-allemand-r12 | train@de
+3e-allemand-r14 | ecole-paille@de
+3e-allemand-r16 | couturiere@de
+3e-allemand-r20 | brandebourg@de
+3e-allemand-r28 | famille@de
+3e-allemand-r30 | schoolhouse@de
+3e-allemand-r38 | telephone@de
+3e-allemand-r46 | brandebourg@de
+3e-ecm-r10 | port-douala@syndicat
+3e-ecm-r12 | port-douala@syndicat
+3e-ecm-r14 | doc-budget
+3e-espagnol-r02 | classe-cameroun@saludo-es
+3e-info-r10 | clavier@octet
+4e-ar-demonstratifs | arabe
+4e-ar-pronoms | caire
+4e-arts-plastiques-intro | masque-batcham
+4e-cultures-famille-traditionnelle | famille
+4e-de-epeler | clavier@de
+4e-de-present | football@de
+4e-de-saluer | classe-cameroun@de
+4e-ecm-etat-nation-patrie | olembe@ecm
+4e-en-cultural-events | sawa-danse@en
+4e-es-familia | famille@es
+4e-es-identidad | passeport@es
+4e-es-saludos | classe-cameroun@saludo-es
+4e-esf-notions | marche-mfoundi@esf
+4e-geo-continent-chaud | lac-tchad@climat
+4e-geo-relief-sols | rhumsiki
+4e-grec-origine-alphabet | papyrus-homere
+4e-hist-traite-arabe | djenne@traite
+4e-hist-traite-atlantique | bimbia
+4e-it-alfabeto | venise
+4e-it-presentare | pizza
+4e-it-saluti | classe-cameroun@it
+4e-latin-infectum | forum
+4e-ln-alphabet | njoya-texte
+4e-ln-orthographe | njoya-texte
+4e-pct-changement-etat | thermometre
+4e-svt-besoins-animaux | boeufs-yokadouma@svt
+4e-svt-besoins-vegetaux | arachide@svt
+4e-zh-grammaire | calligraphie
+4e-zh-presentation | muraille
+5e-cultures-politesse | kola
+5e-ecm-integration | olembe@ecm
+5e-en-meeting-people | chefs-foumban@en
+5e-esf-notions | famille
+5e-ln-syntagme-nominal | syllabaire
+5e-orientation-service | college-leclerc
+5e-sciences-espace-vital | feedlot
+6e-arts-plastiques | artisan-bamun
+6e-cultures-concepts | toghu
+6e-en-introduce | classe-cameroun@intro-en
+6e-esf-notions | couturiere
+6e-ln-diversite | ecriture-bamoun@ln
+6e-orientation-definition | formation-pro
+6e-sciences-climat | sorgho-maroua
+tle-a-allemand-r02 | famille@de
+tle-a-allemand-r04 | baka@de
+tle-a-allemand-r08 | rn3-pluies@de
+tle-a-allemand-r16 | telephone@de
+tle-a-allemand-r30 | bureau-vote@de
+tle-a-ecm-r08 | onu-siege
+tle-a-ecm-r12 | minawao
+tle-a-ecm-r16 | ua
+tle-a-espagnol-r04 | machu@es
+tle-a-espagnol-r06 | famille@es
+tle-a-espagnol-r08 | famille-moto@es
+tle-a-espagnol-r10 | telephone@es
+tle-a-espagnol-r14 | journal@es
+tle-a-espagnol-r18 | doc-cv@es
+tle-a-francais-commentaire-consigne | dictionnaire
+tle-a-info-r18 | serveurs
+tle-a-maths-r02 | khwarizmi
+tle-a-maths-r04 | marche-mfoundi@m
+tle-a-maths-r06 | cauchy
+tle-a-maths-r08 | cauchy
+tle-a-maths-r10 | cauchy
+tle-a-maths-r14 | gauss@m
+tle-a-maths-r16 | leibniz@m
+tle-a-maths-r20 | montagnes-russes@m
+tle-a-maths-r24 | napier
+tle-a-maths-r28 | napier
+tle-a-maths-r30 | levure@m
+tle-a-maths-r32 | levure@m
+tle-a-maths-r34 | euler
+tle-a-maths-r36 | levure@m
+tle-a-maths-r40 | montagnes-russes@m
+tle-a-maths-r42 | euler
+tle-a-sciences-r04 | feuille-mousse
+tle-a-sciences-r10 | caryotype
+tle-a-sciences-r14 | sorgho
+tle-a-sciences-r16 | bhb
+tle-a-sciences-r18 | hematies
+tle-a-sciences-r22 | neurones
+tle-a-sciences-r24 | irm
+tle-a-sciences-r26 | spermatozoide
+tle-c-ecm-r08 | onu-siege
+tle-c-ecm-r12 | minawao
+tle-c-ecm-r16 | ua
+tle-c-maths-r10 | cardan
+tle-c-maths-r16 | hamilton
+tle-c-maths-r18 | tuiles
+tle-c-maths-r22 | hamilton
+tle-c-maths-r32 | euler
+tle-c-maths-r46 | euler
+tle-c-maths-r54 | leibniz
+tle-c-maths-r60 | foucault@m
+tle-c-maths-r62 | foucault@m
+tle-c-philo-vivre-ensemble | chefs-foumban
+tle-c-physique-r32 | geiger
+tle-c-svt-r40 | moulin-palme@svt
+tle-d-ecm-r08 | onu-siege
+tle-d-ecm-r12 | minawao
+tle-d-ecm-r16 | ua
+tle-d-maths-r04 | cardan
+tle-d-maths-r36 | leibniz
+tle-d-philo-vivre-ensemble | chefs-foumban
+1re-a-francais-lion-perle-contexte | soyinka@fr
+1re-c-francais-lion-perle-contexte | soyinka@fr
+1re-d-francais-lion-perle-contexte | soyinka@fr
+1re-a-francais-lion-perle-paratextes | soyinka-2015
+1re-a-francais-lion-perle-ouvroir | abeokuta
+1re-c-francais-lion-perle-ouvroir | abeokuta
+1re-d-francais-lion-perle-ouvroir | abeokuta
+1re-a-francais-lion-perle-controle | rail-ilorin
+1re-c-francais-lion-perle-controle | rail-ilorin
+1re-d-francais-lion-perle-controle | rail-ilorin
+1re-a-francais-lion-perle-lm1 | mariage-nw@lp
+1re-c-francais-lion-perle-lm1 | mariage-nw@lp
+1re-d-francais-lion-perle-lm1 | mariage-nw@lp
+1re-a-francais-lion-perle-lm2 | fiancee-yoruba
+1re-c-francais-lion-perle-lm2 | fiancee-yoruba
+1re-d-francais-lion-perle-lm2 | fiancee-yoruba
+1re-a-francais-lion-perle-lm3 | rhombe 2:rail-abeokuta
+1re-a-francais-lion-perle-lm5 | campost@lp
+1re-c-francais-lion-perle-lm3 | campost@lp
+1re-d-francais-lion-perle-lm3 | campost@lp
+1re-a-francais-lion-perle-expose1 | bibliotheque@lp
+1re-a-francais-lion-perle-expose2 | publique-yoruba
+1re-a-francais-lion-perle-bilan | moliere@lp
+1re-c-francais-lion-perle-bilan | moliere@lp
+1re-d-francais-lion-perle-bilan | moliere@lp
+1re-a-francais-lion-perle-lm4 | abeokuta@secret
+1re-c-francais-lion-perle-projet | soyinka-2015@projet
+1re-d-francais-lion-perle-projet | soyinka-2015@projet
+1re-a-francais-figures-construction | tri-dechets@slogan
+1re-a-francais-contraction-structure-texte-auteur | maupassant@contraction
+1re-a-francais-plan-detaille-sujet | bibliotheque@plan
+1re-a-francais-injustice-lm1 | montesquieu@injustice
+1re-a-francais-injustice-lm2 | voltaire@injustice
+1re-a-francais-injustice-lm4 | hugo@injustice
+1re-a-francais-injustice-bilan | voltaire@injustice
+1re-a-francais-nuit-lm1 | baudelaire@nuit
+1re-a-francais-nuit-lm3 | zebu@enigme
+1re-a-francais-nuit-bilan | baudelaire@nuit
+1re-c-francais-ponctuation | gutenberg@ponctuation
+1re-d-francais-ponctuation | gutenberg@ponctuation
+1re-c-francais-contraction-structure-texte-ancien | pascal@anciens
+1re-d-francais-contraction-structure-texte-ancien | pascal@anciens
+3e-francais-condition-but | football@but
+3e-francais-niveaux-langue | telephone@registre
+3e-francais-organiser-injonctif | lavage-mains@consignes
+3e-francais-produire-explicatif | sultan-foumban@expliquer
+3e-francais-produire-injonctif | classe-cameroun@regles
+3e-francais-lecture-methodique-case-du-pere | hutte-bafut@description
+3e-francais-lecture-methodique-tradition-orale | griots@tradition
+3e-francais-lecture-methodique-nomo-et-son-mvet | mvet@nomo
+3e-francais-lecture-methodique-baobab | arbre-sacre@baobab
+3e-francais-lecture-methodique-detruire-la-misere | hugo@misere
+3e-francais-lecture-methodique-salimata-au-marche | marche-mfoundi@salimata
+3e-francais-lecture-methodique-rue-de-bebey | rn3-pluies@bebey
+3e-francais-lecture-methodique-paludisme | moustiquaire@recit
+3e-francais-lecture-methodique-malade-imaginaire | moliere@malade
+3e-francais-lecture-methodique-fausses-informations | telephone@rumeur
+3e-francais-lecture-methodique-medias-et-sport | olembe@medias
+tle-a-francais-liaisons | journal@liaisons
+tle-a-francais-variations-phoniques | micro@accents
+tle-a-francais-femmes-bilan | mariama-ba@voix
+tle-a-francais-conquete-lm1 | diderot@conquete
+tle-a-francais-conquete-lm4 | train@londres
+tle-a-francais-conquete-bilan | behanzin@conquete
+tle-a-francais-abreviations-siglaison-apocope | tirailleurs-1916@sigles
+tle-a-francais-contraction-structure-texte-analyser | journal@structure
+tle-c-francais-contraction-structure-texte-analyser | journal@structure
+tle-d-francais-contraction-structure-texte-analyser | journal@structure
+tle-c-francais-subjonctif | classe-cameroun@souhait
+tle-c-francais-contenus-latents | famille@latent
+tle-c-francais-integration-discussion-plan-detaille | ecriture-bamoun@debat
+tle-c-francais-integration-discussion-introduction | ecriture-bamoun@debat
+tle-c-francais-integration-discussion-conclusion | ecriture-bamoun@debat
+tle-c-francais-integration-dissertation-plan-detaille | moliere@dissertation
+tle-c-francais-integration-dissertation-introduction | moliere@dissertation
+tle-c-francais-integration-dissertation-conclusion | moliere@dissertation
+tle-c-francais-integration-contraction-resume | passeport@cerveaux
+tle-c-francais-integration-contraction-structure-analyse | passeport@cerveaux
+tle-d-francais-subjonctif | classe-cameroun@souhait
+tle-d-francais-contenus-latents | famille@latent
+tle-d-francais-integration-discussion-plan-detaille | ecriture-bamoun@debat
+tle-d-francais-integration-discussion-introduction | ecriture-bamoun@debat
+tle-d-francais-integration-discussion-conclusion | ecriture-bamoun@debat
+tle-d-francais-integration-dissertation-plan-detaille | moliere@dissertation
+tle-d-francais-integration-dissertation-introduction | moliere@dissertation
+tle-d-francais-integration-dissertation-conclusion | moliere@dissertation
+tle-d-francais-integration-contraction-resume | passeport@cerveaux
+tle-d-francais-integration-contraction-structure-analyse | passeport@cerveaux
+# ── Français 3e, production et confrontation, lectures suivies (29/12)
+3e-francais-production-recit-enrichi | marche-mfoundi
+3e-francais-confrontation-recit-enrichi | tomate
+3e-francais-production-expose-oral | griots
+3e-francais-confrontation-expose-oral | mvet
+3e-francais-production-texte-explicatif | famille
+3e-francais-confrontation-texte-explicatif | ndole
+3e-francais-production-lettre-argumentee | bibliotheque
+3e-francais-confrontation-lettre-argumentee | bibliotheque
+3e-francais-production-prise-de-parole-environnement | anophele
+3e-francais-confrontation-prise-de-parole-environnement | anophele
+3e-francais-production-paragraphe-environnement | polyethylene
+3e-francais-confrontation-paragraphe-environnement | decharge
+3e-francais-production-entretien-embauche | couturiere
+3e-francais-confrontation-entretien-embauche | couturiere
+3e-francais-production-texte-injonctif | savon
+3e-francais-confrontation-texte-injonctif | savon
+3e-francais-production-article-journal | reboisement
+3e-francais-confrontation-article-journal | reboisement
+3e-francais-lecture-suivie-marmite-songe-du-roi | chefs-foumban
+3e-francais-lecture-suivie-marmite-brisee | bana
+3e-francais-lecture-suivie-petites-gouttes-fraternite | mousgoum
+3e-francais-lecture-suivie-petites-gouttes-hibou | hutte-bafut
+3e-anglais-present-tenses | vendeur-douala@en 1:mosquee-garoua@en
+3e-anglais-vocab-neighbours-faiths | mosquee-garoua@en 1:eglise-messa@en 2:chaussures-priere@en
+3e-anglais-vocab-tolerance | cavaliers-nord@en 1:sawa-danse@en
+3e-anglais-articles | ngondo-pirogues@en 1:marche-mfoundi@en
+3e-anglais-vocab-celebrations | defile-femmes-douala@en 1:ngouon-parade@en
+3e-anglais-integration-family-social-life | chefs-foumban@en 2:ndole@en
+3e-anglais-speaking-customs | achu@en 1:marche-mfoundi@en
+3e-anglais-present-tenses-2 | agence-voyage-yaounde@en
+3e-anglais-vocab-heritage | ndop-grassfields@en 1:chefs-foumban@en
+3e-anglais-listening-ramadan-neighbours | mosquee-garoua@en 1:chaussures-priere@en
+3e-anglais-adjuncts-although-despite | kribi@en
+3e-anglais-vocab-faiths-2 | eglise-messa@en 1:mosquee-garoua@en
+3e-anglais-reading-fitting-in | classe-cameroun@en
+3e-anglais-ellipsis-2 | ndole@en
+3e-anglais-vocab-tolerance-2 | football@en
+3e-anglais-articles-2 | famille@en
+3e-anglais-vocab-ceremonies | mariage-nw@en 1:funerailles-danse@en
+3e-anglais-writing-invitations | sawa-danse@en
+3e-anglais-integration-family-social-life-2 | passeport@en 1:ngouon-parade@en
+# ── Français, leçons restées sans image (29/12) : photos de contexte, sans portrait
+1re-a-francais-injustice-lm3 | bimbia
+tle-a-francais-conquete-lm2 | berlin
+tle-a-francais-conquete-lm3 | police-douala
+1re-a-francais-contraction-reduction-texte-auteur | bibliotheque
+3e-anglais-vocab-restaurant | tourne-dos@en 1:ndole@en
+3e-anglais-vocab-accommodation | molyko@en
+3e-anglais-vocab-best-buys | mboppi@en 1:supermarche@en
+3e-anglais-vocab-leisure | awale@en 1:football@en
+3e-anglais-integration-economic-life | poisson-limbe@en
+3e-anglais-speaking-restaurant-2 | resto-bafoussam@en 1:poisson-limbe@en
+3e-anglais-comparatives-2 | bayam-sellam@en
+3e-anglais-vocab-restaurant-2 | ndole@en 1:tourne-dos@en
+3e-anglais-listening-accommodation-2 | molyko@en
+3e-anglais-purpose-2 | famille-moto@en
+3e-anglais-vocab-accommodation-2 | molyko@en
+3e-anglais-reading-best-buys-2 | supermarche@en 1:mobile-money@en
+3e-anglais-complex-sentences-2 | bhb@en
+3e-anglais-vocab-best-buys-2 | mboppi@en 1:marche-mfoundi@en
+3e-anglais-gerunds-2 | football@en
+3e-anglais-vocab-leisure-2 | bikutsi@en 1:awale@en
+3e-anglais-writing-leisure-2 | awale@en
+3e-anglais-integration-economic-life-2 | kribi@en
+3e-anglais-vocab-environment | defriche@en
+3e-anglais-vocab-weather | pluie-buea@en 1:orage-adamaoua@en
+3e-anglais-vocab-climate-change | lac-tchad@en
+3e-anglais-vocab-garbage-recycling | dumping-cameroun@en
+3e-anglais-integration-environment | inondation-bonamoussadi@en 1:drain-douala@en
+3e-anglais-speaking-environment-2 | defriche@en
+3e-anglais-relative-clauses-2 | drain-douala@en
+3e-anglais-vocab-environment-2 | defriche@en 1:lac-tchad@en
+3e-anglais-listening-weather-2 | cacao-seche@en 1:orage-adamaoua@en
+3e-anglais-reported-speech-2 | dumping-cameroun@en
+3e-anglais-vocab-weather-2 | harmattan@en 1:pluie-buea@en
+3e-anglais-reading-climate-change-2 | mangrove-noyee@en
+3e-anglais-conditionals-2 | defriche@en
+3e-anglais-vocab-climate-change-2 | lac-tchad@en
+3e-anglais-adjective-structures-2 | kribi@en
+3e-anglais-vocab-garbage-recycling-2 | mboppi@en 1:dumping-cameroun@en
+3e-anglais-writing-garbage-recycling | dumping-cameroun@en
+3e-anglais-integration-environment-2 | drain-douala@en
+3e-anglais-vocab-gender-equality | defile-femmes-douala@en 1:labo-gbhs@en
+3e-anglais-vocab-democracy-course | slam-lybilog@en
+3e-anglais-vocab-polls-surveys | classe-cameroun@en
+3e-anglais-vocab-prefect-elections | vote-haute-sanaga@en 1:urne@en
+3e-anglais-integration-citizenship | classe-cameroun@en 1:femme-urne@en
+3e-anglais-speaking-gender-equality-2 | handballeuse-nkoteng@en
+3e-anglais-passive-voice-2 | defile-femmes-douala@en
+3e-anglais-vocab-gender-equality-2 | labo-gbhs@en 1:handballeuse-nkoteng@en
+3e-anglais-listening-democracy-course-2 | vote-haute-sanaga@en 1:bureau-vote-elecam@en
+3e-anglais-question-tags-2 | handballeuse-nkoteng@en
+3e-anglais-vocab-democracy-course-2 | slam-lybilog@en 1:bureau-vote-elecam@en
+3e-anglais-reading-polls-surveys-2 | classe-cameroun@en
+3e-anglais-word-order-questions-2 | slam-lybilog@en
+3e-anglais-vocab-polls-surveys-2 | classe-cameroun@en 1:labo-gbhs@en
+3e-anglais-phrasal-verbs-2 | slam-lybilog@en
+3e-anglais-vocab-prefect-elections-2 | femme-urne@en 1:urne@en
+3e-anglais-writing-prefect-elections | vote-haute-sanaga@en
+3e-anglais-integration-citizenship-2 | bureau-vote-elecam@en 1:labo-gbhs@en
+3e-anglais-phrasal-verbs-ict | tel-ordi-douala@en
+3e-anglais-vocab-service-packages | telephone@en
+3e-anglais-comparatives-services | cybercafe@en
+3e-anglais-vocab-complaints | ingenieur-reseaux@en
+3e-anglais-conditionals-gadgets | tel-ordi-douala@en
+3e-anglais-vocab-gadgets | telephone@en 1:mboppi@en
+3e-anglais-vocab-video-games | cybercafe@en
+3e-anglais-integration-media | telephone@en 1:tel-ordi-douala@en
+3e-anglais-speaking-service-packages-2 | ingenieur-reseaux@en
+3e-anglais-phrasal-verbs-ict-2 | labo-gbhs@en 1:cybercafe@en
+3e-anglais-vocab-service-packages-2 | telephone@en
+3e-anglais-listening-complaints-2 | ingenieur-reseaux@en
+3e-anglais-comparatives-services-2 | cybercafe@en
+3e-anglais-vocab-complaints-2 | mboppi@en
+3e-anglais-reading-smartphones-2 | telephone@en
+3e-anglais-conditionals-gadgets-2 | classe-cameroun@en 1:labo-gbhs@en
+3e-anglais-vocab-gadgets-2 | mboppi@en 1:telephone@en
+3e-anglais-sequence-markers-2 | tel-ordi-douala@en
+3e-anglais-vocab-video-games-2 | cybercafe@en
+3e-anglais-writing-video-games | tel-ordi-douala@en
+3e-anglais-integration-media-2 | journal@en 1:telephone@en
+
+# ── Anglais 1re A, C, D, 30/12 ──
+1re-c-anglais-speaking-interacting | ngondo-pirogues@en 1:ngouon-parade@en
+1re-d-anglais-speaking-interacting | ngondo-pirogues@en 1:ngouon-parade@en
+1re-a-anglais-speaking-interacting | ngondo-pirogues@en 1:ngouon-parade@en
+1re-c-anglais-vocab-communal-work | drain-douala@en 1:tri-dechets@en
+1re-d-anglais-vocab-communal-work | drain-douala@en 1:tri-dechets@en
+1re-a-anglais-vocab-communal-work | drain-douala@en 1:tri-dechets@en
+1re-c-anglais-vocab-disputes | chefs-foumban@en
+1re-d-anglais-vocab-disputes | chefs-foumban@en
+1re-a-anglais-vocab-disputes | chefs-foumban@en
+1re-c-anglais-vocab-recreational-activities | football@en 1:kribi@en
+1re-d-anglais-vocab-recreational-activities | football@en 1:kribi@en
+1re-a-anglais-vocab-recreational-activities | football@en 1:kribi@en
+1re-c-anglais-integration-family-social-life | football@en 1:sawa-danse@en
+1re-d-anglais-integration-family-social-life | football@en 1:sawa-danse@en
+1re-a-anglais-integration-family-social-life | football@en 1:sawa-danse@en
+1re-c-anglais-speaking-buying-selling | marche-mfoundi@en 1:bayam-sellam@en
+1re-d-anglais-speaking-buying-selling | marche-mfoundi@en 1:bayam-sellam@en
+1re-a-anglais-speaking-buying-selling | marche-mfoundi@en 1:bayam-sellam@en
+1re-c-anglais-vocab-requesting-services | vendeur-douala@en 1:telephone@en
+1re-d-anglais-vocab-requesting-services | vendeur-douala@en 1:telephone@en
+1re-a-anglais-vocab-requesting-services | vendeur-douala@en 1:telephone@en
+1re-c-anglais-vocab-personal-finances | mobile-money@en 1:molyko@en
+1re-d-anglais-vocab-personal-finances | mobile-money@en 1:molyko@en
+1re-a-anglais-vocab-personal-finances | mobile-money@en 1:molyko@en
+1re-c-anglais-vocab-trade-interest | soignante-douala@en 1:ingenieur-reseaux@en
+1re-d-anglais-vocab-trade-interest | soignante-douala@en 1:ingenieur-reseaux@en
+1re-a-anglais-vocab-trade-interest | soignante-douala@en 1:ingenieur-reseaux@en
+1re-c-anglais-integration-economic-life | pecheurs-kribi@en 1:poisson-limbe@en
+1re-d-anglais-integration-economic-life | pecheurs-kribi@en 1:poisson-limbe@en
+1re-a-anglais-integration-economic-life | pecheurs-kribi@en 1:poisson-limbe@en
+1re-c-anglais-used-to | ngondo-pirogues@en 1:defriche@en
+1re-d-anglais-used-to | ngondo-pirogues@en 1:defriche@en
+1re-c-anglais-vocab-tourist-sites | chefs-foumban@en 1:kribi@en
+1re-d-anglais-vocab-tourist-sites | chefs-foumban@en 1:kribi@en
+1re-a-anglais-vocab-tourist-sites | chefs-foumban@en 1:kribi@en
+1re-c-anglais-tag-questions | drain-douala@en 1:decharge@en
+1re-d-anglais-tag-questions | drain-douala@en 1:decharge@en
+1re-a-anglais-tag-questions | drain-douala@en 1:decharge@en
+1re-c-anglais-vocab-planting-trees | pepiniere@en 1:defriche@en
+1re-d-anglais-vocab-planting-trees | pepiniere@en 1:defriche@en
+1re-a-anglais-vocab-planting-trees | pepiniere@en 1:defriche@en
+1re-c-anglais-passive-voice | kribi@en 1:tri-dechets@en
+1re-d-anglais-passive-voice | kribi@en 1:tri-dechets@en
+1re-c-anglais-vocab-communicable-diseases | moustiquaire@en 1:vaccin@en
+1re-d-anglais-vocab-communicable-diseases | moustiquaire@en 1:vaccin@en
+1re-a-anglais-vocab-communicable-diseases | moustiquaire@en 1:vaccin@en
+1re-c-anglais-vocab-health-issues | soignante-douala@en 1:classe-cameroun@en
+1re-d-anglais-vocab-health-issues | soignante-douala@en 1:classe-cameroun@en
+1re-a-anglais-vocab-health-issues | soignante-douala@en 1:classe-cameroun@en
+1re-c-anglais-integration-environment | inondation-bonamoussadi@en 1:moustiquaire@en
+1re-d-anglais-integration-environment | inondation-bonamoussadi@en 1:moustiquaire@en
+1re-a-anglais-integration-environment | inondation-bonamoussadi@en 1:moustiquaire@en
+1re-c-anglais-vocab-work-culture | resto-bafoussam@en 1:poisson-limbe@en
+1re-d-anglais-vocab-work-culture | resto-bafoussam@en 1:poisson-limbe@en
+1re-a-anglais-vocab-work-culture | resto-bafoussam@en 1:poisson-limbe@en
+1re-c-anglais-vocab-civic-responsibilities | drain-douala@en 1:dumping-cameroun@en
+1re-d-anglais-vocab-civic-responsibilities | drain-douala@en 1:dumping-cameroun@en
+1re-a-anglais-vocab-civic-responsibilities | drain-douala@en 1:dumping-cameroun@en
+1re-c-anglais-vocab-democracy-tolerance | urne@en 1:femme-urne@en
+1re-d-anglais-vocab-democracy-tolerance | urne@en 1:femme-urne@en
+1re-a-anglais-vocab-democracy-tolerance | urne@en 1:femme-urne@en
+1re-c-anglais-phrasal-verbs | tri-dechets@en 1:drain-douala@en
+1re-d-anglais-phrasal-verbs | tri-dechets@en 1:drain-douala@en
+1re-a-anglais-phrasal-verbs | tri-dechets@en 1:drain-douala@en
+1re-c-anglais-vocab-basic-freedoms | molyko@en 1:journal@en
+1re-d-anglais-vocab-basic-freedoms | molyko@en 1:journal@en
+1re-a-anglais-vocab-basic-freedoms | molyko@en 1:journal@en
+1re-c-anglais-integration-citizenship | bureau-vote-elecam@en 1:kribi@en
+1re-d-anglais-integration-citizenship | bureau-vote-elecam@en 1:kribi@en
+1re-a-anglais-integration-citizenship | bureau-vote-elecam@en 1:kribi@en
+1re-c-anglais-vocab-verbal-nonverbal-media | slam-lybilog@en 1:tel-ordi-douala@en
+1re-d-anglais-vocab-verbal-nonverbal-media | slam-lybilog@en 1:tel-ordi-douala@en
+1re-a-anglais-vocab-verbal-nonverbal-media | slam-lybilog@en 1:tel-ordi-douala@en
+1re-c-anglais-vocab-icts | cybercafe@en 1:tel-ordi-douala@en
+1re-d-anglais-vocab-icts | cybercafe@en 1:tel-ordi-douala@en
+1re-a-anglais-vocab-icts | cybercafe@en 1:tel-ordi-douala@en
+1re-c-anglais-vocab-machines-gadgets | ingenieur-reseaux@en 1:telephone@en
+1re-d-anglais-vocab-machines-gadgets | ingenieur-reseaux@en 1:telephone@en
+1re-a-anglais-vocab-machines-gadgets | ingenieur-reseaux@en 1:telephone@en
+1re-c-anglais-reported-speech | classe-cameroun@en 1:journal@en
+1re-d-anglais-reported-speech | classe-cameroun@en 1:journal@en
+1re-a-anglais-reported-speech | classe-cameroun@en 1:journal@en
+1re-c-anglais-passive-voice-review | labo-gbhs@en 1:journal@en
+1re-d-anglais-passive-voice-review | labo-gbhs@en 1:journal@en
+1re-a-anglais-passive-voice-review | labo-gbhs@en 1:journal@en
+1re-c-anglais-integration-media | journal@en 1:telephone@en
+1re-d-anglais-integration-media | journal@en 1:telephone@en
+1re-a-anglais-integration-media | journal@en 1:telephone@en
+
+# ── Anglais Tle A, C, D, 30/12 ──
+tle-c-anglais-listening-job-interviews | agence-voyage-yaounde@en 1:resto-bafoussam@en
+tle-d-anglais-listening-job-interviews | agence-voyage-yaounde@en 1:resto-bafoussam@en
+tle-a-anglais-listening-job-interviews | agence-voyage-yaounde@en 1:resto-bafoussam@en
+tle-c-anglais-grammar-problem-areas | classe-cameroun@en 1:bibliotheque@en
+tle-d-anglais-grammar-problem-areas | classe-cameroun@en 1:bibliotheque@en
+tle-a-anglais-grammar-problem-areas | classe-cameroun@en 1:bibliotheque@en
+tle-c-anglais-speaking-applying-passport | passeport@en
+tle-d-anglais-speaking-applying-passport | passeport@en
+tle-a-anglais-speaking-applying-passport | passeport@en
+tle-c-anglais-vocab-recreational-activities | football@en 1:bikutsi@en
+tle-d-anglais-vocab-recreational-activities | football@en 1:bikutsi@en
+tle-a-anglais-vocab-recreational-activities | football@en 1:bikutsi@en
+tle-c-anglais-vocab-second-language-work | agence-voyage-yaounde@en 1:telephone@en
+tle-d-anglais-vocab-second-language-work | agence-voyage-yaounde@en 1:telephone@en
+tle-a-anglais-vocab-second-language-work | agence-voyage-yaounde@en 1:telephone@en
+tle-c-anglais-integration-family-social-life | famille@en 1:ndop-grassfields@en
+tle-d-anglais-integration-family-social-life | famille@en 1:ndop-grassfields@en
+tle-a-anglais-integration-family-social-life | famille@en 1:ndop-grassfields@en
+tle-c-anglais-listening-comparing-prices | supermarche@en 1:mboppi@en
+tle-d-anglais-listening-comparing-prices | supermarche@en 1:mboppi@en
+tle-a-anglais-listening-comparing-prices | supermarche@en 1:mboppi@en
+tle-c-anglais-vocab-banking-services | mobile-money@en 1:vendeur-douala@en
+tle-d-anglais-vocab-banking-services | mobile-money@en 1:vendeur-douala@en
+tle-a-anglais-vocab-banking-services | mobile-money@en 1:vendeur-douala@en
+tle-c-anglais-vocab-fund-raising | bibliotheque@en 1:defile-femmes-douala@en
+tle-d-anglais-vocab-fund-raising | bibliotheque@en 1:defile-femmes-douala@en
+tle-a-anglais-vocab-fund-raising | bibliotheque@en 1:defile-femmes-douala@en
+tle-c-anglais-vocab-time-management | defile-femmes-douala@en 1:classe-cameroun@en
+tle-d-anglais-vocab-time-management | defile-femmes-douala@en 1:classe-cameroun@en
+tle-a-anglais-vocab-time-management | defile-femmes-douala@en 1:classe-cameroun@en
+tle-c-anglais-integration-economic-life | cultivatrice@en 1:bayam-sellam@en
+tle-d-anglais-integration-economic-life | cultivatrice@en 1:bayam-sellam@en
+tle-a-anglais-integration-economic-life | cultivatrice@en 1:bayam-sellam@en
+tle-c-anglais-grammar-clauses-review | decharge@en 1:dumping-cameroun@en
+tle-d-anglais-grammar-clauses-review | decharge@en 1:dumping-cameroun@en
+tle-a-anglais-grammar-clauses-review | decharge@en 1:dumping-cameroun@en
+tle-c-anglais-vocab-drugs-tobacco-ageing | soignante-douala@en
+tle-d-anglais-vocab-drugs-tobacco-ageing | soignante-douala@en
+tle-a-anglais-vocab-drugs-tobacco-ageing | soignante-douala@en
+tle-c-anglais-grammar-direct-indirect-speech | classe-cameroun@en 1:journal@en
+tle-d-anglais-grammar-direct-indirect-speech | classe-cameroun@en 1:journal@en
+tle-a-anglais-grammar-direct-indirect-speech | classe-cameroun@en 1:journal@en
+tle-c-anglais-vocab-preventing-diseases | vaccin@en 1:moustiquaire@en
+tle-d-anglais-vocab-preventing-diseases | vaccin@en 1:moustiquaire@en
+tle-a-anglais-vocab-preventing-diseases | vaccin@en 1:moustiquaire@en
+tle-c-anglais-vocab-climate-change | secheresse@en 1:mangrove-noyee@en
+tle-d-anglais-vocab-climate-change | secheresse@en 1:mangrove-noyee@en
+tle-a-anglais-vocab-climate-change | secheresse@en 1:mangrove-noyee@en
+tle-c-anglais-vocab-waste-recycling | tri-dechets@en 1:decharge@en
+tle-d-anglais-vocab-waste-recycling | tri-dechets@en 1:decharge@en
+tle-a-anglais-vocab-waste-recycling | tri-dechets@en 1:decharge@en
+tle-c-anglais-integration-environment | drain-douala@en 1:tri-dechets@en
+tle-d-anglais-integration-environment | drain-douala@en 1:tri-dechets@en
+tle-a-anglais-integration-environment | drain-douala@en 1:tri-dechets@en
+tle-c-anglais-vocab-gender-equality-volunteers | defile-femmes-douala@en 1:labo-gbhs@en
+tle-d-anglais-vocab-gender-equality-volunteers | defile-femmes-douala@en 1:labo-gbhs@en
+tle-a-anglais-vocab-gender-equality-volunteers | defile-femmes-douala@en 1:labo-gbhs@en
+tle-c-anglais-grammar-phrasal-verbs-rights | slam-lybilog@en 1:classe-cameroun@en
+tle-d-anglais-grammar-phrasal-verbs-rights | slam-lybilog@en 1:classe-cameroun@en
+tle-a-anglais-grammar-phrasal-verbs-rights | slam-lybilog@en 1:classe-cameroun@en
+tle-c-anglais-vocab-democracy-courses | slam-lybilog@en 1:bureau-vote-elecam@en
+tle-d-anglais-vocab-democracy-courses | slam-lybilog@en 1:bureau-vote-elecam@en
+tle-a-anglais-vocab-democracy-courses | slam-lybilog@en 1:bureau-vote-elecam@en
+tle-c-anglais-vocab-surveys-opinion-polls | classe-cameroun@en 1:journal@en
+tle-d-anglais-vocab-surveys-opinion-polls | classe-cameroun@en 1:journal@en
+tle-a-anglais-vocab-surveys-opinion-polls | classe-cameroun@en 1:journal@en
+tle-c-anglais-grammar-purpose-phrasal-verbs | bureau-vote-elecam@en 1:urne@en
+tle-d-anglais-grammar-purpose-phrasal-verbs | bureau-vote-elecam@en 1:urne@en
+tle-a-anglais-grammar-purpose-phrasal-verbs | bureau-vote-elecam@en 1:urne@en
+tle-c-anglais-vocab-campaigns-elections | femme-urne@en 1:vote-haute-sanaga@en
+tle-d-anglais-vocab-campaigns-elections | femme-urne@en 1:vote-haute-sanaga@en
+tle-a-anglais-vocab-campaigns-elections | femme-urne@en 1:vote-haute-sanaga@en
+tle-c-anglais-integration-citizenship-rights | vote-haute-sanaga@en 1:handballeuse-nkoteng@en
+tle-d-anglais-integration-citizenship-rights | vote-haute-sanaga@en 1:handballeuse-nkoteng@en
+tle-a-anglais-integration-citizenship-rights | vote-haute-sanaga@en 1:handballeuse-nkoteng@en
+tle-c-anglais-revision-verbs-newsroom | journal@en 1:telephone@en
+tle-d-anglais-revision-verbs-newsroom | journal@en 1:telephone@en
+tle-a-anglais-revision-verbs-newsroom | journal@en 1:telephone@en
+tle-c-anglais-vocab-data-bundles-plans | mobile-money@en 1:telephone@en
+tle-d-anglais-vocab-data-bundles-plans | mobile-money@en 1:telephone@en
+tle-a-anglais-vocab-data-bundles-plans | mobile-money@en 1:telephone@en
+tle-c-anglais-revision-modals-verb-patterns | cybercafe@en 1:tel-ordi-douala@en
+tle-d-anglais-revision-modals-verb-patterns | cybercafe@en 1:tel-ordi-douala@en
+tle-a-anglais-revision-modals-verb-patterns | cybercafe@en 1:tel-ordi-douala@en
+tle-c-anglais-vocab-e-learning-tools | classe-cameroun@en 1:tel-ordi-douala@en
+tle-d-anglais-vocab-e-learning-tools | classe-cameroun@en 1:tel-ordi-douala@en
+tle-a-anglais-vocab-e-learning-tools | classe-cameroun@en 1:tel-ordi-douala@en
+tle-c-anglais-vocab-digital-leisure-community | football@en 1:awale@en
+tle-d-anglais-vocab-digital-leisure-community | football@en 1:awale@en
+tle-a-anglais-vocab-digital-leisure-community | football@en 1:awale@en
+tle-c-anglais-revision-clauses-linkers | pecheurs-kribi@en 1:kribi@en
+tle-d-anglais-revision-clauses-linkers | pecheurs-kribi@en 1:kribi@en
+tle-a-anglais-revision-clauses-linkers | pecheurs-kribi@en 1:kribi@en
+tle-c-anglais-vocab-ict-troubleshooting | ingenieur-reseaux@en 1:cybercafe@en
+tle-d-anglais-vocab-ict-troubleshooting | ingenieur-reseaux@en 1:cybercafe@en
+tle-a-anglais-vocab-ict-troubleshooting | ingenieur-reseaux@en 1:cybercafe@en
+tle-c-anglais-revision-bac-sections-ab | bibliotheque@en 1:labo-gbhs@en
+tle-d-anglais-revision-bac-sections-ab | bibliotheque@en 1:labo-gbhs@en
+tle-a-anglais-revision-bac-sections-ab | bibliotheque@en 1:labo-gbhs@en
+tle-c-anglais-integration-media-bac | classe-cameroun@en 1:slam-lybilog@en
+tle-d-anglais-integration-media-bac | classe-cameroun@en 1:slam-lybilog@en
+tle-a-anglais-integration-media-bac | classe-cameroun@en 1:slam-lybilog@en

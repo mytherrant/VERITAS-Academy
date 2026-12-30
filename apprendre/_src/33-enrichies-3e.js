@@ -95,12 +95,16 @@
   function methode(h, t) { return "<div class='methode'><b>" + (t || "Méthode") + "</b>" + h + "</div>"; }
   function F(nom, f, calcul) { return { nom: nom, f: f, calcul: calcul }; }
   /* fiche 2D en colonnes : [{t, c, l:[lignes]}] */
+  /* lignes trop longues pour leur case : passage à la ligne (largeur estimée d'après la taille du texte) */
+  function plier(l, larg, s) { var m = Math.max(8, Math.floor(larg / (s * .5))), R = [], c = ""; if (l.length <= m) return [l]; l.replace(/([«→≈]) /g, "$1\u00a0").replace(/ ([»?!:;])/g, "\u00a0$1").split(" ").forEach(function (w) { if (c && (c + " " + w).length > m) { R.push(c); c = w; } else c = c ? c + " " + w : w; }); R.push(c); return R; }
   function colonnes(titre, cols, h, alt) {
     var W = 640, n = cols.length, w = (W - 30 - (n - 1) * 12) / n, s = "<rect width='640' height='" + h + "' fill='#FBF8F2'/>" + txt(320, 28, titre, { s: 15 });
     cols.forEach(function (c, i) {
       var x = 15 + i * (w + 12);
-      s += "<rect x='" + x + "' y='44' width='" + w + "' height='" + (h - 58) + "' rx='12' fill='#fff' stroke='" + c.c + "' stroke-width='2'/><rect x='" + x + "' y='44' width='" + w + "' height='34' rx='11' fill='" + c.c + "'/>" + txt(x + w / 2, 66, c.t, { s: 14, c: "#fff" });
-      c.l.forEach(function (l, k) { s += txt(x + 12, 100 + k * 24, l, { s: 12, a: "start", w: l.charAt(0) === "→" ? 800 : 550, c: l.charAt(0) === "→" ? c.c : NUIT }); });
+      s += "<rect x='" + x + "' y='44' width='" + w + "' height='" + (h - 58) + "' rx='12' fill='#fff' stroke='" + c.c + "' stroke-width='2'/><rect x='" + x + "' y='44' width='" + w + "' height='34' rx='11' fill='" + c.c + "'/>" + txt(x + w / 2, 66, c.t, { s: Math.min(14, (w - 10) / (c.t.length * .56)), c: "#fff" });
+      var G = c.l.map(function (l) { return plier(l, w - 2 * 12, 12); }), nb = 0; G.forEach(function (g) { nb += g.length - .38 * (g.length - 1); });
+      var pas = Math.min(24, (h - 122) / Math.max(1, nb - 1)), y = 100;
+      G.forEach(function (g, k) { var fl = c.l[k].charAt(0) === "→"; g.forEach(function (l, j) { s += txt(x + 12 + (fl && j ? 12 : 0), y, l, { s: Math.min(12, (w - 12 - 6 - (fl && j ? 12 : 0)) / (l.length * .54)), a: "start", w: fl ? 800 : 550, c: fl ? c.c : NUIT }); y += j < g.length - 1 ? pas * .62 : pas; }); });
     });
     return svg(640, h, alt || titre, "", s);
   }

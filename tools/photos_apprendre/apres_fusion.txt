@@ -11,22 +11,5 @@
 1re-d-svt-r57 | 2:macrophage 4:vaccin
 1re-d-svt-r66 | bhb
 1re-d-svt-r69 | 1:tension
-# Leçons gratuites de 4e et 2nde (branche des classes intermédiaires)
-4e-hist-esclavage-cameroun | 1:bimbia 2:esclave-age
-4e-geo-afrique-intro | bille-bleue
-4e-zh-pinyin | calligraphie
-4e-ar-fournitures | 2:arabe
-2nde-a-ecm-production | 2:cacao-seche 2:siderurgie
-2nde-a-info-apprendre-ia | ecran-ia@ia 2:classe-cameroun
-2nde-a-de-familienfeste | famille@de
-2nde-a-es-familia-ser-estar | famille@es
-2nde-a-it-famiglia-possessivi | famille
-2nde-a-cultures-naissance-typologie | bebe 2:jumeaux
-2nde-a-sciences-cellule-chlorophyllienne | feuille-mousse
-2nde-a-arts-lecture-oeuvre | masque-batcham 2:masque-elephant
-2nde-a-esf-impact | 1:doc-budget
-2nde-c-hist-disciplines-affinitaires | fouille 2:lucy
-2nde-a-orientation-nouvelles-matieres | 1:college-leclerc 2:labo-lycee
-2nde-a-grec-trois-declinaisons | 4:papyrus-homere
 # Fusion avec labos-lecons-cles (19 photos ajoutées par l'autre session) : garder les deux blocs de banque.txt et credits.json ;
 # pour 1re-c-svt-r01 et tle-a-espagnol-r01, garder la ligne de labos-lecons-cles (le texte réécrit cite ces photos).
