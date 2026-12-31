@@ -200,7 +200,34 @@ const CSS = fs.readFileSync(path.join(R, "tools/methodes/_methode.css"), "utf8")
 
 const epreuves = [];
 /* Aperçu PDF compilé (tools/latex/sequentielles_pdf.cjs --apercu) : présent dans le dépôt, publié avec le site. */
-const apercuDe = e => fs.existsSync(path.join(OUT, "apercu", e.id + ".pdf"));
+const apercuDe = e => !e.prot && fs.existsSync(path.join(OUT, "apercu", e.id + ".pdf"));
+/* Matières dont le texte d'appui est protégé (voir plus bas, epreuves.push). */
+const PROTEGE = m => MATIERES[m] && (MATIERES[m][2] === "francais" || /^(philosophie|anglais|allemand|espagnol)$/.test(m));
+/* Garde l'en-tête et environ le premier tiers du texte, coupé en fin de phrase ; le reste est remplacé
+   par un avis. Le bloc gardé est enveloppé dans .sq-texte-coupe, que la page remplace par le texte complet après achat. */
+function tronque(h) {
+  const P = [...h.matchAll(/<p\b[^>]*>[\s\S]*?<\/p>/g)];
+  if (!P.length) return h;
+  const txt = s => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  const total = P.reduce((n, m) => n + txt(m[0]).length, 0), but = Math.max(260, Math.round(total * .3));
+  let n = 0, fin = P[0].index, coupe = "";
+  for (const m of P) {
+    const l = txt(m[0]).length;
+    if (n + l <= but) { n += l; fin = m.index + m[0].length; continue; }
+    const ouv = m[0].match(/^<p\b[^>]*>/)[0], corps = txt(m[0]), reste = but - n;
+    const k = corps.slice(0, reste).search(/[.!?…»][^.!?…»]*$/);
+    if (k > 40) coupe = ouv + corps.slice(0, k + 1).replace(/&/g, "&amp;").replace(/</g, "&lt;") + " […]</p>";
+    break;
+  }
+  const debutGarde = h.slice(0, fin), pile = [];
+  for (const m of debutGarde.matchAll(/<(\/?)([a-z0-9]+)\b[^>]*?(\/?)>/gi)) {
+    const nom = m[2].toLowerCase(); if (m[3] || /^(br|hr|img|input|meta|link|wbr)$/.test(nom)) continue;
+    if (m[1]) { const i = pile.lastIndexOf(nom); if (i >= 0) pile.splice(i); } else pile.push(nom);
+  }
+  const fermer = pile.reverse().map(x => "</" + x + ">").join("");
+  return '<div class="sq-texte-coupe">' + debutGarde + coupe + fermer +
+    '<p class="sq-coupe"><b>La suite du texte et les consignes</b> s\u2019ouvrent avec l\u2019épreuve : abonnement, ou achat à l\u2019unité.</p></div>';
+}
 const enteteDe = e => { const m = /<div class="sq-entete">([\s\S]*?)<\/div>/.exec(e.debut); return m ? [...m[1].matchAll(/<span>([\s\S]*?)<\/span>/g)].map(x => x[1].replace(/<[^>]+>/g, "").trim()).filter(Boolean) : []; };
 for (const f of fs.readdirSync(SRC).filter(f => /^[a-z0-9-]+-(seq\d|blanc(?:-t[1-3]-[1-3])?)-[a-z]+\.html$/.test(f)).sort()) {
   const s = lireSource(fs.readFileSync(path.join(SRC, f), "utf8"), f); if (!s) continue;
@@ -221,7 +248,11 @@ for (const f of fs.readdirSync(SRC).filter(f => /^[a-z0-9-]+-(seq\d|blanc(?:-t[1
       .map(c => [0, c[0]]).filter((c, i, a) => c[1] && a.findIndex(y => y[1] === c[1]) === i); };
   const lecons = BLANC(meta.seq) ? chapitres() : TRI(meta.seq) ? chapitres(triT(meta.seq)) : toutes ? meta.lecons.map(r => toutes.find(l => l[0] === r) || (err(f + " : rang " + r + " absent de la progression"), null)).filter(Boolean) : leconsDe(meta.classe, meta.matiere, meta.seq);
   if (!lecons || !lecons.length) err(f + " : aucune leçon de la progression pour cette séquence");
-  epreuves.push({ id, meta, debut, lecons: lecons || [], page: "ressources/sequentielles/" + id + ".html" });
+  /* 31/12/2026 (Jacques) : en français et en philosophie, le texte d'appui EST presque toute l'épreuve
+     (consignes semblables d'une épreuve à l'autre). La page publique n'en montre que le début ; le texte
+     complet part dans la partie payante (clé « texte », ajoutée par VERITAS_DEPOT_UNIQUE/compiler_depot.py). */
+  const prot = PROTEGE(meta.matiere);
+  epreuves.push({ id, meta, debut: prot ? tronque(debut) : debut, prot, lecons: lecons || [], page: "ressources/sequentielles/" + id + ".html" });
 }
 
 function habiller(html, page, titre, description, ld) {

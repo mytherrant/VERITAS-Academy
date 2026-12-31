@@ -36,6 +36,8 @@
   var SUITE = OUT.getAttribute("data-suite") === "1", CHARGEE = false;
   function injecter(s) {
     var S = D.querySelector(".ax-sujet"), V = D.querySelector(".sq-verrou"), Z = D.getElementById("sqCorrige");
+    /* 31/12/2026 : texte d'appui protégé (français, philosophie, langues) : la page publique n'en montre que le début ; la suite payante porte le texte complet (clé « texte »). */
+    if (S && s && s.texte) { var tc = S.querySelector(".sq-texte-coupe"); if (tc) tc.outerHTML = s.texte; }
     if (S && s && s.sujet) { var d = D.createElement("div"); d.className = "sq-suite"; d.innerHTML = s.sujet; S.appendChild(d); }
     if (V) V.parentNode.removeChild(V);
     if (Z && s && s.corrige) Z.innerHTML = '<details class="ax-cache"><summary>Afficher le corrigé (après avoir traité le sujet)</summary><div class="ax-corrige">' + s.corrige + "</div></details>";

@@ -227,6 +227,8 @@ if (!function_exists('ev_dir')) {
         if (!empty($fi['suite'])) {
             $prot = ev_lire(ev_racine() . '/uploads/protected/apprendre/' . $id . '.json');
             if (!is_array($prot) || trim((string) ($prot['sujet'] ?? '')) === '') return ['erreur' => 'non_depose'];
+            /* 31/12/2026 : la page publique ne montre que le début du texte d'appui protégé ; le texte complet est ici. */
+            if (trim((string) ($prot['texte'] ?? '')) !== '') $sujet = (string) $prot['texte'];
             $sujet .= "\n" . (string) $prot['sujet'];
             $corrige = (string) ($prot['corrige'] ?? '');
         } else {
