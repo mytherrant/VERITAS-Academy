@@ -88,7 +88,6 @@ SECTIONS = [
     ('sitemap.xml', 'Pages principales', 40),
     ('decouvrir/sitemap-decouvrir.xml', 'Services, Atelier de Français et examen blanc', 40),
     ('decouvrir/sitemap-decouvrir.xml#labos', 'Laboratoires virtuels (TP en ligne)', 40),
-    ('niveaux/sitemap-niveaux.xml', 'Programmes de français par classe', 40),
     ('ressources/sitemap-ressources.xml', 'Méthodes et examens', 40),
     ('oeuvres/sitemap-oeuvres.xml', 'Œuvres au programme', 40),
     ('apprendre/sitemap-apprendre.xml#programme', 'Apprendre : le programme de chaque classe et matière', 120),

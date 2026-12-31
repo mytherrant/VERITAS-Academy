@@ -50215,15 +50215,12 @@ window.VERITAS_ACCES = [
   {u:'/oeuvres/',            t:'Œuvres au programme',     i:'lc-book',
    d:'Analyse, résumé, personnages, mouvement littéraire, citations.',
    p:['eleve','enseignant']},
-  {u:'/niveaux/',            t:'Le programme par niveau', i:'lc-graduation',
+  {u:'/apprendre/',          t:'Le programme par niveau', i:'lc-graduation',
    d:'Ce qu’il faut savoir en fin d’année, de la 6ᵉ à la Terminale.',
    p:['eleve','parent','enseignant']},
   {u:'/evaluations/',        t:'Évaluations et épreuves blanches', i:'lc-clipboard',
    d:'Situer son niveau et repérer ce qui manque avant l’examen.',
    p:['eleve','parent']},
-  {u:'/cours/',              t:'Cours rédigés',           i:'lc-bookopen',
-   d:'La leçon écrite, pour reprendre ce qui n’a pas été compris.',
-   p:['eleve','enseignant']},
   {u:'/outils/',             t:'Outils',                  i:'lc-tool',
    d:'Calculs, conversions et aides de travail.',
    p:['eleve','enseignant']},
@@ -50315,7 +50312,7 @@ window._espacePerso = function(role){
          alors qu'il est le public principal du site. Ces quatre-la sont ce
          qu'il vient chercher : ce qu'il doit savoir, de quoi s'entrainer, de
          quoi se situer, et quelqu'un a qui demander. */
-      ['lc-graduation','Le programme de ma classe','window.open(\'/niveaux/\',\'_blank\',\'noopener\')'],
+      ['lc-graduation','Le programme de ma classe','window.open(\'/apprendre/\',\'_blank\',\'noopener\')'],
       ['lc-check','Les corrigés des cahiers','window.open(\'/corriges/\',\'_blank\',\'noopener\')'],
       ['lc-clipboard','M’évaluer avant l’examen','window.open(\'/evaluations/\',\'_blank\',\'noopener\')'],
       ['lc-message','Demander au tuteur IA','if(typeof mAgentAmbassa===\'function\')mAgentAmbassa()'],

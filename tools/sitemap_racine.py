@@ -28,10 +28,6 @@ BASE = 'https://veritas-school.com/'
 # (chemin du fichier, priorité, fréquence, commentaire)
 PAGES = [
     ('plan.html', '0.8', 'weekly', 'Plan du site par profil'),
-    ('cours/', '0.7', 'monthly', None),
-    ('cours/commentaire_compose_analyse.html', '0.7', 'monthly', 'Cours'),
-    ('cours/module_1_tle_A.html', '0.7', 'monthly', None),
-    ('cours/registres_de_langue_5e.html', '0.7', 'monthly', None),
     ('evaluations/', '0.8', 'weekly', "Sujets d'examen interactifs et corrigés"),
     ('evaluations/BEPC_blanc_3e_correction_orthographique.html', '0.7', 'monthly', None),
     ('evaluations/BEPC_blanc_3e_etude_de_texte.html', '0.7', 'monthly', None),

@@ -87,7 +87,7 @@
   var calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function net(s) { return String(s || "").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{20E3}]/gu, "").replace(/\s+/g, " ").trim(); }
-  function plat(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+  function plat(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/(\d) (?=\d)/g, "$1"); }   /* « 1 200 » = « 1200 » */
   function melange(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var jeu = (window.JEUX_CATALOGUE || []).filter(function (x) { return x.id === id; })[0];
   var retour = '<a href="ressources.html?c=' + encodeURIComponent(classe) + '&f=jeu">Tous les jeux</a>';

@@ -121,8 +121,9 @@ console.log(`\n${G}③ Aucune zone publiée n'est laissée de côté${R}`);
 /* Le contrôle qui compte : une zone qui contient des pages DOIT figurer au
    plan. Sans lui, publier un nouveau dossier le rendrait invisible — et c'est
    exactement ce qui est arrivé à /livrets/, /outils/ et /evaluations/. */
-const ZONES = ['corriges', 'oeuvres', 'niveaux', 'evaluations', 'livrets',
-  'cours', 'outils', 'parcours', 'decouvrir', 'flash', 'adopter', 'scenes'];
+/* niveaux/ et cours/ : redirigés (301) vers Apprendre le 31/12/2026, plus au plan */
+const ZONES = ['corriges', 'oeuvres', 'evaluations', 'livrets',
+  'outils', 'parcours', 'decouvrir', 'flash', 'adopter', 'scenes'];
 /* Une zone figure au plan de DEUX façons possibles : par un lien vers son
    dossier quand elle a un index (/corriges/ mène à ses sept niveaux, qui
    mènent à leurs 89 pages), ou par ses pages listées UNE À UNE quand elle

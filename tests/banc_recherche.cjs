@@ -78,7 +78,7 @@ const indexable = f => {
       .test(fs.readFileSync(path.join(RACINE, f), 'utf8'));
   } catch (e) { return true; }
 };
-const ZONES = ['oeuvres', 'niveaux', 'evaluations', 'livrets', 'cours', 'outils'];
+const ZONES = ['oeuvres', 'evaluations', 'livrets', 'outils'];   // niveaux/ et cours/ redirigés le 31/12/2026
 ZONES.forEach(z => {
   const pub = versionnees(z).filter(f => !f.endsWith('index.html'));
   const ouvertes = pub.filter(indexable);

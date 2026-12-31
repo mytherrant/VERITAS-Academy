@@ -1753,3 +1753,260 @@ tle-a-anglais-revision-bac-sections-ab | bibliotheque@en 1:labo-gbhs@en
 tle-c-anglais-integration-media-bac | classe-cameroun@en 1:slam-lybilog@en
 tle-d-anglais-integration-media-bac | classe-cameroun@en 1:slam-lybilog@en
 tle-a-anglais-integration-media-bac | classe-cameroun@en 1:slam-lybilog@en
+# ── Leçons sans image, 31/12 (photos de la banque)
+5e-sciences-competition | boeufs-yokadouma@svt
+6e-sciences-sol | labour 1:arachide@svt
+6e-sciences-fleur-graine | pollen 1:mangue
+1re-c-svt-r02 | ndole
+1re-c-svt-r48 | calorimetre
+1re-c-svt-r04 | levure
+1re-c-svt-r40 | defriche 1:calcaire-coquilles
+1re-c-svt-r50 | tension
+1re-c-svt-r14 | radiologue
+1re-c-svt-r52 | coeur-mouton
+1re-c-svt-r25 | vagues
+1re-c-svt-r32 | ophiolite 1:sismographe
+1re-d-svt-r04 | microscope
+1re-d-svt-r12 | niebe
+1re-d-svt-r14 | caryotype
+1re-d-svt-r24 | levure
+1re-d-svt-r26 | baton
+1re-d-svt-r28 | labo-lycee
+1re-d-svt-r34 | calorimetre
+1re-d-svt-r36 | course
+1re-d-svt-r38 | levure
+1re-d-svt-r62 | echographie 1:preservatif
+3e-svt-r06 | caryotype
+3e-svt-r18 | anophele 1:bacteries
+3e-svt-r21 | lavage-mains
+tle-c-svt-r08 | spermatozoide
+tle-c-svt-r16 | caryotype
+tle-c-svt-r20 | neurones
+tle-c-svt-r22 | cafe-grains 1:pavot
+tle-c-svt-r28 | irm
+tle-c-svt-r30 | echographie
+tle-d-svt-r48 | irm
+tle-d-svt-r62 | pilule
+tle-d-svt-r64 | course
+tle-d-svt-r04 | hematies
+tle-d-svt-r18 | drepanocytose
+tle-d-svt-r28 | caryotype
+tle-d-svt-r38 | oscilloscope
+tle-d-svt-r40 | neurones 1:soignante-douala
+tle-d-svt-r72 | poche-sang 1:tension
+tle-d-svt-r76 | massage
+5e-esf-appareil-feminin | soignante-douala
+6e-esf-enseignement | couturiere 1:ndole
+6e-esf-puericulture | bebe-soins 1:bebe
+4e-pct-corps-purs | zinc 1:cuivre
+3e-pct-r04 | pesee
+3e-pct-r08 | sucre-canne
+1re-c-chimie-r06 | pipette
+1re-d-chimie-r06 | pipette
+1re-c-chimie-r14 | pile
+1re-d-chimie-r14 | pile
+1re-c-chimie-r18 | rouille
+1re-d-chimie-r18 | rouille
+1re-c-physique-r04 | moteur-elec
+1re-d-physique-r04 | moteur-elec
+1re-c-physique-r20 | multimetre
+1re-d-physique-r20 | multimetre
+tle-c-chimie-r04 | pipette
+tle-d-chimie-r04 | pipette
+tle-c-chimie-r10 | sechage
+tle-d-chimie-r10 | sechage
+tle-c-chimie-r16 | pain
+tle-d-chimie-r16 | pain
+tle-c-physique-r02 | foucault@m
+tle-d-physique-r02 | foucault@m
+tle-c-physique-r28 | vagues
+tle-d-physique-r22 | vagues
+tle-d-physique-r12 | football
+4e-maths-ppcm | bus
+1re-a-maths-r08 | famille
+1re-a-maths-r11 | classe-cameroun@m
+1re-a-maths-r12 | course
+1re-a-maths-r15 | lele-classe
+1re-a-maths-r16 | des
+1re-a-maths-r17 | mobile-money
+1re-c-maths-r04 | marche-mfoundi@m
+1re-c-maths-r12 | parabole@m
+1re-c-maths-r24 | football
+1re-c-maths-r32 | savon
+1re-c-maths-r10 | rn3-pluies
+1re-d-maths-r12 | des
+1re-d-maths-r34 | classe-cameroun@m
+3e-maths-r10 | menuisier
+3e-maths-r22 | cultivatrice
+3e-maths-r30 | schoolhouse
+3e-maths-r36 | salle-info
+3e-maths-r37 | theodolite@m
+3e-maths-r42 | vendeur-douala
+3e-maths-r48 | ecran-tableur
+3e-maths-r56 | imprimante
+tle-c-maths-r47 | bvmac
+tle-c-maths-r07 | alternateur
+tle-c-maths-r09 | parabole@m
+tle-c-maths-r14 | radar
+tle-c-maths-r19 | cafe-sechage
+tle-c-maths-r20 | cafe
+tle-c-maths-r25 | mobile-money
+tle-c-maths-r30 | cultivatrice
+tle-c-maths-r61 | thermometre@m
+tle-d-maths-r02 | alternateur
+tle-d-maths-r03 | parabole@m
+tle-d-maths-r08 | radar
+tle-d-maths-r10 | cafe-sechage
+tle-d-maths-r13 | mobile-money
+tle-d-maths-r17 | cultivatrice
+tle-d-maths-r40 | thermometre@m
+6e-en-pronouns | classe-cameroun@en
+6e-en-new-friends | telephone@en
+5e-en-simple-past | classe-cameroun@en
+5e-en-vocabulary-meeting | mariage-nw@en
+4e-en-cultural-vocabulary | chefs-foumban@en 1:ngouon-parade@en
+4e-en-relative-pronouns | ndop-grassfields@en
+1re-a-anglais-conditionals | labo-gbhs@en
+1re-c-anglais-conditionals | labo-gbhs@en
+1re-d-anglais-conditionals | labo-gbhs@en
+1re-a-anglais-compound-nouns | moustiquaire@en 1:soignante-douala@en
+1re-c-anglais-compound-nouns | moustiquaire@en 1:soignante-douala@en
+1re-d-anglais-compound-nouns | moustiquaire@en 1:soignante-douala@en
+1re-a-anglais-each-other | dumping-cameroun@en
+1re-c-anglais-each-other | dumping-cameroun@en
+1re-d-anglais-each-other | dumping-cameroun@en
+1re-a-anglais-used-for-with | tel-ordi-douala@en
+1re-c-anglais-used-for-with | tel-ordi-douala@en
+1re-d-anglais-used-for-with | tel-ordi-douala@en
+3e-anglais-ellipsis | classe-cameroun@en
+3e-anglais-word-order-questions | femme-urne@en
+3e-anglais-sequence-markers | agence-voyage-yaounde@en
+3e-anglais-adjective-structures | dumping-cameroun@en
+3e-anglais-listening-accommodation | molyko@en
+3e-anglais-listening-complaints | tel-ordi-douala@en
+tle-a-anglais-question-tags | classe-cameroun@en
+tle-c-anglais-question-tags | classe-cameroun@en
+tle-d-anglais-question-tags | classe-cameroun@en
+tle-a-anglais-phrasal-verbs | bibliotheque@en
+tle-c-anglais-phrasal-verbs | bibliotheque@en
+tle-d-anglais-phrasal-verbs | bibliotheque@en
+tle-a-anglais-passive-voice | cacao-seche@en
+tle-c-anglais-passive-voice | cacao-seche@en
+tle-d-anglais-passive-voice | cacao-seche@en
+tle-a-anglais-complex-sentences | ingenieur-reseaux@en
+tle-c-anglais-complex-sentences | ingenieur-reseaux@en
+tle-d-anglais-complex-sentences | ingenieur-reseaux@en
+tle-a-anglais-conditionals | labo-gbhs@en
+tle-c-anglais-conditionals | labo-gbhs@en
+tle-d-anglais-conditionals | labo-gbhs@en
+tle-a-anglais-composition | dumping-cameroun@en 1:tri-dechets@en
+tle-c-anglais-composition | dumping-cameroun@en 1:tri-dechets@en
+tle-d-anglais-composition | dumping-cameroun@en 1:tri-dechets@en
+tle-a-anglais-writing-second-language-work | mobile-money@en
+tle-c-anglais-writing-second-language-work | mobile-money@en
+tle-d-anglais-writing-second-language-work | mobile-money@en
+tle-a-anglais-grammar-adjective-structures | pluie-buea@en
+tle-c-anglais-grammar-adjective-structures | pluie-buea@en
+tle-d-anglais-grammar-adjective-structures | pluie-buea@en
+1re-a-orientation-attitudes-positives | bibliotheque
+1re-c-orientation-attitudes-positives | bibliotheque
+1re-d-orientation-attitudes-positives | bibliotheque
+1re-a-orientation-avant-examen | college-leclerc
+1re-c-orientation-avant-examen | college-leclerc
+1re-d-orientation-avant-examen | college-leclerc
+1re-a-orientation-apres-examen | classe-cameroun
+1re-c-orientation-apres-examen | classe-cameroun
+1re-d-orientation-apres-examen | classe-cameroun
+1re-a-orientation-substances-personnel | tabac
+1re-c-orientation-substances-personnel | tabac
+1re-d-orientation-substances-personnel | tabac
+1re-a-orientation-substances-social | pavot
+1re-c-orientation-substances-social | pavot
+1re-d-orientation-substances-social | pavot
+1re-a-orientation-relationnels-solutions | famille
+1re-c-orientation-relationnels-solutions | famille
+1re-d-orientation-relationnels-solutions | famille
+3e-orientation-projet | formation-pro
+3e-orientation-substances-scolaire | tabac
+4e-orientation-temps-scolaire | doc-emploi-temps
+6e-orientation-formation | bibliotheque
+6e-orientation-services | soignante-douala
+5e-orientation-structure | college-leclerc
+5e-orientation-reglement | lele-classe
+6e-cultures-beti-grassfield | bafut-palais 1:bikutsi
+6e-cultures-sawa-soudano | ngondo-pirogues 1:cavaliers-nord
+5e-cultures-droits | cultivatrice
+4e-cultures-cuisine-traditionnelle | koki 1:mortier
+4e-cultures-education-politesse | famille
+5e-ln-base-affixes | dictionnaire@ln
+5e-eps-locomotion | course
+6e-eps-marche-course-saut | piste
+4e-eps-effort-courte-duree | course
+4e-eps-concepts-cles | football
+6e-latin-alphabet | colisee
+5e-latin-divinites | forum
+4e-grec-athenes | parthenon 1:pnyx
+5e-arts-sceniques | kougang
+5e-arts-objets-domestiques | mortier
+5e-arts-paysage | paysage-bandjoun
+6e-arts-musicaux | tamtam-porte 1:mvet
+4e-arts-musicaux-intro | griots
+4e-arts-sceniques-intro | sawa-danse
+5e-tm-notions-dessin | crayons
+5e-tm-materiel-dessin | compas
+4e-tm-importance | menuisier 1:couturiere
+5e-hist-migrations | sanaga
+5e-hist-societes | chefs-foumban 1:baka-chef
+5e-geo-indicateurs | bebe
+5e-ecm-entraves | telephone
+5e-ecm-minorites | baka
+4e-ecm-executif | biya
+6e-fr-accord-sujet-verbe | football
+6e-fr-majuscules | garoua
+4e-fr-decrire-lieu | rhumsiki
+3e-francais-production-reportage-direct | micro 1:olembe
+3e-francais-confrontation-reportage-direct | olembe@medias
+2nde-c-francais-integration-discussion-plan-detaille | bibliotheque@plan
+1re-d-info-r04 | ecran-ia@ia
+1re-d-info-r10 | ecran-algorithme
+1re-c-maths-r14 | d-cercle-trigo
+1re-d-maths-r10 | d-cercle-trigo
+tle-c-maths-r12 | d-tvi-dichotomie
+tle-d-maths-r06 | d-tvi-dichotomie
+1re-c-maths-r34 | d-tvi-dichotomie
+1re-d-maths-r22 | d-tvi-dichotomie
+tle-c-maths-r26 | d-suite-toile
+tle-d-maths-r14 | d-suite-toile
+3e-maths-r40 | d-droites-positions
+1re-c-maths-r08 | d-droites-positions
+3e-maths-r44 | d-angles-inscrits
+3e-maths-r52 | d-agrandissement
+tle-c-maths-r34 | d-similitude
+tle-d-maths-r30 | d-similitude
+tle-c-maths-r24 | d-dominos-recurrence
+tle-d-maths-r12 | d-dominos-recurrence
+1re-c-maths-r22 | d-barycentre-porteur
+1re-d-maths-r14 | d-barycentre-porteur
+1re-d-maths-r18 | d-barycentre-porteur
+3e-pct-r02 | d-sel-sucre
+5e-sciences-reproduction-poule | d-oeuf-poule
+4e-esf-appareil-masculin | d-appareil-masculin
+tle-d-svt-r58 | d-testicule-coupe
+4e-esf-cycle-menstruel | d-cycle-uterus
+5e-esf-hygiene-feminine | d-cycle-uterus
+tle-d-svt-r60 | d-cycle-hormones
+1re-d-svt-r16 | d-traduction
+tle-c-svt-r14 | d-crossing-over
+tle-d-svt-r22 | d-crossing-over
+tle-d-svt-r34 | d-reflexe-myotatique
+tle-c-chimie-r02 | d-deshydratation
+tle-d-chimie-r02 | d-deshydratation
+tle-c-chimie-r12 | d-dipeptide
+tle-d-chimie-r12 | d-dipeptide
+tle-c-physique-r26 | d-stroboscope
+tle-d-physique-r20 | d-stroboscope
+tle-c-physique-r10 | d-plan-incline
+1re-a-francais-nuit-lm2 | d-verlaine-lune
+4e-ecm-symboles | d-drapeau-cameroun
+tle-a-philo-espace | d-espace-parcelle
+3e-orientation-prise-decision | d-carrefour-orientation

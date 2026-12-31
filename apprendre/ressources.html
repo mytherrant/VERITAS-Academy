@@ -24,17 +24,20 @@
 .ep-seqs button b{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#FFC93C;color:#4D3A00;font-size:11.5px}
 .ep-sous{margin:18px 0 10px;font-size:16px;color:#001136}
 .ep-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.ep-c{display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:14px;background:#fff;border:1.5px solid #E1E5EE;overflow:hidden;transition:transform .15s,box-shadow .15s}
-.ep-c:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,17,54,.10)}
-.ep-c:focus-visible{outline:3px solid #1E499B;outline-offset:3px}
-.ep-m{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--cp,#F5F7FB);color:var(--c,#1E499B);font:700 13.5px var(--sans,inherit)}
-.ep-f{margin:12px 14px 0;padding:12px 12px 10px;border:1px solid #D6DCE8;border-radius:6px;background:repeating-linear-gradient(#fff 0 27px,#EEF2F8 27px 28px);font-family:Georgia,"Times New Roman",serif;text-align:center}
-.ep-f b{display:block;font-size:15.5px;letter-spacing:.02em;text-transform:uppercase;color:#001136}
-.ep-f span{display:block;margin-top:4px;font-size:13.5px;color:#2E3850}
-.ep-f i{display:block;margin-top:6px;font-style:normal;font-size:13px;color:#5F6B80;border-top:1px dashed #C8D0DE;padding-top:6px}
-.ep-p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:12px 14px;margin-top:auto;font-size:13px}
-.ep-p .o{color:#007E11;font-weight:600}.ep-p .x{padding:3px 9px;border-radius:999px;background:#EAE7F7;color:#352C72;font-weight:700}
-.ep-p .x.g{background:#E0F5E5;color:#00520B}
+/* Cartes d'épreuves (31/12/2026, « trop d'encadrés, pas de fonds colorés ») : un seul bloc teinté par la matière, sans cadre intérieur */
+.ep-c{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:18px;overflow:hidden;background:linear-gradient(155deg,var(--cp,#EEF3FB) 0%,#fff 62%);box-shadow:0 1px 0 rgba(0,17,54,.04),0 10px 24px -16px color-mix(in srgb,var(--c,#1E499B) 55%,transparent);transition:transform .15s,box-shadow .15s}
+/* insigne PDF : une petite feuille au coin plié, en haut à droite (pas de trait foncé) */
+.ep-c::after{content:"PDF";position:absolute;top:14px;right:16px;width:34px;height:42px;box-sizing:border-box;padding-top:19px;text-align:center;font:800 10px/1 var(--sans,inherit);letter-spacing:.04em;color:#fff;border-radius:4px 12px 4px 4px;background:linear-gradient(225deg,color-mix(in srgb,#E0475A 55%,#fff) 0 9px,#E0475A 9px);box-shadow:0 3px 8px -3px rgba(224,71,90,.55)}
+.ep-c:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px color-mix(in srgb,var(--c,#1E499B) 60%,transparent)}
+.ep-c:focus-visible{outline:3px solid #F4C542;outline-offset:3px}
+.ep-m{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;margin:14px 60px 0 18px;padding:5px 12px 5px 8px;border-radius:999px;background:#fff;color:var(--c,#1E499B);font:700 13px var(--sans,inherit);box-shadow:0 1px 3px rgba(0,17,54,.08)}
+.ep-f{margin:12px 60px 0 20px;text-align:left}
+.ep-f b{display:block;font:800 17px/1.25 var(--sans,inherit);letter-spacing:.01em;color:#0B1F3A}
+.ep-f span{display:block;margin-top:4px;font-size:14px;color:#3A4660}
+.ep-f i{display:inline-block;margin-top:10px;font-style:normal;font-size:12.5px;font-weight:600;color:var(--c,#1E499B);background:color-mix(in srgb,var(--c,#1E499B) 10%,#fff);padding:4px 10px;border-radius:999px}
+.ep-p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:14px 16px 16px 20px;margin-top:auto;font-size:13px}
+.ep-p .o{color:#007E11;font-weight:700}.ep-p .x{padding:5px 11px;border-radius:999px;background:#0B1F3A;color:#fff;font-weight:700}
+.ep-p .x.g{background:#1E9E6A;color:#fff}
 @media (max-width:620px){.ep-g{grid-template-columns:1fr}.ep-ab{padding:12px 14px}}
 </style>
 </head>

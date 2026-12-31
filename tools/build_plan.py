@@ -117,10 +117,8 @@ ZONES = [
     # dossier        libellé                      description                                                                                   profils                                  icône              famille
     ('corriges',    'Corrigés des cahiers',      'Chaque exercice des cahiers VÉRITAS, corrigé et expliqué. Accès libre, sans compte.',        ['eleve', 'enseignant', 'parent'],        'lc-checkcircle',  'vert'),
     ('oeuvres',     'Œuvres au programme',       'Analyse, résumé, personnages, mouvement littéraire et citations des œuvres étudiées.',       ['eleve', 'enseignant'],                  'lc-bookopen',     'violet'),
-    ('niveaux',     'Le programme par niveau',   'Ce qu\'il faut savoir en fin d\'année, classe par classe, de la 6ᵉ à la Terminale.',         ['eleve', 'parent', 'enseignant'],        'lc-trending',     'bleu'),
     ('evaluations', 'Évaluations',               'De quoi situer son niveau et repérer ce qui manque avant l\'examen.',                        ['eleve', 'parent'],                      'lc-target',       'rose'),
     ('livrets',     'Livrets interactifs',       'Le cahier qu\'on remplit à l\'écran, avec correction immédiate.',                            ['eleve', 'parent'],                      'lc-monitor',      'sarcelle'),
-    ('cours',       'Cours rédigés',             'La leçon écrite, pour reprendre ce qui n\'a pas été compris en classe.',                     ['eleve', 'enseignant'],                  'lc-doc',          'bleu'),
     ('outils',      'Outils',                    'Calculs, conversions et aides de travail.',                                                  ['eleve', 'enseignant'],                  'lc-calculator',   'sarcelle'),
     ('parcours',    'Parcours',                  'Un chemin de révision ordonné, plutôt qu\'une pile de documents.',                           ['eleve', 'parent'],                      'lc-map|r-pin',          'violet'),
     ('decouvrir',   'Découvrir VÉRITAS',         'Ce que fait le centre, comment il travaille, ce qu\'il propose.',                            ['visiteur', 'parent', 'partenaire'],     'lc-sparkles',     'brique'),
@@ -135,7 +133,7 @@ FIXES = [
     ('/plateforme/',        'Atelier de Français',        'Composer épreuves et leçons conformes au programme, à partir d\'un corpus vérifié.', ['enseignant'],                                  'lc-clipboard',  'violet'),
     ('/constellation.html', 'La Constellation VÉRITAS',   'Tout ce que le centre publie, réuni sur une seule carte.',                            ['visiteur', 'enseignant', 'parent'],            'lc-globe',      'sarcelle'),
     ('/manuels.html',       'Les manuels',                'Les ouvrages du centre, leur sommaire et leur usage en classe.',                      ['enseignant', 'parent', 'partenaire'],          'lc-book',       'brique'),
-    ('/#tarifs',            'Abonnements et tarifs',      'Ce qui est gratuit, ce qui est payant, et ce que chaque formule ouvre.',              ['visiteur', 'parent', 'eleve', 'enseignant'],   'lc-coins',      'vert'),
+    ('/compte/#abonnement',  'Abonnements et tarifs',      'Ce qui est gratuit, ce qui est payant, et ce que chaque formule ouvre.',              ['visiteur', 'parent', 'eleve', 'enseignant'],   'lc-coins',      'vert'),
     ('/app.html#boutique',  'Boutique',                   'Commander les cahiers et les manuels imprimés.',                                      ['parent', 'enseignant', 'partenaire'],          'lc-shop',       'brique'),
     ('/app.html#cagnotte',  'Cagnotte de scolarité',      'Réunir la scolarité à plusieurs, et suivre ce qui a été réglé.',                     ['parent', 'eleve'],                             'lc-wallet|r-cadeau',     'vert'),
     # 25/10/2026 — des modules de l'application qui EXISTAIENT sans aucune porte
@@ -143,8 +141,8 @@ FIXES = [
     # de positionnement n'était même plus atteignable depuis l'application.
     ('/apprendre/niveau.html', 'Tester son niveau',     '10 minutes sur le programme officiel de sa classe : ses forces, ses priorités, ses leçons et un emploi du temps.', ['eleve', 'parent'], 'lc-target|r-question', 'rose'),
     ('/app.html#orientation', 'Orientation scolaire',     'Choisir sa série et sa filière, avec un conseiller du centre ou l\'orientation par IA.',   ['eleve', 'parent'],                             'lc-compass',    'sarcelle'),
-    ('/app.html#progression', 'Ma progression et mes badges', 'Points d\'expérience, série de révision, niveau, et plus de 30 badges à débloquer.', ['eleve', 'parent'],                          'lc-award',      'vert'),
-    ('/app.html#jeux',      'Jeux éducatifs',             'Quiz, calcul mental, cartes mentales, verbes, capitales, formules : réviser en jouant.',  ['eleve'],                                       'lc-game',       'violet'),
+    ('/apprendre/index.html#progression', 'Ma progression et mes badges', 'Points d\'expérience, série de révision, niveau, et plus de 30 badges à débloquer.', ['eleve', 'parent'],                          'lc-award',      'vert'),
+    ('/apprendre/ressources.html?f=jeu', 'Jeux éducatifs',             'Quiz, calcul mental, cartes mentales, verbes, capitales, formules : réviser en jouant.',  ['eleve'],                                       'lc-game',       'violet'),
     ('/apprendre/battle.html', 'La battle de la semaine', '10 questions sur les leçons de sa classe chaque semaine, sous pseudo. Le podium gagne des livrets et des packs.', ['eleve'],                                      'lc-swords',     'brique'),
     ('/app.html#simulateur', 'Examen blanc chronométré', 'Une épreuve officielle, son sujet et un chronomètre à la durée de l\'examen, pour s\'y croire.', ['eleve'],      'lc-clock',      'rose'),
     ('/app.html#oeuvres-interactives', 'Œuvres en interactif', 'Fiche, carte mentale, QCM, citations et contrôle, œuvre par œuvre.', ['eleve'],                              'lc-bookopen|r-francais',   'bleu'),
