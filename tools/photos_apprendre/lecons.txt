@@ -1352,10 +1352,7 @@ tle-d-philo-vivre-ensemble | chefs-foumban
 1re-a-francais-lion-perle-contexte | soyinka@fr
 1re-c-francais-lion-perle-contexte | soyinka@fr
 1re-d-francais-lion-perle-contexte | soyinka@fr
-1re-a-francais-lion-perle-paratextes | soyinka-2015
 1re-a-francais-lion-perle-ouvroir | abeokuta
-1re-c-francais-lion-perle-ouvroir | abeokuta
-1re-d-francais-lion-perle-ouvroir | abeokuta
 1re-a-francais-lion-perle-controle | rail-ilorin
 1re-c-francais-lion-perle-controle | rail-ilorin
 1re-d-francais-lion-perle-controle | rail-ilorin
@@ -2010,3 +2007,60 @@ tle-c-physique-r10 | d-plan-incline
 4e-ecm-symboles | d-drapeau-cameroun
 tle-a-philo-espace | d-espace-parcelle
 3e-orientation-prise-decision | d-carrefour-orientation
+
+# ── Leçons sans image, 31/12 (Wikimedia Commons)
+tle-a-francais-femmes-lm2 | w-wheatley
+1re-c-philo-exercice-texte | w-kant
+1re-d-philo-exercice-texte | w-kant
+tle-a-francais-femmes-lm3 | w-desbordes
+tle-a-francais-femmes-lm4 | w-noailles
+tle-a-philo-types-arguments | w-aristote
+tle-c-philo-argumentation | w-ecole-athenes
+tle-d-philo-argumentation | w-ecole-athenes
+tle-c-maths-r08 | w-conjugue
+3e-francais-lecture-methodique-papaye | w-papaye
+tle-a-francais-femmes-lm1 | w-labe
+5e-latin-esse-infectum | w-cesar
+5e-latin-cas-fonctions | w-eneide
+4e-latin-adjectifs-1re-classe | w-mens-sana
+5e-tm-vocabulaire-arts | w-itten
+4e-tm-materiels | w-palette-spatule
+3e-histoire-cameroun-mandat | w-frontieres-cmr w-nord-cameroons
+tle-a-philo-td-commentaire | w-kant-critique
+1re-a-philo-commentaire | w-descartes-discours
+4e-fr-comparatifs | w-plantain
+5e-fr-description-sentiments | w-manguier-pluie
+5e-eps-appuis-marche | w-marche-athle
+6e-ln-situation | w-langues-cmr
+1re-d-maths-r04 | w-racines-poly
+6e-tm-notions-dessin | w-leonard-cene
+4e-tm-materiaux | w-pigments
+1re-c-maths-r46 | w-matriochka
+4e-latin-declinaisons | w-pantheon
+1re-d-maths-r08 | w-trois-plans
+1re-c-maths-r52 | w-cisaillement
+1re-c-maths-r56 | w-joconde-propre
+3e-maths-r12 | w-racine2
+3e-maths-r54 | w-droite-affine
+1re-d-svt-r32 | w-souris
+1re-d-maths-r30 | w-rotation
+3e-maths-r28 | w-vecteurs-colineaires
+1re-d-maths-r26 | w-poly3
+1re-c-maths-r16 | w-tangente-secante
+
+# ── Couvertures des œuvres pour les leçons de paratexte et activités augurales, 31/12
+1re-a-francais-coeur-tenebres-paratextes | cv-coeur-tenebres 1:conrad
+1re-a-francais-balafon-paratextes | cv-balafon 1:xylophone
+1re-a-francais-lion-perle-paratextes | cv-lion-perle 1:soyinka-2015
+1re-c-francais-lion-perle-ouvroir | cv-lion-perle 1:abeokuta
+1re-c-francais-coeur-tenebres-ouvroir | cv-coeur-tenebres 1:conrad
+1re-d-francais-lion-perle-ouvroir | cv-lion-perle 1:abeokuta
+1re-d-francais-coeur-tenebres-ouvroir | cv-coeur-tenebres 1:conrad
+tle-a-francais-stances-poemes-paratextes | cv-stances 1:prudhomme
+tle-a-francais-vieux-negre-medaille-paratextes | cv-vieux-negre 1:oyono
+tle-a-francais-ngum-a-jemea-activites-augurales | cv-ngum 1:ngondo-pirogues
+tle-a-francais-ngum-jemea-ouvroir | cv-ngum 1:ngondo-pirogues
+tle-c-francais-vieux-negre-medaille-paratextes | cv-vieux-negre 1:oyono
+tle-c-francais-ngum-a-jemea-activites-augurales | cv-ngum 1:ngondo-pirogues
+tle-d-francais-vieux-negre-medaille-paratextes | cv-vieux-negre 1:oyono
+tle-d-francais-ngum-a-jemea-activites-augurales | cv-ngum 1:ngondo-pirogues

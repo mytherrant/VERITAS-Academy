@@ -217,10 +217,11 @@ ul.mx-check li::before{border-color:var(--vm-mag)}
 #mx .mx-temps-l b{display:flex;align-items:center;gap:6px;font:700 15px/1.3 var(--sans);color:var(--tc)}
 #mx .card.mx .mx-temps-l span{display:block;margin-top:3px;font-size:14px;color:#4D5163}
 @media (max-width:640px){#mx .card.mx ol.mx-temps-l{grid-template-columns:1fr}}
-/* Leçons évaluées d'une séquence : liste à cocher pour réviser */
-#mx .card.mx ul.sq-lecons{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px}
-#mx .card.mx ul.sq-lecons li{position:relative;margin:0!important;padding:7px 12px 7px 40px!important;border-radius:12px;background:#F6F8FD;border:1px solid #E3E8EE;text-align:left!important;line-height:1.4!important}
-#mx .card.mx ul.sq-lecons li::before{content:""!important;position:absolute!important;left:12px!important;top:10px!important;width:16px!important;height:16px!important;border:2px solid var(--mt,#1E499B)!important;border-radius:5px!important;background:#fff!important;-webkit-mask:none!important;mask:none!important;transform:none!important;box-sizing:border-box}
+/* Leçons évaluées d'une séquence (31/12/2026 : sans encadrés, vraies puces) */
+#mx .card.mx ul.sq-lecons{list-style:disc;padding-left:22px;margin:0 0 16px}
+#mx .card.mx ul.sq-lecons li{margin:0 0 6px!important;padding:0 0 0 2px!important;background:none!important;border:0!important;text-align:left!important;line-height:1.5!important}
+#mx .card.mx ul.sq-lecons li::marker{color:var(--mt,#1E499B);font-size:1.1em}
+#mx .card.mx ul.sq-lecons li::before{content:none!important;display:none!important}
 #mx .mx-puces a{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #DCE5F5;border-radius:999px;padding:5px 11px;font:600 13px/1.2 var(--sans)!important;color:#0C2A6A!important;text-decoration:none!important;margin:0}
 #mx .mx-puces a svg{color:var(--mt)}
 #mx .mx-puces a:hover{border-color:var(--mt)}

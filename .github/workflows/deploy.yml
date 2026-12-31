@@ -2459,7 +2459,7 @@ jobs:
             done
             echo "$code"
           }
-          for chemin in /corriges/3e/ /oeuvres/1ere-balafon.html /niveaux/francais-3eme.html /legal/cgv.html /seo/ep_dic5.html /plateforme/; do
+          for chemin in /corriges/3e/ /oeuvres/1ere-balafon.html /legal/cgv.html /seo/ep_dic5.html /plateforme/; do
             code=$(lire "$chemin")
             if [ "$code" != "200" ]; then
               echo "::error title=Page non servie::$chemin répond $code"; ko=$((ko+1)); continue

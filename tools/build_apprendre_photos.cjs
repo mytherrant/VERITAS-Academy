@@ -18,7 +18,9 @@ lignes("banque.txt").forEach(l => {
   if (l.length !== 4) return err.push(c + " : 4 champs attendus");
   if (B[c]) err.push(c + " : en double");
   if (!x) return err.push(c + " : sans crédit");
-  if (!LIBRE.test(x.lic)) err.push(c + " : licence non libre ou inconnue « " + x.lic + " »");
+  /* Exception unique (31/12/2026) : les couvertures des œuvres au programme (codes cv-), déjà publiées sur les pages d'œuvres,
+     citées dans les leçons qui étudient le paratexte. Toute autre image doit rester sous licence libre. */
+  if (!LIBRE.test(x.lic) && !(c.indexOf("cv-") === 0 && /^couverture citée/i.test(x.lic))) err.push(c + " : licence non libre ou inconnue « " + x.lic + " »");
   if (!fs.existsSync(img)) err.push(c + " : image absente"); else if (fs.statSync(img).size > MAX) err.push(c + " : trop lourde");
   if (/—/.test(l.join())) err.push(c + " : tiret long");
   B[c] = [leg, q, r, x.aut || "", x.lic, x.lurl || "", x.page.replace("https://commons.wikimedia.org/wiki/", ""), x.w, x.h];
