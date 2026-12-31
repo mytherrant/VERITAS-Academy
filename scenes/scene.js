@@ -35,7 +35,7 @@
       if(a === 'ferme') return voile('Scène momentanément fermée', 'Les scènes vivantes reviennent très vite.', '');
       if(a !== 'payant') return;
       var t = ''; try{ t = localStorage.getItem('vrt_app_jeton') || ''; }catch(e){}
-      var refus = function(){ voile('Scène réservée aux abonnés', 'Cette scène fait partie des packs VÉRITAS. Choisis la séquence, le trimestre ou le pack examen qui te convient.', '/app.html#tarifs'); };
+      var refus = function(){ voile('Scène réservée aux abonnés', 'Cette scène fait partie des packs VÉRITAS. Choisis la séquence, le trimestre ou le pack examen qui te convient.', '/compte/#abonnement'); };
       if(!t) return refus();
       fetch('/api/apprendre.php', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ action:'droits', id:'scene-acces', token:t }) })
         .then(function(r){ return r.json(); })
@@ -914,7 +914,7 @@
       : { lib: 'Mon parcours', txt: 'Calcule ta moyenne et prépare ton orientation, du BEPC au BAC.', href: '../parcours/' });
     var p = su.payant || (F.cahier
       ? { lib: F.cahier.lib, txt: 'Toute l’œuvre étudiée : lectures suivies, exercices, cartes mentales. Tu écris dedans, ton enseignant lit ta copie.', href: F.cahier.href }
-      : { lib: 'L’abonnement VÉRITAS', txt: 'Épreuves corrigées de ta classe et Prof. Ambassa, l’IA qui explique chaque erreur.', href: '../app.html#tarifs' });
+      : { lib: 'L’abonnement VÉRITAS', txt: 'Épreuves corrigées de ta classe et Prof. Ambassa, l’IA qui explique chaque erreur.', href: '/compte/#abonnement' });
     function carte(r, payant){
       return '<a class="sc-res' + (payant ? ' payant' : '') + '" href="' + esc(r.href) + '">'
         + '<span class="sc-res-badge">' + (payant ? ico('cle') + '<span class="sc-res-prix">Payant</span>' : ico('porte') + 'Gratuit') + '</span>'

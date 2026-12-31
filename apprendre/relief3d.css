@@ -18,7 +18,9 @@
    vignettes, peu nombreuses, reçoivent une ombre portée. */
 img.i3d{display:inline-block;vertical-align:middle;object-fit:contain;flex:0 0 auto;-webkit-user-drag:none;user-select:none}
 img.i3d.si,img.i3d.pic{margin-right:.35em}
-.vt-n img.i3d,.ms-m img.i3d,.mosaique img.i3d{)}
+/* Taille par défaut des petites icônes (l'icône SVG remplacée portait sa taille dans ses attributs ; sans cela l'image prend toute la largeur, 31/12/2026) */
+img.i3d.si:not([width]),img.i3d.pic:not([width]){width:1.25em;height:1.25em}
+.res-tag img.i3d{width:22px;height:22px}
 h2 img.i3d.si,h3 img.i3d.si{width:1.35em;height:1.35em}
 
 /* ── Barre des matières (rail) ────────────────────────────── */

@@ -40,7 +40,7 @@ function verifieUrl(id, u) { if (!/^\//.test(u) || u.indexOf('/#') === 0 || /\/a
 // Labos
 LABOS.forEach(l => {
   const liens = CARTE.labos[l.id]; if (!liens) return;
-  items[l.id] = { t: "labo", ti: l.titre, d: l.desc, u: l.gratuit ? "labo.html?id=" + l.id : "/app.html#labo?id=" + l.id, ab: l.gratuit ? 0 : 1 };
+  items[l.id] = { t: "labo", ti: l.titre, d: l.desc, u: "labo.html?id=" + l.id, ab: l.gratuit ? 0 : 1 };
   liens.forEach(x => rattacher(l.id, x));
 });
 Object.keys(CARTE.labos).forEach(i => { if (!items[i]) err("labo inconnu " + i); });
@@ -49,7 +49,7 @@ Object.keys(CARTE.labos).forEach(i => { if (!items[i]) err("labo inconnu " + i);
 const parId = {}; JEUX.forEach(j => parId[j.id] = j);
 Object.keys(CARTE.jeux).forEach(i => {
   const j = parId[i]; if (!j) return err("jeu inconnu " + i);
-  items[i] = { t: "jeu", ti: j.titre, d: j.desc || "", u: "/app.html#jeu?id=" + i, ab: j.gratuit ? 0 : 1 };
+  items[i] = { t: "jeu", ti: j.titre, d: j.desc || "", u: (j.questions && j.questions.length) ? "jouer.html?id=" + i : "/app.html#jeu?id=" + i, ab: j.gratuit ? 0 : 1 };
   CARTE.jeux[i].forEach(x => rattacher(i, x));
 });
 

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeu éducatif | VÉRITAS</title>
+<meta name="description" content="Jeux éducatifs VÉRITAS reliés au programme : quiz chronométrés, vrai ou faux, textes à trous, mots à deviner.">
+<link rel="icon" href="../VERITAS_favicon_512.png">
+<link rel="preload" href="/assets/polices/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="apprendre.css?v=s20261226h">
+<link rel="stylesheet" href="jeu.css?v=20261112v">
+<link rel="stylesheet" href="modele.css?v=20261120a">
+<link rel="stylesheet" href="relief3d.css?v=s20261231b">
+<style>
+/* Lecteur de jeux d'Apprendre (31/12/2026) : remplace l'ancien lecteur de l'application.
+   Chrono, série de bonnes réponses (multiplicateur), trois vies, meilleur score gardé dans ce navigateur. */
+.jx{max-width:720px;margin:0 auto}
+.jx-tete{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.jx-tete h1{font-size:clamp(1.3rem,3.6vw,1.8rem);margin:0;flex:1 1 260px;color:var(--ink,#0B1F3A)}
+.jx-mat{font-size:.8rem;font-weight:700;color:#7A5A00;background:#FFF4D6;border-radius:999px;padding:4px 10px}
+.jx-carte{background:#fff;border-radius:18px;box-shadow:0 10px 30px -14px rgba(11,31,58,.35);padding:22px 20px;position:relative;overflow:hidden}
+.jx-hud{display:flex;gap:10px;align-items:center;font-weight:700;font-size:.92rem;color:#0B1F3A;margin-bottom:12px;flex-wrap:wrap}
+.jx-hud .sc{margin-left:auto;font-variant-numeric:tabular-nums}
+.jx-vies{display:flex;gap:4px}
+.jx-vies i{width:14px;height:14px;border-radius:50%;background:#E0475A;display:inline-block;transition:transform .2s,opacity .2s}
+.jx-vies i.perdu{opacity:.2;transform:scale(.7)}
+.jx-serie{background:#0B1F3A;color:#F4C542;border-radius:999px;padding:3px 10px;font-size:.8rem}
+.jx-chrono{height:6px;background:#EEF2F8;border-radius:6px;overflow:hidden;margin-bottom:16px}
+.jx-chrono b{display:block;height:100%;width:100%;background:linear-gradient(90deg,#1E9E6A,#F4C542 60%,#E0475A);transform-origin:left;transition:transform .1s linear}
+.jx-prog{font-size:.8rem;color:#5A6B85;margin-bottom:6px}
+.jx-q{font-size:clamp(1.05rem,2.6vw,1.25rem);font-weight:700;color:#0B1F3A;line-height:1.45;margin:0 0 16px}
+.jx-opts{display:grid;gap:10px}
+@media(min-width:560px){.jx-opts.deux{grid-template-columns:1fr 1fr}}
+.jx-o{display:block;width:100%;text-align:left;border:0;border-radius:12px;padding:14px 16px;font:inherit;font-size:1rem;background:#F3F6FB;color:#0B1F3A;cursor:pointer;box-shadow:inset 0 0 0 1.5px #DDE4EF;transition:transform .12s,background .15s,box-shadow .15s}
+.jx-o:hover:not([disabled]){transform:translateY(-1px);box-shadow:inset 0 0 0 2px #0B1F3A}
+.jx-o:focus-visible{outline:3px solid #F4C542;outline-offset:2px}
+.jx-o.ok{background:#E3F6EC;box-shadow:inset 0 0 0 2px #1E9E6A}
+.jx-o.ko{background:#FDE8EB;box-shadow:inset 0 0 0 2px #E0475A}
+.jx-o[disabled]{cursor:default}
+.jx-exp{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#FFF9E8;color:#3B3000;font-size:.95rem;line-height:1.5}
+.jx-exp b{color:#0B1F3A}
+.jx-bas{display:flex;justify-content:flex-end;margin-top:14px}
+.jx-btn{border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;background:#0B1F3A;color:#fff;cursor:pointer;min-height:44px}
+.jx-btn.or{background:#F4C542;color:#0B1F3A}
+.jx-btn:focus-visible{outline:3px solid #F4C542;outline-offset:2px}
+.jx-in{width:100%;font:inherit;font-size:1.05rem;padding:12px 14px;border-radius:12px;border:0;box-shadow:inset 0 0 0 1.5px #C9D3E3;box-sizing:border-box}
+.jx-mot{font-family:ui-monospace,Consolas,monospace;font-size:clamp(1.4rem,5vw,2rem);letter-spacing:.3em;text-align:center;margin:8px 0 14px;color:#0B1F3A;word-break:break-all}
+.jx-clav{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.jx-clav button{min-height:44px;border:0;border-radius:10px;background:#F3F6FB;font:inherit;font-weight:700;color:#0B1F3A;cursor:pointer;box-shadow:inset 0 0 0 1.5px #DDE4EF}
+.jx-clav button.ok{background:#E3F6EC;box-shadow:inset 0 0 0 2px #1E9E6A}
+.jx-clav button.ko{background:#FDE8EB;box-shadow:inset 0 0 0 2px #E0475A;opacity:.6}
+.jx-fin{text-align:center}
+.jx-fin .gros{font-size:3rem;font-weight:800;color:#0B1F3A;margin:4px 0}
+.jx-etoiles{font-size:2rem;color:#F4C542;letter-spacing:.2em}
+.jx-etoiles .v{color:#DDE4EF}
+.jx-plus{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.jx-pop{position:absolute;right:18px;top:14px;font-weight:800;color:#1E9E6A;animation:jxpop .8s ease-out forwards;pointer-events:none}
+@keyframes jxpop{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-26px)}}
+@media (prefers-reduced-motion:reduce){.jx-pop{animation:none;opacity:0}.jx-o,.jx-vies i{transition:none}.jx-chrono b{transition:none}}
+</style>
+</head>
+<body class="eleve">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <a class="logo" href="/">VÉRI<b>TAS</b></a>
+  <nav class="top-nav" aria-label="Apprendre"><a href="index.html">Apprendre</a><a href="ressources.html">Tout pour progresser</a><a href="notes.html">Mes notes</a><a href="/scenes/">Scènes vivantes</a><a href="/corriges/">Corrigés</a></nav>
+  <div class="top-d"><a class="niveau-chip" data-niveau href="index.html#progression" aria-label="Mon niveau et mes badges"></a><span class="serie" id="serie" hidden></span></div>
+</header>
+<nav class="rail" id="rail" aria-label="Matières de la classe"></nav>
+<main class="page" id="contenu"><div class="lim res-page" id="zone"><p class="vide">Chargement du jeu…</p></div></main>
+
+<script src="/api/apprendre_config.php"></script>
+<script src="progressions.js?v=20261225s"></script>
+<script src="leger.js?v=r20261229a" data-mode="titres" data-lecons="lecons.js?v=r20261229a"></script>
+<script src="ressources.js?v=r20261231a"></script>
+<script src="acces.js?v=r20261229a"></script>
+<script src="commun.js?v=r20261229b"></script>
+<script src="jeu.js?v=20261215a"></script>
+<script>window.JEUX_CATALOGUE = window.JEUX_CATALOGUE || [];</script>
+<script src="../chunks/jeux.js?v=s20261231a"></script>
+<script>
+(function () {
+  "use strict";
+  var A = VRT.app, J = VRT.jeu, zone = document.getElementById("zone");
+  var id = new URLSearchParams(location.search).get("id") || "";
+  var classe = A.lire("classe", "3e"); A.rail(document.getElementById("rail"), classe, null); if (A.chiffreSerie) A.chiffreSerie(document.getElementById("serie"));
+  var calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function net(s) { return String(s || "").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{20E3}]/gu, "").replace(/\s+/g, " ").trim(); }
+  function plat(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+  function melange(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var jeu = (window.JEUX_CATALOGUE || []).filter(function (x) { return x.id === id; })[0];
+  var retour = '<a href="ressources.html?c=' + encodeURIComponent(classe) + '&f=jeu">Tous les jeux</a>';
+  if (!jeu || !jeu.questions || !jeu.questions.length) { zone.innerHTML = '<p class="vide">Ce jeu n\u2019existe pas. ' + retour + '.</p>'; return; }
+  var titre = net(jeu.titre); document.title = titre + " · jeu | VÉRITAS";
+  var type = jeu.type || "qcm", DUREE = type === "pendu" ? 0 : (type === "trous" ? 25 : 15), NB = Math.min(10, jeu.questions.length);
+  var cleMeilleur = "jeu_best_" + id, S;
+
+  function accueil() {
+    var best = A.lire(cleMeilleur, 0);
+    zone.innerHTML = '<div class="jx"><p class="ariane"><a href="index.html">Apprendre</a><span>›</span>' + retour + '<span>›</span>' + esc(titre) + '</p>' +
+      '<div class="jx-tete"><h1>' + esc(titre) + '</h1><span class="jx-mat">' + esc(net(jeu.matiere)) + '</span></div>' +
+      '<div class="jx-carte"><p class="res-chapo" style="margin-top:0">' + esc(net(jeu.desc)) + '</p>' +
+      '<ul style="line-height:1.7;color:#334;padding-left:20px;margin:0 0 6px"><li>' + NB + (type === "pendu" ? " mots à deviner" : " questions tirées au hasard") + '</li>' +
+      (DUREE ? '<li>' + DUREE + ' secondes par question : plus tu réponds vite, plus tu gagnes</li>' : '<li>6 erreurs permises par mot</li>') +
+      '<li>Enchaîne les bonnes réponses : ton multiplicateur monte jusqu\u2019à ×3</li><li>3 vies : une erreur ou un temps écoulé en coûte une</li></ul>' +
+      (best ? '<p style="font-weight:700;color:#0B1F3A">Ton record : ' + best + ' points</p>' : '') +
+      '<div class="jx-bas"><button class="jx-btn or" id="go">Jouer</button></div></div></div>';
+    document.getElementById("go").onclick = demarrer; document.getElementById("go").focus();
+  }
+  function demarrer() { S = { qs: melange(jeu.questions).slice(0, NB), i: 0, score: 0, bons: 0, serie: 0, vies: 3, minuteur: null }; question(); }
+  function hud() {
+    var v = ""; for (var k = 0; k < 3; k++) v += '<i class="' + (k < S.vies ? "" : "perdu") + '"></i>';
+    var m = Math.min(3, 1 + Math.floor(S.serie / 3));
+    return '<div class="jx-hud"><span class="jx-vies" aria-label="' + S.vies + ' vies">' + v + '</span>' + (m > 1 ? '<span class="jx-serie">Série ×' + m + '</span>' : '') + '<span class="sc" aria-live="polite">' + S.score + ' pts</span></div>';
+  }
+  function cadre(contenu) {
+    zone.innerHTML = '<div class="jx"><div class="jx-tete"><h1>' + esc(titre) + '</h1></div><div class="jx-carte" id="carte">' + hud() +
+      (DUREE ? '<div class="jx-chrono"><b id="chr"></b></div>' : '') + '<p class="jx-prog">' + (type === "pendu" ? "Mot " : "Question ") + (S.i + 1) + ' sur ' + S.qs.length + '</p>' + contenu + '</div></div>';
+  }
+  function chrono(fin) {
+    if (!DUREE) return; var t0 = Date.now(), b = document.getElementById("chr");
+    S.minuteur = setInterval(function () { var r = 1 - (Date.now() - t0) / (DUREE * 1000); if (b) b.style.transform = "scaleX(" + Math.max(0, r) + ")"; if (r <= 0) { stop(); fin(); } }, 100);
+    S.t0 = t0;
+  }
+  function stop() { if (S && S.minuteur) { clearInterval(S.minuteur); S.minuteur = null; } }
+  function gain(bon) {
+    if (bon) {
+      S.bons++; S.serie++; var m = Math.min(3, 1 + Math.floor((S.serie - 1) / 3));
+      var vite = DUREE ? Math.max(0, Math.round(5 * (1 - (Date.now() - S.t0) / (DUREE * 1000)))) : 0, p = (10 + vite) * m; S.score += p;
+      var c = document.getElementById("carte"); if (c && !calme) { var e = document.createElement("span"); e.className = "jx-pop"; e.textContent = "+" + p; c.appendChild(e); }
+    } else { S.serie = 0; S.vies--; }
+    var sc = document.querySelector(".jx-hud"); if (sc) sc.outerHTML = hud();
+  }
+  function suite(expl, bon, bonne) {
+    var c = document.getElementById("carte");
+    c.insertAdjacentHTML("beforeend", '<div class="jx-exp" role="status"><b>' + (bon ? "Bien vu !" : (bonne ? "Réponse : " + esc(bonne) + "." : "Raté.")) + '</b> ' + esc(net(expl || "")) + '</div>' +
+      '<div class="jx-bas"><button class="jx-btn" id="nx">' + (S.vies <= 0 || S.i + 1 >= S.qs.length ? "Voir mon score" : "Suivant") + '</button></div>');
+    var nx = document.getElementById("nx"); nx.focus(); nx.onclick = function () { S.i++; if (S.vies <= 0 || S.i >= S.qs.length) fin(); else question(); };
+  }
+  function question() {
+    stop(); var q = S.qs[S.i];
+    if (type === "pendu") return pendu(q);
+    if (type === "trous") {
+      cadre('<p class="jx-q">' + esc(net(q.q)).replace("___", "<span style=\"border-bottom:2px solid #0B1F3A;padding:0 2em\"></span>") + '</p><form id="f"><input class="jx-in" id="rep" autocomplete="off" aria-label="Ta réponse"><div class="jx-bas"><button class="jx-btn">Valider</button></div></form>');
+      var f = document.getElementById("f"), inp = document.getElementById("rep"); inp.focus();
+      var juge = function (txt) { stop(); inp.disabled = true; f.querySelector("button").remove(); var bon = plat(txt) === plat(q.ans); gain(bon); suite(q.exp, bon, q.ans); };
+      f.onsubmit = function (e) { e.preventDefault(); if (inp.value.trim()) juge(inp.value); };
+      chrono(function () { juge(""); }); return;
+    }
+    var ordre = melange(q.opts.map(function (o, k) { return k; })); if (type === "vf") ordre = [0, 1];
+    cadre('<p class="jx-q">' + esc(net(q.q)) + '</p><div class="jx-opts' + (q.opts.length <= 2 ? " deux" : "") + '">' +
+      ordre.map(function (k) { return '<button class="jx-o" data-k="' + k + '">' + esc(net(q.opts[k])) + '</button>'; }).join("") + '</div>');
+    var bt = [].slice.call(document.querySelectorAll(".jx-o")); bt[0].focus();
+    var choisir = function (k) {
+      stop(); bt.forEach(function (b) { b.disabled = true; var kk = +b.getAttribute("data-k"); if (kk === q.ans) b.classList.add("ok"); else if (kk === k) b.classList.add("ko"); });
+      var bon = k === q.ans; gain(bon); suite(q.exp, bon, bon ? "" : net(q.opts[q.ans]));
+    };
+    bt.forEach(function (b) { b.onclick = function () { choisir(+b.getAttribute("data-k")); }; });
+    chrono(function () { choisir(-1); });
+  }
+  function pendu(q) {
+    var mot = plat(q.mot).replace(/ /g, "").toUpperCase(), vus = {}, err = 0, MAX = 6;
+    function vue() { return mot.split("").map(function (l) { return vus[l] ? l : "_"; }).join(""); }
+    cadre('<p class="jx-q">' + esc(net(q.ind)) + '</p><p class="jx-mot" id="mot" aria-live="polite">' + vue() + '</p><p class="jx-prog" id="err">Erreurs : 0 sur ' + MAX + '</p><div class="jx-clav" id="clav">' +
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function (l) { return '<button data-l="' + l + '">' + l + '</button>'; }).join("") + '</div>');
+    var clav = document.getElementById("clav");
+    clav.onclick = function (e) {
+      var b = e.target.closest("button"); if (!b || b.disabled) return; var l = b.getAttribute("data-l"); b.disabled = true;
+      if (mot.indexOf(l) >= 0) { vus[l] = 1; b.classList.add("ok"); } else { err++; b.classList.add("ko"); }
+      document.getElementById("mot").textContent = vue(); document.getElementById("err").textContent = "Erreurs : " + err + " sur " + MAX;
+      var gagne = vue().indexOf("_") < 0;
+      if (gagne || err >= MAX) { [].forEach.call(clav.querySelectorAll("button"), function (x) { x.disabled = true; }); document.getElementById("mot").textContent = mot.split("").join(""); gain(gagne); suite(gagne ? "" : "", gagne, gagne ? "" : mot); }
+    };
+  }
+  function fin() {
+    stop(); var n = S.qs.length, pct = S.bons / n, et = pct >= .9 ? 3 : pct >= .6 ? 2 : pct >= .3 ? 1 : 0, best = A.lire(cleMeilleur, 0), record = S.score > best;
+    if (record) A.ecrire(cleMeilleur, S.score);
+    try { if (J && J.quizFini) J.quizFini("jeu-" + id, S.bons, n); } catch (e) {}
+    zone.innerHTML = '<div class="jx"><div class="jx-tete"><h1>' + esc(titre) + '</h1></div><div class="jx-carte jx-fin">' +
+      '<p class="jx-etoiles" aria-label="' + et + ' étoiles sur 3">' + [0, 1, 2].map(function (k) { return k < et ? "★" : '<span class="v">★</span>'; }).join("") + '</p>' +
+      '<p class="gros">' + S.score + ' pts</p><p>' + S.bons + ' bonne' + (S.bons > 1 ? "s" : "") + ' réponse' + (S.bons > 1 ? "s" : "") + ' sur ' + n + (S.vies <= 0 ? " · plus de vies" : "") + '</p>' +
+      (record ? '<p style="font-weight:800;color:#1E9E6A">Nouveau record !</p>' : (best ? '<p>Ton record : ' + best + ' points</p>' : '')) +
+      '<div class="jx-plus"><button class="jx-btn or" id="re">Rejouer</button><a class="jx-btn" style="text-decoration:none" href="ressources.html?c=' + encodeURIComponent(classe) + '&f=jeu">Autres jeux</a></div></div></div>';
+    document.getElementById("re").onclick = demarrer; document.getElementById("re").focus();
+    if (et >= 2 && !calme && J && J.confettis) try { J.confettis(); } catch (e) {}
+  }
+  accueil();
+})();
+</script>
+</body>
+</html>

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/assets/panneaux-abo.css?v=20261208i">
 <link rel="stylesheet" href="jeu.css?v=20261112v">
 <link rel="stylesheet" href="modele.css?v=20261120a">
-<link rel="stylesheet" href="relief3d.css?v=s20261229a">
+<link rel="stylesheet" href="relief3d.css?v=s20261231b">
 </head>
 <body class="eleve">
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -52,8 +52,18 @@ if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prot
   var classe=A.lire("classe","3e"); A.rail($("#rail"),classe,null); A.chiffreSerie($("#serie"));
   var lv=(window.LABO_DB||[]).filter(function(x){return x.id===id})[0];
   if(!lv){zone.innerHTML='<p class="vide">Ce laboratoire n\'existe pas. <a href="ressources.html?f=labo">Tous les laboratoires</a>.</p>';return}
-  /* Un labo payant garde son cadenas : il s'ouvre dans l'application, jamais ici. */
-  if(!lv.gratuit){location.replace("/app.html#labo?id="+encodeURIComponent(id));return}
+  /* Un labo payant garde son cadenas : le labo lui-même ne s'ouvre que dans l'application (le serveur vérifie l'accès).
+     Ici, la présentation et les packs ACTUELS d'Apprendre ; l'abonné passe à l'application d'un clic (31/12/2026). */
+  if(!lv.gratuit){
+    var net0=function(s){return String(s||"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{20E3}]/gu,"").trim()};
+    document.title=lv.titre+" · laboratoire | VÉRITAS";
+    zone.innerHTML='<p class="ariane"><a href="index.html">Apprendre</a><span>›</span><a href="ressources.html?c='+encodeURIComponent(classe)+'&f=labo">Laboratoires</a><span>›</span>'+esc(lv.titre)+'</p>'+
+      '<h1 class="res-h1">'+esc(lv.titre)+'</h1><p class="res-chapo">'+esc(net0(lv.desc))+'</p>'+
+      '<figure class="carte labo-c" style="margin:0 0 16px;overflow:hidden"><img src="photos/labo3d/'+encodeURIComponent(id)+'.webp" width="640" height="400" alt="" style="width:100%;height:auto;display:block" onerror="this.parentNode.remove()"></figure>'+
+      '<p><a class="btn" href="/app.html#labo?id='+encodeURIComponent(id)+'">J\u2019ai un abonnement : ouvrir le labo</a></p>'+
+      (A.offre?A.offre(classe,"","lecon"):'');
+    return;
+  }
   document.title=lv.titre+" · laboratoire | VÉRITAS";
   /* Apprendre n'affiche aucun émoji : on les retire du texte d'origine, sans toucher au reste. */
   function net(s){return String(s).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{20E3}]/gu,"").replace(/^[ \t]+/gm,"").trim()}
