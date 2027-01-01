@@ -132,7 +132,8 @@
   var enquete=E?'<section class="enquete" id="enquete"><div class="enq-t"><span class="pl-tag">Situation-problème</span><h2>'+esc(E.titre)+'</h2></div>'+
      (E.svg?'<figure class="illus planche enq-fig">'+E.svg+(E.legende?'<figcaption>'+esc(E.legende)+'</figcaption>':'')+'</figure>':'')+
      '<div class="enq-r">'+(E.contexte||E.recit||"")+'</div>'+
-     (E.documents?'<div class="enq-docs">'+E.documents.map(function(d,i){return '<div class="enq-doc"><p class="enq-doc-t"><span>Document '+(i+1)+'</span>'+esc(d.t)+'</p>'+d.html+(d.source?'<p class="enq-src">'+esc(d.source)+'</p>':'')+'</div>'}).join("")+'</div>':'')+
+     /* Français (01/01/2027) : on parle de corpus (Texte A, Texte B…), jamais de « documents » — structure de l'Atelier de français. */
+     (E.documents?'<div class="enq-docs'+(L.m==="francais"?' enq-corpus"><p class="enq-doc-t enq-corpus-t"><span>Le corpus</span></p>':'">')+E.documents.map(function(d,i){return '<div class="enq-doc"><p class="enq-doc-t"><span>'+(L.m==="francais"?'Texte '+String.fromCharCode(65+i):'Document '+(i+1))+'</span>'+esc(d.t)+'</p>'+d.html+(d.source?'<p class="enq-src">'+esc(d.source)+'</p>':'')+'</div>'}).join("")+'</div>':'')+
      '<p class="enq-q"><b>Le problème à résoudre</b>'+E.question+'</p>'+
      (E.tache?'<p class="enq-tache"><b>Ta tâche</b>'+E.tache+'</p>':'')+
      (E.hypotheses?'<div class="hyp"><p class="hyp-t">Les hypothèses de départ <small>elles seront tranchées au fil de la leçon</small></p><ol>'+E.hypotheses.map(function(h,i){return '<li data-h="'+i+'"><span class="hyp-l">'+String.fromCharCode(65+i)+'</span><span class="hyp-x">'+h+'</span><span class="hyp-e">À vérifier</span></li>'}).join("")+'</ol></div>':'')+
